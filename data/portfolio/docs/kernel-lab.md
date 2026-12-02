@@ -18,6 +18,6 @@
 
 **Pitfalls.** Timing without CUDA events, warm-up runs and an L2 flush. Comparing SGEMM against cuBLAS with TF32 switched on; set the float32 matmul precision to "highest". Reading Nsight Compute durations as timings, when it locks clocks to base by default. Expecting mma.sync kernels to match cuBLAS on Hopper or B200, where cuBLAS uses wgmma or tcgen05. Judging DGX Spark bandwidth against HBM figures instead of its own copy speed.
 
-**References.** siboehm-cuda-matmul, book-pmpp-4e, docs-cute-cpp, article-colfax-cutlass-wgmma, triton-tutorials, paper-roofline, video-gpu-mode, docs-nsight-compute-profiling-guide, cuda-programming-guide.
+**References.** siboehm-cuda-matmul, pmpp-book, docs-cute-cpp, article-colfax-cutlass-wgmma, triton-tutorials, paper-roofline, video-gpu-mode, docs-nsight-compute-profiling-guide, cuda-programming-guide.
 
 **Write-up.** The step-by-step SGEMM table with the profiler evidence behind each jump, the roofline chart, the tensor-core path from WMMA to CuTe, the memory-bound kernels against the copy kernel, and what the Triton PTX showed next to yours.

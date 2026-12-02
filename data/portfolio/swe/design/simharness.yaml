@@ -1,0 +1,94 @@
+overview: A test harness that runs an entire distributed system inside one thread, with time, network and disk all simulated.
+  Every delay, drop, crash and disk fault comes from a single seed, so any failure replays exactly. Invariant checks after
+  each step and a linearisability check at the end turn rare bugs into reproducible ones.
+learn:
+- name: Simulation testing at FoundationDB
+  ref: docs-fdb-testing
+- name: TigerBeetle's simulator
+  ref: docs-tigerbeetle-vopr
+- name: Why simple failures matter
+  ref: paper-simple-testing-failures
+- name: Consistency models
+  ref: docs-jepsen-consistency-models
+stats:
+- value: 3+
+  label: real bugs found in your own systems
+- value: '1'
+  label: seed needed to replay any failure
+components:
+- id: sched
+  name: Event scheduler
+  role: Pops events in simulated-time order from one queue.
+  tech: Rust · seeded PRNG
+  talksTo:
+  - net
+  - disk
+  kind: core
+- id: net
+  name: Simulated network
+  role: Delays, drops, duplicates, reorders and partitions messages.
+  tech: Rust
+  talksTo:
+  - sut
+  kind: core
+- id: disk
+  name: Simulated disk
+  role: Loses unsynced writes, tears sectors and returns errors.
+  tech: Rust
+  talksTo:
+  - sut
+  kind: core
+- id: sut
+  name: System under test
+  role: Your Raft store or log, written against the IO traits.
+  tech: Rust
+  talksTo: []
+  kind: core
+- id: check
+  name: Checkers
+  role: Check invariants each step and linearisability at the end.
+  tech: Porcupine-style checker
+  talksTo:
+  - sut
+  kind: core
+- id: swarm
+  name: Swarm runner
+  role: Runs thousands of seeds in parallel and minimises failures.
+  tech: process pool
+  talksTo:
+  - sched
+  kind: offline
+flow:
+- component: sched
+  text: A run starts from seed 81731, which fixes every random choice.
+- component: net
+  text: A partition separates the leader; its messages are **dropped** for 40 simulated seconds.
+- component: disk
+  text: A follower **crashes** before syncing, and its unsynced writes are lost.
+- component: sut
+  text: The system elects a new leader and serves clients in simulated time.
+- component: check
+  text: 'The client history is not **linearisable**: the seed and the trace are saved for exact replay.'
+interface:
+  lang: rust
+  code: |-
+    pub trait Env: Clone + 'static {
+        fn now(&self) -> Instant;
+        fn sleep(&self, d: Duration) -> impl Future<Output = ()>;
+        fn send(&self, to: NodeId, msg: Bytes);
+        fn recv(&self) -> impl Future<Output = (NodeId, Bytes)>;
+        fn disk(&self) -> &dyn Disk;          // write, sync, read: may fail in simulation
+        fn random(&self) -> u64;
+    }
+decisions:
+- choice: One thread and simulated time
+  instead: Real threads with randomised timing
+  why: Only a single-threaded simulation is exactly reproducible from a seed.
+- choice: A narrow IO interface for the system
+  instead: Intercepting system calls
+  why: The system stays ordinary code, and nothing slips past the simulator.
+- choice: Linearisability checking of histories
+  instead: Checking only the final state
+  why: Many bugs return wrong answers that the final state never shows.
+watchOut: Determinism breaks quietly. Run every seed twice and compare a hash of the full trace; the first time they differ,
+  you have found a hidden source of nondeterminism such as hash-map iteration order.

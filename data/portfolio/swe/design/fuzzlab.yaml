@@ -1,0 +1,94 @@
+overview: A defensive pipeline that keeps attacking your own parsers with generated inputs so bugs are found before anyone
+  else finds them. Fuzz targets feed bytes into each entry point, coverage guides mutation toward unexplored code, and sanitizers
+  turn silent memory errors into crashes. CI fuzzes every pull request and keeps the corpus between runs.
+learn:
+- name: Coverage-guided fuzzing
+  ref: docs-libfuzzer
+- name: Structure-aware fuzzing
+  ref: article-google-structure-aware-fuzzing
+- name: Fuzzing techniques
+  ref: book-fuzzing-book
+- name: Continuous fuzzing in CI
+  ref: docs-clusterfuzzlite
+- name: Threat modelling
+  ref: paper-shostack-four-question-framework
+stats:
+- value: '3'
+  label: of your own projects under continuous fuzzing
+- value: '2'
+  label: fuzzing engines compared
+components:
+- id: model
+  name: Threat models
+  role: Name the inputs an attacker controls and what could go wrong.
+  tech: four-question framework
+  talksTo:
+  - targets
+  kind: offline
+- id: targets
+  name: Fuzz targets
+  role: Feed bytes into each parser and protocol handler.
+  tech: libFuzzer · cargo-fuzz
+  talksTo:
+  - san
+  kind: core
+- id: mutator
+  name: Structure-aware mutators
+  role: Keep structured inputs valid enough to reach deep code.
+  tech: custom mutators
+  talksTo:
+  - targets
+  kind: core
+- id: san
+  name: Sanitizer builds
+  role: Turn memory and undefined-behaviour errors into crashes.
+  tech: ASan · UBSan
+  talksTo: []
+  kind: core
+- id: ci
+  name: Continuous fuzzing
+  role: Fuzzes pull requests and scheduled batches, keeping corpora.
+  tech: ClusterFuzzLite · GitHub Actions
+  talksTo:
+  - targets
+  kind: core
+- id: triage
+  name: Triage
+  role: Deduplicates, minimises and records crashes with regression tests.
+  tech: llvm-symbolizer · pytest or cargo test
+  talksTo:
+  - ci
+  kind: core
+flow:
+- component: ci
+  text: A pull request changes the HTTP parser, and CI builds the fuzz targets with **sanitizers**.
+- component: mutator
+  text: The mutator produces requests that stay **well formed** enough to pass the request line.
+- component: targets
+  text: Coverage feedback keeps inputs that reach new branches in the header parser.
+- component: san
+  text: AddressSanitizer reports a **heap overflow** on a long folded header, and the run fails.
+- component: triage
+  text: The crash is minimised, fixed, and added as a **regression test** before the pull request merges.
+interface:
+  lang: cpp
+  code: |-
+    // One target per entry point: no global state, no early exits on bad input.
+    extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
+        http_parser p; http_parser_init(&p);
+        http_request req; size_t used = 0;
+        http_parse(&p, reinterpret_cast<const char*>(data), size, &used, &req);
+        return 0;
+    }
+decisions:
+- choice: Fuzz only code you own
+  instead: Testing third-party services
+  why: It keeps the work legal and ethical, and every bug can be fixed by you.
+- choice: Structure-aware mutation for structured formats
+  instead: Byte-level mutation only
+  why: Random bytes rarely get past the first syntax check, so deep code stays untested.
+- choice: Fuzzing on every pull request
+  instead: Occasional manual fuzzing runs
+  why: Bugs are caught where they are introduced, while the change is fresh.
+watchOut: A fuzz target that rejects malformed input early tests only the rejection path. Check coverage reports per function,
+  and add dictionaries or a structure-aware mutator wherever coverage stalls.

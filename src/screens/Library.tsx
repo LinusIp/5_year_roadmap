@@ -400,9 +400,21 @@ export function Library({ openId }: { openId?: string }) {
   // A few thousand entries (ATLAS-LIBRARY): the search runs on a deferred query, so typing never waits for the results.
   const deferredQuery = useDeferredValue(query ?? '');
   const matched = useMemo(() => search(index, deferredQuery), [index, deferredQuery]);
-  // The portfolio (ATLAS-PORTFOLIO) answers a search in a group of its own; its chunk loads with the first search.
+  // The portfolio (ATLAS-PORTFOLIO, ATLAS-SWE) answers a search in a group of its own, both sets, each project labelled
+  // with its set (and its area in the catalogue); its chunk loads with the first search.
   const portfolio = usePortfolio(Boolean(deferredQuery));
-  const portfolioHits = useMemo(() => (portfolio && deferredQuery ? [...portfolio.projects].sort((a, b) => a.number - b.number).filter((p) => matchesSearch(p, deferredQuery)) : []), [portfolio, deferredQuery]);
+  const portfolioHits = useMemo(
+    () =>
+      portfolio && deferredQuery
+        ? portfolio.flatMap((set) =>
+            [...set.projects]
+              .sort((a, b) => a.number - b.number)
+              .filter((p) => matchesSearch(p, deferredQuery))
+              .map((project) => ({ project, set: set.title ?? 'Portfolio', area: set.specs?.find((s) => s.id === project.spec)?.title })),
+          )
+        : [],
+    [portfolio, deferredQuery],
+  );
   // The home's counts and line, once per change to the curriculum or the user's progress.
   const summary = useMemo(() => {
     if (!atlas) return null;
@@ -592,8 +604,8 @@ export function Library({ openId }: { openId?: string }) {
             <>
             {portfolioHits.length > 0 && (
               <RowList label={'Portfolio · ' + portfolioHits.length} className="mt-[18px]">
-                {portfolioHits.map((p) => (
-                  <Row key={p.id} icon={<IconTile icon="trophy" lane={2} />} title={p.title} meta={'Portfolio · project ' + p.number + ' · ' + p.stack.join(', ')} truncate to={'/portfolio/' + p.id} chevron />
+                {portfolioHits.map(({ project: p, set, area }) => (
+                  <Row key={p.id} icon={<IconTile icon="trophy" lane={2} />} title={p.title} meta={'Portfolio · ' + set + ' · ' + (area ? area + ' · ' : 'project ' + p.number + ' · ') + p.stack.join(', ')} truncate to={'/portfolio/' + p.id} chevron />
                 ))}
               </RowList>
             )}

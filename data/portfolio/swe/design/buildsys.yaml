@@ -1,0 +1,93 @@
+overview: A build system that decides what to rebuild from content, not timestamps. Every action is keyed by a hash of its
+  command and inputs, looked up in a local and a shared remote cache, and run in a sandbox only on a miss. When an output
+  comes out unchanged, nothing that depends on it is rebuilt.
+learn:
+- name: A theory of build systems
+  ref: paper-build-systems-a-la-carte
+- name: Artifact-based builds
+  ref: docs-bazel-basics
+- name: A fast low-level builder
+  ref: docs-ninja-manual
+- name: How Ninja was designed
+  ref: article-posa-ninja
+stats:
+- value: 1,000
+  label: randomised edit-and-rebuild rounds checked
+- value: '2'
+  label: of your projects built
+components:
+- id: parser
+  name: Build file parser
+  role: Turns targets and rules into a graph of actions.
+  tech: Rust
+  talksTo:
+  - graph
+  kind: core
+- id: graph
+  name: Action graph
+  role: Holds actions with declared inputs and outputs and detects cycles.
+  tech: Rust
+  talksTo: []
+  kind: core
+- id: sched
+  name: Scheduler
+  role: Runs ready actions in parallel and applies early cutoff.
+  tech: Rust · thread pool
+  talksTo:
+  - cache
+  - sandbox
+  kind: core
+- id: cache
+  name: Caches
+  role: Local and remote content-addressed stores keyed by action hash.
+  tech: BLAKE3 · HTTP
+  talksTo: []
+  kind: core
+- id: sandbox
+  name: Sandbox
+  role: Runs an action seeing only its declared inputs.
+  tech: Linux namespaces
+  talksTo: []
+  kind: core
+- id: fuzz
+  name: Correctness test
+  role: Edits files at random and compares with clean builds.
+  tech: Rust harness
+  talksTo:
+  - sched
+  kind: offline
+flow:
+- component: parser
+  text: The build file is parsed into targets and rules.
+- component: graph
+  text: The requested target's actions are found in the **graph**, and cycles are rejected.
+- component: sched
+  text: For each ready action, the scheduler computes its key from the command and input **hashes**.
+- component: cache
+  text: A local or remote **cache hit** restores the outputs without running anything.
+- component: sandbox
+  text: On a miss the action runs in a **sandbox** with only its declared inputs, and outputs are stored.
+- component: sched
+  text: If an output's hash is unchanged, dependants are skipped (**early cutoff**).
+interface:
+  lang: rust
+  code: |-
+    pub struct Action {
+        pub argv: Vec<String>,
+        pub inputs: Vec<PathBuf>,     // declared; nothing else is visible in the sandbox
+        pub outputs: Vec<PathBuf>,
+    }
+
+    pub fn action_key(a: &Action, input_hashes: &[Hash]) -> Hash; // BLAKE3 of argv + input hashes
+decisions:
+- choice: Content hashes
+  instead: File timestamps
+  why: Timestamps change without content changing, and checkouts reset them.
+- choice: Sandboxed actions
+  instead: Running commands in the source tree
+  why: Undeclared inputs fail at once instead of breaking a clean build later.
+- choice: A content-addressed remote cache
+  instead: Sharing build directories
+  why: Any machine with the same inputs gets the same outputs safely.
+watchOut: Outputs that embed timestamps, absolute paths or random ids never match the cache. Check that building the same
+  target twice in two directories gives byte-identical outputs before trusting cache numbers.

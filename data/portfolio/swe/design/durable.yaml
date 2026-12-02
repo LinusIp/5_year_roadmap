@@ -1,0 +1,98 @@
+overview: A workflow engine that records every decision a workflow makes as an event and rebuilds its state by replaying
+  those events after a crash. Side effects run as activities, at least once, protected by idempotency keys, and failures
+  trigger compensations in reverse order. Timers and retries are stored too, so a restart loses nothing.
+learn:
+- name: Durable execution
+  ref: docs-temporal-durable-execution
+- name: Event sourcing
+  ref: article-fowler-event-sourcing
+- name: Sagas
+  ref: article-microservices-io-saga
+- name: Compensation
+  ref: docs-azure-saga-pattern
+- name: Idempotency
+  ref: stripe-idempotent-requests-docs
+stats:
+- value: 1,000
+  label: fault-injected saga runs
+- value: '0'
+  label: double charges allowed
+components:
+- id: engine
+  name: Engine
+  role: Stores histories, turns commands into tasks and fires timers.
+  tech: Go · gRPC
+  talksTo:
+  - store
+  - queues
+  kind: core
+- id: store
+  name: History store
+  role: Holds each workflow's events and pending timers.
+  tech: PostgreSQL
+  talksTo: []
+  kind: core
+- id: queues
+  name: Task queues
+  role: Hand workflow and activity tasks to workers with leases.
+  tech: PostgreSQL rows with SKIP LOCKED
+  talksTo: []
+  kind: core
+- id: worker
+  name: Workers
+  role: Run workflow code by replay and run activities.
+  tech: Go SDK
+  talksTo:
+  - engine
+  kind: core
+- id: services
+  name: Booking services
+  role: Flights, hotels and payments that accept idempotency keys.
+  tech: Go stubs
+  talksTo: []
+  kind: external
+- id: harness
+  name: Fault harness
+  role: Kills processes, drops responses and checks outcomes.
+  tech: Docker Compose · Go
+  talksTo:
+  - engine
+  - worker
+  kind: offline
+flow:
+- component: worker
+  text: Workflow code calls `BookHotel`; the SDK records a **command** instead of calling the service.
+- component: engine
+  text: The engine appends `ActivityScheduled` to the history and puts a task on the activity queue.
+- component: queues
+  text: A worker leases the task, calls the hotel service with an **idempotency key**, and reports the result.
+- component: store
+  text: The result is appended as `ActivityCompleted`, and the workflow is scheduled to continue.
+- component: worker
+  text: If a later step fails, the workflow runs **compensations** in reverse; after any crash it replays the history to
+    the same point.
+interface:
+  lang: go
+  code: |-
+    func TripSaga(ctx wf.Context, t Trip) error {
+        var comp wf.Compensations
+        flight, err := wf.Exec(ctx, BookFlight, t)        // recorded; replay returns the stored result
+        if err != nil { return err }
+        comp.Add(CancelFlight, flight)
+        if _, err := wf.Exec(ctx, BookHotel, t); err != nil {
+            return comp.Run(ctx)                            // undo in reverse order
+        }
+        return wf.Sleep(ctx, 24*time.Hour)                  // a durable timer
+    }
+decisions:
+- choice: Replay of an event history
+  instead: Checkpointing workflow state
+  why: Events capture why the state is what it is, and code stays plain functions.
+- choice: At-least-once activities with idempotency keys
+  instead: Promising exactly-once execution
+  why: Exactly-once delivery is impossible across a network; exactly-once effects are not.
+- choice: PostgreSQL for history and queues
+  instead: A separate message broker
+  why: One transactional store keeps events and tasks consistent with each other.
+watchOut: Replay only works if workflow code is deterministic. A single call to the clock, a random number or a map iteration
+  in Go breaks it; route all of them through the SDK so they are recorded.

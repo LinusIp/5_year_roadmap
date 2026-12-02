@@ -1,0 +1,91 @@
+overview: A mobile app whose screens only ever talk to a local SQLite database, so it works the same online and offline.
+  A sync worker pushes a log of local changes to the server and pulls everything newer than its last version. Simple conflict
+  rules, with review history that is only appended, keep two phones and the server in agreement.
+learn:
+- name: Offline-first architecture
+  ref: docs-android-offline-first
+- name: Local-first ideas
+  ref: article-local-first-software
+- name: React Native
+  ref: docs-react-native
+- name: Expo builds and updates
+  ref: docs-expo
+stats:
+- value: '0'
+  label: reviews lost after a day offline
+- value: 10+
+  label: students in the beta
+components:
+- id: ui
+  name: Screens
+  role: Decks, cards and review sessions, reading only local data.
+  tech: React Native · Expo
+  talksTo:
+  - db
+  kind: core
+- id: db
+  name: Local database
+  role: Holds all data and an append-only change log.
+  tech: SQLite
+  talksTo: []
+  kind: core
+- id: worker
+  name: Sync worker
+  role: Pushes the change log and pulls newer rows, with retries and backoff.
+  tech: TypeScript
+  talksTo:
+  - db
+  - server
+  kind: core
+- id: server
+  name: Sync server
+  role: Applies changes in a transaction and versions every row.
+  tech: FastAPI · PostgreSQL
+  talksTo: []
+  kind: core
+- id: push
+  name: Reminders
+  role: Sends a daily review reminder.
+  tech: Expo push notifications
+  talksTo: []
+  kind: external
+- id: synctest
+  name: Sync tests
+  role: Runs two simulated devices against the server over a faulty network.
+  tech: Jest · fault-injecting fetch
+  talksTo:
+  - worker
+  kind: offline
+flow:
+- component: ui
+  text: A student reviews 30 cards on a train with no signal.
+- component: db
+  text: Each review is written to SQLite and appended to the **change log**.
+- component: worker
+  text: Back online, the worker pushes the log and pulls rows newer than its **last version**.
+- component: server
+  text: 'The server applies the changes in one transaction: card edits by **last writer wins**, reviews appended.'
+- component: db
+  text: The worker stores the pulled rows and the new version, and clears what was sent.
+interface:
+  lang: json
+  code: |-
+    {
+      "since": 4182,
+      "changes": [
+        {"table": "reviews", "op": "insert", "id": "r-91c", "row": {"card": "c-12", "grade": 3, "at": "2027-10-02T08:14:00Z"}},
+        {"table": "cards", "op": "update", "id": "c-12", "base_version": 4170, "row": {"back": "mitochondria"}}
+      ]
+    }
+decisions:
+- choice: Screens read only the local database
+  instead: Screens that call the API and cache
+  why: The app behaves the same offline, and there is one code path to test.
+- choice: Server-assigned row versions
+  instead: Device timestamps
+  why: Phone clocks are wrong often enough to lose edits.
+- choice: Append-only review history
+  instead: Last writer wins for everything
+  why: Reviews from two devices both count, so none may overwrite another.
+watchOut: Sync must be safe to repeat. If the app is killed after the server applied a push but before the phone cleared
+  its log, the next push must not create duplicates, so every change needs a stable id.

@@ -1,0 +1,98 @@
+overview: A compiler pipeline from source text to native assembly. A front end parses and type-checks the program, a middle
+  end turns it into SSA form and optimises it pass by pass, and a back end selects instructions and allocates registers.
+  An interpreter for the IR checks every pass on thousands of programs.
+learn:
+- name: Building a language
+  ref: crafting-interpreters
+- name: Compiler construction
+  ref: book-engineering-a-compiler-3e
+- name: Incremental compiler building
+  ref: paper-ghuloum-incremental-compiler
+- name: SSA in practice
+  ref: docs-llvm-language-reference
+- name: Register allocation
+  ref: article-cfallin-regalloc2
+stats:
+- value: 10,000
+  label: generated programs checked against the interpreter
+- value: '5'
+  label: optimisation passes, each switchable
+components:
+- id: front
+  name: Front end
+  role: Lexes, parses and type-checks the source.
+  tech: Rust or C++
+  talksTo:
+  - lower
+  kind: core
+- id: lower
+  name: Lowering and SSA
+  role: Builds the control-flow graph and inserts phi nodes.
+  tech: dominance frontiers
+  talksTo:
+  - passes
+  kind: core
+- id: passes
+  name: Optimiser
+  role: Runs constant propagation, value numbering, code motion, inlining and dead-code elimination.
+  tech: IR-to-IR passes
+  talksTo:
+  - backend
+  kind: core
+- id: backend
+  name: Back end
+  role: Selects instructions, allocates registers and emits assembly.
+  tech: linear scan · x86-64 or RISC-V
+  talksTo: []
+  kind: core
+- id: interp
+  name: IR interpreter
+  role: Runs the IR after any pass as the reference.
+  tech: Rust or C++
+  talksTo: []
+  kind: offline
+- id: fuzz
+  name: Differential tester
+  role: Generates programs and compares outputs at every level.
+  tech: random program generator
+  talksTo:
+  - interp
+  - backend
+  kind: offline
+flow:
+- component: front
+  text: A function is parsed and **type-checked** into an annotated AST.
+- component: lower
+  text: It is lowered to basic blocks and put in **SSA** form with phi nodes.
+- component: passes
+  text: Each pass rewrites the IR; value numbering merges repeated expressions and code motion hoists loop invariants.
+- component: backend
+  text: Instruction selection maps IR to machine instructions on virtual registers.
+- component: backend
+  text: '**Linear scan** assigns physical registers, spills the rest and emits assembly.'
+interface:
+  lang: text
+  code: |-
+    fn sum(xs: [i64], n: i64) -> i64 {      // source
+        let s = 0; for i in 0..n { s = s + xs[i]; } return s;
+    }
+
+    loop:                                     // SSA
+      %i1 = phi [0, entry], [%i2, loop]
+      %s1 = phi [0, entry], [%s2, loop]
+      %x  = load %xs, %i1
+      %s2 = add %s1, %x
+      %i2 = add %i1, 1
+      br lt %i2, %n, loop, exit
+decisions:
+- choice: SSA form for the middle end
+  instead: Optimising the AST
+  why: One definition per value makes every data-flow pass simpler and faster.
+- choice: Linear-scan register allocation
+  instead: Graph colouring
+  why: Simpler and fast to compile, at a small cost in code quality that the report measures.
+- choice: Differential testing against an IR interpreter
+  instead: Comparing against hand-written expected output
+  why: Miscompilations hide in combinations of passes that nobody writes tests for.
+watchOut: Benchmark programs must print or return their results. Otherwise dead-code elimination deletes the work, and your
+  compiler looks infinitely fast.

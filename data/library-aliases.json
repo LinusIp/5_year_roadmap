@@ -1,5 +1,5 @@
 {
-  "about": "Ids the Atlas Library file (atlas-resources.jsonl) gives rows the Library holds under an older id: the import merged them by URL, by title on the same shelf or as a checked pair (scripts/lib/resource-import.ts). A data file written against the file's ids (data/portfolio/) resolves through this map; the Library's own ids never change. Generated from the 7,679-row import's merges (pull request #53).",
+  "about": "Ids the Atlas Library file (atlas-resources.jsonl) gives rows the Library holds under an older id: the import merged them by URL, by title on the same shelf or as a checked pair (scripts/lib/resource-import.ts). A data file written against the file's ids (data/portfolio/) resolves through this map; the Library's own ids never change. Generated from the 7,679-row import's merges (pull request #53). Three more from the SWE catalogue (library v29 and v30): two curated duplicates removed and the PMPP 4th edition replaced by the 5th.",
   "aliases": {
     "article-annotated-diffusion": "annotated-diffusion",
     "article-box2d-publications": "catto-box2d-publications",
@@ -45,6 +45,7 @@
     "book-modern-robotics-lynch-park": "modern-robotics",
     "book-nielsen-chuang-qcqi": "nielsen-chuang",
     "book-physics-based-deep-learning": "pbdl-book",
+    "book-pmpp-4e": "pmpp-book",
     "book-ray-tracing-in-one-weekend": "rtiow",
     "book-real-time-collision-detection": "ericson-rtcd",
     "book-rust-book": "rust-book",
@@ -58,6 +59,7 @@
     "boyd-vmls-applied-linear-algebra": "vmls-book",
     "cem-yuksel-interactive-graphics": "utah-cs6610",
     "cem-yuksel-intro-graphics": "utah-cs4600",
+    "cmu-10-714": "cmu-10-414",
     "cmu-15418-parallel": "cmu-15-418",
     "cmu-dlsys": "cmu-10-414",
     "course-3b1b-essence-calculus": "3b1b-calculus",
@@ -132,6 +134,7 @@
     "mit-801sc-classical-mechanics": "mit-8-01",
     "mit-804-quantum-physics-i": "mit-8-04",
     "ms-azure-rest-api-guidelines": "repo-microsoft-api-guidelines",
+    "nvidia-dli-cuda": "cert-dli-cuda-cpp",
     "ocw-mit-2-001-mechanics-materials-i": "mit-2-001",
     "ocw-mit-2-003sc-engineering-dynamics": "mit-2-003",
     "ocw-mit-2-007-design-manufacturing-i": "mit-2-007",

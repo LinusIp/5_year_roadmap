@@ -1,0 +1,99 @@
+overview: A TCP/IP stack that runs as an ordinary program and exchanges raw IP packets with the kernel through a TUN device.
+  Each connection runs the TCP state machine with send and receive buffers, retransmission timers and a pluggable congestion-control
+  algorithm. Every packet is written to a pcap file, and the stack is tested against Linux's own TCP over emulated bad links.
+learn:
+- name: TCP's specification
+  ref: docs-rfc9293-tcp
+- name: A guided build
+  ref: article-saminiir-tcpip-stack-1
+- name: Congestion control
+  ref: rfc-5681-tcp-congestion-control
+- name: CUBIC
+  ref: rfc-9438-cubic
+- name: TCP in depth
+  ref: book-tcpip-illustrated-vol1
+stats:
+- value: 1 GB
+  label: transferred intact over a lossy link
+- value: '2'
+  label: congestion-control algorithms
+components:
+- id: tun
+  name: TUN device
+  role: Exchanges raw IPv4 packets with the kernel.
+  tech: Linux TUN
+  talksTo:
+  - ip
+  kind: core
+- id: ip
+  name: IP layer
+  role: Checks headers and checksums, answers pings and routes segments.
+  tech: Rust
+  talksTo:
+  - tcb
+  kind: core
+- id: tcb
+  name: Connection table
+  role: One state machine per connection with send and receive buffers.
+  tech: Rust · RFC 9293
+  talksTo:
+  - cc
+  kind: core
+- id: cc
+  name: Congestion control
+  role: Decides how much data may be in flight.
+  tech: NewReno · CUBIC
+  talksTo: []
+  kind: core
+- id: timers
+  name: Timers
+  role: Drive retransmission, delayed ACKs and TIME_WAIT.
+  tech: Rust
+  talksTo:
+  - tcb
+  kind: core
+- id: pcap
+  name: Packet capture
+  role: Writes every packet for Wireshark.
+  tech: pcap writer
+  talksTo: []
+  kind: offline
+- id: netem
+  name: Link emulation
+  role: Adds delay, loss and reordering between the stacks.
+  tech: tc netem · iperf3
+  talksTo:
+  - tun
+  kind: offline
+flow:
+- component: tun
+  text: A segment from the Linux peer arrives as a raw IP packet.
+- component: ip
+  text: The IP layer checks the header and passes the TCP segment on by its **four-tuple**.
+- component: tcb
+  text: The connection accepts in-window bytes, reorders them and sends an **ACK** with its receive window.
+- component: cc
+  text: Each ACK grows the congestion window; three **duplicate ACKs** trigger fast retransmit and a cut.
+- component: timers
+  text: If no ACK arrives within the **RTO**, the timer retransmits the oldest segment and doubles the timeout.
+interface:
+  lang: rust
+  code: |-
+    pub trait CongestionControl {
+        fn on_ack(&mut self, acked: u32, rtt: Duration, now: Instant);
+        fn on_dup_ack_threshold(&mut self, now: Instant);   // fast retransmit
+        fn on_timeout(&mut self, now: Instant);
+        fn cwnd(&self) -> u32;                              // bytes allowed in flight
+    }
+decisions:
+- choice: User space on a TUN device
+  instead: A kernel module
+  why: Crashes are ordinary bugs, and the stack is debuggable with normal tools.
+- choice: Testing against Linux TCP
+  instead: Testing two copies of your own stack
+  why: Two copies of the same bug agree with each other.
+- choice: A congestion-control trait
+  instead: One built-in algorithm
+  why: NewReno and CUBIC can be compared on the same code and links.
+watchOut: Sequence numbers wrap around at 2^32. Compare them with wrapping arithmetic everywhere, or long transfers will
+  fail at a seemingly random point.

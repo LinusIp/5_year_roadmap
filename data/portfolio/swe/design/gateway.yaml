@@ -1,0 +1,102 @@
+overview: A reverse proxy that protects its backends and its clients from each other. Each request is routed, rate-limited,
+  checked against a circuit breaker and a concurrency limit, and sent to the healthiest backend with a deadline. Failed
+  idempotent requests are retried only within a budget, so a struggling backend gets less traffic, not more.
+learn:
+- name: Tail latency
+  ref: paper-tail-at-scale
+- name: Overload and load shedding
+  ref: article-sre-handling-overload
+- name: Cascading failures
+  ref: article-sre-cascading-failures
+- name: Circuit breakers
+  ref: article-shopify-circuit-breaker
+- name: Measuring latency honestly
+  ref: talk-gil-tene-how-not-to-measure-latency
+stats:
+- value: p99.9
+  label: the latency percentile the report tracks
+- value: 10%
+  label: the most extra load retries may add
+components:
+- id: listener
+  name: Listener
+  role: Accepts connections on every worker thread and matches routes.
+  tech: Tokio · hyper
+  talksTo:
+  - guard
+  kind: core
+- id: guard
+  name: Admission control
+  role: Applies rate limits, the circuit breaker and the adaptive concurrency limit.
+  tech: tower layers
+  talksTo:
+  - balancer
+  kind: core
+- id: balancer
+  name: Balancer
+  role: Picks a healthy backend by power of two choices or least outstanding requests.
+  tech: Rust
+  talksTo:
+  - pool
+  kind: core
+- id: pool
+  name: Connection pool
+  role: Reuses backend connections and enforces deadlines and the retry budget.
+  tech: hyper client
+  talksTo: []
+  kind: core
+- id: health
+  name: Health checker
+  role: Probes backends and ejects outliers.
+  tech: Tokio tasks
+  talksTo:
+  - balancer
+  kind: core
+- id: metrics
+  name: Metrics
+  role: Exports latency histograms and counters.
+  tech: HdrHistogram · Prometheus
+  talksTo: []
+  kind: offline
+- id: chaos
+  name: Chaos bench
+  role: Drives open-loop load and slows, fails or kills backends.
+  tech: wrk2 or k6 · Docker Compose
+  talksTo:
+  - listener
+  kind: offline
+flow:
+- component: listener
+  text: A request arrives and is matched to a **route** with a deadline.
+- component: guard
+  text: It must pass the client's token bucket, the backend's **circuit breaker** and the concurrency limit, or it gets
+    503 at once.
+- component: health
+  text: The health checker has already **ejected** backends that are failing or slow.
+- component: balancer
+  text: The balancer samples two healthy backends and picks the one with fewer outstanding requests.
+- component: pool
+  text: The request goes out on a pooled connection; an idempotent failure is retried only if the **retry budget** allows.
+interface:
+  lang: rust
+  code: |-
+    pub struct RouteConfig {
+        pub prefix: String,
+        pub backends: Vec<SocketAddr>,
+        pub policy: Balance,          // RoundRobin | LeastOutstanding | PowerOfTwo
+        pub timeout: Duration,        // the deadline passed downstream
+        pub retry_budget: f32,        // extra requests as a fraction of normal, e.g. 0.1
+        pub rate_limit: Option<TokenBucket>,
+    }
+decisions:
+- choice: Open-loop load generation
+  instead: A closed-loop benchmark tool
+  why: A closed loop waits for slow responses and so never sends the requests that would have queued.
+- choice: A retry budget
+  instead: A fixed number of retries per request
+  why: Fixed retries triple load on a backend that is already failing.
+- choice: Adaptive concurrency limits
+  instead: Static connection limits
+  why: The right limit changes with backend speed; a fixed one is either too low or too late.
+watchOut: Measure with an open-loop load generator and HdrHistogram. A closed-loop tool slows down with the server and reports
+  a tail far shorter than users would see.

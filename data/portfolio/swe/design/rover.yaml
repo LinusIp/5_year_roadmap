@@ -1,0 +1,94 @@
+overview: A robot program that explores a building it has never seen and drives to an object you name. The robot builds
+  a map from its laser scanner as it moves (SLAM), the navigation stack plans paths through that map, and a vision node
+  spots objects in the camera and pins them to the map. A behaviour tree decides where to look next and when the search
+  is over.
+learn:
+- name: ROS 2 basics
+  ref: ros2-tutorials
+- name: The Nav2 navigation stack
+  ref: docs-nav2
+- name: Online SLAM
+  ref: repo-slam-toolbox
+- name: Probabilistic localisation
+  ref: book-probabilistic-robotics
+- name: Robot kinematics
+  ref: modern-robotics
+stats:
+- value: '50'
+  label: randomised runs behind every success rate
+- value: '2'
+  label: named objects found in an unseen world for the demo
+components:
+- id: sim
+  name: Gazebo
+  role: Simulates the robot, its lidar and camera, and the world.
+  tech: Gazebo
+  talksTo: []
+  kind: external
+- id: slam
+  name: SLAM
+  role: Builds the map and the robot's pose from scans and odometry.
+  tech: slam_toolbox
+  talksTo: []
+  kind: core
+- id: nav
+  name: Navigation
+  role: Plans and follows paths to goals while avoiding obstacles.
+  tech: Nav2
+  talksTo:
+  - slam
+  kind: core
+- id: percept
+  name: Perception node
+  role: Runs the detector on camera frames and places objects on the map.
+  tech: ONNX Runtime · C++ node
+  talksTo:
+  - slam
+  kind: core
+- id: bt
+  name: Search behaviour
+  role: Picks frontiers to explore and sends the final goal.
+  tech: behaviour tree
+  talksTo:
+  - nav
+  - percept
+  kind: core
+- id: score
+  name: Scoring rig
+  role: Randomises worlds and objects and logs 50 runs.
+  tech: Python launch scripts
+  talksTo:
+  - sim
+  kind: offline
+flow:
+- component: bt
+  text: The behaviour tree gets a target such as `red toolbox` and starts **exploring**.
+- component: slam
+  text: Lidar scans and odometry update the **map** and the robot's pose.
+- component: nav
+  text: Nav2 drives to the next **frontier** between known and unknown space.
+- component: percept
+  text: The detector finds the object in a camera frame, and its place on the map comes from the **lidar** range along that
+    bearing.
+- component: bt
+  text: Once the object is seen with enough confidence, the tree sends a final goal next to it and **reports** success.
+interface:
+  lang: text
+  code: |-
+    # DetectedObject.msg
+    std_msgs/Header header        # map frame, time of the camera frame
+    string label
+    float32 confidence
+    geometry_msgs/Point position  # on the map, from the lidar range along the bearing
+decisions:
+- choice: Nav2 and slam_toolbox
+  instead: Writing your own planner and SLAM
+  why: The goal is a working system, and the standard stack is what robotics teams use.
+- choice: A behaviour tree for the search
+  instead: A hand-written state machine
+  why: Trees compose and debug better as behaviours grow, and Nav2 already uses them.
+- choice: Scoring over 50 randomised worlds
+  instead: Showing one good run
+  why: One run hides how often the robot gets lost.
+watchOut: 'Most early failures are transform errors, not algorithms: a camera frame rotated or offset from the base puts
+  every detection in the wrong place. Check each transform with a known object before tuning anything else.'

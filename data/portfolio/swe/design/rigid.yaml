@@ -1,0 +1,98 @@
+overview: A program that moves solid objects the way physics says they should. Every step it finds which shapes might touch
+  (broad phase), works out exactly where they touch (narrow phase), and solves for the impulses that stop them passing through
+  each other, then moves everything forward in time. Keeping last step's contacts and impulses, called warm starting, is
+  what lets a tall stack of boxes stand still.
+learn:
+- name: Sequential impulses
+  ref: slides-catto-sequential-impulses-gdc2006
+- name: GJK distance
+  ref: slides-catto-gjk-gdc2010
+- name: Collision detection
+  ref: ericson-rtcd
+- name: A minimal engine to read
+  ref: box2d-lite
+- name: A production engine's design
+  ref: docs-jolt-architecture
+stats:
+- value: '20'
+  label: layers in the stacking test pyramid
+- value: 10,000
+  label: steps of bitwise-identical replay
+components:
+- id: world
+  name: World
+  role: Owns the bodies and runs each step at a fixed time step.
+  tech: C++20
+  talksTo:
+  - broad
+  - narrow
+  - solver
+  kind: core
+- id: broad
+  name: Broad phase
+  role: Keeps a dynamic AABB tree and reports pairs whose boxes overlap.
+  tech: dynamic AABB tree
+  talksTo: []
+  kind: core
+- id: narrow
+  name: Narrow phase
+  role: Runs GJK and EPA on each pair and updates its persistent contact manifold.
+  tech: GJK · EPA
+  talksTo: []
+  kind: core
+- id: solver
+  name: Solver
+  role: Warm-starts and iterates contact and joint impulses per island, then integrates.
+  tech: sequential impulses
+  talksTo: []
+  kind: core
+- id: viewer
+  name: Viewer
+  role: Draws the scene and debug shapes and records replays.
+  tech: raylib or OpenGL
+  talksTo:
+  - world
+  kind: offline
+- id: bench
+  name: Benchmarks
+  role: Runs the scene suite here and in Jolt and compares stability and speed.
+  tech: Tracy · Jolt Physics
+  talksTo:
+  - world
+  kind: offline
+flow:
+- component: world
+  text: A step starts from every body's position and velocity at a fixed `dt` of 1/60 s.
+- component: broad
+  text: The AABB tree is refitted and returns **overlapping pairs**, sorted so results never depend on memory order.
+- component: narrow
+  text: GJK and EPA give each touching pair its contact points, and points that match last frame keep their **feature ids**.
+- component: solver
+  text: Each contact starts from last frame's impulse (**warm starting**), then a few velocity iterations remove the approaching
+    speed.
+- component: world
+  text: Velocities integrate into new positions, and bodies at rest long enough **sleep**.
+interface:
+  lang: cpp
+  code: |-
+    struct ContactPoint {
+        Vec3 position;          // world space
+        float penetration;      // > 0 when overlapping
+        uint32_t featureId;     // matches the same point across frames, for warm starting
+        float normalImpulse;    // kept between steps
+        float tangentImpulse[2];
+    };
+
+    void World::step(float dt, int velocityIterations = 8);
+decisions:
+- choice: Persistent contact manifolds with feature ids
+  instead: Recomputing contacts from scratch every step
+  why: Warm starting needs last frame's impulses on the same points, or stacks jitter.
+- choice: A fixed time step
+  instead: A variable step taken from the frame time
+  why: A fixed step keeps the solver stable and makes replay deterministic.
+- choice: Jolt as the baseline
+  instead: Comparing only with your own earlier versions
+  why: A production engine shows how far from the state of the art you really are.
+watchOut: 'Determinism breaks silently: unordered maps, parallel loops and compiler flags that fuse floating-point operations
+  all change results. Sort pairs, solve in a fixed order, and check replay checksums in CI.'

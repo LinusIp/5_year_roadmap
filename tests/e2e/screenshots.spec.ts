@@ -248,7 +248,7 @@ for (const theme of ['light', 'dark'] as const) {
     await page.setViewportSize({ width: 390, height: 844 });
     await importDemo(page, theme);
     await open(page, './#/portfolio');
-    await expect(page.locator('[data-portfolio-card]')).toHaveCount(9);
+    await expect(page.locator('[data-portfolio-card]')).toHaveCount(10);
     await expect(page).toHaveScreenshot('portfolio-' + theme + '.png', { animations: 'disabled', maxDiffPixelRatio: 0.002 });
     await open(page, './#/portfolio/nanoserve');
     await expect(page.getByRole('checkbox', { name: '1. Correct forward pass' })).toBeChecked();
@@ -257,11 +257,27 @@ for (const theme of ['light', 'dark'] as const) {
     await expect(page.getByRole('img', { name: /^Diagram of nanoserve/ })).toBeVisible();
     await expect(page).toHaveScreenshot('portfolio-doc-' + theme + '.png', { animations: 'disabled', maxDiffPixelRatio: 0.002 });
     await open(page, './#/plan');
-    const row = page.getByRole('link', { name: /^Portfolio 9 projects/ });
+    const row = page.getByRole('link', { name: /^Portfolio · NVIDIA 2027 10 projects/ });
     await row.scrollIntoViewIfNeeded();
     await page.evaluate(() => window.scrollBy(0, 120));
     await expect(row).toBeInViewport();
     await expect(page).toHaveScreenshot('plan-portfolio-row-' + theme + '.png', { animations: 'disabled', maxDiffPixelRatio: 0.002 });
+  });
+
+  test('the SWE 2027–28 set on a phone (ATLAS-SWE): the switcher, the list grouped by area, and a project on Overview and Tech doc, match the committed screenshots, ' + theme + ' theme', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await importDemo(page, theme);
+    await open(page, './#/portfolio/swe');
+    await expect(page.locator('[data-portfolio-card]')).toHaveCount(40);
+    await expect(page).toHaveScreenshot('portfolio-swe-' + theme + '.png', { animations: 'disabled', maxDiffPixelRatio: 0.002 });
+    await page.locator('[data-portfolio-spec="backend"]').scrollIntoViewIfNeeded();
+    await expect(page).toHaveScreenshot('portfolio-swe-areas-' + theme + '.png', { animations: 'disabled', maxDiffPixelRatio: 0.002 });
+    await open(page, './#/portfolio/matchbook');
+    await expect(page.locator('[data-project-area]')).toBeVisible();
+    await expect(page).toHaveScreenshot('portfolio-swe-project-' + theme + '.png', { animations: 'disabled', maxDiffPixelRatio: 0.002 });
+    await open(page, './#/portfolio/matchbook?tab=doc');
+    await expect(page.getByRole('img', { name: /^Diagram of / })).toBeVisible();
+    await expect(page).toHaveScreenshot('portfolio-swe-doc-' + theme + '.png', { animations: 'disabled', maxDiffPixelRatio: 0.002 });
   });
 }
 

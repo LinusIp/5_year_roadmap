@@ -2935,6 +2935,34 @@ broken. Every URL is the file's; none was changed.
 Tests: `tests/unit/quality-pass.test.ts` (the new rows, Seeing Theory merged, the moved and retyped rows, the
 Missing Semester as it was; the resource count's ceiling). Screenshots redrawn on CI.
 
+## The SWE 2027–28 catalogue, Project 10 and library v29 + v30 (pull request #57)
+
+**Two sets, one chunk, ids unique across both.** The portfolio now holds the NVIDIA set (`data/portfolio/`) and the
+SWE 2027–28 catalogue (`data/portfolio/swe/`). Both load into one chunk as an ordered list, NVIDIA first, each with its
+own intro, focus note, rules, habits, overrun rule, events and roles. Ids (projects, milestones, done-when items, rules,
+events) are unique across the sets, which `loadPortfolios` checks, so the progress table stays keyed by project id and
+`#/portfolio/<id>` needs no set in it; `#/portfolio/swe` is the catalogue's list because no project is called `swe`.
+
+**An elective has no dates, so nothing derives one.** A catalogue project off the path has `schedule: []`: its status
+defaults to later, it never overruns, its window reads "Elective", the timeline draws only projects with windows, and
+Plan's row names the path's building or next project, an elective only while the user builds it. The SWE list's
+header counts the path's milestones ("0 of 55 path milestones"), as asked, with the catalogue's size on a quieter line.
+
+**What the switcher says is the file's.** Its labels are each file's `title`; the badge is "Core for 2027" in a file
+without `specs` and "On the path" in a catalogue; the countdown is to the application date in the NVIDIA set and to
+the next review in the catalogue (its two events are reviews, not deadlines). The Claude link and the Roles tile hide
+when the file has none.
+
+**Progress on a removed row moves to its replacement, once per device.** Earlier imports kept progress on removed
+rows under the old id. This prompt names a target for each of its three removed rows and asks for the progress to
+move, so `moveRetiredIds` runs at start-up: a status, notes, units or edit under an old id moves to the target unless
+the target has its own (then the old one stays, as on any removed row), and logged time is re-pointed. It runs every
+start (three lookups and a scan of the day logs) rather than once, so a state that arrives later through Sync moves
+too. The synced data holds nothing under the three ids, so for this user nothing moved.
+
+**The PMPP row keeps its curated fields.** The file's 5th-edition row updates `pmpp-book`'s title, provider, summary,
+quality and priority as the prompt lists; its tracks, level, hours and URL (already the 5th edition's) stay.
+
 ## The docked player's check waits for Today to settle (pull request #45)
 
 The CI run on main after pull request #44 failed one e2e test, twice in a row: the Focus session that keeps playing,

@@ -176,36 +176,52 @@ queue), ISO dates, a fit of strong, medium or stretch.
 
 ## Portfolio
 
-The nine flagship projects for the 2027–28 internship applications (nanoserve, Kernel lab, minitrain, kvroute,
-forge, raftkv, splat, drive-perf and the world-model research capstone) live in a section of their own and never mix
-with the plan's projects, the Internships screen's or the Library's project shelves. The data is `data/portfolio/`:
-`projects.json` (the projects, their schedule windows, milestones, done-when checks, read-first list, roles, and
-the six things every project ships), a tech doc per project in `docs/<id>.md` (the plan's template) and a full
-design in `design/<id>.yaml`. It loads as its own chunk; the plan's doc and design loaders never read it. The file is
-written against the Atlas Library file's ids, and `data/library-aliases.json` maps the 233 of them the Library holds
-under older ids. `npm run validate:data` checks it all: unique ids, 3–6 milestones adding up to `estHours`, months in
-order, https URLs, every library id resolving, a doc of 300–700 words whose milestones match the file title for
-title and hour for hour, a design that passes the full weight's checks, and ids apart from every other project's.
+Two sets of portfolio projects live in a section of their own, behind a switcher at the top of `#/portfolio`, and
+never mix with the plan's projects, the Internships screen's or the Library's project shelves:
 
-- **Plan › Next** has a **Portfolio** row: "9 projects · building nanoserve" (or the next one). **Library › Browse
-  all** has a Portfolio tile beside Projects, and a search lists matching projects in a **Portfolio** group.
-- **`#/portfolio`**: the milestones done and the projects building; the focus note and the days to the application
-  date; a timeline from the first window to the last, a row per project (a tap on a bar says what the window is
-  for; a line marks today, a diamond the application date); a card per project with its number, title, what it
-  proves, stack, window, status (a tap moves it on: later, next, building, done), progress by milestone hours and
-  **Core for 2027** on Projects 1, 2 and 5. A project past its last window by more than half of it shows the
-  overrun rule.
-- **`#/portfolio/<id>`**: **Log time** and **Start timer**, and three sections. **Overview**: the summary, why it
-  stands out, the stack and window, the hardware note, the roles (the posting linked where there is one), the
-  milestones and done-when checks (all ticked offers **Mark done**), Read first as Library rows that open their
-  sheet, and "Also in Atlas" links. **Tech doc**: the doc and its diagram, the milestone checkboxes the same ticks as
-  Overview's, and the full doc in Claude. **Ship**: the six things to ship, the habits, the GitHub repository and
-  notes.
+- **NVIDIA 2027** (`data/portfolio/`): the ten flagship projects for the 2027–28 internship applications (nanoserve,
+  Kernel lab, minitrain, kvroute, forge, raftkv, splat, drive-perf, the world-model research capstone and g1-gpu,
+  humanoid locomotion trained on the GPU), 52 milestones.
+- **SWE 2027–28** (`data/portfolio/swe/`): a catalogue of forty projects across twenty areas of software engineering
+  (`specs`, Backend to Developer tools), each with a level (1 Foundation, 2 Core, 3 Advanced), 201 milestones and
+  4,530 h. Eleven of them (`core: true`) form a dated path from December 2026 to December 2028 (55 milestones,
+  1,120 h); the other 29 are electives with no schedule.
+
+Each set is a `projects.json` (the projects, their schedule windows, milestones, done-when checks, read-first list,
+roles, and the six things every project ships), a tech doc per project in `docs/<id>.md` (the plan's template) and a
+full design in `design/<id>.yaml`. Both load as one chunk of their own, NVIDIA first; the plan's doc and design loaders
+never read them. The files are written against the Atlas Library file's ids, and `data/library-aliases.json` maps the
+236 of them the Library holds under older ids. `npm run validate:data` checks each set: unique ids, 3–6 milestones
+adding up to `estHours`, months in order, https URLs, every library id resolving, a doc of 300–700 words whose
+milestones match the file title for title and hour for hour, a design that passes the full weight's checks, in a
+catalogue a known area and a level on every project; and across both sets, ids unique between them and apart from
+every other project's. It prints a line per set.
+
+- **Plan › Next** has a row per set: "Portfolio · NVIDIA 2027 · 10 projects · building nanoserve" (or the next one),
+  "Portfolio · SWE 2027–28 · 40 projects · next: bookit" (the path's; an elective shows only while it is building).
+  **Library › Browse all** has a Portfolio tile beside Projects with both counts, and a search lists matching
+  projects of both sets in a **Portfolio** group, each labelled with its set and, in the catalogue, its area.
+- **`#/portfolio`** (NVIDIA) and **`#/portfolio/swe`**: the milestones done and the projects building (the SWE list
+  counts its path, and adds a line with the catalogue's projects and hours); the focus note and the days to the
+  application date (the SWE set: to its next review); a timeline from the first window to the last, a row per dated
+  project (a tap on a bar says what the window is for; a line marks today, a diamond each event); a card per project
+  with its number, title, what it proves, stack, window, status (a tap moves it on: later, next, building, done),
+  progress by milestone hours and **Core for 2027** on Projects 1, 2 and 5. The SWE list has **Path · All** and a
+  chip per level, and groups its cards by area, in the file's order; each card shows its level ("L2 · Core") and
+  **On the path** with its window, or **Elective**. A project past its last window by more than half of it shows the
+  overrun rule; an elective never does.
+- **`#/portfolio/<id>`**, for a project of either set: **Log time** and **Start timer**, the area and level under the
+  title in the catalogue, and three sections. **Overview**: the summary, why it stands out, the stack and window, the
+  hardware note, the roles (the posting linked where there is one; no tile when there are none), the milestones and
+  done-when checks (all ticked offers **Mark done**), Read first as Library rows that open their sheet, and "Also in
+  Atlas" links. **Tech doc**: the doc and its diagram, the milestone checkboxes the same ticks as Overview's, and the
+  full doc in Claude where the file names one (the SWE set's live only in Atlas). **Ship**: the set's six things to
+  ship, its habits, the GitHub repository and notes. The back link returns to the project's set.
 - Time logged to a portfolio project counts toward the day's hours and the streak like any study time, shows as
   "Portfolio · <code>" in the day's log and under **Portfolio time** in Stats, and never moves a lane's pace,
   balance or forecast.
-- Progress is the `portfolio` table, by the file's ids: in every backup, and synced as `portfolio/<id>.json`; the
-  file is never written.
+- Progress is the `portfolio` table, by project id (unique across both sets): in every backup, and synced as
+  `portfolio/<id>.json`; the files are never written.
 
 ## Illustrations
 

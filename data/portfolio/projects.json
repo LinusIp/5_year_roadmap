@@ -1,12 +1,13 @@
 {
   "version": 1,
-  "updated": "2026-11-06",
+  "updated": "2026-12-01",
+  "title": "NVIDIA 2027",
   "source_doc": {
     "title": "Portfolio Projects 2027",
     "url": "https://claude.ai/artifact/7t6dnEC5uk6GgxQY2NgVqQ",
     "note": "Private to the owner's claude.ai account. The doc is the source of truth; this file is a structured copy of its Overview tab."
   },
-  "intro": "Nine projects, built in order, that add up to the profile NVIDIA's AI Computing, GPU Computing, Autonomous Driving and AI Agent roles hire for: you can make a model run fast on a GPU, scale it, serve it, wrap it in a reliable agent, and prove it with numbers.",
+  "intro": "Ten projects, built in order, that add up to the profile NVIDIA's AI Computing, GPU Computing, Autonomous Driving, AI Agent and robotics roles hire for: you can make a model run fast on a GPU, scale it, serve it, wrap it in a reliable agent, train a robot with it, and prove it with numbers.",
   "focus_note": "Projects 1, 2 and 5 matter most for the AI Computing, Kernel Libraries and AI Agent internships. If time runs short, finish those three to a high standard before starting the others.",
   "rules": [
     {
@@ -111,6 +112,24 @@
       ],
       "url": null,
       "note": "2027 intern posting seen on jobs.nvidia.com; the doc maps these three postings to Projects 2, 3 and 8 together."
+    },
+    {
+      "req": "JR2027630",
+      "title": "Software Engineer Intern, Robotics – 2027",
+      "url": null,
+      "projects": [
+        10
+      ],
+      "note": "Shanghai; seen on jobs.nvidia.com in October 2026. Later cycles post similar robotics roles."
+    },
+    {
+      "req": "JR2026758",
+      "title": "Robotics Software Intern, Humanoid Robotics – 2027",
+      "url": null,
+      "projects": [
+        10
+      ],
+      "note": "Shanghai; seen on jobs.nvidia.com in October 2026. Later cycles post similar humanoid roles."
     }
   ],
   "projects": [
@@ -358,9 +377,9 @@
           "library_id": "siboehm-cuda-matmul"
         },
         {
-          "title": "Programming Massively Parallel Processors",
-          "url": "https://shop.elsevier.com/books/programming-massively-parallel-processors/hwu/978-0-323-91231-0",
-          "library_id": "book-pmpp-4e"
+          "title": "Programming Massively Parallel Processors (5th ed.)",
+          "url": "https://shop.elsevier.com/books/programming-massively-parallel-processors/hwu/978-0-443-43900-1",
+          "library_id": "pmpp-book"
         },
         {
           "title": "CuTe docs",
@@ -1351,6 +1370,146 @@
       ],
       "roles": [
         "JR2024002"
+      ]
+    },
+    {
+      "id": "g1-gpu",
+      "number": 10,
+      "code": "g1-gpu",
+      "title": "g1-gpu: humanoid locomotion trained on the GPU",
+      "table_title": "G1 locomotion on the GPU",
+      "summary": "Train a Unitree G1 walking policy with thousands of simulated robots in parallel on one GPU, show that it transfers to CPU MuJoCo and Isaac Lab, and run it through TensorRT at the control rate, with the speed-up over CPU simulation measured.",
+      "proves": "You can do robot learning the way NVIDIA's robotics teams do: massively parallel GPU simulation, domain randomisation, sim-to-sim transfer, and a policy deployed with TensorRT at the control rate.",
+      "why": "It moves your G1 walking task from CPU MuJoCo onto the GPU simulation stack NVIDIA's Isaac and humanoid-robotics teams use. Wall-clock time to a walking policy, steps per second and the sim-to-sim gap are the numbers those teams discuss, and TensorRT deployment ties it to the inference work in the rest of the set.",
+      "stack": [
+        "Python",
+        "MuJoCo Playground (MJX) or mjlab (MuJoCo Warp)",
+        "Isaac Lab",
+        "RSL-RL (PPO)",
+        "unitree_mujoco",
+        "PyTorch",
+        "ONNX",
+        "TensorRT",
+        "Jetson Orin, if available"
+      ],
+      "weeks": 4,
+      "estHours": 224,
+      "core": false,
+      "track": "robotics",
+      "areas": [
+        "Robotics",
+        "Reinforcement learning",
+        "GPU"
+      ],
+      "schedule": [
+        {
+          "from": "2028-10",
+          "to": "2028-12",
+          "what": "After the research capstone, aimed at NVIDIA's robotics and humanoid teams"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "g1-gpu-m1",
+          "title": "GPU environment",
+          "detail": "The G1 walking task in MuJoCo Playground or mjlab with 4,096 parallel robots, rewards for velocity tracking, posture and smoothness, and a throughput benchmark against CPU MuJoCo.",
+          "hours": 48,
+          "stretch": false
+        },
+        {
+          "id": "g1-gpu-m2",
+          "title": "Training",
+          "detail": "PPO with RSL-RL, a curriculum over commanded velocity and terrain, randomised friction, masses and motor strength, and three seeds.",
+          "hours": 56,
+          "stretch": false
+        },
+        {
+          "id": "g1-gpu-m3",
+          "title": "Sim-to-sim",
+          "detail": "The trained policy run in CPU MuJoCo with the unitree_mujoco model and in Isaac Lab, with the gap in tracking error and falls measured.",
+          "hours": 48,
+          "stretch": false
+        },
+        {
+          "id": "g1-gpu-m4",
+          "title": "Deployment",
+          "detail": "Export to ONNX, build a TensorRT engine, and run it in a fixed-rate control loop with p99 latency measured on a Jetson Orin or the DGX Spark.",
+          "hours": 40,
+          "stretch": false
+        },
+        {
+          "id": "g1-gpu-m5",
+          "title": "Stretch: real G1",
+          "detail": "Only with your university lab's permission and safety rules: run the policy on a real G1 on a gantry first, with an emergency stop.",
+          "hours": 32,
+          "stretch": true
+        }
+      ],
+      "done_when": [
+        {
+          "id": "g1-gpu-d1",
+          "text": "Environment steps per second for 1, 64, 1,024 and 4,096 parallel robots on the GPU are reported next to CPU MuJoCo on the same machine."
+        },
+        {
+          "id": "g1-gpu-d2",
+          "text": "The policy walks at commanded velocities in CPU MuJoCo and in Isaac Lab, with velocity-tracking error and falls per minute reported for each."
+        },
+        {
+          "id": "g1-gpu-d3",
+          "text": "The TensorRT policy runs at the control rate, with its p99 inference latency measured."
+        }
+      ],
+      "hardware_note": "One NVIDIA GPU runs 4,096 robots. The DGX Spark works if your chosen stack ships aarch64 builds, so check that first. A Jetson Orin is the realistic robot computer for the deployment numbers, and the real-robot stretch needs the lab's G1 and its safety rules.",
+      "read_first": [
+        {
+          "title": "Learning to Walk in Minutes",
+          "url": "https://arxiv.org/abs/2109.11978",
+          "library_id": "paper-learning-to-walk-in-minutes"
+        },
+        {
+          "title": "MuJoCo Playground",
+          "url": "https://arxiv.org/abs/2502.08844",
+          "library_id": "paper-mujoco-playground"
+        },
+        {
+          "title": "MuJoCo Warp",
+          "url": "https://mujoco.readthedocs.io/en/3.4.0/mjwarp/index.html",
+          "library_id": "docs-mjwarp"
+        },
+        {
+          "title": "Isaac Lab",
+          "url": "https://arxiv.org/abs/2511.04831",
+          "library_id": "paper-isaac-lab"
+        },
+        {
+          "title": "RSL-RL",
+          "url": "https://github.com/leggedrobotics/rsl_rl",
+          "library_id": "repo-rsl-rl"
+        },
+        {
+          "title": "unitree_mujoco",
+          "url": "https://github.com/unitreerobotics/unitree_mujoco",
+          "library_id": "practice-unitree-mujoco"
+        },
+        {
+          "title": "Domain randomisation",
+          "url": "https://arxiv.org/abs/1703.06907",
+          "library_id": "paper-tobin-domain-randomization"
+        },
+        {
+          "title": "TensorRT docs",
+          "url": "https://docs.nvidia.com/deeplearning/tensorrt/latest/index.html",
+          "library_id": "docs-tensorrt"
+        }
+      ],
+      "tech_doc": {
+        "url": "https://claude.ai/artifact/7t6dnEC5uk6GgxQY2NgVqQ",
+        "tab": "Tech docs › 10 · g1-gpu"
+      },
+      "related": [],
+      "roles": [
+        "JR2027630",
+        "JR2026758"
       ]
     }
   ]

@@ -1,0 +1,103 @@
+overview: A question-answering service that looks up passages before it answers. Two retrievers, keyword search (BM25) and
+  embedding search, each return candidates; reciprocal rank fusion merges them and a cross-encoder reorders the best ones.
+  The model answers only from those passages, cites their ids or refuses, and an eval suite scores every change.
+learn:
+- name: Retrieval-augmented generation
+  ref: paper-rag
+- name: BM25 keyword search
+  ref: paper-bm25-and-beyond
+- name: Rank fusion
+  ref: paper-reciprocal-rank-fusion
+- name: LLM-as-a-judge
+  ref: paper-mt-bench-llm-judge
+- name: Evals in practice
+  ref: article-hamel-evals-faq
+stats:
+- value: '150'
+  label: questions in the eval set, 30 of them unanswerable
+- value: 85%
+  label: judge agreement with your hand grades, at least
+components:
+- id: ingest
+  name: Ingestion
+  role: Splits documents into chunks and writes them to both indexes.
+  tech: Python
+  talksTo:
+  - bm25
+  - vectors
+  kind: offline
+- id: api
+  name: QA API
+  role: Takes a question and returns an answer with citations, or a refusal.
+  tech: FastAPI
+  talksTo:
+  - bm25
+  - vectors
+  - rerank
+  - llm
+  kind: core
+- id: bm25
+  name: Keyword index
+  role: Finds passages that share the question's words.
+  tech: BM25
+  talksTo: []
+  kind: core
+- id: vectors
+  name: Vector index
+  role: Finds passages with a similar meaning.
+  tech: Sentence Transformers · Faiss
+  talksTo: []
+  kind: core
+- id: rerank
+  name: Reranker
+  role: Scores each question–passage pair and keeps the best 8.
+  tech: cross-encoder
+  talksTo: []
+  kind: core
+- id: llm
+  name: Generator
+  role: Writes the answer from the passages and cites their ids, or refuses.
+  tech: llama.cpp or a hosted API
+  talksTo: []
+  kind: core
+- id: evals
+  name: Eval runner
+  role: Replays the 150 questions and scores retrieval, correctness and citations.
+  tech: pytest · LLM judge
+  talksTo:
+  - api
+  kind: offline
+flow:
+- component: api
+  text: A question arrives, and the API sends it to both retrievers.
+- component: bm25
+  text: The keyword index returns its top 50 passages by **BM25** score.
+- component: vectors
+  text: The vector index returns its top 50 by embedding similarity, and **reciprocal rank fusion** merges the two lists.
+- component: rerank
+  text: The cross-encoder rescores the merged list and keeps the **top 8**.
+- component: llm
+  text: The generator answers only from those passages, citing ids like `[p12]`, or replies `NOT_FOUND`.
+- component: api
+  text: The API checks that every cited id was retrieved and returns the answer with its **sources**.
+interface:
+  lang: json
+  code: |-
+    {
+      "answer": "A course can be retaken once [p12].",
+      "citations": [{"id": "p12", "doc": "regulations.pdf", "page": 14}],
+      "refused": false,
+      "timings_ms": {"retrieve": 38, "rerank": 61, "generate": 920}
+    }
+decisions:
+- choice: Hybrid retrieval with rank fusion
+  instead: Embedding search only
+  why: Exact terms such as course codes and article numbers are where embeddings miss.
+- choice: A judge calibrated on 60 hand-graded answers
+  instead: Trusting the judge's scores as they come
+  why: An uncalibrated judge can reward fluent wrong answers.
+- choice: Refusing when the passages don't support an answer
+  instead: Always answering
+  why: A confident wrong answer costs more than a refusal.
+watchOut: Questions written after you see what retrieval finds are too easy. Write the eval set from the documents before
+  you build retrieval, and keep 30 questions whose answer is not in the corpus.

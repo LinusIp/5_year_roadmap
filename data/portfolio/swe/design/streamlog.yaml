@@ -1,0 +1,99 @@
+overview: A log service where each partition is replicated by its own Raft group. Producers write batches to the partition
+  leader, which acknowledges once a majority has them, and consumer groups read at their own committed offsets. A fault-injection
+  harness partitions, pauses and kills brokers while a checker confirms that nothing acknowledged is lost.
+learn:
+- name: Log-based messaging
+  ref: docs-kafka-design
+- name: Raft
+  ref: mit-65840-lab-raft
+- name: Testing distributed systems
+  ref: repo-maelstrom
+- name: Consistency anomalies
+  ref: docs-jepsen-consistency-models
+- name: History checking
+  ref: repo-jepsen-elle
+stats:
+- value: '100'
+  label: fault-injection runs with no lost write
+- value: '3'
+  label: replicas per partition
+components:
+- id: producer
+  name: Producer client
+  role: Batches messages and tags them with a producer id and sequence numbers.
+  tech: Go · gRPC
+  talksTo:
+  - leader
+  kind: core
+- id: leader
+  name: Partition leader
+  role: Appends batches, drops duplicates and replicates through Raft.
+  tech: Go · Raft
+  talksTo:
+  - followers
+  - segments
+  kind: core
+- id: followers
+  name: Followers
+  role: Hold replicas and take over when the leader fails.
+  tech: Go · Raft
+  talksTo:
+  - segments
+  kind: core
+- id: segments
+  name: Segment store
+  role: Append-only files with an offset index and retention.
+  tech: files · fsync
+  talksTo: []
+  kind: core
+- id: consumer
+  name: Consumer group
+  role: Reads assigned partitions and commits offsets.
+  tech: Go · coordinator
+  talksTo:
+  - leader
+  kind: core
+- id: nemesis
+  name: Nemesis and checker
+  role: Injects faults and checks the recorded history.
+  tech: Docker Compose · iptables · Elle
+  talksTo:
+  - leader
+  - followers
+  kind: offline
+flow:
+- component: producer
+  text: A producer sends a batch with its **sequence number** to the partition leader.
+- component: leader
+  text: The leader drops it if the sequence was already written, otherwise appends it to its Raft log.
+- component: followers
+  text: Followers append and reply; once a **majority** has the batch it is committed.
+- component: segments
+  text: Committed batches are in the segment files, and the producer gets its offsets.
+- component: consumer
+  text: Consumers fetch from their committed **offset** and commit progress after processing.
+interface:
+  lang: protobuf
+  code: |-
+    service Log {
+      rpc Produce(ProduceRequest) returns (ProduceResponse);  // acked after majority commit
+      rpc Fetch(FetchRequest) returns (stream RecordBatch);
+      rpc CommitOffset(CommitRequest) returns (CommitResponse);
+    }
+    message ProduceRequest {
+      string topic = 1; uint32 partition = 2;
+      uint64 producer_id = 3; uint64 first_sequence = 4;
+      repeated bytes records = 5;
+    }
+decisions:
+- choice: A Raft group per partition
+  instead: One Raft group for the whole cluster
+  why: Partitions fail over and scale independently, and no single leader carries all traffic.
+- choice: Idempotent producers
+  instead: At-least-once delivery with duplicates
+  why: Retries after timeouts are normal; sequence numbers make them safe.
+- choice: A history checker under real faults
+  instead: Unit tests of Raft
+  why: Lost writes appear only under partitions and pauses that unit tests do not create.
+watchOut: A leader that has been partitioned away can still believe it leads. Serve reads and acknowledge writes only after
+  confirming leadership with the current term, or old leaders will return stale data.

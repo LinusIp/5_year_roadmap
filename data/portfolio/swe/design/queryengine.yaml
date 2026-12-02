@@ -1,0 +1,84 @@
+overview: A query engine that turns SQL into a tree of operators passing column batches. A parser and binder build a logical
+  plan, an optimiser rewrites it and orders joins by estimated cost, and a vectorised executor runs it on every core over
+  Parquet files. Results are checked against DuckDB on the standard TPC-H queries.
+learn:
+- name: Query processing basics
+  ref: cmu-15-445
+- name: The iterator model
+  ref: paper-volcano-query-evaluation
+- name: Vectorised execution
+  ref: paper-monetdb-x100
+- name: Join ordering in practice
+  ref: paper-how-good-are-query-optimizers
+- name: Modern analytical engines
+  ref: cmu-15721-advanced-databases
+stats:
+- value: '22'
+  label: TPC-H queries checked against DuckDB
+- value: '2'
+  label: scale factors timed, 1 and 10
+components:
+- id: parser
+  name: Parser and binder
+  role: Turns SQL into a logical plan with names resolved against the catalog.
+  tech: sqlparser-rs
+  talksTo:
+  - catalog
+  kind: core
+- id: catalog
+  name: Catalog
+  role: Knows each table's Parquet files, schema and statistics.
+  tech: Parquet metadata
+  talksTo: []
+  kind: core
+- id: optimizer
+  name: Optimiser
+  role: Rewrites the plan with rules and orders joins by estimated cost.
+  tech: Rust
+  talksTo:
+  - catalog
+  kind: core
+- id: executor
+  name: Vectorised executor
+  role: Runs operators over Arrow batches on every core, spilling when memory runs out.
+  tech: Arrow · Rust
+  talksTo: []
+  kind: core
+- id: slt
+  name: Correctness suite
+  role: Runs sqllogictest and compares TPC-H results with DuckDB.
+  tech: sqllogictest · DuckDB
+  talksTo:
+  - parser
+  kind: offline
+flow:
+- component: parser
+  text: A TPC-H query is parsed and **bound** into a logical plan.
+- component: catalog
+  text: The catalog supplies row counts and distinct values for each table.
+- component: optimizer
+  text: Rules push filters into scans, then joins are **ordered by cost**.
+- component: executor
+  text: Operators pull **record batches** of about 4,000 rows; each expression is one loop over a column.
+- component: executor
+  text: The hash join builds on the smaller side, probes with the larger and spills partitions if memory runs out.
+interface:
+  lang: rust
+  code: |-
+    pub trait PhysicalOperator: Send {
+        fn schema(&self) -> SchemaRef;
+        /// Next batch of up to BATCH_ROWS rows, or None when done.
+        fn next(&mut self, ctx: &ExecContext) -> Result<Option<RecordBatch>>;
+    }
+decisions:
+- choice: Vectorised batches
+  instead: Row-at-a-time iterators
+  why: Per-row virtual calls dominate analytical queries; batches let loops run tight and use SIMD.
+- choice: Arrow as the in-memory format
+  instead: A custom column layout
+  why: It reads Parquet directly and makes results easy to compare with other engines.
+- choice: Cost-based join ordering
+  instead: Joining in the order the query lists tables
+  why: A bad join order can be thousands of times slower on TPC-H.
+watchOut: Most of an optimiser's mistakes come from cardinality estimates, not the search. Print estimated and actual row
+  counts side by side for every operator before you tune anything else.

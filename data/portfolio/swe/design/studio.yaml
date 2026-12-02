@@ -1,0 +1,103 @@
+overview: A web app where you edit a photo by describing the change. An agent turns the request into a short plan of tool
+  calls, shows the plan and its cost, and runs it once you confirm. The tools are your earlier projects running as services,
+  and every edit is stored as an operation, so undo is one step back.
+learn:
+- name: Agent design
+  ref: anthropic-building-effective-agents
+- name: Tool protocols
+  ref: mcp-docs
+- name: Promptable masks
+  ref: paper-sam-2
+- name: Inpainting pipelines
+  ref: docs-hf-diffusers
+- name: Idempotent payments
+  ref: stripe-idempotent-requests-docs
+- name: Web app security
+  ref: docs-owasp-top10-2025
+stats:
+- value: '100'
+  label: requests in the agent's eval set
+- value: '50'
+  label: real people editing photos, at least
+components:
+- id: web
+  name: Editor
+  role: Shows the photo, the plan, live progress and the undo history.
+  tech: Next.js · React
+  talksTo:
+  - api
+  kind: core
+- id: api
+  name: App API
+  role: Owns users, photos and operation lists, and streams progress.
+  tech: Next.js route handlers · PostgreSQL
+  talksTo:
+  - agent
+  - ledger
+  kind: core
+- id: agent
+  name: Editing agent
+  role: Turns a request into a plan of tool calls and runs it after confirmation.
+  tech: LLM with tool calling
+  talksTo:
+  - vision
+  - imagegen
+  kind: core
+- id: vision
+  name: visiontrack
+  role: Returns masks for named objects.
+  tech: FastAPI · ONNX Runtime · SAM 2
+  talksTo: []
+  kind: external
+- id: imagegen
+  name: imagegen
+  role: Inpaints and restyles images as jobs.
+  tech: Diffusers · GPU workers
+  talksTo: []
+  kind: external
+- id: ledger
+  name: ledger
+  role: Charges and refunds credits exactly once.
+  tech: Rust service
+  talksTo: []
+  kind: external
+- id: evals
+  name: Agent evals
+  role: Scores the agent on 100 requests and on sampled real ones.
+  tech: Python · graded set
+  talksTo:
+  - agent
+  kind: offline
+flow:
+- component: web
+  text: A user types "remove the car and make it evening" in the **editor**.
+- component: agent
+  text: The agent proposes a **plan**, `select("car")`, `inpaint(mask)` and `restyle("evening")`, with its credit cost.
+- component: api
+  text: On confirm, the API charges the credits through ledger with an **idempotency key** made from the plan id.
+- component: agent
+  text: The agent runs the steps, with masks from visiontrack and edits from **imagegen**.
+- component: api
+  text: Progress streams to the editor, and the result joins the photo's **operation list**, so undo is one step back.
+interface:
+  lang: ts
+  code: |-
+    type Tool =
+      | { name: "select"; args: { object: string } }               // visiontrack, returns a mask id
+      | { name: "inpaint"; args: { mask: string; prompt: string } } // imagegen job
+      | { name: "restyle"; args: { prompt: string; strength: number } }
+      | { name: "adjust"; args: { crop?: Box; warmth?: number } };
+
+    interface Plan { id: string; steps: Tool[]; credits: number }
+decisions:
+- choice: Plan, then confirm, then run
+  instead: Running tool calls as the model emits them
+  why: Users see the steps and the cost before credits are spent, and a wrong plan costs nothing.
+- choice: Edits stored as an operation list
+  instead: Saving a new image after every edit
+  why: Undo, redo and history become cheap and lossless.
+- choice: The earlier projects as separate services
+  instead: One monolith rebuilt for the capstone
+  why: It proves their APIs were good enough to build on, which is the point of the path.
+watchOut: An agent that spends money must never act twice on a retry. Give every plan an id, charge with an idempotency
+  key made from it, and make every tool call safe to repeat.

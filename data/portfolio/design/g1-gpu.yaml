@@ -1,0 +1,96 @@
+overview: A training setup that teaches a simulated humanoid to walk by letting thousands of copies try at once on the GPU.
+  A policy network reads the robot's joint states and a velocity command and outputs joint targets, and reinforcement learning
+  (PPO) improves it from millions of short attempts with randomised friction, masses and pushes. The trained policy is then
+  tested in other simulators and run through TensorRT at the robot's control rate.
+learn:
+- name: Massively parallel RL
+  ref: paper-learning-to-walk-in-minutes
+- name: GPU MuJoCo
+  ref: paper-mujoco-playground
+- name: MuJoCo Warp
+  ref: docs-mjwarp
+- name: Isaac Lab
+  ref: paper-isaac-lab
+- name: Domain randomisation
+  ref: paper-tobin-domain-randomization
+- name: TensorRT engines
+  ref: docs-tensorrt
+stats:
+- value: 4,096
+  label: robots simulated in parallel
+- value: '3'
+  label: seeds behind every result
+components:
+- id: sim
+  name: GPU simulator
+  role: Steps all robots in one batch and returns observations and rewards.
+  tech: MuJoCo Playground (MJX) or mjlab (MuJoCo Warp)
+  talksTo: []
+  kind: core
+- id: policy
+  name: Policy network
+  role: Maps an observation and the command to joint position targets.
+  tech: PyTorch MLP
+  talksTo: []
+  kind: core
+- id: ppo
+  name: PPO trainer
+  role: Collects rollouts from every robot and updates the policy.
+  tech: RSL-RL
+  talksTo:
+  - sim
+  - policy
+  kind: core
+- id: rand
+  name: Randomiser
+  role: Changes friction, masses, motor strength and pushes every episode.
+  tech: simulator configuration
+  talksTo:
+  - sim
+  kind: core
+- id: check
+  name: Sim-to-sim checks
+  role: Runs the policy in CPU MuJoCo and Isaac Lab and logs tracking error and falls.
+  tech: MuJoCo · Isaac Lab
+  talksTo:
+  - deploy
+  kind: offline
+- id: deploy
+  name: TensorRT controller
+  role: Runs the exported policy in a fixed-rate control loop.
+  tech: ONNX · TensorRT
+  talksTo: []
+  kind: offline
+flow:
+- component: rand
+  text: Each episode starts with randomised **friction**, masses and motor strength.
+- component: sim
+  text: The GPU steps **4,096** robots at once and returns their observations and rewards.
+- component: policy
+  text: The policy turns each robot's observation and **velocity command** into joint targets for PD control.
+- component: ppo
+  text: After a short rollout, PPO computes advantages and **updates** the policy several times.
+- component: sim
+  text: Training repeats until tracking error stops falling, and the policy is exported for **sim-to-sim** checks.
+interface:
+  lang: python
+  code: |-
+    obs = torch.cat([
+        base_ang_vel * 0.25,           # rad/s, scaled
+        projected_gravity,             # gravity direction in the base frame
+        command,                       # vx, vy, yaw rate
+        q - q_default, dq * 0.05,      # joint positions and velocities
+        last_action,
+    ], dim=-1)                         # shape [num_envs, obs_dim]
+decisions:
+- choice: Thousands of parallel robots on one GPU
+  instead: CPU simulation with a few dozen workers
+  why: Minutes instead of days to a walking policy, which makes reward iteration practical.
+- choice: Sim-to-sim checks before any hardware
+  instead: Going straight to the real robot
+  why: A policy that fails in a second simulator will fail on hardware, and a simulator costs nothing to break.
+- choice: Domain randomisation of the physics
+  instead: One fixed set of parameters
+  why: A policy tuned to one simulator's exact physics falls over everywhere else.
+watchOut: A sim-to-sim gap often comes from model mismatches, not the policy. Check that joint limits, armature, PD gains
+  and the control rate match between the GPU model and the CPU model before you read any transfer number.

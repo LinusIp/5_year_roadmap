@@ -1,0 +1,94 @@
+overview: A renderer that lets the GPU decide what to draw. A render graph orders each frame's passes and places Vulkan
+  barriers automatically, and every resource is reachable from shaders through bindless arrays. A compute pass culls 100,000
+  objects and writes indirect draw commands, so the CPU records only a handful of calls.
+learn:
+- name: Modern Vulkan
+  ref: vkguide
+- name: Efficient Vulkan renderers
+  ref: zeux-efficient-vulkan-renderer
+- name: Physically based shading
+  ref: docs-filament-pbr
+- name: Real-time rendering techniques
+  ref: book-real-time-rendering-4e
+- name: Frame captures
+  ref: docs-renderdoc
+stats:
+- value: 100,000
+  label: objects in the test scene
+- value: '2'
+  label: 'resolutions profiled: 1080p and 4K'
+components:
+- id: scene
+  name: Scene
+  role: glTF meshes, materials and object transforms in GPU buffers.
+  tech: glTF · VMA
+  talksTo: []
+  kind: core
+- id: graph
+  name: Render graph
+  role: Orders passes, allocates transient images and inserts barriers.
+  tech: C++ · synchronisation2
+  talksTo:
+  - cull
+  - gbuffer
+  - light
+  kind: core
+- id: cull
+  name: GPU culling
+  role: Tests bounds against the frustum and depth pyramid and writes indirect draws.
+  tech: compute shaders
+  talksTo:
+  - scene
+  kind: core
+- id: gbuffer
+  name: Geometry and shadows
+  role: Draws visible objects and shadow cascades with indirect draws.
+  tech: dynamic rendering · bindless
+  talksTo: []
+  kind: core
+- id: light
+  name: Lighting and TAA
+  role: PBR with image-based lighting, tone mapping and temporal anti-aliasing.
+  tech: GLSL or Slang
+  talksTo: []
+  kind: core
+- id: prof
+  name: Profiling
+  role: GPU timestamps per pass and frame captures.
+  tech: RenderDoc · Nsight Graphics
+  talksTo:
+  - graph
+  kind: offline
+flow:
+- component: graph
+  text: The frame's passes declare their reads and writes; the graph orders them and places **barriers**.
+- component: cull
+  text: A compute pass tests 100,000 objects against the frustum and last frame's **depth pyramid**.
+- component: scene
+  text: Survivors' draw commands are written to a buffer, and the CPU issues one **indirect draw**.
+- component: gbuffer
+  text: Visible geometry and the shadow cascades are drawn with materials read from **bindless** arrays.
+- component: light
+  text: Lighting, tone mapping and TAA produce the final image.
+interface:
+  lang: cpp
+  code: |-
+    graph.add_pass("cull", PassType::Compute)
+        .read(depth_pyramid_prev)
+        .read(object_bounds)
+        .write(indirect_cmds, Access::ShaderWrite)
+        .execute([&](CommandList& cmd) {
+            cmd.dispatch(div_up(object_count, 64), 1, 1);
+        });
+decisions:
+- choice: A render graph that places barriers
+  instead: Hand-written barriers per pass
+  why: Barriers derived from declared access are correct by construction and easy to change.
+- choice: GPU-driven culling and indirect draws
+  instead: CPU culling and one draw call per object
+  why: The CPU cost stops growing with the object count.
+- choice: Bindless descriptors
+  instead: Descriptor sets rebuilt per material
+  why: Shaders index any texture directly, which indirect drawing needs.
+watchOut: Run with the validation layers' synchronisation checks on from the first day. Missing barriers often look fine
+  on one GPU and flicker on another, and they are very hard to find later.

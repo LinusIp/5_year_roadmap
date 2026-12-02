@@ -1,5 +1,5 @@
 /**
- * The portfolio's rules (ATLAS-PORTFOLIO): a project's status (the user's, or one derived from its schedule), its
+ * The portfolio's rules (ATLAS-PORTFOLIO, ATLAS-SWE): a project's status (the user's, or one derived from its schedule), its
  * progress by checked milestone hours, the overrun hint, its window, the timeline strip's months and bars, the
  * countdown to the application date, the Plan row's line and the search group. Pure: the screens and tests share it.
  */
@@ -45,23 +45,32 @@ export function monthLabel(month: string): string {
   return monthName(Number(month.slice(5, 7)) - 1, true) + ' ' + month.slice(0, 4);
 }
 
-/** The project's whole window, first window's start to last window's end: "Nov 2026 – Jun 2027". */
-export function windowOf(project: Pick<PortfolioProject, 'schedule'>): { from: string; to: string } {
+/** An elective of the SWE catalogue: no schedule until the user picks it up. */
+export function isElective(project: Pick<PortfolioProject, 'schedule'>): boolean {
+  return project.schedule.length === 0;
+}
+
+/** The project's whole window, first window's start to last window's end: "Nov 2026 – Jun 2027"; null for an elective. */
+export function windowOf(project: Pick<PortfolioProject, 'schedule'>): { from: string; to: string } | null {
+  if (isElective(project)) return null;
   const from = project.schedule.reduce((m, w) => (w.from < m ? w.from : m), project.schedule[0]!.from);
   const to = project.schedule.reduce((m, w) => (w.to > m ? w.to : m), project.schedule[0]!.to);
   return { from, to };
 }
 
 export function windowLabel(project: Pick<PortfolioProject, 'schedule'>): string {
-  const { from, to } = windowOf(project);
+  const window = windowOf(project);
+  if (!window) return 'Elective';
+  const { from, to } = window;
   return from === to ? monthLabel(from) : monthLabel(from) + ' – ' + monthLabel(to);
 }
 
 /**
  * The status before the user sets one: `next` once the first schedule window has started or starts within 30 days,
- * `later` before that.
+ * `later` before that, and for an elective, which has no window.
  */
 export function defaultStatus(project: Pick<PortfolioProject, 'schedule'>, today: string): PortfolioStatus {
+  if (isElective(project)) return 'later';
   const start = monthStart(project.schedule[0]!.from);
   return start <= addDays(today, 30) ? 'next' : 'later';
 }
@@ -97,10 +106,10 @@ export function hoursDone(project: Pick<PortfolioProject, 'milestones'>, state: 
 
 /**
  * The overrun hint (`overrun_rule`): the project is not done, and today is past the end of its last window by more
- * than half that window's length.
+ * than half that window's length. An elective has no window, so it never overruns.
  */
 export function isOverrun(project: Pick<PortfolioProject, 'schedule'>, status: PortfolioStatus, today: string): boolean {
-  if (status === 'done') return false;
+  if (status === 'done' || isElective(project)) return false;
   const last = project.schedule.reduce((a, w) => (w.to > a.to || (w.to === a.to && w.from > a.from) ? w : a), project.schedule[0]!);
   const start = monthStart(last.from);
   const end = monthEnd(last.to);
@@ -119,22 +128,26 @@ export function shipCount(rules: PortfolioFile['rules'], state: PortfolioState |
   return rules.filter((r) => ticked.has(r.id)).length;
 }
 
-/** "9 of 47 milestones · 2 building". */
-export function progressLine(projects: readonly PortfolioProject[], states: ReadonlyMap<string, PortfolioState>, today: string): string {
+/** "9 of 47 milestones · 2 building"; the SWE list counts its path: "0 of 55 path milestones · 1 building". */
+export function progressLine(projects: readonly PortfolioProject[], states: ReadonlyMap<string, PortfolioState>, today: string, noun = 'milestones'): string {
   const total = projects.reduce((n, p) => n + p.milestones.length, 0);
   const done = projects.reduce((n, p) => n + tickedMilestones(p, states.get(p.id)).length, 0);
   const building = projects.filter((p) => statusOf(p, states.get(p.id), today) === 'building').length;
-  return done + ' of ' + total + ' milestones · ' + building + ' building';
+  return done + ' of ' + total + ' ' + noun + ' · ' + building + ' building';
 }
 
-/** The project Plan's row names: the first one building, else the next one, else the first not done. */
+/**
+ * The project Plan's row names: the first one building, else the next one, else the first not done. An elective
+ * (no schedule) is named only while the user is building it; otherwise the row follows the dated projects, the path.
+ */
 export function currentProject(projects: readonly PortfolioProject[], states: ReadonlyMap<string, PortfolioState>, today: string): PortfolioProject | undefined {
   const ordered = [...projects].sort((a, b) => a.number - b.number);
+  const dated = ordered.filter((p) => !isElective(p));
   const status = (p: PortfolioProject): PortfolioStatus => statusOf(p, states.get(p.id), today);
-  return ordered.find((p) => status(p) === 'building') ?? ordered.find((p) => status(p) === 'next') ?? ordered.find((p) => status(p) !== 'done');
+  return ordered.find((p) => status(p) === 'building') ?? dated.find((p) => status(p) === 'next') ?? dated.find((p) => status(p) !== 'done');
 }
 
-/** "Portfolio · 9 projects · building nanoserve" (or "next: kernel-lab"). */
+/** "10 projects · building nanoserve" (or "next: kernel-lab"); Plan puts "Portfolio · <set>" before it. */
 export function planRowMeta(projects: readonly PortfolioProject[], states: ReadonlyMap<string, PortfolioState>, today: string): string {
   const current = currentProject(projects, states, today);
   const count = projects.length + (projects.length === 1 ? ' project' : ' projects');
@@ -157,9 +170,13 @@ export interface TimelineModel {
   events: { index: number; title: string; date: string }[];
 }
 
-/** Every date comes from the data: the strip covers the earliest window's start to the latest window's end. */
+/**
+ * Every date comes from the data: the strip covers the earliest window's start to the latest window's end, and holds
+ * only the projects with a window (for the SWE catalogue, its path).
+ */
 export function timelineOf(file: Pick<PortfolioFile, 'projects' | 'events'>, today: string): TimelineModel {
   const all = file.projects.flatMap((p) => p.schedule);
+  if (all.length === 0) return { months: [], rows: [], today: null, events: [] };
   const first = all.reduce((m, w) => (w.from < m ? w.from : m), all[0]!.from);
   const last = all.reduce((m, w) => (w.to > m ? w.to : m), all[0]!.to);
   const months: string[] = [];
@@ -167,7 +184,8 @@ export function timelineOf(file: Pick<PortfolioFile, 'projects' | 'events'>, tod
     months.push(y + '-' + String(m).padStart(2, '0'));
   }
   const index = (month: string): number => months.indexOf(month);
-  const rows = [...file.projects]
+  const rows = file.projects
+    .filter((p) => !isElective(p))
     .sort((a, b) => a.number - b.number)
     .map((project) => ({
       project,

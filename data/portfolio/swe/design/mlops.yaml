@@ -1,0 +1,98 @@
+overview: A machine-learning system that trains, serves, watches and retrains one model with little manual work. A feature
+  store gives training and serving the same features, a registry and an evaluation gate decide which model serves, and releases
+  go out as shadow and canary deployments. Monitoring compares live data and errors with training, and an orchestrator retrains
+  when they drift too far.
+learn:
+- name: Why ML systems rot
+  ref: paper-hidden-technical-debt-ml
+- name: Production readiness
+  ref: paper-ml-test-score
+- name: Feature stores
+  ref: docs-feast
+- name: Experiment tracking
+  ref: docs-mlflow
+- name: Drift monitoring
+  ref: repo-evidently
+stats:
+- value: '3'
+  label: retraining policies compared
+- value: 1 year
+  label: of data replayed in the backtest
+components:
+- id: features
+  name: Feature store
+  role: Serves point-in-time training sets offline and the latest values online.
+  tech: Feast · PostgreSQL · Redis
+  talksTo: []
+  kind: core
+- id: train
+  name: Training pipeline
+  role: Trains, logs to the registry and checks the evaluation gate.
+  tech: LightGBM · MLflow
+  talksTo:
+  - features
+  - registry
+  kind: core
+- id: registry
+  name: Model registry
+  role: Tracks versions and which one serves.
+  tech: MLflow
+  talksTo: []
+  kind: core
+- id: serve
+  name: Prediction service
+  role: Serves the current model with shadow and canary variants.
+  tech: FastAPI or Triton
+  talksTo:
+  - features
+  - registry
+  kind: core
+- id: monitor
+  name: Monitoring
+  role: Compares live inputs and errors with training data.
+  tech: Evidently · Grafana
+  talksTo:
+  - serve
+  kind: core
+- id: orch
+  name: Orchestrator
+  role: Runs scheduled and drift-triggered retraining.
+  tech: Prefect or Airflow
+  talksTo:
+  - train
+  kind: core
+flow:
+- component: serve
+  text: A request comes in; the service reads the entity's latest features and predicts, logging inputs and output.
+- component: features
+  text: The same feature definitions build **point-in-time** training sets offline.
+- component: monitor
+  text: Monitoring finds a feature's distribution has **drifted** and recent error has risen past its threshold.
+- component: orch
+  text: The orchestrator starts a retraining run on the latest window.
+- component: train
+  text: The new model must beat the current one on recent data at the **evaluation gate**.
+- component: registry
+  text: Promoted, it goes out as a shadow, then a **canary**, then to all traffic.
+interface:
+  lang: python
+  code: |-
+    driver_stats = FeatureView(
+        name="zone_demand",
+        entities=[zone],
+        ttl=timedelta(hours=2),
+        schema=[Field(name="trips_15m", dtype=Int64), Field(name="avg_wait_s", dtype=Float32)],
+        source=trips_source,           # the same definition feeds training and serving
+    )
+decisions:
+- choice: A feature store with point-in-time joins
+  instead: Features computed in the training notebook and again in the service
+  why: One definition removes training-serving skew and future leakage.
+- choice: An evaluation gate on the most recent window
+  instead: Promoting on a random validation split
+  why: Under drift, the recent window is the only honest test.
+- choice: Retraining triggered by measured decay
+  instead: Retraining on a fixed schedule
+  why: The backtest shows whether it saves compute without losing accuracy.
+watchOut: Training data must be built as of each label's timestamp. A plain join with the latest feature values leaks the
+  future into training, and the model looks far better offline than it ever will online.

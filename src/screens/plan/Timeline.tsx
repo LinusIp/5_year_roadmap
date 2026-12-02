@@ -251,7 +251,8 @@ export function Timeline({
     </div>
   );
   const internships = useInternSummaries(today()) ?? [];
-  // The portfolio (ATLAS-PORTFOLIO): one row next to Internships, its own section; nothing of it joins the lanes.
+  // The portfolio (ATLAS-PORTFOLIO, ATLAS-SWE): one row per set next to Internships, its own section; nothing of it
+  // joins the lanes.
   const portfolio = usePortfolio();
   const portfolioStates = usePortfolioStates();
   const index = model.findIndex((m) => m.phase.id === currentId);
@@ -334,16 +335,17 @@ export function Timeline({
               to={'/internships?goal=' + g.goal.goal.id}
             />
           ))}
-          {portfolio && portfolioStates && (
-            <Row
-              key="portfolio"
-              title="Portfolio"
-              meta={planRowMeta(portfolio.projects, portfolioStates, today())}
-              icon={<IconTile icon="trophy" tone="ice" />}
-              chevron
-              to="/portfolio"
-            />
-          )}
+          {portfolioStates &&
+            (portfolio ?? []).map((set) => (
+              <Row
+                key={'portfolio-' + set.key}
+                title={'Portfolio · ' + (set.title ?? 'Projects')}
+                meta={planRowMeta(set.projects, portfolioStates, today())}
+                icon={<IconTile icon="trophy" tone="ice" />}
+                chevron
+                to={set.key === 'nvidia' ? '/portfolio' : '/portfolio/' + set.key}
+              />
+            ))}
           {phaseRows(later)}
         </RowList>
       )}

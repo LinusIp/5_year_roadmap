@@ -1,0 +1,95 @@
+overview: A search engine with two retrievers behind one query interface. An inverted index of compressed posting lists
+  finds and ranks documents by BM25, skipping whole blocks that cannot reach the top results. An HNSW graph finds passages
+  by embedding similarity, and the two ranked lists are fused into one.
+learn:
+- name: Inverted indexes
+  ref: book-manning-intro-to-ir
+- name: BM25
+  ref: paper-bm25-and-beyond
+- name: Approximate nearest neighbours
+  ref: paper-hnsw
+- name: Zero-shot retrieval evaluation
+  ref: paper-beir
+- name: A Rust search library
+  ref: practice-tantivy
+stats:
+- value: '5'
+  label: BEIR datasets evaluated
+- value: 1 point
+  label: the gap to Lucene's BM25 allowed
+components:
+- id: indexer
+  name: Indexer
+  role: Tokenises documents and writes and merges segments.
+  tech: Rust
+  talksTo:
+  - postings
+  kind: offline
+- id: postings
+  name: Inverted index
+  role: Compressed posting blocks with per-block maximum scores.
+  tech: PFOR · block-max metadata
+  talksTo: []
+  kind: core
+- id: lexical
+  name: Lexical retriever
+  role: Scores with BM25 and prunes with block-max WAND.
+  tech: Rust
+  talksTo:
+  - postings
+  kind: core
+- id: dense
+  name: Dense retriever
+  role: Searches passage embeddings in an HNSW graph.
+  tech: HNSW · embedding model
+  talksTo: []
+  kind: core
+- id: fusion
+  name: Fusion
+  role: Merges the two ranked lists with reciprocal rank fusion.
+  tech: Rust
+  talksTo:
+  - lexical
+  - dense
+  kind: core
+- id: eval
+  name: Evaluator
+  role: Computes MRR and nDCG and runs significance tests.
+  tech: MS MARCO · BEIR · Python
+  talksTo:
+  - fusion
+  kind: offline
+flow:
+- component: fusion
+  text: A query arrives and is sent to both retrievers.
+- component: lexical
+  text: The lexical retriever opens each term's postings and scores documents by **BM25**.
+- component: postings
+  text: '**Block-max** scores let it skip blocks that cannot beat the current tenth-best score.'
+- component: dense
+  text: The dense retriever embeds the query and walks the **HNSW** graph to its nearest passages.
+- component: fusion
+  text: '**Reciprocal rank fusion** merges both lists, and the top 10 are returned.'
+interface:
+  lang: rust
+  code: |-
+    pub struct Hit { pub doc: DocId, pub score: f32 }
+
+    pub trait Retriever {
+        fn search(&self, query: &Query, k: usize) -> Vec<Hit>;
+    }
+
+    /// score(d) = sum over retrievers of 1 / (60 + rank_r(d))
+    pub fn rrf(lists: &[Vec<Hit>], k: usize) -> Vec<Hit>;
+decisions:
+- choice: Block-max WAND
+  instead: Scoring every matching document
+  why: Most documents cannot reach the top 10; skipping them is where speed comes from.
+- choice: Reciprocal rank fusion
+  instead: Adding normalised scores
+  why: BM25 and cosine scores are on different scales; ranks fuse without tuning.
+- choice: Public benchmarks with significance tests
+  instead: Spot-checking queries by eye
+  why: Small differences in retrieval are often noise.
+watchOut: Match the baseline's tokenisation and BM25 parameters exactly before comparing. A different stemmer or stop-word
+  list changes effectiveness by more than most ranking ideas do.

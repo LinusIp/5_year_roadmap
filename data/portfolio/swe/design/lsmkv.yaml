@@ -1,0 +1,91 @@
+overview: A storage engine that turns random writes into sequential ones. Writes land in a log and an in-memory sorted table,
+  which is flushed to immutable sorted files on disk. Background compaction merges those files level by level, and reads
+  use Bloom filters to skip files that cannot hold a key.
+learn:
+- name: The LSM-tree idea
+  ref: paper-oneil-lsm-tree
+- name: A guided build
+  ref: repo-mini-lsm
+- name: LevelDB's design
+  ref: docs-leveldb-impl
+- name: Compaction tuning
+  ref: docs-rocksdb-wiki
+- name: Bloom filter sizing
+  ref: paper-monkey-lsm
+stats:
+- value: 1,000
+  label: crash runs with no lost acknowledged write
+- value: '4'
+  label: workloads benchmarked against RocksDB
+components:
+- id: wal
+  name: Write-ahead log
+  role: Makes each write durable before it is acknowledged.
+  tech: append-only file · CRC32C
+  talksTo: []
+  kind: core
+- id: memtable
+  name: Memtable
+  role: Holds recent writes in sorted order.
+  tech: skip list
+  talksTo: []
+  kind: core
+- id: sst
+  name: SSTables
+  role: Immutable sorted files with a block index and a Bloom filter.
+  tech: Rust
+  talksTo: []
+  kind: core
+- id: compactor
+  name: Compactor
+  role: Merges files into the next level and drops dead entries.
+  tech: background thread
+  talksTo:
+  - sst
+  - manifest
+  kind: core
+- id: manifest
+  name: Manifest
+  role: Records which files are live, atomically.
+  tech: log of version edits
+  talksTo: []
+  kind: core
+- id: crash
+  name: Crash tester
+  role: Kills the engine at random points and checks every acknowledged write.
+  tech: Rust harness
+  talksTo: []
+  kind: offline
+flow:
+- component: wal
+  text: A `put` is appended to the **WAL** and synced, in a group with other writers.
+- component: memtable
+  text: It goes into the memtable; a full memtable is frozen and flushed to a level-0 **SSTable**.
+- component: compactor
+  text: The compactor merges overlapping files into the next level and writes new files.
+- component: manifest
+  text: The **manifest** records the swap in one atomic append, so a crash sees old files or new ones, never a mix.
+- component: sst
+  text: A `get` checks the memtables, then each level, skipping files whose **Bloom filter** rules the key out.
+interface:
+  lang: rust
+  code: |-
+    pub trait Engine {
+        fn put(&self, key: &[u8], value: &[u8]) -> Result<()>;   // durable when it returns
+        fn delete(&self, key: &[u8]) -> Result<()>;
+        fn get(&self, key: &[u8], snap: Option<&Snapshot>) -> Result<Option<Bytes>>;
+        fn scan(&self, range: impl RangeBounds<Vec<u8>>, snap: Option<&Snapshot>) -> Result<Iter>;
+        fn snapshot(&self) -> Snapshot;
+    }
+decisions:
+- choice: Leveled compaction
+  instead: Size-tiered compaction
+  why: Lower read and space amplification for a read-heavy key-value store, at the cost of more writing.
+- choice: Group commit on the WAL
+  instead: One fsync per write
+  why: Many writers share each fsync, which multiplies throughput without weakening durability.
+- choice: A crash test that kills the real process
+  instead: Unit tests of recovery code
+  why: Real crashes find ordering bugs between data, directory and manifest syncs.
+watchOut: Creating or renaming a file is not durable until the directory itself is synced. Skip that fsync and a crash after
+  compaction can leave a manifest pointing at a file that does not exist.

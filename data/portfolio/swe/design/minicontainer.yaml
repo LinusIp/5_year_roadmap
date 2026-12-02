@@ -1,0 +1,97 @@
+overview: A runtime that turns an OCI image into an isolated, limited process using only Linux kernel features. Namespaces
+  give the process its own view of processes, mounts, network and users, cgroups cap its memory and CPU, and seccomp and
+  dropped capabilities shrink what it may ask of the kernel. overlayfs stacks the image's layers under a writable layer.
+learn:
+- name: Namespaces
+  ref: article-lwn-namespaces-overview
+- name: cgroups v2
+  ref: docs-kernel-cgroup-v2
+- name: The OCI runtime spec
+  ref: repo-oci-runtime-spec
+- name: A container from scratch
+  ref: article-ericchiang-containers-from-scratch
+- name: Seccomp
+  ref: kernel-seccomp-bpf
+stats:
+- value: '3'
+  label: unmodified public images run
+- value: '6'
+  label: namespace types used
+components:
+- id: cli
+  name: CLI
+  role: Pulls images and starts, stops and inspects containers.
+  tech: Go or Rust
+  talksTo:
+  - images
+  - runtime
+  kind: core
+- id: images
+  name: Image store
+  role: Pulls, verifies and unpacks OCI layers.
+  tech: OCI image spec · registry API
+  talksTo: []
+  kind: core
+- id: runtime
+  name: Runtime
+  role: Creates the cgroup and namespaces and starts the child.
+  tech: clone · cgroups v2
+  talksTo:
+  - rootfs
+  - net
+  kind: core
+- id: rootfs
+  name: Root file system
+  role: Stacks layers with overlayfs and pivots into them.
+  tech: overlayfs · pivot_root
+  talksTo: []
+  kind: core
+- id: net
+  name: Networking
+  role: Connects the container with a veth pair, a bridge and NAT.
+  tech: veth · nftables
+  talksTo: []
+  kind: core
+- id: conf
+  name: Conformance tests
+  role: Runs OCI runtime tests and compares with runc.
+  tech: OCI runtime tools · runc
+  talksTo:
+  - runtime
+  kind: offline
+flow:
+- component: cli
+  text: '`run nginx -p 8080:80` asks for the image and a published port.'
+- component: images
+  text: The store pulls missing layers and checks each **digest**.
+- component: runtime
+  text: The runtime creates a **cgroup** with limits and clones a child into new namespaces.
+- component: rootfs
+  text: The child mounts **overlayfs** over the layers, pivots its root, applies seccomp and drops capabilities.
+- component: net
+  text: The parent adds a veth pair into the child's network namespace and a NAT rule for port 8080, and the child runs
+    nginx.
+interface:
+  lang: json
+  code: |-
+    {
+      "ociVersion": "1.2.0",
+      "process": { "args": ["nginx", "-g", "daemon off;"], "capabilities": { "bounding": ["CAP_NET_BIND_SERVICE"] } },
+      "root": { "path": "rootfs", "readonly": false },
+      "linux": {
+        "namespaces": [{"type": "pid"}, {"type": "mount"}, {"type": "network"}, {"type": "user"}],
+        "resources": { "memory": { "limit": 268435456 }, "pids": { "limit": 256 } }
+      }
+    }
+decisions:
+- choice: Follow the OCI specs
+  instead: A home-made image and config format
+  why: Real images and real conformance tests become possible.
+- choice: cgroups v2 only
+  instead: Supporting v1 as well
+  why: Modern distributions default to v2, and one hierarchy is simpler to get right.
+- choice: Seccomp and dropped capabilities by default
+  instead: Relying on namespaces alone
+  why: Namespaces hide things; they do not stop a root process asking the kernel for dangerous calls.
+watchOut: Make the container's mounts private before you change them. With shared mount propagation, mounts made inside
+  the container appear on the host, and unmounting them later can break the host.

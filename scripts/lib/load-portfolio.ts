@@ -1,7 +1,7 @@
 /**
- * Reads the portfolio (ATLAS-PORTFOLIO): data/portfolio/projects.json, one tech doc per project
- * (data/portfolio/docs/<id>.md) and one design (data/portfolio/design/<id>.yaml), and checks each against the library
- * and the template. Node only: used by the Vite plugin (virtual:atlas-portfolio, its own chunk), by validate:data and
+ * Reads the portfolio (ATLAS-PORTFOLIO, ATLAS-SWE): its two sets, data/portfolio/ (NVIDIA 2027) and data/portfolio/swe/
+ * (SWE 2027–28), each a projects.json, one tech doc per project (docs/<id>.md) and one design (design/<id>.yaml), and
+ * checks each against the library and the template, and the ids across both sets. Node only: used by the Vite plugin (virtual:atlas-portfolio, its own chunk), by validate:data and
  * by the unit tests. The plan's loaders (`loadDocs`, `loadDesigns`) keep reading only data/projects/.
  *
  * The file is written against the Atlas Library file's ids; a row the Library holds under an older id is found through
@@ -66,14 +66,22 @@ export interface PortfolioContext {
   aliases?: Map<string, string>;
 }
 
+/** The sets, in the switcher's order: each one's key in the address and its folder under data/. */
+export const PORTFOLIO_SETS: readonly { key: string; dir: string }[] = [
+  { key: 'nvidia', dir: 'portfolio' },
+  { key: 'swe', dir: 'portfolio/swe' },
+];
+
 /** The ids each kind of reference may name: the Library's resources and the reading queue's papers. */
 function libraryIds(seed: Pick<Seed, 'resources' | 'papers'>): Set<string> {
   return new Set([...seed.resources.map((r) => r.id), ...seed.papers.map((p) => p.id)]);
 }
 
-export function loadPortfolio({ seed, internships = [], dataDir = DATA_DIR, aliases }: PortfolioContext): PortfolioResult {
-  const dir = join(dataDir, 'portfolio');
-  const file = 'data/portfolio/projects.json';
+/** One set, from data/<set.dir>/. */
+export function loadPortfolio({ seed, internships = [], dataDir = DATA_DIR, aliases }: PortfolioContext, set: { key: string; dir: string } = PORTFOLIO_SETS[0]!): PortfolioResult {
+  const dir = join(dataDir, set.dir);
+  const rel = 'data/' + set.dir + '/';
+  const file = rel + 'projects.json';
   const errors: string[] = [];
   const warnings: string[] = [];
   const resolvedIds = new Set<string>();
@@ -120,9 +128,9 @@ export function loadPortfolio({ seed, internships = [], dataDir = DATA_DIR, alia
 
     // The tech doc: the template, 300–700 words, references in the Library, no URLs, milestones one for one.
     const docPath = join(dir, 'docs', project.id + '.md');
-    if (!existsSync(docPath)) errors.push('data/portfolio/docs/' + project.id + '.md: missing (every portfolio project has a tech doc)');
+    if (!existsSync(docPath)) errors.push(rel + 'docs/' + project.id + '.md: missing (every portfolio project has a tech doc)');
     else {
-      const docFile = 'data/portfolio/docs/' + project.id + '.md';
+      const docFile = rel + 'docs/' + project.id + '.md';
       const text = readFileSync(docPath, 'utf8');
       const { doc, errors: problems } = parseDoc(text);
       for (const p of problems) errors.push(docFile + ': ' + p);
@@ -140,7 +148,7 @@ export function loadPortfolio({ seed, internships = [], dataDir = DATA_DIR, alia
 
     // The design: its shape and the full weight's rules; a learn ref may name a resource or a reading-queue paper.
     const designPath = join(dir, 'design', project.id + '.yaml');
-    const designFile = 'data/portfolio/design/' + project.id + '.yaml';
+    const designFile = rel + 'design/' + project.id + '.yaml';
     if (!existsSync(designPath)) errors.push(designFile + ': missing (every portfolio project has a full design)');
     else {
       let raw: unknown;
@@ -159,5 +167,48 @@ export function loadPortfolio({ seed, internships = [], dataDir = DATA_DIR, alia
     }
     return { ...project, read_first: readFirst, related };
   });
-  return { portfolio: { ...file_, projects, docs, designs }, errors, warnings, resolved: [...resolvedIds].sort() };
+  return { portfolio: { ...file_, key: set.key, projects, docs, designs }, errors, warnings, resolved: [...resolvedIds].sort() };
+}
+
+export interface PortfoliosResult {
+  /** The sets that loaded, NVIDIA first. */
+  sets: PortfolioSeed[];
+  errors: string[];
+  warnings: string[];
+  resolved: string[];
+}
+
+/**
+ * Every set, with one more check than each set's own: project, milestone, done-when, rule and event ids are unique
+ * across the sets, so the progress table (keyed by project id) and the addresses (#/portfolio/<id>) need no set.
+ */
+export function loadPortfolios(context: PortfolioContext, sets: readonly { key: string; dir: string }[] = PORTFOLIO_SETS): PortfoliosResult {
+  const out: PortfoliosResult = { sets: [], errors: [], warnings: [], resolved: [] };
+  const owner = new Map<string, string>();
+  for (const set of sets) {
+    const result = loadPortfolio(context, set);
+    out.errors.push(...result.errors);
+    out.warnings.push(...result.warnings);
+    out.resolved.push(...result.resolved);
+    const p = result.portfolio;
+    if (!p) continue;
+    const file = 'data/' + set.dir + '/projects.json';
+    const ids: [string, string][] = [
+      ...p.rules.map((r): [string, string] => [r.id, 'a rule']),
+      ...p.events.map((e): [string, string] => [e.id, 'an event']),
+      ...p.projects.flatMap((project): [string, string][] => [
+        [project.id, 'a project'],
+        ...project.milestones.map((m): [string, string] => [m.id, 'a milestone of ' + project.id]),
+        ...project.done_when.map((d): [string, string] => [d.id, 'a done-when item of ' + project.id]),
+      ]),
+    ];
+    for (const [id, what] of ids) {
+      const before = owner.get(id);
+      if (before && !before.startsWith(file)) out.errors.push(file + ': the id "' + id + '" (' + what + ') is already used in ' + before);
+      else if (!before) owner.set(id, file + ' (' + what + ')');
+    }
+    out.sets.push(p);
+  }
+  out.resolved = [...new Set(out.resolved)].sort();
+  return out;
 }

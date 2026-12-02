@@ -64,15 +64,16 @@ export function subscribeInternships(listener: () => void): () => void {
   return () => internshipListeners.delete(listener);
 }
 
-let portfolio: PortfolioSeed | null | undefined;
-let portfolioLoad: Promise<PortfolioSeed | null> | null = null;
+let portfolio: readonly PortfolioSeed[] | undefined;
+let portfolioLoad: Promise<readonly PortfolioSeed[]> | null = null;
 const portfolioListeners = new Set<() => void>();
 
 /**
- * The portfolio (ATLAS-PORTFOLIO), its own chunk: the nine projects with their docs and designs, never part of the
+ * The portfolio (ATLAS-PORTFOLIO, ATLAS-SWE), its own chunk: both sets, NVIDIA 2027 then SWE 2027–28, with their docs and
+ * designs, never part of the
  * curriculum, the plan's design buckets or the Library. Loaded on first use; everyone subscribed hears when it arrives.
  */
-export function loadPortfolio(): Promise<PortfolioSeed | null> {
+export function loadPortfolio(): Promise<readonly PortfolioSeed[]> {
   portfolioLoad ??= import('virtual:atlas-portfolio').then((m) => {
     portfolio = m.default;
     for (const listener of portfolioListeners) listener();
@@ -81,8 +82,8 @@ export function loadPortfolio(): Promise<PortfolioSeed | null> {
   return portfolioLoad;
 }
 
-/** The portfolio once loaded (null without the file), undefined before. */
-export function peekPortfolio(): PortfolioSeed | null | undefined {
+/** The portfolio's sets once loaded (empty without the files), undefined before. */
+export function peekPortfolio(): readonly PortfolioSeed[] | undefined {
   return portfolio;
 }
 

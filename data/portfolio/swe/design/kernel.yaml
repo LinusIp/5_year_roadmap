@@ -1,0 +1,100 @@
+overview: A small kernel that runs in supervisor mode on RISC-V under QEMU. It gives every process its own page table and
+  switches between them on timer interrupts, and it handles system calls through traps. Its file system writes every operation
+  through a log first, so a crash at any moment leaves the disk consistent.
+learn:
+- name: A teaching kernel
+  ref: book-xv6-riscv
+- name: Operating-system concepts
+  ref: ostep
+- name: Kernels in Rust
+  ref: writing-an-os-in-rust
+- name: Kernel projects
+  ref: repo-ostep-projects
+stats:
+- value: '4'
+  label: harts the kernel boots on
+- value: '500'
+  label: crash-test runs on the file system
+components:
+- id: trap
+  name: Traps
+  role: Save user state and dispatch system calls, faults and interrupts.
+  tech: RISC-V assembly · Rust or C
+  talksTo:
+  - syscalls
+  - sched
+  kind: core
+- id: vm
+  name: Virtual memory
+  role: Page allocator and one Sv39 page table per process.
+  tech: Sv39
+  talksTo: []
+  kind: core
+- id: sched
+  name: Scheduler
+  role: Preemptive round robin with per-CPU state.
+  tech: Rust or C
+  talksTo:
+  - vm
+  kind: core
+- id: syscalls
+  name: System calls
+  role: fork, exec, read, write, pipe and the rest, with checked user copies.
+  tech: Rust or C
+  talksTo:
+  - fs
+  - vm
+  kind: core
+- id: fs
+  name: File system
+  role: Buffer cache, write-ahead log, inodes and directories.
+  tech: Rust or C
+  talksTo:
+  - disk
+  kind: core
+- id: disk
+  name: Disk driver
+  role: Reads and writes blocks on the virtual disk.
+  tech: virtio-blk
+  talksTo: []
+  kind: core
+- id: qemu
+  name: QEMU test rig
+  role: Boots the kernel, runs tests and kills it mid-write.
+  tech: QEMU · GDB · CI
+  talksTo:
+  - trap
+  kind: offline
+flow:
+- component: trap
+  text: A user program calls `write`; the `ecall` **traps** into the kernel and its registers are saved.
+- component: syscalls
+  text: The kernel checks the user pointer and copies the data in through the process's page table.
+- component: fs
+  text: The changed blocks are written to the **log**, then a commit record, then installed in place.
+- component: disk
+  text: The virtio driver submits the blocks and sleeps the process until the disk interrupts.
+- component: sched
+  text: Meanwhile the timer interrupt lets the **scheduler** run another process on this hart.
+- component: vm
+  text: When the write completes, the process is woken and returns to user mode through its own page table.
+interface:
+  lang: c
+  code: |-
+    /* System-call table: user code puts the number in a7 and arguments in a0-a5. */
+    static uint64 (*syscalls[])(void) = {
+        [SYS_fork] = sys_fork, [SYS_exec] = sys_exec, [SYS_read] = sys_read,
+        [SYS_write] = sys_write, [SYS_pipe] = sys_pipe, [SYS_open] = sys_open,
+    };
+decisions:
+- choice: A write-ahead log for the file system
+  instead: Careful ordering of writes
+  why: One commit point makes every operation all-or-nothing and is far easier to reason about.
+- choice: QEMU's virt machine
+  instead: A real board
+  why: GDB, fast reboots and a scriptable crash test matter more than real hardware here.
+- choice: xv6 as a guide, not a source
+  instead: Porting xv6
+  why: Writing each part yourself is what makes the project worth showing.
+watchOut: Never hold a spinlock with interrupts enabled. If an interrupt handler on the same hart tries to take that lock,
+  the hart deadlocks, and the bug appears only under load on several cores.

@@ -1,0 +1,91 @@
+overview: A program that simulates water as up to a million particles on the GPU and draws it in real time. Each step it
+  finds every particle's neighbours through a sorted grid, then nudges positions until the local density matches water's,
+  which keeps the fluid from compressing. A renderer turns the particles into a smooth surface, and a dam-break test checks
+  the motion against a reference solver.
+learn:
+- name: Position-based fluids
+  ref: paper-macklin-position-based-fluids
+- name: Fluid simulation basics
+  ref: bridson-fluid-notes
+- name: SPH methods
+  ref: paper-sph-techniques-tutorial
+- name: Grid-particle methods
+  ref: paper-apic
+- name: GPU programming
+  ref: pmpp-book
+stats:
+- value: 1,000,000
+  label: particles at 30 frames per second, the target
+- value: '1'
+  label: reference solver checking the motion
+components:
+- id: sim
+  name: Simulation loop
+  role: 'Runs a fixed time step: predict, find neighbours, solve, update.'
+  tech: CUDA C++
+  talksTo:
+  - grid
+  - solve
+  - render
+  kind: core
+- id: grid
+  name: Neighbour grid
+  role: Sorts particles by cell so neighbours sit together in memory.
+  tech: CUDA radix sort
+  talksTo: []
+  kind: core
+- id: solve
+  name: Density solver
+  role: Computes densities and position corrections for a few iterations.
+  tech: CUDA kernels
+  talksTo: []
+  kind: core
+- id: render
+  name: Renderer
+  role: Splats particles into depth, smooths it and shades the surface.
+  tech: OpenGL or Vulkan
+  talksTo: []
+  kind: core
+- id: ref
+  name: Reference solver
+  role: Runs the same dam break for comparison.
+  tech: SPlisHSPlasH
+  talksTo: []
+  kind: external
+- id: check
+  name: Validation
+  role: Compares front position and density error with the reference.
+  tech: Python · plots
+  talksTo:
+  - ref
+  - sim
+  kind: offline
+flow:
+- component: sim
+  text: Each step predicts new positions from velocities and gravity at a fixed `dt`.
+- component: grid
+  text: Particles are sorted by **grid cell**, so each one's neighbours are a few cells away in memory.
+- component: solve
+  text: A few iterations compute each particle's **density** from its neighbours and move it to restore water's rest density.
+- component: sim
+  text: Velocities come from the corrected positions, with **vorticity** added back to keep the swirls.
+- component: render
+  text: Particles are splatted into a depth buffer, **smoothed** and shaded as one surface.
+interface:
+  lang: cuda
+  code: |-
+    // One thread per particle: density from the neighbours in the 27 surrounding cells.
+    __global__ void computeDensity(const float4* __restrict__ pos, const uint32_t* cellStart,
+                                   const uint32_t* cellEnd, float* density, Params p);
+decisions:
+- choice: Position-based fluids first
+  instead: Starting with FLIP
+  why: PBF is stable at large time steps and shares the particle code with the renderer, so it works end to end sooner.
+- choice: Sorting particles by cell every step
+  instead: Linked lists of particles per cell
+  why: Sorted arrays give coalesced reads, which matters more than the cost of the sort.
+- choice: A dam break checked against SPlisHSPlasH
+  instead: Judging by how the water looks
+  why: Plausible-looking water can still be badly compressed.
+watchOut: Water that looks fine can still be compressed by 10% or more. Log the average and maximum density error every
+  frame from the first day, and treat a rising error as a bug.

@@ -18,7 +18,7 @@
  *   virtual:atlas-catalogue-index  one small entry per catalogue item, for Today, the Deck and the Library list
  *   virtual:atlas-designs    a loader per bucket; virtual:atlas-designs/<n> holds the designs of bucket n
  *   virtual:atlas-internships  the internship goals (data/internships*.json, INTERNSHIPS)
- *   virtual:atlas-portfolio    the nine portfolio projects with their docs and designs (data/portfolio/, ATLAS-PORTFOLIO)
+ *   virtual:atlas-portfolio    the portfolio's two sets with their docs and designs (data/portfolio/, ATLAS-PORTFOLIO, ATLAS-SWE)
  *
  * A schema error or a duplicate id in /data fails `vite build` (and shows the overlay in dev).
  */
@@ -28,7 +28,7 @@ import { loadCatalogue } from './load-catalogue.ts';
 import { loadDesigns } from './load-designs.ts';
 import { loadDocs } from './load-docs.ts';
 import { loadInternships } from './load-internships.ts';
-import { loadPortfolio } from './load-portfolio.ts';
+import { loadPortfolios } from './load-portfolio.ts';
 import { DESIGN_BUCKETS, designBucket } from '../../src/seed/design.ts';
 import { entryOf } from '../../src/seed/catalogue.ts';
 import { parseDoc } from '../../src/lib/project-doc.ts';
@@ -82,9 +82,9 @@ export function atlasSeed(): Plugin {
         return asModule(goals);
       }
       if (id === RESOLVED.get(PORTFOLIO_ID)) {
-        const { portfolio, errors } = loadPortfolio({ seed, internships: loadInternships(seed).goals });
+        const { sets, errors } = loadPortfolios({ seed, internships: loadInternships(seed).goals });
         if (errors.length > 0) throw new Error('The portfolio in data/portfolio/ is invalid:\n  - ' + errors.join('\n  - '));
-        return asModule(portfolio);
+        return asModule(sets);
       }
       if (id === RESOLVED.get(CATALOGUE_ID) || id === RESOLVED.get(CATALOGUE_INDEX_ID)) {
         const { items, errors } = loadCatalogue(seed);

@@ -45,9 +45,9 @@ declare module 'virtual:atlas-internships' {
 }
 
 declare module 'virtual:atlas-portfolio' {
-  /** The portfolio (ATLAS-PORTFOLIO, data/portfolio/): the nine projects, their docs and designs; null without the file. */
-  const portfolio: import('./portfolio.ts').PortfolioSeed | null;
-  export default portfolio;
+  /** The portfolio (ATLAS-PORTFOLIO, ATLAS-SWE, data/portfolio/): its sets, NVIDIA first, with their docs and designs. */
+  const sets: import('./portfolio.ts').PortfolioSeed[];
+  export default sets;
 }
 
 declare module 'virtual:atlas-designs' {
