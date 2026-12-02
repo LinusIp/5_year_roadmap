@@ -2960,6 +2960,9 @@ the target has its own (then the old one stays, as on any removed row), and logg
 start (three lookups and a scan of the day logs) rather than once, so a state that arrives later through Sync moves
 too. The synced data holds nothing under the three ids, so for this user nothing moved.
 
+**Links.** The one-off `links-atlas-19` job checked the 36 new rows from the runner (run 46876530678): 35 ok, 0
+failed, 1 to check by hand (WCAG 2.2 at w3.org, a 403 bot check). Every URL is the file's; none was changed.
+
 **The PMPP row keeps its curated fields.** The file's 5th-edition row updates `pmpp-book`'s title, provider, summary,
 quality and priority as the prompt lists; its tracks, level, hours and URL (already the 5th edition's) stay.
 

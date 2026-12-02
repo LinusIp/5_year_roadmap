@@ -55,5 +55,9 @@ the others are unchanged. By roadmap: software-architect 1,089 to 1,103, ai-engi
 
 ## Links
 
-See the pull request: the container cannot resolve the hosts, so CI runs `npm run check:links -- --in
-data/resources/library-atlas-19.yaml` in a one-off job.
+The container cannot resolve the hosts, so the pull request's CI ran `npm run check:links -- --in
+data/resources/library-atlas-19.yaml` in a one-off `links-atlas-19` job, removed before the merge (run 46876530678):
+36 URLs, 35 ok, 0 failed, 1 to check by hand. That one is WCAG 2.2 (`https://www.w3.org/TR/WCAG22/`), which answered
+the runner with a 403 bot check ("Just a moment..."): a host that turns scripts away, never counted as broken. Three
+redirected to a newer page of the same site (KEDA's docs to 2.21, Android's offline-first guide, memtier_benchmark to
+the redis organisation). Every URL is the file's; none was changed.
