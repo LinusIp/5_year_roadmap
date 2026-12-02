@@ -1,0 +1,92 @@
+overview: Firmware that samples an IMU at a steady 400 Hz, fuses the readings into an orientation and reports it while sleeping
+  as much as possible. Interrupts and DMA move sensor data without the CPU, and prioritised RTOS tasks run the filter and
+  telemetry. Signed updates boot in a test mode and roll back if the new image fails.
+learn:
+- name: An RTOS
+  ref: docs-zephyr
+- name: Tasks and queues
+  ref: docs-freertos
+- name: Orientation filtering
+  ref: paper-sola-quaternion-kinematics-eskf
+- name: Kalman filters
+  ref: book-labbe-kalman-bayesian-filters-python
+- name: Rules for safety-critical code
+  ref: article-power-of-ten
+stats:
+- value: 400 Hz
+  label: sampling rate
+- value: '0'
+  label: deadline misses allowed over an hour
+components:
+- id: drivers
+  name: Sensor drivers
+  role: Read the IMU and environmental sensor with interrupts and DMA.
+  tech: I2C or SPI · DMA
+  talksTo:
+  - fusion
+  kind: core
+- id: fusion
+  name: Fusion task
+  role: Runs the error-state Kalman filter on every sample.
+  tech: RTOS task · quaternions
+  talksTo:
+  - telemetry
+  kind: core
+- id: telemetry
+  name: Telemetry task
+  role: Batches readings and publishes over MQTT.
+  tech: RTOS task · MQTT
+  talksTo:
+  - backend
+  kind: core
+- id: power
+  name: Power manager
+  role: Enters low-power modes when tasks are idle.
+  tech: idle hook · sleep modes
+  talksTo: []
+  kind: core
+- id: boot
+  name: Bootloader
+  role: Verifies signed images and rolls back failed updates.
+  tech: MCUboot
+  talksTo: []
+  kind: core
+- id: backend
+  name: Backend
+  role: Stores telemetry and serves a dashboard.
+  tech: MQTT broker · small web app
+  talksTo: []
+  kind: external
+flow:
+- component: drivers
+  text: A timer interrupt starts a **DMA** read of the IMU's FIFO; completion posts samples to a queue.
+- component: fusion
+  text: The fusion task predicts with the gyroscope and corrects with the accelerometer, updating the **quaternion**.
+- component: telemetry
+  text: Every second the telemetry task publishes a batch over MQTT.
+- component: power
+  text: With nothing ready to run, the idle hook puts the chip into a **sleep** mode until the next interrupt.
+- component: boot
+  text: On an update, the new image boots in test mode and must confirm itself, or MCUboot **rolls back**.
+interface:
+  lang: c
+  code: |-
+    typedef struct {
+        uint32_t t_us;            /* timestamp from the hardware timer */
+        int16_t  acc[3], gyr[3];  /* raw counts, scaled by the driver */
+    } imu_sample_t;
+
+    /* Posted from the DMA-complete interrupt; never blocks. */
+    int imu_post(const imu_sample_t *s);
+decisions:
+- choice: DMA and interrupts for sensor reads
+  instead: Polling the sensor from a task
+  why: The CPU sleeps during transfers, and timing no longer depends on task scheduling.
+- choice: An error-state Kalman filter
+  instead: A complementary filter only
+  why: It handles gyroscope bias explicitly; the comparison shows what that buys.
+- choice: MCUboot with test boots and rollback
+  instead: Overwriting the image in place
+  why: A failed update must never leave the device unable to boot.
+watchOut: Measure power with the debugger disconnected. An attached debug probe keeps the chip's debug domain powered and
+  can make sleep current look ten times higher, or lower, than it really is.

@@ -1,0 +1,97 @@
+overview: 'A small production platform where everything is code: Terraform builds the infrastructure and Argo CD keeps the
+  cluster equal to a Git repository. Releases roll out as canaries and roll back on errors, and every service reports traces
+  and metrics through OpenTelemetry. Alerts fire on error-budget burn, not on raw resource use.'
+learn:
+- name: Kubernetes
+  ref: docs-kubernetes-concepts
+- name: Infrastructure as code
+  ref: terraform-tutorials
+- name: GitOps
+  ref: docs-argo-cd
+- name: SLOs
+  ref: chapter-sre-workbook-implementing-slos
+- name: Burn-rate alerts
+  ref: chapter-sre-workbook-alerting-on-slos
+- name: Telemetry
+  ref: opentelemetry-docs
+stats:
+- value: '1'
+  label: command to rebuild everything
+- value: '4'
+  label: game-day failures with postmortems
+components:
+- id: tf
+  name: Terraform
+  role: Creates the cluster, network, database and storage.
+  tech: Terraform · remote state
+  talksTo:
+  - cluster
+  kind: offline
+- id: git
+  name: Config repository
+  role: Holds the desired state of every service.
+  tech: Git · Helm or Kustomize
+  talksTo: []
+  kind: core
+- id: argo
+  name: Argo CD
+  role: Makes the cluster match the repository.
+  tech: Argo CD
+  talksTo:
+  - cluster
+  - git
+  kind: core
+- id: cluster
+  name: Cluster and services
+  role: Runs the services and the canary rollouts.
+  tech: Kubernetes
+  talksTo:
+  - otel
+  kind: core
+- id: otel
+  name: Telemetry pipeline
+  role: Collects traces, metrics and logs.
+  tech: OpenTelemetry Collector · Prometheus
+  talksTo:
+  - grafana
+  kind: core
+- id: grafana
+  name: Dashboards and alerts
+  role: SLO dashboards and burn-rate alerts with runbooks.
+  tech: Grafana · Alertmanager
+  talksTo: []
+  kind: core
+flow:
+- component: git
+  text: A pull request bumps a service's image tag, and CI checks it.
+- component: argo
+  text: After merge, Argo CD syncs the change and starts a **canary** with 10% of traffic.
+- component: cluster
+  text: Both versions serve traffic and emit telemetry.
+- component: otel
+  text: The collector sends error rates and latencies to Prometheus, labelled by version.
+- component: grafana
+  text: If the canary's error rate burns the **error budget** too fast, the rollout rolls back and an alert links the runbook.
+interface:
+  lang: yaml
+  code: |-
+    # Multi-window burn-rate alert for a 99.9% availability SLO
+    - alert: BookitErrorBudgetBurn
+      expr: |
+        (job:slo_errors:ratio_rate1h{job="bookit"} > (14.4 * 0.001))
+        and
+        (job:slo_errors:ratio_rate5m{job="bookit"} > (14.4 * 0.001))
+      labels: { severity: page }
+      annotations: { runbook: "runbooks/bookit-errors.md" }
+decisions:
+- choice: GitOps with Argo CD
+  instead: Deploying from CI with kubectl
+  why: The repository is the record of what runs, and drift is corrected automatically.
+- choice: Alerts on error-budget burn
+  instead: Alerts on CPU and memory
+  why: Users feel errors and latency, not CPU; burn rates page only when the SLO is at risk.
+- choice: A scheduled game day
+  instead: Waiting for real incidents
+  why: Practising recovery when nothing is at stake is how runbooks get tested.
+watchOut: Tear down the cloud cluster after each session, and set a budget alert before you create it. An idle managed cluster
+  and its load balancers keep charging when you forget them.

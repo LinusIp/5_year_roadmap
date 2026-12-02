@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { loadInternships } from '../../scripts/lib/load-internships.ts';
-import { loadAliases, loadPortfolio } from '../../scripts/lib/load-portfolio.ts';
+import { loadAliases, loadPortfolio, loadPortfolios, PORTFOLIO_SETS } from '../../scripts/lib/load-portfolio.ts';
 import { DATA_DIR, loadSeedOrThrow } from '../../scripts/lib/load-seed.ts';
 import { createBackup, importBackup, serialiseBackup } from '../../src/db/backup.ts';
 import { AtlasDB } from '../../src/db/db.ts';
@@ -14,21 +14,24 @@ import { paceForBlock } from '../../src/lib/forecast.ts';
 import { laneBalance } from '../../src/lib/pace.ts';
 import { defaultSettings } from '../../src/lib/settings.ts';
 import {
-  allDoneWhen, currentProject, cycleStatus, daysToEvent, defaultStatus, isOverrun, isPortfolioRef, isRepoUrl, matchesSearch, planRowMeta, portfolioLabel, portfolioRef, portfolioTrack, progressLine, progressOf,
+  allDoneWhen, currentProject, cycleStatus, daysToEvent, defaultStatus, isElective, isOverrun, isPortfolioRef, isRepoUrl, matchesSearch, planRowMeta, portfolioLabel, portfolioRef, portfolioTrack, progressLine, progressOf,
   statusOf, timelineOf, windowLabel,
 } from '../../src/lib/portfolio.ts';
 import { parsePortfolio, renderPortfolio } from '../../src/sync/files.ts';
 import { idOfPortfolioPath, isPulledPath, pathsForRecord, portfolioPath } from '../../src/sync/paths.ts';
-import { readPortfolio } from '../../src/seed/portfolio.ts';
+import { PortfolioFileSchema, readPortfolio } from '../../src/seed/portfolio.ts';
 import type { PortfolioProject } from '../../src/seed/portfolio.ts';
 
-/** The portfolio (ATLAS-PORTFOLIO): data/portfolio/, the loader's checks, the rules and the progress store. */
+/** The portfolio (ATLAS-PORTFOLIO, ATLAS-SWE): data/portfolio/ and data/portfolio/swe/, the loader's checks, the rules and the progress store. */
 const seed = loadSeedOrThrow();
 const internships = loadInternships(seed).goals;
 const aliases = loadAliases(seed);
 const loaded = loadPortfolio({ seed, internships, aliases: aliases.aliases });
 const portfolio = loaded.portfolio!;
 const project = (id: string): PortfolioProject => portfolio.projects.find((p) => p.id === id)!;
+const sweLoaded = loadPortfolio({ seed, internships, aliases: aliases.aliases }, PORTFOLIO_SETS[1]);
+const swe = sweLoaded.portfolio!;
+const sweProject = (id: string): PortfolioProject => swe.projects.find((p) => p.id === id)!;
 const state = (patch: Partial<PortfolioState> = {}): PortfolioState => ({ id: 'nanoserve', milestones: [], doneWhen: [], ship: [], ...patch });
 
 const dirs: string[] = [];
@@ -48,12 +51,14 @@ function copy(change: (json: Record<string, unknown> & { projects: Record<string
 }
 
 describe('the files', () => {
-  it('load with no errors: nine projects, 47 milestones, a doc and a full design each, every related project still there', () => {
+  it('load with no errors: ten projects, 52 milestones, a doc and a full design each, every related project still there', () => {
     expect(aliases.errors).toEqual([]);
     expect(loaded.errors).toEqual([]);
     expect(loaded.warnings).toEqual([]);
-    expect(portfolio.projects.map((p) => p.id)).toEqual(['nanoserve', 'kernel-lab', 'minitrain', 'kvroute', 'forge', 'raftkv', 'splat', 'drive-perf', 'world-model-capstone']);
-    expect(portfolio.projects.reduce((n, p) => n + p.milestones.length, 0)).toBe(47);
+    expect(portfolio.projects.map((p) => p.id)).toEqual(['nanoserve', 'kernel-lab', 'minitrain', 'kvroute', 'forge', 'raftkv', 'splat', 'drive-perf', 'world-model-capstone', 'g1-gpu']);
+    expect(portfolio.projects.reduce((n, p) => n + p.milestones.length, 0)).toBe(52);
+    expect(portfolio.title).toBe('NVIDIA 2027');
+    expect(portfolio.key).toBe('nvidia');
     expect(Object.keys(portfolio.docs).sort()).toEqual(portfolio.projects.map((p) => p.id).sort());
     expect(Object.keys(portfolio.designs).sort()).toEqual(portfolio.projects.map((p) => p.id).sort());
     expect(portfolio.projects.filter((p) => p.core).map((p) => p.number)).toEqual([1, 2, 5]);
@@ -133,7 +138,7 @@ describe('the rules', () => {
     expect(progressOf(p, undefined)).toBe(0);
     expect(progressOf(p, state({ milestones: ['nanoserve-m1', 'nanoserve-m4'] }))).toBeCloseTo((56 + 96) / 336);
     expect(progressOf(p, state({ milestones: ['nanoserve-m1', 'not-a-milestone'] }))).toBeCloseTo(56 / 336);
-    expect(progressLine(portfolio.projects, new Map([['nanoserve', state({ status: 'building', milestones: ['nanoserve-m1'] })]]), '2026-11-05')).toBe('1 of 47 milestones · 1 building');
+    expect(progressLine(portfolio.projects, new Map([['nanoserve', state({ status: 'building', milestones: ['nanoserve-m1'] })]]), '2026-11-05')).toBe('1 of 52 milestones · 1 building');
   });
 
   it('show the overrun hint only past the last window by more than half its length, and never once done', () => {
@@ -147,14 +152,14 @@ describe('the rules', () => {
   it('name the window, the Plan row’s project, the countdown and the timeline from the data alone', () => {
     expect(windowLabel(project('nanoserve'))).toBe('Nov 2026 – Jun 2027');
     expect(windowLabel(project('world-model-capstone'))).toBe('Mar 2028 – Sep 2028');
-    expect(planRowMeta(portfolio.projects, new Map(), '2026-11-05')).toBe('9 projects · next: nanoserve');
-    expect(planRowMeta(portfolio.projects, new Map([['kernel-lab', state({ id: 'kernel-lab', status: 'building' })]]), '2026-11-05')).toBe('9 projects · building kernel-lab');
+    expect(planRowMeta(portfolio.projects, new Map(), '2026-11-05')).toBe('10 projects · next: nanoserve');
+    expect(planRowMeta(portfolio.projects, new Map([['kernel-lab', state({ id: 'kernel-lab', status: 'building' })]]), '2026-11-05')).toBe('10 projects · building kernel-lab');
     expect(currentProject(portfolio.projects, new Map(portfolio.projects.map((p) => [p.id, state({ id: p.id, status: 'done' })])), '2026-11-05')).toBeUndefined();
     expect(daysToEvent(portfolio.events[0]!, '2026-11-05')).toBe(208);
     const t = timelineOf(portfolio, '2026-11-16');
     expect(t.months[0]).toBe('2026-11');
-    expect(t.months.at(-1)).toBe('2028-09');
-    expect(t.months).toHaveLength(23);
+    expect(t.months.at(-1)).toBe('2028-12'); // g1-gpu, October to December 2028
+    expect(t.months).toHaveLength(26);
     expect(t.today).toBeCloseTo(15 / 30);
     expect(t.events).toEqual([{ index: 7, title: portfolio.events[0]!.title, date: '2027-06' }]);
     expect(t.rows[0]!.bars[0]).toMatchObject({ from: 0, to: 2, label: 'Nov 2026 – Jan 2027' });
@@ -168,6 +173,95 @@ describe('the rules', () => {
     expect(isRepoUrl('https://github.com/octo/nanoserve')).toBe(true);
     expect(isRepoUrl('https://gitlab.com/octo/nanoserve')).toBe(false);
     expect(isRepoUrl('https://github.com/octo')).toBe(false);
+  });
+});
+
+describe('the SWE 2027–28 catalogue', () => {
+  it('loads with no errors: 40 projects, 201 milestones, a doc and a full design each, 20 specs, every project in one with a level', () => {
+    expect(sweLoaded.errors).toEqual([]);
+    expect(sweLoaded.warnings).toEqual([]);
+    expect(swe.key).toBe('swe');
+    expect(swe.title).toBe('SWE 2027–28');
+    expect(swe.source_doc).toBeUndefined();
+    expect(swe.projects).toHaveLength(40);
+    expect(swe.projects.reduce((n, p) => n + p.milestones.length, 0)).toBe(201);
+    expect(swe.projects.reduce((n, p) => n + p.estHours, 0)).toBe(4530);
+    expect(Object.keys(swe.docs).sort()).toEqual(swe.projects.map((p) => p.id).sort());
+    expect(Object.keys(swe.designs).sort()).toEqual(swe.projects.map((p) => p.id).sort());
+    expect(swe.specs).toHaveLength(20);
+    const specs = new Set(swe.specs!.map((s) => s.id));
+    for (const p of swe.projects) {
+      expect(specs.has(p.spec!), p.id).toBe(true);
+      expect([1, 2, 3], p.id).toContain(p.level);
+      expect(p.tech_doc, p.id).toBeNull();
+    }
+    expect(swe.projects.map((p) => p.number)).toEqual(Array.from({ length: 40 }, (_, i) => i + 1));
+  });
+
+  it('has exactly eleven projects on the path, whose windows never overlap, and electives with no schedule', () => {
+    const path = swe.projects.filter((p) => p.core);
+    expect(path.map((p) => p.id).sort()).toEqual(['bookit', 'evalkit', 'fastcache', 'groundtruth', 'imagegen', 'ledger', 'matchbook', 'practice', 'rigid', 'studio', 'visiontrack']);
+    expect(path.reduce((n, p) => n + p.milestones.length, 0)).toBe(55);
+    expect(path.reduce((n, p) => n + p.estHours, 0)).toBe(1120);
+    const windows = path.flatMap((p) => p.schedule).sort((a, b) => a.from.localeCompare(b.from));
+    for (let i = 1; i < windows.length; i++) expect(windows[i]!.from > windows[i - 1]!.to, windows[i]!.from).toBe(true);
+    for (const p of swe.projects.filter((p) => !p.core)) expect(p.schedule, p.id).toEqual([]);
+  });
+
+  it('keeps every id apart from the NVIDIA set’s, and a project id in both sets fails', () => {
+    const both = loadPortfolios({ seed, internships, aliases: aliases.aliases });
+    expect(both.errors).toEqual([]);
+    expect(both.sets.map((s) => s.key)).toEqual(['nvidia', 'swe']);
+    const dir = mkdtempSync(join(tmpdir(), 'atlas-portfolio-'));
+    dirs.push(dir);
+    cpSync(join(DATA_DIR, 'portfolio'), join(dir, 'portfolio'), { recursive: true });
+    const file = join(dir, 'portfolio', 'swe', 'projects.json');
+    const json = JSON.parse(readFileSync(file, 'utf8'));
+    json.projects[0].milestones[0].id = 'nanoserve-m1';
+    writeFileSync(file, JSON.stringify(json));
+    expect(loadPortfolios({ seed, internships, dataDir: dir, aliases: aliases.aliases }).errors).toContain(
+      'data/portfolio/swe/projects.json: the id "nanoserve-m1" (a milestone of bookit) is already used in data/portfolio/projects.json (a milestone of nanoserve)',
+    );
+    json.projects[0].milestones[0].id = 'bookit-m1';
+    json.projects[0].id = 'nanoserve';
+    writeFileSync(file, JSON.stringify(json));
+    expect(loadPortfolios({ seed, internships, dataDir: dir, aliases: aliases.aliases }).errors).toContain('data/portfolio/swe/projects.json: the id "nanoserve" (a project) is already used in data/portfolio/projects.json (a project)');
+  });
+
+  it('accepts tech_doc null and an empty schedule, and refuses a spec that is not in specs or a project without a level', () => {
+    const raw = JSON.parse(readFileSync(join(DATA_DIR, 'portfolio', 'swe', 'projects.json'), 'utf8'));
+    expect(PortfolioFileSchema.safeParse(raw).success).toBe(true);
+    expect(readPortfolio(raw, 'f.json').errors).toEqual([]);
+    raw.projects[0].spec = 'astrology';
+    delete raw.projects[1].level;
+    expect(readPortfolio(raw, 'f.json').errors).toEqual(['f.json (bookit): spec "astrology" is not one of the file\'s specs', 'f.json (ledger): a catalogue project needs a level']);
+    const nvidia = JSON.parse(readFileSync(join(DATA_DIR, 'portfolio', 'projects.json'), 'utf8'));
+    nvidia.projects[0].tech_doc = null;
+    nvidia.projects[0].schedule = [];
+    expect(PortfolioFileSchema.safeParse(nvidia).success).toBe(true);
+  });
+
+  it('gives an elective the later status, no overrun and "Elective" for its window', () => {
+    const kernel = sweProject('kernel');
+    expect(isElective(kernel)).toBe(true);
+    expect(defaultStatus(kernel, '2026-12-02')).toBe('later');
+    expect(defaultStatus(kernel, '2030-01-01')).toBe('later');
+    expect(isOverrun(kernel, 'building', '2030-01-01')).toBe(false);
+    expect(windowLabel(kernel)).toBe('Elective');
+    expect(defaultStatus(sweProject('bookit'), '2026-12-02')).toBe('next');
+    expect(windowLabel(sweProject('bookit'))).toBe('Dec 2026 – Jan 2027');
+  });
+
+  it('draws the path alone on the timeline, December 2026 to December 2028, and names the path on Plan’s row', () => {
+    const t = timelineOf(swe, '2026-12-02');
+    expect(t.months[0]).toBe('2026-12');
+    expect(t.months.at(-1)).toBe('2028-12');
+    expect(t.rows.map((r) => r.project.id)).toEqual(swe.projects.filter((p) => p.core).sort((a, b) => a.number - b.number).map((p) => p.id));
+    expect(t.events.map((e) => e.date)).toEqual(['2027-12', '2028-06']);
+    expect(planRowMeta(swe.projects, new Map(), '2026-12-02')).toBe('40 projects · next: bookit');
+    // An elective is named only while it is being built.
+    expect(planRowMeta(swe.projects, new Map([['kernel', state({ id: 'kernel', status: 'building' })]]), '2026-12-02')).toBe('40 projects · building kernel');
+    expect(progressLine(swe.projects.filter((p) => p.core), new Map(), '2026-12-02', 'path milestones')).toBe('0 of 55 path milestones · 0 building');
   });
 });
 

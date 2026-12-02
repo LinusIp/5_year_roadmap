@@ -1416,3 +1416,20 @@ Verified on this machine (Linux, Chromium 140):
   three 4–5★ rows of every type; four Engineering chips have fewer than three blogs).
 - Tests: `tests/unit/quality-pass.test.ts`. Screenshots redrawn on CI.
 
+
+## Pull request #57: the SWE 2027–28 catalogue, Project 10 and library v29 + v30
+
+- Library v29 + v30: 36 rows added (`library-atlas-19.yaml`), PMPP updated to its 5th edition, three rows removed
+  (`book-pmpp-4e`, `cmu-10-714`, `nvidia-dli-cuda`) with their aliases and a start-up move of a device's progress on
+  them (`src/db/moved-ids.ts`). Resources: 7,751 to 7,784 (`docs/imports-atlas-library-19.md`).
+- The NVIDIA set: Project 10, `g1-gpu` (10 projects, 52 milestones). A second set, SWE 2027–28 (`data/portfolio/swe/`):
+  40 projects in 20 areas, 201 milestones, 11 on a dated path. The schema takes `title`, `specs`, `levels`, a
+  project's `spec` and `level`, an empty schedule and a null tech doc; the loader reads both sets and checks ids
+  across them; `validate:data` prints a line per set.
+- `#/portfolio` and `#/portfolio/swe` behind a set switcher; the catalogue's Path · All and level filters, cards
+  grouped by area, level chips and "On the path" or "Elective"; electives default to later and never overrun; the
+  project page names its area and level and hides the Claude link and the Roles tile when there are none; a Plan row
+  per set; the Library tile and search cover both sets.
+- Tests: `tests/unit/portfolio.test.ts` (the SWE set, the cross-set check, electives, the path's timeline),
+  `tests/unit/moved-ids.test.ts`, `tests/e2e/portfolio-swe.spec.ts`; screenshots of the SWE list, its areas and a
+  project on Overview and Tech doc.

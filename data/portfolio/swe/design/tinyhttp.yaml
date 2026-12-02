@@ -1,0 +1,90 @@
+overview: A web server built from system calls up. One event loop per core watches its sockets with epoll and moves each
+  connection through a small state machine. An incremental parser handles requests that arrive in pieces, and static files
+  are sent with sendfile so their bytes never enter user space.
+learn:
+- name: Sockets
+  ref: beej-network-programming
+- name: HTTP/1.1 message syntax
+  ref: paper-rfc-9112-http11
+- name: Event-driven IO
+  ref: docs-man7-epoll
+- name: How nginx is built
+  ref: article-aosa-nginx
+stats:
+- value: 10,000
+  label: idle keep-alive connections held open
+- value: 24 h
+  label: of parser fuzzing
+components:
+- id: loop
+  name: Event loops
+  role: One per core, each with its own listening socket, waiting on epoll.
+  tech: epoll · SO_REUSEPORT
+  talksTo:
+  - conn
+  kind: core
+- id: conn
+  name: Connection state machine
+  role: Tracks reading, writing and keep-alive for each connection.
+  tech: C
+  talksTo:
+  - parser
+  - files
+  kind: core
+- id: parser
+  name: Request parser
+  role: Parses bytes as they arrive, with size limits.
+  tech: C · RFC 9112
+  talksTo: []
+  kind: core
+- id: files
+  name: Static files
+  role: Sends file contents straight from the page cache.
+  tech: sendfile · Range
+  talksTo: []
+  kind: core
+- id: timers
+  name: Timer wheel
+  role: Closes idle and slow connections.
+  tech: C
+  talksTo:
+  - conn
+  kind: core
+- id: fuzz
+  name: Fuzzer
+  role: Feeds the parser random and mutated requests.
+  tech: libFuzzer · AddressSanitizer
+  talksTo:
+  - parser
+  kind: offline
+flow:
+- component: loop
+  text: epoll reports a socket is readable; the loop reads until **EAGAIN**.
+- component: parser
+  text: The parser consumes the new bytes and either asks for more or returns a complete request.
+- component: conn
+  text: The connection moves to writing and queues the response headers.
+- component: files
+  text: The file body goes out with **sendfile**; partial writes resume when the socket is writable again.
+- component: timers
+  text: After the response the connection waits for the next request, and the **timer wheel** closes it if it stays idle.
+interface:
+  lang: c
+  code: |-
+    typedef enum { PARSE_INCOMPLETE, PARSE_DONE, PARSE_ERROR } parse_status;
+
+    /* Consumes bytes from buf; may be called many times per request. */
+    parse_status http_parse(http_parser *p, const char *buf, size_t len, size_t *consumed,
+                            http_request *out);
+decisions:
+- choice: One event loop per core with SO_REUSEPORT
+  instead: One loop handing connections to worker threads
+  why: No shared queue or locks, and the kernel balances accepts.
+- choice: An incremental parser
+  instead: Reading until a blank line, then parsing
+  why: Requests arrive in arbitrary pieces, and pipelined requests share reads.
+- choice: sendfile for static files
+  instead: read and write through a buffer
+  why: It skips copying file bytes into user space.
+watchOut: With edge-triggered epoll you are told once that data arrived. Read until EAGAIN every time, or a connection with
+  buffered bytes will hang forever.

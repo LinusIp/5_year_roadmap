@@ -1,0 +1,93 @@
+overview: A collaborative editor where each browser keeps the whole document as a CRDT and syncs by exchanging operations.
+  Every character has a unique id, so concurrent edits merge the same way on every copy no matter the order they arrive
+  in. A relay server forwards operations, and IndexedDB keeps the document and unsent edits for offline work.
+learn:
+- name: Why CRDTs are hard
+  ref: video-kleppmann-crdts-hard-parts
+- name: Local-first software
+  ref: article-local-first-software
+- name: CRDT theory
+  ref: paper-crdts-shapiro
+- name: Rich-text CRDTs
+  ref: article-peritext
+stats:
+- value: 10,000
+  label: random concurrent sessions tested in CI
+- value: '0'
+  label: divergences allowed
+components:
+- id: editor
+  name: Editor
+  role: Turns key presses into operations and shows remote edits and cursors.
+  tech: React · ProseMirror
+  talksTo:
+  - crdt
+  kind: core
+- id: crdt
+  name: Sequence CRDT
+  role: Holds the text with a unique id per character and merges operations.
+  tech: TypeScript
+  talksTo: []
+  kind: core
+- id: store
+  name: Local store
+  role: Keeps the document, snapshots and an outbox of unsent operations.
+  tech: IndexedDB
+  talksTo: []
+  kind: core
+- id: sync
+  name: Sync client
+  role: Sends the outbox and receives remote operations over a WebSocket.
+  tech: WebSocket
+  talksTo:
+  - relay
+  - crdt
+  kind: core
+- id: relay
+  name: Relay server
+  role: Stores and forwards operations per document.
+  tech: Node.js
+  talksTo: []
+  kind: external
+- id: proptest
+  name: Convergence tests
+  role: Simulates replicas with random edits and delivery orders.
+  tech: fast-check
+  talksTo:
+  - crdt
+  kind: offline
+flow:
+- component: editor
+  text: A user types a word; each character becomes an insert naming the **id** of the character before it.
+- component: crdt
+  text: The CRDT applies the inserts locally at once.
+- component: store
+  text: The operations go to the **outbox** in IndexedDB, so nothing is lost offline.
+- component: sync
+  text: When connected, the outbox goes to the relay, and remote operations come back in any order.
+- component: crdt
+  text: Concurrent inserts at the same spot are ordered by id, so every replica **converges** to the same text.
+interface:
+  lang: typescript
+  code: |-
+    type Id = { replica: string; counter: number };
+    type Op =
+      | { kind: 'insert'; id: Id; after: Id | null; char: string; marks?: Mark[] }
+      | { kind: 'delete'; id: Id };
+
+    interface Doc {
+      apply(op: Op): void;          // idempotent and commutative
+      text(): string;
+    }
+decisions:
+- choice: Your own CRDT, with Yjs and Automerge as baselines
+  instead: Building on Yjs from the start
+  why: Writing it is the point; the baselines show what production engineering adds.
+- choice: Property tests with random delivery orders
+  instead: Hand-written merge cases
+  why: Divergence bugs hide in orderings nobody thinks to write down.
+- choice: A relay that only forwards operations
+  instead: A server that owns the document
+  why: The browser stays the source of truth, which is what makes offline editing work.
+watchOut: Ordering concurrent inserts by timestamp alone interleaves two users' words letter by letter. Test two users typing
+  whole words at the same position before you trust the merge.

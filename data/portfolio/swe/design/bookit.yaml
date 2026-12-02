@@ -1,0 +1,94 @@
+overview: A booking API where the database, not the application, guarantees that a room is never booked twice. A FastAPI
+  service checks who is calling, validates the request and writes the booking and its idempotency key in one transaction.
+  PostgreSQL's exclusion constraint rejects any overlapping booking, so concurrent requests cannot race past each other.
+learn:
+- name: Resource-oriented API design
+  ref: docs-google-aip
+- name: Transactions and isolation
+  ref: docs-postgres-concurrency-control
+- name: Idempotency keys
+  ref: article-brandur-idempotency-keys-postgres
+- name: Authentication done safely
+  ref: owasp-authentication-cheat-sheet
+- name: Load testing
+  ref: k6-docs
+stats:
+- value: '50'
+  label: concurrent requests in the double-booking test
+- value: '1'
+  label: booking they are allowed to create
+components:
+- id: api
+  name: API service
+  role: Validates requests, runs the routes and returns one error format.
+  tech: FastAPI · Pydantic
+  talksTo:
+  - auth
+  - bookings
+  kind: core
+- id: auth
+  name: Auth
+  role: Turns a bearer token into a user and checks what they may do.
+  tech: FastAPI dependency · hashed passwords
+  talksTo: []
+  kind: core
+- id: bookings
+  name: Booking logic
+  role: Writes the booking and its idempotency key in one transaction.
+  tech: SQLAlchemy 2
+  talksTo:
+  - db
+  kind: core
+- id: db
+  name: PostgreSQL
+  role: Stores everything and rejects overlapping bookings with an exclusion constraint.
+  tech: PostgreSQL · Alembic
+  talksTo: []
+  kind: core
+- id: tests
+  name: Test and load suite
+  role: Runs the concurrency test, the API tests and the k6 load test.
+  tech: pytest · k6
+  talksTo:
+  - api
+  kind: offline
+- id: ci
+  name: CI and deploy
+  role: Runs the suite on every push and deploys the image.
+  tech: GitHub Actions · Docker
+  talksTo:
+  - tests
+  kind: offline
+flow:
+- component: api
+  text: A client sends `POST /v1/bookings` with an **Idempotency-Key** header.
+- component: auth
+  text: Auth resolves the token to a user and checks they may book this room.
+- component: bookings
+  text: 'The service looks up the key: a stored response is returned as it was, with no new write.'
+- component: db
+  text: Otherwise it inserts the booking and the key in one transaction, and the **exclusion constraint** rejects any overlap.
+- component: api
+  text: The client gets 201 with the booking, or 409 naming the clashing slot.
+interface:
+  lang: python
+  code: |-
+    @router.post("/v1/bookings", status_code=201)
+    async def create_booking(
+        body: BookingIn,
+        user: User = Depends(current_user),
+        idempotency_key: str = Header(alias="Idempotency-Key"),
+    ) -> BookingOut:
+        """409 if the slot overlaps an existing booking; a repeated key returns the first response."""
+decisions:
+- choice: An exclusion constraint in PostgreSQL
+  instead: Checking for clashes in Python before inserting
+  why: Two requests can both pass a check; only the database sees every write.
+- choice: Cursor pagination
+  instead: Offset and limit
+  why: Offsets skip or repeat rows when bookings are added between pages.
+- choice: Tests against a real PostgreSQL
+  instead: Mocking the database
+  why: Constraints and isolation only exist in the real thing.
+watchOut: The idempotency key must be stored in the same transaction as the booking. If it is written afterwards, a crash
+  between the two writes lets a retry create a second booking.

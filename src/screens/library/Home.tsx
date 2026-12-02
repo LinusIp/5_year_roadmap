@@ -324,12 +324,13 @@ export function LibraryHome({
                 </button>
               </li>
             ))}
-            {/* The portfolio (ATLAS-PORTFOLIO): a tile of its own, apart from Projects; its nine never count there. */}
-            {portfolio && (
+            {/* The portfolio (ATLAS-PORTFOLIO, ATLAS-SWE): a tile of its own, apart from Projects; neither set's projects
+                ever count there. The tile shows both sets' counts and opens the first. */}
+            {portfolio && portfolio.length > 0 && (
               <li>
-                <Link to="/portfolio" className="lane-tile lane-2 flex min-h-[72px] w-full flex-col items-center justify-center gap-0.5 rounded-[14px] px-2 py-2" aria-label={'Portfolio, ' + plural(portfolio.projects.length, 'project')}>
+                <Link to="/portfolio" className="lane-tile lane-2 flex min-h-[72px] w-full flex-col items-center justify-center gap-0.5 rounded-[14px] px-2 py-2" aria-label={'Portfolio, ' + portfolio.map((s) => (s.title ?? 'Projects') + ' ' + plural(s.projects.length, 'project')).join(', ')}>
                   <Icon name="trophy" size={18} />
-                  <span className="text-chip font-semibold leading-tight">{count(portfolio.projects.length)}</span>
+                  <span className="text-chip font-semibold leading-tight">{portfolio.map((s) => count(s.projects.length)).join(' + ')}</span>
                   <span className="text-[11px] font-semibold">Portfolio</span>
                 </Link>
               </li>

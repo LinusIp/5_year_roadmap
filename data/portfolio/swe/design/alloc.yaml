@@ -1,0 +1,84 @@
+overview: An allocator built from large segments split into pages, each page serving one size class. Each thread allocates
+  and frees on its own pages without locks, and frees from other threads go to a separate atomic list per page. Empty pages
+  are returned to the operating system after a delay.
+learn:
+- name: Allocator labs
+  ref: csapp-labs
+- name: Free-list sharding
+  ref: paper-mimalloc
+- name: Arenas and thread caches
+  ref: paper-jemalloc
+- name: Object caching
+  ref: paper-slab-allocator
+stats:
+- value: '3'
+  label: 'allocators compared: glibc, jemalloc and mimalloc'
+- value: '16'
+  label: threads in the stress test
+components:
+- id: api
+  name: malloc API
+  role: malloc, free, realloc and friends, preloadable into any program.
+  tech: C · LD_PRELOAD
+  talksTo:
+  - tcache
+  kind: core
+- id: tcache
+  name: Thread heap
+  role: This thread's pages, one per size class in use.
+  tech: thread-local storage
+  talksTo:
+  - pages
+  kind: core
+- id: pages
+  name: Pages
+  role: Each serves one size class, with local and remote free lists.
+  tech: C · atomics
+  talksTo:
+  - segments
+  kind: core
+- id: segments
+  name: Segments
+  role: Large aligned regions from the OS, split into pages.
+  tech: mmap · madvise
+  talksTo: []
+  kind: core
+- id: stress
+  name: Stress and sanitizer tests
+  role: Random multi-threaded allocation sequences checked for corruption.
+  tech: ASan · TSan
+  talksTo:
+  - api
+  kind: offline
+flow:
+- component: api
+  text: A thread calls `malloc(48)`, which rounds up to the **48-byte size class**.
+- component: tcache
+  text: The thread heap finds its current page for that class.
+- component: pages
+  text: It pops a block from the page's **local free list** with no lock.
+- component: pages
+  text: When another thread frees a block, it goes on the page's **remote free list** with one atomic push.
+- component: segments
+  text: A page that stays empty is **decommitted** with madvise, and its memory returns to the OS.
+interface:
+  lang: c
+  code: |-
+    typedef struct page {
+        void*  local_free;        /* owner thread only */
+        _Atomic(void*) remote_free; /* other threads push here */
+        uint16_t size_class, used, capacity;
+        struct page* next;
+    } page_t;
+decisions:
+- choice: Free lists sharded per page
+  instead: One free list per size class
+  why: Blocks freed together stay together, which keeps locality and limits contention.
+- choice: A separate atomic list for remote frees
+  instead: Locking the owner's page
+  why: Cross-thread frees never stall the owning thread.
+- choice: Delayed decommit
+  instead: Returning empty pages at once
+  why: Workloads that free and reallocate in bursts would pay for mmap again and again.
+watchOut: Your malloc must never call anything that allocates, including printf and some thread-local storage set-up. Keep
+  the first-call path free of library calls, or preloading will recurse and crash.

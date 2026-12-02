@@ -1,0 +1,93 @@
+overview: A training pipeline that makes a small open model better at Uzbek. Supervised fine-tuning teaches it from translation
+  and instruction examples through small LoRA adapters, and preference tuning (DPO) then pushes it toward the answers you
+  rated higher. One evaluation harness scores every checkpoint against NLLB and the base model, so each step becomes a number.
+learn:
+- name: LoRA adapters
+  ref: paper-lora
+- name: Direct preference optimisation
+  ref: paper-dpo
+- name: Post-training recipes
+  ref: paper-tulu-3
+- name: Translation baselines
+  ref: paper-nllb
+- name: Translation metrics
+  ref: repo-unbabel-comet
+- name: Documenting datasets
+  ref: paper-datasheets-for-datasets
+stats:
+- value: '100'
+  label: sentences you rate blind for every model
+- value: '2'
+  label: translation directions scored on FLORES+
+components:
+- id: data
+  name: Data pipeline
+  role: Cleans, de-duplicates and splits the corpus, keeping FLORES+ out of training.
+  tech: Python · Hugging Face datasets
+  talksTo:
+  - sft
+  kind: core
+- id: sft
+  name: SFT trainer
+  role: Fine-tunes LoRA adapters on translation and instruction examples.
+  tech: TRL · PEFT
+  talksTo:
+  - evalh
+  kind: core
+- id: dpo
+  name: DPO trainer
+  role: Tunes the SFT model on preference pairs from your ratings.
+  tech: TRL
+  talksTo:
+  - evalh
+  kind: core
+- id: evalh
+  name: Eval harness
+  role: Scores every checkpoint with chrF++, COMET and blind ratings.
+  tech: sacreBLEU · COMET
+  talksTo: []
+  kind: core
+- id: serve
+  name: Serving
+  role: Runs the merged, quantised model behind an OpenAI-compatible API.
+  tech: vLLM or llama.cpp
+  talksTo: []
+  kind: offline
+- id: hub
+  name: Hugging Face Hub
+  role: Hosts the model, the dataset card and the evaluation code.
+  tech: Hugging Face Hub
+  talksTo: []
+  kind: external
+flow:
+- component: data
+  text: The pipeline cleans the corpus and checks that no **FLORES+** sentence appears in training.
+- component: sft
+  text: SFT trains **LoRA** adapters on the frozen base for a few epochs.
+- component: evalh
+  text: The harness scores the checkpoint with **chrF++** and COMET in both directions.
+- component: dpo
+  text: Preference pairs from your ratings train the SFT model with **DPO**.
+- component: evalh
+  text: The harness scores it again and writes a blind rating file for you, so every step is compared **like for like**.
+interface:
+  lang: python
+  code: |-
+    from peft import LoraConfig
+    from trl import SFTConfig, SFTTrainer
+
+    peft = LoraConfig(r=16, lora_alpha=32, target_modules="all-linear", lora_dropout=0.05)
+    trainer = SFTTrainer(model=BASE_ID, train_dataset=train, args=SFTConfig(output_dir="runs/sft-r16"), peft_config=peft)
+    trainer.train()
+decisions:
+- choice: LoRA adapters on a frozen base
+  instead: Full fine-tuning
+  why: It fits one GPU, trains fast, and keeps the base model as a clean baseline.
+- choice: NLLB as the baseline to beat
+  instead: Comparing only with the base model
+  why: A dedicated translation model is the honest bar for translation.
+- choice: DPO on your own ratings
+  instead: RLHF with a learned reward model
+  why: DPO needs no reward model or sampling loop, which suits a one-person project.
+watchOut: Web-crawled parallel text often contains the benchmark's own sentences. Check the FLORES+ devtest against your
+  training data before the first run, or every score is inflated.

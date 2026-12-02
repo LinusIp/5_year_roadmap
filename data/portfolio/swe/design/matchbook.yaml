@@ -1,0 +1,96 @@
+overview: A matching engine built as a pipeline of pinned threads joined by lock-free ring buffers, with all the matching
+  on one thread. The book uses arrays and pre-allocated intrusive lists, so matching an order never allocates or locks.
+  Every input is journalled first, so replaying the journal rebuilds exactly the same book and output.
+learn:
+- name: Single-threaded business logic
+  ref: article-fowler-lmax
+- name: Ring buffers between threads
+  ref: repo-lmax-disruptor
+- name: Tail-latency measurement
+  ref: talk-gil-tene-how-not-to-measure-latency
+- name: Lock-free basics
+  ref: article-preshing-lockfree-intro
+- name: Data-structure efficiency
+  ref: talk-carruth-efficiency-algorithms-data-structures
+stats:
+- value: p99.99
+  label: the deepest percentile reported
+- value: 10 M
+  label: orders replayed to identical output
+components:
+- id: gateway
+  name: Gateway
+  role: Decodes binary order messages from UDP and timestamps them.
+  tech: UDP · C++
+  talksTo:
+  - inring
+  kind: core
+- id: inring
+  name: Input ring
+  role: Hands events to the matching core without locks.
+  tech: SPSC ring buffer
+  talksTo:
+  - engine
+  kind: core
+- id: engine
+  name: Matching core
+  role: Journals each event and matches it against the book.
+  tech: single thread · C++
+  talksTo:
+  - book
+  - outring
+  kind: core
+- id: book
+  name: Order book
+  role: Price levels in arrays and orders in pooled intrusive lists.
+  tech: C++
+  talksTo: []
+  kind: core
+- id: outring
+  name: Output ring and publisher
+  role: Sends fills and book updates and flushes the journal.
+  tech: SPSC ring buffer · UDP
+  talksTo: []
+  kind: core
+- id: sim
+  name: Market simulator
+  role: Generates open-loop order flow and records latency histograms.
+  tech: Python · HdrHistogram
+  talksTo:
+  - gateway
+  kind: offline
+flow:
+- component: gateway
+  text: A buy order arrives over UDP, is decoded and **timestamped**.
+- component: inring
+  text: The gateway writes it into the input ring; the matching thread spins on the next slot.
+- component: engine
+  text: The core appends the event to the **journal** buffer before touching the book.
+- component: book
+  text: It walks the best ask levels, filling against the oldest orders first (**price-time priority**).
+- component: outring
+  text: Fills and the book update go to the output ring, and the publisher sends them and flushes the journal.
+interface:
+  lang: cpp
+  code: |-
+    struct alignas(64) OrderMsg {
+        uint64_t client_id, order_id;
+        int64_t  price_ticks;     // fixed-point price
+        uint32_t qty;
+        Side     side;            // Buy | Sell
+        MsgType  type;            // New | Cancel | Modify
+        uint64_t recv_ns;         // set by the gateway
+    };
+decisions:
+- choice: All matching on one thread
+  instead: Locks around a shared book
+  why: One thread needs no locks, stays in cache and makes replay deterministic.
+- choice: Arrays of price levels and pooled orders
+  instead: Maps and heap-allocated orders
+  why: No allocation and few cache misses on the hot path.
+- choice: Open-loop load and HdrHistogram
+  instead: Timing a closed loop with averages
+  why: Closed loops hide queueing, and averages hide the tail that matters.
+watchOut: 'Coordinated omission: if the load generator waits for a slow response before sending the next order, the slow
+  period produces few samples and the tail looks far better than it is. Send on a fixed schedule and measure from the intended
+  send time.'

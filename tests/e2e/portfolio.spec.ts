@@ -5,18 +5,19 @@ import { DEMO_TIME, demoBackupText } from '../../scripts/lib/demo.ts';
 import { open, reload, writesSettled } from './helpers.ts';
 
 /**
- * The portfolio (ATLAS-PORTFOLIO): nine flagship projects in a section of their own. Plan's row opens it; a ticked
- * milestone moves the card and is the same tick in the tech doc; every doc draws its diagram; the nine never appear
- * among the plan's, the Library's or the Internships screen's projects; time logged to one counts for the day and
- * leaves every lane's forecast as it was.
+ * The portfolio (ATLAS-PORTFOLIO), its NVIDIA 2027 set: ten flagship projects in a section of their own. Plan's row
+ * opens it; a ticked milestone moves the card and is the same tick in the tech doc; every doc draws its diagram; the
+ * ten never appear among the plan's, the Library's or the Internships screen's projects; time logged to one counts for
+ * the day and leaves every lane's forecast as it was. The SWE 2027–28 set is in portfolio-swe.spec.ts.
  */
 test.use({ timezoneId: 'Asia/Tashkent', serviceWorkers: 'block', viewport: { width: 390, height: 844 } });
 
 const NOVEMBER = new Date('2026-11-16T10:30:00+05:00');
-const IDS = ['nanoserve', 'kernel-lab', 'minitrain', 'kvroute', 'forge', 'raftkv', 'splat', 'drive-perf', 'world-model-capstone'];
+const IDS = ['nanoserve', 'kernel-lab', 'minitrain', 'kvroute', 'forge', 'raftkv', 'splat', 'drive-perf', 'world-model-capstone', 'g1-gpu'];
 const TITLES = [
   'nanoserve: an LLM inference engine from scratch', 'Kernel lab: beat the baseline', 'minitrain: a distributed training framework', 'Cluster serving router', 'forge: an agent harness in Rust',
   'raftkv: a replicated key-value store', 'splat: a real-time Gaussian splatting renderer', 'drive-perf: a TensorRT perception pipeline', 'Research capstone: a small world model with an original result',
+  'g1-gpu: humanoid locomotion trained on the GPU',
 ];
 
 const section = (page: Page, name: string) => page.getByRole('radiogroup', { name: 'Section' }).getByRole('radio', { name });
@@ -25,19 +26,19 @@ async function mainText(page: Page): Promise<string> {
   return (await page.locator('main').innerText()).replace(/\s+/g, ' ');
 }
 
-test('Plan’s Portfolio row opens the screen: the header, the focus tile with its countdown, the timeline and the nine cards in order', async ({ page }) => {
+test('Plan’s Portfolio row opens the screen: the header, the focus tile with its countdown, the timeline and the ten cards in order', async ({ page }) => {
   await page.clock.install({ time: NOVEMBER });
   await open(page, './#/plan');
-  const row = page.getByRole('link', { name: /^Portfolio 9 projects · next: nanoserve/ });
+  const row = page.getByRole('link', { name: /^Portfolio · NVIDIA 2027 10 projects · next: nanoserve/ });
   await expect(row).toBeVisible();
   await row.click();
   await expect(page).toHaveURL(/#\/portfolio$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Portfolio');
-  await expect(page.getByText('0 of 47 milestones · 0 building')).toBeVisible();
+  await expect(page.getByText('0 of 52 milestones · 0 building')).toBeVisible();
   await expect(page.locator('section[aria-labelledby="portfolio-focus"]')).toContainText(/197\s*days to the application date/);
   await expect(page.getByText(/Projects 1, 2 and 5 matter most/)).toBeVisible();
   const cards = page.locator('[data-portfolio-card]');
-  await expect(cards).toHaveCount(9);
+  await expect(cards).toHaveCount(10);
   expect(await cards.evaluateAll((els) => els.map((e) => e.getAttribute('data-portfolio-card')))).toEqual(IDS);
   await expect(cards.first()).toContainText('Core for 2027');
   await expect(cards.first()).toContainText('Nov 2026 – Jun 2027');
@@ -55,7 +56,7 @@ test('Plan’s Portfolio row opens the screen: the header, the focus tile with i
   await expect(page.getByRole('button', { name: /^Status of minitrain: Next/ })).toBeVisible();
 });
 
-test('the nine stay apart: none in Plan › Projects, the Library’s Projects shelf, its counts or Internships › Projects; nothing else on the Portfolio screen', async ({ page }) => {
+test('the ten stay apart: none in Plan › Projects, the Library’s Projects shelf, its counts or Internships › Projects; nothing else on the Portfolio screen', async ({ page }) => {
   await page.clock.install({ time: NOVEMBER });
   await open(page, './#/plan?view=projects');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -69,7 +70,7 @@ test('the nine stay apart: none in Plan › Projects, the Library’s Projects s
   await page.getByRole('button', { name: /^Browse all/ }).click();
   const projectsTile = page.getByRole('button', { name: /Projects$/ });
   const tileCount = Number((await projectsTile.innerText()).split('\n').find((l) => /^[\d,]+$/.test(l.trim()))!.replace(/,/g, ''));
-  await expect(page.getByRole('link', { name: 'Portfolio, 9 projects' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Portfolio, NVIDIA 2027 10 projects, SWE 2027–28 40 projects' })).toBeVisible();
   await open(page, './#/library?type=project');
   const n = tileCount.toLocaleString('en-GB');
   await expect(page.getByRole('heading', { name: n + ' of ' + n })).toBeVisible();
@@ -81,9 +82,9 @@ test('the nine stay apart: none in Plan › Projects, the Library’s Projects s
   await open(page, './#/library?q=raftkv');
   await expect(page.getByRole('list', { name: /^Portfolio · 1/ }).or(page.locator('section, div').filter({ has: page.getByText('Portfolio · 1') }).first())).toBeVisible();
   await expect(page.getByRole('link', { name: /^raftkv: a replicated key-value store/ })).toBeVisible();
-  // The Portfolio screen holds the nine and nothing else.
+  // The Portfolio screen holds the ten and nothing else.
   await open(page, './#/portfolio');
-  await expect(page.locator('[data-portfolio-card]')).toHaveCount(9);
+  await expect(page.locator('[data-portfolio-card]')).toHaveCount(10);
   await expect(page.getByText('Mini inference engine (flagship)')).toHaveCount(0);
 });
 
@@ -106,7 +107,7 @@ test('ticking a milestone moves the card’s progress, survives a reload and is 
   await expect(page.getByRole('checkbox', { name: '2. KV cache and decode loop' })).toBeChecked();
   await open(page, './#/portfolio');
   await expect(page.locator('[data-portfolio-card="nanoserve"]')).toContainText('112 of 336 h');
-  await expect(page.getByText('2 of 47 milestones · 0 building')).toBeVisible();
+  await expect(page.getByText('2 of 52 milestones · 0 building')).toBeVisible();
   // Every done-when item ticked offers done; it is never set silently.
   await open(page, './#/portfolio/nanoserve');
   for (const name of [/^Decode throughput is within 80%/, /^Time to first token/, /^Output matches the PyTorch reference/]) await page.getByRole('checkbox', { name }).click();

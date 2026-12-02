@@ -1,0 +1,109 @@
+overview: A service that moves money between accounts and can prove it never loses any. Each transfer writes a debit and
+  a credit entry, so the sum of all balances is always zero, and a stored idempotency key makes a retried request return
+  the first answer instead of paying twice. An outbox row written in the same transaction becomes an event, so other services
+  hear about every transfer even after a crash.
+learn:
+- name: Transactions and isolation levels
+  ref: docs-postgres-concurrency-control
+- name: Idempotency keys
+  ref: article-brandur-idempotency-keys-postgres
+- name: The outbox pattern
+  ref: docs-debezium-outbox-event-router
+- name: Load tests with thresholds
+  ref: k6-docs
+- name: Production Rust services
+  ref: zero2prod
+stats:
+- value: '0'
+  label: money created or lost across 10,000 random transfers with injected failures
+- value: 50 ms
+  label: p99 target at the measured throughput
+components:
+- id: api
+  name: Transfer API
+  role: Validates requests, checks idempotency keys and runs each transfer as one transaction.
+  tech: Rust · axum · sqlx
+  talksTo:
+  - db
+  kind: core
+- id: db
+  name: PostgreSQL
+  role: Holds accounts, entries, transfers, idempotency keys and the outbox.
+  tech: PostgreSQL
+  talksTo: []
+  kind: core
+- id: relay
+  name: Outbox relay
+  role: Reads new outbox rows and publishes them at least once.
+  tech: Rust · tokio
+  talksTo:
+  - db
+  - stream
+  kind: core
+- id: stream
+  name: Event stream
+  role: Carries transfer events to consumers.
+  tech: NATS JetStream or Redpanda
+  talksTo: []
+  kind: external
+- id: consumer
+  name: Consumer
+  role: Applies each event once, skipping event ids it has seen.
+  tech: Rust
+  talksTo:
+  - stream
+  kind: core
+- id: obs
+  name: Observability
+  role: Collects traces and latency histograms from every component.
+  tech: OpenTelemetry · Prometheus · Grafana
+  talksTo: []
+  kind: offline
+- id: rig
+  name: Load and fault rig
+  role: Drives traffic, kills processes and checks the balance invariant.
+  tech: k6 · proptest
+  talksTo:
+  - api
+  kind: offline
+flow:
+- component: api
+  text: A `POST /v1/transfers` arrives with an `Idempotency-Key`; if the key exists, the stored response is returned **unchanged**.
+- component: db
+  text: In one transaction the API locks both accounts **in id order**, checks the balance, and writes a debit, a credit,
+    the transfer and an outbox row.
+- component: api
+  text: The response is stored under the key, and the transaction **commits**.
+- component: relay
+  text: The relay reads the new outbox row and publishes it, marking it sent only after an **ack**.
+- component: consumer
+  text: The consumer applies the event, skipping ids it has **already seen**.
+interface:
+  lang: rust
+  code: |-
+    // POST /v1/transfers with the header Idempotency-Key: <uuid>
+    #[derive(Deserialize)]
+    struct TransferRequest {
+        from: AccountId,
+        to: AccountId,
+        amount_minor: i64, // integer minor units, never floats
+        reference: String,
+    }
+
+    async fn create_transfer(
+        State(app): State<App>,
+        key: IdempotencyKey, // extracted from the header
+        Json(req): Json<TransferRequest>,
+    ) -> Result<(StatusCode, Json<Transfer>), ApiError>;
+decisions:
+- choice: Entries as the source of truth
+  instead: A balance column updated in place
+  why: Entries make every balance auditable and the zero-sum invariant testable.
+- choice: Locking both accounts in id order
+  instead: SERIALIZABLE with automatic retries
+  why: Ordered row locks never deadlock and abort less under contention; measure both before choosing.
+- choice: A transactional outbox
+  instead: Publishing to the stream inside the request
+  why: Publishing outside the transaction loses or invents events when a process crashes between the two.
+watchOut: A transfer that timed out may still have committed. Clients must retry with the same idempotency key, never a
+  new one, or a slow network turns into a double payment.

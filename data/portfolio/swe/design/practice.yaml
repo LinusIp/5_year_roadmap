@@ -1,0 +1,99 @@
+overview: A web app where students practise questions that adapt to them. Each student and each question has a rating, as
+  chess players do, and the app picks questions near the student's level and brings missed ones back on a review schedule.
+  It renders on the server from PostgreSQL, works offline as an installable app, and gives teachers a dashboard per class.
+learn:
+- name: Server and client components
+  ref: docs-nextjs
+- name: React
+  ref: docs-react-learn
+- name: Authentication done safely
+  ref: owasp-authentication-cheat-sheet
+- name: Spaced review
+  ref: docs-anki-manual
+- name: Offline-first apps
+  ref: article-local-first-software
+- name: Web Vitals
+  ref: article-webdev-web-vitals
+stats:
+- value: '30'
+  label: real students over four weeks, at least
+- value: '4'
+  label: weeks of usage data in the README
+components:
+- id: web
+  name: Web app
+  role: Renders pages on the server and handles forms and sign-in.
+  tech: Next.js · React · TypeScript
+  talksTo:
+  - engine
+  - db
+  kind: core
+- id: engine
+  name: Practice engine
+  role: Picks the next question from the two ratings and schedules reviews.
+  tech: TypeScript
+  talksTo:
+  - db
+  kind: core
+- id: db
+  name: PostgreSQL
+  role: Stores users, classes, questions, attempts and ratings.
+  tech: PostgreSQL · Drizzle
+  talksTo: []
+  kind: core
+- id: sw
+  name: Service worker
+  role: Caches question sets and queues attempts while offline.
+  tech: Service Worker · IndexedDB
+  talksTo:
+  - web
+  kind: core
+- id: dash
+  name: Teacher dashboard
+  role: Shows accuracy by topic and students who are stuck.
+  tech: Next.js
+  talksTo:
+  - db
+  kind: offline
+- id: e2e
+  name: End-to-end tests
+  role: Drive sign-in, practice, offline sync and the dashboard in a real browser.
+  tech: Playwright · GitHub Actions
+  talksTo:
+  - web
+  kind: offline
+flow:
+- component: web
+  text: A student opens a set, and the server renders the page with their **next question**.
+- component: engine
+  text: The engine picks a question whose rating is close to the student's, or a **due review**.
+- component: sw
+  text: The service worker caches the set, so the session keeps working **offline**.
+- component: web
+  text: The student answers; the attempt carries a client-made `attempt_id`, so a retry after reconnecting **never counts
+    twice**.
+- component: engine
+  text: Both ratings move after the answer, and a miss schedules the question for **review**.
+- component: db
+  text: The attempt and the new ratings are written in one transaction, and the dashboard reads its numbers from them.
+interface:
+  lang: ts
+  code: |-
+    // After each answer: the expected score from the rating gap, then move both ratings.
+    export function updateRatings(student: number, question: number, correct: boolean, k: number) {
+      const expected = 1 / (1 + 10 ** ((question - student) / 400));
+      const delta = k * ((correct ? 1 : 0) - expected);
+      return { student: student + delta, question: question - delta };
+    }
+decisions:
+- choice: Server rendering with Next.js
+  instead: A single-page app with a separate API
+  why: Fewer moving parts for one developer, and fast first loads on phones.
+- choice: Elo-style ratings for students and questions
+  instead: Fixed difficulty levels set by hand
+  why: Ratings calibrate themselves from real answers.
+- choice: Client-made attempt ids
+  instead: Server-assigned ids only
+  why: Offline attempts can be retried safely without double-counting.
+watchOut: An app nobody uses teaches little. Put the practice loop in front of five classmates within two weeks and let
+  what they do decide what you build next.

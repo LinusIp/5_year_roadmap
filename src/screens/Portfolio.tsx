@@ -1,8 +1,11 @@
 /**
- * The portfolio (ATLAS-PORTFOLIO): the nine flagship projects for the 2027–28 internship applications, in a section of
- * their own. `#/portfolio` lists them (focus tile and countdown, the timeline strip, a card each); `#/portfolio/<id>`
- * is one project (Overview · Tech doc · Ship). Nothing here reads or writes the plan's projects, the Internships
- * screen's or the Library's project shelves: the data is its own chunk and the progress its own table.
+ * The portfolio (ATLAS-PORTFOLIO, ATLAS-SWE), a section of its own with two sets behind a switcher: NVIDIA 2027, the ten
+ * flagship projects for the 2027–28 internship applications (`#/portfolio`), and SWE 2027–28, a catalogue of forty
+ * projects in twenty areas with an eleven-project path (`#/portfolio/swe`). A list has the focus tile and countdown, the
+ * timeline strip and a card per project (the catalogue's grouped by area, with Path · All and level filters);
+ * `#/portfolio/<id>` is one project of either set (Overview · Tech doc · Ship). Nothing here reads or writes the plan's
+ * projects, the Internships screen's or the Library's project shelves: the data is its own chunk and the progress its
+ * own table.
  */
 import { useMemo, useState } from 'react';
 import { usePaperStates } from '../db/state.ts';
@@ -15,14 +18,15 @@ import { usePortfolio } from '../hooks/usePortfolio.ts';
 import { today as todayDate } from '../lib/dates.ts';
 import { Markdown } from '../lib/markdown.tsx';
 import {
-  allDoneWhen, cycleStatus, daysToEvent, hoursDone, isOverrun, isRepoUrl, portfolioLabel, portfolioRef, portfolioTrack, progressLine, progressOf, repoName, shipCount, statusLabel, statusOf,
+  allDoneWhen, cycleStatus, daysToEvent, hoursDone, isElective, isOverrun, isRepoUrl, portfolioLabel, portfolioRef, portfolioTrack, progressLine, progressOf, repoName, shipCount, statusLabel, statusOf,
   tickedMilestones, timelineOf, windowLabel,
 } from '../lib/portfolio.ts';
 import { parseDoc, readmeSkeleton } from '../lib/project-doc.ts';
 import type { ProjectDoc } from '../lib/project-doc.ts';
-import { useQueryParam } from '../router/router.tsx';
+import { navigate, useQueryParam } from '../router/router.tsx';
 import type { PortfolioProject, PortfolioSeed, PortfolioStatus } from '../seed/portfolio.ts';
 import { Button } from '../ui/Button.tsx';
+import { Chips } from '../ui/Chips.tsx';
 import { EmptyState } from '../ui/EmptyState.tsx';
 import { FadeStrip } from '../ui/FadeStrip.tsx';
 import { IconTile, TypeTile } from '../ui/glyphs.tsx';
@@ -71,6 +75,7 @@ const MONTH_W = 44;
 const ROW_H = 44;
 
 function Timeline({ portfolio, today }: { portfolio: PortfolioSeed; today: string }) {
+  const catalogue = Boolean(portfolio.specs);
   const model = useMemo(() => timelineOf(portfolio, today), [portfolio, today]);
   const [picked, setPicked] = useState<{ project: string; bar: number } | null>(null);
   const width = model.months.length * MONTH_W;
@@ -128,7 +133,7 @@ function Timeline({ portfolio, today }: { portfolio: PortfolioSeed; today: strin
         </FadeStrip>
       </div>
       <p role="status" className="mt-2 min-h-[2.5em] text-meta text-ink2">
-        {pickedRow && pickedBar ? <><strong className="font-semibold text-ink">{pickedRow.project.code + ' · ' + pickedBar.label + ':'}</strong> {pickedBar.what}</> : 'Tap a bar for what that window is for. The line is today; the diamond, the application date.'}
+        {pickedRow && pickedBar ? <><strong className="font-semibold text-ink">{pickedRow.project.code + ' · ' + pickedBar.label + ':'}</strong> {pickedBar.what}</> : catalogue ? 'Tap a bar for what that window is for. The line is today; the diamonds, the reviews.' : 'Tap a bar for what that window is for. The line is today; the diamond, the application date.'}
       </p>
     </section>
   );
@@ -136,7 +141,18 @@ function Timeline({ portfolio, today }: { portfolio: PortfolioSeed; today: strin
 
 /* ------------------------------------------------------------------ the list */
 
-function ProjectCard({ project, state, today, overrunRule }: { project: PortfolioProject; state: PortfolioState | undefined; today: string; overrunRule: string }) {
+/** "On the path" in a catalogue, "Core for 2027" in the NVIDIA set. */
+function coreLabel(portfolio: PortfolioSeed): string {
+  return portfolio.specs ? 'On the path' : 'Core for 2027';
+}
+
+/** "L2 · Core", from the set's levels. */
+function levelLabel(portfolio: PortfolioSeed, level: number): string {
+  return 'L' + level + ' · ' + (portfolio.levels?.find((l) => l.level === level)?.title ?? 'Level ' + level);
+}
+
+function ProjectCard({ portfolio, project, state, today, nested = false }: { portfolio: PortfolioSeed; project: PortfolioProject; state: PortfolioState | undefined; today: string; nested?: boolean }) {
+  const Title = nested ? 'h3' : 'h2';
   const status = statusOf(project, state, today);
   const value = progressOf(project, state);
   return (
@@ -147,22 +163,25 @@ function ProjectCard({ project, state, today, overrunRule }: { project: Portfoli
         </span>
         <div className="min-w-0 flex-1">
           <PortfolioMark />
-          <h2 id={'portfolio-card-' + project.id} className="text-body font-semibold leading-tight">
+          <Title id={'portfolio-card-' + project.id} className="text-body font-semibold leading-tight">
             <a href={'#/portfolio/' + project.id} className="flex min-h-11 items-center underline-offset-2 hover:underline">
               <span className="sr-only">{'Portfolio project ' + project.number + ': '}</span>
               {project.title}
             </a>
-          </h2>
+          </Title>
           <p className="text-meta text-ink2">{windowLabel(project)}</p>
         </div>
         <StatusButton project={project} status={status} />
       </div>
-      {project.core && (
-        <p>
-          <span className="well well-blue inline-flex items-center gap-1 rounded-pill px-2.5 py-0.5 text-small font-semibold text-blue-deep">
-            <Icon name="star" size={12} />
-            Core for 2027
-          </span>
+      {(project.core || project.level !== undefined) && (
+        <p className="flex flex-wrap gap-1.5">
+          {project.level !== undefined && <span className="well inline-flex items-center rounded-pill px-2.5 py-0.5 text-small font-semibold text-ink2" data-level={project.level}>{levelLabel(portfolio, project.level)}</span>}
+          {project.core && (
+            <span className="well well-blue inline-flex items-center gap-1 rounded-pill px-2.5 py-0.5 text-small font-semibold text-blue-deep">
+              <Icon name="star" size={12} />
+              {coreLabel(portfolio)}
+            </span>
+          )}
         </p>
       )}
       <p className="text-meta">
@@ -182,7 +201,7 @@ function ProjectCard({ project, state, today, overrunRule }: { project: Portfoli
       </div>
       {isOverrun(project, status, today) && (
         <p className="well well-ice rounded-box px-3 py-2 text-meta" data-overrun>
-          {overrunRule}
+          {portfolio.overrun_rule}
         </p>
       )}
     </section>
@@ -191,15 +210,18 @@ function ProjectCard({ project, state, today, overrunRule }: { project: Portfoli
 
 function PortfolioList({ portfolio, states, today }: { portfolio: PortfolioSeed; states: Map<string, PortfolioState>; today: string }) {
   const projects = [...portfolio.projects].sort((a, b) => a.number - b.number);
-  const event = portfolio.events[0];
+  const catalogue = Boolean(portfolio.specs);
+  // The countdown is to the set's next event (the application date in the NVIDIA set); once all have passed, the last.
+  const event = catalogue ? (portfolio.events.find((e) => daysToEvent(e, today) >= 0) ?? portfolio.events[portfolio.events.length - 1]) : portfolio.events[0];
   const days = event ? daysToEvent(event, today) : null;
+  const what = catalogue ? 'the next review' : 'the application date';
   return (
     <>
       <section aria-labelledby="portfolio-focus" className="tile mt-4 flex flex-col gap-2 p-[18px]">
         {event && days !== null && (
           <p className="flex items-baseline gap-2">
             <span className="text-[40px] font-black leading-none text-[var(--x2)] tabular-nums">{Math.max(0, days)}</span>
-            <span className="text-body font-semibold">{(days === 1 ? 'day' : 'days') + ' to ' + (days < 0 ? 'the application date (passed)' : 'the application date')}</span>
+            <span className="text-body font-semibold">{(days === 1 ? 'day' : 'days') + ' to ' + what + (days < 0 ? ' (passed)' : '')}</span>
           </p>
         )}
         {event && <p className="text-meta text-ink2">{event.title}</p>}
@@ -208,16 +230,67 @@ function PortfolioList({ portfolio, states, today }: { portfolio: PortfolioSeed;
         </h2>
         <p className="text-body">{portfolio.focus_note}</p>
       </section>
-      <Timeline portfolio={portfolio} today={today} />
-      <div className="flex flex-col gap-4">
-        {projects.map((p) => (
-          <ProjectCard key={p.id} project={p} state={states.get(p.id)} today={today} overrunRule={portfolio.overrun_rule} />
-        ))}
-      </div>
+      {projects.some((p) => !isElective(p)) && <Timeline portfolio={portfolio} today={today} />}
+      {catalogue ? (
+        <CatalogueCards portfolio={portfolio} projects={projects} states={states} today={today} />
+      ) : (
+        <div className="flex flex-col gap-4">
+          {projects.map((p) => (
+            <ProjectCard key={p.id} portfolio={portfolio} project={p} state={states.get(p.id)} today={today} />
+          ))}
+        </div>
+      )}
       <p className="text-meta text-ink2">{portfolio.time_note}</p>
-      <RowList flat>
-        <Row title="Portfolio Projects 2027" meta={'The source doc, in Claude · ' + (portfolio.source_doc.note ?? '')} metaWraps href={portfolio.source_doc.url} icon={<IconTile icon="doc" tone="neutral" />} />
-      </RowList>
+      {portfolio.source_doc && (
+        <RowList flat>
+          <Row title="Portfolio Projects 2027" meta={'The source doc, in Claude · ' + (portfolio.source_doc.note ?? '')} metaWraps href={portfolio.source_doc.url} icon={<IconTile icon="doc" tone="neutral" />} />
+        </RowList>
+      )}
+    </>
+  );
+}
+
+/** The catalogue's cards: Path · All and a level, then a group per area in the file's order, cards by number. */
+function CatalogueCards({ portfolio, projects, states, today }: { portfolio: PortfolioSeed; projects: PortfolioProject[]; states: Map<string, PortfolioState>; today: string }) {
+  const [showParam, setShow] = useQueryParam('show');
+  const [levelParam, setLevel] = useQueryParam('level');
+  const path = showParam === 'path';
+  const level = levelParam && /^[1-3]$/.test(levelParam) ? Number(levelParam) : null;
+  const shown = projects.filter((p) => (!path || p.core) && (level === null || p.level === level));
+  const groups = (portfolio.specs ?? []).map((spec) => ({ spec, cards: shown.filter((p) => p.spec === spec.id) })).filter((g) => g.cards.length > 0);
+  return (
+    <>
+      <Chips
+        label="Show"
+        items={[
+          { key: 'path', label: 'Path', count: projects.filter((p) => p.core && (level === null || p.level === level)).length, pressed: path, onClick: () => setShow('path') },
+          { key: 'all', label: 'All', count: projects.filter((p) => level === null || p.level === level).length, pressed: !path, onClick: () => setShow(null) },
+          ...(portfolio.levels ?? []).map((l, i) => ({
+            key: 'level-' + l.level,
+            label: levelLabel(portfolio, l.level),
+            pressed: level === l.level,
+            lane: i + 1,
+            onClick: () => setLevel(level === l.level ? null : String(l.level)),
+          })),
+        ]}
+      />
+      <p className="sr-only" role="status">
+        {plural(shown.length, 'project') + ' shown'}
+      </p>
+      {groups.length === 0 && <EmptyState>No project on the path at this level.</EmptyState>}
+      {groups.map(({ spec, cards }) => (
+        <section key={spec.id} aria-labelledby={'portfolio-spec-' + spec.id} data-portfolio-spec={spec.id} className="flex flex-col gap-3">
+          <div>
+            <h2 id={'portfolio-spec-' + spec.id} className="text-lead font-black leading-tight">
+              {spec.title}
+            </h2>
+            <p className="text-meta text-ink2">{spec.blurb}</p>
+          </div>
+          {cards.map((p) => (
+            <ProjectCard key={p.id} portfolio={portfolio} project={p} state={states.get(p.id)} today={today} nested />
+          ))}
+        </section>
+      ))}
     </>
   );
 }
@@ -307,7 +380,7 @@ function Overview({ portfolio, project, state, atlas, today, onOpen }: { portfol
             <Chip key={s}>{s}</Chip>
           ))}
         </ul>
-        <p className="text-meta text-ink2">{windowLabel(project) + ' · ' + project.weeks + ' weeks · ' + project.estHours + ' h' + (project.core ? ' · Core for 2027' : '')}</p>
+        <p className="text-meta text-ink2">{windowLabel(project) + ' · ' + project.weeks + ' weeks · ' + project.estHours + ' h' + (project.core ? ' · ' + coreLabel(portfolio) : '')}</p>
         {project.hardware_note && <p className="well well-ice rounded-box px-3 py-2 text-meta">{project.hardware_note}</p>}
         {isOverrun(project, status, today) && <p className="well well-ice rounded-box px-3 py-2 text-meta">{portfolio.overrun_rule}</p>}
       </section>
@@ -449,8 +522,13 @@ function ProjectPage({ portfolio, project, states, atlas, today }: { portfolio: 
   const milestoneIds = new Set(project.milestones.map((m) => m.id));
   return (
     <>
-      <Header title={project.code} backTo="/portfolio" backLabel="Back to Portfolio" sub={<><PortfolioMark className="mr-1.5" />{'Project ' + project.number + ' · ' + statusLabel(status) + ' · ' + tickedMilestones(project, state).length + ' of ' + project.milestones.length + ' milestones'}</>} />
+      <Header title={project.code} backTo={setPath(portfolio)} backLabel={'Back to ' + setName(portfolio)} sub={<><PortfolioMark className="mr-1.5" />{'Project ' + project.number + ' · ' + statusLabel(status) + ' · ' + tickedMilestones(project, state).length + ' of ' + project.milestones.length + ' milestones'}</>} />
       <p className="mt-2 text-lead font-semibold leading-snug">{project.title}</p>
+      {project.spec && (
+        <p className="mt-1 text-meta text-ink2" data-project-area>
+          {[portfolio.specs?.find((s) => s.id === project.spec)?.title ?? project.spec, project.level !== undefined ? 'Level ' + project.level + ' · ' + (portfolio.levels?.find((l) => l.level === project.level)?.title ?? '') : null].filter(Boolean).join(' · ')}
+        </p>
+      )}
       <div className="mt-3 flex flex-wrap items-center gap-2.5">
         <Button variant="filled" icon="clock" onClick={() => setLogging(true)}>
           Log time
@@ -479,9 +557,11 @@ function ProjectPage({ portfolio, project, states, atlas, today }: { portfolio: 
           ) : (
             <EmptyState>This project has no tech doc.</EmptyState>
           )}
-          <RowList flat className="mt-4">
-            <Row title="Full tech doc in Claude" meta={project.tech_doc.tab} href={project.tech_doc.url} icon={<IconTile icon="doc" tone="neutral" />} />
-          </RowList>
+          {project.tech_doc && (
+            <RowList flat className="mt-4">
+              <Row title="Full tech doc in Claude" meta={project.tech_doc.tab} href={project.tech_doc.url} icon={<IconTile icon="doc" tone="neutral" />} />
+            </RowList>
+          )}
         </div>
       )}
       {tab === 'ship' && <Ship portfolio={portfolio} project={project} state={state} />}
@@ -494,16 +574,38 @@ function ProjectPage({ portfolio, project, states, atlas, today }: { portfolio: 
 
 /* ------------------------------------------------------------------ the screen */
 
+/** A set's list: `#/portfolio` for the first (NVIDIA), `#/portfolio/<key>` for the others. */
+function setPath(portfolio: PortfolioSeed): string {
+  return portfolio.key === 'nvidia' ? '/portfolio' : '/portfolio/' + portfolio.key;
+}
+
+function setName(portfolio: PortfolioSeed): string {
+  return portfolio.title ?? 'Portfolio';
+}
+
+/** The switcher between the sets, from each file's title. */
+function SetSwitcher({ sets, current }: { sets: readonly PortfolioSeed[]; current: PortfolioSeed }) {
+  if (sets.length < 2) return null;
+  return (
+    <div className="mt-3">
+      <SegmentedControl label="Portfolio set" value={current.key} onChange={(key) => navigate(setPath(sets.find((s) => s.key === key)!))} options={sets.map((s) => ({ value: s.key, label: setName(s) }))} lane={2} />
+    </div>
+  );
+}
+
 export function Portfolio({ id }: { id?: string }) {
   const atlas = useAtlas();
   // Read first rows name resources of the Library's long tail: ask for it at once.
   useLibrary(true);
-  const portfolio = usePortfolio();
+  const sets = usePortfolio();
   const states = usePortfolioStates();
   const today = todayDate();
-  const project = id && portfolio ? portfolio.projects.find((p) => p.id === id) : undefined;
+  // `#/portfolio/<key>` is a set's list; any other id is a project of either set (ids are unique across them).
+  const listed = sets?.find((s) => s.key !== 'nvidia' && s.key === id) ?? (id === undefined ? sets?.[0] : undefined);
+  const owner = id && !listed ? sets?.find((s) => s.projects.some((p) => p.id === id)) : undefined;
+  const project = owner?.projects.find((p) => p.id === id);
 
-  if (!atlas || portfolio === undefined || !states) {
+  if (!atlas || sets === undefined || !states) {
     return (
       <Screen title="Portfolio">
         <Header title="Portfolio" backTo="/plan" backLabel="Back to Plan" />
@@ -513,7 +615,7 @@ export function Portfolio({ id }: { id?: string }) {
       </Screen>
     );
   }
-  if (!portfolio) {
+  if (sets.length === 0) {
     return (
       <Screen title="Portfolio">
         <Header title="Portfolio" backTo="/plan" backLabel="Back to Plan" sub="No portfolio yet" />
@@ -521,11 +623,11 @@ export function Portfolio({ id }: { id?: string }) {
       </Screen>
     );
   }
-  if (id) {
+  if (!listed) {
     return (
       <Screen title={project ? project.code + ' · Portfolio' : 'Portfolio'}>
-        {project ? (
-          <ProjectPage key={project.id} portfolio={portfolio} project={project} states={states} atlas={atlas} today={today} />
+        {owner && project ? (
+          <ProjectPage key={project.id} portfolio={owner} project={project} states={states} atlas={atlas} today={today} />
         ) : (
           <>
             <Header title="Portfolio" backTo="/portfolio" backLabel="Back to Portfolio" />
@@ -535,13 +637,20 @@ export function Portfolio({ id }: { id?: string }) {
       </Screen>
     );
   }
-  const intro = portfolio.intro.split(':')[0]!.replace(/\.$/, '') + '.';
+  const intro = listed.intro.split(':')[0]!.replace(/\.$/, '') + '.';
+  const path = listed.specs ? listed.projects.filter((p) => p.core) : listed.projects;
   return (
-    <Screen title="Portfolio">
-      <Header title="Portfolio" backTo="/plan" backLabel="Back to Plan" sub={progressLine(portfolio.projects, states, today)} />
-      <p className="mt-2 text-meta text-ink2">{intro}</p>
-      <PortfolioList portfolio={portfolio} states={states} today={today} />
-      <p className="sr-only">{plural(portfolio.projects.length, 'portfolio project')}</p>
+    <Screen title={listed.key === 'nvidia' ? 'Portfolio' : setName(listed) + ' · Portfolio'}>
+      <Header title="Portfolio" backTo="/plan" backLabel="Back to Plan" sub={progressLine(path, states, today, listed.specs ? 'path milestones' : 'milestones')} />
+      {listed.specs && (
+        <p className="mt-1 text-meta text-ink2" data-catalogue-line>
+          {plural(listed.projects.length, 'project') + ' · ' + listed.projects.reduce((n, p) => n + p.estHours, 0).toLocaleString('en-US') + ' h in the catalogue'}
+        </p>
+      )}
+      <SetSwitcher sets={sets} current={listed} />
+      <p className="mt-3 text-meta text-ink2">{intro}</p>
+      <PortfolioList portfolio={listed} states={states} today={today} />
+      <p className="sr-only">{plural(listed.projects.length, 'portfolio project')}</p>
     </Screen>
   );
 }

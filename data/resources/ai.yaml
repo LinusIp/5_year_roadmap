@@ -454,9 +454,9 @@
   quality: 5
 
 - id: pmpp-book
-  title: "Programming Massively Parallel Processors, 5th edition (Hwu, Kirk)"
+  title: "Programming Massively Parallel Processors: A Hands-on Approach (5th ed.)"
   short: "PMPP"
-  provider: Elsevier
+  provider: "Wen-mei W. Hwu, David B. Kirk, Izzat El Hajj (Morgan Kaufmann, 2026)"
   type: book
   url: https://shop.elsevier.com/books/programming-massively-parallel-processors/hwu/978-0-443-43900-1
   urlVerified: true
@@ -467,7 +467,9 @@
   estHours: 70
   prerequisites: [learncpp]
   subject: gpu
-  summary: "CUDA from the ground up: chapters 1 to 6 in block B of year 2, the rest in year 3 with the GPU MODE lectures."
+  summary: "The standard CUDA text, in its 2026 fifth edition: tiling, memory coalescing, reductions, scans and attention-style kernels, i.e. the mental model every GPU inference engineer writes kernels with."
+  priority: 1
+  quality: 5
 
 - id: gpu-mode-lectures
   title: "GPU MODE lecture series"
@@ -571,19 +573,6 @@
   priority: 1
   roadmap: "ai-engineer"
   quality: 5
-
-- id: cmu-10-714
-  title: "CMU 10-414/714 Deep Learning Systems"
-  provider: CMU
-  type: course
-  url: null
-  urlVerified: false
-  searchHint: "CMU 10-714 Deep Learning Systems dlsyscourse"
-  tracks: [ai, systems]
-  level: advanced
-  cost: free
-  estHours: 100
-  summary: "Build a deep learning library from scratch: automatic differentiation, kernels and hardware acceleration."
 
 - id: cs188
   title: "Berkeley CS188 Introduction to Artificial Intelligence"

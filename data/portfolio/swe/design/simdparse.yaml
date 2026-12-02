@@ -1,0 +1,95 @@
+overview: A parser that avoids looking at input one byte at a time. Stage one uses SIMD compares to turn each 64-byte block
+  into bit masks of quotes, delimiters and newlines, and masks out everything inside quotes with a prefix XOR. Stage two
+  jumps from one set bit to the next to cut fields and convert numbers.
+learn:
+- name: SIMD parsing
+  ref: paper-simdjson-parsing-gigabytes
+- name: Intrinsics
+  ref: docs-intel-intrinsics-guide
+- name: Instruction costs
+  ref: docs-uops-info
+- name: Performance on modern CPUs
+  ref: book-algorithmica-hpc
+- name: Profiling with perf
+  ref: article-brendan-gregg-perf-examples
+stats:
+- value: '64'
+  label: bytes classified per step
+- value: '3'
+  label: 'instruction sets: AVX2, AVX-512 and NEON'
+components:
+- id: reader
+  name: Input reader
+  role: Maps or reads the file into aligned, padded blocks.
+  tech: mmap · C++
+  talksTo:
+  - stage1
+  kind: core
+- id: stage1
+  name: Structural classifier
+  role: Builds bit masks of quotes, delimiters and newlines per 64 bytes.
+  tech: AVX2 · AVX-512 · NEON
+  talksTo:
+  - stage2
+  kind: core
+- id: stage2
+  name: Field walker
+  role: Walks the masks' set bits to cut fields and rows.
+  tech: C++ · bit tricks
+  talksTo:
+  - numbers
+  kind: core
+- id: numbers
+  name: Value parsers
+  role: Validates UTF-8 and converts integers and floats.
+  tech: SIMD UTF-8 · fast float parsing
+  talksTo: []
+  kind: core
+- id: verify
+  name: Differential tests and fuzzing
+  role: Compares every output with a reference parser.
+  tech: libFuzzer · reference parser
+  talksTo:
+  - stage2
+  kind: offline
+- id: bench
+  name: Benchmarks
+  role: Measures GB/s and performance counters.
+  tech: Google Benchmark · perf
+  talksTo:
+  - stage1
+  kind: offline
+flow:
+- component: reader
+  text: The file is read into 64-byte blocks with padding at the end.
+- component: stage1
+  text: Each block is compared against `"`, `,` and `\n` at once, giving three **64-bit masks**.
+- component: stage1
+  text: A **prefix XOR** of the quote mask marks quoted spans, and their delimiters are cleared.
+- component: stage2
+  text: The walker uses count-trailing-zeros to jump between **set bits**, recording field boundaries.
+- component: numbers
+  text: Fields are validated as UTF-8 and numbers parsed without branches.
+interface:
+  lang: cpp
+  code: |-
+    struct Masks { uint64_t quote, delim, newline; };
+
+    // One kernel per instruction set, chosen at run time.
+    Masks classify_avx2(const uint8_t* block64);
+    Masks classify_neon(const uint8_t* block64);
+
+    // Bits set where a byte is inside quotes: prefix XOR via carry-less multiply.
+    uint64_t inside_quotes(uint64_t quote_mask, uint64_t& carry);
+decisions:
+- choice: 'Two stages: masks, then a walk over set bits'
+  instead: One byte-by-byte state machine
+  why: Branches on every byte mispredict; bit masks turn most of the work into straight-line SIMD.
+- choice: A kernel per instruction set, picked at run time
+  instead: Compiling for one target
+  why: The same binary runs at full speed on x86 and ARM.
+- choice: Differential testing against a reference
+  instead: Hand-written expected outputs
+  why: Edge cases in quoting and numbers are too many to list by hand.
+watchOut: A fast parser that is wrong is worthless. Run the differential test and fuzzer on every change, and report float
+  parsing against the standard library's correctly rounded results.

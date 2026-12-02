@@ -1,0 +1,98 @@
+overview: A pipeline that turns your own photos into a detector, masks and tracks. A fine-tuned detector finds the objects,
+  SAM 2 turns each box into a pixel mask, and ByteTrack links boxes across video frames into tracks with stable ids. The
+  service runs the exported model with ONNX Runtime, and an offline evaluator scores everything with the standard metrics.
+learn:
+- name: Detection benchmarks and mAP
+  ref: paper-coco
+- name: Real-time detection transformers
+  ref: paper-rt-detr
+- name: Promptable segmentation
+  ref: paper-sam-2
+- name: Tracking by detection
+  ref: paper-bytetrack
+- name: Tracking metrics
+  ref: paper-hota
+stats:
+- value: 5–8
+  label: object classes in your own dataset
+- value: 1,000
+  label: labelled video frames behind the tracking score
+components:
+- id: dataset
+  name: Dataset
+  role: Holds the images, boxes, the datasheet and the scene-based split.
+  tech: Label Studio or CVAT · COCO JSON
+  talksTo:
+  - trainer
+  kind: offline
+- id: trainer
+  name: Trainer
+  role: Fine-tunes the detector and exports the best checkpoint to ONNX.
+  tech: PyTorch · Ultralytics
+  talksTo:
+  - detector
+  kind: offline
+- id: api
+  name: Vision API
+  role: Accepts an image or a video and returns boxes, masks and tracks as JSON.
+  tech: FastAPI · Docker
+  talksTo:
+  - detector
+  - masks
+  - tracker
+  kind: core
+- id: detector
+  name: Detector
+  role: Finds the objects and returns boxes with classes and scores.
+  tech: ONNX Runtime · YOLO or RT-DETR
+  talksTo: []
+  kind: core
+- id: masks
+  name: Mask model
+  role: Turns each box into a pixel mask.
+  tech: SAM 2
+  talksTo: []
+  kind: core
+- id: tracker
+  name: Tracker
+  role: Links each frame's boxes into tracks with stable ids.
+  tech: ByteTrack
+  talksTo: []
+  kind: core
+- id: evaluator
+  name: Evaluator
+  role: Scores detection with mAP and tracking with HOTA, MOTA and IDF1.
+  tech: pycocotools · TrackEval
+  talksTo:
+  - detector
+  - tracker
+  kind: offline
+flow:
+- component: api
+  text: A client uploads a video, and the API decodes it into frames.
+- component: detector
+  text: For each frame the detector returns **boxes**, classes and scores.
+- component: masks
+  text: Boxes above the score threshold go to SAM 2 as `box` prompts, which return **masks**.
+- component: tracker
+  text: ByteTrack matches the boxes to existing tracks, low-confidence ones included, and gives each object a **track id**.
+- component: api
+  text: The API returns per-frame boxes, masks and track ids as JSON, with the time each stage took.
+interface:
+  lang: python
+  code: |-
+    @app.post("/v1/detect")
+    async def detect(image: UploadFile, masks: bool = False, conf: float = 0.25) -> DetectResponse:
+        """Boxes as xyxy pixels, class names and scores; with masks=true, run-length-encoded masks."""
+decisions:
+- choice: A scene-based train, validation and test split
+  instead: A random split of all images
+  why: Frames from one scene are near-duplicates, and a random split hides overfitting.
+- choice: Fine-tuning a pretrained detector
+  instead: Training from scratch
+  why: With under 1,000 images, pretrained features carry most of the accuracy.
+- choice: ONNX Runtime for serving
+  instead: Serving the PyTorch checkpoint
+  why: One exported graph runs on CPU and GPU and starts faster.
+watchOut: Near-duplicate frames on both sides of the split make every number look better than it is. Split by scene or by
+  day before you label, and leave the test split untouched until the end.

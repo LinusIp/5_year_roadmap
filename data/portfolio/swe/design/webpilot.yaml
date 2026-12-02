@@ -1,0 +1,103 @@
+overview: A harness that lets a language model use a real browser safely. Each turn the page becomes a numbered accessibility
+  tree the model can read, the model picks one action such as `click(42)`, a guard checks it against the task's rules, and
+  Playwright performs it. Every step is traced with a screenshot, and the benchmarks' own rewards score the runs.
+learn:
+- name: Web-agent benchmarks
+  ref: paper-webarena
+- name: One gym for many benchmarks
+  ref: repo-browsergym
+- name: Agent-computer interfaces
+  ref: docs-swe-agent-aci
+- name: Browser automation
+  ref: docs-playwright-python
+- name: MCP servers
+  ref: practice-mcp-python-sdk
+stats:
+- value: '3'
+  label: seeds behind every reported score
+- value: '0'
+  label: unsafe actions let through in the guardrail suite
+components:
+- id: runner
+  name: Task runner
+  role: Opens a benchmark task, gives the agent its browser and reads the reward at the end.
+  tech: BrowserGym
+  talksTo:
+  - loop
+  kind: core
+- id: loop
+  name: Agent loop
+  role: Shows the model the page, parses one action and repeats until done or out of steps.
+  tech: Python
+  talksTo:
+  - observe
+  - model
+  - guard
+  kind: core
+- id: observe
+  name: Observation builder
+  role: Turns the page into a pruned, numbered accessibility tree and an optional screenshot.
+  tech: Playwright
+  talksTo: []
+  kind: core
+- id: model
+  name: Model client
+  role: Sends the observation and returns the chosen action.
+  tech: hosted API or llama.cpp
+  talksTo: []
+  kind: core
+- id: guard
+  name: Guard
+  role: Blocks submits, payments and credential fields unless the task allows them.
+  tech: Python
+  talksTo:
+  - browser
+  kind: core
+- id: browser
+  name: Browser
+  role: Performs the action on the page.
+  tech: Playwright · Chromium
+  talksTo: []
+  kind: external
+- id: mcp
+  name: MCP server
+  role: Exposes the same tools to forge and other clients.
+  tech: MCP Python SDK
+  talksTo:
+  - guard
+  kind: offline
+flow:
+- component: runner
+  text: The runner opens a **MiniWoB++** or WebArena task and hands its goal to the loop.
+- component: observe
+  text: The page becomes a numbered **accessibility tree**, pruned to visible, interactive elements.
+- component: model
+  text: The model returns one action, for example `click(42)` or `fill(17, "Tashkent")`.
+- component: guard
+  text: The guard checks the action against the task's **permissions** and blocks anything irreversible.
+- component: loop
+  text: Playwright performs the action, the step is traced with a **screenshot**, and the loop repeats until the runner
+    reports the reward.
+interface:
+  lang: python
+  code: |-
+    Action = Click | Fill | Select | Scroll | Goto | Done
+
+    @dataclass
+    class Fill:
+        element: int  # id from the accessibility tree, never pixel coordinates
+        text: str
+
+    async def step(page: Page, action: Action, policy: Policy) -> StepResult: ...
+decisions:
+- choice: Element ids from the accessibility tree
+  instead: Raw HTML or pixel coordinates
+  why: The tree fits in the context, and ids make actions precise.
+- choice: Scoring through BrowserGym
+  instead: A custom task harness
+  why: One interface reaches several published benchmarks and keeps scores comparable.
+- choice: Blocking irreversible actions by default
+  instead: Trusting the model's judgement
+  why: An agent on the open web needs hard limits, not instructions.
+watchOut: Agents fail most often by acting before the page has settled. Wait for the target element or network idle, and
+  record the page state in the trace, before blaming the model.

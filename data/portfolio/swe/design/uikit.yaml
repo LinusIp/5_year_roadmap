@@ -1,0 +1,91 @@
+overview: A component library where accessibility is built into each component's behaviour, not added later. Headless hooks
+  own each widget's state, roles and keyboard handling, and thin styled components sit on top. Every state has a story,
+  and the same stories run the accessibility and keyboard tests in CI.
+learn:
+- name: ARIA widget patterns
+  ref: docs-wai-aria-apg
+- name: WCAG success criteria
+  ref: docs-wcag-22
+- name: Automated accessibility tests
+  ref: repo-axe-core
+- name: Component workshops
+  ref: docs-storybook
+stats:
+- value: '12'
+  label: components
+- value: '0'
+  label: axe violations allowed in CI
+components:
+- id: tokens
+  name: Design tokens
+  role: Colour, type, spacing and motion as CSS custom properties with two themes.
+  tech: CSS custom properties
+  talksTo: []
+  kind: core
+- id: hooks
+  name: Behaviour hooks
+  role: Own each widget's state, ARIA attributes, keyboard handling and focus.
+  tech: React hooks · TypeScript
+  talksTo: []
+  kind: core
+- id: components
+  name: Components
+  role: Render the hooks' output with the tokens' styles.
+  tech: React
+  talksTo:
+  - hooks
+  - tokens
+  kind: core
+- id: stories
+  name: Stories
+  role: Render every component in every state for docs and tests.
+  tech: Storybook
+  talksTo:
+  - components
+  kind: offline
+- id: tests
+  name: Test suite
+  role: Runs interaction tests, keyboard paths and axe on the stories.
+  tech: Vitest · Testing Library · Playwright · axe-core
+  talksTo:
+  - stories
+  kind: offline
+- id: release
+  name: Release
+  role: Builds, checks the size budget and publishes.
+  tech: Vite · npm · GitHub Actions
+  talksTo:
+  - tests
+  kind: offline
+flow:
+- component: components
+  text: An app renders `<Combobox>` with options and a label.
+- component: hooks
+  text: The hook gives the input `role=combobox` and tracks the **active descendant** as arrow keys move.
+- component: tokens
+  text: The listbox and highlighted option take their colours from the current theme's **tokens**.
+- component: hooks
+  text: Enter selects, Escape closes and **focus** stays on the input; a screen reader announces the option and its position.
+interface:
+  lang: tsx
+  code: |-
+    export function Combobox<T>(props: {
+      label: string;
+      options: T[];
+      getLabel: (o: T) => string;
+      value: T | null;
+      onChange: (o: T | null) => void;
+      filter?: (o: T, query: string) => boolean;
+    }): JSX.Element
+decisions:
+- choice: Headless hooks under thin components
+  instead: Behaviour written inside each styled component
+  why: Keyboard and focus logic can be tested without styles, and restyled without breaking.
+- choice: CSS custom properties for themes
+  instead: A CSS-in-JS runtime
+  why: Themes switch with no JavaScript and no runtime cost.
+- choice: axe plus a manual screen-reader pass
+  instead: Automated checks only
+  why: Automated tools miss most problems with names, order and announcements.
+watchOut: An ARIA role is a promise about keyboard behaviour. Adding `role=menu` without arrow-key navigation and focus
+  handling makes a component worse for screen-reader users than plain buttons.

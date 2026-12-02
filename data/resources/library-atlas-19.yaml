@@ -1,0 +1,677 @@
+# The Atlas Library's nineteenth file (ATLAS-SWE, 7,776 rows): library v29 and v30. v29 (2026-12-01) is the NVIDIA-prep
+# check (the PMPP lecture channel, the TensorRT docs, Lift-Splat-Shoot, NeMo Relay, Helix and Fabric, the successors to
+# the deprecated NeMo Agent Toolkit) and the reading lists of the portfolio (COCO, HOTA, TrackEval, BrowserGym,
+# MiniWoB++, Playwright, Next.js, NLLB, FLORES+, sacreBLEU, COMET, KEDA). v30 (2026-12-02) is the reading lists of the
+# SWE 2027–28 catalogue: frontend and mobile, high-speed systems, build systems, ML and platform, continuous fuzzing.
+# Each link checked when it was added, each with its priority for years 1 to 3 and the roadmap.sh roadmap it serves.
+# None is on the plan: they sit on their shelves, in search and under "Optional for this path".
+# Generated from atlas-resources.jsonl by scratch/import-atlas-19.ts.
+
+- id: "video-pmpp-lectures"
+  title: "Programming Massively Parallel Processors: lecture videos"
+  short: "PMPP Lectures"
+  provider: "The PMPP book's official YouTube channel"
+  type: "lectures"
+  url: "https://www.youtube.com/channel/UC2Y6MNqiTwTrh-qPQHGIUyg"
+  urlVerified: true
+  lastVerified: 2026-12-01
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "The textbook's own channel, linked from the publisher's companion page, with videos of past offerings of the course the book is written for; watch them alongside the chapters you are reading."
+  fromYear: 2
+  priority: 1
+  quality: 4
+  roadmap: "inference-engineering"
+  tags: [inference]
+  after: [pmpp-book]
+
+- id: "docs-tensorrt"
+  title: "NVIDIA TensorRT Documentation"
+  short: "TensorRT Docs"
+  provider: "NVIDIA"
+  type: "article"
+  url: "https://docs.nvidia.com/deeplearning/tensorrt/latest/index.html"
+  urlVerified: true
+  lastVerified: 2026-12-01
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 12
+  summary: "The official guide to building TensorRT engines from ONNX: INT8 and FP8 quantization, dynamic shapes, custom-layer plugins and the performance best practices, the reference for deploying perception models on NVIDIA GPUs."
+  fromYear: 2
+  priority: 1
+  quality: 4
+  roadmap: "inference-engineering"
+  tags: [inference]
+  after: [repo-onnxruntime]
+
+- id: "paper-lift-splat-shoot"
+  title: "Lift, Splat, Shoot: Encoding Images From Arbitrary Camera Rigs by Implicitly Unprojecting to 3D"
+  short: "Lift-Splat-Shoot"
+  provider: "Philion and Fidler (2020)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2008.05711"
+  urlVerified: true
+  lastVerified: 2026-12-01
+  tracks: [robotics]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "The method most camera-to-bird's-eye-view pipelines start from: predict a depth distribution for each pixel, lift the image features into 3D and pool them onto a top-down grid."
+  fromYear: 3
+  priority: 2
+  quality: 4
+
+- id: "repo-nemo-relay"
+  title: "NVIDIA NeMo Relay"
+  short: "NeMo Relay"
+  provider: "NVIDIA"
+  type: "practice"
+  url: "https://github.com/NVIDIA/NeMo-Relay"
+  urlVerified: true
+  lastVerified: 2026-12-01
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Wraps an agent's model and tool calls so you can record them as one event stream (OpenTelemetry, trajectories) and block or rewrite a call before it runs; NVIDIA's successor to the observability side of the NeMo Agent Toolkit, which reaches end of life at the end of 2026."
+  fromYear: 2
+  priority: 1
+  quality: 4
+  roadmap: "ai-agents"
+
+- id: "repo-nemo-helix"
+  title: "NVIDIA NeMo Helix"
+  short: "NeMo Helix"
+  provider: "NVIDIA"
+  type: "practice"
+  url: "https://github.com/NVIDIA-NeMo/nemo-helix"
+  urlVerified: true
+  lastVerified: 2026-12-01
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "An open-source control plane for evaluating, testing and hardening agents in production, run locally or on Kubernetes; NVIDIA's successor to the evaluation and optimisation side of the NeMo Agent Toolkit."
+  fromYear: 2
+  priority: 1
+  quality: 4
+  roadmap: "ai-agents"
+  after: [repo-nemo-relay]
+
+- id: "repo-nemo-fabric"
+  title: "NVIDIA NeMo Fabric"
+  short: "NeMo Fabric"
+  provider: "NVIDIA"
+  type: "practice"
+  url: "https://github.com/NVIDIA/NeMo-Fabric"
+  urlVerified: true
+  lastVerified: 2026-12-01
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "One interface for configuring and running agent harnesses (Claude Code, Codex, Cline and custom agents) with normalised results and telemetry, built as a Python SDK over a Rust core; a working model of how a harness layer is designed."
+  fromYear: 2
+  priority: 1
+  quality: 4
+  roadmap: "ai-agents"
+  after: [repo-nemo-relay]
+
+- id: "paper-coco"
+  title: "Microsoft COCO: Common Objects in Context"
+  short: "COCO"
+  provider: "Lin et al. (2014)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1405.0312"
+  urlVerified: true
+  lastVerified: 2026-12-01
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "The dataset paper behind the benchmark every detector reports against: how its categories, instance masks and annotations were collected and checked, so the mAP numbers you report mean something to you."
+  fromYear: 1
+  priority: 1
+  quality: 4
+  roadmap: "ai-engineer"
+
+- id: "paper-hota"
+  title: "HOTA: A Higher Order Metric for Evaluating Multi-Object Tracking"
+  short: "HOTA"
+  provider: "Luiten et al. (2020)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2009.07736"
+  urlVerified: true
+  lastVerified: 2026-12-01
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Defines HOTA, one tracking score that balances detection, association and localisation, and shows where MOTA and IDF1 mislead."
+  fromYear: 2
+  priority: 1
+  quality: 4
+  roadmap: "ai-engineer"
+  after: [paper-bytetrack]
+
+- id: "repo-trackeval"
+  title: "TrackEval"
+  short: "TrackEval"
+  provider: "Jonathon Luiten"
+  type: "practice"
+  url: "https://github.com/JonathonLuiten/TrackEval"
+  urlVerified: true
+  lastVerified: 2026-12-01
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "The official evaluation code of MOTChallenge, with HOTA, MOTA and IDF1 in one tool: score your tracker with it instead of writing your own metrics."
+  fromYear: 2
+  priority: 1
+  quality: 4
+  roadmap: "ai-engineer"
+  after: [paper-hota]
+
+- id: "repo-browsergym"
+  title: "BrowserGym"
+  short: "BrowserGym"
+  provider: "ServiceNow Research"
+  type: "practice"
+  url: "https://github.com/ServiceNow/BrowserGym"
+  urlVerified: true
+  lastVerified: 2026-12-01
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "A gym environment for web agents that puts MiniWoB, WebArena, VisualWebArena, WorkArena and AssistantBench behind one observation and action space, so one agent can be scored on all of them."
+  fromYear: 2
+  priority: 1
+  quality: 4
+  roadmap: "ai-agents"
+  after: [paper-webarena]
+
+- id: "repo-miniwob-plusplus"
+  title: "MiniWoB++"
+  short: "MiniWoB++"
+  provider: "Farama Foundation"
+  type: "practice"
+  url: "https://github.com/Farama-Foundation/miniwob-plusplus"
+  urlVerified: true
+  lastVerified: 2026-12-01
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "Over 100 small web-interaction tasks (forms, menus, date pickers) with rewards: the quickest benchmark for debugging a browser agent before the larger suites. In maintenance mode, which keeps scores comparable."
+  fromYear: 2
+  priority: 1
+  quality: 4
+  roadmap: "ai-agents"
+
+- id: "docs-playwright-python"
+  title: "Playwright for Python documentation"
+  short: "Playwright (Python)"
+  provider: "Microsoft"
+  type: "article"
+  url: "https://playwright.dev/python/docs/intro"
+  urlVerified: true
+  lastVerified: 2026-12-01
+  tracks: [architecture]
+  level: "intro"
+  cost: "free"
+  estHours: 5
+  summary: "Drive Chromium, Firefox and WebKit from Python with auto-waiting, locators and tracing: the base for end-to-end tests and for browser-agent tools."
+  fromYear: 1
+  priority: 2
+  quality: 4
+  roadmap: "software-architect"
+
+- id: "docs-nextjs"
+  title: "Next.js Documentation"
+  short: "Next.js Docs"
+  provider: "Vercel"
+  type: "article"
+  url: "https://nextjs.org/docs"
+  urlVerified: true
+  lastVerified: 2026-12-01
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "The React framework's official docs: the App Router, Server Components, data fetching, caching and deployment, the default stack for a full-stack TypeScript app."
+  fromYear: 2
+  priority: 2
+  quality: 4
+  roadmap: "software-architect"
+  after: [docs-react-learn]
+
+- id: "paper-nllb"
+  title: "No Language Left Behind: Scaling Human-Centered Machine Translation"
+  short: "NLLB"
+  provider: "NLLB Team, Meta AI (2022)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2207.04672"
+  urlVerified: true
+  lastVerified: 2026-12-01
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Meta's 200-language translation models and the FLORES-200 benchmark: the strongest open baseline for low-resource pairs such as Uzbek and English, and a model of careful evaluation."
+  fromYear: 3
+  priority: 1
+  quality: 4
+  roadmap: "ai-engineer"
+
+- id: "docs-flores-plus"
+  title: "FLORES+ Machine Translation Benchmark"
+  short: "FLORES+"
+  provider: "Open Language Data Initiative"
+  type: "article"
+  url: "https://huggingface.co/datasets/openlanguagedata/flores_plus"
+  urlVerified: true
+  lastVerified: 2026-12-01
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The maintained successor of FLORES-200: the same professionally translated sentences in over 200 languages, Northern Uzbek included, for scoring translation with chrF++ and COMET. You accept its terms to download it."
+  fromYear: 3
+  priority: 1
+  quality: 4
+  roadmap: "ai-engineer"
+  after: [paper-nllb]
+
+- id: "repo-sacrebleu"
+  title: "sacreBLEU"
+  short: "sacreBLEU"
+  provider: "Matt Post"
+  type: "practice"
+  url: "https://github.com/mjpost/sacrebleu"
+  urlVerified: true
+  lastVerified: 2026-12-01
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Reproducible BLEU, chrF and TER scores with a version signature, so your translation numbers can be compared with published ones."
+  fromYear: 2
+  priority: 1
+  quality: 4
+  roadmap: "ai-engineer"
+
+- id: "repo-unbabel-comet"
+  title: "COMET"
+  short: "COMET"
+  provider: "Unbabel"
+  type: "practice"
+  url: "https://github.com/Unbabel/COMET"
+  urlVerified: true
+  lastVerified: 2026-12-01
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Neural translation-quality metrics trained on human judgements; report COMET next to chrF++ because string-overlap scores miss meaning."
+  fromYear: 2
+  priority: 1
+  quality: 4
+  roadmap: "ai-engineer"
+  after: [repo-sacrebleu]
+
+- id: "docs-keda"
+  title: "KEDA documentation"
+  short: "KEDA Docs"
+  provider: "KEDA project"
+  type: "article"
+  url: "https://keda.sh/docs/"
+  urlVerified: true
+  lastVerified: 2026-12-01
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Kubernetes event-driven autoscaling: scale workers on queue length (Redis, NATS, Kafka and others), down to zero when idle, which is how GPU job workers are usually scaled."
+  fromYear: 2
+  priority: 2
+  quality: 4
+  roadmap: "software-architect"
+  after: [docs-kubernetes-concepts]
+
+- id: "docs-wcag-22"
+  title: "Web Content Accessibility Guidelines (WCAG) 2.2"
+  short: "WCAG 2.2"
+  provider: "W3C (Recommendation, 2024)"
+  type: "article"
+  url: "https://www.w3.org/TR/WCAG22/"
+  urlVerified: true
+  lastVerified: 2026-12-02
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "The accessibility standard every serious UI is audited against: the success criteria for contrast, keyboard use, focus, target size and names, at levels A and AA, which a component library should meet and test for."
+  fromYear: 1
+  priority: 1
+  quality: 5
+  roadmap: "software-architect"
+  after: [docs-wai-aria-apg]
+
+- id: "repo-axe-core"
+  title: "axe-core: accessibility engine for automated web UI testing"
+  short: "axe-core"
+  provider: "Deque Systems"
+  type: "practice"
+  url: "https://github.com/dequelabs/axe-core"
+  urlVerified: true
+  lastVerified: 2026-12-02
+  tracks: [architecture]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "The rules engine behind most automated accessibility checks: run it in unit and browser tests so WCAG failures break the build instead of reaching users."
+  fromYear: 1
+  priority: 2
+  quality: 4
+  roadmap: "software-architect"
+  after: [docs-wcag-22]
+
+- id: "docs-storybook"
+  title: "Storybook documentation"
+  short: "Storybook docs"
+  provider: "Storybook"
+  type: "article"
+  url: "https://storybook.js.org/docs"
+  urlVerified: true
+  lastVerified: 2026-12-02
+  tracks: [architecture]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "How to build and document UI components in isolation, with stories for every state, interaction tests and visual regression checks: the workbench a design-system library ships with."
+  fromYear: 1
+  priority: 2
+  quality: 4
+  roadmap: "software-architect"
+  after: [docs-react-learn]
+
+- id: "docs-react-native"
+  title: "React Native documentation"
+  short: "React Native docs"
+  provider: "Meta and the React Native community"
+  type: "article"
+  url: "https://reactnative.dev/docs/getting-started"
+  urlVerified: true
+  lastVerified: 2026-12-02
+  tracks: [architecture]
+  level: "intro"
+  cost: "free"
+  estHours: 8
+  summary: "The official guide to building native iOS and Android apps with React: core components, platform differences, performance and the new architecture."
+  fromYear: 2
+  priority: 2
+  quality: 4
+  roadmap: "software-architect"
+  after: [docs-react-learn]
+
+- id: "docs-expo"
+  title: "Expo documentation"
+  short: "Expo docs"
+  provider: "Expo"
+  type: "article"
+  url: "https://docs.expo.dev/"
+  urlVerified: true
+  lastVerified: 2026-12-02
+  tracks: [architecture]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "The toolchain most React Native apps now start from: one TypeScript project for Android, iOS and web, routing, native modules, builds and over-the-air updates."
+  fromYear: 2
+  priority: 2
+  quality: 4
+  roadmap: "software-architect"
+  after: [docs-react-native]
+
+- id: "docs-android-offline-first"
+  title: "Build an offline-first app (Android app architecture)"
+  short: "Offline-first (Android)"
+  provider: "Android Developers (Google)"
+  type: "article"
+  url: "https://developer.android.com/topic/architecture/data-layer/offline-first"
+  urlVerified: true
+  lastVerified: 2026-12-02
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The clearest platform guide to offline-first design: the local database as the source of truth, queued writes, sync strategies and conflict resolution, which apply to any mobile stack."
+  fromYear: 2
+  priority: 2
+  quality: 4
+  roadmap: "software-architect"
+
+- id: "repo-hdrhistogram"
+  title: "HdrHistogram: high dynamic range histogram"
+  short: "HdrHistogram"
+  provider: "Gil Tene and contributors"
+  type: "practice"
+  url: "https://github.com/HdrHistogram/HdrHistogram"
+  urlVerified: true
+  lastVerified: 2026-12-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The histogram low-latency systems record latencies in: constant-cost recording, fixed precision across microseconds to minutes, and correction for coordinated omission, so your p99.9 is real."
+  fromYear: 2
+  priority: 2
+  quality: 4
+  after: [talk-gil-tene-how-not-to-measure-latency]
+
+- id: "docs-redis-resp"
+  title: "Redis serialization protocol specification (RESP)"
+  short: "RESP spec"
+  provider: "Redis"
+  type: "article"
+  url: "https://redis.io/docs/latest/develop/reference/protocol-spec/"
+  urlVerified: true
+  lastVerified: 2026-12-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The wire protocol of Redis, RESP2 and RESP3: implement it and every Redis client and benchmark tool can talk to your server."
+  fromYear: 2
+  priority: 2
+  quality: 4
+
+- id: "repo-memtier-benchmark"
+  title: "memtier_benchmark"
+  short: "memtier_benchmark"
+  provider: "Redis Ltd."
+  type: "practice"
+  url: "https://github.com/RedisLabs/memtier_benchmark"
+  urlVerified: true
+  lastVerified: 2026-12-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The standard load generator for Redis and Memcached servers: configurable key patterns, pipelining and connection counts, with latency percentiles, so cache benchmarks are comparable."
+  fromYear: 2
+  priority: 2
+  quality: 4
+  roadmap: "software-architect"
+  after: [docs-redis-resp]
+
+- id: "repo-dragonfly"
+  title: "Dragonfly: a multi-threaded Redis-compatible in-memory store"
+  short: "Dragonfly"
+  provider: "DragonflyDB"
+  type: "practice"
+  url: "https://github.com/dragonflydb/dragonfly"
+  urlVerified: true
+  lastVerified: 2026-12-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "A shared-nothing, thread-per-core rewrite of a Redis-compatible server: read how it shards the keyspace across cores and serves RESP at millions of operations per second."
+  fromYear: 3
+  priority: 2
+  quality: 4
+  after: [repo-redis]
+
+- id: "article-fowler-lmax"
+  title: "The LMAX Architecture"
+  short: "LMAX Architecture"
+  provider: "Martin Fowler (2011)"
+  type: "article"
+  url: "https://martinfowler.com/articles/lmax.html"
+  urlVerified: true
+  lastVerified: 2026-12-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "How a retail exchange ran its whole matching engine on one thread at millions of orders per second: in-memory state, event sourcing, input and output disruptors, and mechanical sympathy."
+  fromYear: 2
+  priority: 1
+  quality: 5
+
+- id: "docs-bazel-basics"
+  title: "Build Basics (Bazel)"
+  short: "Bazel: Build Basics"
+  provider: "Bazel (Google)"
+  type: "article"
+  url: "https://bazel.build/basics"
+  urlVerified: true
+  lastVerified: 2026-12-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Why large codebases move from task-based to artifact-based builds, and what distributed builds and dependency management have to get right: the design notes behind Bazel."
+  fromYear: 2
+  priority: 2
+  quality: 4
+  roadmap: "software-architect"
+  after: [docs-gnu-make-manual]
+
+- id: "paper-build-systems-a-la-carte"
+  title: "Build systems à la carte"
+  short: "Build systems à la carte"
+  provider: "Mokhov, Mitchell, Peyton Jones (ICFP 2018)"
+  type: "paper"
+  url: "https://www.microsoft.com/en-us/research/publication/build-systems-la-carte/"
+  urlVerified: true
+  lastVerified: 2026-12-02
+  tracks: [devops]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Splits every build system into a scheduler and a rebuilder, and shows that Make, Shake, Bazel and Excel are combinations of a few choices: the map to design your own from."
+  fromYear: 3
+  priority: 1
+  quality: 5
+  roadmap: "software-architect"
+  after: [docs-bazel-basics]
+
+- id: "docs-feast"
+  title: "Feast documentation"
+  short: "Feast docs"
+  provider: "Feast"
+  type: "article"
+  url: "https://docs.feast.dev/"
+  urlVerified: true
+  lastVerified: 2026-12-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "The open-source feature store: one feature definition serves point-in-time-correct training data and low-latency online lookups, which is how training and serving skew is avoided."
+  fromYear: 2
+  priority: 2
+  quality: 4
+  roadmap: "ai-engineer"
+  after: [docs-mlflow]
+
+- id: "repo-evidently"
+  title: "Evidently: ML and LLM evaluation and monitoring"
+  short: "Evidently"
+  provider: "Evidently AI"
+  type: "practice"
+  url: "https://github.com/evidentlyai/evidently"
+  urlVerified: true
+  lastVerified: 2026-12-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Open-source data-drift, model-quality and LLM evaluation reports and tests, the practical way to watch a deployed model and decide when to retrain."
+  fromYear: 2
+  priority: 2
+  quality: 4
+  roadmap: "ai-engineer"
+
+- id: "docs-kind"
+  title: "kind: Kubernetes in Docker"
+  short: "kind"
+  provider: "Kubernetes SIGs"
+  type: "article"
+  url: "https://kind.sigs.k8s.io/"
+  urlVerified: true
+  lastVerified: 2026-12-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Local Kubernetes clusters with each node in a container: the cheapest way to run a real multi-node cluster on a laptop and in CI."
+  fromYear: 1
+  priority: 2
+  quality: 4
+  roadmap: "software-architect"
+  after: [docs-kubernetes-concepts]
+
+- id: "book-kubebuilder"
+  title: "The Kubebuilder Book"
+  short: "Kubebuilder Book"
+  provider: "Kubernetes SIGs"
+  type: "article"
+  url: "https://book.kubebuilder.io/"
+  urlVerified: true
+  lastVerified: 2026-12-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "How to extend Kubernetes with your own resources and controllers: reconcile loops, status, owner references and tests, the pattern every platform team's operators follow."
+  fromYear: 2
+  priority: 2
+  quality: 4
+  roadmap: "software-architect"
+  after: [docs-kubernetes-concepts]
+
+- id: "docs-clusterfuzzlite"
+  title: "ClusterFuzzLite"
+  short: "ClusterFuzzLite"
+  provider: "Google"
+  type: "article"
+  url: "https://google.github.io/clusterfuzzlite/"
+  urlVerified: true
+  lastVerified: 2026-12-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Continuous fuzzing in CI with OSS-Fuzz-compatible build scripts: run your fuzz targets on every pull request and keep the corpus between runs."
+  fromYear: 2
+  priority: 2
+  quality: 4
+  after: [docs-libfuzzer]

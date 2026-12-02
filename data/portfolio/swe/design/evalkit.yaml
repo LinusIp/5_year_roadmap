@@ -1,0 +1,94 @@
+overview: A harness that turns 'is model A better than model B?' into a reproducible, inspectable experiment. Workers run
+  every sample through a solver, from a single model call to an agent loop with sandboxed tools, and scorers grade the output.
+  Every step is logged, so runs resume after a crash, and reports come with confidence intervals and paired tests.
+learn:
+- name: Code evaluation and pass@k
+  ref: paper-codex-humaneval
+- name: A modern eval framework
+  ref: repo-inspect-ai
+- name: Agent benchmarks
+  ref: paper-swe-bench
+- name: Holistic evaluation
+  ref: paper-helm-holistic-eval
+- name: Significance testing
+  ref: paper-hitchhikers-statistical-significance-nlp
+stats:
+- value: '2'
+  label: 'points: the gap to published HumanEval numbers allowed'
+- value: 95%
+  label: confidence intervals on every headline
+components:
+- id: runner
+  name: Runner
+  role: Schedules samples across async workers with rate limits and resume.
+  tech: Python · asyncio
+  talksTo:
+  - solver
+  kind: core
+- id: solver
+  name: Solvers
+  role: A model call or an agent loop with tools.
+  tech: vLLM or an API client
+  talksTo:
+  - sandbox
+  kind: core
+- id: sandbox
+  name: Sandboxes
+  role: Run code and tools in disposable, network-less containers.
+  tech: Docker
+  talksTo: []
+  kind: core
+- id: scorer
+  name: Scorers
+  role: Exact match, unit tests and rubric-based model graders.
+  tech: Python
+  talksTo:
+  - sandbox
+  kind: core
+- id: logs
+  name: Run logs
+  role: Every prompt, response, tool call and score.
+  tech: SQLite or Parquet
+  talksTo: []
+  kind: core
+- id: report
+  name: Reports
+  role: Metrics with intervals, paired tests and a log viewer.
+  tech: Python · HTML
+  talksTo:
+  - logs
+  kind: offline
+flow:
+- component: runner
+  text: A run of HumanEval on a model starts; samples already in the log are **skipped**.
+- component: solver
+  text: Each sample's prompt goes to the model with the paper's decoding settings.
+- component: sandbox
+  text: The completion and the task's tests run in a fresh container with **no network** and a time limit.
+- component: scorer
+  text: The scorer records pass or fail, and pass@k is computed with the **unbiased** estimator.
+- component: logs
+  text: Prompt, completion, test output and score are logged against the run and sample ids.
+interface:
+  lang: python
+  code: |-
+    @task
+    def humaneval(k: int = 1) -> Task:
+        return Task(
+            dataset=load_humaneval(),
+            solver=generate(temperature=0.2, max_tokens=512),
+            scorer=unit_tests(sandbox="docker", timeout_s=10),
+            metrics=[pass_at_k(k), bootstrap_ci(0.95)],
+        )
+decisions:
+- choice: Log every step and resume from logs
+  instead: Keeping results in memory until the end
+  why: Long runs crash; logs make them resumable and every number inspectable.
+- choice: Disposable sandboxes with no network
+  instead: Running generated code in the harness process
+  why: Model-written code is untrusted, and tests must not reach the internet.
+- choice: Graders checked against your own labels
+  instead: Trusting a model grader
+  why: A grader with low agreement makes every score built on it meaningless.
+watchOut: Before claiming a reproduction, match the paper's prompt format, stop sequences, temperature and number of samples
+  exactly. Most gaps between your number and the published one come from these settings, not the model.

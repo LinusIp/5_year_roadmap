@@ -1,0 +1,108 @@
+overview: An API that turns text, or an image and a mask, into images on a GPU. Requests become jobs on a queue, so the
+  client gets an id at once and follows progress, while GPU workers take several compatible jobs at a time and run them
+  as one batch. Results go to object storage, credits are charged through ledger, and the number of workers follows the
+  queue length.
+learn:
+- name: Diffusers pipelines
+  ref: docs-hf-diffusers
+- name: Rectified-flow transformers
+  ref: paper-sd3-rectified-flow-transformers
+- name: LoRA adapters
+  ref: paper-lora
+- name: Serving many adapters
+  ref: paper-punica-multi-lora
+- name: Image-quality metrics
+  ref: paper-fid-ttur
+- name: Queue-based autoscaling
+  ref: docs-keda
+stats:
+- value: '32'
+  label: concurrent users in the load test
+- value: '2'
+  label: quality scores (CLIP score and FID) next to every speed number
+components:
+- id: gateway
+  name: Gateway
+  role: Validates jobs, charges credits, queues them and streams progress.
+  tech: FastAPI
+  talksTo:
+  - ledger
+  - queue
+  - storage
+  kind: core
+- id: ledger
+  name: ledger
+  role: Charges credits once per idempotency key.
+  tech: Rust service
+  talksTo: []
+  kind: external
+- id: queue
+  name: Job queue
+  role: Holds jobs until a worker takes them.
+  tech: Redis Streams or NATS JetStream
+  talksTo: []
+  kind: core
+- id: worker
+  name: GPU worker
+  role: Batches compatible jobs, applies LoRA adapters and runs the pipeline.
+  tech: PyTorch · Diffusers
+  talksTo:
+  - queue
+  - storage
+  kind: core
+- id: storage
+  name: Object storage
+  role: Keeps results and serves them through signed URLs.
+  tech: MinIO (S3 API)
+  talksTo: []
+  kind: core
+- id: scaler
+  name: Autoscaler
+  role: Adds and removes GPU workers from the queue length.
+  tech: KEDA on Kubernetes
+  talksTo:
+  - queue
+  - worker
+  kind: offline
+- id: bench
+  name: Bench rig
+  role: Runs the load test and the quality table on the fixed prompt set.
+  tech: k6 · FID · CLIP score
+  talksTo:
+  - gateway
+  kind: offline
+flow:
+- component: gateway
+  text: A client posts a prompt with an `Idempotency-Key`; the gateway charges the credits through ledger and returns a
+    **job id** at once.
+- component: queue
+  text: The job waits in the queue, tagged with its resolution, step count and **LoRA**.
+- component: worker
+  text: A worker takes up to 8 jobs with the same shape and runs them as **one batch**, with the adapter from its GPU cache.
+- component: gateway
+  text: Progress reaches the client as **server-sent events** every few denoising steps.
+- component: storage
+  text: The finished image is written to storage, and the client fetches it through a **signed URL**.
+interface:
+  lang: http
+  code: |-
+    POST /v1/images HTTP/1.1
+    Idempotency-Key: 6f1c2a9e-0d4b-4c8e-9f1a-2b7d3c5e8a10
+    Content-Type: application/json
+
+    {"prompt": "a watercolour map of an old city", "size": "1024x1024", "steps": 28, "lora": "sketch-v2"}
+
+    HTTP/1.1 202 Accepted
+    {"job_id": "j_8Kq2", "events": "/v1/jobs/j_8Kq2/events", "credits_charged": 4}
+decisions:
+- choice: Asynchronous jobs with progress events
+  instead: A synchronous request that waits for the image
+  why: Generation takes seconds; holding connections open breaks under load and on mobile networks.
+- choice: Batching only jobs with the same size and step count
+  instead: Batching any jobs together
+  why: Mixed shapes force padding or recompilation, which erases the gain.
+- choice: Scaling workers on queue length
+  instead: Scaling on GPU utilisation
+  why: Queue length predicts the wait; utilisation reads 100% whenever a worker is busy.
+watchOut: Every speed-up from fewer steps or lower precision costs some quality. Never report a faster configuration without
+  its CLIP score and FID on the same fixed prompts.

@@ -1,0 +1,88 @@
+overview: A cache server where each core owns a slice of the keyspace and never shares data with other cores. Connections,
+  parsing, storage and replies all stay on one core, and the rare request for another core's key travels as a message. io_uring
+  batches network IO, so many pipelined replies cost one system call.
+learn:
+- name: The Redis protocol
+  ref: docs-redis-resp
+- name: io_uring
+  ref: tutorial-lord-of-the-io-uring
+- name: Shared-nothing design
+  ref: tutorial-seastar
+- name: A modern Redis-compatible server
+  ref: repo-dragonfly
+- name: Latency histograms
+  ref: repo-hdrhistogram
+stats:
+- value: '3'
+  label: 'servers compared: yours, Redis and Dragonfly'
+- value: p99.9
+  label: latency reported for every run
+components:
+- id: ring
+  name: Per-core IO
+  role: Accepts connections and does reads and writes through io_uring.
+  tech: io_uring · SO_REUSEPORT
+  talksTo:
+  - parser
+  kind: core
+- id: parser
+  name: RESP parser
+  role: Parses pipelined commands in batches.
+  tech: Rust
+  talksTo:
+  - shard
+  - mailbox
+  kind: core
+- id: shard
+  name: Shard
+  role: This core's hash table, memory count, expiry and eviction.
+  tech: open addressing · sampled LRU
+  talksTo: []
+  kind: core
+- id: mailbox
+  name: Cross-core mailbox
+  role: Carries requests for keys owned by other cores and their replies.
+  tech: lock-free SPSC queues
+  talksTo:
+  - shard
+  kind: core
+- id: bench
+  name: Benchmark rig
+  role: Drives memtier against all three servers and records histograms.
+  tech: memtier_benchmark · HdrHistogram
+  talksTo:
+  - ring
+  kind: offline
+flow:
+- component: ring
+  text: A client's pipelined commands arrive in one **multishot receive** on the core that accepted the connection.
+- component: parser
+  text: The parser splits them into commands and hashes each key to its **owning core**.
+- component: shard
+  text: Keys owned here are served straight from this core's hash table.
+- component: mailbox
+  text: Keys owned elsewhere go to that core's **mailbox**, and its reply comes back the same way.
+- component: ring
+  text: All replies are written back with one submission, in request order.
+interface:
+  lang: rust
+  code: |-
+    enum Command<'a> {
+        Get { key: &'a [u8] },
+        Set { key: &'a [u8], value: &'a [u8], ttl: Option<Duration> },
+        Del { keys: Vec<&'a [u8]> },
+        Incr { key: &'a [u8] },
+    }
+    fn owner(key: &[u8], cores: usize) -> usize { (hash(key) % cores as u64) as usize }
+decisions:
+- choice: Shared-nothing shards per core
+  instead: One table behind locks
+  why: No lock contention or cache-line bouncing on the hot path.
+- choice: io_uring with batched submissions
+  instead: epoll with a syscall per read and write
+  why: Pipelined workloads cost far fewer syscalls, which the report measures.
+- choice: Sampled approximate LRU
+  instead: An exact LRU list
+  why: Exact LRU needs a shared list update on every read; sampling gets close at little cost.
+watchOut: A benchmark is only as good as its load generator. Pin memtier to cores the server does not use, check that memtier
+  itself is not at 100% CPU, and report pipelining depth with every number.

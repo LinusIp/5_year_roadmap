@@ -1,0 +1,94 @@
+overview: A multiplayer game where the server owns the truth and clients hide the latency. Each client predicts its own
+  player from its inputs and corrects itself when the server's snapshot disagrees, and draws other players slightly in the
+  past between snapshots. The server rewinds time to judge hits as the shooter saw them, and snapshots are delta-compressed
+  to fit a bandwidth budget.
+learn:
+- name: Client-server game architecture
+  ref: gambetta-fpm-client-server
+- name: Prediction and reconciliation
+  ref: gambetta-fpm-prediction
+- name: Lag compensation
+  ref: valve-latency-compensation
+- name: Fixed timesteps
+  ref: article-gaffer-fix-your-timestep
+- name: Netcode at scale
+  ref: video-overwatch-gameplay-architecture
+stats:
+- value: 150 ms
+  label: latency the game must stay playable at
+- value: '8'
+  label: players per match
+components:
+- id: input
+  name: Input sampler
+  role: Samples and numbers inputs every tick and sends them.
+  tech: C++ · UDP
+  talksTo:
+  - server
+  - predict
+  kind: core
+- id: predict
+  name: Prediction
+  role: Simulates the local player at once and reconciles on snapshots.
+  tech: C++
+  talksTo: []
+  kind: core
+- id: server
+  name: Authoritative server
+  role: Runs the simulation, rewinds for hits and builds snapshots.
+  tech: C++ · fixed 60 Hz
+  talksTo:
+  - snap
+  kind: core
+- id: snap
+  name: Snapshot encoder
+  role: Delta-compresses and quantises state per client within a budget.
+  tech: bit packing
+  talksTo:
+  - interp
+  kind: core
+- id: interp
+  name: Interpolation
+  role: Draws other players between two past snapshots.
+  tech: C++
+  talksTo: []
+  kind: core
+- id: bots
+  name: Bots and network emulation
+  role: Play automatically under latency, jitter and loss.
+  tech: C++ · clumsy or netem
+  talksTo:
+  - input
+  kind: offline
+flow:
+- component: input
+  text: The player presses fire on tick 1042; the input is sent and simulated **locally** at once.
+- component: server
+  text: The input arrives 75 ms later; the server **rewinds** targets to where the shooter saw them and checks the hit.
+- component: snap
+  text: The next snapshot, delta-compressed against the client's last **ack**, carries the result.
+- component: predict
+  text: The client resets its player to the server state and **replays** inputs after tick 1042.
+- component: interp
+  text: Other players are drawn 100 ms in the past, **interpolated** between two snapshots.
+interface:
+  lang: cpp
+  code: |-
+    struct InputCmd {           // sent every tick, redundantly in the last 3 packets
+        uint32_t tick;
+        int8_t   move_x, move_y;   // quantised direction
+        uint16_t aim_angle;        // 0..65535 maps to 0..2pi
+        uint8_t  buttons;          // fire, dash
+    };
+decisions:
+- choice: An authoritative server
+  instead: Peer-to-peer with trusted clients
+  why: One source of truth makes cheating and divergence much harder.
+- choice: Unreliable snapshots with delta compression
+  instead: Reliable ordered delivery of every update
+  why: A lost snapshot is replaced by the next one; waiting for retransmission stalls the game.
+- choice: A fixed simulation timestep
+  instead: Simulating with the frame time
+  why: Prediction only matches the server if both step the same way.
+watchOut: Prediction only works if client and server simulate identically. Use the same fixed timestep and the same code
+  on both, and quantise state the same way, or every snapshot will cause a correction.

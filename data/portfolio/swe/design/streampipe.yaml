@@ -1,0 +1,96 @@
+overview: A streaming pipeline that computes results by when events happened, not when they arrived. Flink jobs read events
+  from Kafka, track progress with watermarks and keep window state that is checkpointed together with the Kafka offsets.
+  Transactional sinks commit only on completed checkpoints, so a restart never duplicates or loses output.
+learn:
+- name: Event time and windows
+  ref: paper-dataflow-model
+- name: Stateful streaming
+  ref: docs-flink-stateful-stream-processing
+- name: Consistent snapshots
+  ref: paper-flink-async-barrier-snapshots
+- name: End-to-end exactly-once
+  ref: article-flink-end-to-end-exactly-once
+- name: Table formats
+  ref: docs-iceberg-intro
+stats:
+- value: '0'
+  label: output differences after a mid-stream kill
+- value: '1'
+  label: day recomputed in batch to check the stream
+components:
+- id: gen
+  name: Event generator
+  role: Produces app events with lateness and duplicates.
+  tech: Python
+  talksTo:
+  - kafka
+  kind: offline
+- id: kafka
+  name: Kafka
+  role: Holds events partitioned by user.
+  tech: Kafka · schema registry
+  talksTo:
+  - flink
+  kind: core
+- id: flink
+  name: Stream jobs
+  role: Sessionise and aggregate by event time with watermarks.
+  tech: Flink
+  talksTo:
+  - sinks
+  kind: core
+- id: sinks
+  name: Transactional sinks
+  role: Commit results when a checkpoint completes.
+  tech: Kafka transactions · Iceberg commits
+  talksTo:
+  - iceberg
+  - grafana
+  kind: core
+- id: iceberg
+  name: Lakehouse
+  role: Stores history as Iceberg tables with quality checks.
+  tech: Iceberg · Trino or DuckDB
+  talksTo: []
+  kind: core
+- id: grafana
+  name: Dashboards
+  role: Show live metrics.
+  tech: Grafana
+  talksTo: []
+  kind: external
+flow:
+- component: kafka
+  text: Events arrive in Kafka, some minutes late and some twice.
+- component: flink
+  text: Flink assigns **event time**, drops duplicates by event id, and advances the **watermark**.
+- component: flink
+  text: When the watermark passes a window's end, the window fires; later events within the allowed lateness update it.
+- component: sinks
+  text: Results are written in a transaction that commits when the **checkpoint** completes.
+- component: iceberg
+  text: Each committed batch becomes an Iceberg snapshot, and quality checks run on it.
+interface:
+  lang: java
+  code: |-
+    events
+        .assignTimestampsAndWatermarks(
+            WatermarkStrategy.<Event>forBoundedOutOfOrderness(Duration.ofMinutes(2))
+                .withTimestampAssigner((e, ts) -> e.eventTimeMillis()))
+        .keyBy(Event::userId)
+        .window(EventTimeSessionWindows.withGap(Time.minutes(30)))
+        .allowedLateness(Time.minutes(10))
+        .sideOutputLateData(tooLate)
+        .aggregate(new SessionStats());
+decisions:
+- choice: Event-time windows with watermarks
+  instead: Processing-time windows
+  why: Results depend on when things happened, so restarts and replays give the same answer.
+- choice: Transactional sinks tied to checkpoints
+  instead: At-least-once sinks with downstream dedup
+  why: Output is correct by construction, not by hoping consumers deduplicate.
+- choice: Iceberg for history
+  instead: Raw files in object storage
+  why: Snapshots, schema evolution and safe concurrent writes come with the table format.
+watchOut: A watermark is a guess about lateness. Measure how late your events really are before choosing the bound, and
+  send events later than allowed to a side output so you can count them instead of losing them silently.
