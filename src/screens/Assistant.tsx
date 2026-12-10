@@ -1,4 +1,5 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import { accountConfig } from '../account/config.ts';
 import { idToken, prepareSignIn, useAccount } from '../account/session.ts';
 import { Conversation } from '../assistant/agent.ts';
@@ -11,7 +12,7 @@ import { loadLibrary } from '../seed/index.ts';
 import { Button } from '../ui/Button.tsx';
 import { Header } from '../ui/Header.tsx';
 import { Screen } from '../ui/Screen.tsx';
-import { TextField } from '../ui/TextField.tsx';
+import { Icon } from '../ui/Icon.tsx';
 
 /** The Atlas API's relay, with the signed-in account's token. */
 const relay: Relay = async (body) => {
@@ -55,6 +56,7 @@ export function Assistant() {
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const end = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLTextAreaElement>(null);
   // A first message handed over in the address (#/assistant?q=…), e.g. from the website's "Your own Atlas".
   const [handed, setHanded] = useQueryParam('q');
   const started = useRef(false);
@@ -63,7 +65,11 @@ export function Assistant() {
     prepareSignIn();
     void loadLibrary();
   }, []);
-  useEffect(() => end.current?.scrollIntoView({ block: 'end', behavior: 'smooth' }), [conversation.entries.length, busy]);
+  // A block body on purpose: newer browsers return a Promise from scrollIntoView, and an effect that returns anything
+  // but a clean-up function crashes React ("destroy is not a function").
+  useEffect(() => {
+    end.current?.scrollIntoView({ block: 'end', behavior: 'smooth' });
+  }, [conversation.entries.length, busy]);
 
   const context = (): AssistantContext | null =>
     atlas ? { seed: atlas.seed, settings: atlas.settings, states: atlas.states, library: atlas.seed.resources, today: today() } : null;
@@ -72,6 +78,7 @@ export function Assistant() {
     const ctx = context();
     if (!text.trim() || busy || !ctx) return;
     setDraft('');
+    if (box.current) box.current.style.height = '';
     setBusy(true);
     await loadLibrary();
     await conversation.send(text.trim(), context() ?? ctx, redraw);
@@ -131,46 +138,37 @@ export function Assistant() {
           ) : undefined
         }
       />
-      <div className="mt-6 space-y-3" aria-live="polite">
+      <div className="mt-6 flex flex-col gap-2.5 pb-4" aria-live="polite">
+        <Bot>Hi {account.name.split(' ')[0]}! I&apos;m Atlas. Tell me what you want these five years to lead to, what you already know, and how much time you really have.</Bot>
+        <Bot>I&apos;ll suggest changes to your plan and Library; you see each one first and decide.</Bot>
         {entries.length === 0 && (
-          <div className="tile px-[18px] py-4">
-            <p className="text-body">
-              Hi {account.name.split(' ')[0]}! Tell me what you want these five years to lead to, what you already know, and how much time you really have. I will suggest changes to your plan and Library; you see each one first and decide.
-            </p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {STARTERS.map((s) => (
-                <Button key={s} size="sm" variant="ice" onClick={() => void send(s)}>
-                  {s}
-                </Button>
-              ))}
-            </div>
+          <div className="ml-11 flex flex-wrap gap-2" aria-label="Quick replies">
+            {STARTERS.map((s) => (
+              <button key={s} type="button" onClick={() => void send(s)} className="min-h-[40px] rounded-pill border border-[var(--x0)]/30 px-3.5 py-1.5 text-left text-meta font-semibold text-[var(--x0)]">
+                {s}
+              </button>
+            ))}
           </div>
         )}
         {entries.map((entry, n) => {
           if (entry.kind === 'person') {
             return (
-              <p key={n} className="ml-auto max-w-[85%] whitespace-pre-wrap rounded-[18px] bg-[var(--x0)] px-4 py-2.5 text-body text-white">
+              <p key={n} className="chat-in ml-auto max-w-[82%] whitespace-pre-wrap rounded-[20px] rounded-br-[6px] bg-[var(--x0)] px-4 py-2.5 text-body" style={{ color: '#fff' }}>
                 {entry.text}
               </p>
             );
           }
-          if (entry.kind === 'assistant') {
-            return (
-              <p key={n} className="tile max-w-[90%] whitespace-pre-wrap px-4 py-2.5 text-body">
-                {entry.text}
-              </p>
-            );
-          }
+          if (entry.kind === 'assistant') return <Bot key={n}>{entry.text}</Bot>;
           if (entry.kind === 'error') {
             return (
-              <p key={n} role="alert" className="text-meta text-ink">
+              <p key={n} role="alert" className="ml-11 text-meta text-ink">
                 {entry.text}
               </p>
             );
           }
           const { proposal, state, id } = entry;
           return (
-            <section key={n} aria-label="Suggested changes" className="tile px-[18px] py-4">
+            <section key={n} aria-label="Suggested changes" className="tile chat-in ml-11 px-[18px] py-4">
               <h2 className="section-label mb-1">Suggested changes</h2>
               <p className="text-body font-semibold">{proposal.summary}</p>
               <ul className="mt-2 list-disc space-y-1 pl-5 text-meta">
@@ -207,43 +205,75 @@ export function Assistant() {
           );
         })}
         {busy && (
-          <p role="status" className="text-meta text-ink2">
-            Thinking…
-          </p>
+          <Bot typing>
+            <span className="sr-only">Atlas is typing</span>
+          </Bot>
         )}
         {problem && (
-          <p role="alert" className="text-meta text-ink">
+          <p role="alert" className="ml-11 text-meta text-ink">
             {problem}
           </p>
         )}
         <div ref={end} />
       </div>
       <form
-        className="mt-4 flex items-end gap-2"
+        className="sticky bottom-[calc(6rem+env(safe-area-inset-bottom))] z-10 -mx-1 mt-2 flex items-end gap-2 rounded-[26px] bg-[var(--bg)] p-1"
         onSubmit={(e) => {
           e.preventDefault();
           void send(draft);
         }}
       >
-        <TextField
-          className="flex-1"
-          label="Message"
+        <label htmlFor="assistant-message" className="sr-only">
+          Message Atlas
+        </label>
+        <textarea
+          id="assistant-message"
+          ref={box}
+          rows={1}
           value={draft}
-          onChange={setDraft}
-          multiline
-          rows={2}
+          placeholder="Message Atlas…"
+          onChange={(e) => {
+            setDraft(e.target.value);
+            e.target.style.height = 'auto';
+            e.target.style.height = Math.min(e.target.scrollHeight, 160) + 'px';
+          }}
           onKeyDown={(e) => {
             if (e.key === 'Enter' && !e.shiftKey) {
               e.preventDefault();
               void send(draft);
             }
           }}
+          className="well min-h-[48px] flex-1 resize-none rounded-[24px] px-4 py-3 text-body text-ink outline-none placeholder:text-ink2 focus-visible:outline-2 focus-visible:outline-[var(--x0)]"
         />
-        <Button type="submit" variant="filled" aria-disabled={busy || !draft.trim() || !atlas || undefined}>
-          Send
-        </Button>
+        <button
+          type="submit"
+          aria-label="Send"
+          aria-disabled={busy || !draft.trim() || !atlas || undefined}
+          className="grid size-12 shrink-0 place-items-center rounded-full bg-[var(--x0)] text-white aria-disabled:opacity-50"
+        >
+          <Icon name="arrowUp" size={20} />
+        </button>
       </form>
-      <p className="mt-2 text-meta text-ink2">The assistant uses Google&apos;s Gemini. Your messages and a summary of your plan are sent to it; nothing changes until you tap Apply.</p>
+      <p className="mt-2 text-meta text-ink2">Atlas uses Google&apos;s Gemini. Your messages and a summary of your plan are sent to it; nothing changes until you tap Apply.</p>
     </Screen>
+  );
+}
+
+/** One of Atlas's messages: its icon, then the bubble; `typing` draws the three dots. */
+function Bot({ children, typing }: { children: ReactNode; typing?: boolean }) {
+  return (
+    <div className="chat-in flex max-w-[88%] items-end gap-2">
+      <img src="brand/atlas-icon-light-192.png" alt="" width={36} height={36} className="size-9 shrink-0 rounded-[11px]" />
+      <div className={'tile rounded-[20px] rounded-bl-[6px] px-4 py-2.5 text-body ' + (typing ? 'flex gap-1 py-3.5' : 'whitespace-pre-wrap')}>
+        {typing && (
+          <>
+            <span className="typing-dot" />
+            <span className="typing-dot [animation-delay:.15s]" />
+            <span className="typing-dot [animation-delay:.3s]" />
+          </>
+        )}
+        {children}
+      </div>
+    </div>
   );
 }
