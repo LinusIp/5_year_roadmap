@@ -48,6 +48,12 @@ export function legacyPlanPatches(overrides: readonly Override[], customs: reado
 function applyPhasePatches(phases: Phase[], patches: PlanPatch[], problems: string[]): Phase[] {
   let out = phases.map((p) => ({ ...p, focus: { ...p.focus } }));
   for (const patch of patches) {
+    // A plan of the person's own: the example plan's phase texts (its themes, topics, lane headings, map cards) say
+    // nothing about theirs, so they go; Plan then names each phase by its own items.
+    if (patch.op === 'clearPlan') {
+      out = out.map(({ theme: _theme, topics: _topics, map: _map, ...rest }) => ({ ...rest, focus: {} }) as Phase);
+      continue;
+    }
     if (patch.op === 'editPhase') {
       const phase = out.find((p) => p.id === patch.phaseId);
       if (!phase) {
@@ -59,6 +65,10 @@ function applyPhasePatches(phases: Phase[], patches: PlanPatch[], problems: stri
       if (patch.end) phase.end = patch.end;
       if (patch.goal) phase.goal = patch.goal;
       if (patch.focus) phase.focus = { ...phase.focus, ...patch.focus };
+    } else if (patch.op === 'removePhase') {
+      if (!out.some((p) => p.id === patch.phaseId)) problems.push('A phase removal names "' + patch.phaseId + '", which no longer exists');
+      // Never the last phase: a plan always has one.
+      else if (out.length > 1) out = out.filter((p) => p.id !== patch.phaseId);
     } else if (patch.op === 'addPhase') {
       const index = out.findIndex((p) => p.id === patch.after);
       if (index < 0) {
@@ -80,7 +90,17 @@ function applyPhasePatches(phases: Phase[], patches: PlanPatch[], problems: stri
       out = [...out.slice(0, index + 1), phase, ...out.slice(index + 1)];
     }
   }
+  // A plan of the person's own counts its years from its own start ("Year 1" is their first year), up to five.
+  if (patches.some((p) => p.op === 'clearPlan') && out.length) {
+    const first = Date.parse(out[0]!.start + 'T00:00:00Z');
+    out = out.map((p) => ({ ...p, year: Math.min(5, Math.max(1, Math.floor((Date.parse(p.start + 'T00:00:00Z') - first) / (365.25 * 86_400_000)) + 1)) as Phase['year'] }));
+  }
   return out;
+}
+
+/** Whether the plan is the person's own, built from scratch (the assistant's build_plan), not the example plan. */
+export function isOwnPlan(patches: readonly { op: string }[] | undefined): boolean {
+  return patches?.some((p) => p.op === 'clearPlan') ?? false;
 }
 
 export interface ResolvedPlan {
@@ -163,8 +183,12 @@ export function applyPlanPatches(base: { plan: PlanItem[]; phases: Phase[]; trac
         if (patch.remove) goals.delete(patch.goal.id);
         else goals.set(patch.goal.id, patch.goal);
         break;
+      case 'clearPlan':
+        for (const id of items.keys()) dropped.add(id);
+        break;
       case 'editPhase':
       case 'addPhase':
+      case 'removePhase':
         break;
     }
   }

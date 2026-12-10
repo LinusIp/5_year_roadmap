@@ -14,6 +14,7 @@ import { useInternSummaries } from '../../hooks/useInternships.ts';
 import { usePortfolio } from '../../hooks/usePortfolio.ts';
 import { usePortfolioStates } from '../../db/portfolio.ts';
 import { planRowMeta } from '../../lib/portfolio.ts';
+import { isOwnPlan } from '../../lib/plan.ts';
 import { daysToApply, roleName } from '../../lib/internships.ts';
 import { today } from '../../lib/dates.ts';
 import { longDate, plural } from '../parts/text.ts';
@@ -250,10 +251,13 @@ export function Timeline({
       <ProgressLine value={m.progress.fraction} label={m.phase.title + ' progress'} size={12} />
     </div>
   );
-  const internships = useInternSummaries(today()) ?? [];
+  // A plan of the person's own (built by the assistant): the example's internships and portfolio are not theirs.
+  const own = isOwnPlan(atlas.patches);
+  const internships = (useInternSummaries(today()) ?? []).filter(() => !own);
   // The portfolio (ATLAS-PORTFOLIO, ATLAS-SWE): one row per set next to Internships, its own section; nothing of it
   // joins the lanes.
-  const portfolio = usePortfolio();
+  const portfolioSets = usePortfolio();
+  const portfolio = own ? null : portfolioSets;
   const portfolioStates = usePortfolioStates();
   const index = model.findIndex((m) => m.phase.id === currentId);
   const current = index >= 0 ? model[index] : undefined;

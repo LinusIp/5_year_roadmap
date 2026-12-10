@@ -1,3 +1,4 @@
+import { isOwnPlan } from '../lib/plan.ts';
 import { StarRating } from '../ui/StarRating.tsx';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { stepsTicked } from '../seed/catalogue.ts';
@@ -253,7 +254,10 @@ export function Today() {
   const nights = useSleep();
   // Internships: the first goal with an upcoming application has a card.
   const internSummary = useInternSummaries(now)?.find((g) => g.card) ?? null;
-  const internCard = internSummary?.card ? { goal: internSummary.goal, name: internSummary.name, card: internSummary.card } : null;
+  // A plan of one's own (built by the assistant, which starts from a cleared plan) has no part in the curriculum
+  // author's internship applications.
+  const ownPlan = isOwnPlan(atlas?.patches);
+  const internCard = internSummary?.card && !ownPlan ? { goal: internSummary.goal, name: internSummary.name, card: internSummary.card } : null;
   const elapsed = useElapsed(timer);
   const carry = useTimerCarry();
   // The minute of the day, for Now by the clock and the prompt to move on.

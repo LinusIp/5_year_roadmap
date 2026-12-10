@@ -200,6 +200,10 @@ export const PlanPatchSchema = z.discriminatedUnion('op', [
   /** A track of the user's (resources, projects and papers of the user's live with customEntities). */
   z.strictObject({ ...PatchBase, op: z.literal('custom'), kind: z.literal('track'), data: z.record(z.string(), z.unknown()), remove: z.boolean().optional() }),
   z.strictObject({ ...PatchBase, op: z.literal('goal'), goal: GoalSchema, remove: z.boolean().optional() }),
+  /** A plan of one's own: every item on the plan so far goes under "Dropped" (restorable); later additions stay. */
+  z.strictObject({ ...PatchBase, op: z.literal('clearPlan') }),
+  /** A phase taken out of the plan, with its items (a shorter plan than the curriculum's five years). */
+  z.strictObject({ ...PatchBase, op: z.literal('removePhase'), phaseId: Slug }),
 ]);
 export type PlanPatch = z.infer<typeof PlanPatchSchema>;
 export type PlanPatchOp = PlanPatch['op'];

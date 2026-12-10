@@ -9,6 +9,7 @@ import { ForgottenTimer } from './screens/parts/ForgottenTimer.tsx';
 import { SyncNotice } from './screens/parts/SyncNotice.tsx';
 import { UpdateNotice } from './screens/parts/UpdateNotice.tsx';
 import { InstallNotice } from './screens/parts/InstallNotice.tsx';
+import { FloatingChat } from './screens/parts/FloatingChat.tsx';
 import { embedded } from './lib/embed.ts';
 import { UndoToast } from './ui/UndoToast.tsx';
 import { FocusPlayer } from './ui/FocusPlayer.tsx';
@@ -161,6 +162,7 @@ export function App() {
           <SyncNotice />
           <UpdateNotice />
           <InstallNotice />
+          <FloatingChat />
           <UndoToast />
         </>
       )}

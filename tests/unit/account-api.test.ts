@@ -11,7 +11,7 @@ import type { AppSeed } from '../../src/seed/schema.ts';
 import { adoptDeviceId } from '../../src/sync/device.ts';
 import { SyncEngine } from '../../src/sync/engine.ts';
 import { queuedWrites } from '../../src/sync/middleware.ts';
-import { relayChat } from '../../server/assistant.ts';
+import { relayChat, resetModelMemory } from '../../server/assistant.ts';
 import { FIREBASE_JWKS, resetKeyCache, verifyIdToken } from '../../server/auth.ts';
 import { GitService, blobSha } from '../../server/git.ts';
 import { MemoryStore } from '../../server/store.ts';
@@ -54,7 +54,10 @@ function fakeFetch(gemini?: (url: string, init: RequestInit) => Promise<Response
 
 const env = (extra: Partial<Env> = {}): Env => ({ DB: undefined as never, FIREBASE_PROJECT_ID: PROJECT, ALLOWED_ORIGINS: ORIGIN, ...extra });
 
-beforeEach(() => resetKeyCache());
+beforeEach(() => {
+  resetKeyCache();
+  resetModelMemory();
+});
 
 /* ------------------------------------------------------------------ sign-in tokens */
 
@@ -171,11 +174,11 @@ describe('the assistant relay', () => {
       return new Response(JSON.stringify({ candidates: [{ content: { role: 'model', parts: [{ text: 'Hello!' }] } }] }));
     };
     const result = await relayChat(new MemoryStore(), ada, chat, { apiKey: 'secret-key', fetchFn, today: '2026-12-10' });
-    expect(result).toEqual({ status: 200, body: { candidates: [{ content: { role: 'model', parts: [{ text: 'Hello!' }] } }], promptFeedback: undefined, usage: { today: 1, limit: 100 } } });
-    expect(calls[0]!.url).toBe('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent');
+    expect(result).toMatchObject({ status: 200, body: { candidates: [{ content: { role: 'model', parts: [{ text: 'Hello!' }] } }], usage: { today: 1, limit: 100 } } });
+    expect(calls[0]!.url).toBe('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent');
     expect((calls[0]!.init.headers as Record<string, string>)['x-goog-api-key']).toBe('secret-key');
     const sent = JSON.parse(String(calls[0]!.init.body)) as Record<string, unknown>;
-    expect(sent.generationConfig).toEqual({ maxOutputTokens: 4096, temperature: 0.4 });
+    expect(sent.generationConfig).toEqual({ maxOutputTokens: 4096, temperature: 0.4, thinkingConfig: { thinkingLevel: 'low' } });
     expect(sent.model).toBeUndefined();
   });
 
@@ -306,18 +309,22 @@ describe('guests', () => {
 });
 
 describe('which Gemini model answers', () => {
-  it('tries again when Gemini is busy, then the lighter model', async () => {
+  it('goes to the light model when the main one is busy, and skips the busy one for a while', async () => {
     const { relayChat } = await import('../../server/assistant.ts');
     const asked: string[] = [];
+    let clock = 1_000_000;
     const fetchFn = async (url: string) => {
-      asked.push(url.includes('/models?') ? 'models?pageSize=200' : url.replace(/.*models\//, ''));
-      if (url.includes('/models?')) return new Response('', { status: 500 });
-      return url.includes('flash-lite') ? new Response(JSON.stringify({ candidates: [] })) : new Response(JSON.stringify({ error: { message: 'busy' } }), { status: 503 });
+      asked.push(url.replace(/.*models\//, ''));
+      return url.includes('gemini-x') ? new Response(JSON.stringify({ error: { message: 'busy' } }), { status: 503 }) : new Response(JSON.stringify({ candidates: [] }));
     };
-    const result = await relayChat(new MemoryStore(), { uid: 'b', email: '', name: 'B' }, JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'hi' }] }] }), { apiKey: 'k', model: 'gemini-x', fetchFn, retryMs: 0, today: '2026-12-10' });
-    expect(result.status).toBe(200);
-    // The model list is asked for too (here it fails), before the lighter model.
-    expect(asked).toEqual(['gemini-x:generateContent', 'gemini-x:generateContent', 'models?pageSize=200', 'gemini-3.5-flash-lite:generateContent']);
+    const chat = JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'hi' }] }] });
+    const opts = { apiKey: 'k', model: 'gemini-x', fetchFn, now: () => clock, today: '2026-12-10' };
+    expect((await relayChat(new MemoryStore(), { uid: 'b', email: '', name: 'B' }, chat, opts)).status).toBe(200);
+    expect((await relayChat(new MemoryStore(), { uid: 'c', email: '', name: 'C' }, chat, opts)).status).toBe(200);
+    // The second person never waits for the busy model; five minutes later it is tried again.
+    clock += 6 * 60_000;
+    await relayChat(new MemoryStore(), { uid: 'd', email: '', name: 'D' }, chat, opts);
+    expect(asked).toEqual(['gemini-x:generateContent', 'gemini-3.5-flash:generateContent', 'gemini-3.5-flash:generateContent', 'gemini-x:generateContent', 'gemini-3.5-flash:generateContent']);
   });
 
   it('asks Google for a usable Flash model when the configured one is not found, and uses it', async () => {
@@ -337,5 +344,37 @@ describe('which Gemini model answers', () => {
     const result = await relayChat(new MemoryStore(), { uid: 'u', email: '', name: 'U' }, JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'hi' }] }] }), { apiKey: 'AQ.key', model: 'gemini-old', fetchFn, today: '2026-12-10' });
     expect(result.status).toBe(200);
     expect(asked.map((u) => u.replace('https://generativelanguage.googleapis.com/v1beta/', ''))).toEqual(['models/gemini-old:generateContent', 'models?pageSize=200', 'models/gemini-3.5-flash:generateContent']);
+  });
+});
+
+describe('a stalled Gemini request', () => {
+  it('sends the same request again alongside a slow one and answers with whichever comes first', async () => {
+    const { relayChat } = await import('../../server/assistant.ts');
+    let calls = 0;
+    let firstCancelled = false;
+    const fetchFn = (_url: string, init: RequestInit) => {
+      calls++;
+      if (calls === 1)
+        return new Promise<Response>((_, reject) => init.signal!.addEventListener('abort', () => { firstCancelled = true; reject(new Error('aborted')); }));
+      // The winner's body arrives in pieces after the headers, and breaks if its request is cancelled meanwhile.
+      const text = JSON.stringify({ candidates: [{ content: { role: 'model', parts: [{ text: 'hello' }] } }] });
+      const body = new ReadableStream<Uint8Array>({
+        async start(controller) {
+          init.signal!.addEventListener('abort', () => controller.error(new Error('aborted')));
+          await new Promise((r) => setTimeout(r, 30));
+          if (init.signal!.aborted) return;
+          controller.enqueue(new TextEncoder().encode(text));
+          controller.close();
+        },
+      });
+      return Promise.resolve(new Response(body));
+    };
+    const started = Date.now();
+    const result = await relayChat(new MemoryStore(), { uid: 'h', email: '', name: 'H' }, JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'hi' }] }] }), { apiKey: 'k', model: 'gemini-x', fetchFn, hedgeMs: 50, today: '2026-12-10' });
+    expect(result.status).toBe(200);
+    expect(JSON.stringify(result.body)).toContain('hello');
+    expect(calls).toBe(2);
+    expect(firstCancelled).toBe(true);
+    expect(Date.now() - started).toBeLessThan(2000);
   });
 });
