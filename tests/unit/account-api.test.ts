@@ -304,3 +304,11 @@ describe('guests', () => {
     expect((await relayChat(store, guest('g3'), chat, { ...opts, network: 'net-b' })).status).toBe(200);
   });
 });
+
+describe('which Gemini a key reaches', () => {
+  it('sends AI Studio keys to AI Studio and Vertex AI express keys to Vertex AI', async () => {
+    const { geminiUrl } = await import('../../server/assistant.ts');
+    expect(geminiUrl('AIzaSyExample', 'gemini-2.5-flash')).toBe('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent');
+    expect(geminiUrl('AQ.Ab8Example', 'gemini-2.5-flash')).toBe('https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent');
+  });
+});

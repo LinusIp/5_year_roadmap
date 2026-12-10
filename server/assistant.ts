@@ -8,6 +8,14 @@ import type { Account } from './auth.ts';
 import type { Store } from './store.ts';
 
 export const GEMINI_BASE = 'https://generativelanguage.googleapis.com/v1beta';
+/** Vertex AI "express mode" keys (they start with "AQ.") call Gemini through Vertex AI instead of AI Studio. */
+export const VERTEX_BASE = 'https://aiplatform.googleapis.com/v1/publishers/google';
+
+/** Where a key's Gemini lives: AI Studio keys ("AIza…") and Vertex AI express keys ("AQ.…") differ only in this. */
+export function geminiUrl(apiKey: string, model: string): string {
+  const base = apiKey.startsWith('AQ.') ? VERTEX_BASE : GEMINI_BASE;
+  return `${base}/models/${encodeURIComponent(model)}:generateContent`;
+}
 export const DEFAULT_MODEL = 'gemini-2.5-flash';
 export const DEFAULT_DAILY_LIMIT = 100;
 /** Guests (no account yet): per guest, and per network, since a guest session costs nothing to make. */
@@ -76,7 +84,7 @@ export async function relayChat(store: Store, account: Account, rawBody: string,
   const fetchFn = config.fetchFn ?? ((url: string, init: RequestInit) => fetch(url, init));
   let response: Response;
   try {
-    response = await fetchFn(`${GEMINI_BASE}/models/${encodeURIComponent(model)}:generateContent`, {
+    response = await fetchFn(geminiUrl(config.apiKey, model), {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-goog-api-key': config.apiKey },
       body: JSON.stringify(body),
@@ -84,7 +92,14 @@ export async function relayChat(store: Store, account: Account, rawBody: string,
   } catch {
     return refuse(502, 'Could not reach the assistant. Try again in a moment.');
   }
-  const json = (await response.json().catch(() => null)) as {
+  const text = await response.text().catch(() => '');
+  const json = ((): unknown => {
+    try {
+      return JSON.parse(text);
+    } catch {
+      return null;
+    }
+  })() as {
     candidates?: unknown;
     usageMetadata?: unknown;
     promptFeedback?: unknown;
@@ -92,11 +107,14 @@ export async function relayChat(store: Store, account: Account, rawBody: string,
   } | null;
   if (!response.ok || !json) {
     const reason = json?.error?.status;
+    const why = typeof json?.error?.message === 'string' ? ' (' + json.error.message.slice(0, 300) + ')' : '';
     if (response.status === 429) return refuse(429, 'The assistant is busy right now. Try again in a minute.');
     if (reason === 'PERMISSION_DENIED' || reason === 'UNAUTHENTICATED' || response.status === 403) {
-      return refuse(502, 'The server could not use the Gemini API key. The site owner needs to check it.');
+      return refuse(502, 'The server could not use the Gemini API key. The site owner needs to check it.' + why);
     }
-    return refuse(502, 'The assistant could not answer (' + response.status + '). Try again.');
+    // Google's own message (it never contains the key) says what is wrong: a retired model, a key without access.
+    const detail = typeof json?.error?.message === 'string' ? ': ' + json.error.message.slice(0, 300) : text ? ': ' + text.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 200) : '';
+    return refuse(502, 'The assistant could not answer (' + response.status + detail + '). Try again.');
   }
   return {
     status: 200,
