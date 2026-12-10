@@ -153,7 +153,7 @@ export function Assistant() {
         {entries.map((entry, n) => {
           if (entry.kind === 'person') {
             return (
-              <p key={n} className="chat-in ml-auto max-w-[82%] whitespace-pre-wrap rounded-[20px] rounded-br-[6px] bg-[var(--x0)] px-4 py-2.5 text-body" style={{ color: '#fff' }}>
+              <p key={n} className="chat-in ml-auto max-w-[82%] whitespace-pre-wrap rounded-[20px] rounded-br-[6px] bg-[var(--x0)] px-4 py-2.5 text-body" style={{ color: 'var(--on-lane)' }}>
                 {entry.text}
               </p>
             );
