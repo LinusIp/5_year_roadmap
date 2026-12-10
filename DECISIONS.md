@@ -3078,3 +3078,17 @@ Atlas" card offers signing in.
 **On the website.** The home page's chat is this assistant in an iframe (`/atlas/#/assistant`): every answer comes
 from Gemini, and what a visitor builds there is already in their Atlas at `/atlas`, the same origin. Embedded, a
 screen draws only itself: no tab bar, no notices.
+
+## The chat button, and answers in seconds (pull request #61)
+
+**A floating chat button** (`src/screens/parts/FloatingChat.tsx`): round, at the bottom right above the tab bar (above
+the docked Focus player when it is out), on every screen but the chat and the sign-in page, and not in builds without
+the assistant. One tap opens the assistant.
+
+**Answers took a minute.** Measured on the live Worker (the `x-atlas-trace` header now lists each call's model, status
+and time): Gemini 3.5 Flash answered 503 "high demand" after up to 24 s, again and again, while 3.5 Flash Lite answered
+in 1 to 7 s. The Worker now asks Flash Lite first (`GEMINI_MODEL`), waits at most 15 s before moving on, goes to
+3.5 Flash when it is busy, then to any other Flash model the key may use; it asks for brief thinking
+(`thinkingLevel: low`, dropped if a model refuses it). Gemini 2.5 is closed to new keys; AI Studio keys now also start
+with `AQ.`, so every key goes to the Gemini API. Busy spells remain possible on the free tier; a paid AI Studio key
+gets priority.

@@ -100,7 +100,7 @@ export async function handleRequest(request: Request, env: Env, store: Store, fe
       network: auth.account.guest ? await networkHash(request, env.FIREBASE_PROJECT_ID) : undefined,
       ...(fetchFn ? { fetchFn } : {}),
     });
-    return json(result.body, result.status, cors);
+    return json(result.body, result.status, { ...cors, ...(result.trace ? { 'x-atlas-trace': result.trace, 'access-control-expose-headers': 'x-atlas-trace' } : {}) });
   }
   if (url.pathname === '/v1/account' && request.method === 'DELETE') {
     await store.deleteAccount(auth.account.uid);

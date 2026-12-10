@@ -35,7 +35,7 @@ email (auth.ts). Browsers may call it only from `ALLOWED_ORIGINS`.
 |---|---|---|
 | `FIREBASE_PROJECT_ID` | | The Firebase project the sign-in tokens must come from. |
 | `ALLOWED_ORIGINS` | the Pages site and the two local ports | Comma-separated. |
-| `GEMINI_MODEL` | `gemini-3.5-flash` | Any Gemini model that supports function calling. |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` (busy: `gemini-3.5-flash`) | Any Gemini model that supports function calling. |
 | `DAILY_LIMIT` | `100` | Assistant messages per account per day (UTC). |
 
 ## Limits

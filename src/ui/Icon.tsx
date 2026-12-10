@@ -11,6 +11,7 @@ import {
   BookOpen,
   Atom,
   Bot,
+  MessageCircle,
   Box,
   Briefcase,
   CalendarDays,
@@ -130,6 +131,7 @@ const LUCIDE = {
   // Paths of their own: Software architecture and Robotics
   network: Network,
   bot: Bot,
+  chat: MessageCircle,
   // ATLAS-LIBRARY: Inference engineering, DevOps, Simulation, the Research view, Hardware and Quantum computing
   gauge: Gauge,
   container: Container,
