@@ -172,7 +172,7 @@ describe('the assistant relay', () => {
     };
     const result = await relayChat(new MemoryStore(), ada, chat, { apiKey: 'secret-key', fetchFn, today: '2026-12-10' });
     expect(result).toEqual({ status: 200, body: { candidates: [{ content: { role: 'model', parts: [{ text: 'Hello!' }] } }], promptFeedback: undefined, usage: { today: 1, limit: 100 } } });
-    expect(calls[0]!.url).toBe('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent');
+    expect(calls[0]!.url).toBe('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent');
     expect((calls[0]!.init.headers as Record<string, string>)['x-goog-api-key']).toBe('secret-key');
     const sent = JSON.parse(String(calls[0]!.init.body)) as Record<string, unknown>;
     expect(sent.generationConfig).toEqual({ maxOutputTokens: 4096, temperature: 0.4 });
@@ -271,5 +271,71 @@ describe('Account Sync through the Worker', () => {
     await d.db.sync.put({ id: 'config', owner: 'o', repo: 'r', branch: 'main', authorName: 'A', authorEmail: 'a@example.com', private: true });
     const refused = await d.engine.connectAccount({ apiBase: API + '/v1/git', name: 'A', email: 'a@example.com' });
     expect(refused.ok).toBe(false);
+  });
+});
+
+/* ------------------------------------------------------------------ guests (anonymous sign-in) */
+
+describe('guests', () => {
+  const guestToken = () => token({ firebase: { sign_in_provider: 'anonymous' }, email: undefined, email_verified: undefined, name: undefined, sub: 'guest-1' });
+
+  it('may use the assistant, but not sync or delete an account', async () => {
+    const store = new MemoryStore();
+    const gemini = async () => new Response(JSON.stringify({ candidates: [] }));
+    const auth = { authorization: 'Bearer ' + (await guestToken()), 'cf-connecting-ip': '203.0.113.7' };
+    const chat = await handleRequest(new Request(API + '/v1/assistant', { method: 'POST', headers: auth, body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'hi' }] }] }) }), env({ GEMINI_API_KEY: 'k' }), store, fakeFetch(gemini));
+    expect(chat.status).toBe(200);
+    expect(((await chat.json()) as { usage: { limit: number } }).usage.limit).toBe(30);
+    expect((await handleRequest(new Request(API + '/v1/git/user', { headers: auth }), env(), store, fakeFetch())).status).toBe(403);
+    expect((await handleRequest(new Request(API + '/v1/account', { method: 'DELETE', headers: auth }), env(), store, fakeFetch())).status).toBe(403);
+  });
+
+  it('have a smaller daily limit each, and a shared one per network', async () => {
+    const store = new MemoryStore();
+    const fetchFn = async () => new Response(JSON.stringify({ candidates: [] }));
+    const chat = JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'hi' }] }] });
+    const guest = (uid: string) => ({ uid, email: '', name: 'Guest', guest: true });
+    const opts = { apiKey: 'k', fetchFn, today: '2026-12-10', guestLimit: 2, networkLimit: 3, network: 'net-a' };
+    expect((await relayChat(store, guest('g1'), chat, opts)).status).toBe(200);
+    expect((await relayChat(store, guest('g1'), chat, opts)).status).toBe(200);
+    expect((await relayChat(store, guest('g1'), chat, opts)).status).toBe(429);
+    // A new guest on the same network: its own count, but the network's is used up after one more.
+    expect((await relayChat(store, guest('g2'), chat, opts)).status).toBe(429);
+    expect((await relayChat(store, guest('g3'), chat, { ...opts, network: 'net-b' })).status).toBe(200);
+  });
+});
+
+describe('which Gemini model answers', () => {
+  it('tries again when Gemini is busy, then the lighter model', async () => {
+    const { relayChat } = await import('../../server/assistant.ts');
+    const asked: string[] = [];
+    const fetchFn = async (url: string) => {
+      asked.push(url.includes('/models?') ? 'models?pageSize=200' : url.replace(/.*models\//, ''));
+      if (url.includes('/models?')) return new Response('', { status: 500 });
+      return url.includes('flash-lite') ? new Response(JSON.stringify({ candidates: [] })) : new Response(JSON.stringify({ error: { message: 'busy' } }), { status: 503 });
+    };
+    const result = await relayChat(new MemoryStore(), { uid: 'b', email: '', name: 'B' }, JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'hi' }] }] }), { apiKey: 'k', model: 'gemini-x', fetchFn, retryMs: 0, today: '2026-12-10' });
+    expect(result.status).toBe(200);
+    // The model list is asked for too (here it fails), before the lighter model.
+    expect(asked).toEqual(['gemini-x:generateContent', 'gemini-x:generateContent', 'models?pageSize=200', 'gemini-3.5-flash-lite:generateContent']);
+  });
+
+  it('asks Google for a usable Flash model when the configured one is not found, and uses it', async () => {
+    const { relayChat } = await import('../../server/assistant.ts');
+    const asked: string[] = [];
+    const fetchFn = async (url: string) => {
+      asked.push(url);
+      if (url.includes('/models?')) return new Response(JSON.stringify({ models: [
+        { name: 'models/gemini-3.0-flash', supportedGenerationMethods: ['generateContent'] },
+        { name: 'models/gemini-3.5-flash', supportedGenerationMethods: ['generateContent'] },
+        { name: 'models/gemini-3.5-flash-lite', supportedGenerationMethods: ['generateContent'] },
+        { name: 'models/embedding-001', supportedGenerationMethods: ['embedContent'] },
+      ] }));
+      if (url.includes('gemini-3.5-flash:generateContent')) return new Response(JSON.stringify({ candidates: [{ content: { role: 'model', parts: [{ text: 'hi' }] } }] }));
+      return new Response('', { status: 404 });
+    };
+    const result = await relayChat(new MemoryStore(), { uid: 'u', email: '', name: 'U' }, JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'hi' }] }] }), { apiKey: 'AQ.key', model: 'gemini-old', fetchFn, today: '2026-12-10' });
+    expect(result.status).toBe(200);
+    expect(asked.map((u) => u.replace('https://generativelanguage.googleapis.com/v1beta/', ''))).toEqual(['models/gemini-old:generateContent', 'models?pageSize=200', 'models/gemini-3.5-flash:generateContent']);
   });
 });

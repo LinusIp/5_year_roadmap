@@ -1,12 +1,13 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { accountConfig } from '../account/config.ts';
-import { idToken, prepareSignIn, restoring, useAccount } from '../account/session.ts';
+import { ensureGuest, idToken, prepareSignIn, restoring, useAccount } from '../account/session.ts';
 import { Conversation } from '../assistant/agent.ts';
 import type { Relay } from '../assistant/agent.ts';
 import type { AssistantContext } from '../assistant/tools.ts';
 import { useAtlas } from '../hooks/useAtlas.ts';
-import { navigate, useQueryParam } from '../router/router.tsx';
+import { useQueryParam } from '../router/router.tsx';
+import { embedded } from '../lib/embed.ts';
 import { today } from '../lib/dates.ts';
 import { loadLibrary } from '../seed/index.ts';
 import { Button } from '../ui/Button.tsx';
@@ -18,7 +19,7 @@ import { Icon } from '../ui/Icon.tsx';
 const relay: Relay = async (body) => {
   const config = accountConfig();
   const token = await idToken();
-  if (!config || !token) return { ok: false, message: 'Sign in again to use the assistant.' };
+  if (!config || !token) return { ok: false, message: 'Could not start a chat session. Check your connection and try again.' };
   try {
     const response = await fetch(config.api + '/v1/assistant', {
       method: 'POST',
@@ -44,9 +45,10 @@ const STARTERS = [
 ];
 
 /**
- * #/assistant: a chat that helps the person shape the plan and the Library to their goals. Signed-in only:
- * the conversation goes through the Atlas API to Gemini. Its suggestions arrive as previews; nothing changes
- * until Apply, and the plan edits it makes are undoable like any other.
+ * #/assistant: a chat that shapes the plan and the Library to the person's goals, through the Atlas API to Gemini.
+ * Anyone can start: without an account the chat runs as a guest (Firebase anonymous sign-in), and once a plan is
+ * applied it suggests signing in to keep it. Suggestions arrive as previews; nothing changes until Apply, and the
+ * plan edits it makes are undoable like any other. Inside the website (an iframe) it draws only the chat.
  */
 export function Assistant() {
   const account = useAccount();
@@ -71,8 +73,9 @@ export function Assistant() {
     end.current?.scrollIntoView({ block: 'end', behavior: 'smooth' });
   }, [conversation.entries.length, busy]);
 
+  const signedIn = account.phase === 'signed-in';
   const context = (): AssistantContext | null =>
-    atlas ? { seed: atlas.seed, settings: atlas.settings, states: atlas.states, library: atlas.seed.resources, today: today() } : null;
+    atlas ? { seed: atlas.seed, settings: atlas.settings, states: atlas.states, library: atlas.seed.resources, today: today(), guest: !signedIn } : null;
 
   const send = async (text: string): Promise<void> => {
     const ctx = context();
@@ -80,51 +83,46 @@ export function Assistant() {
     setDraft('');
     if (box.current) box.current.style.height = '';
     setBusy(true);
+    setProblem(null);
+    // No account yet: a guest session, made on the first message, so anyone can start talking at once.
+    if (!signedIn) {
+      const failed = await ensureGuest();
+      if (failed) {
+        setProblem(failed);
+        setDraft(text);
+        setBusy(false);
+        return;
+      }
+    }
     await loadLibrary();
     await conversation.send(text.trim(), context() ?? ctx, redraw);
     setBusy(false);
   };
 
-  // Sends the handed-over message once, as soon as the person is signed in and the plan is loaded.
+  // Sends the handed-over message once the plan is loaded (and a returning account has signed back in).
   useEffect(() => {
-    if (!handed || started.current || account.phase !== 'signed-in' || !atlas) return;
+    if (!handed || started.current || account.phase === 'off' || account.phase === 'loading' || restoring() || !atlas) return;
     started.current = true;
     setHanded(null);
     if (conversation.entries.length === 0) void send(handed);
     else setDraft(handed);
   });
 
-  // Signed out (and not just signing back in): straight to the sign-in page, which brings the person back here.
-  const toSignIn = (account.phase === 'signed-out' || account.phase === 'unverified') && !restoring();
-  useEffect(() => {
-    if (toSignIn) navigate('/account?next=' + encodeURIComponent('/assistant' + (handed ? '?q=' + encodeURIComponent(handed) : '')), { replace: true });
-  }, [toSignIn, handed]);
-
-  if (account.phase !== 'signed-in') {
+  if (account.phase === 'off') {
     return (
       <Screen title="Assistant">
-        <Header title="Assistant" backTo="/settings" backLabel="Settings" />
-        <p className="mt-6 text-body">
-          {account.phase === 'off'
-            ? 'The assistant is not set up in this copy of Atlas.'
-            : account.phase === 'unverified'
-              ? 'Verify your email first, then the assistant is yours to use.'
-              : 'Sign in to talk with the assistant. It shapes Atlas into your own plan: your goals, your schedule, your courses. Your Atlas is saved to your account, on every device.'}
-        </p>
-        {handed && account.phase !== 'off' && <p className="tile mt-4 whitespace-pre-wrap px-4 py-3 text-body">“{handed}”<span className="mt-1 block text-meta text-ink2">Sent as your first message once you are signed in.</span></p>}
-        {account.phase !== 'off' && (
-          <Button className="mt-4" variant="filled" to={'/account?next=' + encodeURIComponent('/assistant' + (handed ? '?q=' + encodeURIComponent(handed) : ''))}>
-            {account.phase === 'unverified' ? 'Verify your email' : 'Sign in or create an account'}
-          </Button>
-        )}
+        {!embedded() && <Header title="Assistant" backTo="/settings" backLabel="Settings" />}
+        <p className="mt-6 text-body">The assistant is not set up in this copy of Atlas.</p>
       </Screen>
     );
   }
 
+  const keepIt = !signedIn && conversation.entries.some((e) => e.kind === 'proposal' && e.state === 'applied');
   const entries = conversation.entries;
+  const inPage = embedded();
   return (
     <Screen title="Assistant">
-      <Header
+      {!inPage && <Header
         title="Assistant"
         backTo="/settings"
         backLabel="Settings"
@@ -143,10 +141,11 @@ export function Assistant() {
             </Button>
           ) : undefined
         }
-      />
-      <div className="mt-6 flex flex-col gap-2.5 pb-4" aria-live="polite">
-        <Bot>Hi {account.name.split(' ')[0]}! I&apos;m Atlas. Tell me what you want these five years to lead to, what you already know, and how much time you really have.</Bot>
-        <Bot>I&apos;ll suggest changes to your plan and Library; you see each one first and decide.</Bot>
+      />}
+      <div className={(inPage ? 'mt-3' : 'mt-6') + ' flex flex-col gap-2.5 pb-4'} aria-live="polite">
+        <Bot>
+          Hi{account.phase === 'signed-in' ? ' ' + account.name.split(' ')[0] : ''}! I&apos;m Atlas 👋 I build five-year learning plans. What do you want to become? Tell me what you already know and how much time you have each day, and I&apos;ll build your plan.
+        </Bot>
         {entries.length === 0 && (
           <div className="ml-11 flex flex-wrap gap-2" aria-label="Quick replies">
             {STARTERS.map((s) => (
@@ -165,6 +164,14 @@ export function Assistant() {
             );
           }
           if (entry.kind === 'assistant') return <Bot key={n}>{entry.text}</Bot>;
+          if (entry.kind === 'activity') {
+            return (
+              <p key={n} className="chat-in ml-11 flex items-center gap-1.5 text-meta text-ink2">
+                <Icon name="check" size={14} />
+                {entry.text}
+              </p>
+            );
+          }
           if (entry.kind === 'error') {
             return (
               <p key={n} role="alert" className="ml-11 text-meta text-ink">
@@ -210,6 +217,15 @@ export function Assistant() {
             </section>
           );
         })}
+        {keepIt && !busy && (
+          <section aria-label="Keep your Atlas" className="tile chat-in ml-11 px-[18px] py-4">
+            <h2 className="section-label mb-1">Keep your Atlas</h2>
+            <p className="text-body">Your plan is saved in this browser. Sign in or create a free account to keep it safe and have it on every device.</p>
+            <Button className="mt-3" variant="filled" to={'/account?next=' + encodeURIComponent('/assistant')}>
+              Sign in to keep my plan
+            </Button>
+          </section>
+        )}
         {busy && (
           <Bot typing>
             <span className="sr-only">Atlas is typing</span>
@@ -223,7 +239,7 @@ export function Assistant() {
         <div ref={end} />
       </div>
       <form
-        className="sticky bottom-[calc(6rem+env(safe-area-inset-bottom))] z-10 -mx-1 mt-2 flex items-end gap-2 rounded-[26px] bg-[var(--bg)] p-1"
+        className={(inPage ? 'sticky bottom-2' : 'sticky bottom-[calc(6rem+env(safe-area-inset-bottom))]') + ' z-10 -mx-1 mt-2 flex items-end gap-2 rounded-[26px] bg-[var(--bg)] p-1'}
         onSubmit={(e) => {
           e.preventDefault();
           void send(draft);

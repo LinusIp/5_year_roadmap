@@ -11,6 +11,8 @@ export interface Account {
   uid: string;
   email: string;
   name: string;
+  /** A guest: Firebase's anonymous sign-in, no email. Only the assistant takes guests, with smaller limits. */
+  guest?: boolean;
 }
 
 export type AuthResult = { ok: true; account: Account } | { ok: false; status: 401 | 403; message: string };
@@ -69,7 +71,7 @@ const fail = (message: string, status: 401 | 403 = 401): AuthResult => ({ ok: fa
 export async function verifyIdToken(
   header: string | null,
   projectId: string,
-  options: { fetchFn?: FetchFn; now?: number } = {},
+  options: { fetchFn?: FetchFn; now?: number; allowGuests?: boolean } = {},
 ): Promise<AuthResult> {
   const token = /^Bearer\s+(\S+)$/i.exec(header ?? '')?.[1];
   if (!token) return fail('Sign in to use this.');
@@ -100,6 +102,11 @@ export async function verifyIdToken(
   const uid = claims.sub;
   if (typeof uid !== 'string' || uid.length === 0 || uid.length > 128) return fail('The sign-in token has no user.');
   const email = typeof claims.email === 'string' ? claims.email : '';
+  const provider = (claims.firebase as { sign_in_provider?: unknown } | undefined)?.sign_in_provider;
+  if (provider === 'anonymous') {
+    if (!options.allowGuests) return fail('Sign in to your account to use this.', 403);
+    return { ok: true, account: { uid, email: '', name: 'Guest', guest: true } };
+  }
   if (claims.email_verified !== true) return fail('Verify your email address first: open the link Atlas emailed you, then try again.', 403);
   const name = typeof claims.name === 'string' && claims.name ? claims.name : email.split('@')[0] || 'Atlas user';
   return { ok: true, account: { uid, email, name } };

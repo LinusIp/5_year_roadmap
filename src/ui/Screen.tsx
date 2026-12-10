@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { embedded } from '../lib/embed.ts';
 import type { ReactNode } from 'react';
 import { Icon } from './Icon.tsx';
 import type { IconName } from './Icon.tsx';
@@ -58,6 +59,14 @@ export function Screen({ title, children }: { title: string; children: ReactNode
     const s = score(t.to);
     return s >= 0 && (!best || s > best.score) ? { to: t.to, score: s } : best;
   }, null)?.to;
+
+  if (embedded()) {
+    return (
+      <main id="main" tabIndex={-1} className="mx-auto w-full max-w-[640px] px-4 pb-4 outline-none">
+        {children}
+      </main>
+    );
+  }
 
   return (
     <>

@@ -131,7 +131,9 @@ describe('a conversation', () => {
     const chat = new Conversation(relay);
     await chat.send('I love statistics', ctx());
 
-    expect(chat.entries.map((e) => e.kind)).toEqual(['person', 'assistant', 'proposal', 'assistant']);
+    // The steps it took show between the messages: the search, then building the plan.
+    expect(chat.entries.map((e) => e.kind)).toEqual(['person', 'activity', 'assistant', 'activity', 'proposal', 'assistant']);
+    expect(chat.entries.filter((e) => e.kind === 'activity').map((e) => (e as { text: string }).text)).toEqual(['Searching the Library: statistics', 'Building your plan']);
     expect(chat.usage).toEqual({ today: 3, limit: 100 });
     // The tool's answer went back to the model as a function response.
     const second = sent[1] as { contents: Content[] };

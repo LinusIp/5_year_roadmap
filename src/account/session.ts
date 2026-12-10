@@ -20,6 +20,8 @@ export type AccountState =
   | { phase: 'off' }
   | { phase: 'loading' }
   | { phase: 'signed-out' }
+  /** Chatting without an account (Firebase's anonymous sign-in): the assistant only, nothing synced yet. */
+  | { phase: 'guest'; uid: string }
   | { phase: 'unverified'; email: string }
   | { phase: 'signed-in'; uid: string; email: string; name: string; photo: string | null };
 
@@ -81,6 +83,11 @@ async function changed(user: User | null): Promise<void> {
     return;
   }
   localStorage.setItem(SIGNED_IN_FLAG, '1');
+  if (user.isAnonymous) {
+    setAccountTokenSource(null);
+    set({ phase: 'guest', uid: user.uid });
+    return;
+  }
   if (!user.emailVerified) {
     setAccountTokenSource(null);
     set({ phase: 'unverified', email: user.email ?? '' });
@@ -154,8 +161,38 @@ export function prepareSignIn(): void {
   void firebase().catch(() => undefined);
 }
 
+/**
+ * Continue with Google. A guest's session becomes the account (linked, so the same user id carries on); when that
+ * Google account already exists, it signs in to it instead, and what the guest built on this device syncs into it.
+ */
 export const signInWithGoogle = (): Promise<string | null> =>
-  attempt(({ auth, m }) => m.signInWithPopup(auth, new m.GoogleAuthProvider()));
+  attempt(async ({ auth, m }) => {
+    const provider = new m.GoogleAuthProvider();
+    if (current?.isAnonymous) {
+      try {
+        const linked = await m.linkWithPopup(current, provider);
+        await changed(linked.user);
+        return;
+      } catch (err) {
+        const code = (err as { code?: string }).code;
+        if (code !== 'auth/credential-already-in-use' && code !== 'auth/email-already-in-use') throw err;
+        const credential = m.GoogleAuthProvider.credentialFromError(err as never);
+        if (credential) {
+          await m.signInWithCredential(auth, credential);
+          return;
+        }
+      }
+    }
+    await m.signInWithPopup(auth, provider);
+  });
+
+/** A guest session for the assistant, made on the first message: no sign-up needed to start chatting. */
+export async function ensureGuest(): Promise<string | null> {
+  if (state.phase === 'signed-in' || state.phase === 'guest') return null;
+  return attempt(async ({ auth, m }) => {
+    if (!auth.currentUser) await m.signInAnonymously(auth);
+  });
+}
 
 export const signInWithEmail = (email: string, password: string): Promise<string | null> =>
   attempt(({ auth, m }) => m.signInWithEmailAndPassword(auth, email.trim(), password));
@@ -163,7 +200,10 @@ export const signInWithEmail = (email: string, password: string): Promise<string
 export async function createAccount(name: string, email: string, password: string): Promise<string | null> {
   if (password.length < 8) return 'Use a password of at least 8 characters.';
   return attempt(async ({ auth, m }) => {
-    const { user } = await m.createUserWithEmailAndPassword(auth, email.trim(), password);
+    // A guest keeps its session (and user id): the email and password are added to it.
+    const { user } = current?.isAnonymous
+      ? await m.linkWithCredential(current, m.EmailAuthProvider.credential(email.trim(), password))
+      : await m.createUserWithEmailAndPassword(auth, email.trim(), password);
     if (name.trim()) await m.updateProfile(user, { displayName: name.trim() });
     await m.sendEmailVerification(user, { url: location.origin + location.pathname });
   });
@@ -215,7 +255,7 @@ export async function deleteAccount(): Promise<string | null> {
   });
 }
 
-/** A fresh sign-in token for the Atlas API, or null when signed out or unverified. */
+/** A fresh sign-in token for the Atlas API (a guest's too, for the assistant), or null when signed out or unverified. */
 export async function idToken(): Promise<string | null> {
-  return current?.emailVerified ? current.getIdToken() : null;
+  return current && (current.emailVerified || current.isAnonymous) ? current.getIdToken() : null;
 }

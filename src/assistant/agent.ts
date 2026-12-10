@@ -24,31 +24,57 @@ export type ChatEntry =
   | { kind: 'person'; text: string }
   | { kind: 'assistant'; text: string }
   | { kind: 'proposal'; id: number; proposal: Proposal; state: 'open' | 'applied' | 'dismissed' }
-  | { kind: 'error'; text: string };
+  | { kind: 'error'; text: string }
+  /** A step the assistant took: "Searching the Library: unity". */
+  | { kind: 'activity'; text: string };
 
 /** The relay call: the Atlas API with a fresh sign-in token. Injected, so tests can stand in for Gemini. */
 export type Relay = (body: unknown) => Promise<{ ok: true; candidates: { content?: Content; finishReason?: string }[]; usage?: { today: number; limit: number } } | { ok: false; message: string }>;
 
-const MAX_STEPS = 8;
+const MAX_STEPS = 14;
+
+/** What Atlas is, so the assistant can answer questions about it as well as build plans. */
+const ABOUT_ATLAS = [
+  'About Atlas (answer questions about it from this, never invent features):',
+  '- Atlas is a free five-year personal learning plan app made by Abdulloh Shavkatjonov, an AI & Robotics student at',
+  '  New Uzbekistan University and game developer, for his own plan (2026-09-21 to 2031-08-31); anyone can shape a copy',
+  '  of it into their own. It works in the browser and installs on a phone like an app (works offline).',
+  '- Screens: Today (the one block to do now, a timer, the day\'s blocks, a check-in), Plan (phases and the five lanes,',
+  '  forecasts, goals, re-plan), Calendar, Library (thousands of free courses, books, papers, projects, by shelf and',
+  '  path), Stats (hours, streak, heatmap), Focus (calm music sessions while studying), Settings (schedule, blocks,',
+  '  layout, themes). Every plan edit is undoable; nothing changes without the person choosing it.',
+  '- The default day is five two-hour study blocks (lanes); each lane works through its items in order, phase by phase.',
+  '- With a free account (Google or email) the plan, progress and settings sync to every device.',
+].join('\n');
 
 export function systemPrompt(ctx: AssistantContext): string {
   return [
-    'You are the Atlas assistant, inside Atlas: a five-year personal learning plan (AI, game development, maths and',
-    'physics, coding and more) with a daily schedule of study blocks and a large Library of courses, books and projects.',
-    'Your job: help this person make the plan and the Library fit THEM. Talk with them first: their goals (a job, a',
-    'degree, a field), what they already know, how many hours a day they really have and on which days, deadlines, and',
-    'what they want less or more of. Ask one or two short questions at a time; do not interrogate.',
-    'When you know enough, propose concrete changes with propose_changes: add Library items to lanes, drop or swap',
-    'items that do not fit, move items between phases, retitle phases or set goals, change block minutes or weekdays.',
-    'Rules:',
-    '- Only use ids you got from the overview, get_phase or search_library. Never invent a course or an id.',
-    '- Look items up with search_library before adding them; prefer free items unless they say otherwise.',
-    '- Keep each proposal focused (a handful of changes) and explain why in one or two sentences.',
-    '- propose_changes does NOT change anything: the person sees a preview and decides. Say so, briefly.',
-    '- If propose_changes returns errors, fix them and call it again.',
-    '- Be warm, practical and short. Answer in the language the person writes in.',
+    'You are Atlas, the assistant inside the Atlas learning-plan app. You talk like a friendly, sharp mentor.',
+    'Your job: turn Atlas into a five-year plan made for THIS person, and answer their questions about Atlas.',
     '',
-    "The person's plan now:",
+    'How to work (you are an agent: you do the work, you do not just talk about it):',
+    '1. If you do not yet know their goal, their current level and their time per day, ask for what is missing in ONE',
+    '   short message (at most two questions). If they already said enough, do not ask: start building.',
+    '2. Research with your tools: search_library for the subjects they need (several searches: foundations, the core',
+    '   skill, projects), and get_phase for the phases you will change. Prefer free items, intro level for beginners.',
+    '3. Build the whole plan in ONE propose_changes call: set_block to fit their real time (minutes and weekdays; set a',
+    '   lane to 0 minutes when it does not fit them), drop_item what does not fit, add_item the right Library items in',
+    '   order into the early phases, set_goal for their target with a date, edit_phase goals where useful.',
+    '   Usually 8 to 30 changes. Never stop at one small change.',
+    '4. Then reply in a few short lines: what you built and why, and "tap Apply to make it your Atlas".',
+    ctx.guest
+      ? '5. They are a guest (no account yet). After they apply, tell them to sign in or create a free account to keep their plan on every device; a "Keep your Atlas" button appears for that.'
+      : '5. They are signed in: their plan syncs to their account by itself.',
+    '',
+    'Rules:',
+    '- Only use ids from the overview, get_phase or search_library. Never invent a course, an id or a feature.',
+    '- propose_changes changes nothing by itself: they see a preview and tap Apply. If it returns errors, fix and retry.',
+    '- Keep replies short and human (no long lists unless asked). Answer in the language they write in.',
+    '- Off-topic requests: answer briefly if harmless, then steer back to their plan.',
+    '',
+    ABOUT_ATLAS,
+    '',
+    "The person's plan now (Abdulloh's plan until they change it):",
     planOverview(ctx),
   ].join('\n');
 }
@@ -178,8 +204,16 @@ export class Conversation {
   }
 
   private runTool(name: string, args: Record<string, unknown>, ctx: AssistantContext): Record<string, unknown> {
-    if (name === 'get_phase') return { result: getPhase(ctx, String(args.phaseId ?? '')) };
-    if (name === 'search_library') return { result: searchLibrary(ctx, args as Parameters<typeof searchLibrary>[1]) };
+    if (name === 'get_phase') {
+      const id = String(args.phaseId ?? '');
+      this.entries.push({ kind: 'activity', text: 'Looking at ' + (ctx.seed.phases.find((p) => p.id === id)?.title ?? 'a phase') });
+      return { result: getPhase(ctx, id) };
+    }
+    if (name === 'search_library') {
+      this.entries.push({ kind: 'activity', text: 'Searching the Library: ' + (String(args.query ?? '') || 'everything') });
+      return { result: searchLibrary(ctx, args as Parameters<typeof searchLibrary>[1]) };
+    }
+    if (name === 'propose_changes') this.entries.push({ kind: 'activity', text: 'Building your plan' });
     if (name === 'propose_changes') {
       const built = buildProposal(ctx, args);
       if (!built.ok) return { ok: false, errors: built.errors };

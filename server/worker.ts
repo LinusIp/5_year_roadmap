@@ -23,6 +23,20 @@ export interface Env {
   GEMINI_API_KEY?: string;
   GEMINI_MODEL?: string;
   DAILY_LIMIT?: string;
+  GUEST_LIMIT?: string;
+  NETWORK_LIMIT?: string;
+}
+
+const positive = (v: string | undefined): number | undefined => {
+  const n = Number(v);
+  return Number.isFinite(n) && n > 0 ? n : undefined;
+};
+
+async function networkHash(request: Request, salt: string): Promise<string | undefined> {
+  const ip = request.headers.get('cf-connecting-ip');
+  if (!ip) return undefined;
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + '|' + ip));
+  return [...new Uint8Array(digest)].slice(0, 12).map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
 const MAX_BODY_BYTES = 3 * 1024 * 1024;
@@ -59,7 +73,9 @@ export async function handleRequest(request: Request, env: Env, store: Store, fe
   const raw = ['GET', 'HEAD', 'DELETE'].includes(request.method) ? '' : await request.text();
   if (raw.length > MAX_BODY_BYTES) return json({ message: 'Request too large.' }, 413, cors);
 
-  const auth = await verifyIdToken(request.headers.get('authorization'), env.FIREBASE_PROJECT_ID, fetchFn ? { fetchFn } : {});
+  // Guests may use the assistant only; sync and deleting an account need a real account.
+  const assistant = url.pathname === '/v1/assistant';
+  const auth = await verifyIdToken(request.headers.get('authorization'), env.FIREBASE_PROJECT_ID, { ...(fetchFn ? { fetchFn } : {}), allowGuests: assistant });
   if (!auth.ok) return json({ message: auth.message, error: auth.message }, auth.status, cors);
 
   if (url.pathname.startsWith('/v1/git/')) {
@@ -75,11 +91,13 @@ export async function handleRequest(request: Request, env: Env, store: Store, fe
     return json(result.body, result.status, cors);
   }
   if (url.pathname === '/v1/assistant' && request.method === 'POST') {
-    const limit = Number(env.DAILY_LIMIT);
     const result = await relayChat(store, auth.account, raw, {
       apiKey: env.GEMINI_API_KEY,
       model: env.GEMINI_MODEL,
-      dailyLimit: Number.isFinite(limit) && limit > 0 ? limit : undefined,
+      dailyLimit: positive(env.DAILY_LIMIT),
+      guestLimit: positive(env.GUEST_LIMIT),
+      networkLimit: positive(env.NETWORK_LIMIT),
+      network: auth.account.guest ? await networkHash(request, env.FIREBASE_PROJECT_ID) : undefined,
       ...(fetchFn ? { fetchFn } : {}),
     });
     return json(result.body, result.status, cors);

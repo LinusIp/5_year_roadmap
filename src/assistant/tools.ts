@@ -20,6 +20,8 @@ export interface AssistantContext {
   /** Every Library resource, the long tail included (loaded before the chat starts). */
   library: AppSeed['resources'];
   today: string;
+  /** Chatting without an account: the assistant suggests signing in once the plan is built. */
+  guest?: boolean;
 }
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];

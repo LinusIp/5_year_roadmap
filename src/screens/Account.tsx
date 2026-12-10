@@ -38,10 +38,10 @@ export function Account() {
         <p className="mt-6 text-body">Accounts are not set up in this copy of Atlas. Everything still works in this browser, and GitHub Sync is in Settings.</p>
       )}
       {account.phase === 'loading' && <p className="mt-6 text-meta text-ink2" role="status">Loading sign-in…</p>}
-      {account.phase === 'signed-out' && next?.startsWith('/assistant') && (
-        <p className="tile mt-6 px-[18px] py-3.5 text-body">Sign in or create a free account to talk with the Atlas assistant. Your plan is saved to your account, and you come straight back to the chat.</p>
+      {(account.phase === 'signed-out' || account.phase === 'guest') && next?.startsWith('/assistant') && (
+        <p className="tile mt-6 px-[18px] py-3.5 text-body">Sign in or create a free account to keep your Atlas. What you built in the chat stays, and you come straight back to it.</p>
       )}
-      {account.phase === 'signed-out' && <SignIn />}
+      {(account.phase === 'signed-out' || account.phase === 'guest') && <SignIn />}
       {account.phase === 'unverified' && <Verify email={account.email} />}
       {account.phase === 'signed-in' && <SignedIn name={account.name} email={account.email} />}
     </Screen>
