@@ -9,7 +9,7 @@ import { useAtlas } from '../hooks/useAtlas.ts';
 import { useQueryParam } from '../router/router.tsx';
 import { embedded } from '../lib/embed.ts';
 import { today } from '../lib/dates.ts';
-import { loadLibrary } from '../seed/index.ts';
+import { loadLibrary, peekLibrary } from '../seed/index.ts';
 import { Button } from '../ui/Button.tsx';
 import { Header } from '../ui/Header.tsx';
 import { Screen } from '../ui/Screen.tsx';
@@ -74,8 +74,16 @@ export function Assistant() {
   }, [conversation.entries.length, busy]);
 
   const signedIn = account.phase === 'signed-in';
+  // The whole Library, its long tail included: read when each message is sent, not from this render, since the tail
+  // usually arrives after the chat opens.
+  const fullLibrary = (resources: AssistantContext['library']): AssistantContext['library'] => {
+    const tail = peekLibrary();
+    if (!tail) return resources;
+    const seen = new Set(resources.map((r) => r.id));
+    return [...resources, ...tail.filter((r) => !seen.has(r.id))];
+  };
   const context = (): AssistantContext | null =>
-    atlas ? { seed: atlas.seed, settings: atlas.settings, states: atlas.states, library: atlas.seed.resources, today: today(), guest: !signedIn } : null;
+    atlas ? { seed: atlas.seed, settings: atlas.settings, states: atlas.states, library: fullLibrary(atlas.seed.resources), today: today(), guest: !signedIn } : null;
 
   const send = async (text: string): Promise<void> => {
     const ctx = context();

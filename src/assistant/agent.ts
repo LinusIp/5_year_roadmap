@@ -5,7 +5,7 @@
  */
 import { addPlanEdit } from '../db/edits.ts';
 import { saveCore } from '../screens/settings/shared.tsx';
-import { buildProposal, getPhase, planOverview, searchLibrary } from './tools.ts';
+import { buildFullPlan, buildProposal, getPhase, planOverview, searchLibrary } from './tools.ts';
 import type { AssistantContext, Proposal } from './tools.ts';
 
 export interface Part {
@@ -50,17 +50,22 @@ const ABOUT_ATLAS = [
 export function systemPrompt(ctx: AssistantContext): string {
   return [
     'You are Atlas, the assistant inside the Atlas learning-plan app. You talk like a friendly, sharp mentor.',
-    'Your job: turn Atlas into a five-year plan made for THIS person, and answer their questions about Atlas.',
+    "Your job: build THIS person a complete plan of their own in Atlas (for the time span they ask: months, one year,",
+    '   five years), replacing the example plan, and answer their questions about Atlas.',
     '',
     'How to work (you are an agent: you do the work, you do not just talk about it):',
-    '1. If you do not yet know their goal, their current level and their time per day, ask for what is missing in ONE',
-    '   short message (at most two questions). If they already said enough, do not ask: start building.',
+    '1. If you do not yet know their goal, their current level, their time per day and how long the plan should run,',
+    '   ask for what is missing in ONE short message (at most two questions). If they said enough, start building.',
     '2. Research with your tools: search_library for the subjects they need (several searches: foundations, the core',
     '   skill, projects), and get_phase for the phases you will change. Prefer free items, intro level for beginners.',
-    '3. Build the whole plan in ONE propose_changes call: set_block to fit their real time (minutes and weekdays; set a',
-    '   lane to 0 minutes when it does not fit them), drop_item what does not fit, add_item the right Library items in',
-    '   order into the early phases, set_goal for their target with a date, edit_phase goals where useful.',
-    '   Usually 8 to 30 changes. Never stop at one small change.',
+    '3. For a new plan, call build_plan ONCE with the complete plan: their own lanes (what they study each day, with',
+    '   minutes and weekdays that fit their real time), phases that cover the WHOLE span they asked for (start to end,',
+    "   no gaps, each with a title and goal; 3 to 8 phases is typical), each phase's Library items per lane in study",
+    '   order (every phase gets items: 2 to 8 per lane), and their goals with dates. It replaces the example plan',
+    "   entirely: none of Abdulloh's courses, lanes or phases stay. Plans start from today's date.",
+    '   Fit their time exactly: when they say weekdays, give each lane days [1,2,3,4,5]; a lane\'s items in a phase',
+    '   must fit its hours there (search results show hours), so spread long courses over later phases.',
+    '   For small edits to a plan that is already theirs, use propose_changes instead.',
     '4. Then reply in a few short lines: what you built and why, and "tap Apply to make it your Atlas".',
     ctx.guest
       ? '5. They are a guest (no account yet). After they apply, tell them to sign in or create a free account to keep their plan on every device; a "Keep your Atlas" button appears for that.'
@@ -68,7 +73,8 @@ export function systemPrompt(ctx: AssistantContext): string {
     '',
     'Rules:',
     '- Only use ids from the overview, get_phase or search_library. Never invent a course, an id or a feature.',
-    '- propose_changes changes nothing by itself: they see a preview and tap Apply. If it returns errors, fix and retry.',
+    '- build_plan and propose_changes change nothing by themselves: they see a preview and tap Apply. If one returns',
+    '  errors, fix them and call it again.',
     '- Keep replies short and human (no long lists unless asked). Answer in the language they write in.',
     '- Off-topic requests: answer briefly if harmless, then steer back to their plan.',
     '',
@@ -99,6 +105,61 @@ const TOOLS = [
             type: { type: 'STRING', enum: ['course', 'lectures', 'book', 'tutorial', 'article', 'paper', 'repo', 'cert', 'problems', 'practice', 'tool'] },
             kind: { type: 'STRING', enum: ['resource', 'project'] },
           },
+        },
+      },
+      {
+        name: 'build_plan',
+        description:
+          "Builds the person's complete plan, replacing the example plan entirely (its items go under Dropped, restorable): their daily lanes become the schedule, the phases cover the whole time span, and each phase's lanes are filled with Library items. Shown as one preview with an Apply button; changes nothing by itself.",
+        parameters: {
+          type: 'OBJECT',
+          properties: {
+            summary: { type: 'STRING', description: 'One sentence: what this plan is for.' },
+            dayStart: { type: 'STRING', description: 'When their study time starts each day, HH:MM (default 18:00).' },
+            lanes: {
+              type: 'ARRAY',
+              description: 'Their daily lanes, in the order of the day, 1 to 8.',
+              items: {
+                type: 'OBJECT',
+                properties: {
+                  name: { type: 'STRING', description: 'e.g. "Python", "Projects", "English".' },
+                  minutes: { type: 'INTEGER', description: 'Minutes a day, 10 to 480.' },
+                  days: { type: 'ARRAY', items: { type: 'INTEGER' }, description: 'Weekdays, 0 = Sunday … 6 = Saturday. Weekdays only = [1,2,3,4,5]. Omit only when they study every day.' },
+                },
+                required: ['name', 'minutes'],
+              },
+            },
+            phases: {
+              type: 'ARRAY',
+              description: 'The phases in order, covering the whole span, 1 to 16.',
+              items: {
+                type: 'OBJECT',
+                properties: {
+                  title: { type: 'STRING' },
+                  start: { type: 'STRING', description: 'YYYY-MM-DD.' },
+                  end: { type: 'STRING', description: 'YYYY-MM-DD.' },
+                  goal: { type: 'STRING', description: 'What they can do by the end of it.' },
+                  items: {
+                    type: 'ARRAY',
+                    items: {
+                      type: 'OBJECT',
+                      properties: {
+                        lane: { type: 'INTEGER', description: 'The lane number: 1 = the first lane.' },
+                        refId: { type: 'STRING', description: 'A refId from search_library.' },
+                      },
+                      required: ['lane', 'refId'],
+                    },
+                  },
+                },
+                required: ['title', 'start', 'end', 'goal', 'items'],
+              },
+            },
+            goals: {
+              type: 'ARRAY',
+              items: { type: 'OBJECT', properties: { title: { type: 'STRING' }, date: { type: 'STRING', description: 'YYYY-MM-DD.' } }, required: ['title', 'date'] },
+            },
+          },
+          required: ['summary', 'lanes', 'phases'],
         },
       },
       {
@@ -213,9 +274,9 @@ export class Conversation {
       this.entries.push({ kind: 'activity', text: 'Searching the Library: ' + (String(args.query ?? '') || 'everything') });
       return { result: searchLibrary(ctx, args as Parameters<typeof searchLibrary>[1]) };
     }
-    if (name === 'propose_changes') this.entries.push({ kind: 'activity', text: 'Building your plan' });
-    if (name === 'propose_changes') {
-      const built = buildProposal(ctx, args);
+    if (name === 'propose_changes' || name === 'build_plan') {
+      this.entries.push({ kind: 'activity', text: 'Building your plan' });
+      const built = name === 'build_plan' ? buildFullPlan(ctx, args) : buildProposal(ctx, args);
       if (!built.ok) return { ok: false, errors: built.errors };
       const id = ++this.proposals;
       this.entries.push({ kind: 'proposal', id, proposal: built.proposal, state: 'open' });

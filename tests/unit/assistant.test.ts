@@ -10,7 +10,7 @@ import { db } from '../../src/db/db.ts';
 import { undoLastPlanEdit } from '../../src/db/edits.ts';
 import { Conversation } from '../../src/assistant/agent.ts';
 import type { Content, Relay } from '../../src/assistant/agent.ts';
-import { buildProposal, getPhase, planOverview, searchLibrary } from '../../src/assistant/tools.ts';
+import { buildFullPlan, buildProposal, getPhase, planOverview, searchLibrary } from '../../src/assistant/tools.ts';
 import type { AssistantContext } from '../../src/assistant/tools.ts';
 import { defaultSettings } from '../../src/lib/settings.ts';
 import { resolveSeed, stampPatches } from '../../src/lib/plan.ts';
@@ -157,5 +157,104 @@ describe('a conversation', () => {
     await chat.send('Hello', ctx());
     expect(chat.entries.map((e) => e.kind)).toEqual(['person', 'error']);
     expect(chat.history).toEqual([]);
+  });
+});
+
+describe('a complete plan of their own', () => {
+  const refs = seed.resources.slice(0, 6).map((r) => r.id);
+  const spec = {
+    summary: 'One year to a first job in data',
+    dayStart: '07:30',
+    lanes: [
+      { name: 'Python', minutes: 60 },
+      { name: 'Statistics', minutes: 30, days: [1, 3, 5] },
+    ],
+    phases: [
+      { title: 'Foundations', start: '2026-12-10', end: '2027-05-31', goal: 'Write small programs', items: [{ lane: 1, refId: refs[0]! }, { lane: 1, refId: refs[1]! }, { lane: 2, refId: refs[2]! }] },
+      { title: 'First projects', start: '2027-06-01', end: '2027-12-10', goal: 'Ship two projects', items: [{ lane: 1, refId: refs[3]! }, { lane: 2, refId: refs[4]! }] },
+    ],
+    goals: [{ title: 'Apply for data jobs', date: '2027-12-10' }],
+  };
+
+  it('replaces the example plan: only their phases, lanes and items remain, nothing of the old plan', () => {
+    const built = buildFullPlan(ctx(), spec);
+    expect(built.ok).toBe(true);
+    if (!built.ok) return;
+    const { patches, core } = built.proposal;
+    const resolved = resolveSeed(seed, [], [], stampPatches(patches, 'test'));
+    expect(resolved.phases.map((p) => p.title)).toEqual(['Foundations', 'First projects']);
+    expect(resolved.phases.at(-1)!.end).toBe('2027-12-10');
+    expect(resolved.plan.map(refOf).sort()).toEqual([refs[0], refs[1], refs[2], refs[3], refs[4]].sort());
+    expect(resolved.plan.every((i) => i.id.startsWith('plan.') && i.id.includes('.my'))).toBe(true);
+    // The schedule is their two lanes, every day of the week, starting at 07:30.
+    expect(core!.blocks.filter((b) => b.minutes > 0).map((b) => [b.name, b.minutes])).toEqual([['Python', 60], ['Statistics', 30]]);
+    expect(core!.blocks[1]!.days).toEqual([1, 3, 5]);
+    expect(core!.pattern.every((t) => t === 'my-day')).toBe(true);
+    expect(core!.templates[0]!.blocks[0]!.start).toBe('07:30');
+    expect(built.proposal.lines[0]).toContain('2026-12-10 to 2027-12-10');
+  });
+
+  it('runs the lanes one after another, and drops the example plan\'s phase texts', () => {
+    const built = buildFullPlan(ctx(), spec);
+    if (!built.ok) throw new Error(built.errors.join('; '));
+    expect(built.proposal.core!.templates[0]!.blocks.map((b) => b.start)).toEqual(['07:30', '08:30']);
+    const resolved = resolveSeed(seed, [], [], stampPatches(built.proposal.patches, 'test'));
+    for (const phase of resolved.phases) {
+      expect(phase.theme).toBeUndefined();
+      expect(phase.topics).toBeUndefined();
+      expect(phase.focus).toEqual({});
+    }
+  });
+
+  it('sends back a lane whose items do not fit its time', () => {
+    const long = [...seed.resources].filter((r) => (r.estHours ?? 0) >= 60).slice(0, 3).map((r) => r.id);
+    const tight = { ...spec, lanes: [{ name: 'Python', minutes: 15, days: [6] }], phases: [{ ...spec.phases[0]!, items: long.map((refId) => ({ lane: 1, refId })) }] };
+    const result = buildFullPlan(ctx(), tight);
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.errors.join(' ')).toMatch(/h of items but only \d+ h of time/);
+  });
+
+  it('adds phases past the example plan when the span needs more', () => {
+    const many = { ...spec, phases: Array.from({ length: seed.phases.length + 2 }, (_, i) => ({ title: 'Stage ' + (i + 1), start: `20${27 + i}-01-01`, end: `20${27 + i}-12-31`, goal: 'Progress', items: [{ lane: 1, refId: refs[i % refs.length]! }] })) };
+    const built = buildFullPlan(ctx(), many);
+    expect(built.ok).toBe(true);
+    if (!built.ok) return;
+    const resolved = resolveSeed(seed, [], [], stampPatches(built.proposal.patches, 'test'));
+    expect(resolved.phases.map((p) => p.title)).toEqual(many.phases.map((p) => p.title));
+  });
+
+  it('refuses invented courses, missing lanes and overlapping phases, saying what to fix', () => {
+    const bad = buildFullPlan(ctx(), {
+      ...spec,
+      phases: [
+        { ...spec.phases[0]!, items: [{ lane: 3, refId: refs[0]! }, { lane: 1, refId: 'made-up-course' }] },
+        { ...spec.phases[1]!, start: '2027-01-01' },
+      ],
+    });
+    expect(bad.ok).toBe(false);
+    if (bad.ok) return;
+    const text = bad.errors.join(' ');
+    expect(text).toContain('only 2 lanes');
+    expect(text).toContain('made-up-course');
+    expect(text).toContain('starts before');
+  });
+
+  it('applies as one undoable edit through the chat', async () => {
+    const replies: Content[] = [
+      { role: 'model', parts: [{ functionCall: { name: 'build_plan', args: spec } }] },
+      { role: 'model', parts: [{ text: 'Here is your plan. Tap Apply.' }] },
+    ];
+    const relay: Relay = async () => ({ ok: true, candidates: [{ content: replies.shift()! }] });
+    const chat = new Conversation(relay);
+    await chat.send('I want a data job in a year, 90 minutes a day', ctx());
+    const proposal = chat.entries.find((e) => e.kind === 'proposal');
+    expect(proposal).toBeTruthy();
+    expect(chat.entries.some((e) => e.kind === 'activity' && e.text === 'Building your plan')).toBe(true);
+    expect(await chat.apply((proposal as { id: number }).id)).toBeNull();
+    const stored = await db.planPatches.toArray();
+    expect(new Set(stored.map((p) => p.group)).size).toBe(1);
+    expect(stored.some((p) => p.op === 'clearPlan')).toBe(true);
+    await undoLastPlanEdit();
+    expect(await db.planPatches.count()).toBe(0);
   });
 });

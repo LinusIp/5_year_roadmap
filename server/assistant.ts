@@ -66,6 +66,8 @@ export interface AssistantConfig {
   /** How long to wait for the main model before trying the light one, and for any call. */
   firstTimeoutMs?: number;
   timeoutMs?: number;
+  /** After how long a second, identical request is sent alongside a slow first one (default 8 s). */
+  hedgeMs?: number;
   now?: () => number;
   /** "YYYY-MM-DD" in UTC; the daily limit resets at midnight UTC. */
   today?: string;
@@ -119,7 +121,7 @@ export async function relayChat(store: Store, account: Account, rawBody: string,
   const fetchFn = config.fetchFn ?? ((url: string, init: RequestInit) => fetch(url, init));
   // What each call cost, for the x-atlas-trace header: "gemini-3.5-flash 200 4120ms".
   const trace: string[] = [];
-  const call = async (model: string, timeoutMs: number): Promise<Response> => {
+  const once = async (model: string, timeoutMs: number, cancel?: AbortSignal): Promise<Response> => {
     const started = Date.now();
     let r: Response;
     try {
@@ -127,14 +129,46 @@ export async function relayChat(store: Store, account: Account, rawBody: string,
         method: 'POST',
         headers: { 'content-type': 'application/json', 'x-goog-api-key': config.apiKey! },
         body: JSON.stringify(body),
-        signal: AbortSignal.timeout(timeoutMs),
+        signal: cancel ? AbortSignal.any([AbortSignal.timeout(timeoutMs), cancel]) : AbortSignal.timeout(timeoutMs),
       });
     } catch {
-      r = new Response(JSON.stringify({ error: { message: 'timed out' } }), { status: 503 });
+      r = new Response(JSON.stringify({ error: { message: cancel?.aborted ? 'cancelled' : 'timed out' } }), { status: 503 });
     }
-    trace.push(model + ' ' + r.status + ' ' + (Date.now() - started) + 'ms');
+    trace.push(model + ' ' + r.status + (cancel?.aborted ? ' cancelled ' : ' ') + (Date.now() - started) + 'ms');
     return r;
   };
+  // Gemini usually answers in 1 to 3 s, but now and then one request stalls for a minute. So when the first has not
+  // answered after a few seconds, the same request goes again alongside it, and the first good answer wins.
+  const hedgeMs = config.hedgeMs ?? 8_000;
+  const call = (model: string, timeoutMs: number): Promise<Response> =>
+    new Promise<Response>((resolve) => {
+      const cancels: AbortController[] = [];
+      let open = 0;
+      let settled = false;
+      // Cancels the others, never the winner: its body is still being read.
+      const finish = (r: Response, winner: AbortController): void => {
+        settled = true;
+        clearTimeout(timer);
+        for (const c of cancels) if (c !== winner) c.abort();
+        resolve(r);
+      };
+      const start = (): void => {
+        const c = new AbortController();
+        cancels.push(c);
+        open++;
+        void once(model, timeoutMs, c.signal).then((r) => {
+          open--;
+          if (settled) return;
+          if (r.status !== 503 && r.status !== 429) return finish(r, c);
+          // Busy: the next model is tried (by the caller) once nothing is still waiting here.
+          if (open === 0) finish(r, c);
+        });
+      };
+      const timer = setTimeout(() => {
+        if (!settled) start();
+      }, hedgeMs);
+      start();
+    });
   const now = config.now ?? Date.now;
   let response: Response | null = null;
   try {
@@ -143,7 +177,7 @@ export async function relayChat(store: Store, account: Account, rawBody: string,
     const order = [discovered ?? (config.model || DEFAULT_MODEL), FALLBACK_MODEL].filter((m, i, all) => all.indexOf(m) === i);
     const ready = order.filter((m) => (busyUntil.get(m) ?? 0) <= now());
     for (const [i, model] of (ready.length ? ready : order).entries()) {
-      response = await call(model, i === 0 && ready.length > 1 ? (config.firstTimeoutMs ?? 15_000) : (config.timeoutMs ?? 60_000));
+      response = await call(model, i === 0 && ready.length > 1 ? (config.firstTimeoutMs ?? 30_000) : (config.timeoutMs ?? 60_000));
       // A model that does not know the thinking setting answers 400: ask again without it.
       if (response.status === 400 && (body.generationConfig as Record<string, unknown>).thinkingConfig) {
         delete (body.generationConfig as Record<string, unknown>).thinkingConfig;
@@ -183,16 +217,21 @@ export async function relayChat(store: Store, account: Account, rawBody: string,
     error?: { message?: string; status?: string };
   } | null;
   if (!response.ok || !json) {
+    const failed = (r: RelayResponse): RelayResponse => ({ ...r, trace: trace.join(', ') });
     const reason = json?.error?.status;
     const why = typeof json?.error?.message === 'string' ? ' (' + json.error.message.slice(0, 300) + ')' : '';
-    if (response.status === 429) return refuse(429, 'The assistant is busy right now. Try again in a minute.');
+    if (response.status === 429) return failed(refuse(429, 'The assistant is busy right now. Try again in a minute.'));
     if (reason === 'PERMISSION_DENIED' || reason === 'UNAUTHENTICATED' || response.status === 403) {
-      return refuse(502, 'The server could not use the Gemini API key. The site owner needs to check it.' + why);
+      return failed(refuse(502, 'The server could not use the Gemini API key. The site owner needs to check it.' + why));
     }
     // Google's own message (it never contains the key) says what is wrong: a retired model, a key without access.
     const detail = typeof json?.error?.message === 'string' ? ': ' + json.error.message.slice(0, 300) : text ? ': ' + text.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 200) : '';
-    return refuse(502, 'The assistant could not answer (' + response.status + detail + '). Try again.');
+    return failed(refuse(502, 'The assistant could not answer (' + response.status + detail + '). Try again.'));
   }
+  // How much it wrote and thought, and why it stopped: shows when an answer runs long.
+  const usage = json.usageMetadata as { candidatesTokenCount?: number; thoughtsTokenCount?: number } | undefined;
+  const stop = (json.candidates as { finishReason?: string }[] | undefined)?.[0]?.finishReason;
+  if (usage) trace.push(`out ${usage.candidatesTokenCount ?? 0} think ${usage.thoughtsTokenCount ?? 0}${stop ? ' ' + stop : ''}`);
   return {
     status: 200,
     body: { candidates: json.candidates ?? [], promptFeedback: json.promptFeedback, usage: { today: used, limit } },

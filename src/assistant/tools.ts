@@ -89,7 +89,8 @@ export function getPhase(ctx: AssistantContext, phaseId: string): unknown {
 }
 
 export function searchLibrary(ctx: AssistantContext, args: { query?: string; track?: string; level?: string; type?: string; kind?: string }): unknown {
-  const words = (args.query ?? '').toLowerCase().split(/\W+/).filter((w) => w.length > 1);
+  // Each word matches by its stem too ("statistics" finds "statistical"), and its plural or singular.
+  const words = (args.query ?? '').toLowerCase().split(/\W+/).filter((w) => w.length > 1).map((w) => (w.length > 6 ? w.slice(0, w.length - 2) : w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w));
   const planned = new Set(ctx.seed.plan.map(refOf));
   type Hit = { id: string; kind: 'resource' | 'project'; title: string; text: string; tracks: string[]; level?: string; type?: string; hours?: number; summary?: string };
   const all: Hit[] = [
@@ -287,3 +288,170 @@ export function buildProposal(ctx: AssistantContext, input: { summary?: unknown;
 
 /** A plan-item id for an addition, exposed for tests. */
 export { newPlanItemId };
+
+/* ------------------------------------------------------------------ a complete plan of the person's own */
+
+/** " (weekdays)", " (Mon, Wed)", or nothing for every day. */
+function dayWords(days: number[] | undefined): string {
+  const set = [...new Set(days ?? [0, 1, 2, 3, 4, 5, 6])].sort();
+  if (set.length === 7) return '';
+  if (set.join() === '1,2,3,4,5') return ' (weekdays)';
+  if (set.join() === '0,6') return ' (weekends)';
+  return ' (' + set.map((d) => WEEKDAYS[d]).join(', ') + ')';
+}
+
+function daysBetweenDates(a: string, b: string): number {
+  return Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86_400_000);
+}
+
+const Clock = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'a time like 18:00');
+
+export const BuildPlanSchema = z.object({
+  summary: z.string().min(1).max(300),
+  /** The daily lanes, in the order of the day: 1 to 8. */
+  lanes: z
+    .array(z.object({ name: z.string().min(1).max(40), minutes: z.number().int().min(10).max(480), days: z.array(z.number().int().min(0).max(6)).min(1).optional() }))
+    .min(1)
+    .max(8),
+  /** When the first lane starts each day; the others follow it. */
+  dayStart: Clock.optional(),
+  /** The phases, in order, covering the whole time span the person asked for: 1 to 16. */
+  phases: z
+    .array(
+      z.object({
+        title: z.string().min(1).max(80),
+        start: z.string(),
+        end: z.string(),
+        goal: z.string().min(1).max(300),
+        /** Library items per lane, in the order to study them; `lane` is the lane's number, 1 = first. */
+        items: z.array(z.object({ lane: z.number().int().min(1), refId: z.string() })).max(40),
+      }),
+    )
+    .min(1)
+    .max(16),
+  goals: z.array(z.object({ title: z.string().min(1), date: z.string() })).max(5).optional(),
+});
+
+/** The block ids the lanes take: the curriculum's first (so lane colours and icons carry on), then new ones. */
+function laneIds(existing: string[], n: number): string[] {
+  const out = existing.slice(0, n);
+  for (let i = out.length; i < n; i++) out.push('L' + (i + 1));
+  return out;
+}
+
+/**
+ * The whole plan, rebuilt for the person: their lanes become the daily schedule (one day template, on the weekdays
+ * each lane names), their phases replace the curriculum's (renamed and re-dated, extra ones removed, missing ones
+ * added), the old items all go under Dropped, and each phase's lanes are filled from the Library. One proposal: one
+ * preview, one Apply, one Undo for the plan part.
+ */
+export function buildFullPlan(ctx: AssistantContext, input: unknown): ProposalResult {
+  const parsed = BuildPlanSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, errors: parsed.error.issues.slice(0, 8).map((i) => (i.path.join('.') || 'plan') + ': ' + i.message) };
+  const spec = parsed.data;
+  const errors: string[] = [];
+  const refExists = (id: string): boolean => ctx.library.some((r) => r.id === id) || ctx.seed.resources.some((r) => r.id === id) || ctx.seed.projects.some((p) => p.id === id);
+  const isProject = (id: string): boolean => ctx.seed.projects.some((p) => p.id === id);
+
+  spec.phases.forEach((ph, i) => {
+    if (!isDate(ph.start) || !isDate(ph.end) || ph.end < ph.start) errors.push(`phases.${i}: dates are YYYY-MM-DD, end after start.`);
+    if (i > 0 && ph.start < spec.phases[i - 1]!.end) errors.push(`phases.${i}: starts before phase ${i} ends.`);
+    ph.items.forEach((it, j) => {
+      if (it.lane > spec.lanes.length) errors.push(`phases.${i}.items.${j}: there are only ${spec.lanes.length} lanes.`);
+      if (!refExists(it.refId)) errors.push(`phases.${i}.items.${j}: no Library item "${it.refId}". Use search_library and its refId.`);
+    });
+  });
+  for (const [i, g] of (spec.goals ?? []).entries()) if (!isDate(g.date)) errors.push(`goals.${i}: the date is YYYY-MM-DD.`);
+  if (errors.length) return { ok: false, errors: errors.slice(0, 12) };
+  // Each lane's items must fit the time it has in that phase (a little over is fine: plans slip both ways).
+  const hoursOf = (id: string): number => ctx.library.find((r) => r.id === id)?.estHours ?? ctx.seed.resources.find((r) => r.id === id)?.estHours ?? 0;
+  spec.phases.forEach((ph, i) => {
+    const days = daysBetweenDates(ph.start, ph.end) + 1;
+    spec.lanes.forEach((lane, l) => {
+      const need = ph.items.filter((it) => it.lane === l + 1).reduce((sum, it) => sum + hoursOf(it.refId), 0);
+      const have = (days * (lane.days ?? [0, 1, 2, 3, 4, 5, 6]).length / 7) * (lane.minutes / 60);
+      if (need > have * 1.3)
+        errors.push(`phases.${i} lane ${l + 1} (${lane.name}): ${Math.round(need)} h of items but only ${Math.round(have)} h of time. Move items to a later phase, pick shorter ones, or give the lane more minutes.`);
+    });
+  });
+  if (errors.length) return { ok: false, errors: errors.slice(0, 12) };
+
+  /* ---- the schedule */
+  const base = ctx.settings.core;
+  const ids = laneIds(base.blocks.map((b) => b.id), spec.lanes.length);
+  const allDays = [0, 1, 2, 3, 4, 5, 6];
+  const blocks = spec.lanes.map((lane, i) => ({
+    id: ids[i]!,
+    name: lane.name,
+    minutes: lane.minutes,
+    days: [...new Set(lane.days ?? allDays)].sort(),
+    summary: lane.name,
+  }));
+  // The curriculum's other lanes stay defined (its dropped items still point at them) but get no time: they drop
+  // out of the day and of Today.
+  for (const old of base.blocks) if (!ids.includes(old.id)) blocks.push({ ...old, minutes: 0 });
+  // The lanes run one after another from the day's start.
+  const [h0, m0] = (spec.dayStart ?? '18:00').split(':').map(Number) as [number, number];
+  let at = h0 * 60 + m0;
+  const clock = (mins: number): string => String(Math.floor(mins / 60) % 24).padStart(2, '0') + ':' + String(mins % 60).padStart(2, '0');
+  const template = {
+    id: 'my-day',
+    name: 'My day',
+    blocks: blocks.slice(0, spec.lanes.length).map((b) => {
+      const start = clock(at);
+      at += b.minutes;
+      return { block: b.id, minutes: b.minutes, start };
+    }),
+  };
+  const core = SettingsDefaultsSchema.safeParse({
+    ...base,
+    blocks,
+    templates: [template, ...base.templates.filter((t) => t.id !== 'my-day').map((t) => ({ ...t, blocks: t.blocks.filter((b) => ids.includes(b.block)) }))],
+    pattern: allDays.map(() => 'my-day'),
+    review: { ...base.review, block: ids[0]! },
+  });
+  if (!core.success) return { ok: false, errors: ['schedule: ' + (core.error.issues[0]?.message ?? 'not allowed')] };
+
+  /* ---- the plan */
+  const patches: NewPlanPatch[] = [{ op: 'clearPlan' }];
+  const old = ctx.seed.phases;
+  const phaseIds: string[] = [];
+  spec.phases.forEach((ph, i) => {
+    const edit = { title: ph.title, start: ph.start, end: ph.end, goal: ph.goal };
+    if (i < old.length) {
+      patches.push({ op: 'editPhase', phaseId: old[i]!.id, ...edit });
+      phaseIds.push(old[i]!.id);
+    } else {
+      const id = 'my-phase-' + (i + 1);
+      patches.push({ op: 'addPhase', after: phaseIds[i - 1]!, phase: { id, ...edit } });
+      phaseIds.push(id);
+    }
+  });
+  for (const extra of old.slice(spec.phases.length)) patches.push({ op: 'removePhase', phaseId: extra.id });
+  const taken = new Set([...ctx.seed.plan, ...(ctx.seed.dropped ?? [])].map((i) => i.id));
+  let count = 0;
+  spec.phases.forEach((ph, i) => {
+    const orderIn = new Map<string, number>();
+    for (const it of ph.items) {
+      const block = ids[it.lane - 1]!;
+      const order = (orderIn.get(block) ?? 0) + 10;
+      orderIn.set(block, order);
+      let id = 'plan.' + it.refId + '.my';
+      for (let n = 2; taken.has(id); n++) id = 'plan.' + it.refId + '.my' + n;
+      taken.add(id);
+      patches.push({ op: 'add', item: { id, phaseId: phaseIds[i]!, block, order, ...(isProject(it.refId) ? { projectId: it.refId } : { resourceId: it.refId }) } });
+      count++;
+    }
+  });
+  for (const g of spec.goals ?? []) patches.push({ op: 'goal', goal: { id: 'goal.' + slug(g.title), title: g.title, date: g.date, links: [] } });
+
+  const first = spec.phases[0]!;
+  const last = spec.phases.at(-1)!;
+  const lines = [
+    `Your plan: ${first.start} to ${last.end}, ${spec.phases.length} ${spec.phases.length === 1 ? 'phase' : 'phases'}, ${count} items (the old plan goes under Dropped, restorable)`,
+    'Each day: ' + spec.lanes.map((l) => `${l.name} ${l.minutes} min${dayWords(l.days)}`).join(' · ') + ` from ${spec.dayStart ?? '18:00'}`,
+    ...spec.phases.map((ph) => `${ph.title} (${ph.start} to ${ph.end}): ` + (ph.items.slice(0, 4).map((it) => titleOf(ctx, it.refId)).join(', ') || 'no items') + (ph.items.length > 4 ? ` +${ph.items.length - 4}` : '')),
+    ...(spec.goals ?? []).map((g) => `Goal: ${g.title} by ${g.date}`),
+  ];
+  return { ok: true, proposal: { summary: spec.summary, lines, patches, core: core.data } };
+}

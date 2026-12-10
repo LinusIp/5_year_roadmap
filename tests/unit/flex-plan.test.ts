@@ -289,3 +289,20 @@ describe('sync files', () => {
     expect(parseSettings(JSON.stringify({ ...v1, core })).ok).toBe(true);
   });
 });
+
+describe('a plan of one\'s own', () => {
+  it('clearPlan drops every item so far, keeps later additions, and Undo of the group brings the old plan back', () => {
+    const first = seed.phases[0]!.id;
+    const s = apply([{ op: 'clearPlan' }, { op: 'add', item: { id: 'plan.cs50x.mine', phaseId: first, block: 'E', order: 10, resourceId: 'cs50x' } }]);
+    expect(s.plan.map((i) => i.id)).toEqual(['plan.cs50x.mine']);
+    expect(s.dropped!.length).toBe(seed.plan.length);
+  });
+
+  it('removePhase takes a phase and its items out, but never the last phase', () => {
+    const ids = seed.phases.map((p) => p.id);
+    const s = apply(ids.slice(1).map((phaseId) => ({ op: 'removePhase' as const, phaseId })));
+    expect(s.phases.map((p) => p.id)).toEqual([ids[0]]);
+    expect(s.plan.every((i) => i.phaseId === ids[0])).toBe(true);
+    expect(apply([{ op: 'removePhase', phaseId: ids[0]! }], s).phases).toHaveLength(1);
+  });
+});

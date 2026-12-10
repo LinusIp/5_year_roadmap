@@ -346,3 +346,35 @@ describe('which Gemini model answers', () => {
     expect(asked.map((u) => u.replace('https://generativelanguage.googleapis.com/v1beta/', ''))).toEqual(['models/gemini-old:generateContent', 'models?pageSize=200', 'models/gemini-3.5-flash:generateContent']);
   });
 });
+
+describe('a stalled Gemini request', () => {
+  it('sends the same request again alongside a slow one and answers with whichever comes first', async () => {
+    const { relayChat } = await import('../../server/assistant.ts');
+    let calls = 0;
+    let firstCancelled = false;
+    const fetchFn = (_url: string, init: RequestInit) => {
+      calls++;
+      if (calls === 1)
+        return new Promise<Response>((_, reject) => init.signal!.addEventListener('abort', () => { firstCancelled = true; reject(new Error('aborted')); }));
+      // The winner's body arrives in pieces after the headers, and breaks if its request is cancelled meanwhile.
+      const text = JSON.stringify({ candidates: [{ content: { role: 'model', parts: [{ text: 'hello' }] } }] });
+      const body = new ReadableStream<Uint8Array>({
+        async start(controller) {
+          init.signal!.addEventListener('abort', () => controller.error(new Error('aborted')));
+          await new Promise((r) => setTimeout(r, 30));
+          if (init.signal!.aborted) return;
+          controller.enqueue(new TextEncoder().encode(text));
+          controller.close();
+        },
+      });
+      return Promise.resolve(new Response(body));
+    };
+    const started = Date.now();
+    const result = await relayChat(new MemoryStore(), { uid: 'h', email: '', name: 'H' }, JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'hi' }] }] }), { apiKey: 'k', model: 'gemini-x', fetchFn, hedgeMs: 50, today: '2026-12-10' });
+    expect(result.status).toBe(200);
+    expect(JSON.stringify(result.body)).toContain('hello');
+    expect(calls).toBe(2);
+    expect(firstCancelled).toBe(true);
+    expect(Date.now() - started).toBeLessThan(2000);
+  });
+});
