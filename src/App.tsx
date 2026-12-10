@@ -8,6 +8,7 @@ import { KeyboardShortcuts } from './screens/Shortcuts.tsx';
 import { ForgottenTimer } from './screens/parts/ForgottenTimer.tsx';
 import { SyncNotice } from './screens/parts/SyncNotice.tsx';
 import { UpdateNotice } from './screens/parts/UpdateNotice.tsx';
+import { InstallNotice } from './screens/parts/InstallNotice.tsx';
 import { UndoToast } from './ui/UndoToast.tsx';
 import { FocusPlayer } from './ui/FocusPlayer.tsx';
 import { Today } from './screens/Today.tsx';
@@ -156,6 +157,7 @@ export function App() {
       <FocusPlayer />
       <SyncNotice />
       <UpdateNotice />
+      <InstallNotice />
       <UndoToast />
     </>
   );

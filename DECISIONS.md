@@ -3040,3 +3040,9 @@ as the Plan screen does.
 
 **Not undoable together.** A proposal's schedule part (block minutes or weekdays) is saved like a Settings change,
 not as a plan patch, so Plan's Undo takes back only its plan part. The card says where to undo.
+
+**Install on the phone.** Atlas was already installable (manifest, icons, service worker) but never said so. On a
+phone, after eight seconds, a notice above the tab bar offers it: Android's own install sheet through
+`beforeinstallprompt`, or on iPhone, where there is no prompt, the two taps (Share, Add to Home Screen). Never when
+Atlas already runs installed or on a computer the browser does not offer to install on; "Not now" keeps it away for
+two weeks. Headless test browsers fire no install event, so the screenshots never show it.
