@@ -273,3 +273,34 @@ describe('Account Sync through the Worker', () => {
     expect(refused.ok).toBe(false);
   });
 });
+
+/* ------------------------------------------------------------------ guests (anonymous sign-in) */
+
+describe('guests', () => {
+  const guestToken = () => token({ firebase: { sign_in_provider: 'anonymous' }, email: undefined, email_verified: undefined, name: undefined, sub: 'guest-1' });
+
+  it('may use the assistant, but not sync or delete an account', async () => {
+    const store = new MemoryStore();
+    const gemini = async () => new Response(JSON.stringify({ candidates: [] }));
+    const auth = { authorization: 'Bearer ' + (await guestToken()), 'cf-connecting-ip': '203.0.113.7' };
+    const chat = await handleRequest(new Request(API + '/v1/assistant', { method: 'POST', headers: auth, body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'hi' }] }] }) }), env({ GEMINI_API_KEY: 'k' }), store, fakeFetch(gemini));
+    expect(chat.status).toBe(200);
+    expect(((await chat.json()) as { usage: { limit: number } }).usage.limit).toBe(30);
+    expect((await handleRequest(new Request(API + '/v1/git/user', { headers: auth }), env(), store, fakeFetch())).status).toBe(403);
+    expect((await handleRequest(new Request(API + '/v1/account', { method: 'DELETE', headers: auth }), env(), store, fakeFetch())).status).toBe(403);
+  });
+
+  it('have a smaller daily limit each, and a shared one per network', async () => {
+    const store = new MemoryStore();
+    const fetchFn = async () => new Response(JSON.stringify({ candidates: [] }));
+    const chat = JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'hi' }] }] });
+    const guest = (uid: string) => ({ uid, email: '', name: 'Guest', guest: true });
+    const opts = { apiKey: 'k', fetchFn, today: '2026-12-10', guestLimit: 2, networkLimit: 3, network: 'net-a' };
+    expect((await relayChat(store, guest('g1'), chat, opts)).status).toBe(200);
+    expect((await relayChat(store, guest('g1'), chat, opts)).status).toBe(200);
+    expect((await relayChat(store, guest('g1'), chat, opts)).status).toBe(429);
+    // A new guest on the same network: its own count, but the network's is used up after one more.
+    expect((await relayChat(store, guest('g2'), chat, opts)).status).toBe(429);
+    expect((await relayChat(store, guest('g3'), chat, { ...opts, network: 'net-b' })).status).toBe(200);
+  });
+});

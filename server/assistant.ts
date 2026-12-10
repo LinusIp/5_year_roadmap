@@ -10,6 +10,9 @@ import type { Store } from './store.ts';
 export const GEMINI_BASE = 'https://generativelanguage.googleapis.com/v1beta';
 export const DEFAULT_MODEL = 'gemini-2.5-flash';
 export const DEFAULT_DAILY_LIMIT = 100;
+/** Guests (no account yet): per guest, and per network, since a guest session costs nothing to make. */
+export const DEFAULT_GUEST_LIMIT = 30;
+export const DEFAULT_NETWORK_LIMIT = 80;
 export const MAX_REQUEST_BYTES = 400 * 1024;
 const MAX_TURNS = 80;
 const MAX_OUTPUT_TOKENS = 4096;
@@ -18,6 +21,10 @@ export interface AssistantConfig {
   apiKey: string | undefined;
   model?: string | undefined;
   dailyLimit?: number | undefined;
+  guestLimit?: number | undefined;
+  networkLimit?: number | undefined;
+  /** A hash of the caller's IP address, for the guests' per-network limit. */
+  network?: string | undefined;
   fetchFn?: (url: string, init: RequestInit) => Promise<Response>;
   /** "YYYY-MM-DD" in UTC; the daily limit resets at midnight UTC. */
   today?: string;
@@ -43,10 +50,18 @@ export async function relayChat(store: Store, account: Account, rawBody: string,
     return refuse(400, 'The conversation is empty or too long. Start a new chat.');
   }
 
-  const limit = config.dailyLimit ?? DEFAULT_DAILY_LIMIT;
+  const limit = account.guest ? (config.guestLimit ?? DEFAULT_GUEST_LIMIT) : (config.dailyLimit ?? DEFAULT_DAILY_LIMIT);
   const day = config.today ?? new Date().toISOString().slice(0, 10);
+  if (account.guest && config.network) {
+    const fromNetwork = await store.countRequest('net:' + config.network, day);
+    if (fromNetwork > (config.networkLimit ?? DEFAULT_NETWORK_LIMIT)) {
+      return refuse(429, 'Many guests are chatting from your network today. Sign in to keep going: accounts have their own limit.');
+    }
+  }
   const used = await store.countRequest(account.uid, day);
-  if (used > limit) return refuse(429, `You have used today's ${limit} assistant messages. They reset at midnight UTC.`);
+  if (used > limit) {
+    return refuse(429, account.guest ? `That's today's ${limit} guest messages. Sign in to keep going: your account gets more.` : `You have used today's ${limit} assistant messages. They reset at midnight UTC.`);
+  }
 
   // Only these fields reach Gemini, whatever else the request carried; the model and limits are the server's.
   const body: Record<string, unknown> = {

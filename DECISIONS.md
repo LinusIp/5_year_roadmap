@@ -3059,3 +3059,22 @@ and the screen goes blank as soon as someone signed in opens the chat. The effec
 **A cached redirect broke reloads.** Cloudflare Pages redirects `/index.html` to `/`; the service worker cached that
 redirected response and answered page loads with it, which the browser refuses (ERR_FAILED on every reload). The
 worker now stores the content of a redirected file and never answers a page load with a redirect.
+
+## Guests, an agent, and the assistant on the website (pull request #60)
+
+**Anyone can start talking.** Without an account the chat runs as a guest: Firebase's anonymous sign-in, made on
+the first message. The Worker takes guest tokens for `/v1/assistant` only (sync and account deletion still need a
+real account), with a smaller daily limit per guest (GUEST_LIMIT, 30) and one per network (NETWORK_LIMIT, 80, by a
+hash of the IP), since a guest session costs nothing to make. Signing in links the guest to Google or an email, so
+the same user id and everything built on the device carry on; when that Google account already exists, it signs in
+to it and the device's plan syncs into it.
+
+**An agent, not a questionnaire.** The prompt tells the model to ask at most once for what is missing (goal, level,
+time), then research with its tools and build the whole plan in one proposal (block minutes and weekdays, drops,
+additions, a goal). The chat shows each step it takes ("Searching the Library: unity"). It knows what Atlas is
+(screens, how plans work, accounts) so it answers questions about it too. After a guest applies a plan, a "Keep your
+Atlas" card offers signing in.
+
+**On the website.** The home page's chat is this assistant in an iframe (`/atlas/#/assistant`): every answer comes
+from Gemini, and what a visitor builds there is already in their Atlas at `/atlas`, the same origin. Embedded, a
+screen draws only itself: no tab bar, no notices.
