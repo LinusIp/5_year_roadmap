@@ -14,12 +14,13 @@ export interface AccountConfig {
   api: string;
 }
 
+/** The live setup: the Firebase project atlas-6680b and the atlas-api Worker. Analytics is not used. */
 const DEFAULTS = {
-  apiKey: '',
-  authDomain: '',
-  projectId: '',
-  appId: '',
-  api: '',
+  apiKey: 'AIzaSyBliFfBxydbDb3HfFmfdormcGS4AkUVgFM',
+  authDomain: 'atlas-6680b.firebaseapp.com',
+  projectId: 'atlas-6680b',
+  appId: '1:322999308580:web:c2d72912cdee21728063b1',
+  api: 'https://atlas-api.250399-103.workers.dev',
 };
 
 function read(name: string, fallback: string): string {
