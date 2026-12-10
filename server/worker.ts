@@ -25,6 +25,11 @@ export interface Env {
   DAILY_LIMIT?: string;
   GUEST_LIMIT?: string;
   NETWORK_LIMIT?: string;
+  /**
+   * Secret shared with the website's /atlas/api proxy (a Cloudflare Pages Function). Requests through it come from
+   * Cloudflare, not the visitor; with this secret the proxy passes on the visitor's address for the guest limits.
+   */
+  PROXY_SECRET?: string;
 }
 
 const positive = (v: string | undefined): number | undefined => {
@@ -32,8 +37,9 @@ const positive = (v: string | undefined): number | undefined => {
   return Number.isFinite(n) && n > 0 ? n : undefined;
 };
 
-async function networkHash(request: Request, salt: string): Promise<string | undefined> {
-  const ip = request.headers.get('cf-connecting-ip');
+export async function networkHash(request: Request, salt: string, proxySecret?: string): Promise<string | undefined> {
+  const viaProxy = !!proxySecret && request.headers.get('x-atlas-proxy') === proxySecret;
+  const ip = (viaProxy && request.headers.get('x-atlas-client-ip')) || request.headers.get('cf-connecting-ip');
   if (!ip) return undefined;
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + '|' + ip));
   return [...new Uint8Array(digest)].slice(0, 12).map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -97,7 +103,7 @@ export async function handleRequest(request: Request, env: Env, store: Store, fe
       dailyLimit: positive(env.DAILY_LIMIT),
       guestLimit: positive(env.GUEST_LIMIT),
       networkLimit: positive(env.NETWORK_LIMIT),
-      network: auth.account.guest ? await networkHash(request, env.FIREBASE_PROJECT_ID) : undefined,
+      network: auth.account.guest ? await networkHash(request, env.FIREBASE_PROJECT_ID, env.PROXY_SECRET) : undefined,
       ...(fetchFn ? { fetchFn } : {}),
     });
     return json(result.body, result.status, { ...cors, ...(result.trace ? { 'x-atlas-trace': result.trace, 'access-control-expose-headers': 'x-atlas-trace' } : {}) });
