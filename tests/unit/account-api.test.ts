@@ -172,7 +172,7 @@ describe('the assistant relay', () => {
     };
     const result = await relayChat(new MemoryStore(), ada, chat, { apiKey: 'secret-key', fetchFn, today: '2026-12-10' });
     expect(result).toEqual({ status: 200, body: { candidates: [{ content: { role: 'model', parts: [{ text: 'Hello!' }] } }], promptFeedback: undefined, usage: { today: 1, limit: 100 } } });
-    expect(calls[0]!.url).toBe('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent');
+    expect(calls[0]!.url).toBe('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent');
     expect((calls[0]!.init.headers as Record<string, string>)['x-goog-api-key']).toBe('secret-key');
     const sent = JSON.parse(String(calls[0]!.init.body)) as Record<string, unknown>;
     expect(sent.generationConfig).toEqual({ maxOutputTokens: 4096, temperature: 0.4 });
@@ -305,10 +305,37 @@ describe('guests', () => {
   });
 });
 
-describe('which Gemini a key reaches', () => {
-  it('sends AI Studio keys to AI Studio and Vertex AI express keys to Vertex AI', async () => {
-    const { geminiUrl } = await import('../../server/assistant.ts');
-    expect(geminiUrl('AIzaSyExample', 'gemini-2.5-flash')).toBe('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent');
-    expect(geminiUrl('AQ.Ab8Example', 'gemini-2.5-flash')).toBe('https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent');
+describe('which Gemini model answers', () => {
+  it('tries again when Gemini is busy, then the lighter model', async () => {
+    const { relayChat } = await import('../../server/assistant.ts');
+    const asked: string[] = [];
+    const fetchFn = async (url: string) => {
+      asked.push(url.includes('/models?') ? 'models?pageSize=200' : url.replace(/.*models\//, ''));
+      if (url.includes('/models?')) return new Response('', { status: 500 });
+      return url.includes('flash-lite') ? new Response(JSON.stringify({ candidates: [] })) : new Response(JSON.stringify({ error: { message: 'busy' } }), { status: 503 });
+    };
+    const result = await relayChat(new MemoryStore(), { uid: 'b', email: '', name: 'B' }, JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'hi' }] }] }), { apiKey: 'k', model: 'gemini-x', fetchFn, retryMs: 0, today: '2026-12-10' });
+    expect(result.status).toBe(200);
+    // The model list is asked for too (here it fails), before the lighter model.
+    expect(asked).toEqual(['gemini-x:generateContent', 'gemini-x:generateContent', 'models?pageSize=200', 'gemini-3.5-flash-lite:generateContent']);
+  });
+
+  it('asks Google for a usable Flash model when the configured one is not found, and uses it', async () => {
+    const { relayChat } = await import('../../server/assistant.ts');
+    const asked: string[] = [];
+    const fetchFn = async (url: string) => {
+      asked.push(url);
+      if (url.includes('/models?')) return new Response(JSON.stringify({ models: [
+        { name: 'models/gemini-3.0-flash', supportedGenerationMethods: ['generateContent'] },
+        { name: 'models/gemini-3.5-flash', supportedGenerationMethods: ['generateContent'] },
+        { name: 'models/gemini-3.5-flash-lite', supportedGenerationMethods: ['generateContent'] },
+        { name: 'models/embedding-001', supportedGenerationMethods: ['embedContent'] },
+      ] }));
+      if (url.includes('gemini-3.5-flash:generateContent')) return new Response(JSON.stringify({ candidates: [{ content: { role: 'model', parts: [{ text: 'hi' }] } }] }));
+      return new Response('', { status: 404 });
+    };
+    const result = await relayChat(new MemoryStore(), { uid: 'u', email: '', name: 'U' }, JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'hi' }] }] }), { apiKey: 'AQ.key', model: 'gemini-old', fetchFn, today: '2026-12-10' });
+    expect(result.status).toBe(200);
+    expect(asked.map((u) => u.replace('https://generativelanguage.googleapis.com/v1beta/', ''))).toEqual(['models/gemini-old:generateContent', 'models?pageSize=200', 'models/gemini-3.5-flash:generateContent']);
   });
 });
