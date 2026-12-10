@@ -108,6 +108,11 @@ export async function startAccountSync(name: string, email: string): Promise<str
   return result.ok ? null : result.message;
 }
 
+/** True while a browser that was signed in before is still signing back in (Firebase not answered yet). */
+export function restoring(): boolean {
+  return state.phase === 'loading' || (state.phase === 'signed-out' && Boolean(accountConfig()) && localStorage.getItem(SIGNED_IN_FLAG) === '1');
+}
+
 /** On app start: reconnects only if this browser was signed in before, so nobody else loads Firebase. */
 export function restoreAccount(): void {
   if (accountConfig() && localStorage.getItem(SIGNED_IN_FLAG)) void firebase().catch(() => undefined);

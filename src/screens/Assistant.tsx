@@ -1,12 +1,12 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { accountConfig } from '../account/config.ts';
-import { idToken, prepareSignIn, useAccount } from '../account/session.ts';
+import { idToken, prepareSignIn, restoring, useAccount } from '../account/session.ts';
 import { Conversation } from '../assistant/agent.ts';
 import type { Relay } from '../assistant/agent.ts';
 import type { AssistantContext } from '../assistant/tools.ts';
 import { useAtlas } from '../hooks/useAtlas.ts';
-import { useQueryParam } from '../router/router.tsx';
+import { navigate, useQueryParam } from '../router/router.tsx';
 import { today } from '../lib/dates.ts';
 import { loadLibrary } from '../seed/index.ts';
 import { Button } from '../ui/Button.tsx';
@@ -93,6 +93,12 @@ export function Assistant() {
     if (conversation.entries.length === 0) void send(handed);
     else setDraft(handed);
   });
+
+  // Signed out (and not just signing back in): straight to the sign-in page, which brings the person back here.
+  const toSignIn = (account.phase === 'signed-out' || account.phase === 'unverified') && !restoring();
+  useEffect(() => {
+    if (toSignIn) navigate('/account?next=' + encodeURIComponent('/assistant' + (handed ? '?q=' + encodeURIComponent(handed) : '')), { replace: true });
+  }, [toSignIn, handed]);
 
   if (account.phase !== 'signed-in') {
     return (
