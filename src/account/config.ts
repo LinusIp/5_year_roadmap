@@ -23,6 +23,17 @@ const DEFAULTS = {
   api: 'https://atlas-api.250399-103.workers.dev',
 };
 
+/**
+ * On the website (abdullohshavkatjonov.pages.dev/atlas/) the API is reached through the site's own address, a proxy
+ * at /atlas/api: some networks block workers.dev, and a phone that loads the site then also reaches the assistant.
+ */
+const SAME_SITE_HOSTS = ['abdullohshavkatjonov.pages.dev'];
+
+function sameSiteApi(): string | null {
+  if (typeof location === 'undefined' || !SAME_SITE_HOSTS.includes(location.hostname)) return null;
+  return location.origin + '/atlas/api';
+}
+
 function read(name: string, fallback: string): string {
   const env = (import.meta as { env?: Record<string, string | undefined> }).env;
   return (env?.[name] ?? '').trim() || fallback;
@@ -35,7 +46,7 @@ export function accountConfig(): AccountConfig | null {
     projectId: read('VITE_FIREBASE_PROJECT_ID', DEFAULTS.projectId),
     appId: read('VITE_FIREBASE_APP_ID', DEFAULTS.appId),
   };
-  const api = read('VITE_ATLAS_API', DEFAULTS.api).replace(/\/+$/, '');
+  const api = sameSiteApi() ?? read('VITE_ATLAS_API', DEFAULTS.api).replace(/\/+$/, '');
   if (!firebase.apiKey || !firebase.authDomain || !firebase.projectId || !firebase.appId || !api) return null;
   return { firebase, api };
 }

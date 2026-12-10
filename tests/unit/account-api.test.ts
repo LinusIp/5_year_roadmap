@@ -15,7 +15,7 @@ import { relayChat, resetModelMemory } from '../../server/assistant.ts';
 import { FIREBASE_JWKS, resetKeyCache, verifyIdToken } from '../../server/auth.ts';
 import { GitService, blobSha } from '../../server/git.ts';
 import { MemoryStore } from '../../server/store.ts';
-import { handleRequest } from '../../server/worker.ts';
+import { handleRequest, networkHash } from '../../server/worker.ts';
 import type { Env } from '../../server/worker.ts';
 
 const PROJECT = 'atlas-test';
@@ -376,5 +376,18 @@ describe('a stalled Gemini request', () => {
     expect(calls).toBe(2);
     expect(firstCancelled).toBe(true);
     expect(Date.now() - started).toBeLessThan(2000);
+  });
+});
+
+describe("the website's proxy", () => {
+  const req = (headers: Record<string, string>) => new Request('https://api.example/v1/assistant', { method: 'POST', headers });
+  it("counts a guest by the visitor's address the proxy passes on, only with the shared secret", async () => {
+    const direct = await networkHash(req({ 'cf-connecting-ip': '1.1.1.1' }), 'salt', 's3cret');
+    const proxied = await networkHash(req({ 'cf-connecting-ip': '9.9.9.9', 'x-atlas-proxy': 's3cret', 'x-atlas-client-ip': '1.1.1.1' }), 'salt', 's3cret');
+    const forged = await networkHash(req({ 'cf-connecting-ip': '9.9.9.9', 'x-atlas-proxy': 'guess', 'x-atlas-client-ip': '1.1.1.1' }), 'salt', 's3cret');
+    const noSecret = await networkHash(req({ 'cf-connecting-ip': '9.9.9.9', 'x-atlas-proxy': '', 'x-atlas-client-ip': '1.1.1.1' }), 'salt', undefined);
+    expect(proxied).toBe(direct);
+    expect(forged).not.toBe(direct);
+    expect(noSecret).not.toBe(direct);
   });
 });
