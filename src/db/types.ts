@@ -623,6 +623,13 @@ export interface SyncConfig {
   tokenExpiresAt?: string;
   /** False when GitHub says the repository is public: Settings warns. */
   private: boolean;
+  /**
+   * 'account': Account Sync, the same engine against the Atlas API with the signed-in account's token
+   * (src/account) instead of a GitHub repository and a stored GitHub token. Absent: GitHub Sync.
+   */
+  provider?: 'account';
+  /** Account Sync's API base, e.g. "https://atlas-api.example.workers.dev/v1/git". */
+  apiBase?: string;
 }
 
 export interface SyncCache {

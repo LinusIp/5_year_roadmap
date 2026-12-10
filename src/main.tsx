@@ -8,6 +8,7 @@ import { moveRetiredIds } from './db/moved-ids.ts';
 import { registerServiceWorker } from './pwa/register.ts';
 import { peekUnits, seed } from './seed/index.ts';
 import { startSync } from './sync/engine.ts';
+import { restoreAccount } from './account/session.ts';
 import '@fontsource/nunito/latin-600.css';
 import '@fontsource/nunito/latin-700.css';
 import '@fontsource/nunito/latin-800.css';
@@ -33,4 +34,6 @@ void persistDailySchedule(seed.settings).catch(() => undefined);
 void seedChecklistProgress(seed).catch(() => undefined);
 // Progress kept on a Library row that left for another (the PMPP 4th edition, two duplicates) moves to that row.
 void moveRetiredIds().catch(() => undefined);
-void startSync({ database: db, seed, unitTitle: (id, unitId) => peekUnits(id)?.find((u) => u.id === unitId)?.title });
+// A browser that was signed in to an account signs back in (and loads Firebase) only after the engine is up.
+void startSync({ database: db, seed, unitTitle: (id, unitId) => peekUnits(id)?.find((u) => u.id === unitId)?.title }).then(() => restoreAccount());
+

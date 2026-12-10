@@ -3002,3 +3002,41 @@ one run and not on the next. The screenshot spec now stands in for YouTube the w
 the screen to have loaded or failed before it takes a screenshot. The Focus baselines were redrawn with the stub's
 picture; nothing in the app changed.
 
+
+## Accounts and the assistant
+
+**Optional, and invisible until configured.** The brief's "no backend, no account" stays the default: without the
+build-time Firebase and API settings (src/account/config.ts) there is no Account row, no Assistant, and the app makes
+no network calls. With them, nothing loads until someone opens the sign-in screen; a browser that signed in before
+reconnects on start (a localStorage flag), so Firebase is never loaded for anyone else.
+
+**Firebase Authentication for sign-in, a Cloudflare Worker for everything else.** Firebase does what is easy to get
+wrong: password storage, Google sign-in, verification and reset emails, rate limits on guessing. The Worker
+(server/) verifies Firebase ID tokens itself (RS256 against Google's published keys; audience, issuer, expiry; a
+verified email required), so it holds no Firebase credentials. Only verified accounts get in, so a throwaway
+address cannot spend the assistant's budget.
+
+**Account Sync is GitHub Sync against a Git-shaped API.** Rather than a second sync engine, the Worker answers the
+fourteen GitHub REST calls GitHub Sync makes (src/sync/github-api.ts) from a per-account Git object store in D1:
+blobs keep real Git shas (the engine compares them with its own), trees and commits are SHA-1s of their JSON, and
+the branch moves only by fast-forward in one conditional UPDATE, so two devices pushing at once behave exactly as
+against GitHub: one wins, the other merges and retries. The engine change is small: a `provider: 'account'` on the
+config, an API base on the client, and a token source asked before each sync (Firebase tokens last an hour). The
+owner and repository in the path are ignored; whose data it is comes only from the token. The last 20 commits are
+kept, older objects pruned after an hour's grace; 50 MB and 2 MB a file per account. Tests run the real engine,
+two devices of one account, through the Worker in-process (tests/unit/account-api.test.ts).
+
+**The assistant runs its tools in the browser.** The Worker is a thin relay: it adds the Gemini key, fixes the
+model and the output limit, forwards only `contents`, `systemInstruction`, `tools` and `toolConfig`, and counts
+each account's messages per day (DAILY_LIMIT, 100). The plan, the Library and the person's progress never leave
+the device as a whole: the model asks for `get_phase` or `search_library` and gets small answers.
+
+**Suggestions are previews, applied through the existing edit paths.** `propose_changes` validates a list of
+changes against the person's resolved plan (ids must exist, phases and blocks too, dates real) and returns errors
+the model can fix; a valid one becomes a card with Apply. Apply stores the plan changes with `addPlanEdit` (one
+undo group, labelled "Assistant: …") and a schedule change with `saveCore` (the same schema check as Settings, and
+the past keeps its plan). The changes reuse `placeInLane` and `moveToLane`, so an insert renumbers its lane exactly
+as the Plan screen does.
+
+**Not undoable together.** A proposal's schedule part (block minutes or weekdays) is saved like a Settings change,
+not as a plan patch, so Plan's Undo takes back only its plan part. The card says where to undo.

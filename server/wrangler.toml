@@ -1,0 +1,17 @@
+# The Atlas API Worker: accounts' sync data and the assistant. See server/README.md.
+name = "atlas-api"
+main = "worker.ts"
+compatibility_date = "2025-06-01"
+
+[vars]
+# Public values: the Firebase project the sign-in tokens come from, and the sites allowed to call the API.
+FIREBASE_PROJECT_ID = "REPLACE_WITH_FIREBASE_PROJECT_ID"
+ALLOWED_ORIGINS = "https://linusip.github.io,http://localhost:5173,http://localhost:4173"
+GEMINI_MODEL = "gemini-2.5-flash"
+DAILY_LIMIT = "100"
+# Secret, set with `npx wrangler secret put GEMINI_API_KEY` or in the dashboard; never in this file.
+
+[[d1_databases]]
+binding = "DB"
+database_name = "atlas-accounts"
+database_id = "d9e2ad80-5637-44e7-9d11-417fd0eb1b77"

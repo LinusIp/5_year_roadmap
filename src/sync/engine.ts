@@ -22,6 +22,7 @@ import type { FetchLike } from '../lib/github.ts';
 import type { AppSeed } from '../seed/schema.ts';
 import { commitFiles, commitMessage } from './commit.ts';
 import type { FileChange } from './commit.ts';
+import { accountToken } from './account-token.ts';
 import { adoptDeviceId, deviceId } from './device.ts';
 import { parseSleep, parsePortfolio, parseBlogPost, parseDay, parseItems, parseChallenges, parsePlan, parseReview, parseSettings, planUpdatedAt, renderReadme } from './files.ts';
 import { GithubClient, GithubError, gitBlobSha } from './github-api.ts';
@@ -46,6 +47,8 @@ export interface SyncDeps {
   appUrl?: string;
   /** A unit's title, for commit messages, when its checklist is loaded. */
   unitTitle?: (resourceId: string, unitId: string) => string | undefined;
+  /** Account Sync's token; by default the signed-in account's (account-token.ts). For tests. */
+  accountToken?: () => Promise<string | null>;
 }
 
 export type ConnectResult = { ok: true; login: string; warning?: string } | { ok: false; message: string };
@@ -155,14 +158,46 @@ export class SyncEngine {
     return warning ? { ok: true, login, warning } : { ok: true, login };
   }
 
+  /**
+   * Account Sync: the signed-in account's data on the Atlas API becomes the source of truth, through the same
+   * engine. What this device has is merged with what the account already holds, exactly as when GitHub Sync is
+   * connected to a repository another device filled.
+   */
+  async connectAccount(input: { apiBase: string; name: string; email: string }): Promise<ConnectResult> {
+    const existing = await this.config();
+    if (existing && existing.provider !== 'account') {
+      return { ok: false, message: 'GitHub Sync is on. Turn it off in Settings › GitHub Sync first: an account and a repository cannot both be the source of truth.' };
+    }
+    const config: SyncConfig = {
+      id: 'config',
+      provider: 'account',
+      apiBase: input.apiBase.replace(/\/+$/, ''),
+      owner: 'me',
+      repo: 'atlas',
+      branch: 'main',
+      authorName: input.name,
+      authorEmail: input.email,
+      private: true,
+    };
+    await this.db.sync.put(config);
+    if (existing?.provider !== 'account' || existing.apiBase !== config.apiBase) await this.db.sync.delete('cache');
+    await this.setStatus({}, true);
+    await this.queueEverything();
+    await this.syncNow({ force: true });
+    const status = await this.status();
+    if (status.phase === 'unauthorized' || status.phase === 'error') return { ok: false, message: status.message ?? 'Sync could not start.' };
+    return { ok: true, login: input.email };
+  }
+
   /** Forgets the token and the repository. Everything on the device stays, and so does the repository. */
   async disconnect(): Promise<void> {
     clearTimeout(this.timer);
     this.timer = undefined;
-    await this.db.secrets.delete('github');
+    const account = (await this.config())?.provider === 'account';
+    if (!account) await this.db.secrets.delete('github');
     await this.db.sync.bulkDelete(['config', 'cache', 'status']);
     await this.db.outbox.clear();
-    await updateSettings(this.deps.seed.settings, (s) => ({ ...s, github: { username: '', showCalendar: false } }), this.db);
+    if (!account) await updateSettings(this.deps.seed.settings, (s) => ({ ...s, github: { username: '', showCalendar: false } }), this.db);
   }
 
   async setAuthorEmail(email: string): Promise<void> {
@@ -232,8 +267,13 @@ export class SyncEngine {
 
   private async sync(force: boolean): Promise<void> {
     const config = await this.config();
-    const secret = await this.db.secrets.get('github');
-    if (!config || !secret) return;
+    if (!config) return;
+    const account = config.provider === 'account';
+    const token = account ? await (this.deps.accountToken ?? accountToken)() : (await this.db.secrets.get('github'))?.token;
+    if (!token) {
+      if (account) await this.setStatus({ phase: 'unauthorized', message: 'Signed out. Sign in to your account to sync.' }, true);
+      return;
+    }
     const status = await this.status();
     if (!force && status.phase === 'unauthorized') return;
     if (!force && status.phase === 'rate-limited' && status.retryAt && this.now() < status.retryAt) return;
@@ -242,15 +282,32 @@ export class SyncEngine {
       return;
     }
     await this.setStatus({ phase: 'syncing' });
-    const client = new GithubClient(secret.token, config.owner, config.repo, { fetchImpl: this.deps.fetchImpl, now: this.deps.now });
+    const client = new GithubClient(token, config.owner, config.repo, {
+      fetchImpl: this.deps.fetchImpl,
+      now: this.deps.now,
+      ...(account && config.apiBase ? { apiBase: config.apiBase } : {}),
+    });
     try {
       const problems: Record<string, string> = {};
       let finished = false;
       for (let attempt = 0; attempt < 3 && !finished; attempt++) finished = await this.syncOnce(client, config, problems);
       if (!finished) throw new GithubError('conflict', 'Another device kept writing at the same time. Atlas will try again.');
-      if (client.tokenExpiresAt && client.tokenExpiresAt !== config.tokenExpiresAt) await this.setTokenExpiry(client.tokenExpiresAt);
+      if (!account && client.tokenExpiresAt && client.tokenExpiresAt !== config.tokenExpiresAt) await this.setTokenExpiry(client.tokenExpiresAt);
       await this.setStatus({ phase: 'idle', lastSyncAt: this.now(), ...(Object.keys(problems).length ? { problems } : {}) }, true);
     } catch (err) {
+      await (account ? this.accountFailed(err) : this.failed(err));
+    }
+  }
+
+  /** Account Sync's errors, worded for an account rather than a repository; the server's messages are plain. */
+  private async accountFailed(err: unknown): Promise<void> {
+    if (err instanceof GithubError && err.kind === 'unauthorized') {
+      await this.setStatus({ phase: 'unauthorized', message: 'Your sign-in has expired. Sign in again to sync.' }, true);
+    } else if (err instanceof GithubError && err.kind === 'forbidden') {
+      await this.setStatus({ phase: 'error', message: err.message }, true);
+    } else if (err instanceof GithubError && err.kind === 'not-found') {
+      await this.setStatus({ phase: 'error', message: 'The account server could not find this data. Try again later.' }, true);
+    } else {
       await this.failed(err);
     }
   }

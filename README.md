@@ -4,9 +4,11 @@ A local-first personal learning platform for one five-year plan (2026-09-21 to 2
 one question every morning: **what exactly do I do today?** By default that is a fixed 10-hour day (see
 [The daily schedule](#the-daily-schedule)); the day can be shaped to fit (see [Making it yours](#making-it-yours)).
 
-No backend and no account. Everything you log is kept in your browser (IndexedDB), and with the optional
-GitHub Sync also in a private repository you own, where each study session becomes a commit. Without it, the
-app makes no network calls at all, and everything can still be exported to a single JSON file.
+No account needed. Everything you log is kept in your browser (IndexedDB), and with the optional GitHub Sync also
+in a private repository you own, where each study session becomes a commit. An optional account (see
+[Accounts and the assistant](#accounts-and-the-assistant)) keeps it on every device you sign in on and opens a
+chat assistant that shapes the plan to you. Without either, the app makes no network calls at all, and everything
+can still be exported to a single JSON file.
 
 > Build status: see [PROGRESS.md](PROGRESS.md). Choices and assumptions: see [DECISIONS.md](DECISIONS.md).
 
@@ -553,6 +555,28 @@ Reload once it is in. The app asks the site for a newer version when it opens an
 and tries a failed download again a little later. Settings > "Atlas on this device" names the build the device
 runs, checks for updates on demand (saying which file failed, when one did) and can drop the offline copy and
 reload from the site, which keeps your data: it lives in the browser's database, not the cache.
+
+## Accounts and the assistant
+
+Optional, and off until the site owner sets it up (server/README.md). Settings › Account opens it.
+
+- **An account.** Continue with Google, or create one with an email and password (a verification email first;
+  "Forgot your password?" sends a reset link). Sign-in is Firebase Authentication; Firebase loads only when someone
+  opens the sign-in screen, or on start in a browser that was signed in before.
+- **Account Sync.** Signed in, your log, plan edits, settings and progress are kept in your account and come back
+  on any device you sign in on. It is GitHub Sync's engine and merge rules, pointed at the Atlas API instead of a
+  repository, so two devices of one account merge exactly as two devices of one repository do. GitHub Sync and
+  Account Sync are one or the other; Account Sync starts only when GitHub Sync is off.
+- **The assistant** (`#/assistant`). A chat with Google's Gemini that asks about your goals, what you know and the
+  time you have, looks things up in your plan and the Library, and suggests changes: add, drop, swap or move items,
+  retitle phases, set goals, change a block's minutes or weekdays. Each suggestion is a preview; nothing changes
+  until you tap **Apply**, and the plan edits it makes are one undoable edit like any other. The tools run in your
+  browser; Gemini gets your messages and a summary of your plan. 100 messages a day per account by default.
+- **Signing out** keeps everything on the device. **Delete account** removes the account and everything the server
+  holds for it.
+
+The server is a Cloudflare Worker in `server/` with a D1 database; the Gemini API key is a secret on it and never
+reaches the browser.
 
 ## GitHub Sync (optional)
 

@@ -17,6 +17,8 @@ export interface SyncView {
   oldestWaiting: number | undefined;
   /** A token is stored without a repository: the calendar-only setup from before Sync. */
   calendarOnly: boolean;
+  /** Account Sync rather than GitHub Sync. */
+  account?: boolean;
 }
 
 export function useSyncView(): SyncView | undefined {
@@ -24,12 +26,13 @@ export function useSyncView(): SyncView | undefined {
     const [config, status, outbox, secret] = await Promise.all([db.sync.get('config'), db.sync.get('status'), db.outbox.toArray(), db.secrets.get('github')]);
     const cfg = config as SyncConfig | undefined;
     return {
-      connected: Boolean(cfg && secret),
+      connected: Boolean(cfg && (secret || cfg.provider === 'account')),
       config: cfg,
       status: (status as SyncStatus | undefined) ?? { id: 'status', phase: 'idle' },
       waiting: outbox.length,
       oldestWaiting: outbox.length ? Math.min(...outbox.map((e) => e.queuedAt)) : undefined,
       calendarOnly: Boolean(secret && !cfg),
+      account: cfg?.provider === 'account',
     };
   }, []);
 }
@@ -63,7 +66,7 @@ export function statusText(view: SyncView, now: number = Date.now()): string {
     case 'offline':
       return waiting ? 'Offline, ' + changesWaiting(waiting) : 'Offline';
     case 'unauthorized':
-      return 'Token invalid — reconnect';
+      return view.account ? 'Signed out — sign in to sync' : 'Token invalid — reconnect';
     case 'rate-limited':
       return "Waiting for GitHub's rate limit" + (waiting ? ', ' + changesWaiting(waiting) : '');
     case 'error':
@@ -77,7 +80,7 @@ export function statusText(view: SyncView, now: number = Date.now()): string {
 /** Today's footer line: only when changes have been waiting a while or cannot go out. */
 export function todayLine(view: SyncView | undefined, now: number = Date.now()): string | null {
   if (!view?.connected) return null;
-  if (view.status.phase === 'unauthorized') return 'Sync stopped: the GitHub token needs renewing';
+  if (view.status.phase === 'unauthorized') return view.account ? 'Sync stopped: sign in to your account again' : 'Sync stopped: the GitHub token needs renewing';
   if (view.waiting === 0) return null;
   const stuck = view.status.phase !== 'idle' && view.status.phase !== 'syncing';
   const old = view.oldestWaiting !== undefined && now - view.oldestWaiting > 2 * 60_000;
