@@ -3046,3 +3046,16 @@ phone, after eight seconds, a notice above the tab bar offers it: Android's own 
 `beforeinstallprompt`, or on iPhone, where there is no prompt, the two taps (Share, Add to Home Screen). Never when
 Atlas already runs installed or on a computer the browser does not offer to install on; "Not now" keeps it away for
 two weeks. Headless test browsers fire no install event, so the screenshots never show it.
+
+## The assistant as a chat, and two fixes from the live site (pull request #59)
+
+**A real chat.** Atlas's messages come with its icon and a bubble, the person's on the right, three typing dots while
+it thinks, quick replies under the greeting, and a message bar fixed above the tab bar with a round send button.
+
+**The chat crashed on Chrome.** An effect written as `() => end.current?.scrollIntoView(…)` returned what
+`scrollIntoView` returns, and newer Chrome returns a Promise from it: React then fails with "destroy is not a function"
+and the screen goes blank as soon as someone signed in opens the chat. The effect has a block body now.
+
+**A cached redirect broke reloads.** Cloudflare Pages redirects `/index.html` to `/`; the service worker cached that
+redirected response and answered page loads with it, which the browser refuses (ERR_FAILED on every reload). The
+worker now stores the content of a redirected file and never answers a page load with a redirect.

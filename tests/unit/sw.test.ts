@@ -159,3 +159,42 @@ describe('generated service worker', () => {
     expect(sw.wasSkipped()).toBe(true);
   });
 });
+
+/* A host that redirects /index.html to / (Cloudflare Pages): a cached redirect must never answer a page load. */
+describe('a host that redirects', () => {
+  function run(cached: Map<string, { redirected?: boolean; body: string }>) {
+    const handlers = new Map<string, Handler>();
+    class FakeResponse {
+      body: unknown;
+      redirected = false;
+      status: number;
+      constructor(body: unknown, init: { status: number }) {
+        this.body = body;
+        this.status = init.status;
+      }
+    }
+    const caches = {
+      open: async () => ({ put: async (url: string, r: { redirected?: boolean; body: string }) => void cached.set(url, r) }),
+      keys: async () => [],
+      delete: async () => true,
+      match: async (url: string) => cached.get(url),
+    };
+    const fetch = async (r: { url: string }) =>
+      r.url === './index.html' ? { ok: true, redirected: true, status: 200, statusText: '', headers: {}, blob: async () => 'page', body: 'redirect' } : { ok: true, redirected: false, status: 200, body: 'file', url: r.url };
+    const self = { location: { origin: 'https://example.pages.dev' }, clients: { claim: async () => undefined, matchAll: async () => [] }, skipWaiting: () => undefined, addEventListener: (t: string, h: Handler) => handlers.set(t, h) };
+    vm.runInNewContext(buildServiceWorkerSource(['index.html'], 'v1'), { self, caches, URL, Promise, Request: FakeRequest, Response: FakeResponse, fetch, Error, setTimeout: (fn: () => void) => fn() });
+    return handlers;
+  }
+
+  it('caches the content of a redirected file, not the redirect', async () => {
+    const cached = new Map<string, { redirected?: boolean; body: string }>();
+    await dispatch(run(cached).get('install'), {});
+    expect(cached.get('./index.html')).toMatchObject({ redirected: false, body: 'page' });
+  });
+
+  it('answers a page load from the network when the cached page is a redirect', async () => {
+    const cached = new Map([['./index.html', { redirected: true, body: 'old redirect' }]]);
+    const result = (await dispatch(run(cached).get('fetch'), { request: { method: 'GET', url: 'https://example.pages.dev/atlas/', mode: 'navigate' } })) as { value: { body: string } };
+    expect(result.value.body).toBe('file');
+  });
+});

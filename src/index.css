@@ -527,3 +527,10 @@ html.scene-fade *::after {
   padding-top: 0.25rem;
   padding-bottom: 0.25rem;
 }
+
+/* The assistant's chat (src/screens/Assistant.tsx): messages slide in, and Atlas "types" with three dots. */
+@keyframes chat-in { from { opacity: 0; transform: translateY(6px); } }
+.chat-in { animation: chat-in 0.2s ease-out both; }
+.typing-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--ink2, currentColor); opacity: 0.4; animation: typing-dot 1s infinite ease-in-out; }
+@keyframes typing-dot { 40% { opacity: 1; transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .chat-in, .typing-dot { animation: none; } }
