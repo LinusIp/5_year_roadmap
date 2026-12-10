@@ -5,6 +5,7 @@ import { Conversation } from '../assistant/agent.ts';
 import type { Relay } from '../assistant/agent.ts';
 import type { AssistantContext } from '../assistant/tools.ts';
 import { useAtlas } from '../hooks/useAtlas.ts';
+import { useQueryParam } from '../router/router.tsx';
 import { today } from '../lib/dates.ts';
 import { loadLibrary } from '../seed/index.ts';
 import { Button } from '../ui/Button.tsx';
@@ -54,6 +55,9 @@ export function Assistant() {
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const end = useRef<HTMLDivElement>(null);
+  // A first message handed over in the address (#/assistant?q=…), e.g. from the website's "Your own Atlas".
+  const [handed, setHanded] = useQueryParam('q');
+  const started = useRef(false);
 
   useEffect(() => {
     prepareSignIn();
@@ -74,6 +78,15 @@ export function Assistant() {
     setBusy(false);
   };
 
+  // Sends the handed-over message once, as soon as the person is signed in and the plan is loaded.
+  useEffect(() => {
+    if (!handed || started.current || account.phase !== 'signed-in' || !atlas) return;
+    started.current = true;
+    setHanded(null);
+    if (conversation.entries.length === 0) void send(handed);
+    else setDraft(handed);
+  });
+
   if (account.phase !== 'signed-in') {
     return (
       <Screen title="Assistant">
@@ -83,10 +96,11 @@ export function Assistant() {
             ? 'The assistant is not set up in this copy of Atlas.'
             : account.phase === 'unverified'
               ? 'Verify your email first, then the assistant is yours to use.'
-              : 'Sign in to talk with the assistant. It helps you shape this plan and the Library around your own goals.'}
+              : 'Sign in to talk with the assistant. It shapes Atlas into your own plan: your goals, your schedule, your courses. Your Atlas is saved to your account, on every device.'}
         </p>
+        {handed && account.phase !== 'off' && <p className="tile mt-4 whitespace-pre-wrap px-4 py-3 text-body">“{handed}”<span className="mt-1 block text-meta text-ink2">Sent as your first message once you are signed in.</span></p>}
         {account.phase !== 'off' && (
-          <Button className="mt-4" variant="filled" to="/account">
+          <Button className="mt-4" variant="filled" to={'/account?next=' + encodeURIComponent('/assistant' + (handed ? '?q=' + encodeURIComponent(handed) : ''))}>
             {account.phase === 'unverified' ? 'Verify your email' : 'Sign in or create an account'}
           </Button>
         )}

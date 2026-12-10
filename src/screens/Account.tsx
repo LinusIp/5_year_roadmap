@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { accountsEnabled } from '../account/config.ts';
 import { checkVerified, createAccount, deleteAccount, prepareSignIn, resendVerification, resetPassword, signInWithEmail, signInWithGoogle, signOut, startAccountSync, useAccount } from '../account/session.ts';
+import { navigate, useQueryParam } from '../router/router.tsx';
 import { syncEngine } from '../sync/engine.ts';
 import { statusText, useSyncView } from '../sync/status.ts';
 import { Button } from '../ui/Button.tsx';
@@ -21,9 +22,14 @@ const isEmail = (v: string): boolean => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim
  */
 export function Account() {
   const account = useAccount();
+  // Where to go once signed in, e.g. back to the assistant with the message the person started with.
+  const [next] = useQueryParam('next');
   useEffect(() => {
     if (accountsEnabled()) prepareSignIn();
   }, []);
+  useEffect(() => {
+    if (account.phase === 'signed-in' && next && next.startsWith('/') && !next.startsWith('//')) navigate(next, { replace: true });
+  }, [account.phase, next]);
 
   return (
     <Screen title="Account">
