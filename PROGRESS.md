@@ -28,6 +28,7 @@ with each. "Verified" means it was run, not assumed.
 | – | The timer and the layout fixed (pull request #10) | **done** |
 | – | The fixed daily schedule (pull request #11) | **done** |
 | – | The daily blog helper (pull request #12) | **done** |
+| – | Accounts (Google or email), Account Sync and the assistant | **done** |
 
 ## Milestone 1 — Scaffold
 

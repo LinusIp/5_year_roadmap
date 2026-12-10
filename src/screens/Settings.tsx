@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useAccount } from '../account/session.ts';
 import type { ReactNode } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { importBackup, resetAll } from '../db/backup.ts';
@@ -387,6 +388,31 @@ function Sync({ settings }: { settings: StoredSettings }) {
   );
 }
 
+/** Signed in or not, at the top of Settings; absent when this build has no accounts set up. */
+function AccountRow() {
+  const account = useAccount();
+  if (account.phase === 'off') return null;
+  return (
+    <Section id="account" title="Account">
+      <RowList>
+        {account.phase === 'signed-in' ? (
+          <>
+            <Row title={account.name} meta={account.email + ' · your plan syncs to your account'} to="/account" chevron />
+            <Row title="Assistant" meta="Shape your plan and library by talking it through" to="/assistant" chevron />
+          </>
+        ) : (
+          <Row
+            title={account.phase === 'unverified' ? 'Verify your email' : 'Sign in or create an account'}
+            meta="Your plan on every device, and an assistant that shapes it with you"
+            to="/account"
+            chevron
+          />
+        )}
+      </RowList>
+    </Section>
+  );
+}
+
 /** Settings: everything starts from data/settings.yaml and is the user's to change. */
 export function Settings() {
   const atlas = useAtlas();
@@ -402,6 +428,7 @@ export function Settings() {
       <Header title="Settings" sub="Everything here starts from data/settings.yaml and is yours to change." />
       {atlas && (
         <div className="[&>section:first-child]:mt-6">
+          <AccountRow />
           <Schedule settings={atlas.settings} />
           <Blocks settings={atlas.settings} />
           <ProjectSettings settings={atlas.settings} />

@@ -8,6 +8,7 @@ import { KeyboardShortcuts } from './screens/Shortcuts.tsx';
 import { ForgottenTimer } from './screens/parts/ForgottenTimer.tsx';
 import { SyncNotice } from './screens/parts/SyncNotice.tsx';
 import { UpdateNotice } from './screens/parts/UpdateNotice.tsx';
+import { InstallNotice } from './screens/parts/InstallNotice.tsx';
 import { UndoToast } from './ui/UndoToast.tsx';
 import { FocusPlayer } from './ui/FocusPlayer.tsx';
 import { Today } from './screens/Today.tsx';
@@ -37,6 +38,8 @@ const Portfolio = lazy(() => import('./screens/Portfolio.tsx').then((m) => ({ de
 const Sleep = lazy(() => import('./screens/Sleep.tsx').then((m) => ({ default: m.Sleep })));
 const BlogPost = lazy(() => import('./screens/BlogPost.tsx').then((m) => ({ default: m.BlogPost })));
 const Calendar = lazy(() => import('./screens/Calendar.tsx').then((m) => ({ default: m.Calendar })));
+const Account = lazy(() => import('./screens/Account.tsx').then((m) => ({ default: m.Account })));
+const Assistant = lazy(() => import('./screens/Assistant.tsx').then((m) => ({ default: m.Assistant })));
 const DevComponents = lazy(() => import('./screens/DevComponents.tsx').then((m) => ({ default: m.DevComponents })));
 
 interface RouteDef {
@@ -56,6 +59,8 @@ const ROUTES: RouteDef[] = [
   { pattern: '/reviews', render: () => <Reviews /> },
   { pattern: '/stats', render: () => <Stats /> },
   { pattern: '/settings', render: () => <Settings /> },
+  { pattern: '/account', render: () => <Account /> },
+  { pattern: '/assistant', render: () => <Assistant /> },
   { pattern: '/scenes', render: () => <Scenes /> },
   { pattern: '/focus', render: () => <Focus /> },
   { pattern: '/challenge/:id', render: (p) => <Challenge id={p.id!} /> },
@@ -152,6 +157,7 @@ export function App() {
       <FocusPlayer />
       <SyncNotice />
       <UpdateNotice />
+      <InstallNotice />
       <UndoToast />
     </>
   );

@@ -74,13 +74,16 @@ export class GithubClient {
   private readonly repo: string;
   private readonly fetchImpl: FetchLike;
   private readonly now: () => number;
+  private readonly apiBase: string;
 
-  constructor(token: string, owner: string, repo: string, options: { fetchImpl?: FetchLike; now?: () => number } = {}) {
+  /** `apiBase` is GitHub's API unless Account Sync points the client at the Atlas API (src/account). */
+  constructor(token: string, owner: string, repo: string, options: { fetchImpl?: FetchLike; now?: () => number; apiBase?: string } = {}) {
     this.token = token;
     this.owner = owner;
     this.repo = repo;
     this.fetchImpl = options.fetchImpl ?? defaultFetch;
     this.now = options.now ?? Date.now;
+    this.apiBase = options.apiBase ?? GITHUB_API;
   }
 
   private repoPath(rest: string): string {
@@ -91,7 +94,7 @@ export class GithubClient {
     this.requests++;
     let response: Response;
     try {
-      response = await this.fetchImpl(GITHUB_API + path, {
+      response = await this.fetchImpl(this.apiBase + path, {
         method,
         cache: 'no-store',
         headers: {

@@ -1,0 +1,159 @@
+/**
+ * The assistant (src/assistant): its read tools, proposals checked against the real curriculum, and a whole
+ * conversation with a scripted stand-in for Gemini, through to Apply storing one undoable plan edit.
+ */
+import { afterEach, describe, expect, it } from 'vitest';
+import { loadSeedOrThrow } from '../../scripts/lib/load-seed.ts';
+import { splitSeed } from '../../scripts/lib/vite-plugin-seed.ts';
+import { resetAll } from '../../src/db/backup.ts';
+import { db } from '../../src/db/db.ts';
+import { undoLastPlanEdit } from '../../src/db/edits.ts';
+import { Conversation } from '../../src/assistant/agent.ts';
+import type { Content, Relay } from '../../src/assistant/agent.ts';
+import { buildProposal, getPhase, planOverview, searchLibrary } from '../../src/assistant/tools.ts';
+import type { AssistantContext } from '../../src/assistant/tools.ts';
+import { defaultSettings } from '../../src/lib/settings.ts';
+import { resolveSeed, stampPatches } from '../../src/lib/plan.ts';
+import type { AppSeed } from '../../src/seed/schema.ts';
+
+const seed = splitSeed(loadSeedOrThrow()).app as AppSeed;
+const ctx = (s: AppSeed = seed): AssistantContext => ({ seed: s, settings: defaultSettings(seed.settings), states: new Map(), library: s.resources, today: '2026-12-10' });
+const lane = (s: AppSeed, phaseId: string, block: string) => s.plan.filter((i) => i.phaseId === phaseId && i.block === block).sort((a, b) => a.order - b.order);
+const refOf = (i: { resourceId?: string; projectId?: string }) => i.resourceId ?? i.projectId;
+const firstPhase = seed.phases[0]!.id;
+
+afterEach(async () => {
+  await resetAll();
+});
+
+describe('what the assistant can see', () => {
+  it('summarises the schedule, every phase and the tracks in the system prompt', () => {
+    const text = planOverview(ctx());
+    for (const b of seed.settings.blocks) expect(text).toContain(`- ${b.id}: ${b.name}`);
+    for (const p of seed.phases) expect(text).toContain(`- ${p.id}: ${p.title}`);
+  });
+
+  it('lists a phase lane by lane with plan item ids, and says which phases exist when asked for one that does not', () => {
+    const phase = getPhase(ctx(), firstPhase) as { lanes: { block: string; items: { planItemId: string; position: number }[] }[] };
+    expect(phase.lanes.length).toBeGreaterThan(0);
+    expect(phase.lanes[0]!.items[0]!.position).toBe(1);
+    expect(JSON.stringify(getPhase(ctx(), 'nope'))).toContain(firstPhase);
+  });
+
+  it('finds Library items by words, best title matches first, and filters by kind', () => {
+    const hits = (searchLibrary(ctx(), { query: 'linear algebra' }) as { results: { refId: string; title: string; kind: string }[] }).results;
+    expect(hits.length).toBeGreaterThan(0);
+    expect(hits[0]!.title.toLowerCase()).toMatch(/linear|algebra/);
+    const projects = (searchLibrary(ctx(), { query: 'game', kind: 'project' }) as { results: { kind: string }[] }).results;
+    expect(projects.every((h) => h.kind === 'project')).toBe(true);
+  });
+});
+
+describe('proposals', () => {
+  it('turns adds, drops and a block change into plan patches and a schedule, each described', () => {
+    const target = lane(seed, firstPhase, 'E')[0]!;
+    const block = seed.settings.blocks[0]!;
+    const result = buildProposal(ctx(), {
+      summary: 'More statistics, less of the first maths item',
+      changes: [
+        { op: 'add_item', refId: 'harvard-stat-110', phaseId: firstPhase, block: 'E', position: 1 },
+        { op: 'drop_item', planItemId: target.id },
+        { op: 'set_block', block: block.id, minutes: 60 },
+      ],
+    });
+    expect(result.ok, JSON.stringify(result)).toBe(true);
+    if (!result.ok) return;
+    expect(result.proposal.lines).toHaveLength(3);
+    expect(result.proposal.core!.blocks.find((b) => b.id === block.id)!.minutes).toBe(60);
+
+    const after = resolveSeed(seed, [], [], stampPatches(result.proposal.patches, 'test'));
+    expect(refOf(lane(after, firstPhase, 'E')[0]!)).toBe('harvard-stat-110');
+    expect(after.dropped!.map((i) => i.id)).toContain(target.id);
+  });
+
+  it('refuses invented ids, unknown phases and blocks, and bad dates, with messages the model can act on', () => {
+    const result = buildProposal(ctx(), {
+      summary: 'Bad',
+      changes: [
+        { op: 'add_item', refId: 'made-up-course', phaseId: firstPhase, block: 'E' },
+        { op: 'add_item', refId: 'harvard-stat-110', phaseId: 'no-such-phase', block: 'E' },
+        { op: 'drop_item', planItemId: 'plan.nothing' },
+        { op: 'set_goal', title: 'Job', date: 'next year' },
+        { op: 'set_block', block: 'Z', minutes: 10 },
+      ],
+    });
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.errors).toHaveLength(5);
+    expect(result.errors[0]).toMatch(/search_library/);
+  });
+
+  it('applies changes in order, so two adds to one lane both land where asked', () => {
+    const result = buildProposal(ctx(), {
+      summary: 'Two in a row',
+      changes: [
+        { op: 'add_item', refId: 'harvard-stat-110', phaseId: firstPhase, block: 'E', position: 1 },
+        { op: 'add_item', refId: 'cs50x', phaseId: firstPhase, block: 'E', position: 2 },
+      ],
+    });
+    expect(result.ok, JSON.stringify(result)).toBe(true);
+    if (!result.ok) return;
+    const after = resolveSeed(seed, [], [], stampPatches(result.proposal.patches, 'test'));
+    expect(lane(after, firstPhase, 'E').slice(0, 2).map(refOf)).toEqual(['harvard-stat-110', 'cs50x']);
+  });
+});
+
+describe('a conversation', () => {
+  /** A stand-in for Gemini that answers from a script, one reply per call, and records what it was sent. */
+  function scripted(replies: Content[]): { relay: Relay; sent: unknown[] } {
+    const sent: unknown[] = [];
+    let n = 0;
+    const relay: Relay = async (body) => {
+      sent.push(structuredClone(body));
+      const content = replies[n++];
+      return content ? { ok: true, candidates: [{ content }], usage: { today: n, limit: 100 } } : { ok: false, message: 'no more replies' };
+    };
+    return { relay, sent };
+  }
+
+  it('runs the tools the model asks for, shows its proposal, and Apply stores one undoable edit', async () => {
+    const { relay, sent } = scripted([
+      { role: 'model', parts: [{ functionCall: { name: 'search_library', args: { query: 'statistics', track: null } } }] },
+      {
+        role: 'model',
+        parts: [
+          { text: 'Here is a plan with more statistics.' },
+          { functionCall: { name: 'propose_changes', args: { summary: 'Start with statistics', changes: [{ op: 'add_item', refId: 'harvard-stat-110', phaseId: firstPhase, block: 'E', position: 1 }] } } },
+        ],
+      },
+      { role: 'model', parts: [{ text: 'Tap Apply if it looks right.' }] },
+    ]);
+    const chat = new Conversation(relay);
+    await chat.send('I love statistics', ctx());
+
+    expect(chat.entries.map((e) => e.kind)).toEqual(['person', 'assistant', 'proposal', 'assistant']);
+    expect(chat.usage).toEqual({ today: 3, limit: 100 });
+    // The tool's answer went back to the model as a function response.
+    const second = sent[1] as { contents: Content[] };
+    expect(second.contents.at(-1)!.parts[0]!.functionResponse!.name).toBe('search_library');
+
+    const proposal = chat.entries.find((e) => e.kind === 'proposal')!;
+    expect(proposal.kind === 'proposal' && proposal.proposal.lines[0]).toMatch(/^Add /);
+    expect(await db.planPatches.count()).toBe(0);
+    expect(await chat.apply(proposal.kind === 'proposal' ? proposal.id : -1)).toBeNull();
+    // The add and the lane's renumbering: several patches, one group, one Undo.
+    const stored = await db.planPatches.toArray();
+    expect(stored.length).toBeGreaterThan(0);
+    expect(new Set(stored.map((p) => p.group)).size).toBe(1);
+    expect(stored[0]!.label).toBe('Assistant: Start with statistics');
+    expect(await undoLastPlanEdit()).toBe('Assistant: Start with statistics');
+  });
+
+  it('shows a relay failure and keeps the conversation well-formed for the next try', async () => {
+    const { relay } = scripted([]);
+    const chat = new Conversation(relay);
+    await chat.send('Hello', ctx());
+    expect(chat.entries.map((e) => e.kind)).toEqual(['person', 'error']);
+    expect(chat.history).toEqual([]);
+  });
+});
