@@ -1,0 +1,1146 @@
+# Mechanical engineering, from the first statics course to graduate electives: open textbooks and lab manuals,
+# university lecture series (MIT OpenCourseWare, NPTEL), courses with problem sets and solutions, the FE exam,
+# simulations, and the paid textbook canon linked at the publisher.
+# Added by the library curator on 2026-12-11; every link opened with curl on that date.
+
+# ---- Statics and dynamics (12)
+- id: "mechanics-map-moore-2e"
+  title: "Mechanics Map 2e (Moore)"
+  provider: "LibreTexts (Moore et al.)"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_Map_(Moore_2nd_Edition)"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 120
+  summary: "Open statics and dynamics text with video lectures, worked examples and a homework-problem appendix, from particle equilibrium to rigid-body impulse and one-DOF vibration."
+  quality: 4
+  tags: [statics, dynamics]
+
+- id: "engineering-mechanics-statics-osgood"
+  title: "Engineering Mechanics - Statics (Osgood, Cameron, and Christensen)"
+  short: "Statics (Osgood et al.)"
+  provider: "LibreTexts (Osgood, Cameron, and Christensen)"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Engineering_Mechanics_-_Statics_(Osgood_Cameron_and_Christensen)"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "Short open statics text: particles, rigid-body equilibrium, trusses, internal forces with shear and moment diagrams, and area moments of inertia, with exercises per chapter."
+  quality: 3
+  tags: [statics]
+
+- id: "introductory-dynamics-steeneken"
+  title: "Introductory Dynamics: 2D Kinematics and Kinetics of Point Masses and Rigid Bodies (Steeneken)"
+  short: "Introductory Dynamics"
+  provider: "LibreTexts (Steeneken)"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Introductory_Dynamics%3A_2D_Kinematics_and_Kinetics_of_Point_Masses_and_Rigid_Bodies_(Steeneken)"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech, physics]
+  level: "intro"
+  cost: "free"
+  estHours: 50
+  summary: "Bachelor-level planar dynamics: point masses, rigid bodies and vibrations, with a systematic strategy for setting up and solving any 2D dynamics problem."
+  quality: 3
+  tags: [dynamics]
+
+- id: "coursera-gatech-intro-engineering-mechanics"
+  title: "Introduction to Engineering Mechanics"
+  short: "Intro Engineering Mechanics"
+  provider: "Georgia Institute of Technology (Coursera, Wayne Whiteman)"
+  type: "course"
+  url: "https://www.coursera.org/learn/engineering-mechanics-statics"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 20
+  summary: "Georgia Tech's five-module statics course: force systems, free-body diagrams and equilibrium of particles and rigid bodies, taught through worked problems."
+  quality: 4
+  note: "Free to enrol; certificate paid"
+  tags: [statics]
+
+- id: "coursera-gatech-applications-engineering-mechanics"
+  title: "Applications in Engineering Mechanics"
+  provider: "Georgia Institute of Technology (Coursera, Wayne Whiteman)"
+  type: "course"
+  url: "https://www.coursera.org/learn/engineering-mechanics-statics-2"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 20
+  summary: "Sequel to Introduction to Engineering Mechanics: applies statics to trusses, frames, machines, friction and internal forces in real structures."
+  quality: 3
+  note: "Free to enrol; certificate paid"
+  after: [coursera-gatech-intro-engineering-mechanics]
+  tags: [statics]
+
+- id: "nptel-engineering-mechanics-iitm"
+  title: "Engineering Mechanics (NPTEL, IIT Madras)"
+  short: "Engg Mechanics (IIT Madras)"
+  provider: "NPTEL (IIT Madras, K. Ramesh)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/112106286"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "Twelve-week lecture course with weekly assignments: force systems, equilibrium, trusses and beams, virtual work, friction, then planar kinematics and rotating frames."
+  quality: 4
+  tags: [statics, dynamics]
+
+- id: "nptel-engineering-mechanics-iitg-dixit"
+  title: "Engineering Mechanics (NPTEL, IIT Guwahati, U.S. Dixit)"
+  short: "Engg Mechanics (IITG)"
+  provider: "NPTEL (IIT Guwahati, U.S. Dixit)"
+  type: "problems"
+  url: "https://nptel.ac.in/courses/112103109"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 50
+  summary: "86 web lessons, each topic split into an introduction, a quiz set and a problem set: statics, friction, energy methods, 2D and 3D kinematics and kinetics, intro vibration."
+  quality: 3
+  tags: [statics, dynamics]
+
+- id: "nptel-kinematics-of-machines-mallik"
+  title: "Kinematics of Machines (NPTEL, IIT Kanpur)"
+  short: "Kinematics of Machines"
+  provider: "NPTEL (IIT Kanpur, Ashok K. Mallik)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/112104121"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech, robotics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Thirteen-module video course by A.K. Mallik on mechanisms: linkages, mobility, velocity and acceleration analysis, cams and gear trains."
+  quality: 4
+  tags: [mechanisms, machine-design]
+
+- id: "hibbeler-engineering-mechanics-statics-dynamics"
+  title: "Engineering Mechanics: Statics & Dynamics (Hibbeler, 16th edition)"
+  short: "Hibbeler Statics & Dynamics"
+  provider: "Pearson (Russell C. Hibbeler)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/engineering-mechanics-statics--dynamics/P200000013571/9780135435854"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intro"
+  cost: "paid"
+  estHours: 250
+  summary: "The standard statics and dynamics textbook in US programs, known for its large graded problem sets and step-by-step procedures for analysis."
+  quality: 5
+  priority: 1
+  note: "Paid"
+  tags: [statics, dynamics]
+
+- id: "beer-johnston-vector-mechanics-statics-dynamics"
+  title: "Vector Mechanics for Engineers: Statics and Dynamics (Beer, Johnston, Mazurek, Cornwell, Self)"
+  short: "Beer & Johnston Vector Mech."
+  provider: "McGraw Hill (Ferdinand P. Beer, E. Russell Johnston et al.)"
+  type: "book"
+  url: "https://www.mheducation.com/highered/product/vector-mechanics-for-engineers-statics-and-dynamics-beer.html"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intro"
+  cost: "paid"
+  estHours: 250
+  summary: "Beer and Johnston's vector-based statics and dynamics text, the main alternative to Hibbeler, with a fixed problem-solving method and many sample problems."
+  quality: 5
+  priority: 1
+  note: "Paid"
+  alternatives: [hibbeler-engineering-mechanics-statics-dynamics]
+  tags: [statics, dynamics]
+
+- id: "phet-balancing-act"
+  title: "Balancing Act (PhET simulation)"
+  provider: "PhET Interactive Simulations (University of Colorado Boulder)"
+  type: "practice"
+  url: "https://phet.colorado.edu/en/simulations/balancing-act"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech, physics]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Interactive plank-and-fulcrum simulation for torque, lever arm and rotational equilibrium, useful for building intuition before the first statics problems."
+  quality: 3
+  tags: [statics]
+
+- id: "phet-masses-and-springs"
+  title: "Masses and Springs (PhET simulation)"
+  provider: "PhET Interactive Simulations (University of Colorado Boulder)"
+  type: "practice"
+  url: "https://phet.colorado.edu/en/simulations/masses-and-springs"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech, physics]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Mass-spring simulation with adjustable stiffness, mass and damping, showing period, energy exchange and decay of a one-degree-of-freedom oscillator."
+  quality: 3
+  tags: [vibrations]
+
+# ---- Mechanics of materials and solid mechanics (12)
+- id: "mit-1-050-solid-mechanics-2004"
+  title: "MIT 1.050 Solid Mechanics (Fall 2004)"
+  short: "MIT 1.050 Solid Mechanics"
+  provider: "MIT OpenCourseWare (Louis Bucciarelli)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/1-050-solid-mechanics-fall-2004/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 120
+  summary: "Sophomore statics and strength of materials with problem sets and their solutions, design assignments and Bucciarelli's open textbook."
+  quality: 4
+  tags: [statics, mechanics-of-materials]
+
+- id: "coursera-gatech-mechanics-of-materials-1"
+  title: "Mechanics of Materials I: Fundamentals of Stress & Strain and Axial Loading"
+  short: "Mechanics of Materials I"
+  provider: "Georgia Institute of Technology (Coursera, Wayne Whiteman)"
+  type: "course"
+  url: "https://www.coursera.org/learn/mechanics-1"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 20
+  summary: "First of Georgia Tech's four mechanics-of-materials courses: stress, strain, Hooke's law, axial loading and statically indeterminate bars, with worked examples."
+  quality: 4
+  note: "Free to enrol; certificate paid"
+  after: [coursera-gatech-intro-engineering-mechanics]
+  tags: [mechanics-of-materials]
+
+- id: "coursera-gatech-mechanics-of-materials-2"
+  title: "Mechanics of Materials II: Thin-Walled Pressure Vessels and Torsion"
+  short: "Mechanics of Materials II"
+  provider: "Georgia Institute of Technology (Coursera, Wayne Whiteman)"
+  type: "course"
+  url: "https://www.coursera.org/learn/mechanics2"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 15
+  summary: "Second Georgia Tech mechanics-of-materials course: thin-walled pressure vessels and torsion, taught through worked problems."
+  quality: 3
+  note: "Free to enrol; certificate paid"
+  after: [coursera-gatech-mechanics-of-materials-1]
+  tags: [mechanics-of-materials]
+
+- id: "coursera-gatech-mechanics-of-materials-3"
+  title: "Mechanics of Materials III: Beam Bending"
+  short: "Mechanics of Materials III"
+  provider: "Georgia Institute of Technology (Coursera, Wayne Whiteman)"
+  type: "course"
+  url: "https://www.coursera.org/learn/beam-bending"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 20
+  summary: "Third Georgia Tech mechanics-of-materials course, on beam bending: shear and moment in beams and the stresses that bending produces."
+  quality: 3
+  note: "Free to enrol; certificate paid"
+  after: [coursera-gatech-mechanics-of-materials-2]
+  tags: [mechanics-of-materials]
+
+- id: "coursera-gatech-mechanics-of-materials-4"
+  title: "Mechanics of Materials IV: Deflections, Buckling, Combined Loading & Failure Theories"
+  short: "Mechanics of Materials IV"
+  provider: "Georgia Institute of Technology (Coursera, Wayne Whiteman)"
+  type: "course"
+  url: "https://www.coursera.org/learn/materials-structures"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 15
+  summary: "Last Georgia Tech mechanics-of-materials course: beam deflections, column buckling, combined loading and failure theories."
+  quality: 3
+  note: "Free to enrol; certificate paid"
+  after: [coursera-gatech-mechanics-of-materials-3]
+  tags: [mechanics-of-materials]
+
+- id: "nptel-strength-of-materials-iitkgp"
+  title: "Strength Of Materials (NPTEL, IIT Kharagpur)"
+  short: "Strength of Materials (KGP)"
+  provider: "NPTEL (IIT Kharagpur, Sriman Kumar Bhattacharyya)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/105105108"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "Twelve-week, 40-lecture strength-of-materials course with weekly assignments: stress and strain, torsion, beam bending and deflection, combined stresses and columns."
+  quality: 4
+  tags: [mechanics-of-materials]
+
+- id: "nptel-solid-mechanics-iitd"
+  title: "Solid Mechanics (NPTEL, IIT Delhi)"
+  short: "Solid Mechanics (IIT Delhi)"
+  provider: "NPTEL (IIT Delhi, Ajeet Kumar)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/112102284"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 60
+  summary: "Tensor-based solid mechanics with weekly assignments: traction and stress tensors, invariants, strain and compatibility, isotropic elasticity and curvilinear coordinates."
+  quality: 4
+  tags: [solid-mechanics, elasticity]
+
+- id: "hibbeler-mechanics-of-materials"
+  title: "Mechanics of Materials (Hibbeler, 11th edition)"
+  short: "Hibbeler Mech. of Materials"
+  provider: "Pearson (Russell C. Hibbeler)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/mechanics-of-materials/P200000003409/9780137605385"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 180
+  summary: "The most assigned mechanics-of-materials textbook: stress and strain, axial load, torsion, bending, transverse shear, deflection, buckling and energy methods."
+  quality: 5
+  priority: 1
+  note: "Paid"
+  tags: [mechanics-of-materials]
+
+- id: "beer-johnston-mechanics-of-materials"
+  title: "Mechanics of Materials (Beer, Johnston, DeWolf, Mazurek)"
+  short: "Beer & Johnston Mech. Mat."
+  provider: "McGraw Hill (Ferdinand P. Beer, E. Russell Johnston, John T. DeWolf, David Mazurek)"
+  type: "book"
+  url: "https://www.mheducation.com/highered/product/mechanics-of-materials-beer.html"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 180
+  summary: "Beer and Johnston's mechanics-of-materials text, with sample problems in every section and extensive homework sets built around real engineering cases."
+  quality: 5
+  priority: 1
+  note: "Paid"
+  alternatives: [hibbeler-mechanics-of-materials]
+  tags: [mechanics-of-materials]
+
+- id: "gere-goodno-mechanics-of-materials"
+  title: "Mechanics of Materials, 9th Edition (Goodno and Gere)"
+  short: "Gere & Goodno Mech. Mat."
+  provider: "Cengage (Barry J. Goodno, James M. Gere)"
+  type: "book"
+  url: "https://www.cengage.com/c/mechanics-of-materials-9e-goodno-gere/9781337093347"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 180
+  summary: "Gere's long-running text on members in tension, compression, torsion and bending, more rigorous than most, with a four-step problem-solving approach."
+  quality: 4
+  note: "Paid"
+  alternatives: [hibbeler-mechanics-of-materials]
+  tags: [mechanics-of-materials]
+
+- id: "phet-hookes-law"
+  title: "Hooke's Law (PhET simulation)"
+  provider: "PhET Interactive Simulations (University of Colorado Boulder)"
+  type: "practice"
+  url: "https://phet.colorado.edu/en/simulations/hookes-law"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech, physics]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Simulation of springs in series and parallel showing applied force, displacement and stored energy, a first picture of stiffness before stress and strain."
+  quality: 3
+  tags: [mechanics-of-materials]
+
+- id: "nptel-advanced-strength-of-materials-iitb"
+  title: "Advanced Strength of Materials (NPTEL, IIT Bombay)"
+  short: "Adv. Strength of Materials"
+  provider: "NPTEL (IIT Bombay, S.K. Maiti)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/112101095"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "Forty video lectures by S.K. Maiti that take strength of materials past the first course, for students who have finished a standard mechanics-of-materials sequence."
+  quality: 3
+  tags: [mechanics-of-materials, solid-mechanics]
+
+# ---- Thermodynamics (6)
+- id: "intro-engineering-thermodynamics-yan"
+  title: "Introduction to Engineering Thermodynamics (Yan)"
+  short: "Engineering Thermo (Yan)"
+  provider: "LibreTexts (Yan)"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Introduction_to_Engineering_Thermodynamics_(Yan)"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 50
+  summary: "Open one-term engineering thermodynamics text: properties of pure substances, ideal and real gases, first law for closed systems and control volumes, entropy, with property tables."
+  quality: 4
+  tags: [thermodynamics]
+
+- id: "coursera-umich-intro-thermodynamics"
+  title: "Introduction to Thermodynamics: Transferring Energy from Here to There"
+  short: "Intro Thermo (Michigan)"
+  provider: "University of Michigan (Coursera, Margaret Wooldridge)"
+  type: "course"
+  url: "https://www.coursera.org/learn/thermodynamics-intro"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 30
+  summary: "Eight-module engineering thermodynamics course from Michigan: units, open and closed systems, properties, the first and second laws, applied to energy systems."
+  quality: 4
+  note: "Free to enrol; certificate paid"
+  tags: [thermodynamics]
+
+- id: "nptel-basic-thermodynamics-iitk"
+  title: "Basic Thermodynamics (NPTEL, IIT Kanpur)"
+  short: "Basic Thermodynamics (IITK)"
+  provider: "NPTEL (IIT Kanpur, Y.V.C. Rao, Gautam Biswas)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/112104113"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "Full first course in engineering thermodynamics: zeroth and first laws, pure-substance properties, flow processes, entropy and availability, cycles and gas-vapour mixtures."
+  quality: 4
+  tags: [thermodynamics]
+
+- id: "nptel-applied-thermodynamics-iitm"
+  title: "Applied Thermodynamics (NPTEL, IIT Madras)"
+  short: "Applied Thermo (IITM)"
+  provider: "NPTEL (IIT Madras, T. Sundararajan, U.S.P. Shet, J.M. Mallikarjuna)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/112106133"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 35
+  summary: "Second thermodynamics course on cycles: gas power cycles (Otto, Diesel, Brayton), vapour power cycles (Rankine) and refrigeration cycles."
+  quality: 3
+  after: [nptel-basic-thermodynamics-iitk]
+  tags: [thermodynamics, energy]
+
+- id: "mit-3-00-thermodynamics-of-materials-2002"
+  title: "MIT 3.00 Thermodynamics of Materials (Fall 2002)"
+  short: "MIT 3.00 Thermo of Materials"
+  provider: "MIT OpenCourseWare (W. Craig Carter)"
+  type: "problems"
+  url: "https://ocw.mit.edu/courses/3-00-thermodynamics-of-materials-fall-2002/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech, chem]
+  level: "intermediate"
+  cost: "free"
+  estHours: 80
+  summary: "Carter's lecture notes with a full set of problem sets and solutions on the laws of thermodynamics applied to phase equilibrium, reactions and materials properties."
+  quality: 4
+  tags: [thermodynamics, materials]
+
+- id: "cengel-boles-thermodynamics"
+  title: "Thermodynamics: An Engineering Approach (Cengel, Boles, Kanoglu, 10th edition)"
+  short: "Cengel Thermodynamics"
+  provider: "McGraw Hill (Yunus A. Cengel, Michael A. Boles, Mehmet Kanoglu)"
+  type: "book"
+  url: "https://www.mheducation.com/highered/product/thermodynamics-an-engineering-approach-cengel.html"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intro"
+  cost: "paid"
+  estHours: 200
+  summary: "The standard undergraduate engineering thermodynamics text: properties, first and second laws, entropy, exergy, power and refrigeration cycles."
+  quality: 5
+  priority: 1
+  note: "Paid"
+  tags: [thermodynamics]
+
+# ---- Fluid mechanics (8)
+- id: "applied-fluid-mechanics-lab-manual"
+  title: "Applied Fluid Mechanics Lab Manual (Ahmari and Kabir)"
+  short: "Fluid Mechanics Lab Manual"
+  provider: "LibreTexts (Ahmari and Kabir)"
+  type: "practice"
+  url: "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Applied_Fluid_Mechanics_Lab_Manual_(Ahmari_and_Kabir)"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "Ten undergraduate fluid-mechanics experiments, each with theory, practical applications, objectives and lab procedure, plus videos of how students run them."
+  quality: 3
+  tags: [fluid-mechanics, lab]
+
+- id: "mit-1-060-engineering-mechanics-ii-2006"
+  title: "MIT 1.060 Engineering Mechanics II (Spring 2006)"
+  short: "MIT 1.060 Fluid Mechanics"
+  provider: "MIT OpenCourseWare (Ole Madsen, David Gonzalez-Rodriguez)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/1-060-engineering-mechanics-ii-spring-2006/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 80
+  summary: "Introductory fluid mechanics with lecture notes, exams and exam solutions, covering the physical properties and governing laws of fluids for civil and environmental engineers."
+  quality: 3
+  tags: [fluid-mechanics]
+
+- id: "nptel-intro-fluid-mechanics-chakraborty"
+  title: "Introduction to Fluid Mechanics (NPTEL, IIT Kharagpur)"
+  short: "Intro Fluid Mech. (IITKGP)"
+  provider: "NPTEL (IIT Kharagpur, Suman Chakraborty)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/112105269"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "Twelve-week, 60-lecture first course in fluid mechanics by Suman Chakraborty, with weekly assignments and live sessions."
+  quality: 4
+  tags: [fluid-mechanics]
+
+- id: "phet-under-pressure"
+  title: "Under Pressure (PhET simulation)"
+  provider: "PhET Interactive Simulations (University of Colorado Boulder)"
+  type: "practice"
+  url: "https://phet.colorado.edu/en/simulations/under-pressure"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech, physics]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Hydrostatics simulation: measure pressure with depth in tanks of different shapes, fluids and gravity, showing that pressure depends on depth and density alone."
+  quality: 3
+  tags: [fluid-mechanics]
+
+- id: "mit-2-26-compressible-fluid-dynamics-2004"
+  title: "MIT 2.26 Compressible Fluid Dynamics (Spring 2004)"
+  short: "MIT 2.26 Compressible Flow"
+  provider: "MIT OpenCourseWare (Anette Hosoi)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/2-26-compressible-fluid-dynamics-spring-2004/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 60
+  summary: "MIT's compressible-flow course with lecture notes, problem sets and worked examples, for students who have taken thermodynamics, fluids and heat transfer."
+  quality: 3
+  tags: [fluid-mechanics, compressible-flow]
+
+- id: "mit-2-27-turbulent-flow-and-transport-2002"
+  title: "MIT 2.27 Turbulent Flow and Transport (Spring 2002)"
+  short: "MIT 2.27 Turbulent Flow"
+  provider: "MIT OpenCourseWare (Ain Sonin)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/2-27-turbulent-flow-and-transport-spring-2002/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 80
+  summary: "Graduate lecture notes and problem sets on turbulent flows with an engineering emphasis: governing equations for momentum, energy and species transfer in turbulence."
+  quality: 3
+  tags: [fluid-mechanics, turbulence]
+
+- id: "cengel-cimbala-fluid-mechanics"
+  title: "Fluid Mechanics: Fundamentals and Applications (Cengel and Cimbala)"
+  short: "Cengel & Cimbala Fluids"
+  provider: "McGraw Hill (Yunus A. Cengel, John M. Cimbala)"
+  type: "book"
+  url: "https://www.mheducation.com/highered/product/fluid-mechanics-fundamentals-and-applications-cengel.html"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 200
+  summary: "Widely assigned undergraduate fluids text: fluid statics, Bernoulli, control-volume and dimensional analysis, internal and external flow, compressible flow and an introductory CFD chapter."
+  quality: 5
+  priority: 1
+  note: "Paid"
+  tags: [fluid-mechanics]
+
+- id: "white-fluid-mechanics"
+  title: "Fluid Mechanics, 9th Edition (White and Xue)"
+  short: "White Fluid Mechanics"
+  provider: "McGraw Hill (Frank M. White, Henry Xue)"
+  type: "book"
+  url: "https://www.mheducation.com/highered/product/fluid-mechanics-white.html"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 200
+  summary: "White's fluid mechanics, a more mathematical alternative to Cengel: control-volume and differential relations, duct and external flow, potential, compressible and open-channel flow."
+  quality: 5
+  priority: 1
+  note: "Paid"
+  alternatives: [cengel-cimbala-fluid-mechanics]
+  tags: [fluid-mechanics]
+
+# ---- Heat transfer (4)
+- id: "nptel-heat-and-mass-transfer-iisc"
+  title: "Heat and Mass Transfer (NPTEL, IISc Bangalore)"
+  short: "Heat & Mass Transfer (IISc)"
+  provider: "NPTEL (IISc Bangalore, Pradip Dutta)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/112108149"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Full undergraduate heat transfer: 1D and multi-dimensional conduction, fins, transient conduction, convection, heat exchangers, boiling and condensation, radiation, mass transfer."
+  quality: 4
+  tags: [heat-transfer]
+
+- id: "mit-2-58j-radiative-transfer-2006"
+  title: "MIT 2.58J Radiative Transfer (Spring 2006)"
+  short: "MIT 2.58J Radiative Transfer"
+  provider: "MIT OpenCourseWare (Gang Chen)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/2-58j-radiative-transfer-spring-2006/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 100
+  summary: "Gang Chen's graduate course on thermal radiation, with lecture notes, problem sets and exams with solutions: radiative properties, wave theory and transfer in media."
+  quality: 4
+  tags: [heat-transfer]
+
+- id: "cengel-ghajar-heat-and-mass-transfer"
+  title: "Heat and Mass Transfer: Fundamentals and Applications (Cengel and Ghajar)"
+  short: "Cengel Heat & Mass Transfer"
+  provider: "McGraw Hill (Yunus A. Cengel, Afshin J. Ghajar)"
+  type: "book"
+  url: "https://www.mheducation.com/highered/product/heat-and-mass-transfer-fundamentals-and-applications-cengel.html"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 200
+  summary: "Undergraduate heat transfer in Cengel's practical style: conduction, transient conduction, numerical methods, forced and natural convection, radiation, heat exchangers."
+  quality: 4
+  note: "Paid"
+  tags: [heat-transfer]
+
+- id: "nptel-cfd-chakraborty"
+  title: "Computational Fluid Dynamics (NPTEL, IIT Kharagpur)"
+  short: "CFD (IIT Kharagpur)"
+  provider: "NPTEL (IIT Kharagpur, Suman Chakraborty)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/112105045"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 45
+  summary: "43 video lectures by Suman Chakraborty introducing the numerical solution of heat-transfer and fluid-flow equations, for students who have finished fluids and heat transfer."
+  quality: 4
+  tags: [cfd, heat-transfer]
+
+# ---- Machine design and vibrations (10)
+- id: "mit-2-000-how-and-why-machines-work-2002"
+  title: "MIT 2.000 How and Why Machines Work (Spring 2002)"
+  short: "MIT 2.000 How Machines Work"
+  provider: "MIT OpenCourseWare (Joseph Smith, Martin Culpepper)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/2-000-how-and-why-machines-work-spring-2002/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 50
+  summary: "Undergraduate course on how machines are conceived and drawn: taking devices apart, sketching and 3D CAD of what students observe, with lecture notes and written assignments."
+  quality: 3
+  tags: [machine-design, cad]
+
+- id: "nptel-design-of-machine-elements-1-iitkgp"
+  title: "Design of Machine Elements I (NPTEL, IIT Kharagpur)"
+  short: "Design of Machine Elements I"
+  provider: "NPTEL (IIT Kharagpur, G. Chakraborty, S.K. Roychowdhury, B. Maiti)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/112105124"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Forty lessons on design philosophy, failure theories and the first machine elements: fasteners, keys, couplings, welded and riveted joints, springs, shafts and pressure vessels."
+  quality: 4
+  tags: [machine-design]
+
+- id: "nptel-machine-design-2-iitm"
+  title: "Machine Design II (NPTEL, IIT Madras)"
+  short: "Machine Design II (IITM)"
+  provider: "NPTEL (IIT Madras, K. Gopinath, M.M. Mayuram)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/112106137"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Second machine-design course in five units: fatigue in design, gears, brakes, springs and journal bearings."
+  quality: 3
+  after: [nptel-design-of-machine-elements-1-iitkgp]
+  tags: [machine-design]
+
+- id: "nptel-gear-design-maiti"
+  title: "Gear And Gear Unit Design: Theory And Practice (NPTEL, IIT Kharagpur)"
+  short: "Gear and Gear Unit Design"
+  provider: "NPTEL (IIT Kharagpur, Rathindranath Maiti)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/112105234"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "Eight-week course with weekly assignments that goes past the machine-elements chapter on gears into detailed gear and gearbox design practice."
+  quality: 3
+  tags: [machine-design, gears]
+
+- id: "shigley-mechanical-engineering-design"
+  title: "Shigley's Mechanical Engineering Design (Nisbett and Budynas)"
+  short: "Shigley's ME Design"
+  provider: "McGraw Hill (Keith J. Nisbett, Richard G. Budynas)"
+  type: "book"
+  url: "https://www.mheducation.com/highered/product/shigleys-mechanical-engineering-design-nisbett.html"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 220
+  summary: "The canonical machine-design text: static and fatigue failure, then shafts, screws, welds, springs, bearings, gears, clutches and belts, with design-oriented problems."
+  quality: 5
+  priority: 1
+  note: "Paid"
+  tags: [machine-design]
+
+- id: "norton-machine-design-integrated-approach"
+  title: "Machine Design: An Integrated Approach, 6th edition (Norton)"
+  short: "Norton Machine Design"
+  provider: "Pearson (Robert L. Norton)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/machine-design-an-integrated-approach/P200000003435/9780137516872"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 200
+  summary: "Machine-design text that stresses the common analysis behind different elements and computer-aided engineering, covering failure theory, fatigue and machine elements."
+  quality: 4
+  note: "Paid"
+  alternatives: [shigley-mechanical-engineering-design]
+  tags: [machine-design]
+
+- id: "norton-design-of-machinery"
+  title: "Design of Machinery, 6th Edition (Norton)"
+  short: "Norton Design of Machinery"
+  provider: "McGraw Hill (Robert L. Norton)"
+  type: "book"
+  url: "https://www.mheducation.com/highered/product/design-of-machinery-norton.html"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech, robotics]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 180
+  summary: "Standard text on the kinematics and dynamics of mechanisms: linkage synthesis and analysis, cams, gear trains and balancing."
+  quality: 4
+  note: "Paid"
+  tags: [mechanisms, machine-design]
+
+- id: "nptel-mechanical-vibrations-iitg"
+  title: "Mechanical Vibrations (NPTEL, IIT Guwahati)"
+  short: "Mechanical Vibrations (IITG)"
+  provider: "NPTEL (IIT Guwahati, Rajiv Tiwari, S.K. Dwivedy)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/112103111"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Vibrations from single-DOF free, damped and forced response through two- and multi-DOF systems, torsional and continuous systems, FE methods and machine signature analysis."
+  quality: 4
+  tags: [vibrations]
+
+- id: "nptel-intro-mechanical-vibration-iitr"
+  title: "Introduction To Mechanical Vibration (NPTEL, IIT Roorkee)"
+  short: "Intro Mechanical Vibration"
+  provider: "NPTEL (IIT Roorkee, Anil Kumar)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/112107212"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Eight-week vibration course with weekly assignments: free and forced single-DOF response, measuring instruments, two- and multi-DOF systems, absorbers and shaft critical speeds."
+  quality: 3
+  alternatives: [nptel-mechanical-vibrations-iitg]
+  tags: [vibrations]
+
+- id: "rao-mechanical-vibrations"
+  title: "Mechanical Vibrations, 6th edition (Rao)"
+  short: "Rao Mechanical Vibrations"
+  provider: "Pearson (Singiresu S. Rao)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/mechanical-vibrations/P200000003425/9780137515288"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 200
+  summary: "The standard vibrations textbook: single and multi-DOF systems, continuous systems, numerical and finite-element methods, up to nonlinear and random vibration."
+  quality: 5
+  priority: 1
+  note: "Paid"
+  tags: [vibrations]
+
+# ---- Manufacturing and CAD (4)
+- id: "mit-2-670-mechanical-engineering-tools-2004"
+  title: "MIT 2.670 Mechanical Engineering Tools (January IAP 2004)"
+  short: "MIT 2.670 ME Tools"
+  provider: "MIT OpenCourseWare (David Wallace, Douglas Hart)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/2-670-mechanical-engineering-tools-january-iap-2004/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 25
+  summary: "MIT's January course on machine-shop and computer tools: bandsaw, mill and lathe practice plus MATLAB and CAD exercises, with an image gallery of student work."
+  quality: 3
+  tags: [manufacturing, cad]
+
+- id: "nptel-fundamentals-manufacturing-processes-iitr"
+  title: "Fundamentals Of Manufacturing Processes (NPTEL, IIT Roorkee)"
+  short: "Manufacturing Proc. (IITR)"
+  provider: "NPTEL (IIT Roorkee, Dheerendra Kumar Dwivedi)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/112107219"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "Twelve-week, 60-lecture survey with weekly assignments: process selection, casting, rolling and sheet-metal work, machining and grinding, welding and heat treatment."
+  quality: 4
+  tags: [manufacturing]
+
+- id: "kalpakjian-manufacturing-engineering-technology"
+  title: "Manufacturing Engineering and Technology, 9th edition (Kalpakjian and Schmid)"
+  short: "Kalpakjian Manufacturing"
+  provider: "Pearson (Serope Kalpakjian, Steven R. Schmid)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/manufacturing-engineering-and-technology/P200000011629/9780138308476"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 200
+  summary: "The reference survey of manufacturing processes: casting, forming, machining, joining, polymer and composite processing, additive manufacturing and manufacturing systems."
+  quality: 5
+  priority: 1
+  note: "Paid"
+  tags: [manufacturing]
+
+- id: "mit-2-017j-electromechanical-robotic-systems-2009"
+  title: "MIT 2.017J Design of Electromechanical Robotic Systems (Fall 2009)"
+  short: "MIT 2.017J Robotic Systems"
+  provider: "MIT OpenCourseWare (Franz Hover, Harrison Chin)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/2-017j-design-of-electromechanical-robotic-systems-fall-2009/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech, robotics]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "Project course on designing, building and testing field robots, with problem sets, example projects and an open text on electronics, instrumentation and machine elements."
+  quality: 3
+  tags: [machine-design, mechatronics]
+
+# ---- Materials science for engineers (6)
+- id: "coursera-gatech-material-behavior"
+  title: "Material Behavior"
+  provider: "Georgia Institute of Technology (Coursera, Thomas H. Sanders Jr.)"
+  type: "course"
+  url: "https://www.coursera.org/learn/material-behavior"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 25
+  summary: "Introductory materials science for engineers: why metals are ductile and ceramics brittle, why some conduct and others insulate, and how a little carbon makes iron much stronger."
+  quality: 3
+  note: "Free to enrol; certificate paid"
+  tags: [materials]
+
+- id: "coursera-sjtu-fundamentals-materials-science"
+  title: "Fundamentals of Materials Science"
+  provider: "Shanghai Jiao Tong University (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/fundamentals-of-materials-science"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech, chem]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 40
+  summary: "Sixteen-module university course starting from atomic bonding, crystal lattices and metal crystal structures, taught in English by SJTU faculty."
+  quality: 3
+  note: "Free to enrol; certificate paid"
+  tags: [materials]
+
+- id: "nptel-materials-science-kailas"
+  title: "Materials Science (NPTEL, IISc Bangalore)"
+  short: "Materials Science (IISc)"
+  provider: "NPTEL (IISc Bangalore, Satish V. Kailas)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/112108150"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "Materials science for mechanical engineers in Callister's order: bonding and crystals, defects, mechanical properties, diffusion, strengthening, phase diagrams, failure, corrosion."
+  quality: 3
+  tags: [materials]
+
+- id: "nptel-basics-of-materials-engineering-iitm"
+  title: "Basics Of Materials Engineering (NPTEL, IIT Madras)"
+  short: "Materials Engineering (IITM)"
+  provider: "NPTEL (IIT Madras, Ratna Kumar Annabattula)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/112106293"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "Twelve-week course with weekly assignments on crystal structure and defects, mechanical properties, fracture mechanics, fatigue, phase diagrams and heat treatment of steels."
+  quality: 4
+  tags: [materials, fatigue]
+
+- id: "mit-3-22-mechanical-behavior-of-materials-2008"
+  title: "MIT 3.22 Mechanical Behavior of Materials (Spring 2008)"
+  short: "MIT 3.22 Mech. Behavior"
+  provider: "MIT OpenCourseWare (Krystyn Van Vliet)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/3-22-mechanical-behavior-of-materials-spring-2008/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "Graduate course on elastic and plastic deformation, creep, fracture and fatigue from continuum to atomistic scale, with problem sets and exams with solutions."
+  quality: 4
+  tags: [materials, fracture, fatigue]
+
+- id: "askeland-science-engineering-materials"
+  title: "The Science and Engineering of Materials, 7th Edition (Askeland and Wright)"
+  short: "Askeland Materials"
+  provider: "Cengage (Donald R. Askeland, Wendelin J. Wright)"
+  type: "book"
+  url: "https://www.cengage.com/c/the-science-and-engineering-of-materials-7e-askeland-wright/9781305076761"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intro"
+  cost: "paid"
+  estHours: 180
+  summary: "Introductory materials science textbook that explains properties from structure at each length scale, a common alternative to Callister in engineering programs."
+  quality: 4
+  note: "Paid"
+  tags: [materials]
+
+# ---- FEA and numerical methods (3)
+- id: "math-numerics-programming-mechanical-engineers"
+  title: "Math, Numerics, and Programming (for Mechanical Engineers)"
+  short: "Math, Numerics & Programming"
+  provider: "LibreTexts (MIT mechanical engineering)"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Math_Numerics_and_Programming_(for_Mechanical_Engineers)"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech, math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 100
+  summary: "Open textbook for mechanical engineers: interpolation, differentiation and integration, statistics, regression, linear and nonlinear solvers and ODEs, taught with MATLAB."
+  quality: 4
+  tags: [numerical-methods]
+
+- id: "nptel-basics-of-fea-tiwari"
+  title: "Basics of Finite Element Analysis - I (NPTEL, IIT Kanpur)"
+  short: "Basics of FEA I (IIT Kanpur)"
+  provider: "NPTEL (IIT Kanpur, Nachiketa Tiwari)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/112104193"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 50
+  summary: "Eight-week FEA introduction with weekly assignments: weak forms, 1D boundary-value problems, heat-transfer and bar elements, beams, convergence, transient and eigenvalue problems."
+  quality: 4
+  tags: [fea]
+
+- id: "versteeg-malalasekera-intro-cfd"
+  title: "An Introduction to Computational Fluid Dynamics: The Finite Volume Method, 2nd edition (Versteeg and Malalasekera)"
+  short: "Versteeg & Malalasekera CFD"
+  provider: "Pearson (H. Versteeg, W. Malalasekera)"
+  type: "book"
+  url: "https://www.pearson.com/en-gb/subject-catalog/p/introduction-to-computational-fluid-dynamics-an-the-finite-volume-method/P200000005670/9780131274983"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech, simulation]
+  level: "advanced"
+  cost: "paid"
+  estHours: 150
+  summary: "The standard first CFD text: finite-volume discretisation of diffusion and convection-diffusion, pressure-velocity coupling (SIMPLE), turbulence modelling and boundary conditions."
+  quality: 5
+  priority: 1
+  note: "Paid"
+  tags: [cfd]
+
+# ---- FE exam (3)
+- id: "ncees-fe-exam"
+  title: "FE Exam (NCEES)"
+  provider: "NCEES"
+  type: "cert"
+  url: "https://ncees.org/exams/fe-exam/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech, engineering]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 150
+  summary: "The Fundamentals of Engineering exam, the first step to a US PE licence: 110 computer-based questions in six hours, with a free electronic reference handbook."
+  quality: 4
+  note: "Paid"
+  tags: [fe-exam]
+
+- id: "ncees-fe-mechanical-specifications"
+  title: "Fundamentals of Engineering (FE) Mechanical CBT Exam Specifications"
+  short: "FE Mechanical specifications"
+  provider: "NCEES"
+  type: "article"
+  url: "https://ncees.org/wp-content/uploads/2022/09/FE-Mechanical-CBT-specs.pdf"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Four-page official list of FE Mechanical topics with question counts per area, from mathematics and statics to thermo-fluids and machine design: a checklist for the whole curriculum."
+  quality: 4
+  reference: true
+  tags: [fe-exam]
+
+- id: "coursera-gatech-fe-exam-review"
+  title: "Fundamentals of Engineering Exam Review"
+  short: "FE Exam Review (GT)"
+  provider: "Georgia Institute of Technology (Coursera, Philip Roberts)"
+  type: "problems"
+  url: "https://www.coursera.org/learn/fe-exam"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [mech, engineering]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 30
+  summary: "Georgia Tech review of FE exam topics for civil and mechanical engineers, one module per topic with concept review and worked practice problems."
+  quality: 3
+  note: "Free to enrol; certificate paid"
+  after: [ncees-fe-mechanical-specifications]
+  tags: [fe-exam]

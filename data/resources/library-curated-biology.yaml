@@ -1,0 +1,1120 @@
+# The Atlas Library's curated biology shelf: open textbooks, university lecture courses, problem sets, olympiad
+# papers, virtual labs and the paid canon, from the first course to graduate level (general biology, cell and
+# molecular biology, genetics, biochemistry, evolution, ecology, physiology, microbiology, neuroscience, immunology,
+# developmental biology, bioinformatics). Added by the library curator on 2026-12-11; every link opened with curl
+# that day and its title matched.
+
+# ---- General and introductory biology (10)
+
+- id: "openstax-biology-2e"
+  title: "Biology 2e"
+  provider: "OpenStax (Rice University)"
+  type: "book"
+  url: "https://openstax.org/books/biology-2e/pages/preface"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 150
+  summary: "Free two-semester majors textbook from chemistry of life and cells through genetics, evolution, plant and animal physiology and ecology, with review and critical-thinking questions per chapter."
+  quality: 5
+  priority: 1
+  tags: [general-biology]
+
+- id: "openstax-concepts-of-biology"
+  title: "Concepts of Biology"
+  provider: "OpenStax (Rice University)"
+  type: "book"
+  url: "https://openstax.org/books/concepts-biology/pages/preface"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 70
+  summary: "Free one-semester non-majors textbook covering cells, genetics, evolution, diversity, animal structure and ecology at a gentler pace than Biology 2e."
+  quality: 4
+  tags: [general-biology]
+  alternatives: [openstax-biology-2e]
+
+- id: "biofundamentals-2e-klymkowsky-cooper"
+  title: "Biofundamentals 2e (Klymkowsky and Cooper)"
+  short: "Biofundamentals 2e"
+  provider: "LibreTexts (University of Colorado Boulder authors)"
+  type: "book"
+  url: "https://bio.libretexts.org/Bookshelves/Cell_and_Molecular_Biology/Biofundamentals_2e_(Klymkowsky_and_Cooper)"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "An open introductory molecular biology text by two Colorado biologists that builds from evolution, thermodynamics and molecular interactions to cells and gene regulation."
+  quality: 4
+  tags: [general-biology, molecular-biology]
+
+- id: "mit-ocw-7-01sc-fundamentals-of-biology"
+  title: "Fundamentals of Biology"
+  short: "MIT 7.01SC Biology"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 120
+  summary: "MIT's self-study (OCW Scholar) intro biology: biochemistry, molecular biology, genetics and recombinant DNA, with lecture videos, problem sets with solutions and exams."
+  quality: 5
+  priority: 1
+  tags: [general-biology]
+
+- id: "mit-ocw-7-012-introduction-to-biology"
+  title: "Introduction to Biology"
+  short: "MIT 7.012 Biology"
+  provider: "MIT OpenCourseWare"
+  type: "lectures"
+  url: "https://ocw.mit.edu/courses/7-012-introduction-to-biology-fall-2004/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 90
+  summary: "Eric Lander and Robert Weinberg's 2004 lectures on biochemistry, genetics, molecular and cell biology, with problem sets and exams with solutions."
+  quality: 5
+  priority: 1
+  tags: [general-biology]
+  alternatives: [mit-ocw-7-01sc-fundamentals-of-biology]
+
+- id: "pearson-campbell-biology-12e"
+  title: "Campbell Biology, 12th edition"
+  short: "Campbell Biology"
+  provider: "Pearson (Urry, Cain, Wasserman, Minorsky, Orr)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/campbell-biology/P200000007019/9780135988046"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 200
+  summary: "The standard majors introductory biology text, from chemistry of life through genetics, evolution, plant and animal form and function, and ecology."
+  quality: 5
+  priority: 1
+  tags: [general-biology]
+  alternatives: [openstax-biology-2e]
+
+- id: "ibo-examination-papers-archive"
+  title: "IBO examination papers archive"
+  short: "IBO Past Papers"
+  provider: "International Biology Olympiad"
+  type: "problems"
+  url: "https://www.ibo-info.org/en/info/papers.html"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "Official theory and practical papers from the International Biology Olympiad since 1990, as PDFs with answer keys for many years; hard data-reading problems across all of biology."
+  quality: 5
+  priority: 1
+  tags: [olympiad, problem-book]
+
+- id: "hhmi-biointeractive"
+  title: "HHMI BioInteractive"
+  provider: "Howard Hughes Medical Institute"
+  type: "practice"
+  url: "https://www.biointeractive.org/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  reference: true
+  summary: "HHMI's free library of short films, interactive Click and Learn modules, data activities and virtual labs on real research, from evolution to cell biology."
+  quality: 4
+  tags: [general-biology, simulation]
+
+- id: "learn-genetics-utah"
+  title: "Learn.Genetics"
+  provider: "Genetic Science Learning Center, University of Utah"
+  type: "tutorial"
+  url: "https://learn.genetics.utah.edu/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "University of Utah's illustrated modules on heredity, cells, molecules, evolution and neuroscience, with animations and interactive explainers."
+  quality: 4
+  tags: [genetics, general-biology]
+
+- id: "mit-ocw-7-002-experimental-molecular-biology"
+  title: "Fundamentals of Experimental Molecular Biology"
+  short: "MIT 7.002 Lab"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/7-002-fundamentals-of-experimental-molecular-biology-spring-2025/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "MIT's 2025 lab course built around the E. coli ATPase ClpX: site-directed mutagenesis, protein purification and assays, with lab materials and instructor insights."
+  quality: 3
+  tags: [lab-skills, molecular-biology]
+
+# ---- Cell and molecular biology (8)
+
+- id: "basic-cell-molecular-biology-bergtrom"
+  title: "Basic Cell and Molecular Biology (Bergtrom)"
+  short: "Basic Cell & Mol Bio"
+  provider: "LibreTexts (Gerald Bergtrom, University of Wisconsin-Milwaukee)"
+  type: "book"
+  url: "https://bio.libretexts.org/Bookshelves/Cell_and_Molecular_Biology/Basic_Cell_and_Molecular_Biology_(Bergtrom)"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 70
+  summary: "Open text for a first cell and molecular biology course: bioenergetics, DNA replication, transcription, translation, gene regulation, membranes and the cytoskeleton."
+  quality: 4
+  tags: [cell-biology, molecular-biology]
+
+- id: "nptel-cell-biology-iisc"
+  title: "Cell Biology: Cellular organization, division and processes"
+  short: "NPTEL Cell Biology (IISc)"
+  provider: "NPTEL (IISc Bangalore, Prof. Shikha Laloraya)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/102108086"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "An 8-week, 33-lecture IISc course on cell organization, DNA transactions, nuclear organization, mitosis, meiosis and cell death."
+  quality: 4
+  tags: [cell-biology]
+
+- id: "nptel-cell-signaling"
+  title: "Cell Signaling"
+  provider: "NPTEL (IIT Madras, Prof. Ram Kumar Mishra)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/102106752"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "An 8-week postgraduate elective on how cells sense and respond to signals: receptors, second messengers, kinase cascades and their roles in growth and disease."
+  quality: 3
+  tags: [cell-biology, signaling]
+
+- id: "ibiology-cell-biology-flipped-course"
+  title: "Cell Biology Flipped Course"
+  provider: "iBiology"
+  type: "lectures"
+  url: "https://www.ibiology.org/online-biology-courses/cell-biology-flipped-course/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "A 9-week course built from iBiology research talks by leading cell biologists, with assessment materials for each session."
+  quality: 4
+  tags: [cell-biology]
+
+- id: "ibiology-microscopy-series"
+  title: "Microscopy Series"
+  short: "iBiology Microscopy"
+  provider: "iBiology"
+  type: "lectures"
+  url: "https://www.ibiology.org/online-biology-courses/microscopy-series/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 30
+  summary: "Free video course on light microscopy that starts from the basics of optics, proceeds through transmitted light and fluorescence, and covers many imaging methods."
+  quality: 4
+  tags: [cell-biology, lab-skills]
+
+- id: "norton-molecular-biology-of-the-cell-7e"
+  title: "Molecular Biology of the Cell, Seventh Edition"
+  short: "Alberts MBoC 7e"
+  provider: "W. W. Norton (Alberts, Heald, Johnson, Morgan, Raff, Roberts, Walter)"
+  type: "book"
+  url: "https://wwnorton.com/books/9780393884821"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 250
+  summary: "The reference text of cell biology: genomes, gene expression, membranes, transport, signaling, cytoskeleton, cell cycle and multicellular systems, in depth."
+  quality: 5
+  priority: 1
+  tags: [cell-biology, molecular-biology]
+  after: [basic-cell-molecular-biology-bergtrom]
+
+- id: "norton-essential-cell-biology"
+  title: "Essential Cell Biology, Sixth Edition"
+  short: "Essential Cell Biology"
+  provider: "W. W. Norton (Alberts, Hopkin, Johnson, Morgan, Roberts, Walter)"
+  type: "book"
+  url: "https://wwnorton.com/books/9781324033356"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 120
+  summary: "The shorter Alberts text for a first cell biology course, covering the same ground as Molecular Biology of the Cell at an introductory depth."
+  quality: 5
+  priority: 1
+  tags: [cell-biology]
+
+- id: "macmillan-lodish-molecular-cell-biology-9e"
+  title: "Molecular Cell Biology, 9th Edition"
+  short: "Lodish MCB 9e"
+  provider: "Macmillan Learning (Lodish et al.)"
+  type: "book"
+  url: "https://www.macmillanlearning.com/college/us/product/Molecular-Cell-Biology/p/1319208525"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 220
+  summary: "Lodish's experiment-driven molecular cell biology text, strong on the methods and data behind each mechanism, with a new chapter on cellular responses to the environment."
+  quality: 5
+  priority: 1
+  tags: [cell-biology, molecular-biology]
+  alternatives: [norton-molecular-biology-of-the-cell-7e]
+
+# ---- Genetics and genomics (7)
+
+- id: "mit-ocw-7-03-genetics"
+  title: "Genetics"
+  short: "MIT 7.03 Genetics"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/7-03-genetics-fall-2004/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 80
+  summary: "MIT's core genetics course (Fink, Kaiser, Samson): genes, chromosomes and genomes, mutation, recombination and genetic analysis, with lecture notes, problem sets and exams with solutions."
+  quality: 5
+  priority: 1
+  tags: [genetics, problem-book]
+
+- id: "online-open-genetics-nickle"
+  title: "Online Open Genetics (Nickle and Barrette-Ng)"
+  short: "Online Open Genetics"
+  provider: "LibreTexts (Todd Nickle, Isabelle Barrette-Ng)"
+  type: "book"
+  url: "https://bio.libretexts.org/Bookshelves/Genetics/Online_Open_Genetics_(Nickle_and_Barrette-Ng)"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 50
+  summary: "Open textbook for a first university genetics course: Mendelian inheritance, linkage, pedigrees, mutation, gene expression and quantitative traits, with end-of-chapter problems."
+  quality: 4
+  tags: [genetics]
+
+- id: "nptel-human-molecular-genetics"
+  title: "Human Molecular Genetics"
+  provider: "NPTEL (IIT Kanpur, Prof. S. Ganesh)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/102104052"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "A 4-week, 15-lecture introductory course on the role of the human genome in health and disease, aimed at students heading to biomedical research or clinical genetics."
+  quality: 3
+  tags: [genetics, human-genetics]
+
+- id: "mit-ocw-7-27-principles-of-human-disease"
+  title: "Principles of Human Disease"
+  short: "MIT 7.27 Human Disease"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/7-27-principles-of-human-disease-spring-2006/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 60
+  summary: "Molecular and cellular basis of genetic disease and cancer: simple and complex traits, positional cloning, genetic diagnosis, oncogenes and tumour suppressors, with readings and problem sets."
+  quality: 4
+  tags: [genetics, human-genetics]
+
+- id: "learn-genetics-virtual-labs"
+  title: "Virtual Labs"
+  short: "Learn.Genetics Labs"
+  provider: "Genetic Science Learning Center, University of Utah"
+  type: "practice"
+  url: "https://learn.genetics.utah.edu/content/labs/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "Browser simulations of core lab techniques: DNA extraction, gel electrophoresis, PCR, microarrays and more, each walking through the bench steps."
+  quality: 4
+  tags: [genetics, lab-skills, simulation]
+
+- id: "phet-gene-expression-essentials"
+  title: "Gene Expression Essentials"
+  provider: "PhET Interactive Simulations, University of Colorado Boulder"
+  type: "practice"
+  url: "https://phet.colorado.edu/en/simulations/gene-expression-essentials"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "HTML5 simulation in which you build proteins by assembling transcription factors, RNA polymerase and ribosomes, then explore how expression levels are regulated."
+  quality: 3
+  tags: [molecular-biology, simulation]
+
+- id: "macmillan-griffiths-introduction-genetic-analysis-12e"
+  title: "Introduction to Genetic Analysis, Digital Update, Twelfth Edition"
+  short: "Griffiths Genetics 12e"
+  provider: "Macmillan Learning (Griffiths, Doebley, Peichel, Wassarman)"
+  type: "book"
+  url: "https://www.macmillanlearning.com/college/us/product/Introduction-to-Genetic-Analysis-Digital-Update/p/1319525199"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 150
+  summary: "The classic problem-driven genetics text, from Mendel and linkage through molecular and population genetics, with large sets of worked and end-of-chapter problems."
+  quality: 5
+  priority: 1
+  tags: [genetics]
+  after: [online-open-genetics-nickle]
+
+# ---- Biochemistry and structural biology (9)
+
+- id: "mit-ocw-7-05-general-biochemistry"
+  title: "General Biochemistry"
+  short: "MIT 7.05 Biochemistry"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/7-05-general-biochemistry-spring-2020/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio, chem]
+  level: "intermediate"
+  cost: "free"
+  estHours: 90
+  summary: "Matthew Vander Heiden and Michael Yaffe's 2020 biochemistry course on protein structure, enzymes and metabolism, with lecture videos, problem sets and exams with solutions."
+  quality: 5
+  priority: 1
+  tags: [biochemistry]
+
+- id: "fundamentals-of-biochemistry-jakubowski-flatt"
+  title: "Fundamentals of Biochemistry (Jakubowski and Flatt)"
+  short: "Fundamentals of Biochem"
+  provider: "LibreTexts (Henry Jakubowski, Patricia Flatt)"
+  type: "book"
+  url: "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio, chem]
+  level: "intermediate"
+  cost: "free"
+  estHours: 120
+  summary: "A full open biochemistry textbook: protein structure and function, enzyme kinetics, lipids and membranes, metabolism and signaling, with interactive molecular models."
+  quality: 4
+  tags: [biochemistry]
+
+- id: "biochemistry-free-for-all-ahern"
+  title: "Biochemistry Free For All (Ahern, Rajagopal, and Tan)"
+  short: "Biochemistry Free For All"
+  provider: "LibreTexts (Kevin Ahern, Indira Rajagopal, Taralyn Tan)"
+  type: "book"
+  url: "https://bio.libretexts.org/Bookshelves/Biochemistry/Book%3A_Biochemistry_Free_For_All_(Ahern_Rajagopal_and_Tan)"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio, chem]
+  level: "intermediate"
+  cost: "free"
+  estHours: 80
+  summary: "Oregon State's open biochemistry text, compact and readable, covering structure, catalysis, energy, metabolism and information processes."
+  quality: 4
+  tags: [biochemistry]
+  alternatives: [fundamentals-of-biochemistry-jakubowski-flatt]
+
+- id: "nptel-biochemistry-iit-kharagpur"
+  title: "Biochemistry"
+  short: "NPTEL Biochemistry (IITKGP)"
+  provider: "NPTEL (IIT Kharagpur, Prof. Swagata Dasgupta)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/104105076"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio, chem]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "A 12-week introductory course on biological macromolecules (proteins, carbohydrates, lipids, nucleic acids), enzymes and the basics of metabolism."
+  quality: 3
+  tags: [biochemistry]
+
+- id: "edx-harvardx-principles-of-biochemistry"
+  title: "HarvardX: Principles of Biochemistry"
+  short: "HarvardX Biochemistry"
+  provider: "edX (Harvard University)"
+  type: "course"
+  url: "https://www.edx.org/learn/biochemistry/harvard-university-principles-of-biochemistry"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio, chem]
+  level: "intro"
+  cost: "audit-free"
+  note: "Free to audit; certificate paid"
+  estHours: 75
+  summary: "A 15-week Harvard course, 4-6 hours a week, on protein structure, enzymes and metabolism, with problem sets and molecular visualisation."
+  quality: 4
+  tags: [biochemistry]
+
+- id: "nptel-structural-biology"
+  title: "Structural Biology"
+  provider: "NPTEL (IIT Roorkee, Prof. Saugata Hazra)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/102107086"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 60
+  summary: "A 12-week, 60-lecture course on determining and analysing macromolecular structure (X-ray crystallography, NMR, cryo-EM) and its use in biomedical research."
+  quality: 3
+  tags: [structural-biology]
+
+- id: "mit-ocw-7-88j-protein-folding"
+  title: "Protein Folding and Human Disease"
+  short: "MIT 7.88J Protein Folding"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/7-88j-protein-folding-and-human-disease-spring-2015/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 30
+  summary: "Jonathan King's literature seminar on protein folding, misfolding and aggregation diseases, run from primary research papers."
+  quality: 3
+  tags: [biochemistry, structural-biology]
+
+- id: "pdb101-guide-to-understanding-pdb-data"
+  title: "Guide to Understanding PDB Data"
+  provider: "RCSB PDB-101"
+  type: "tutorial"
+  url: "https://pdb101.rcsb.org/learn/guide-to-understanding-pdb-data/introduction"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "How to read a PDB entry: coordinates, resolution, R-factors, biological assemblies, missing atoms and the limits of crystal and cryo-EM structures."
+  quality: 4
+  tags: [structural-biology]
+
+- id: "macmillan-stryer-biochemistry-10e"
+  title: "Biochemistry, 10th Edition (Berg, Gatto, Hines, Tymoczko, Stryer)"
+  short: "Stryer Biochemistry 10e"
+  provider: "Macmillan Learning"
+  type: "book"
+  url: "https://www.macmillanlearning.com/college/us/product/Biochemistry/p/1319333621"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio, chem]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 200
+  summary: "Stryer's biochemistry text, known for its structural, mechanism-first treatment of proteins, enzymes and metabolism."
+  quality: 5
+  priority: 1
+  tags: [biochemistry]
+
+# ---- Evolution and ecology (6)
+
+- id: "yale-eeb-122-evolution-ecology-behavior"
+  title: "Principles of Evolution, Ecology and Behavior"
+  short: "Yale EEB 122"
+  provider: "Open Yale Courses (Stephen C. Stearns)"
+  type: "lectures"
+  url: "https://oyc.yale.edu/ecology-and-evolutionary-biology/eeb-122"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 45
+  summary: "Stephen Stearns' full Yale lecture course with video, transcripts and exams: natural selection, genetics of evolution, life history, population and community ecology, behaviour."
+  quality: 5
+  priority: 1
+  tags: [evolution, ecology]
+
+- id: "berkeley-understanding-evolution-101"
+  title: "Evolution 101"
+  provider: "Understanding Evolution, University of California Museum of Paleontology"
+  type: "tutorial"
+  url: "https://evolution.berkeley.edu/evolution-101/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "UC Berkeley's illustrated primer on phylogenetics, mechanisms of change, microevolution, speciation and macroevolution."
+  quality: 4
+  tags: [evolution]
+
+- id: "nptel-introduction-to-evolutionary-biology"
+  title: "An Introduction to Evolutionary Biology"
+  short: "NPTEL Evolutionary Biology"
+  provider: "NPTEL (IIT Madras, Prof. Sutirth Dey)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/102106751"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 50
+  summary: "A 12-week undergraduate core course on the process of evolution and how it connects the disciplines of biology, from variation and selection to speciation."
+  quality: 3
+  tags: [evolution]
+
+- id: "ibiology-evolution-flipped-course"
+  title: "Evolution Flipped Course"
+  provider: "iBiology"
+  type: "lectures"
+  url: "https://www.ibiology.org/online-biology-courses/evolution-flipped-course/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "Sessions that introduce evolution concepts through iBiology talks by working evolutionary biologists, each paired with educator resources and questions."
+  quality: 3
+  tags: [evolution]
+
+- id: "phet-natural-selection"
+  title: "Natural Selection"
+  provider: "PhET Interactive Simulations, University of Colorado Boulder"
+  type: "practice"
+  url: "https://phet.colorado.edu/en/simulations/natural-selection"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "HTML5 simulation of a bunny population where you add mutations and selection agents and watch allele frequencies change over generations."
+  quality: 3
+  tags: [evolution, simulation]
+
+- id: "phylogenetic-comparative-methods-harmon"
+  title: "Phylogenetic Comparative Methods (Harmon)"
+  short: "Phylogenetic Comparative"
+  provider: "LibreTexts (Luke J. Harmon)"
+  type: "book"
+  url: "https://bio.libretexts.org/Bookshelves/Evolutionary_Developmental_Biology/Phylogenetic_Comparative_Methods_(Harmon)"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio, math]
+  level: "advanced"
+  cost: "free"
+  estHours: 50
+  summary: "Graduate-level open text on statistical models of trait evolution on trees: Brownian motion, Ornstein-Uhlenbeck, diversification rates and model fitting."
+  quality: 4
+  tags: [evolution, phylogenetics]
+
+# ---- Microbiology (4)
+
+- id: "openstax-microbiology"
+  title: "Microbiology"
+  short: "OpenStax Microbiology"
+  provider: "OpenStax (Rice University)"
+  type: "book"
+  url: "https://openstax.org/books/microbiology/pages/preface"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 100
+  summary: "Free one-semester microbiology text for science and allied-health majors: microbial cell biology, metabolism, genetics, immunology and infectious disease by body system."
+  quality: 4
+  tags: [microbiology]
+
+- id: "pearson-brock-biology-of-microorganisms-16e"
+  title: "Brock Biology of Microorganisms, 16th edition"
+  short: "Brock Microbiology 16e"
+  provider: "Pearson (Madigan, Bender, Buckley, Sattley, Stahl)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/brock-biology-of-microorganisms/P200000006867/9780135860717"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 180
+  summary: "The standard majors microbiology text: cell biology, metabolism, genetics and genomics of microbes, microbial diversity and ecology, and infectious disease."
+  quality: 5
+  priority: 1
+  tags: [microbiology]
+
+- id: "hhmi-biointeractive-bacterial-identification-virtual-lab"
+  title: "Bacterial Identification Virtual Lab"
+  provider: "HHMI BioInteractive"
+  type: "practice"
+  url: "https://www.biointeractive.org/classroom-resources/bacterial-identification-virtual-lab"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Identify bacteria by running the full 16S rRNA workflow in the browser: DNA extraction, PCR, sequencing and a BLAST search."
+  quality: 4
+  tags: [microbiology, lab-skills, simulation]
+
+- id: "mit-ocw-20-106j-systems-microbiology"
+  title: "Systems Microbiology"
+  short: "MIT 20.106J Microbiology"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/20-106j-systems-microbiology-fall-2006/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "Introductory microbiology from a systems view: microbial diversity, population dynamics, genomics, ecology and infectious disease, with lecture notes, problem sets and exams."
+  quality: 4
+  tags: [microbiology, ecology]
+
+# ---- Physiology and anatomy (1)
+
+- id: "openstax-anatomy-and-physiology-2e"
+  title: "Anatomy and Physiology 2e"
+  provider: "OpenStax (Rice University)"
+  type: "book"
+  url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/preface"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 150
+  summary: "Free two-semester human anatomy and physiology text, organ system by organ system, from tissues and the skeleton to the nervous, endocrine, cardiovascular and renal systems."
+  quality: 4
+  tags: [physiology, anatomy]
+
+# ---- Neuroscience (10)
+
+- id: "mit-ocw-9-01-introduction-to-neuroscience"
+  title: "Introduction to Neuroscience"
+  short: "MIT 9.01 Neuroscience"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/9-01-introduction-to-neuroscience-fall-2007/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "Mark Bear and Sebastian Seung's introduction to the mammalian nervous system: neurons, sensory systems, movement, learning and memory, and brain disease, with notes, problem sets and exams."
+  quality: 4
+  tags: [neuroscience]
+
+- id: "mit-ocw-7-29j-cellular-neurobiology"
+  title: "Cellular Neurobiology"
+  short: "MIT 7.29J Neurobiology"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/7-29j-cellular-neurobiology-spring-2012/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "Troy Littleton and William Quinn's course on excitable cells: membrane biophysics, synaptic transmission, neurochemistry and neural development, with notes, problem sets and exams."
+  quality: 4
+  tags: [neuroscience]
+
+- id: "mit-ocw-9-04-sensory-systems"
+  title: "Sensory Systems"
+  short: "MIT 9.04 Sensory Systems"
+  provider: "MIT OpenCourseWare"
+  type: "lectures"
+  url: "https://ocw.mit.edu/courses/9-04-sensory-systems-fall-2013/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 45
+  summary: "Peter Schiller and Christian Brown's lecture videos and notes on the neural basis of vision and hearing: pattern, colour and depth perception, and sound localization."
+  quality: 4
+  tags: [neuroscience]
+
+- id: "mit-ocw-9-13-the-human-brain"
+  title: "The Human Brain"
+  short: "MIT 9.13 Human Brain"
+  provider: "MIT OpenCourseWare"
+  type: "lectures"
+  url: "https://ocw.mit.edu/courses/9-13-the-human-brain-spring-2019/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Nancy Kanwisher's lecture videos on how perception and cognition are implemented in the human brain, with an emphasis on functional specialisation and fMRI evidence."
+  quality: 4
+  tags: [neuroscience, cognitive-neuroscience]
+
+- id: "nptel-neurobiology"
+  title: "Neurobiology"
+  short: "NPTEL Neurobiology"
+  provider: "NPTEL (IIT Kanpur, Prof. Nitin Gupta)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/102104099"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "A 4-week introduction to neurobiology: how neurons generate electrical activity, communicate at synapses and form circuits, and how sensory information is coded."
+  quality: 3
+  tags: [neuroscience]
+
+- id: "edx-harvardx-fundamentals-of-neuroscience-1"
+  title: "HarvardX: Fundamentals of Neuroscience, Part 1: The Electrical Properties of the Neuron"
+  short: "HarvardX Neuroscience 1"
+  provider: "edX (Harvard University)"
+  type: "course"
+  url: "https://www.edx.org/learn/neuroscience/harvard-university-fundamentals-of-neuroscience-part-1-the-electrical-properties-of-the-neuron"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intro"
+  cost: "audit-free"
+  note: "Free to audit; certificate paid"
+  estHours: 20
+  summary: "A 5-week course, 3-5 hours a week, on how neurons generate electrical signals: membrane potentials, passive properties and the action potential, with interactive simulations."
+  quality: 4
+  tags: [neuroscience]
+
+- id: "coursera-duke-medical-neuroscience"
+  title: "Medical Neuroscience"
+  provider: "Coursera (Duke University, Leonard E. White)"
+  type: "course"
+  url: "https://www.coursera.org/learn/medical-neuroscience"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "advanced"
+  cost: "audit-free"
+  note: "Free to audit; certificate paid"
+  estHours: 90
+  summary: "Duke's medical-school neuroanatomy and neurophysiology course: brain structure, sensory and motor systems and clinical cases, at advanced level."
+  quality: 4
+  tags: [neuroscience, physiology]
+
+- id: "mheducation-kandel-principles-of-neural-science-6e"
+  title: "Principles of Neural Science, Sixth Edition"
+  short: "Kandel Neural Science 6e"
+  provider: "McGraw Hill (Kandel, Koester, Mack, Siegelbaum)"
+  type: "book"
+  url: "https://www.mheducation.com/highered/mhp/product/principles-neural-science-sixth-edition.html"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 300
+  summary: "The reference text of neuroscience, from cell and molecular neurobiology through perception, movement, cognition and disease, with chapters on neural computation."
+  quality: 5
+  priority: 1
+  tags: [neuroscience]
+
+- id: "nptel-classics-in-neuroscience"
+  title: "Classics in Neuroscience"
+  provider: "NPTEL (IIT Madras, Prof. Varadhan SKM)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/102106345"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 30
+  summary: "Lectures on the origins of modern neuroscience through its classic studies and papers (Hodgkin and Huxley among them), and the creative process behind them."
+  quality: 3
+  tags: [neuroscience]
+
+- id: "nptel-cellular-biophysics"
+  title: "Cellular Biophysics: A Framework for Quantitative Biology"
+  short: "NPTEL Cellular Biophysics"
+  provider: "NPTEL (IIT Madras)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/102106093"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "An 8-week course on the physics of living cells, with an emphasis on out-of-equilibrium thermodynamics, diffusion and membranes, and current theoretical and experimental approaches."
+  quality: 3
+  tags: [biophysics]
+
+# ---- Immunology (5)
+
+- id: "mit-ocw-hst-176-cellular-molecular-immunology"
+  title: "Cellular and Molecular Immunology"
+  short: "MIT HST.176 Immunology"
+  provider: "MIT OpenCourseWare (Harvard-MIT Health Sciences and Technology)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/hst-176-cellular-and-molecular-immunology-fall-2005/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 50
+  summary: "Shiv Pillai's graduate immunology: lymphocyte development, antigen receptors, MHC and antigen presentation, cytokines and leukocyte trafficking, with lecture notes and exams."
+  quality: 4
+  tags: [immunology]
+
+- id: "nptel-immunology-iit-kharagpur"
+  title: "Immunology"
+  short: "NPTEL Immunology"
+  provider: "NPTEL (IIT Kharagpur, Prof. Sudip Kumar Ghosh)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/102105083"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 50
+  summary: "A 12-week undergraduate core course introducing innate and adaptive immunity, antibodies, MHC, T and B cell responses and immune disorders."
+  quality: 3
+  tags: [immunology]
+
+- id: "ibiology-immunology-flipped-course"
+  title: "Immunology Flipped Course"
+  provider: "iBiology"
+  type: "lectures"
+  url: "https://www.ibiology.org/online-biology-courses/immunology-flipped-course/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 20
+  summary: "Graduate-level immunology through talks by leading scientists: the inflammatory response, B and T cell development, autoimmunity and plant immunity."
+  quality: 4
+  tags: [immunology]
+
+- id: "hhmi-biointeractive-immunology-virtual-lab"
+  title: "Immunology Virtual Lab"
+  provider: "HHMI BioInteractive"
+  type: "practice"
+  url: "https://www.biointeractive.org/classroom-resources/immunology-virtual-lab"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Run an ELISA in the browser to test patient samples for antibodies, learning each step of the assay and how to read the results."
+  quality: 3
+  tags: [immunology, lab-skills, simulation]
+
+- id: "norton-janeways-immunobiology-10e"
+  title: "Janeway's Immunobiology, Tenth Edition"
+  short: "Janeway's Immunobiology"
+  provider: "W. W. Norton (Murphy, Weaver, Berg)"
+  type: "book"
+  url: "https://wwnorton.com/books/9780393884890"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 180
+  summary: "The standard immunology text, from innate immunity and antigen recognition through lymphocyte development, adaptive responses, and immunity in health and disease."
+  quality: 5
+  priority: 1
+  tags: [immunology]
+
+# ---- Developmental biology (2)
+
+- id: "mit-ocw-7-22-developmental-biology"
+  title: "Developmental Biology"
+  short: "MIT 7.22 Dev Bio"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/7-22-developmental-biology-fall-2005/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 50
+  summary: "Hazel Sive and Martha Constantine-Paton's lecture and literature course on the molecular mechanisms of animal development in vertebrate and invertebrate models, with readings and exams."
+  quality: 4
+  tags: [developmental-biology]
+
+- id: "nptel-introduction-to-developmental-biology"
+  title: "Introduction to Developmental Biology"
+  short: "NPTEL Dev Biology"
+  provider: "NPTEL (IIT Madras)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/102106084"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 50
+  summary: "A 12-week course on how organisms develop from a single-celled zygote, covering axis formation and the genetic techniques used to study development."
+  quality: 3
+  tags: [developmental-biology]
+
+# ---- Bioinformatics and computational biology (5)
+
+- id: "coursera-ucsd-bioinformatics-specialization"
+  title: "Bioinformatics Specialization"
+  short: "UCSD Bioinformatics"
+  provider: "Coursera (UC San Diego, Pavel Pevzner, Phillip Compeau)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/bioinformatics"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio, swe]
+  level: "intermediate"
+  cost: "audit-free"
+  note: "Free to audit; certificate paid"
+  estHours: 180
+  summary: "Pevzner and Compeau's course sequence on bioinformatics algorithms: finding motifs in DNA, genome sequencing, comparing genes and genomes, molecular evolution and clustering, plus a capstone."
+  quality: 4
+  tags: [bioinformatics]
+  after: [practice-rosalind]
+
+- id: "mit-ocw-7-91j-computational-systems-biology"
+  title: "Foundations of Computational and Systems Biology"
+  short: "MIT 7.91J Comp Sys Bio"
+  provider: "MIT OpenCourseWare"
+  type: "lectures"
+  url: "https://ocw.mit.edu/courses/7-91j-foundations-of-computational-and-systems-biology-spring-2014/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 70
+  summary: "Burge, Gifford and Fraenkel's graduate lectures on sequence alignment, genome analysis, structure prediction and network modelling, with video and notes."
+  quality: 4
+  tags: [bioinformatics, systems-biology]
+
+- id: "computational-biology-kellis-book"
+  title: "Computational Biology - Genomes, Networks, and Evolution (Kellis et al.)"
+  short: "Kellis Comp Bio Notes"
+  provider: "LibreTexts (Manolis Kellis and MIT 6.047 students)"
+  type: "book"
+  url: "https://bio.libretexts.org/Bookshelves/Computational_Biology/Book%3A_Computational_Biology_-_Genomes_Networks_and_Evolution_(Kellis_et_al.)"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 80
+  summary: "The open text of MIT 6.047: sequence alignment, hidden Markov models, gene finding, regulatory networks, phylogenetics and population genomics."
+  quality: 4
+  tags: [bioinformatics]
+  after: [ocw-mit-6-047-computational-biology-2015]
+
+- id: "primer-for-computational-biology-oneil"
+  title: "A Primer for Computational Biology (O'Neil)"
+  short: "Primer for Comp Bio"
+  provider: "LibreTexts (Shawn T. O'Neil, Oregon State University)"
+  type: "book"
+  url: "https://bio.libretexts.org/Bookshelves/Computational_Biology/Book%3A_A_Primer_for_Computational_Biology_(O'Neil)"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "Hands-on introduction to the Unix command line, Python and R for biologists, with exercises built on real sequence and expression data."
+  quality: 4
+  tags: [bioinformatics, programming]
+
+- id: "mit-ocw-20-320-biomolecular-cellular-systems"
+  title: "Analysis of Biomolecular and Cellular Systems"
+  short: "MIT 20.320 Biosystems"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/20-320-analysis-of-biomolecular-and-cellular-systems-fall-2012/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [bio, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 60
+  summary: "Forest White and Ernest Fraenkel's course on modelling dynamic biological systems and protein design across molecular to cell-population scales, with notes, problem sets and exams."
+  quality: 4
+  tags: [systems-biology]
+
