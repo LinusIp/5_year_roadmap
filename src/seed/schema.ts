@@ -18,6 +18,8 @@ export const TRACK_IDS = [
   // The Atlas Library's third file: chip design (CPU, GPU and NPU, RTL to tape-out); quantum computing and programming.
   'hardware',
   'quantum',
+  // The library curator (.claude/agents/library-curator.md): biology, from cells to ecology, biochemistry and bioengineering.
+  'bio',
 ] as const;
 /** The lanes of the curriculum (plan.yaml, the phase table): the five of the first plan and H, Hugging Face, added with
  * the fixed daily schedule. The user can add blocks of their own beyond them. */
@@ -39,7 +41,7 @@ export type RoadmapId = (typeof ROADMAP_IDS)[number];
 const NodeRef = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*$/, 'must look like roadmap-id/node-id');
 export const CERT_MODES = ['committed', 'optional', 'investigate'] as const;
 
-/** One of the twenty-one tracks, or a track the user created (`my-…`). */
+/** One of the twenty-two tracks, or a track the user created (`my-…`). */
 export type TrackId = (typeof TRACK_IDS)[number] | `my-${string}`;
 export type SeedTrackId = (typeof TRACK_IDS)[number];
 /** A block's id: A to E by default, any short capitalised id for a block the user adds. */
