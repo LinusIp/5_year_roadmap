@@ -1,7 +1,7 @@
 /**
- * Reads the portfolio (ATLAS-PORTFOLIO, ATLAS-SWE): its two sets, data/portfolio/ (NVIDIA 2027) and data/portfolio/swe/
- * (SWE 2027–28), each a projects.json, one tech doc per project (docs/<id>.md) and one design (design/<id>.yaml), and
- * checks each against the library and the template, and the ids across both sets. Node only: used by the Vite plugin (virtual:atlas-portfolio, its own chunk), by validate:data and
+ * Reads the portfolio (ATLAS-PORTFOLIO, ATLAS-SWE, ATLAS-SCIENCE): its three sets, data/portfolio/ (NVIDIA 2027),
+ * data/portfolio/swe/ (SWE 2027–28) and data/portfolio/science/ (Science 2027–28, electives only), each a projects.json, one tech doc per project (docs/<id>.md) and one design (design/<id>.yaml), and
+ * checks each against the library and the template, and the ids across all sets. Node only: used by the Vite plugin (virtual:atlas-portfolio, its own chunk), by validate:data and
  * by the unit tests. The plan's loaders (`loadDocs`, `loadDesigns`) keep reading only data/projects/.
  *
  * The file is written against the Atlas Library file's ids; a row the Library holds under an older id is found through
@@ -70,6 +70,7 @@ export interface PortfolioContext {
 export const PORTFOLIO_SETS: readonly { key: string; dir: string }[] = [
   { key: 'nvidia', dir: 'portfolio' },
   { key: 'swe', dir: 'portfolio/swe' },
+  { key: 'science', dir: 'portfolio/science' },
 ];
 
 /** The ids each kind of reference may name: the Library's resources and the reading queue's papers. */

@@ -1,0 +1,684 @@
+# The Atlas Library's twentieth file (ATLAS-SCIENCE, 7,813 rows): library v31 (2026-12-11), the reading lists of the
+# Science 2027–28 portfolio set: biology and bioinformatics, medicine, neuroscience, evolutionary computing, epidemics in
+# computing and the physics of computation. The file's chemistry row, ocw-mit-5-111sc-chemistry-2014, is MIT 5.111SC, which
+# the Library holds as mit-5-111 (physics.yaml, the same link): it resolves there through data/library-aliases.json. Each link checked when it was added, each with its
+# priority for years 1 to 3 and the roadmap.sh roadmap it serves. None is on the plan: they sit on their shelves, in
+# search and under "Optional for this path". Generated from atlas-resources.jsonl by scratch/import-atlas-20.ts.
+
+# ---- Biology and bioinformatics (7)
+
+- id: "ocw-mit-7-016-intro-biology-2018"
+  title: "Introductory Biology (MIT 7.016, Fall 2018)"
+  short: "MIT 7.016 Intro Biology"
+  provider: "MIT OpenCourseWare (Imperiali, Martin, Ray)"
+  type: "lectures"
+  url: "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [simulation]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "A full first-year biology course with video lectures: biochemistry, molecular and cell biology, genetics and the cell machinery, the background every bioinformatics or protein-ML project assumes."
+  fromYear: 2
+  priority: 1
+  roadmap: "game-developer"
+  quality: 5
+
+- id: "practice-rosalind"
+  title: "Rosalind: bioinformatics through problem solving"
+  short: "Rosalind"
+  provider: "Rosalind project"
+  type: "practice"
+  url: "https://rosalind.info/problems/list-view/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [simulation]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "About 280 graded problems that teach bioinformatics by coding it: sequence counting and alignment, assembly, phylogenetics and genome rearrangements, in any language."
+  fromYear: 2
+  priority: 1
+  roadmap: "game-developer"
+  quality: 5
+  after: [ocw-mit-7-016-intro-biology-2018]
+
+- id: "ocw-mit-6-047-computational-biology-2015"
+  title: "Computational Biology (MIT 6.047/6.878, Fall 2015)"
+  short: "MIT 6.047 Comp Bio"
+  provider: "MIT OpenCourseWare (Manolis Kellis)"
+  type: "lectures"
+  url: "https://ocw.mit.edu/courses/6-047-computational-biology-fall-2015/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "Algorithms and machine learning for genomes: alignment, hidden Markov models for genes, phylogenetics, gene regulation, networks and population genetics, with slides, an open textbook and projects."
+  fromYear: 2
+  priority: 1
+  roadmap: "game-developer"
+  quality: 5
+  after: [practice-rosalind]
+
+- id: "tutorial-biopython"
+  title: "Biopython Tutorial and Cookbook"
+  short: "Biopython Tutorial"
+  provider: "Biopython project"
+  type: "article"
+  url: "https://biopython.org/docs/latest/Tutorial/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [simulation]
+  level: "intro"
+  cost: "free"
+  estHours: 8
+  summary: "The practical guide to working with sequences, alignments, BLAST, NCBI Entrez, PDB structures and phylogenetic trees from Python."
+  fromYear: 2
+  priority: 2
+  roadmap: "game-developer"
+  quality: 4
+  after: [practice-rosalind]
+
+- id: "repo-scanpy"
+  title: "Scanpy: single-cell analysis in Python"
+  short: "Scanpy"
+  provider: "scverse"
+  type: "practice"
+  url: "https://github.com/scverse/scanpy"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "The standard toolkit for single-cell RNA-seq: preprocessing, clustering, embeddings and trajectories on AnnData, scaling to millions of cells; the entry to one of biology's biggest data problems."
+  fromYear: 3
+  priority: 2
+  roadmap: "game-developer"
+  quality: 4
+  after: [tutorial-biopython]
+
+- id: "training-galaxy"
+  title: "Galaxy Training Network"
+  short: "Galaxy Training"
+  provider: "Galaxy community"
+  type: "practice"
+  url: "https://training.galaxyproject.org/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [simulation]
+  level: "intro"
+  cost: "free"
+  estHours: 10
+  summary: "Free hands-on tutorials for genomics, transcriptomics, proteomics and imaging analysis on real data, written by working bioinformaticians."
+  fromYear: 2
+  priority: 2
+  roadmap: "game-developer"
+  quality: 4
+
+- id: "docs-pdb-101"
+  title: "PDB-101: education portal of the RCSB Protein Data Bank"
+  short: "PDB-101"
+  provider: "RCSB Protein Data Bank"
+  type: "article"
+  url: "https://pdb101.rcsb.org/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [simulation]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "How protein structures are determined, stored and read, with guides to the PDB's data: the grounding needed before AlphaFold, protein design or docking projects."
+  fromYear: 2
+  priority: 2
+  roadmap: "game-developer"
+  quality: 4
+  after: [ocw-mit-7-016-intro-biology-2018]
+
+# ---- Medicine (10)
+
+- id: "ocw-mit-6-s897-ml-healthcare-2019"
+  title: "Machine Learning for Healthcare (MIT 6.S897/HST.956, Spring 2019)"
+  short: "MIT ML for Healthcare"
+  provider: "MIT OpenCourseWare (Szolovits, Sontag)"
+  type: "lectures"
+  url: "https://ocw.mit.edu/courses/6-s897-machine-learning-for-healthcare-spring-2019/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "How ML meets clinical reality: health records, imaging, risk prediction, causal inference from observational data, fairness, deployment and regulation, with video lectures and clinician guests."
+  fromYear: 3
+  priority: 1
+  roadmap: "ai-engineer"
+  quality: 5
+
+- id: "docs-monai"
+  title: "MONAI documentation"
+  short: "MONAI docs"
+  provider: "Project MONAI"
+  type: "article"
+  url: "https://docs.monai.io/en/stable/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "The PyTorch framework for medical imaging AI: 3D transforms, losses, networks, sliding-window inference and label workflows built for CT, MRI and pathology."
+  fromYear: 3
+  priority: 1
+  roadmap: "ai-engineer"
+  quality: 4
+  after: [ocw-mit-6-s897-ml-healthcare-2019]
+
+- id: "paper-nnunet"
+  title: "nnU-Net: Self-adapting Framework for U-Net-Based Medical Image Segmentation"
+  short: "nnU-Net"
+  provider: "Isensee et al. (2018; Nature Methods 2021)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1809.10486"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Shows a U-Net whose preprocessing, architecture and training are configured automatically from the dataset beats most hand-tuned methods; the baseline every medical segmentation paper must beat."
+  fromYear: 3
+  priority: 1
+  roadmap: "ai-engineer"
+  quality: 5
+  after: [paper-unet]
+
+- id: "repo-nnunet"
+  title: "nnU-Net"
+  short: "nnU-Net (code)"
+  provider: "German Cancer Research Center (DKFZ)"
+  type: "practice"
+  url: "https://github.com/MIC-DKFZ/nnUNet"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "The reference implementation of nnU-Net, still the strongest out-of-the-box baseline for 2D and 3D medical segmentation."
+  fromYear: 3
+  priority: 1
+  roadmap: "ai-engineer"
+  quality: 4
+  after: [paper-nnunet]
+
+- id: "docs-mimic-iv"
+  title: "MIMIC-IV clinical database"
+  short: "MIMIC-IV"
+  provider: "MIT Laboratory for Computational Physiology on PhysioNet"
+  type: "article"
+  url: "https://physionet.org/content/mimiciv/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "De-identified records of hundreds of thousands of hospital admissions, the most used dataset in clinical ML; access needs PhysioNet credentialing and a short ethics course."
+  fromYear: 3
+  priority: 1
+  roadmap: "ai-engineer"
+  quality: 5
+
+- id: "paper-chexpert"
+  title: "CheXpert: A Large Chest Radiograph Dataset with Uncertainty Labels and Expert Comparison"
+  short: "CheXpert"
+  provider: "Irvin, Rajpurkar et al. (2019)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1901.07031"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "224,000 chest X-rays with labels mined from reports, how to handle uncertain labels, and a comparison with radiologists: a model of how medical datasets and evaluations are built."
+  fromYear: 3
+  priority: 1
+  roadmap: "ai-engineer"
+  quality: 4
+
+- id: "paper-fastmri"
+  title: "fastMRI: An Open Dataset and Benchmarks for Accelerated MRI"
+  short: "fastMRI"
+  provider: "Zbontar, Knoll, Sriram et al. (2018)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1811.08839"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Raw MRI scanner data and benchmarks for reconstructing images from undersampled measurements: where deep learning meets physics and inverse problems in medicine."
+  fromYear: 3
+  priority: 1
+  roadmap: "ai-engineer"
+  quality: 4
+
+- id: "repo-totalsegmentator"
+  title: "TotalSegmentator"
+  short: "TotalSegmentator"
+  provider: "Jakob Wasserthal and contributors"
+  type: "practice"
+  url: "https://github.com/wasserth/TotalSegmentator"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Segments over 100 anatomical structures in CT and MRI out of the box; a strong tool and baseline for any imaging project."
+  fromYear: 3
+  priority: 1
+  roadmap: "ai-engineer"
+  quality: 4
+  after: [repo-nnunet]
+
+- id: "repo-3d-slicer"
+  title: "3D Slicer"
+  short: "3D Slicer"
+  provider: "Slicer community"
+  type: "practice"
+  url: "https://github.com/Slicer/Slicer"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "The open-source platform clinicians and researchers use to view, segment and analyse medical images, and the place to check your model's masks by eye."
+  fromYear: 3
+  priority: 1
+  roadmap: "ai-engineer"
+  quality: 4
+
+- id: "paper-med-palm"
+  title: "Large Language Models Encode Clinical Knowledge (Med-PaLM)"
+  short: "Med-PaLM"
+  provider: "Singhal, Azizi, Tu et al. (2022; Nature 2023)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2212.13138"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Introduces MultiMedQA and a human evaluation framework for medical answers, showing where LLMs help and where they fail on safety and harm: how to evaluate AI in high-stakes domains."
+  fromYear: 3
+  priority: 1
+  roadmap: "ai-engineer"
+  research: "genai"
+  quality: 4
+
+# ---- Neuroscience (5)
+
+- id: "book-neuronal-dynamics"
+  title: "Neuronal Dynamics: From Single Neurons to Networks and Models of Cognition"
+  short: "Neuronal Dynamics"
+  provider: "Gerstner, Kistler, Naud, Paninski (Cambridge University Press, 2014)"
+  type: "book"
+  url: "https://neuronaldynamics.epfl.ch/online/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "The free online textbook of computational neuroscience: neuron models from Hodgkin-Huxley to integrate-and-fire, spiking networks, plasticity and population dynamics, the theory behind spiking neural networks."
+  fromYear: 3
+  priority: 1
+  roadmap: "ai-engineer"
+  quality: 5
+  after: [repo-neuromatch-compneuro]
+
+- id: "paper-hodgkin-huxley-1952"
+  title: "A quantitative description of membrane current and its application to conduction and excitation in nerve"
+  short: "Hodgkin-Huxley (1952)"
+  provider: "Hodgkin and Huxley, Journal of Physiology (1952)"
+  type: "paper"
+  url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC1392413/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "The Nobel-winning model of the action potential as coupled differential equations, the origin of neuron simulation and a classic numerical-methods exercise."
+  fromYear: 3
+  priority: 1
+  roadmap: "ai-engineer"
+  quality: 5
+  after: [book-neuronal-dynamics]
+
+- id: "paper-hubel-wiesel-1962"
+  title: "Receptive fields, binocular interaction and functional architecture in the cat's visual cortex"
+  short: "Hubel and Wiesel (1962)"
+  provider: "Hubel and Wiesel, Journal of Physiology (1962)"
+  type: "paper"
+  url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC1359523/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Simple and complex cells with local receptive fields in visual cortex: the neuroscience that inspired the Neocognitron and, through it, convolutional networks."
+  fromYear: 2
+  priority: 1
+  roadmap: "ai-engineer"
+  quality: 5
+
+- id: "repo-snntorch"
+  title: "snnTorch: spiking neural networks in PyTorch"
+  short: "snnTorch"
+  provider: "Jason Eshraghian and contributors"
+  type: "practice"
+  url: "https://github.com/jeshraghian/snntorch"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Train spiking neural networks with surrogate gradients in PyTorch, with tutorials from leaky integrate-and-fire neurons to neuromorphic datasets."
+  fromYear: 3
+  priority: 1
+  roadmap: "ai-engineer"
+  quality: 4
+  after: [book-neuronal-dynamics]
+
+- id: "repo-lava-nc"
+  title: "Lava: an open-source framework for neuromorphic computing"
+  short: "Lava (neuromorphic)"
+  provider: "Lava community, started by Intel's Neuromorphic Computing Lab"
+  type: "practice"
+  url: "https://github.com/lava-nc/lava"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [hardware]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "Software for event-driven, spiking applications that run on CPUs and neuromorphic chips such as Loihi 2: brain-inspired hardware from the programmer's side."
+  fromYear: 3
+  priority: 2
+  roadmap: "game-developer"
+  quality: 4
+  after: [repo-snntorch]
+
+# ---- Biology → computing (10)
+
+- id: "book-essentials-of-metaheuristics"
+  title: "Essentials of Metaheuristics"
+  short: "Essentials of Metaheuristics"
+  provider: "Sean Luke (George Mason University, 2nd ed.)"
+  type: "book"
+  url: "https://people.cs.gmu.edu/~sean/book/metaheuristics/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "A free, readable book on evolutionary algorithms, genetic programming, swarm methods, multi-objective and combinatorial optimisation: what evolution and swarms taught computer science about search."
+  fromYear: 2
+  priority: 1
+  roadmap: "ai-engineer"
+  quality: 5
+
+- id: "paper-neat-2002"
+  title: "Evolving Neural Networks through Augmenting Topologies (NEAT)"
+  short: "NEAT"
+  provider: "Stanley and Miikkulainen, Evolutionary Computation (2002)"
+  type: "paper"
+  url: "https://nn.cs.utexas.edu/downloads/papers/stanley.ec02.pdf"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Evolves both the weights and the structure of neural networks, with historical markings and speciation borrowed from biology; the classic of neuroevolution."
+  fromYear: 3
+  priority: 1
+  roadmap: "ai-engineer"
+  quality: 5
+  after: [book-essentials-of-metaheuristics]
+
+- id: "repo-neat-python"
+  title: "neat-python"
+  short: "neat-python"
+  provider: "CodeReclaimers"
+  type: "practice"
+  url: "https://github.com/CodeReclaimers/neat-python"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "A pure-Python NEAT implementation that is small enough to read in an afternoon and run on control tasks."
+  fromYear: 3
+  priority: 1
+  roadmap: "ai-engineer"
+  quality: 4
+  after: [paper-neat-2002]
+
+- id: "paper-cma-es-tutorial"
+  title: "The CMA Evolution Strategy: A Tutorial"
+  short: "CMA-ES tutorial"
+  provider: "Nikolaus Hansen (2016, revised 2023)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1604.00772"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "The definitive explanation of CMA-ES, the evolution strategy that adapts a full covariance matrix and remains the default for hard black-box optimisation."
+  fromYear: 3
+  priority: 1
+  roadmap: "ai-engineer"
+  quality: 5
+  after: [book-essentials-of-metaheuristics]
+
+- id: "repo-pycma"
+  title: "pycma: CMA-ES in Python"
+  short: "pycma"
+  provider: "Nikolaus Hansen and contributors"
+  type: "practice"
+  url: "https://github.com/CMA-ES/pycma"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The reference Python implementation of CMA-ES by its author, for tuning, design and control problems without gradients."
+  fromYear: 3
+  priority: 1
+  roadmap: "ai-engineer"
+  quality: 4
+  after: [paper-cma-es-tutorial]
+
+- id: "paper-evolution-strategies-rl"
+  title: "Evolution Strategies as a Scalable Alternative to Reinforcement Learning"
+  short: "Evolution Strategies (2017)"
+  provider: "Salimans, Ho, Chen, Sidor, Sutskever (2017)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1703.03864"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Shows a simple evolution strategy matches RL on MuJoCo and Atari when spread over thousands of CPUs, because it only communicates random seeds and scores."
+  fromYear: 3
+  priority: 1
+  roadmap: "ai-engineer"
+  quality: 4
+  after: [paper-cma-es-tutorial]
+
+- id: "article-distill-growing-ca"
+  title: "Growing Neural Cellular Automata"
+  short: "Growing Neural CA"
+  provider: "Mordvintsev, Randazzo, Niklasson, Levin (Distill, 2020)"
+  type: "article"
+  url: "https://distill.pub/2020/growing-ca/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Cells that each run the same small neural network learn to grow a pattern and repair it when damaged, an interactive meeting point of developmental biology and deep learning."
+  fromYear: 3
+  priority: 1
+  roadmap: "ai-engineer"
+  quality: 5
+
+- id: "paper-turing-morphogenesis-1952"
+  title: "The Chemical Basis of Morphogenesis"
+  short: "Turing: Morphogenesis"
+  provider: "Alan Turing, Philosophical Transactions of the Royal Society B (1952)"
+  type: "paper"
+  url: "https://web.mit.edu/8.592/www/lectures/lec28/TuringPhilTransB1952.pdf"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Turing's reaction-diffusion theory of biological patterns, the root of pattern formation, procedural textures and many simulation exercises."
+  fromYear: 2
+  priority: 1
+  roadmap: "game-developer"
+  quality: 5
+
+- id: "paper-dna-fountain"
+  title: "DNA Fountain enables a robust and efficient storage architecture"
+  short: "DNA Fountain"
+  provider: "Erlich and Zielinski (bioRxiv 2016; Science 2017)"
+  type: "paper"
+  url: "https://www.biorxiv.org/content/10.1101/074237.full"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [hardware]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Stores a full operating system and a film in synthetic DNA near the theoretical capacity limit, using fountain codes: biology as a storage medium, and coding theory to make it reliable."
+  fromYear: 3
+  priority: 2
+  roadmap: "game-developer"
+  quality: 4
+
+- id: "paper-forrest-sense-of-self"
+  title: "A Sense of Self for Unix Processes"
+  short: "A Sense of Self (Forrest)"
+  provider: "Forrest, Hofmeyr, Somayaji, Longstaff (IEEE S&P 1996)"
+  type: "paper"
+  url: "https://people.scs.carleton.ca/~soma/pubs/forrest-ieeesp96.pdf"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Detects intrusions by learning a program's normal sequences of system calls, an idea taken from how the immune system tells self from non-self; the start of anomaly-based intrusion detection."
+  fromYear: 3
+  priority: 1
+  quality: 5
+
+# ---- Epidemiology → computing (2)
+
+- id: "paper-staniford-0wn-internet"
+  title: "How to 0wn the Internet in Your Spare Time"
+  short: "How to 0wn the Internet"
+  provider: "Staniford, Paxson, Weaver (USENIX Security 2002)"
+  type: "paper"
+  url: "https://www.icir.org/vern/papers/cdc-usenix-sec02/"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Models the spread of Code Red and other worms with epidemic equations and argues for a public health-style centre for disease control on the internet; a defensive classic."
+  fromYear: 3
+  priority: 1
+  quality: 5
+
+- id: "paper-epidemic-scale-free-networks"
+  title: "Epidemic spreading in scale-free networks"
+  short: "Epidemics on scale-free nets"
+  provider: "Pastor-Satorras and Vespignani, Physical Review Letters (2001)"
+  type: "paper"
+  url: "https://arxiv.org/abs/cond-mat/0010317"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [math]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Shows that on scale-free networks such as the internet an infection can spread with no epidemic threshold, which explains why computer viruses persist."
+  fromYear: 3
+  priority: 2
+  roadmap: "game-developer"
+  quality: 4
+  after: [paper-staniford-0wn-internet]
+
+# ---- Physics → computing (2)
+
+- id: "paper-bennett-landauer-notes"
+  title: "Notes on Landauer's principle, Reversible Computation and Maxwell's Demon"
+  short: "Bennett on Landauer"
+  provider: "Charles H. Bennett (2003)"
+  type: "paper"
+  url: "https://arxiv.org/abs/physics/0210005"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [hardware]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Why erasing a bit must dissipate heat, what reversible computation avoids, and how this resolves Maxwell's demon: the physics floor under computing's energy use."
+  fromYear: 3
+  priority: 2
+  roadmap: "game-developer"
+  quality: 4
+
+- id: "book-datacenter-as-a-computer-3e"
+  title: "The Datacenter as a Computer: Designing Warehouse-Scale Machines (3rd ed.)"
+  short: "Datacenter as a Computer"
+  provider: "Barroso, Hölzle, Ranganathan (Springer, 2019; open access)"
+  type: "book"
+  url: "https://library.oapen.org/handle/20.500.12657/61844"
+  urlVerified: true
+  lastVerified: 2026-12-11
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "Google's view of the warehouse-scale computer: power delivery, cooling, energy efficiency, failures and cost, where mechanical and electrical engineering decide how software runs."
+  fromYear: 3
+  priority: 1
+  roadmap: "software-architect"
+  quality: 5

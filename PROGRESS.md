@@ -1434,3 +1434,18 @@ Verified on this machine (Linux, Chromium 140):
 - Tests: `tests/unit/portfolio.test.ts` (the SWE set, the cross-set check, electives, the path's timeline),
   `tests/unit/moved-ids.test.ts`, `tests/e2e/portfolio-swe.spec.ts`; screenshots of the SWE list, its areas and a
   project on Overview and Tech doc.
+
+## The Science 2027–28 portfolio set and library v31 (ATLAS-SCIENCE)
+
+- Library v31: 36 rows added (`library-atlas-20.yaml`); the file's MIT 5.111SC row merged into `mit-5-111` through
+  `data/library-aliases.json`. Resources: 7,784 to 7,820 (`docs/imports-atlas-library-20.md`).
+- A third set, Science 2027–28 (`data/portfolio/science/`): 17 projects in 9 areas, 79 milestones, 1,750 h, every one
+  an elective (`core: false`, `schedule: []`). Registered in `PORTFOLIO_SETS`; no schema change.
+- A catalogue with no path: the header counts every project ("0 of 79 milestones"), there is no Path chip (a stale
+  `show=path` shows everything), Plan's row reads "17 electives · none started" (or "building <code>", "<n> done", and
+  "all done" only when every project is), and there is no timeline. Below 480 px the switcher shows each title's first
+  word (NVIDIA, SWE, Science), the full title its accessible name. A project whose first area names a direction
+  ("CS → Medicine") shows it as a chip on its card and its page.
+- Tests: `tests/unit/portfolio.test.ts` (the Science set, its progress line and Plan row, directions, short labels, an
+  SWE id copied into it), `tests/e2e/portfolio-science.spec.ts`; screenshots of the Science list and mdgpu at 390 px.
+

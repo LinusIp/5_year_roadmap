@@ -1,0 +1,77 @@
+overview: An aligner that finds where each short DNA read came from in a reference genome. An FM-index finds exact seeds
+  quickly, chaining picks candidate locations, and SIMD dynamic programming scores the full alignment. Simulated reads with
+  known origins make accuracy measurable.
+learn:
+- name: Sequence alignment algorithms
+  ref: ocw-mit-6-047-computational-biology-2015
+- name: Alignment problems
+  ref: practice-rosalind
+- name: SIMD intrinsics
+  ref: docs-intel-intrinsics-guide
+- name: Performance engineering
+  ref: book-algorithmica-hpc
+stats:
+- value: '3'
+  label: error rates in the evaluation
+- value: '2'
+  label: 'baselines: BWA-MEM and minimap2'
+components:
+- id: index
+  name: FM-index
+  role: Finds every exact occurrence of a seed by backward search.
+  tech: suffix array · BWT
+  talksTo: []
+  kind: core
+- id: seed
+  name: Seeder and chainer
+  role: Cuts reads into seeds and groups hits into candidates.
+  tech: Rust
+  talksTo:
+  - index
+  kind: core
+- id: extend
+  name: SIMD extension
+  role: Scores each candidate with banded Smith-Waterman.
+  tech: AVX2 · NEON
+  talksTo: []
+  kind: core
+- id: mapq
+  name: Pairing and MAPQ
+  role: Pairs reads and turns score gaps into mapping qualities.
+  tech: Rust
+  talksTo:
+  - extend
+  kind: core
+- id: eval
+  name: Evaluator
+  role: Simulates reads and scores mappings against truth.
+  tech: read simulator · Python
+  talksTo:
+  - mapq
+  kind: offline
+flow:
+- component: seed
+  text: A 150-base read is split into overlapping **seeds**.
+- component: index
+  text: Backward search in the FM-index finds each seed's exact hits.
+- component: seed
+  text: Hits on the same diagonal are **chained** into candidate locations.
+- component: extend
+  text: Each candidate is aligned with **banded Smith-Waterman**, many cells per instruction.
+- component: mapq
+  text: The best and second-best scores set the **mapping quality**, and the mate is checked.
+interface:
+  lang: rust
+  code: |-
+    pub struct Hit { pub contig: u32, pub pos: u64, pub reverse: bool, pub score: i32, pub mapq: u8, pub cigar: Cigar }
+
+    pub fn align(read: &[u8], idx: &FmIndex, ref_seq: &Reference, p: &Params) -> Option<Hit>;
+decisions:
+- choice: An FM-index for seeding
+  instead: A hash table of k-mers
+  why: It finds seeds of any length in memory close to the genome's size.
+- choice: Simulated reads with known truth
+  instead: Comparing only with another aligner
+  why: Agreement with BWA-MEM is not correctness; truth is.
+watchOut: Repeats dominate run time and errors. Cap the hits per seed and report how many reads hit the cap, or a few repetitive
+  reads will eat most of your time.

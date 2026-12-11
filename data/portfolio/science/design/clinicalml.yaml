@@ -1,0 +1,80 @@
+overview: A careful clinical prediction study. SQL builds a cohort and time-stamped features, models train on earlier admissions
+  and are tested on later ones, and every result is checked for calibration and subgroup gaps. A model card records what
+  the model may and may not be used for.
+learn:
+- name: ML for healthcare
+  ref: ocw-mit-6-s897-ml-healthcare-2019
+- name: Clinical data
+  ref: docs-mimic-iv
+- name: Causal thinking
+  ref: book-hernan-robins-what-if
+- name: Calibration
+  ref: paper-guo-calibration
+- name: Documenting datasets
+  ref: paper-datasheets-for-datasets
+stats:
+- value: '3'
+  label: models on a later time period
+- value: '0'
+  label: patient records outside the approved environment
+components:
+- id: cohort
+  name: Cohort builder
+  role: Defines patients, prediction times and outcomes.
+  tech: SQL · DuckDB
+  talksTo: []
+  kind: core
+- id: feat
+  name: Feature store
+  role: Builds features only from earlier events, with a time check.
+  tech: Python · SQL
+  talksTo:
+  - cohort
+  kind: core
+- id: models
+  name: Models
+  role: Logistic regression, gradient boosting and a sequence model.
+  tech: scikit-learn · LightGBM · PyTorch
+  talksTo:
+  - feat
+  kind: core
+- id: audit
+  name: Evaluation and audit
+  role: Calibration, decision curves and subgroup results.
+  tech: Python
+  talksTo:
+  - models
+  kind: core
+- id: card
+  name: Model card
+  role: Documents use, limits and gaps.
+  tech: Markdown
+  talksTo:
+  - audit
+  kind: offline
+flow:
+- component: cohort
+  text: Admissions are selected, and a **prediction time** is set for each.
+- component: feat
+  text: Features read only events **before** the prediction time, and a test enforces it.
+- component: models
+  text: Models train on earlier years and are tested on **later** ones.
+- component: audit
+  text: Results are checked for **calibration** and broken down by subgroup.
+interface:
+  lang: sql
+  code: |-
+    -- vitals available before each prediction time only
+    SELECT c.stay_id, c.pred_time, AVG(v.heart_rate) AS hr_mean_6h
+    FROM cohort c JOIN vitals v ON v.stay_id = c.stay_id
+    WHERE v.charttime >= c.pred_time - INTERVAL 6 HOUR AND v.charttime < c.pred_time
+    GROUP BY c.stay_id, c.pred_time;
+decisions:
+- choice: Temporal validation
+  instead: Random splits
+  why: Care practice changes over time, and models are used on the future.
+- choice: Calibration alongside discrimination
+  instead: AUROC alone
+  why: Clinicians act on predicted risk, which must mean what it says.
+watchOut: Leakage through time is the most common error. For every feature, write down when it becomes available in the
+  record, and test that nothing later than the prediction time is used.

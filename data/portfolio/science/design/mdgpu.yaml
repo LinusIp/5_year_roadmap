@@ -1,0 +1,85 @@
+overview: A GPU engine that moves atoms by Newton's laws in small time steps. Cell lists find nearby atoms, a force kernel
+  sums their interactions, and a symplectic integrator keeps energy steady over long runs. OpenMM is the reference for both
+  physics and speed.
+learn:
+- name: Simulation algorithms
+  ref: course-krauth-smac
+- name: Classic MD examples
+  ref: repo-allen-tildesley-examples
+- name: A production engine
+  ref: docs-openmm
+- name: GPU programming
+  ref: pmpp-book
+- name: ML interatomic potentials
+  ref: paper-mace
+stats:
+- value: 1,000,000
+  label: atoms in the largest benchmark
+- value: '2'
+  label: 'liquids validated: argon and water'
+components:
+- id: state
+  name: Particle state
+  role: Positions, velocities and forces in GPU arrays.
+  tech: CUDA · structure of arrays
+  talksTo: []
+  kind: core
+- id: nlist
+  name: Neighbour lists
+  role: Bins atoms into cells and lists nearby pairs.
+  tech: CUDA kernels
+  talksTo:
+  - state
+  kind: core
+- id: force
+  name: Forces
+  role: Lennard-Jones, water and electrostatics, or the ML potential.
+  tech: CUDA · MACE
+  talksTo:
+  - nlist
+  kind: core
+- id: integ
+  name: Integrator
+  role: Velocity Verlet with a thermostat and constraints.
+  tech: CUDA
+  talksTo:
+  - force
+  - state
+  kind: core
+- id: valid
+  name: Validation
+  role: Compares energies and structure with OpenMM.
+  tech: OpenMM · Python
+  talksTo:
+  - integ
+  kind: offline
+flow:
+- component: state
+  text: Positions and velocities start from an equilibrated box.
+- component: nlist
+  text: Atoms are binned into **cells**, and the neighbour list is rebuilt when atoms have moved far enough.
+- component: force
+  text: Each thread sums forces from its atom's **neighbours**, using the nearest periodic image.
+- component: integ
+  text: Velocity Verlet updates positions and velocities, and the thermostat adjusts temperature.
+- component: state
+  text: Every few hundred steps, energies are summed and logged for the **drift** check.
+interface:
+  lang: cpp
+  code: |-
+    struct System {
+        float4* pos;      // x, y, z, type
+        float4* vel;      // vx, vy, vz, 1/mass
+        float4* force;
+        int n; float3 box;
+    };
+    __global__ void lj_forces(System s, const int* nbr, const int* nbr_count, float rc2, float* energy);
+decisions:
+- choice: Neighbour lists with a skin distance
+  instead: Rebuilding pairs every step
+  why: Most steps reuse the list, which is where the speed comes from.
+- choice: Validation against OpenMM
+  instead: Checking only that the run is stable
+  why: A stable simulation can still be physically wrong.
+watchOut: Energy drift is the first sign of a bug. Plot total energy for every change you make, at two time steps, before
+  you look at any speed number.

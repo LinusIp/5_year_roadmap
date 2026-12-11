@@ -1,13 +1,15 @@
 /**
- * The portfolio (ATLAS-PORTFOLIO, ATLAS-SWE), a section of its own with two sets behind a switcher: NVIDIA 2027, the ten
- * flagship projects for the 2027–28 internship applications (`#/portfolio`), and SWE 2027–28, a catalogue of forty
- * projects in twenty areas with an eleven-project path (`#/portfolio/swe`). A list has the focus tile and countdown, the
+ * The portfolio (ATLAS-PORTFOLIO, ATLAS-SWE, ATLAS-SCIENCE), a section of its own with three sets behind a switcher:
+ * NVIDIA 2027, the ten flagship projects for the 2027–28 internship applications (`#/portfolio`); SWE 2027–28, a catalogue
+ * of forty projects in twenty areas with an eleven-project path (`#/portfolio/swe`); and Science 2027–28, seventeen
+ * electives where software meets other fields, with no path (`#/portfolio/science`): no Path chip, its progress over
+ * every project, and a direction chip ("CS → Medicine") from each project's first area. A list has the focus tile and countdown, the
  * timeline strip and a card per project (the catalogue's grouped by area, with Path · All and level filters);
- * `#/portfolio/<id>` is one project of either set (Overview · Tech doc · Ship). Nothing here reads or writes the plan's
+ * `#/portfolio/<id>` is one project of any set (Overview · Tech doc · Ship). Nothing here reads or writes the plan's
  * projects, the Internships screen's or the Library's project shelves: the data is its own chunk and the progress its
  * own table.
  */
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { usePaperStates } from '../db/state.ts';
 import { setPortfolioNotes, setPortfolioRepo, setPortfolioStatus, setTick, usePortfolioStates } from '../db/portfolio.ts';
 import { startTimer, useRunningTimer } from '../db/timer.ts';
@@ -19,7 +21,7 @@ import { today as todayDate } from '../lib/dates.ts';
 import { Markdown } from '../lib/markdown.tsx';
 import {
   allDoneWhen, cycleStatus, daysToEvent, hoursDone, isElective, isOverrun, isRepoUrl, portfolioLabel, portfolioRef, portfolioTrack, progressLine, progressOf, repoName, shipCount, statusLabel, statusOf,
-  tickedMilestones, timelineOf, windowLabel,
+  tickedMilestones, timelineOf, windowLabel, directionOf, shortSetName,
 } from '../lib/portfolio.ts';
 import { parseDoc, readmeSkeleton } from '../lib/project-doc.ts';
 import type { ProjectDoc } from '../lib/project-doc.ts';
@@ -173,9 +175,10 @@ function ProjectCard({ portfolio, project, state, today, nested = false }: { por
         </div>
         <StatusButton project={project} status={status} />
       </div>
-      {(project.core || project.level !== undefined) && (
+      {(project.core || project.level !== undefined || directionOf(project)) && (
         <p className="flex flex-wrap gap-1.5">
           {project.level !== undefined && <span className="well inline-flex items-center rounded-pill px-2.5 py-0.5 text-small font-semibold text-ink2" data-level={project.level}>{levelLabel(portfolio, project.level)}</span>}
+          {directionOf(project) && <DirectionChip direction={directionOf(project)!} />}
           {project.core && (
             <span className="well well-blue inline-flex items-center gap-1 rounded-pill px-2.5 py-0.5 text-small font-semibold text-blue-deep">
               <Icon name="star" size={12} />
@@ -254,7 +257,9 @@ function PortfolioList({ portfolio, states, today }: { portfolio: PortfolioSeed;
 function CatalogueCards({ portfolio, projects, states, today }: { portfolio: PortfolioSeed; projects: PortfolioProject[]; states: Map<string, PortfolioState>; today: string }) {
   const [showParam, setShow] = useQueryParam('show');
   const [levelParam, setLevel] = useQueryParam('level');
-  const path = showParam === 'path';
+  // A catalogue with no path (Science 2027–28: electives only) has no Path chip and ignores a stale show=path.
+  const hasPath = projects.some((p) => p.core);
+  const path = hasPath && showParam === 'path';
   const level = levelParam && /^[1-3]$/.test(levelParam) ? Number(levelParam) : null;
   const shown = projects.filter((p) => (!path || p.core) && (level === null || p.level === level));
   const groups = (portfolio.specs ?? []).map((spec) => ({ spec, cards: shown.filter((p) => p.spec === spec.id) })).filter((g) => g.cards.length > 0);
@@ -263,7 +268,7 @@ function CatalogueCards({ portfolio, projects, states, today }: { portfolio: Por
       <Chips
         label="Show"
         items={[
-          { key: 'path', label: 'Path', count: projects.filter((p) => p.core && (level === null || p.level === level)).length, pressed: path, onClick: () => setShow('path') },
+          ...(hasPath ? [{ key: 'path', label: 'Path', count: projects.filter((p) => p.core && (level === null || p.level === level)).length, pressed: path, onClick: () => setShow('path') }] : []),
           { key: 'all', label: 'All', count: projects.filter((p) => level === null || p.level === level).length, pressed: !path, onClick: () => setShow(null) },
           ...(portfolio.levels ?? []).map((l, i) => ({
             key: 'level-' + l.level,
@@ -277,7 +282,7 @@ function CatalogueCards({ portfolio, projects, states, today }: { portfolio: Por
       <p className="sr-only" role="status">
         {plural(shown.length, 'project') + ' shown'}
       </p>
-      {groups.length === 0 && <EmptyState>No project on the path at this level.</EmptyState>}
+      {groups.length === 0 && <EmptyState>{path ? 'No project on the path at this level.' : 'No project at this level.'}</EmptyState>}
       {groups.map(({ spec, cards }) => (
         <section key={spec.id} aria-labelledby={'portfolio-spec-' + spec.id} data-portfolio-spec={spec.id} className="flex flex-col gap-3">
           <div>
@@ -524,6 +529,11 @@ function ProjectPage({ portfolio, project, states, atlas, today }: { portfolio: 
     <>
       <Header title={project.code} backTo={setPath(portfolio)} backLabel={'Back to ' + setName(portfolio)} sub={<><PortfolioMark className="mr-1.5" />{'Project ' + project.number + ' · ' + statusLabel(status) + ' · ' + tickedMilestones(project, state).length + ' of ' + project.milestones.length + ' milestones'}</>} />
       <p className="mt-2 text-lead font-semibold leading-snug">{project.title}</p>
+      {directionOf(project) && (
+        <p className="mt-2 flex">
+          <DirectionChip direction={directionOf(project)!} />
+        </p>
+      )}
       {project.spec && (
         <p className="mt-1 text-meta text-ink2" data-project-area>
           {[portfolio.specs?.find((s) => s.id === project.spec)?.title ?? project.spec, project.level !== undefined ? 'Level ' + project.level + ' · ' + (portfolio.levels?.find((l) => l.level === project.level)?.title ?? '') : null].filter(Boolean).join(' · ')}
@@ -583,12 +593,43 @@ function setName(portfolio: PortfolioSeed): string {
   return portfolio.title ?? 'Portfolio';
 }
 
-/** The switcher between the sets, from each file's title. */
+/** "CS → Medicine": which way the project crosses fields, next to its level. */
+function DirectionChip({ direction }: { direction: string }) {
+  return (
+    <span className="well well-ice inline-flex items-center rounded-pill px-2.5 py-0.5 text-small font-semibold text-ice-deep" data-direction>
+      {direction}
+    </span>
+  );
+}
+
+/** Below 480 px: three full titles do not fit the switcher, so each shows its first word. */
+function useNarrow(): boolean {
+  const query = '(max-width: 479.98px)';
+  const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && window.matchMedia?.(query).matches === true);
+  useEffect(() => {
+    const media = window.matchMedia?.(query);
+    if (!media) return;
+    const update = (): void => setNarrow(media.matches);
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
+  return narrow;
+}
+
+/** The switcher between the sets, from each file's title; on a narrow screen its first word, the title still its name. */
 function SetSwitcher({ sets, current }: { sets: readonly PortfolioSeed[]; current: PortfolioSeed }) {
+  const narrow = useNarrow();
   if (sets.length < 2) return null;
   return (
     <div className="mt-3">
-      <SegmentedControl label="Portfolio set" value={current.key} onChange={(key) => navigate(setPath(sets.find((s) => s.key === key)!))} options={sets.map((s) => ({ value: s.key, label: setName(s) }))} lane={2} />
+      <SegmentedControl
+        label="Portfolio set"
+        value={current.key}
+        onChange={(key) => navigate(setPath(sets.find((s) => s.key === key)!))}
+        options={sets.map((s) => ({ value: s.key, label: narrow ? shortSetName(setName(s)) : setName(s), name: setName(s) }))}
+        lane={2}
+      />
     </div>
   );
 }
@@ -600,7 +641,7 @@ export function Portfolio({ id }: { id?: string }) {
   const sets = usePortfolio();
   const states = usePortfolioStates();
   const today = todayDate();
-  // `#/portfolio/<key>` is a set's list; any other id is a project of either set (ids are unique across them).
+  // `#/portfolio/<key>` is a set's list; any other id is a project of any set (ids are unique across them).
   const listed = sets?.find((s) => s.key !== 'nvidia' && s.key === id) ?? (id === undefined ? sets?.[0] : undefined);
   const owner = id && !listed ? sets?.find((s) => s.projects.some((p) => p.id === id)) : undefined;
   const project = owner?.projects.find((p) => p.id === id);
@@ -638,10 +679,12 @@ export function Portfolio({ id }: { id?: string }) {
     );
   }
   const intro = listed.intro.split(':')[0]!.replace(/\.$/, '') + '.';
-  const path = listed.specs ? listed.projects.filter((p) => p.core) : listed.projects;
+  // A catalogue counts its path; one with no path (Science 2027–28: electives only) counts all of it.
+  const hasPath = !!listed.specs && listed.projects.some((p) => p.core);
+  const path = hasPath ? listed.projects.filter((p) => p.core) : listed.projects;
   return (
     <Screen title={listed.key === 'nvidia' ? 'Portfolio' : setName(listed) + ' · Portfolio'}>
-      <Header title="Portfolio" backTo="/plan" backLabel="Back to Plan" sub={progressLine(path, states, today, listed.specs ? 'path milestones' : 'milestones')} />
+      <Header title="Portfolio" backTo="/plan" backLabel="Back to Plan" sub={progressLine(path, states, today, hasPath ? 'path milestones' : 'milestones')} />
       {listed.specs && (
         <p className="mt-1 text-meta text-ink2" data-catalogue-line>
           {plural(listed.projects.length, 'project') + ' · ' + listed.projects.reduce((n, p) => n + p.estHours, 0).toLocaleString('en-US') + ' h in the catalogue'}

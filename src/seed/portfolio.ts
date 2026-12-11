@@ -1,9 +1,10 @@
 /**
- * The portfolio (ATLAS-PORTFOLIO, ATLAS-SWE): two sets, each a projects.json with a tech doc (docs/<id>.md) and a design
+ * The portfolio (ATLAS-PORTFOLIO, ATLAS-SWE, ATLAS-SCIENCE): three sets, each a projects.json with a tech doc (docs/<id>.md) and a design
  * (design/<id>.yaml) per project. data/portfolio/ is NVIDIA 2027, the ten flagship projects for the 2027–28 internship
  * applications; data/portfolio/swe/ is SWE 2027–28, a catalogue of forty projects in twenty areas (`specs`), each with a
- * level (`levels`), eleven of them a dated path (`core: true`) and the rest electives with no schedule. Ids are unique
- * across both sets. They live in their own section and never mix with the plan's projects, the Internships screen's or the Library's
+ * level (`levels`), eleven of them a dated path (`core: true`) and the rest electives with no schedule; data/portfolio/science/
+ * is Science 2027–28, seventeen projects where software meets other fields, all electives (no path). Ids are unique
+ * across all sets. They live in their own section and never mix with the plan's projects, the Internships screen's or the Library's
  * project shelves: their own chunk (virtual:atlas-portfolio), their own progress table (`portfolio`, src/db/portfolio.ts).
  * The user's progress is never written back into the file.
  */
@@ -93,7 +94,7 @@ export type PortfolioFile = z.infer<typeof PortfolioFileSchema>;
 
 /** What the app's chunk holds: the file, with library ids resolved, and each project's doc (Markdown) and design. */
 export interface PortfolioSeed extends PortfolioFile {
-  /** The set's key in the address: 'nvidia' (#/portfolio) or 'swe' (#/portfolio/swe). */
+  /** The set's key in the address: 'nvidia' (#/portfolio), 'swe' (#/portfolio/swe) or 'science' (#/portfolio/science). */
   key: string;
   docs: Record<string, string>;
   designs: Record<string, Design>;
