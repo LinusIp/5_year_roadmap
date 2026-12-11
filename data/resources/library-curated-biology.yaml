@@ -4,7 +4,7 @@
 # developmental biology, bioinformatics). Added by the library curator on 2026-12-11; every link opened with curl
 # that day and its title matched.
 
-# ---- General and introductory biology (11)
+# ---- General and introductory biology (10)
 
 - id: "openstax-biology-2e"
   title: "Biology 2e"
@@ -86,23 +86,6 @@
   summary: "Eric Lander and Robert Weinberg's 2004 lectures on biochemistry, genetics, molecular and cell biology, with problem sets and exams with solutions."
   quality: 5
   priority: 1
-  tags: [general-biology]
-  alternatives: [mit-ocw-7-01sc-fundamentals-of-biology]
-
-- id: "mit-ocw-7-016-introductory-biology"
-  title: "Introductory Biology"
-  short: "MIT 7.016 Biology"
-  provider: "MIT OpenCourseWare"
-  type: "course"
-  url: "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/"
-  urlVerified: true
-  lastVerified: 2026-12-11
-  tracks: [bio]
-  level: "intro"
-  cost: "free"
-  estHours: 100
-  summary: "MIT's 2018 intro biology taught by Barbara Imperiali and Adam Martin, with a chemical-biology slant; lecture videos, problem sets and exams with solutions."
-  quality: 4
   tags: [general-biology]
   alternatives: [mit-ocw-7-01sc-fundamentals-of-biology]
 
@@ -1050,24 +1033,7 @@
   quality: 3
   tags: [developmental-biology]
 
-# ---- Bioinformatics and computational biology (7)
-
-- id: "rosalind-bioinformatics-problems"
-  title: "ROSALIND Problems"
-  short: "Rosalind"
-  provider: "Rosalind (Compeau, Pevzner et al.)"
-  type: "problems"
-  url: "https://rosalind.info/problems/list-view/"
-  urlVerified: true
-  lastVerified: 2026-12-11
-  tracks: [bio, swe]
-  level: "intermediate"
-  cost: "free"
-  estHours: 100
-  summary: "Over a hundred graded bioinformatics programming problems in tracks (Python Village, Bioinformatics Stronghold, Armory, Textbook Track, Algorithmic Heights), checked on submission."
-  quality: 5
-  priority: 1
-  tags: [bioinformatics, problem-book]
+# ---- Bioinformatics and computational biology (5)
 
 - id: "coursera-ucsd-bioinformatics-specialization"
   title: "Bioinformatics Specialization"
@@ -1085,7 +1051,7 @@
   summary: "Pevzner and Compeau's course sequence on bioinformatics algorithms: finding motifs in DNA, genome sequencing, comparing genes and genomes, molecular evolution and clustering, plus a capstone."
   quality: 4
   tags: [bioinformatics]
-  after: [rosalind-bioinformatics-problems]
+  after: [practice-rosalind]
 
 - id: "mit-ocw-7-91j-computational-systems-biology"
   title: "Foundations of Computational and Systems Biology"
@@ -1103,22 +1069,6 @@
   quality: 4
   tags: [bioinformatics, systems-biology]
 
-- id: "mit-ocw-6-047-computational-biology"
-  title: "Computational Biology"
-  short: "MIT 6.047 Comp Bio"
-  provider: "MIT OpenCourseWare (Manolis Kellis)"
-  type: "course"
-  url: "https://ocw.mit.edu/courses/6-047-computational-biology-fall-2015/"
-  urlVerified: true
-  lastVerified: 2026-12-11
-  tracks: [bio, ai]
-  level: "advanced"
-  cost: "free"
-  estHours: 70
-  summary: "Manolis Kellis's course on algorithmic and machine-learning foundations of computational biology, from alignment and HMMs to gene regulation and genomics, with problem sets."
-  quality: 4
-  tags: [bioinformatics]
-
 - id: "computational-biology-kellis-book"
   title: "Computational Biology - Genomes, Networks, and Evolution (Kellis et al.)"
   short: "Kellis Comp Bio Notes"
@@ -1134,7 +1084,7 @@
   summary: "The open text of MIT 6.047: sequence alignment, hidden Markov models, gene finding, regulatory networks, phylogenetics and population genomics."
   quality: 4
   tags: [bioinformatics]
-  after: [mit-ocw-6-047-computational-biology]
+  after: [ocw-mit-6-047-computational-biology-2015]
 
 - id: "primer-for-computational-biology-oneil"
   title: "A Primer for Computational Biology (O'Neil)"
