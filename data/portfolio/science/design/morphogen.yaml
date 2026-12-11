@@ -1,0 +1,71 @@
+overview: Two programs where every cell follows the same local rule. A reaction-diffusion simulator shows how two chemicals
+  form spots and stripes, and a neural cellular automaton learns a rule that grows an image from one cell and regrows it
+  after damage.
+learn:
+- name: Reaction-diffusion
+  ref: paper-turing-morphogenesis-1952
+- name: Neural cellular automata
+  ref: article-distill-growing-ca
+- name: GPU programming
+  ref: pmpp-book
+- name: Dynamical systems
+  ref: book-strogatz-nonlinear-dynamics-chaos
+stats:
+- value: '2'
+  label: chemicals in the Turing model
+- value: '1'
+  label: starting cell for the grown image
+components:
+- id: rd
+  name: Reaction-diffusion kernel
+  role: Updates two chemicals per cell each step.
+  tech: WebGPU or CUDA
+  talksTo: []
+  kind: core
+- id: ui
+  name: Interactive page
+  role: Lets you paint and change parameters live.
+  tech: TypeScript
+  talksTo:
+  - rd
+  kind: core
+- id: nca
+  name: Neural cellular automaton
+  role: A shared small network applied in every cell.
+  tech: PyTorch
+  talksTo: []
+  kind: core
+- id: regen
+  name: Regeneration tests
+  role: Damages patterns and measures repair.
+  tech: Python
+  talksTo:
+  - nca
+  kind: offline
+flow:
+- component: ui
+  text: You paint a little of chemical B into the grid.
+- component: rd
+  text: Each step, **diffusion** spreads the chemicals and the **reaction** converts them.
+- component: nca
+  text: In the second program, each cell reads its **neighbours** and updates its state with the shared network.
+- component: nca
+  text: From one seed cell, the image **grows**, and after damage it grows back.
+interface:
+  lang: wgsl
+  code: |-
+    // One Gray-Scott step: a and b are the two chemicals
+    let lap_a = laplacian(a, coord);
+    let lap_b = laplacian(b, coord);
+    let abb = a_c * b_c * b_c;
+    out_a = a_c + dt * (Da * lap_a - abb + F * (1.0 - a_c));
+    out_b = b_c + dt * (Db * lap_b + abb - (F + k) * b_c);
+decisions:
+- choice: Double-buffered GPU textures
+  instead: Updating in place
+  why: Every cell must read the previous step, not a mix of old and new.
+- choice: Damage during training
+  instead: Training growth only
+  why: Repair has to be learned; the comparison shows how much.
+watchOut: Explicit updates are only stable for small enough time steps relative to the diffusion rates. If patterns turn
+  to noise or infinity, halve the step before changing anything else.

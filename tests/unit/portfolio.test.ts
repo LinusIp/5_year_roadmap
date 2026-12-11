@@ -14,7 +14,7 @@ import { paceForBlock } from '../../src/lib/forecast.ts';
 import { laneBalance } from '../../src/lib/pace.ts';
 import { defaultSettings } from '../../src/lib/settings.ts';
 import {
-  allDoneWhen, currentProject, cycleStatus, daysToEvent, defaultStatus, isElective, isOverrun, isPortfolioRef, isRepoUrl, matchesSearch, planRowMeta, portfolioLabel, portfolioRef, portfolioTrack, progressLine, progressOf,
+  allDoneWhen, currentProject, cycleStatus, directionOf, shortSetName, daysToEvent, defaultStatus, isElective, isOverrun, isPortfolioRef, isRepoUrl, matchesSearch, planRowMeta, portfolioLabel, portfolioRef, portfolioTrack, progressLine, progressOf,
   statusOf, timelineOf, windowLabel,
 } from '../../src/lib/portfolio.ts';
 import { parsePortfolio, renderPortfolio } from '../../src/sync/files.ts';
@@ -22,7 +22,7 @@ import { idOfPortfolioPath, isPulledPath, pathsForRecord, portfolioPath } from '
 import { PortfolioFileSchema, readPortfolio } from '../../src/seed/portfolio.ts';
 import type { PortfolioProject } from '../../src/seed/portfolio.ts';
 
-/** The portfolio (ATLAS-PORTFOLIO, ATLAS-SWE): data/portfolio/ and data/portfolio/swe/, the loader's checks, the rules and the progress store. */
+/** The portfolio (ATLAS-PORTFOLIO, ATLAS-SWE, ATLAS-SCIENCE): data/portfolio/, data/portfolio/swe/ and data/portfolio/science/, the loader's checks, the rules and the progress store. */
 const seed = loadSeedOrThrow();
 const internships = loadInternships(seed).goals;
 const aliases = loadAliases(seed);
@@ -32,6 +32,8 @@ const project = (id: string): PortfolioProject => portfolio.projects.find((p) =>
 const sweLoaded = loadPortfolio({ seed, internships, aliases: aliases.aliases }, PORTFOLIO_SETS[1]);
 const swe = sweLoaded.portfolio!;
 const sweProject = (id: string): PortfolioProject => swe.projects.find((p) => p.id === id)!;
+const scienceLoaded = loadPortfolio({ seed, internships, aliases: aliases.aliases }, PORTFOLIO_SETS[2]);
+const science = scienceLoaded.portfolio!;
 const state = (patch: Partial<PortfolioState> = {}): PortfolioState => ({ id: 'nanoserve', milestones: [], doneWhen: [], ship: [], ...patch });
 
 const dirs: string[] = [];
@@ -211,7 +213,7 @@ describe('the SWE 2027–28 catalogue', () => {
   it('keeps every id apart from the NVIDIA set’s, and a project id in both sets fails', () => {
     const both = loadPortfolios({ seed, internships, aliases: aliases.aliases });
     expect(both.errors).toEqual([]);
-    expect(both.sets.map((s) => s.key)).toEqual(['nvidia', 'swe']);
+    expect(both.sets.map((s) => s.key)).toEqual(['nvidia', 'swe', 'science']);
     const dir = mkdtempSync(join(tmpdir(), 'atlas-portfolio-'));
     dirs.push(dir);
     cpSync(join(DATA_DIR, 'portfolio'), join(dir, 'portfolio'), { recursive: true });
@@ -262,6 +264,52 @@ describe('the SWE 2027–28 catalogue', () => {
     // An elective is named only while it is being built.
     expect(planRowMeta(swe.projects, new Map([['kernel', state({ id: 'kernel', status: 'building' })]]), '2026-12-02')).toBe('40 projects · building kernel');
     expect(progressLine(swe.projects.filter((p) => p.core), new Map(), '2026-12-02', 'path milestones')).toBe('0 of 55 path milestones · 0 building');
+  });
+});
+
+describe('the Science 2027–28 set', () => {
+  it('loads with no errors: 17 projects, 79 milestones, 1,750 h, 9 specs, every project an elective with no schedule', () => {
+    expect(scienceLoaded.errors).toEqual([]);
+    expect(scienceLoaded.warnings).toEqual([]);
+    expect(science.key).toBe('science');
+    expect(science.title).toBe('Science 2027–28');
+    expect(science.projects).toHaveLength(17);
+    expect(science.projects.reduce((n, p) => n + p.milestones.length, 0)).toBe(79);
+    expect(science.projects.reduce((n, p) => n + p.estHours, 0)).toBe(1750);
+    expect(science.specs).toHaveLength(9);
+    expect(science.projects.every((p) => p.core === false && p.schedule.length === 0 && isElective(p))).toBe(true);
+    expect(science.projects.map((p) => p.number)).toEqual(Array.from({ length: 17 }, (_, i) => i + 1));
+  });
+
+  it('counts every project in its progress line, with no path to count', () => {
+    expect(progressLine(science.projects, new Map(), '2026-12-11')).toBe('0 of 79 milestones · 0 building');
+  });
+
+  it('says "none started" on Plan\u2019s row until one is begun, names the one being built, and "all done" only when all are', () => {
+    expect(planRowMeta(science.projects, new Map(), '2026-12-11')).toBe('17 electives · none started');
+    expect(planRowMeta(science.projects, new Map([['mdgpu', state({ id: 'mdgpu', status: 'building' })]]), '2026-12-11')).toBe('17 electives · building mdgpu');
+    expect(planRowMeta(science.projects, new Map([['mdgpu', state({ id: 'mdgpu', status: 'done' })]]), '2026-12-11')).toBe('17 electives · 1 done');
+    const allDone = new Map(science.projects.map((p) => [p.id, state({ id: p.id, status: 'done' })]));
+    expect(planRowMeta(science.projects, allDone, '2026-12-11')).toBe('17 electives · all done');
+  });
+
+  it('names each project\u2019s direction from its first area, and gives the switcher a short label', () => {
+    expect(directionOf(science.projects.find((p) => p.id === 'medseg')!)).toBe('CS → Medicine');
+    expect(science.projects.every((p) => directionOf(p) !== null)).toBe(true);
+    expect(swe.projects.some((p) => directionOf(p) !== null)).toBe(false);
+    expect(['NVIDIA 2027', 'SWE 2027–28', 'Science 2027–28'].map(shortSetName)).toEqual(['NVIDIA', 'SWE', 'Science']);
+  });
+
+  it('refuses an id copied from the SWE set', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'atlas-portfolio-'));
+    dirs.push(dir);
+    cpSync(join(DATA_DIR, 'portfolio'), join(dir, 'portfolio'), { recursive: true });
+    const file = join(dir, 'portfolio', 'science', 'projects.json');
+    const json = JSON.parse(readFileSync(file, 'utf8'));
+    json.projects[0].id = swe.projects[0]!.id;
+    writeFileSync(file, JSON.stringify(json));
+    const errors = loadPortfolios({ seed, internships, dataDir: dir, aliases: aliases.aliases }).errors;
+    expect(errors.some((e) => e.startsWith('data/portfolio/science/projects.json: the id "' + swe.projects[0]!.id + '" (a project) is already used in data/portfolio/swe/projects.json'))).toBe(true);
   });
 });
 

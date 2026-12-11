@@ -1,0 +1,70 @@
+overview: An evaluation and optimisation study of an ML weather model. Initial conditions stream from a public cloud store,
+  the model forecasts ten days ahead, and standard scores compare it with a physics baseline globally and for Central Asia.
+  Profiling then makes inference faster while checking that skill holds.
+learn:
+- name: ML medium-range forecasting
+  ref: paper-graphcast
+- name: Hybrid ML and physics models
+  ref: paper-neuralgcm
+- name: Forecast benchmarks
+  ref: repo-weatherbench2
+- name: Neural-operator weather models
+  ref: paper-fourcastnet
+stats:
+- value: '10'
+  label: days of forecast lead time
+- value: '2'
+  label: 'regions scored: global and Central Asia'
+components:
+- id: data
+  name: Data loader
+  role: Reads reanalysis lazily from Zarr.
+  tech: xarray · Zarr
+  talksTo: []
+  kind: core
+- id: model
+  name: Forecast model
+  role: Rolls the atmosphere forward in fixed steps.
+  tech: JAX · GraphCast or NeuralGCM
+  talksTo:
+  - data
+  kind: core
+- id: score
+  name: Scoring
+  role: Computes standard metrics by lead time and region.
+  tech: WeatherBench 2
+  talksTo:
+  - model
+  kind: core
+- id: prof
+  name: Profiler
+  role: Finds the slow parts of inference.
+  tech: Nsight Systems
+  talksTo:
+  - model
+  kind: offline
+flow:
+- component: data
+  text: Initial conditions for a start date are read from the **cloud store**.
+- component: model
+  text: The model steps forward to ten days, saving each **lead time**.
+- component: score
+  text: Forecasts are scored against reanalysis, with **area weighting** and a regional mask.
+- component: model
+  text: After profiling, the faster model is rescored to check **skill** is unchanged.
+interface:
+  lang: python
+  code: |-
+    ds = xr.open_zarr(ERA5_PATH, chunks={})        # lazy: nothing is read yet
+    init = ds.sel(time=start)[VARIABLES]
+    forecast = model.rollout(init, steps=40)       # 6-hour steps to 10 days
+    rmse = weighted_rmse(forecast, truth, weights=np.cos(np.deg2rad(ds.latitude)))
+decisions:
+- choice: Published scores as a check
+  instead: Trusting your own pipeline
+  why: Matching the benchmark first proves the evaluation is right.
+- choice: Rescoring after every optimisation
+  instead: Measuring speed only
+  why: A faster model that forecasts worse is not an improvement.
+watchOut: Grid cells near the poles cover far less area than at the equator. Weight every global average by the cosine of
+  latitude, or your scores will not match anyone else's.

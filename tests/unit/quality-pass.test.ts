@@ -54,8 +54,9 @@ describe('the rows the pass dropped', () => {
   it('are gone, except the one on the plan, and nothing comes after one', () => {
     const ids = new Set([...raw.resources, ...raw.papers].map((r) => r.id));
     // 16,422 after the quality pass, 7,650 after the "four stars and up" pass (7,640 rows), 7,691 after the upgrade pass,
-    // 7,751 after the coverage pass.
-    expect(raw.resources.length).toBeLessThan(7_800);
+    // 7,751 after the coverage pass, 7,820 after the Science pass (library v31: 36 rows, and MIT 5.111SC aliased to the
+    // row the Library had).
+    expect(raw.resources.length).toBeLessThan(7_900);
     expect(raw.resources.length).toBeGreaterThan(7_600);
     // 30 Days of Python was graded 1 or 2, but it is on the plan (phase y1-p0, lane B) with its units and its certificate.
     expect(ids.has('30-days-of-python')).toBe(true);

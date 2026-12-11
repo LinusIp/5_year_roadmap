@@ -279,6 +279,18 @@ for (const theme of ['light', 'dark'] as const) {
     await expect(page.getByRole('img', { name: /^Diagram of / })).toBeVisible();
     await expect(page).toHaveScreenshot('portfolio-swe-doc-' + theme + '.png', { animations: 'disabled', maxDiffPixelRatio: 0.002 });
   });
+
+  test('the Science 2027–28 set on a phone (ATLAS-SCIENCE): the three-set switcher with short labels, the list and a project page, match the committed screenshots, ' + theme + ' theme', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await importDemo(page, theme);
+    await open(page, './#/portfolio/science');
+    await expect(page.locator('[data-portfolio-card]')).toHaveCount(17);
+    await expect(page.getByRole('radiogroup', { name: 'Portfolio set' }).getByRole('radio')).toHaveText(['NVIDIA', 'SWE', 'Science']);
+    await expect(page).toHaveScreenshot('portfolio-science-' + theme + '.png', { animations: 'disabled', maxDiffPixelRatio: 0.002 });
+    await open(page, './#/portfolio/mdgpu');
+    await expect(page.locator('[data-direction]').first()).toBeVisible();
+    await expect(page).toHaveScreenshot('portfolio-science-project-' + theme + '.png', { animations: 'disabled', maxDiffPixelRatio: 0.002 });
+  });
 }
 
 for (const theme of ['light', 'dark'] as const) {

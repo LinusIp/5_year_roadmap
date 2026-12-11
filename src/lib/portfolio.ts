@@ -128,7 +128,10 @@ export function shipCount(rules: PortfolioFile['rules'], state: PortfolioState |
   return rules.filter((r) => ticked.has(r.id)).length;
 }
 
-/** "9 of 47 milestones · 2 building"; the SWE list counts its path: "0 of 55 path milestones · 1 building". */
+/**
+ * "9 of 47 milestones · 2 building"; the SWE list counts its path: "0 of 55 path milestones · 1 building"; a catalogue
+ * with no path (Science 2027–28) counts every project, with the plain noun.
+ */
 export function progressLine(projects: readonly PortfolioProject[], states: ReadonlyMap<string, PortfolioState>, today: string, noun = 'milestones'): string {
   const total = projects.reduce((n, p) => n + p.milestones.length, 0);
   const done = projects.reduce((n, p) => n + tickedMilestones(p, states.get(p.id)).length, 0);
@@ -147,11 +150,23 @@ export function currentProject(projects: readonly PortfolioProject[], states: Re
   return ordered.find((p) => status(p) === 'building') ?? dated.find((p) => status(p) === 'next') ?? dated.find((p) => status(p) !== 'done');
 }
 
-/** "10 projects · building nanoserve" (or "next: kernel-lab"); Plan puts "Portfolio · <set>" before it. */
+/**
+ * "10 projects · building nanoserve" (or "next: kernel-lab"); Plan puts "Portfolio · <set>" before it. A set of electives
+ * only (Science 2027–28: nothing dated) says "17 electives · none started" until one is begun, never "all done" before
+ * every project is.
+ */
 export function planRowMeta(projects: readonly PortfolioProject[], states: ReadonlyMap<string, PortfolioState>, today: string): string {
   const current = currentProject(projects, states, today);
+  const status = (p: PortfolioProject): PortfolioStatus => statusOf(p, states.get(p.id), today);
+  if (projects.length > 0 && projects.every(isElective)) {
+    const count = projects.length + (projects.length === 1 ? ' elective' : ' electives');
+    if (current) return count + ' · building ' + current.code;
+    const done = projects.filter((p) => status(p) === 'done').length;
+    if (done === projects.length) return count + ' · all done';
+    return count + ' · ' + (done === 0 ? 'none started' : done + ' done');
+  }
   const count = projects.length + (projects.length === 1 ? ' project' : ' projects');
-  if (!current) return count + ' · all done';
+  if (!current) return count + (projects.every((p) => status(p) === 'done') ? ' · all done' : '');
   return count + ' · ' + (statusOf(current, states.get(current.id), today) === 'building' ? 'building ' : 'next: ') + current.code;
 }
 
@@ -233,4 +248,15 @@ export function portfolioTime(logs: readonly DayLog[]): { label: string; minutes
     }
   }
   return [...byRef.values()].sort((a, b) => b.minutes - a.minutes || a.label.localeCompare(b.label));
+}
+
+/** A project's direction, when its first area names one ("CS → Medicine", "Neuroscience ↔ CS"): its chip. */
+export function directionOf(project: Pick<PortfolioProject, 'areas'>): string | null {
+  const first = project.areas[0];
+  return first && /[→↔]/.test(first) ? first : null;
+}
+
+/** A set's label in the switcher on a narrow screen: its title's first word (NVIDIA, SWE, Science). */
+export function shortSetName(title: string): string {
+  return title.trim().split(/\s+/)[0] ?? title;
 }

@@ -1,0 +1,75 @@
+overview: A detector that learns what normal looks like for each of your services and flags behaviour that does not fit.
+  eBPF records system calls with little overhead, an n-gram 'self' database and a sequence model each score windows of calls,
+  and false alarms are measured as carefully as detections.
+learn:
+- name: Immune-inspired intrusion detection
+  ref: paper-forrest-sense-of-self
+- name: Kernel tracing
+  ref: docs-ebpf
+- name: Tracing tools
+  ref: repo-bpftrace
+- name: Anomaly detection
+  ref: paper-unifying-review-anomaly-detection
+stats:
+- value: '2'
+  label: of your services monitored
+- value: '2'
+  label: detectors compared
+components:
+- id: trace
+  name: Tracer
+  role: Records system calls per process.
+  tech: eBPF
+  talksTo:
+  - window
+  kind: core
+- id: window
+  name: Windowing
+  role: Cuts traces into short sequences.
+  tech: Python
+  talksTo: []
+  kind: core
+- id: ngram
+  name: Self database
+  role: Stores normal n-grams and scores mismatches.
+  tech: Python
+  talksTo:
+  - window
+  kind: core
+- id: seq
+  name: Sequence model
+  role: Scores how likely each sequence is.
+  tech: PyTorch
+  talksTo:
+  - window
+  kind: core
+- id: harness
+  name: Evaluation harness
+  role: Replays normal traffic and injects safe faults.
+  tech: Docker · Python
+  talksTo:
+  - trace
+  kind: offline
+flow:
+- component: trace
+  text: eBPF records every **system call** a service makes.
+- component: window
+  text: Calls are cut into short overlapping **windows**.
+- component: ngram
+  text: The self database counts windows never seen in normal operation.
+- component: seq
+  text: The sequence model scores each window's likelihood, and low scores raise an **alert**.
+interface:
+  lang: bash
+  code: |-
+    # Count system calls by number for your own service, every 10 seconds
+    bpftrace -e 'tracepoint:raw_syscalls:sys_enter /comm == "bookit"/ { @[args->id] = count(); } interval:s:10 { print(@); clear(@); }'
+decisions:
+- choice: Only your own services
+  instead: Monitoring other systems
+  why: It keeps the project ethical and legal, and you know the ground truth.
+- choice: False alarms as a first-class metric
+  instead: Detection rate alone
+  why: A detector that alarms every hour is switched off.
+watchOut: Normal behaviour changes with every deploy and config change. Record when the self database was built, and measure
+  how false alarms rise after a release.

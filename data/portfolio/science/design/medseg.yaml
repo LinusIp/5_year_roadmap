@@ -1,0 +1,82 @@
+overview: A 3D segmentation study on public CT scans. nnU-Net and TotalSegmentator set the bar, a MONAI pipeline is built
+  and compared, and every result is reported per organ with confidence intervals. Uncertainty maps and a by-eye review in
+  3D Slicer show where and why the models fail.
+learn:
+- name: U-Net
+  ref: paper-unet
+- name: Self-configuring segmentation
+  ref: paper-nnunet
+- name: Medical imaging in PyTorch
+  ref: docs-monai
+- name: Clinical ML
+  ref: ocw-mit-6-s897-ml-healthcare-2019
+stats:
+- value: '3'
+  label: methods compared
+- value: '20'
+  label: worst cases reviewed by eye
+components:
+- id: io
+  name: Data loading
+  role: Reads CT volumes and labels with correct spacing and orientation.
+  tech: NiBabel · SimpleITK
+  talksTo: []
+  kind: core
+- id: train
+  name: Training
+  role: 3D U-Net with patch sampling and augmentation.
+  tech: MONAI · PyTorch
+  talksTo:
+  - io
+  kind: core
+- id: infer
+  name: Inference
+  role: Sliding-window prediction with uncertainty.
+  tech: MONAI
+  talksTo:
+  - train
+  kind: core
+- id: eval
+  name: Evaluation
+  role: Per-organ metrics with bootstrap intervals.
+  tech: Python
+  talksTo:
+  - infer
+  kind: core
+- id: slicer
+  name: Review
+  role: Visual check of predictions and failures.
+  tech: 3D Slicer
+  talksTo:
+  - eval
+  kind: offline
+flow:
+- component: io
+  text: A CT scan is resampled and clipped to a **Hounsfield** window.
+- component: train
+  text: The 3D U-Net trains on random **patches** with augmentation.
+- component: infer
+  text: Inference slides a window over the volume and records **uncertainty** from flips.
+- component: eval
+  text: Dice and surface distance are computed **per organ**, with intervals.
+interface:
+  lang: python
+  code: |-
+    transforms = Compose([
+        LoadImaged(keys=["image", "label"]), EnsureChannelFirstd(keys=["image", "label"]),
+        Orientationd(keys=["image", "label"], axcodes="RAS"),
+        Spacingd(keys=["image", "label"], pixdim=(1.5, 1.5, 2.0), mode=("bilinear", "nearest")),
+        ScaleIntensityRanged(keys=["image"], a_min=-175, a_max=250, b_min=0.0, b_max=1.0, clip=True),
+    ])
+decisions:
+- choice: nnU-Net as the bar
+  instead: Comparing with a weak baseline
+  why: Most new methods do not beat nnU-Net; saying so honestly is the point.
+- choice: Per-organ metrics with intervals
+  instead: One mean Dice
+  why: Small organs fail differently, and a mean hides them.
+- choice: Research-only labelling
+  instead: Presenting a clinical tool
+  why: Clinical use needs regulatory approval this project cannot have.
+watchOut: Check orientation and spacing on every loaded scan by overlaying the label in 3D Slicer. A flipped axis can still
+  give a plausible-looking but wrong result.

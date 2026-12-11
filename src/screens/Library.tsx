@@ -400,7 +400,7 @@ export function Library({ openId }: { openId?: string }) {
   // A few thousand entries (ATLAS-LIBRARY): the search runs on a deferred query, so typing never waits for the results.
   const deferredQuery = useDeferredValue(query ?? '');
   const matched = useMemo(() => search(index, deferredQuery), [index, deferredQuery]);
-  // The portfolio (ATLAS-PORTFOLIO, ATLAS-SWE) answers a search in a group of its own, both sets, each project labelled
+  // The portfolio (ATLAS-PORTFOLIO, ATLAS-SWE) answers a search in a group of its own, every set, each project labelled
   // with its set (and its area in the catalogue); its chunk loads with the first search.
   const portfolio = usePortfolio(Boolean(deferredQuery));
   const portfolioHits = useMemo(

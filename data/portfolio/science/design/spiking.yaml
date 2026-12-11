@@ -1,0 +1,80 @@
+overview: A path from biology to computing in one codebase. Neuron models are simulated as differential equations, scaled
+  up to large networks on the GPU, and then turned into trainable spiking networks whose accuracy and operation counts are
+  compared with ordinary networks.
+learn:
+- name: The action potential
+  ref: paper-hodgkin-huxley-1952
+- name: Neuron and network models
+  ref: book-neuronal-dynamics
+- name: Computational neuroscience practice
+  ref: repo-neuromatch-compneuro
+- name: Training spiking networks
+  ref: repo-snntorch
+- name: Neuromorphic software
+  ref: repo-lava-nc
+stats:
+- value: 100,000
+  label: neurons in the GPU network
+- value: '2'
+  label: datasets for spiking against ordinary networks
+components:
+- id: neuron
+  name: Neuron models
+  role: Hodgkin-Huxley and integrate-and-fire equations.
+  tech: NumPy · JAX
+  talksTo: []
+  kind: core
+- id: net
+  name: Network simulator
+  role: Updates all neurons in parallel and delivers spikes.
+  tech: GPU arrays · sparse matrices
+  talksTo:
+  - neuron
+  kind: core
+- id: snn
+  name: Spiking-network training
+  role: Surrogate-gradient training through time.
+  tech: snnTorch
+  talksTo:
+  - neuron
+  kind: core
+- id: count
+  name: Operation counter
+  role: Counts spikes, synaptic operations and multiply-adds.
+  tech: Python
+  talksTo:
+  - snn
+  kind: core
+- id: lava
+  name: Neuromorphic run
+  role: Runs a trained network in Lava.
+  tech: Lava
+  talksTo:
+  - snn
+  kind: offline
+flow:
+- component: neuron
+  text: Injected current drives the **Hodgkin-Huxley** equations to fire an action potential.
+- component: net
+  text: Simplified neurons are connected by the thousand and simulated together on the GPU.
+- component: snn
+  text: A spiking network learns with a **surrogate gradient** for the spike.
+- component: count
+  text: Each inference's **synaptic operations** are counted against an ordinary network's multiply-adds.
+interface:
+  lang: python
+  code: |-
+    lif = snn.Leaky(beta=0.9, spike_grad=surrogate.fast_sigmoid(slope=25))
+    mem = lif.init_leaky()
+    for t in range(num_steps):
+        cur = fc(x[t])
+        spk, mem = lif(cur, mem)      # spikes are 0/1; gradients flow through the surrogate
+decisions:
+- choice: Starting from Hodgkin-Huxley
+  instead: Starting from a spiking-network library
+  why: The biology is the reason the model has the shape it has.
+- choice: Counting operations, not claiming energy
+  instead: Quoting neuromorphic energy figures
+  why: Without the hardware, operations are the honest measure.
+watchOut: 'Hodgkin-Huxley is stiff: its gating variables change very fast. Check your integrator''s error at two step sizes
+  before trusting any spike shape.'

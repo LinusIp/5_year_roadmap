@@ -1,5 +1,5 @@
 {
-  "about": "Ids the Atlas Library file (atlas-resources.jsonl) gives rows the Library holds under an older id: the import merged them by URL, by title on the same shelf or as a checked pair (scripts/lib/resource-import.ts). A data file written against the file's ids (data/portfolio/) resolves through this map; the Library's own ids never change. Generated from the 7,679-row import's merges (pull request #53). Three more from the SWE catalogue (library v29 and v30): two curated duplicates removed and the PMPP 4th edition replaced by the 5th.",
+  "about": "Ids the Atlas Library file (atlas-resources.jsonl) gives rows the Library holds under an older id: the import merged them by URL, by title on the same shelf or as a checked pair (scripts/lib/resource-import.ts). A data file written against the file's ids (data/portfolio/) resolves through this map; the Library's own ids never change. Generated from the 7,679-row import's merges (pull request #53). Three more from the SWE catalogue (library v29 and v30): two curated duplicates removed and the PMPP 4th edition replaced by the 5th. One from the Science 2027–28 pass (library v31): MIT 5.111SC, already held as mit-5-111.",
   "aliases": {
     "article-annotated-diffusion": "annotated-diffusion",
     "article-box2d-publications": "catto-box2d-publications",
@@ -236,6 +236,7 @@
     "video-course-databook-brunton-kutz": "brunton-databook",
     "video-course-fastai-part2-stable-diffusion": "fastai-part-2",
     "video-mit-6-042j-fall-2010": "mit-6-042j",
-    "video-phils-lab": "phils-lab"
+    "video-phils-lab": "phils-lab",
+    "ocw-mit-5-111sc-chemistry-2014": "mit-5-111"
   }
 }
