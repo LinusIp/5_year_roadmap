@@ -3092,3 +3092,18 @@ in 1 to 7 s. The Worker now asks Flash Lite first (`GEMINI_MODEL`), waits at mos
 (`thinkingLevel: low`, dropped if a model refuses it). Gemini 2.5 is closed to new keys; AI Studio keys now also start
 with `AQ.`, so every key goes to the Gemini API. Busy spells remain possible on the free tier; a paid AI Studio key
 gets priority.
+
+## The Science 2027–28 set: a catalogue with no path (ATLAS-SCIENCE)
+
+**No path is a state of the data, not a new kind of file.** Science 2027–28 has the SWE file's shape; that none of its
+projects is `core` is what makes it pathless. The header, the filter row and Plan's row read that from the projects, so
+a later set with or without a path needs no flag.
+
+**"All done" only when it is true.** A set whose projects are all electives has no "next" to name; Plan's row counts
+electives and says what is happening ("none started", "building mdgpu", "2 done"), never "all done" over a set nobody
+has started.
+
+**A duplicate row is aliased, not added.** The file's MIT 5.111SC is a row the Library holds under another id, with the
+same URL. As in every import, it merges through `data/library-aliases.json`: the portfolio keeps the file's id, the
+Library keeps its own, and no id changes.
+

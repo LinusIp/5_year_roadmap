@@ -1,0 +1,78 @@
+overview: A learned replacement for a flow solver. A classical solver generates a thousand flows past different shapes,
+  neural operators learn the map from shape and conditions to the whole flow field, and a careful evaluation measures how
+  far the surrogate can be trusted.
+learn:
+- name: CFD basics
+  ref: course-cfd-python-12-steps
+- name: Fourier neural operators
+  ref: fourier-neural-operator
+- name: DeepONet
+  ref: paper-deeponet
+- name: Physics-informed networks
+  ref: paper-pinn
+- name: Why PINNs fail
+  ref: paper-pinn-failure-modes
+stats:
+- value: 1,000
+  label: simulations in the dataset
+- value: '3'
+  label: surrogate methods compared
+components:
+- id: gen
+  name: Case generator
+  role: Makes shapes and flow conditions.
+  tech: Python
+  talksTo:
+  - solver
+  kind: core
+- id: solver
+  name: CFD solver
+  role: Runs each case and saves the fields.
+  tech: CFD Python or OpenFOAM
+  talksTo: []
+  kind: core
+- id: data
+  name: Dataset
+  role: Fields on a common grid with a body mask.
+  tech: NumPy · HDF5
+  talksTo:
+  - solver
+  kind: core
+- id: models
+  name: Surrogates
+  role: FNO, DeepONet and a physics-informed network.
+  tech: PyTorch · neuraloperator
+  talksTo:
+  - data
+  kind: core
+- id: eval
+  name: Evaluation
+  role: Field, drag, lift and conservation errors.
+  tech: Python
+  talksTo:
+  - models
+  kind: offline
+flow:
+- component: gen
+  text: A shape and a **Reynolds number** are drawn for each case.
+- component: solver
+  text: The solver runs the case to a steady or time-averaged flow.
+- component: data
+  text: Fields are put on a **common grid** with a mask for the body.
+- component: models
+  text: The neural operator learns to map shape and conditions to the **whole field**.
+interface:
+  lang: python
+  code: |-
+    model = FNO(n_modes=(32, 32), hidden_channels=64, in_channels=3, out_channels=3)
+    # in: [mask, Re (broadcast), signed distance]   out: [u, v, p] on a 128x128 grid
+    pred = model(x)                    # milliseconds instead of minutes
+decisions:
+- choice: Testing outside the training range
+  instead: Only interpolating
+  why: Designers will push the surrogate beyond its data; the report must say what happens.
+- choice: Counting data-generation cost
+  instead: Quoting the per-prediction speed-up alone
+  why: The surrogate only pays off after enough predictions.
+watchOut: Average error hides the places that matter. Report error near the body and in the wake separately, and check drag,
+  because that is the number an engineer will use.

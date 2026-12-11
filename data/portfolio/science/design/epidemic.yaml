@@ -1,0 +1,71 @@
+overview: 'One set of equations applied to three things: abstract spread on networks, a simulated outbreak with defenders,
+  and a real gossip protocol. The simulations show how network shape and response speed change spread, and the gossip cluster
+  checks the model against running code.'
+learn:
+- name: Gossip protocols
+  ref: paper-demers-epidemic-algorithms
+- name: Modelling outbreaks defensively
+  ref: paper-staniford-0wn-internet
+- name: Spread on scale-free networks
+  ref: paper-epidemic-scale-free-networks
+- name: Dynamical systems
+  ref: book-strogatz-nonlinear-dynamics-chaos
+stats:
+- value: '3'
+  label: graph types simulated
+- value: '50'
+  label: nodes in the gossip cluster
+components:
+- id: sir
+  name: SIR models
+  role: Equations and stochastic simulations on graphs.
+  tech: NumPy · SciPy · NetworkX
+  talksTo: []
+  kind: core
+- id: contain
+  name: Containment model
+  role: Adds detection delay and patching to the simulation.
+  tech: Python
+  talksTo:
+  - sir
+  kind: core
+- id: gossip
+  name: Gossip nodes
+  role: Push-pull gossip of updates and membership.
+  tech: Go · Docker Compose
+  talksTo: []
+  kind: core
+- id: compare
+  name: Model check
+  role: Fits and compares model curves with measured spread.
+  tech: Python
+  talksTo:
+  - sir
+  - gossip
+  kind: core
+flow:
+- component: sir
+  text: Spread is simulated on random, small-world and **scale-free** graphs.
+- component: contain
+  text: Detection delay and patching rate are varied to see how outbreak size changes.
+- component: gossip
+  text: Each round, every node exchanges updates with **random peers**.
+- component: compare
+  text: The measured spread is compared with the model's **prediction**.
+interface:
+  lang: python
+  code: |-
+    def sir(t, y, beta, gamma):
+        s, i, r = y
+        return [-beta * s * i, beta * s * i - gamma * i, gamma * i]
+
+    # gossip with fan-out f per round behaves like beta = f with no recovery until everyone knows
+decisions:
+- choice: Simulated graphs only for outbreaks
+  instead: Experiments on real networks
+  why: Spreading code across real machines is harmful and unnecessary to learn the dynamics.
+- choice: A real gossip protocol as the check
+  instead: Simulation only
+  why: Running code shows where the clean equations stop matching reality.
+watchOut: Container clocks can differ by milliseconds, which distorts measured spread. Measure in rounds counted by the
+  protocol itself, not in wall-clock time across machines.

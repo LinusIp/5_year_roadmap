@@ -1,0 +1,2057 @@
+{
+  "version": 1,
+  "updated": "2026-12-11",
+  "title": "Science 2027–28",
+  "intro": "Seventeen projects where software engineering meets other fields, in both directions. Computing applied to biology, chemistry, materials, mechanical engineering, medicine and climate; and ideas from biology, neuroscience, epidemiology and physics applied back to computing. Each is held to the same standard as the other sets: a design doc, results against the field's own baseline, tests in CI and a write-up.",
+  "focus_note": "All seventeen are electives: there is no path, because the NVIDIA set and the SWE path already fill the calendar. Take one in place of an SWE elective of similar size when a role or a lab calls for it: medseg or clinicalml for healthcare teams, mdgpu, surrogate or weatherml for NVIDIA's scientific-computing teams, dcthermal or chipflow for hardware and data-centre roles, aligner for genomics. Before starting, find someone in the field to check the question.",
+  "specs": [
+    {
+      "id": "biology",
+      "title": "Biology and bioinformatics",
+      "blurb": "Computing applied to genomes: sequence analysis and fast alignment."
+    },
+    {
+      "id": "chemistry",
+      "title": "Chemistry and materials",
+      "blurb": "Molecules, molecular simulation on the GPU, and batteries."
+    },
+    {
+      "id": "mechanical",
+      "title": "Mechanical engineering",
+      "blurb": "Finite elements and learned surrogates for flow."
+    },
+    {
+      "id": "medicine",
+      "title": "Medicine",
+      "blurb": "Medical imaging and clinical data, evaluated with the care they need."
+    },
+    {
+      "id": "neuro",
+      "title": "Neuroscience",
+      "blurb": "Brains as a model for computing, and computing as a model of brains."
+    },
+    {
+      "id": "bio-cs",
+      "title": "Biology → computing",
+      "blurb": "Patterns, evolution and immune systems as ideas for computer science."
+    },
+    {
+      "id": "epidemics",
+      "title": "Epidemiology → computing",
+      "blurb": "Infection models for outbreaks, failures and gossip protocols."
+    },
+    {
+      "id": "earth",
+      "title": "Earth and climate",
+      "blurb": "ML weather models, evaluated and made faster."
+    },
+    {
+      "id": "physics-cs",
+      "title": "Physics → computing",
+      "blurb": "Energy, heat and silicon: the physical limits computing runs into."
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "title": "Foundation",
+      "note": "A first project in the field: learn its basics by building, in about 60 h."
+    },
+    {
+      "level": 2,
+      "title": "Core",
+      "note": "A real tool or study checked against the field's own baseline, 80–110 h."
+    },
+    {
+      "level": 3,
+      "title": "Advanced",
+      "note": "Research- or production-grade work in the field, 120–150 h."
+    }
+  ],
+  "rules": [
+    {
+      "id": "sci-rule-1",
+      "title": "README with a results table first",
+      "detail": "Numbers against the field's own baseline (OpenMM, BWA-MEM, nnU-Net, FEniCSx, WeatherBench 2, PPO), the hardware, and the one command that reproduces them."
+    },
+    {
+      "id": "sci-rule-2",
+      "title": "Design doc",
+      "detail": "docs/DESIGN.md, 2–4 pages: the science in plain words, goal, non-goals, architecture, key decisions and known limits."
+    },
+    {
+      "id": "sci-rule-3",
+      "title": "Validation as code",
+      "detail": "The check against the field's reference (an analytic solution, a reference engine, a published score) reruns with one command."
+    },
+    {
+      "id": "sci-rule-4",
+      "title": "Tests and CI",
+      "detail": "Unit tests plus the project's own correctness check, run in GitHub Actions on every push."
+    },
+    {
+      "id": "sci-rule-5",
+      "title": "Data and ethics noted",
+      "detail": "Every dataset's licence and access rules in the README; medical data stays where its agreement allows; security work touches only your own systems."
+    },
+    {
+      "id": "sci-rule-6",
+      "title": "Write-up",
+      "detail": "One post per project that a scientist in the field could read: what you built, what the numbers show, and what it does not show."
+    }
+  ],
+  "habits": "Two habits make this set work. Find someone in the field (a NewUU lecturer, a lab, a forum) to check that the question matters and your reading of the science is right. And always report the field's own baseline next to yours, because scientists trust a comparison, not a claim.",
+  "overrun_rule": "If a science project runs 50% over its estimate, stop at the last milestone that produced a checked result and write it up. Never let one delay a project on the SWE path.",
+  "time_note": "estHours are real hours: 1,750 h across all seventeen projects, 60–150 h each. weeks count working weeks at about 12 h (estHours / 12). None has dates: the NVIDIA set and the SWE path already come to about 6 h of building a day in 2027 and 4 h in 2028, so a science project replaces an SWE elective of similar size rather than adding to the load. clinicalml needs PhysioNet credentialing first, which takes a few weeks, and medseg uses public, de-identified scans only.",
+  "events": [
+    {
+      "id": "sci-pick-2027-12",
+      "date": "2027-12",
+      "title": "Halfway review: pick at most one science project for 2028, in place of an SWE elective"
+    }
+  ],
+  "roles": [],
+  "projects": [
+    {
+      "id": "seqtools",
+      "number": 1,
+      "code": "seqtools",
+      "spec": "biology",
+      "level": 1,
+      "title": "seqtools: a tested bioinformatics library and pipeline",
+      "table_title": "Bioinformatics library and pipeline",
+      "summary": "Learn biology by coding it: solve 60 Rosalind problems inside one tested Python library, then use it in a reproducible pipeline that calls variants on a public bacterial dataset and matches a Galaxy reference run.",
+      "proves": "You can pick up a new science quickly and turn it into clean, tested software: sequences, alignment, assembly and variant calling, checked against the tools biologists already trust.",
+      "why": "Bioinformatics is where most software engineers first meet biology, and Rosalind turns a textbook into code you can test. A pipeline that reproduces a Galaxy result is proof you understood the science, not just the syntax.",
+      "stack": [
+        "Python",
+        "Biopython",
+        "NumPy",
+        "pytest and Hypothesis",
+        "Snakemake",
+        "Galaxy (reference run)",
+        "a public sequencing dataset"
+      ],
+      "weeks": 5,
+      "estHours": 60,
+      "core": false,
+      "track": "simulation",
+      "areas": [
+        "CS → Biology",
+        "Bioinformatics",
+        "Testing"
+      ],
+      "schedule": [],
+      "milestones": [
+        {
+          "id": "seqtools-m1",
+          "title": "Biology basics",
+          "detail": "Watch the MIT 7.016 lectures on DNA, transcription, translation and genetics, and write a one-page glossary with code-level definitions.",
+          "hours": 10,
+          "stretch": false
+        },
+        {
+          "id": "seqtools-m2",
+          "title": "Rosalind core",
+          "detail": "60 Rosalind problems (counting, translation, motifs, consensus, alignment, de Bruijn assembly) as one library with property tests.",
+          "hours": 22,
+          "stretch": false
+        },
+        {
+          "id": "seqtools-m3",
+          "title": "Pipeline",
+          "detail": "A Snakemake pipeline for quality trimming, alignment, variant calling and annotation on a public bacterial dataset, using your library where it is fast enough and standard tools elsewhere.",
+          "hours": 18,
+          "stretch": false
+        },
+        {
+          "id": "seqtools-m4",
+          "title": "Check against Galaxy",
+          "detail": "Run the same analysis in a Galaxy training workflow and compare variant calls, explaining every difference.",
+          "hours": 10,
+          "stretch": false
+        }
+      ],
+      "done_when": [
+        {
+          "id": "seqtools-d1",
+          "text": "60 Rosalind problems are solved by library functions with tests that run in CI."
+        },
+        {
+          "id": "seqtools-d2",
+          "text": "The pipeline reruns from raw reads with one command and records tool versions."
+        },
+        {
+          "id": "seqtools-d3",
+          "text": "Variant calls agree with the Galaxy run, and every disagreement is explained in the README."
+        }
+      ],
+      "hardware_note": "A laptop. Bacterial genomes are small enough to process in minutes.",
+      "read_first": [
+        {
+          "title": "MIT 7.016 Introductory Biology",
+          "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/",
+          "library_id": "ocw-mit-7-016-intro-biology-2018"
+        },
+        {
+          "title": "Rosalind",
+          "url": "https://rosalind.info/problems/list-view/",
+          "library_id": "practice-rosalind"
+        },
+        {
+          "title": "Biopython tutorial",
+          "url": "https://biopython.org/docs/latest/Tutorial/",
+          "library_id": "tutorial-biopython"
+        },
+        {
+          "title": "Galaxy Training Network",
+          "url": "https://training.galaxyproject.org/",
+          "library_id": "training-galaxy"
+        },
+        {
+          "title": "MIT 6.047 Computational Biology",
+          "url": "https://ocw.mit.edu/courses/6-047-computational-biology-fall-2015/",
+          "library_id": "ocw-mit-6-047-computational-biology-2015"
+        }
+      ],
+      "tech_doc": null,
+      "related": [],
+      "roles": []
+    },
+    {
+      "id": "aligner",
+      "number": 2,
+      "code": "aligner",
+      "spec": "biology",
+      "level": 2,
+      "title": "aligner: a fast short-read aligner",
+      "table_title": "Short-read aligner with SIMD",
+      "summary": "A DNA short-read aligner in Rust: an FM-index over the reference, seed-and-extend with SIMD banded Smith-Waterman, paired reads and mapping qualities, evaluated on simulated reads with known truth and compared with BWA-MEM and minimap2.",
+      "proves": "You can apply systems and performance skills to a real science problem: succinct data structures, SIMD dynamic programming and accuracy measured against known truth.",
+      "why": "Aligners are the first step of nearly every genomics pipeline and run on huge clusters, so speed and accuracy matter. It bridges the high-speed systems projects and biology, and GPU genomics is an NVIDIA product area.",
+      "stack": [
+        "Rust",
+        "FM-index and suffix arrays",
+        "SIMD (AVX2 and NEON)",
+        "a read simulator",
+        "SAM output",
+        "BWA-MEM and minimap2 (baselines)",
+        "perf"
+      ],
+      "weeks": 9,
+      "estHours": 110,
+      "core": false,
+      "track": "systems",
+      "areas": [
+        "CS → Biology",
+        "Algorithms",
+        "Performance"
+      ],
+      "schedule": [],
+      "milestones": [
+        {
+          "id": "aligner-m1",
+          "title": "Index",
+          "detail": "Suffix array, Burrows-Wheeler transform and FM-index with sampled occurrence tables for a bacterial and a human chromosome, with memory measured.",
+          "hours": 26,
+          "stretch": false
+        },
+        {
+          "id": "aligner-m2",
+          "title": "Seeding and extension",
+          "detail": "Exact-match seeds from the FM-index, chaining, and banded Smith-Waterman extension written first in scalar code and then with SIMD.",
+          "hours": 30,
+          "stretch": false
+        },
+        {
+          "id": "aligner-m3",
+          "title": "Pairs and mapping quality",
+          "detail": "Paired-end reads with insert-size estimation, mapping quality from alternative hits, and SAM output that standard tools read.",
+          "hours": 20,
+          "stretch": false
+        },
+        {
+          "id": "aligner-m4",
+          "title": "Accuracy and speed",
+          "detail": "Simulated reads with known positions at several error rates; precision and recall by mapping quality, and reads per second, against BWA-MEM and minimap2.",
+          "hours": 34,
+          "stretch": false
+        }
+      ],
+      "done_when": [
+        {
+          "id": "aligner-d1",
+          "text": "Accuracy curves (recall against wrong mappings by mapping quality) are reported next to BWA-MEM and minimap2 on the same simulated reads."
+        },
+        {
+          "id": "aligner-d2",
+          "text": "Reads per second and index memory are reported for one chromosome, with the SIMD speed-up over scalar extension."
+        },
+        {
+          "id": "aligner-d3",
+          "text": "The SAM output passes a standard validator and loads in a genome viewer."
+        }
+      ],
+      "hardware_note": "A machine with 16 GB of memory for a human chromosome; the whole human genome needs about 32 GB.",
+      "read_first": [
+        {
+          "title": "MIT 6.047 Computational Biology",
+          "url": "https://ocw.mit.edu/courses/6-047-computational-biology-fall-2015/",
+          "library_id": "ocw-mit-6-047-computational-biology-2015"
+        },
+        {
+          "title": "Rosalind",
+          "url": "https://rosalind.info/problems/list-view/",
+          "library_id": "practice-rosalind"
+        },
+        {
+          "title": "Intel Intrinsics Guide",
+          "url": "https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html",
+          "library_id": "docs-intel-intrinsics-guide"
+        },
+        {
+          "title": "Algorithms for Modern Hardware",
+          "url": "https://en.algorithmica.org/hpc/",
+          "library_id": "book-algorithmica-hpc"
+        }
+      ],
+      "tech_doc": null,
+      "related": [],
+      "roles": []
+    },
+    {
+      "id": "batterylife",
+      "number": 3,
+      "code": "batterylife",
+      "spec": "chemistry",
+      "level": 2,
+      "title": "batterylife: physics plus ML for battery ageing",
+      "table_title": "Battery ageing, physics plus ML",
+      "summary": "Predict how lithium-ion cells age by combining a physics model and machine learning: PyBaMM simulations of degradation, an ML model of cycle life from early cycles on public lab data, and a hybrid that uses physics features, with honest validation by cell.",
+      "proves": "You can combine physics-based models and data-driven ones, the core skill of scientific ML, on a problem that matters for electric vehicles, robots and data-centre backup power.",
+      "why": "Batteries limit robots, phones and grid storage, and ageing prediction is a well-defined benchmark with public data. Showing when physics helps a small dataset, and when it does not, is the kind of judgement science-facing ML teams want.",
+      "stack": [
+        "Python",
+        "PyBaMM",
+        "NumPy and pandas",
+        "scikit-learn and LightGBM",
+        "PyTorch",
+        "public cycle-life datasets"
+      ],
+      "weeks": 8,
+      "estHours": 90,
+      "core": false,
+      "track": "engineering",
+      "areas": [
+        "CS → Materials",
+        "Scientific ML",
+        "Energy"
+      ],
+      "schedule": [],
+      "milestones": [
+        {
+          "id": "batterylife-m1",
+          "title": "Battery basics",
+          "detail": "Plett's battery-modelling notes on equivalent circuits and electrochemical models, and PyBaMM's tutorials, with a short explainer of how cells degrade.",
+          "hours": 16,
+          "stretch": false
+        },
+        {
+          "id": "batterylife-m2",
+          "title": "Physics simulations",
+          "detail": "PyBaMM simulations of capacity fade under different charging rates and temperatures with degradation submodels switched on.",
+          "hours": 22,
+          "stretch": false
+        },
+        {
+          "id": "batterylife-m3",
+          "title": "Data-driven model",
+          "detail": "Predict cycle life from the first 100 cycles of the public lab dataset with features from voltage curves, split by cell and by test batch.",
+          "hours": 22,
+          "stretch": false
+        },
+        {
+          "id": "batterylife-m4",
+          "title": "Hybrid",
+          "detail": "Add features or priors from the physics model and measure whether they help, especially with little training data.",
+          "hours": 20,
+          "stretch": false
+        },
+        {
+          "id": "batterylife-m5",
+          "title": "Report",
+          "detail": "Error against training-set size for the three approaches, and the uncertainty of each prediction.",
+          "hours": 10,
+          "stretch": false
+        }
+      ],
+      "done_when": [
+        {
+          "id": "batterylife-d1",
+          "text": "Cycle-life error is reported for the data-driven and hybrid models, split by cell and by batch, against the published baseline."
+        },
+        {
+          "id": "batterylife-d2",
+          "text": "A plot shows error against training-set size, showing where physics helps."
+        },
+        {
+          "id": "batterylife-d3",
+          "text": "PyBaMM simulations reproduce the qualitative effect of fast charging and temperature on fade, with the settings recorded."
+        }
+      ],
+      "hardware_note": "A laptop. PyBaMM and the models run on a CPU.",
+      "read_first": [
+        {
+          "title": "PyBaMM",
+          "url": "https://github.com/pybamm-team/PyBaMM",
+          "library_id": "repo-pybamm"
+        },
+        {
+          "title": "Cycle-life data",
+          "url": "https://github.com/rdbraatz/data-driven-prediction-of-battery-cycle-life-before-capacity-degradation",
+          "library_id": "repo-severson-cycle-life-data"
+        },
+        {
+          "title": "How to model degradation",
+          "url": "https://arxiv.org/abs/2112.02037",
+          "library_id": "paper-okane-degradation-how-to-model"
+        },
+        {
+          "title": "Continuum battery models",
+          "url": "https://arxiv.org/abs/2203.16091",
+          "library_id": "paper-continuum-battery-models-review"
+        }
+      ],
+      "tech_doc": null,
+      "related": [],
+      "roles": []
+    },
+    {
+      "id": "molprop",
+      "number": 4,
+      "code": "molprop",
+      "spec": "chemistry",
+      "level": 2,
+      "title": "molprop: graph networks for quantum-chemistry properties",
+      "table_title": "Molecular property prediction",
+      "summary": "Predict quantum-chemistry properties of small molecules (energies, dipole moments, orbital gaps): fingerprints with gradient boosting as the baseline, a message-passing network written from scratch, and an equivariant model, checked against PySCF calculations on held-out scaffolds.",
+      "proves": "You can bring deep learning to chemistry correctly: molecular graphs, symmetry, scaffold splits that prevent leakage, and validation against physics-based calculations.",
+      "why": "Machine-learned chemistry is replacing hours of quantum calculation with milliseconds of inference, and it runs on GPUs. Writing the message-passing network yourself and checking it against real calculations shows you understand both sides.",
+      "stack": [
+        "Python",
+        "RDKit",
+        "PyTorch and PyTorch Geometric",
+        "DeepChem datasets",
+        "PySCF",
+        "MACE (comparison)",
+        "LightGBM"
+      ],
+      "weeks": 8,
+      "estHours": 100,
+      "core": false,
+      "track": "ai",
+      "areas": [
+        "CS → Chemistry",
+        "Graph neural networks",
+        "Scientific ML"
+      ],
+      "schedule": [],
+      "milestones": [
+        {
+          "id": "molprop-m1",
+          "title": "Chemistry basics",
+          "detail": "MIT 5.111 lectures on bonding, orbitals and thermodynamics, and the first chapters of Deep Learning for Molecules and Materials.",
+          "hours": 14,
+          "stretch": false
+        },
+        {
+          "id": "molprop-m2",
+          "title": "Data and baseline",
+          "detail": "Load a quantum-chemistry dataset of small molecules, featurise with RDKit fingerprints and descriptors, and train LightGBM with scaffold splits.",
+          "hours": 18,
+          "stretch": false
+        },
+        {
+          "id": "molprop-m3",
+          "title": "Message passing from scratch",
+          "detail": "A message-passing neural network over atoms and bonds written in plain PyTorch, then the same in PyTorch Geometric, with errors per property.",
+          "hours": 30,
+          "stretch": false
+        },
+        {
+          "id": "molprop-m4",
+          "title": "Geometry and equivariance",
+          "detail": "Add 3D coordinates with a distance-based model, compare with a pretrained MACE model, and test that predictions do not change when molecules rotate.",
+          "hours": 24,
+          "stretch": false
+        },
+        {
+          "id": "molprop-m5",
+          "title": "Check with PySCF",
+          "detail": "Compute properties for 50 held-out molecules with PySCF and compare the model's errors with the method's own error.",
+          "hours": 14,
+          "stretch": false
+        }
+      ],
+      "done_when": [
+        {
+          "id": "molprop-d1",
+          "text": "Mean absolute error per property is reported for fingerprints, your message-passing network and the 3D model on scaffold splits, next to random splits."
+        },
+        {
+          "id": "molprop-d2",
+          "text": "A rotation test passes for the 3D model and fails, as expected, for a model given raw coordinates."
+        },
+        {
+          "id": "molprop-d3",
+          "text": "Predictions for 50 molecules are compared with PySCF calculations, with time per molecule for each."
+        }
+      ],
+      "hardware_note": "One GPU for training; PySCF on small molecules runs on a laptop CPU.",
+      "read_first": [
+        {
+          "title": "MIT 5.111",
+          "url": "https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/",
+          "library_id": "ocw-mit-5-111sc-chemistry-2014"
+        },
+        {
+          "title": "Deep Learning for Molecules and Materials",
+          "url": "https://dmol.pub/",
+          "library_id": "book-dmol-deep-learning-molecules"
+        },
+        {
+          "title": "Neural message passing for quantum chemistry",
+          "url": "https://arxiv.org/abs/1704.01212",
+          "library_id": "paper-neural-message-passing"
+        },
+        {
+          "title": "RDKit",
+          "url": "https://github.com/rdkit/rdkit",
+          "library_id": "repo-rdkit"
+        },
+        {
+          "title": "DeepChem",
+          "url": "https://github.com/deepchem/deepchem",
+          "library_id": "repo-deepchem"
+        },
+        {
+          "title": "PySCF",
+          "url": "https://pyscf.org/",
+          "library_id": "docs-pyscf"
+        },
+        {
+          "title": "MACE",
+          "url": "https://arxiv.org/abs/2206.07697",
+          "library_id": "paper-mace"
+        }
+      ],
+      "tech_doc": null,
+      "related": [],
+      "roles": []
+    },
+    {
+      "id": "mdgpu",
+      "number": 5,
+      "code": "mdgpu",
+      "spec": "chemistry",
+      "level": 3,
+      "title": "mdgpu: a molecular dynamics engine on the GPU",
+      "table_title": "GPU molecular dynamics engine",
+      "summary": "A molecular dynamics engine in CUDA for liquids such as argon and water: neighbour lists, velocity Verlet, thermostats and periodic boxes, validated against OpenMM on energy conservation and radial distribution functions, then driven by a machine-learned potential.",
+      "proves": "You can write correct, fast scientific GPU code: numerical integration that conserves energy, spatial data structures on the GPU, and validation against an established engine.",
+      "why": "Molecular dynamics is one of the largest uses of GPUs in science, and its kernels (neighbour search, force evaluation, reductions) are classic GPU work. Matching OpenMM on physics and comparing speed is direct evidence for NVIDIA's scientific-computing teams.",
+      "stack": [
+        "C++ and CUDA",
+        "Python bindings",
+        "OpenMM (baseline)",
+        "ASE",
+        "MACE (ML potential)",
+        "Nsight Compute",
+        "NumPy and Matplotlib"
+      ],
+      "weeks": 12,
+      "estHours": 140,
+      "core": false,
+      "track": "simulation",
+      "areas": [
+        "CS → Chemistry",
+        "GPU",
+        "Simulation"
+      ],
+      "schedule": [],
+      "milestones": [
+        {
+          "id": "mdgpu-m1",
+          "title": "CPU reference",
+          "detail": "A Lennard-Jones argon simulation on the CPU with periodic boundaries, velocity Verlet and a thermostat, with energy drift and the radial distribution function checked against published values.",
+          "hours": 24,
+          "stretch": false
+        },
+        {
+          "id": "mdgpu-m2",
+          "title": "GPU engine",
+          "detail": "Cell lists and neighbour lists built on the GPU, a force kernel, integration and reductions in CUDA, and a speed-up curve against the CPU version.",
+          "hours": 40,
+          "stretch": false
+        },
+        {
+          "id": "mdgpu-m3",
+          "title": "Water",
+          "detail": "A rigid water model with constraints and long-range electrostatics (a simple Ewald sum or reaction field), validated against OpenMM on density and structure.",
+          "hours": 30,
+          "stretch": false
+        },
+        {
+          "id": "mdgpu-m4",
+          "title": "ML potential",
+          "detail": "Drive the integrator with a pretrained MACE model through a batched inference call, and measure the cost against classical forces.",
+          "hours": 26,
+          "stretch": false
+        },
+        {
+          "id": "mdgpu-m5",
+          "title": "Profiling",
+          "detail": "Nsight Compute profiles of the force and neighbour kernels, memory-layout changes, and steps per second against OpenMM on the same GPU.",
+          "hours": 20,
+          "stretch": false
+        }
+      ],
+      "done_when": [
+        {
+          "id": "mdgpu-d1",
+          "text": "Energy drift over a long run and the radial distribution function match OpenMM within stated tolerances for argon and water."
+        },
+        {
+          "id": "mdgpu-d2",
+          "text": "Steps per second against system size are reported for the CPU version, your GPU engine and OpenMM on the same GPU."
+        },
+        {
+          "id": "mdgpu-d3",
+          "text": "The ML-potential run reports cost per step against classical forces."
+        }
+      ],
+      "hardware_note": "One NVIDIA GPU, or the DGX Spark. Nsight Compute needs a supported NVIDIA GPU.",
+      "read_first": [
+        {
+          "title": "Statistical Mechanics: Algorithms and Computations",
+          "url": "https://www.coursera.org/learn/statistical-mechanics",
+          "library_id": "course-krauth-smac"
+        },
+        {
+          "title": "Allen and Tildesley examples",
+          "url": "https://github.com/Allen-Tildesley/examples",
+          "library_id": "repo-allen-tildesley-examples"
+        },
+        {
+          "title": "OpenMM",
+          "url": "https://docs.openmm.org/latest/userguide/",
+          "library_id": "docs-openmm"
+        },
+        {
+          "title": "GROMACS tutorials",
+          "url": "https://tutorials.gromacs.org/",
+          "library_id": "tutorial-gromacs"
+        },
+        {
+          "title": "ASE",
+          "url": "https://docs.ase-lib.org/",
+          "library_id": "docs-ase"
+        },
+        {
+          "title": "MACE",
+          "url": "https://arxiv.org/abs/2206.07697",
+          "library_id": "paper-mace"
+        },
+        {
+          "title": "PMPP",
+          "url": "https://shop.elsevier.com/books/programming-massively-parallel-processors/hwu/978-0-443-43900-1",
+          "library_id": "pmpp-book"
+        }
+      ],
+      "tech_doc": null,
+      "related": [],
+      "roles": []
+    },
+    {
+      "id": "femsolver",
+      "number": 6,
+      "code": "femsolver",
+      "spec": "mechanical",
+      "level": 2,
+      "title": "femsolver: a finite-element solver for elasticity",
+      "table_title": "Finite-element elasticity solver",
+      "summary": "A finite-element solver for 2D and 3D linear elasticity: meshes from Gmsh, assembly of the sparse stiffness matrix, a preconditioned conjugate-gradient solver on CPU and GPU, and results verified against beam theory, convergence rates and FEniCSx or CalculiX.",
+      "proves": "You can build engineering simulation software from the mathematics up: weak forms, element integration, sparse linear algebra and verification that the code solves the equations correctly.",
+      "why": "Finite elements design every bridge, car and robot part, and the solver is sparse linear algebra, which is GPU work. Verifying convergence rates is the discipline that separates simulation engineering from making pretty pictures.",
+      "stack": [
+        "C++ or Rust",
+        "Gmsh",
+        "Eigen or your own sparse matrices",
+        "CUDA (cuSPARSE for comparison)",
+        "ParaView-compatible output",
+        "FEniCSx and CalculiX (references)"
+      ],
+      "weeks": 9,
+      "estHours": 110,
+      "core": false,
+      "track": "simulation",
+      "areas": [
+        "CS → Mechanical engineering",
+        "Numerical methods",
+        "GPU"
+      ],
+      "schedule": [],
+      "milestones": [
+        {
+          "id": "femsolver-m1",
+          "title": "Theory",
+          "detail": "MIT 2.092 lectures on the finite element method and the strong and weak forms of elasticity, worked through for a 1D bar by hand and in code.",
+          "hours": 18,
+          "stretch": false
+        },
+        {
+          "id": "femsolver-m2",
+          "title": "2D solver",
+          "detail": "Linear triangles and quadrilaterals, Gauss quadrature, sparse assembly, boundary conditions and a direct solve, checked against a cantilever beam.",
+          "hours": 28,
+          "stretch": false
+        },
+        {
+          "id": "femsolver-m3",
+          "title": "3D and iterative solvers",
+          "detail": "Tetrahedra, a conjugate-gradient solver with Jacobi and incomplete Cholesky preconditioning, and stresses written out for viewing.",
+          "hours": 26,
+          "stretch": false
+        },
+        {
+          "id": "femsolver-m4",
+          "title": "GPU",
+          "detail": "Sparse matrix-vector products and conjugate gradient on the GPU, compared with cuSPARSE and with the CPU version.",
+          "hours": 22,
+          "stretch": false
+        },
+        {
+          "id": "femsolver-m5",
+          "title": "Verification",
+          "detail": "Convergence rates under mesh refinement against analytic solutions, and a bracket model compared with FEniCSx or CalculiX.",
+          "hours": 16,
+          "stretch": false
+        }
+      ],
+      "done_when": [
+        {
+          "id": "femsolver-d1",
+          "text": "Error falls at the expected rate under mesh refinement for linear elements, shown on a log-log plot."
+        },
+        {
+          "id": "femsolver-d2",
+          "text": "A 3D bracket's displacements and stresses agree with FEniCSx or CalculiX within a stated tolerance."
+        },
+        {
+          "id": "femsolver-d3",
+          "text": "Solve time against degrees of freedom is reported for CPU and GPU conjugate gradient, with iteration counts per preconditioner."
+        }
+      ],
+      "hardware_note": "A laptop for 2D; an NVIDIA GPU for the GPU solver.",
+      "read_first": [
+        {
+          "title": "MIT 2.092 FEA",
+          "url": "https://ocw.mit.edu/courses/2-092-finite-element-analysis-of-solids-and-fluids-i-fall-2009/",
+          "library_id": "ocw-mit-2-092-fea-solids-fluids-i"
+        },
+        {
+          "title": "MIT 18.085",
+          "url": "https://ocw.mit.edu/courses/18-085-computational-science-and-engineering-i-fall-2008/",
+          "library_id": "mit-18-085"
+        },
+        {
+          "title": "FEniCSx tutorial",
+          "url": "https://jsdokken.com/dolfinx-tutorial/",
+          "library_id": "tutorial-fenicsx-dokken"
+        },
+        {
+          "title": "Gmsh manual",
+          "url": "https://gmsh.info/doc/texinfo/gmsh.html",
+          "library_id": "docs-gmsh-reference-manual"
+        },
+        {
+          "title": "CalculiX manual",
+          "url": "https://www.dhondt.de/ccx_2.23.pdf",
+          "library_id": "calculix-ccx-manual-2-23"
+        },
+        {
+          "title": "CG without the agonizing pain",
+          "url": "https://pages.stat.wisc.edu/~bwu62/771/shewchuk1994.pdf",
+          "library_id": "paper-cg-without-agonizing-pain"
+        },
+        {
+          "title": "Iterative methods for sparse systems",
+          "url": "https://www-users.cse.umn.edu/~saad/books.html",
+          "library_id": "book-saad-iterative-sparse"
+        }
+      ],
+      "tech_doc": null,
+      "related": [],
+      "roles": []
+    },
+    {
+      "id": "surrogate",
+      "number": 7,
+      "code": "surrogate",
+      "spec": "mechanical",
+      "level": 3,
+      "title": "surrogate: neural operators that replace a CFD solver",
+      "table_title": "Neural-operator CFD surrogate",
+      "summary": "Generate flow data with a classical solver, train Fourier neural operators and DeepONets to predict the flow for new shapes and conditions in milliseconds, compare them with a physics-informed network, and measure error, speed-up and where the surrogate breaks.",
+      "proves": "You can build scientific ML that engineers can trust: a dataset from a real solver, a fair comparison of surrogate methods, and clear limits on when the surrogate is wrong.",
+      "why": "Surrogate models are how engineering design moves at GPU speed, and NVIDIA's PhysicsNeMo and Modulus teams build them. Measuring where a surrogate fails, not just its average error, is the part most projects skip.",
+      "stack": [
+        "Python",
+        "your own CFD solver or OpenFOAM",
+        "PyTorch",
+        "neuraloperator",
+        "DeepONet",
+        "a physics-informed network (comparison)",
+        "NumPy and Matplotlib"
+      ],
+      "weeks": 10,
+      "estHours": 120,
+      "core": false,
+      "track": "ai",
+      "areas": [
+        "CS → Mechanical engineering",
+        "Scientific ML",
+        "CFD"
+      ],
+      "schedule": [],
+      "milestones": [
+        {
+          "id": "surrogate-m1",
+          "title": "Data generation",
+          "detail": "Run 1,000 simulations of 2D flow past shapes at different Reynolds numbers with the 12-steps solver extended, or with OpenFOAM, and store fields in a common grid.",
+          "hours": 30,
+          "stretch": false
+        },
+        {
+          "id": "surrogate-m2",
+          "title": "Neural operators",
+          "detail": "Train a Fourier neural operator and a DeepONet to map shape and conditions to flow fields, with held-out shapes and Reynolds numbers.",
+          "hours": 32,
+          "stretch": false
+        },
+        {
+          "id": "surrogate-m3",
+          "title": "Physics-informed comparison",
+          "detail": "Train a physics-informed network on one case and compare its accuracy and training cost with the operators.",
+          "hours": 22,
+          "stretch": false
+        },
+        {
+          "id": "surrogate-m4",
+          "title": "Failure analysis",
+          "detail": "Error against Reynolds number outside the training range, conservation checks on the predicted fields, and drag and lift compared with the solver.",
+          "hours": 22,
+          "stretch": false
+        },
+        {
+          "id": "surrogate-m5",
+          "title": "Speed-up",
+          "detail": "Time per prediction against time per simulation, including the cost of generating the training data.",
+          "hours": 14,
+          "stretch": false
+        }
+      ],
+      "done_when": [
+        {
+          "id": "surrogate-d1",
+          "text": "Field error and drag error are reported for both operators on held-out shapes inside and outside the training range."
+        },
+        {
+          "id": "surrogate-d2",
+          "text": "The speed-up per prediction and the break-even number of predictions (including data generation) are reported."
+        },
+        {
+          "id": "surrogate-d3",
+          "text": "A plot shows where each surrogate fails, with conservation errors."
+        }
+      ],
+      "hardware_note": "One NVIDIA GPU for training; data generation runs on CPU cores over a few days.",
+      "read_first": [
+        {
+          "title": "CFD Python: 12 steps to Navier-Stokes",
+          "url": "https://lorenabarba.com/blog/cfd-python-12-steps-to-navier-stokes/",
+          "library_id": "course-cfd-python-12-steps"
+        },
+        {
+          "title": "OpenFOAM user guide",
+          "url": "https://doc.cfd.direct/openfoam/user-guide-v12/index",
+          "library_id": "docs-openfoam-user-guide-v12"
+        },
+        {
+          "title": "Fourier neural operator",
+          "url": "https://arxiv.org/abs/2010.08895",
+          "library_id": "fourier-neural-operator"
+        },
+        {
+          "title": "DeepONet",
+          "url": "https://arxiv.org/abs/1910.03193",
+          "library_id": "paper-deeponet"
+        },
+        {
+          "title": "neuraloperator",
+          "url": "https://neuraloperator.github.io/dev/index.html",
+          "library_id": "docs-neuraloperator"
+        },
+        {
+          "title": "Physics-informed neural networks",
+          "url": "https://arxiv.org/abs/1711.10561",
+          "library_id": "paper-pinn"
+        },
+        {
+          "title": "PINN failure modes",
+          "url": "https://arxiv.org/abs/2109.01050",
+          "library_id": "paper-pinn-failure-modes"
+        }
+      ],
+      "tech_doc": null,
+      "related": [],
+      "roles": []
+    },
+    {
+      "id": "medseg",
+      "number": 8,
+      "code": "medseg",
+      "spec": "medicine",
+      "level": 2,
+      "title": "medseg: 3D medical image segmentation, checked properly",
+      "table_title": "3D medical image segmentation",
+      "summary": "Segment organs in public CT scans: nnU-Net and TotalSegmentator as baselines, your own MONAI pipeline, per-organ Dice and surface distance with confidence intervals, uncertainty maps, and visual checks in 3D Slicer, served as a research-only demo.",
+      "proves": "You can do medical AI with the care it needs: 3D data handling, strong baselines, per-structure metrics with uncertainty, failure review by eye, and clear limits on use.",
+      "why": "Medical imaging is one of AI's most valuable and most regulated areas, and NVIDIA's Clara and MONAI teams work on it. A project that beats nothing but shows careful evaluation is more credible than one that claims to beat radiologists.",
+      "stack": [
+        "Python",
+        "PyTorch",
+        "MONAI",
+        "nnU-Net",
+        "TotalSegmentator",
+        "3D Slicer",
+        "NiBabel and SimpleITK",
+        "a public CT segmentation dataset"
+      ],
+      "weeks": 8,
+      "estHours": 100,
+      "core": false,
+      "track": "ai",
+      "areas": [
+        "CS → Medicine",
+        "Medical imaging",
+        "Evaluation"
+      ],
+      "schedule": [],
+      "milestones": [
+        {
+          "id": "medseg-m1",
+          "title": "Anatomy and data",
+          "detail": "Learn CT basics (Hounsfield units, spacing, orientation), load a public organ-segmentation dataset, and view scans and labels in 3D Slicer.",
+          "hours": 16,
+          "stretch": false
+        },
+        {
+          "id": "medseg-m2",
+          "title": "Baselines",
+          "detail": "Train nnU-Net on the dataset and run TotalSegmentator, with Dice and 95th-percentile surface distance per organ.",
+          "hours": 22,
+          "stretch": false
+        },
+        {
+          "id": "medseg-m3",
+          "title": "Your pipeline",
+          "detail": "A MONAI pipeline with your own preprocessing, augmentation, a 3D U-Net and sliding-window inference, compared with the baselines.",
+          "hours": 30,
+          "stretch": false
+        },
+        {
+          "id": "medseg-m4",
+          "title": "Uncertainty and failures",
+          "detail": "Test-time augmentation or an ensemble for uncertainty maps, and a review of the 20 worst cases in 3D Slicer with written notes.",
+          "hours": 20,
+          "stretch": false
+        },
+        {
+          "id": "medseg-m5",
+          "title": "Demo",
+          "detail": "A research-only web demo that segments an uploaded public scan, labelled clearly as not for clinical use.",
+          "hours": 12,
+          "stretch": false
+        }
+      ],
+      "done_when": [
+        {
+          "id": "medseg-d1",
+          "text": "Per-organ Dice and surface distance with bootstrap confidence intervals are reported for nnU-Net, TotalSegmentator and your pipeline."
+        },
+        {
+          "id": "medseg-d2",
+          "text": "The 20 worst cases are reviewed in 3D Slicer, with screenshots and a cause for each."
+        },
+        {
+          "id": "medseg-d3",
+          "text": "The demo states it is for research only and runs only on public or synthetic scans."
+        }
+      ],
+      "hardware_note": "One NVIDIA GPU with 16 GB or more for 3D training. Use only public, de-identified datasets.",
+      "read_first": [
+        {
+          "title": "U-Net",
+          "url": "https://arxiv.org/abs/1505.04597",
+          "library_id": "paper-unet"
+        },
+        {
+          "title": "nnU-Net",
+          "url": "https://arxiv.org/abs/1809.10486",
+          "library_id": "paper-nnunet"
+        },
+        {
+          "title": "nnU-Net code",
+          "url": "https://github.com/MIC-DKFZ/nnUNet",
+          "library_id": "repo-nnunet"
+        },
+        {
+          "title": "MONAI",
+          "url": "https://docs.monai.io/en/stable/",
+          "library_id": "docs-monai"
+        },
+        {
+          "title": "TotalSegmentator",
+          "url": "https://github.com/wasserth/TotalSegmentator",
+          "library_id": "repo-totalsegmentator"
+        },
+        {
+          "title": "3D Slicer",
+          "url": "https://github.com/Slicer/Slicer",
+          "library_id": "repo-3d-slicer"
+        },
+        {
+          "title": "ML for Healthcare",
+          "url": "https://ocw.mit.edu/courses/6-s897-machine-learning-for-healthcare-spring-2019/",
+          "library_id": "ocw-mit-6-s897-ml-healthcare-2019"
+        }
+      ],
+      "tech_doc": null,
+      "related": [],
+      "roles": []
+    },
+    {
+      "id": "clinicalml",
+      "number": 9,
+      "code": "clinicalml",
+      "spec": "medicine",
+      "level": 3,
+      "title": "clinicalml: clinical risk prediction done carefully",
+      "table_title": "Clinical prediction on MIMIC-IV",
+      "summary": "Predict in-hospital deterioration from MIMIC-IV records with time-respecting splits, strong simple baselines, calibration, subgroup audits, a model card, and a separate evaluation of how an LLM answers medical questions, all inside the dataset's credentialed-access rules.",
+      "proves": "You can handle the hardest part of applied ML: messy observational data, leakage through time, calibration, fairness and documentation, under real data-protection rules.",
+      "why": "Clinical prediction is where careless ML causes harm, and the MIT course and the MIMIC data are the standard training ground. A project that shows its leakage checks and subgroup gaps is the kind of evidence healthcare AI teams look for.",
+      "stack": [
+        "Python",
+        "SQL (DuckDB or PostgreSQL)",
+        "pandas",
+        "scikit-learn and LightGBM",
+        "PyTorch (sequence model)",
+        "MIMIC-IV (credentialed access)",
+        "an open medical QA benchmark"
+      ],
+      "weeks": 10,
+      "estHours": 120,
+      "core": false,
+      "track": "ai",
+      "areas": [
+        "CS → Medicine",
+        "Clinical ML",
+        "Evaluation"
+      ],
+      "schedule": [],
+      "milestones": [
+        {
+          "id": "clinicalml-m1",
+          "title": "Access and course",
+          "detail": "Complete PhysioNet credentialing and the required ethics training, and follow the MIT Machine Learning for Healthcare lectures on records, risk and causality.",
+          "hours": 20,
+          "stretch": false
+        },
+        {
+          "id": "clinicalml-m2",
+          "title": "Cohort and features",
+          "detail": "Define a cohort and an outcome in SQL, build features only from data available before each prediction time, and document every choice.",
+          "hours": 26,
+          "stretch": false
+        },
+        {
+          "id": "clinicalml-m3",
+          "title": "Models",
+          "detail": "Logistic regression and gradient boosting as baselines, then a sequence model over time-stamped measurements, with temporal splits.",
+          "hours": 24,
+          "stretch": false
+        },
+        {
+          "id": "clinicalml-m4",
+          "title": "Calibration and audits",
+          "detail": "Calibration curves, decision curves, performance by age, sex and admission type, and a leakage hunt that tries to break your own pipeline.",
+          "hours": 26,
+          "stretch": false
+        },
+        {
+          "id": "clinicalml-m5",
+          "title": "LLM evaluation and model card",
+          "detail": "Evaluate an open LLM on a public medical question set with the Med-PaLM criteria in mind, and write a model card and a datasheet for the cohort.",
+          "hours": 24,
+          "stretch": false
+        }
+      ],
+      "done_when": [
+        {
+          "id": "clinicalml-d1",
+          "text": "Discrimination and calibration are reported for three models on a later time period than training, with subgroup results."
+        },
+        {
+          "id": "clinicalml-d2",
+          "text": "A written leakage review lists every feature's time of availability and at least one leak found and fixed."
+        },
+        {
+          "id": "clinicalml-d3",
+          "text": "The model card states intended use, limits and subgroup gaps, and no patient-level data leaves the approved environment."
+        }
+      ],
+      "hardware_note": "A laptop for tabular models; one GPU for the sequence model. MIMIC-IV must stay in an environment allowed by its data-use agreement.",
+      "read_first": [
+        {
+          "title": "MIT Machine Learning for Healthcare",
+          "url": "https://ocw.mit.edu/courses/6-s897-machine-learning-for-healthcare-spring-2019/",
+          "library_id": "ocw-mit-6-s897-ml-healthcare-2019"
+        },
+        {
+          "title": "MIMIC-IV",
+          "url": "https://physionet.org/content/mimiciv/",
+          "library_id": "docs-mimic-iv"
+        },
+        {
+          "title": "Med-PaLM",
+          "url": "https://arxiv.org/abs/2212.13138",
+          "library_id": "paper-med-palm"
+        },
+        {
+          "title": "CheXpert",
+          "url": "https://arxiv.org/abs/1901.07031",
+          "library_id": "paper-chexpert"
+        },
+        {
+          "title": "Causal Inference: What If",
+          "url": "https://miguelhernan.org/whatifbook",
+          "library_id": "book-hernan-robins-what-if"
+        },
+        {
+          "title": "Calibration of neural networks",
+          "url": "https://arxiv.org/abs/1706.04599",
+          "library_id": "paper-guo-calibration"
+        },
+        {
+          "title": "Datasheets for datasets",
+          "url": "https://arxiv.org/abs/1803.09010",
+          "library_id": "paper-datasheets-for-datasets"
+        }
+      ],
+      "tech_doc": null,
+      "related": [],
+      "roles": []
+    },
+    {
+      "id": "spiking",
+      "number": 10,
+      "code": "spiking",
+      "spec": "neuro",
+      "level": 2,
+      "title": "spiking: from the Hodgkin-Huxley neuron to spiking networks",
+      "table_title": "Neurons to spiking networks",
+      "summary": "Go both ways between neuroscience and computing: simulate the Hodgkin-Huxley neuron and integrate-and-fire networks on the GPU, then train spiking neural networks with surrogate gradients and compare them with ordinary networks on accuracy and synaptic operations, running one on the Lava neuromorphic framework.",
+      "proves": "You understand where neural networks came from and where brain-inspired hardware is going: neuron models as differential equations, event-driven computation, and fair comparisons of efficiency.",
+      "why": "Deep learning borrowed its first ideas from neuroscience, and neuromorphic chips borrow them again for energy efficiency. Being able to simulate real neuron models and train spiking networks gives you both directions in one project.",
+      "stack": [
+        "Python",
+        "NumPy and JAX or PyTorch",
+        "snnTorch",
+        "Lava",
+        "a neuromorphic event dataset",
+        "Matplotlib"
+      ],
+      "weeks": 8,
+      "estHours": 100,
+      "core": false,
+      "track": "ai",
+      "areas": [
+        "Neuroscience ↔ CS",
+        "Spiking networks",
+        "Simulation"
+      ],
+      "schedule": [],
+      "milestones": [
+        {
+          "id": "spiking-m1",
+          "title": "Neuron models",
+          "detail": "Hodgkin-Huxley from the 1952 equations with a stiff-aware integrator, reproducing the action potential and firing-rate curve, then leaky integrate-and-fire as its simplification.",
+          "hours": 22,
+          "stretch": false
+        },
+        {
+          "id": "spiking-m2",
+          "title": "Networks on the GPU",
+          "detail": "A network of 100,000 integrate-and-fire neurons with random connections, simulated on the GPU, showing balanced and synchronous regimes.",
+          "hours": 24,
+          "stretch": false
+        },
+        {
+          "id": "spiking-m3",
+          "title": "Training spiking networks",
+          "detail": "Train spiking networks with surrogate gradients in snnTorch on a static image set and a neuromorphic event dataset, against a same-size ordinary network.",
+          "hours": 28,
+          "stretch": false
+        },
+        {
+          "id": "spiking-m4",
+          "title": "Efficiency and Lava",
+          "detail": "Count synaptic operations and spikes per inference against multiply-adds, and run one trained network in Lava's simulator.",
+          "hours": 26,
+          "stretch": false
+        }
+      ],
+      "done_when": [
+        {
+          "id": "spiking-d1",
+          "text": "The Hodgkin-Huxley simulation reproduces the action potential and the firing-rate curve against injected current, with the integrator's error checked."
+        },
+        {
+          "id": "spiking-d2",
+          "text": "Accuracy and operations per inference are reported for spiking and ordinary networks on two datasets."
+        },
+        {
+          "id": "spiking-d3",
+          "text": "One network runs in Lava, with its output matching the snnTorch version."
+        }
+      ],
+      "hardware_note": "One GPU helps for large networks and training; everything else runs on a laptop.",
+      "read_first": [
+        {
+          "title": "Hodgkin and Huxley (1952)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1392413/",
+          "library_id": "paper-hodgkin-huxley-1952"
+        },
+        {
+          "title": "Neuronal Dynamics",
+          "url": "https://neuronaldynamics.epfl.ch/online/",
+          "library_id": "book-neuronal-dynamics"
+        },
+        {
+          "title": "Neuromatch computational neuroscience",
+          "url": "https://github.com/NeuromatchAcademy/course-content",
+          "library_id": "repo-neuromatch-compneuro"
+        },
+        {
+          "title": "snnTorch",
+          "url": "https://github.com/jeshraghian/snntorch",
+          "library_id": "repo-snntorch"
+        },
+        {
+          "title": "Lava",
+          "url": "https://github.com/lava-nc/lava",
+          "library_id": "repo-lava-nc"
+        },
+        {
+          "title": "Hubel and Wiesel (1962)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1359523/",
+          "library_id": "paper-hubel-wiesel-1962"
+        }
+      ],
+      "tech_doc": null,
+      "related": [],
+      "roles": []
+    },
+    {
+      "id": "morphogen",
+      "number": 11,
+      "code": "morphogen",
+      "spec": "bio-cs",
+      "level": 1,
+      "title": "morphogen: Turing patterns and self-repairing neural cellular automata",
+      "table_title": "Turing patterns and neural CA",
+      "summary": "Take Turing's 1952 theory of biological patterns into the GPU: an interactive reaction-diffusion simulator in a compute shader, then neural cellular automata that learn to grow an image and repair it when damaged, with regeneration measured.",
+      "proves": "You can turn a biological idea into fast, interactive GPU code and into a learning system, and measure what it does.",
+      "why": "Reaction-diffusion and cellular automata are where biology gave computing ideas about local rules producing global structure, now used in graphics, robotics and self-repairing systems. It is a short, visual project that combines GPU programming and learning.",
+      "stack": [
+        "WebGPU or CUDA",
+        "TypeScript or Python",
+        "PyTorch",
+        "a small web page for the demo"
+      ],
+      "weeks": 5,
+      "estHours": 60,
+      "core": false,
+      "track": "simulation",
+      "areas": [
+        "Biology → CS",
+        "GPU",
+        "Self-organisation"
+      ],
+      "schedule": [],
+      "milestones": [
+        {
+          "id": "morphogen-m1",
+          "title": "Turing patterns",
+          "detail": "Read Turing's paper and implement the Gray-Scott reaction-diffusion model on the GPU, with parameter sweeps that show spots, stripes and waves.",
+          "hours": 18,
+          "stretch": false
+        },
+        {
+          "id": "morphogen-m2",
+          "title": "Interactive simulator",
+          "detail": "A web page where you paint chemicals and change parameters live, running at full frame rate.",
+          "hours": 12,
+          "stretch": false
+        },
+        {
+          "id": "morphogen-m3",
+          "title": "Neural cellular automata",
+          "detail": "Train a neural cellular automaton to grow a target image from one cell and to persist, following the Distill article, in PyTorch.",
+          "hours": 22,
+          "stretch": false
+        },
+        {
+          "id": "morphogen-m4",
+          "title": "Regeneration",
+          "detail": "Damage grown patterns in different ways and measure how fully and how fast they repair, with and without damage during training.",
+          "hours": 8,
+          "stretch": false
+        }
+      ],
+      "done_when": [
+        {
+          "id": "morphogen-d1",
+          "text": "A parameter map shows which Gray-Scott settings give spots, stripes and waves."
+        },
+        {
+          "id": "morphogen-d2",
+          "text": "The simulator runs interactively in the browser at a stated grid size and frame rate."
+        },
+        {
+          "id": "morphogen-d3",
+          "text": "Regeneration error over time is reported for models trained with and without damage."
+        }
+      ],
+      "hardware_note": "A laptop with a recent browser for WebGPU; any GPU for training the cellular automaton.",
+      "read_first": [
+        {
+          "title": "Turing: The Chemical Basis of Morphogenesis",
+          "url": "https://web.mit.edu/8.592/www/lectures/lec28/TuringPhilTransB1952.pdf",
+          "library_id": "paper-turing-morphogenesis-1952"
+        },
+        {
+          "title": "Growing Neural Cellular Automata",
+          "url": "https://distill.pub/2020/growing-ca/",
+          "library_id": "article-distill-growing-ca"
+        },
+        {
+          "title": "PMPP",
+          "url": "https://shop.elsevier.com/books/programming-massively-parallel-processors/hwu/978-0-443-43900-1",
+          "library_id": "pmpp-book"
+        },
+        {
+          "title": "Nonlinear Dynamics and Chaos",
+          "url": "https://www.routledge.com/Nonlinear-Dynamics-and-Chaos/Strogatz/p/book/9780367026509",
+          "library_id": "book-strogatz-nonlinear-dynamics-chaos"
+        }
+      ],
+      "tech_doc": null,
+      "related": [],
+      "roles": []
+    },
+    {
+      "id": "evolve",
+      "number": 12,
+      "code": "evolve",
+      "spec": "bio-cs",
+      "level": 2,
+      "title": "evolve: evolution as an optimiser, against reinforcement learning",
+      "table_title": "Neuroevolution against RL",
+      "summary": "Implement three ideas taken from evolution (a genetic algorithm, NEAT and evolution strategies including CMA-ES), scale evolution strategies across many cores, and compare them with PPO on control tasks by wall-clock time, samples and robustness.",
+      "proves": "You can implement and fairly compare optimisation families from first principles, and you understand when gradient-free search beats gradients and why.",
+      "why": "Evolution is one of biology's biggest gifts to computer science, and evolution strategies scale in a way reinforcement learning does not. A fair benchmark against PPO, with seeds and wall-clock time, is useful to robotics and RL teams.",
+      "stack": [
+        "Python",
+        "NumPy and JAX",
+        "pycma and neat-python (references)",
+        "Gymnasium or MuJoCo Playground",
+        "PPO from a standard library",
+        "multiprocessing or Ray"
+      ],
+      "weeks": 8,
+      "estHours": 100,
+      "core": false,
+      "track": "ai",
+      "areas": [
+        "Biology → CS",
+        "Optimisation",
+        "Reinforcement learning"
+      ],
+      "schedule": [],
+      "milestones": [
+        {
+          "id": "evolve-m1",
+          "title": "Genetic algorithm",
+          "detail": "Selection, crossover and mutation on benchmark functions and a travelling-salesman instance, with diversity measured over generations.",
+          "hours": 16,
+          "stretch": false
+        },
+        {
+          "id": "evolve-m2",
+          "title": "NEAT",
+          "detail": "NEAT from the 2002 paper with speciation and growing topologies, checked against neat-python on pole balancing.",
+          "hours": 24,
+          "stretch": false
+        },
+        {
+          "id": "evolve-m3",
+          "title": "Evolution strategies",
+          "detail": "CMA-ES from Hansen's tutorial and the OpenAI-style evolution strategy, checked against pycma on standard test functions.",
+          "hours": 24,
+          "stretch": false
+        },
+        {
+          "id": "evolve-m4",
+          "title": "Scaling",
+          "detail": "Distribute the OpenAI-style strategy over all cores by sharing only random seeds and scores, and measure speed-up from 1 to 64 workers.",
+          "hours": 18,
+          "stretch": false
+        },
+        {
+          "id": "evolve-m5",
+          "title": "Against PPO",
+          "detail": "Three control tasks, five seeds each, comparing final return, wall-clock time, environment steps and robustness to noise with PPO.",
+          "hours": 18,
+          "stretch": false
+        }
+      ],
+      "done_when": [
+        {
+          "id": "evolve-d1",
+          "text": "Your CMA-ES and NEAT match pycma and neat-python on their reference problems within stated tolerances."
+        },
+        {
+          "id": "evolve-d2",
+          "text": "The evolution strategy's speed-up from 1 to 64 workers is reported, with communication per step."
+        },
+        {
+          "id": "evolve-d3",
+          "text": "Return against wall-clock time and against environment steps is plotted for evolution strategies and PPO on three tasks over five seeds."
+        }
+      ],
+      "hardware_note": "A machine with many CPU cores, or a GPU with JAX-based environments.",
+      "read_first": [
+        {
+          "title": "Essentials of Metaheuristics",
+          "url": "https://people.cs.gmu.edu/~sean/book/metaheuristics/",
+          "library_id": "book-essentials-of-metaheuristics"
+        },
+        {
+          "title": "NEAT",
+          "url": "https://nn.cs.utexas.edu/downloads/papers/stanley.ec02.pdf",
+          "library_id": "paper-neat-2002"
+        },
+        {
+          "title": "The CMA Evolution Strategy: A Tutorial",
+          "url": "https://arxiv.org/abs/1604.00772",
+          "library_id": "paper-cma-es-tutorial"
+        },
+        {
+          "title": "Evolution strategies vs RL",
+          "url": "https://arxiv.org/abs/1703.03864",
+          "library_id": "paper-evolution-strategies-rl"
+        },
+        {
+          "title": "pycma",
+          "url": "https://github.com/CMA-ES/pycma",
+          "library_id": "repo-pycma"
+        },
+        {
+          "title": "neat-python",
+          "url": "https://github.com/CodeReclaimers/neat-python",
+          "library_id": "repo-neat-python"
+        },
+        {
+          "title": "Spinning Up in Deep RL",
+          "url": "https://spinningup.openai.com/en/latest/",
+          "library_id": "spinning-up"
+        }
+      ],
+      "tech_doc": null,
+      "related": [],
+      "roles": []
+    },
+    {
+      "id": "immune",
+      "number": 13,
+      "code": "immune",
+      "spec": "bio-cs",
+      "level": 2,
+      "title": "immune: anomaly detection inspired by the immune system",
+      "table_title": "Immune-inspired anomaly detection",
+      "summary": "A defensive project on your own services: learn each program's normal sequences of system calls, as the immune system learns self from non-self, flag unusual behaviour, and compare the classic n-gram method with a sequence model on false-alarm rate and detection of safe, simulated faults.",
+      "proves": "You can turn a biological analogy into a measured security tool, collect kernel-level data with eBPF, and evaluate a detector honestly on false alarms, which decide whether anyone uses it.",
+      "why": "Forrest's 1996 paper started anomaly-based intrusion detection from an immune-system idea, and the same approach now watches containers and servers. Doing it on your own services, with eBPF and false-alarm numbers, is concrete defensive engineering.",
+      "stack": [
+        "Linux",
+        "eBPF (bpftrace or libbpf)",
+        "Python",
+        "PyTorch (sequence model)",
+        "your earlier services as the monitored programs",
+        "Docker"
+      ],
+      "weeks": 7,
+      "estHours": 80,
+      "core": false,
+      "track": "systems",
+      "areas": [
+        "Biology → CS",
+        "Security (defensive)",
+        "Anomaly detection"
+      ],
+      "schedule": [],
+      "milestones": [
+        {
+          "id": "immune-m1",
+          "title": "Tracing",
+          "detail": "Record system-call sequences from two of your own services (for example bookit and tinyhttp) under normal load with eBPF, with low overhead measured.",
+          "hours": 18,
+          "stretch": false
+        },
+        {
+          "id": "immune-m2",
+          "title": "Self database",
+          "detail": "Build the n-gram 'self' database from normal traces as in Forrest et al., and measure how quickly it stops growing.",
+          "hours": 18,
+          "stretch": false
+        },
+        {
+          "id": "immune-m3",
+          "title": "Sequence model",
+          "detail": "Train a small sequence model to predict the next system call and flag unlikely sequences, on the same data.",
+          "hours": 22,
+          "stretch": false
+        },
+        {
+          "id": "immune-m4",
+          "title": "Evaluation",
+          "detail": "Measure false alarms on held-out normal traffic and detection of safe, simulated faults you inject in your own services (crashes, misconfigurations, unexpected file access).",
+          "hours": 22,
+          "stretch": false
+        }
+      ],
+      "done_when": [
+        {
+          "id": "immune-d1",
+          "text": "Tracing overhead on each service is reported."
+        },
+        {
+          "id": "immune-d2",
+          "text": "False alarms per hour of normal traffic and detection rate on the simulated faults are reported for the n-gram method and the sequence model."
+        },
+        {
+          "id": "immune-d3",
+          "text": "Everything runs only on your own services and machines, as stated in the README."
+        }
+      ],
+      "hardware_note": "A Linux machine or VM with eBPF support. Monitor only your own services.",
+      "read_first": [
+        {
+          "title": "A Sense of Self for Unix Processes",
+          "url": "https://people.scs.carleton.ca/~soma/pubs/forrest-ieeesp96.pdf",
+          "library_id": "paper-forrest-sense-of-self"
+        },
+        {
+          "title": "eBPF",
+          "url": "https://docs.ebpf.io",
+          "library_id": "docs-ebpf"
+        },
+        {
+          "title": "bpftrace",
+          "url": "https://github.com/bpftrace/bpftrace",
+          "library_id": "repo-bpftrace"
+        },
+        {
+          "title": "A unifying review of anomaly detection",
+          "url": "https://arxiv.org/abs/2009.11732",
+          "library_id": "paper-unifying-review-anomaly-detection"
+        }
+      ],
+      "tech_doc": null,
+      "related": [],
+      "roles": []
+    },
+    {
+      "id": "epidemic",
+      "number": 14,
+      "code": "epidemic",
+      "spec": "epidemics",
+      "level": 2,
+      "title": "epidemic: infection models for networks and gossip protocols",
+      "table_title": "Epidemic models for systems",
+      "summary": "Use the mathematics of epidemics to understand computer systems: SIR models on random and scale-free graphs, a defensive simulation of how containment speed changes a worm outbreak's size, and a real gossip protocol in your cluster whose spread is predicted by the same equations.",
+      "proves": "You can model a system mathematically, simulate it, and check the model against measurements from real code, borrowing tools from another field.",
+      "why": "Epidemiology gave computer science two things: a way to reason about how worms and failures spread, and gossip protocols that spread updates on purpose. Showing that the same equations predict both is a memorable result.",
+      "stack": [
+        "Python",
+        "NetworkX",
+        "NumPy and SciPy",
+        "Go (gossip protocol)",
+        "Docker Compose",
+        "Matplotlib"
+      ],
+      "weeks": 8,
+      "estHours": 90,
+      "core": false,
+      "track": "systems",
+      "areas": [
+        "Epidemiology → CS",
+        "Modelling",
+        "Distributed systems"
+      ],
+      "schedule": [],
+      "milestones": [
+        {
+          "id": "epidemic-m1",
+          "title": "SIR models",
+          "detail": "Compartmental SIR equations solved numerically, then simulated on random, small-world and scale-free graphs, showing how the threshold changes with network shape.",
+          "hours": 18,
+          "stretch": false
+        },
+        {
+          "id": "epidemic-m2",
+          "title": "Containment simulation",
+          "detail": "A purely simulated, defensive model of a fast-spreading outbreak on a network graph, as in Staniford et al., measuring final size against detection and patching speed.",
+          "hours": 22,
+          "stretch": false
+        },
+        {
+          "id": "epidemic-m3",
+          "title": "Gossip protocol",
+          "detail": "A push-pull gossip protocol in Go for spreading updates and membership across 50 nodes in containers, as in Demers et al.",
+          "hours": 30,
+          "stretch": false
+        },
+        {
+          "id": "epidemic-m4",
+          "title": "Model against measurement",
+          "detail": "Predict the gossip protocol's spread with the epidemic equations, measure it with message loss and node failures, and compare.",
+          "hours": 20,
+          "stretch": false
+        }
+      ],
+      "done_when": [
+        {
+          "id": "epidemic-d1",
+          "text": "Simulated outbreak size on three graph types is reported against infection rate, showing the threshold effect on scale-free graphs."
+        },
+        {
+          "id": "epidemic-d2",
+          "text": "The containment simulation reports final outbreak size against detection delay, with every run on simulated graphs only."
+        },
+        {
+          "id": "epidemic-d3",
+          "text": "Measured gossip spread across 50 nodes is plotted against the model's prediction, with and without loss and failures."
+        }
+      ],
+      "hardware_note": "One machine runs the simulations and the 50-node container cluster.",
+      "read_first": [
+        {
+          "title": "Epidemic algorithms for replicated databases",
+          "url": "https://courses.grainger.illinois.edu/cs525/sp2016/EpidemicReplicated.pdf",
+          "library_id": "paper-demers-epidemic-algorithms"
+        },
+        {
+          "title": "How to 0wn the Internet",
+          "url": "https://www.icir.org/vern/papers/cdc-usenix-sec02/",
+          "library_id": "paper-staniford-0wn-internet"
+        },
+        {
+          "title": "Epidemic spreading in scale-free networks",
+          "url": "https://arxiv.org/abs/cond-mat/0010317",
+          "library_id": "paper-epidemic-scale-free-networks"
+        },
+        {
+          "title": "Nonlinear Dynamics and Chaos",
+          "url": "https://www.routledge.com/Nonlinear-Dynamics-and-Chaos/Strogatz/p/book/9780367026509",
+          "library_id": "book-strogatz-nonlinear-dynamics-chaos"
+        },
+        {
+          "title": "NetworkX",
+          "url": "https://github.com/networkx/networkx",
+          "library_id": "repo-networkx"
+        }
+      ],
+      "tech_doc": null,
+      "related": [],
+      "roles": []
+    },
+    {
+      "id": "weatherml",
+      "number": 15,
+      "code": "weatherml",
+      "spec": "earth",
+      "level": 2,
+      "title": "weatherml: evaluate and speed up an ML weather model",
+      "table_title": "ML weather forecasting",
+      "summary": "Run an open ML weather model such as GraphCast or NeuralGCM, evaluate its forecasts on WeatherBench 2 against a physics-based baseline, focus on your region, and speed up inference on the GPU with profiling and lower precision.",
+      "proves": "You can work with large scientific datasets and models: gridded climate data, standard forecast metrics, regional evaluation, and GPU inference optimisation.",
+      "why": "ML weather models now rival physics-based forecasts at a fraction of the cost, and NVIDIA's Earth-2 work is built on them. Evaluating one properly and making it faster connects science, data engineering and GPU skills.",
+      "stack": [
+        "Python",
+        "JAX",
+        "GraphCast or NeuralGCM",
+        "WeatherBench 2",
+        "xarray and Zarr",
+        "Nsight Systems",
+        "Matplotlib and Cartopy"
+      ],
+      "weeks": 8,
+      "estHours": 100,
+      "core": false,
+      "track": "ai",
+      "areas": [
+        "CS → Earth science",
+        "Scientific ML",
+        "GPU"
+      ],
+      "schedule": [],
+      "milestones": [
+        {
+          "id": "weatherml-m1",
+          "title": "Data",
+          "detail": "Load reanalysis data from the WeatherBench 2 cloud store with xarray and Zarr, and learn the variables, levels and grids.",
+          "hours": 18,
+          "stretch": false
+        },
+        {
+          "id": "weatherml-m2",
+          "title": "Run a model",
+          "detail": "Run GraphCast or NeuralGCM forecasts for a month of start dates, and check one against the published scores.",
+          "hours": 24,
+          "stretch": false
+        },
+        {
+          "id": "weatherml-m3",
+          "title": "Evaluate",
+          "detail": "Root-mean-square error and anomaly correlation by lead time against a physics baseline, globally and for Central Asia, with extreme-temperature days examined.",
+          "hours": 26,
+          "stretch": false
+        },
+        {
+          "id": "weatherml-m4",
+          "title": "Speed up",
+          "detail": "Profile inference, then try lower precision and better batching, and measure speed and any loss of skill.",
+          "hours": 22,
+          "stretch": false
+        },
+        {
+          "id": "weatherml-m5",
+          "title": "Write-up",
+          "detail": "Maps of forecast error for your region and a clear account of what the model gets right and wrong.",
+          "hours": 10,
+          "stretch": false
+        }
+      ],
+      "done_when": [
+        {
+          "id": "weatherml-d1",
+          "text": "Error and anomaly correlation by lead time are reported for the ML model and the physics baseline, globally and for Central Asia."
+        },
+        {
+          "id": "weatherml-d2",
+          "text": "Your global scores for one variable match the published WeatherBench 2 numbers within a stated tolerance."
+        },
+        {
+          "id": "weatherml-d3",
+          "text": "Inference time and memory before and after optimisation are reported, with any change in skill."
+        }
+      ],
+      "hardware_note": "One NVIDIA GPU with 24 GB or more for inference; data streams from the public cloud store.",
+      "read_first": [
+        {
+          "title": "GraphCast",
+          "url": "https://arxiv.org/abs/2212.12794",
+          "library_id": "paper-graphcast"
+        },
+        {
+          "title": "GraphCast code",
+          "url": "https://github.com/google-deepmind/graphcast",
+          "library_id": "practice-graphcast-repo"
+        },
+        {
+          "title": "NeuralGCM",
+          "url": "https://arxiv.org/abs/2311.07222",
+          "library_id": "paper-neuralgcm"
+        },
+        {
+          "title": "NeuralGCM code",
+          "url": "https://github.com/google-research/neuralgcm",
+          "library_id": "repo-neuralgcm"
+        },
+        {
+          "title": "WeatherBench 2",
+          "url": "https://github.com/google-research/weatherbench2",
+          "library_id": "repo-weatherbench2"
+        },
+        {
+          "title": "FourCastNet",
+          "url": "https://arxiv.org/abs/2202.11214",
+          "library_id": "paper-fourcastnet"
+        }
+      ],
+      "tech_doc": null,
+      "related": [],
+      "roles": []
+    },
+    {
+      "id": "chipflow",
+      "number": 16,
+      "code": "chipflow",
+      "spec": "physics-cs",
+      "level": 3,
+      "title": "chipflow: from transistor physics to a taped-out accelerator",
+      "table_title": "Tiny accelerator to silicon layout",
+      "summary": "Follow the path from semiconductor physics to a chip: learn how transistors work, design a small matrix-multiply accelerator in Verilog, verify it, take it through the open-source flow to a manufacturable layout, and measure area, timing and power, with an optional Tiny Tapeout submission.",
+      "proves": "You understand the physical stack under every GPU: transistors, logic, timing and layout, and you can carry a design from an idea to a layout that passes checks.",
+      "why": "Chemistry and physics set the limits of computing through fabrication, and GPU companies need software engineers who understand hardware. Carrying a small accelerator through the open-source chip flow is concrete proof.",
+      "stack": [
+        "Verilog or SystemVerilog",
+        "Verilator",
+        "cocotb",
+        "Yosys",
+        "OpenLane 2 and OpenROAD",
+        "the SkyWater 130 nm open PDK",
+        "Tiny Tapeout (optional)"
+      ],
+      "weeks": 12,
+      "estHours": 150,
+      "core": false,
+      "track": "hardware",
+      "areas": [
+        "Physics → CS",
+        "Chip design",
+        "Accelerators"
+      ],
+      "schedule": [],
+      "milestones": [
+        {
+          "id": "chipflow-m1",
+          "title": "Transistors",
+          "detail": "How a MOSFET works from the nanoHUB course and SiliWiz, and how CMOS gates are built, with a short explainer of why chips get faster and hotter.",
+          "hours": 24,
+          "stretch": false
+        },
+        {
+          "id": "chipflow-m2",
+          "title": "Accelerator design",
+          "detail": "A small systolic array that multiplies 4×4 integer matrices, with a simple interface, written in Verilog.",
+          "hours": 34,
+          "stretch": false
+        },
+        {
+          "id": "chipflow-m3",
+          "title": "Verification",
+          "detail": "Simulation with Verilator and cocotb against a Python reference, random tests and coverage, and formal checks of the interface.",
+          "hours": 30,
+          "stretch": false
+        },
+        {
+          "id": "chipflow-m4",
+          "title": "Physical design",
+          "detail": "Synthesis with Yosys and the OpenLane 2 flow to a layout on the open 130 nm process, with timing, area, power and design-rule checks.",
+          "hours": 40,
+          "stretch": false
+        },
+        {
+          "id": "chipflow-m5",
+          "title": "Stretch: tape-out",
+          "detail": "Fit the design to a Tiny Tapeout tile and submit it to a shuttle, which costs money and takes months to return.",
+          "hours": 22,
+          "stretch": true
+        }
+      ],
+      "done_when": [
+        {
+          "id": "chipflow-d1",
+          "text": "The array passes random tests against the Python reference with coverage reported."
+        },
+        {
+          "id": "chipflow-d2",
+          "text": "The layout passes design-rule and layout-versus-schematic checks, with maximum clock frequency, area and estimated power reported."
+        },
+        {
+          "id": "chipflow-d3",
+          "text": "The README explains the path from a transistor to the layout with pictures at each level."
+        }
+      ],
+      "hardware_note": "A Linux machine runs the whole open-source flow. A real chip needs a paid Tiny Tapeout slot.",
+      "read_first": [
+        {
+          "title": "SiliWiz",
+          "url": "https://tinytapeout.com/siliwiz/introduction/",
+          "library_id": "tutorial-tinytapeout-siliwiz"
+        },
+        {
+          "title": "Fundamentals of Nanotransistors",
+          "url": "https://nanohub.org/courses/NT",
+          "library_id": "nanohub-fundamentals-nanotransistors"
+        },
+        {
+          "title": "CMOS VLSI Design (HMC E158)",
+          "url": "https://pages.hmc.edu/harris/class/e158/16/index.html",
+          "library_id": "hmc-e158-cmos-vlsi"
+        },
+        {
+          "title": "RTL to GDS",
+          "url": "https://nptel.ac.in/courses/108106191",
+          "library_id": "nptel-vlsi-design-flow-rtl-to-gds"
+        },
+        {
+          "title": "OpenLane 2",
+          "url": "https://openlane2.readthedocs.io/en/latest/",
+          "library_id": "docs-openlane2"
+        },
+        {
+          "title": "Verilator",
+          "url": "https://verilator.org/guide/latest/",
+          "library_id": "docs-verilator-guide"
+        },
+        {
+          "title": "TPU v1",
+          "url": "https://arxiv.org/abs/1704.04760",
+          "library_id": "paper-tpu-v1-datacenter"
+        }
+      ],
+      "tech_doc": null,
+      "related": [],
+      "roles": []
+    },
+    {
+      "id": "dcthermal",
+      "number": 17,
+      "code": "dcthermal",
+      "spec": "physics-cs",
+      "level": 3,
+      "title": "dcthermal: power, heat and performance per watt on GPUs",
+      "table_title": "GPU power, heat and perf per watt",
+      "summary": "Measure how power and temperature limit computing: profile GPU power, clocks and temperature under different kernels, fit a thermal model, build a power-aware scheduler that maximises work per joule under a power cap, and relate the results to data-centre design and the physical limit of computation.",
+      "proves": "You understand computing as a physical system: energy, heat, clocks and cooling, with measurements and a model that predicts them, and you can turn that into a scheduler that saves energy.",
+      "why": "Power and cooling now limit AI more than chips do, and every large GPU deployment is designed around them. Measuring performance per watt and acting on it is exactly the kind of systems-meets-physics work data-centre and GPU teams need.",
+      "stack": [
+        "Python",
+        "CUDA",
+        "NVML (through pynvml)",
+        "nvidia-smi",
+        "SciPy",
+        "a job scheduler you write",
+        "Matplotlib"
+      ],
+      "weeks": 10,
+      "estHours": 120,
+      "core": false,
+      "track": "hardware",
+      "areas": [
+        "Physics → CS",
+        "GPU",
+        "Energy"
+      ],
+      "schedule": [],
+      "milestones": [
+        {
+          "id": "dcthermal-m1",
+          "title": "Background",
+          "detail": "Read The Datacenter as a Computer on power and cooling, and Bennett's notes on Landauer's principle, and write a short note on where computing's energy goes.",
+          "hours": 18,
+          "stretch": false
+        },
+        {
+          "id": "dcthermal-m2",
+          "title": "Measurement",
+          "detail": "Sample power, clocks, temperature and utilisation through NVML while running compute-bound, memory-bound and mixed kernels, at several power caps.",
+          "hours": 28,
+          "stretch": false
+        },
+        {
+          "id": "dcthermal-m3",
+          "title": "Thermal model",
+          "detail": "Fit a thermal resistance-capacitance model that predicts temperature and clock throttling from power, and validate it on runs it was not fitted on.",
+          "hours": 24,
+          "stretch": false
+        },
+        {
+          "id": "dcthermal-m4",
+          "title": "Power-aware scheduler",
+          "detail": "A scheduler for a queue of GPU jobs that picks power caps and ordering to maximise work per joule under a total power budget, compared with running everything at full power.",
+          "hours": 30,
+          "stretch": false
+        },
+        {
+          "id": "dcthermal-m5",
+          "title": "Report",
+          "detail": "Performance per watt by kernel type and power cap, the scheduler's energy savings, and how far real computation is from the Landauer limit.",
+          "hours": 20,
+          "stretch": false
+        }
+      ],
+      "done_when": [
+        {
+          "id": "dcthermal-d1",
+          "text": "Performance per watt against power cap is reported for compute-bound and memory-bound kernels."
+        },
+        {
+          "id": "dcthermal-d2",
+          "text": "The thermal model predicts temperature on held-out runs within a stated error."
+        },
+        {
+          "id": "dcthermal-d3",
+          "text": "The scheduler's energy and completion time are reported against full-power scheduling on the same job queue."
+        }
+      ],
+      "hardware_note": "An NVIDIA GPU where you can read NVML sensors and, ideally, set power limits (which needs administrator rights).",
+      "read_first": [
+        {
+          "title": "The Datacenter as a Computer",
+          "url": "https://library.oapen.org/handle/20.500.12657/61844",
+          "library_id": "book-datacenter-as-a-computer-3e"
+        },
+        {
+          "title": "Bennett on Landauer's principle",
+          "url": "https://arxiv.org/abs/physics/0210005",
+          "library_id": "paper-bennett-landauer-notes"
+        },
+        {
+          "title": "TPU v1 in the datacenter",
+          "url": "https://arxiv.org/abs/1704.04760",
+          "library_id": "paper-tpu-v1-datacenter"
+        },
+        {
+          "title": "Roofline",
+          "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/EECS-2008-134.html",
+          "library_id": "roofline"
+        },
+        {
+          "title": "CUDA programming guide",
+          "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html",
+          "library_id": "cuda-guide"
+        }
+      ],
+      "tech_doc": null,
+      "related": [],
+      "roles": []
+    }
+  ]
+}

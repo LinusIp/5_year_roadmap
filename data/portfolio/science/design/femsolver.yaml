@@ -1,0 +1,79 @@
+overview: A solver that turns a mesh, materials and loads into displacements and stresses. Each element contributes a small
+  stiffness matrix to one large sparse system, which a preconditioned conjugate-gradient solver handles on CPU or GPU. Convergence
+  studies and a reference code verify the answers.
+learn:
+- name: The finite element method
+  ref: ocw-mit-2-092-fea-solids-fluids-i
+- name: Computational science
+  ref: mit-18-085
+- name: Conjugate gradient
+  ref: paper-cg-without-agonizing-pain
+- name: Sparse iterative solvers
+  ref: book-saad-iterative-sparse
+- name: A reference FEM library
+  ref: tutorial-fenicsx-dokken
+stats:
+- value: '2'
+  label: 'reference checks: analytic and FEniCSx or CalculiX'
+- value: '3'
+  label: element types
+components:
+- id: mesh
+  name: Mesh input
+  role: Reads nodes and elements from Gmsh.
+  tech: Gmsh
+  talksTo: []
+  kind: core
+- id: assemble
+  name: Assembly
+  role: Computes element matrices and builds the sparse system.
+  tech: C++ or Rust
+  talksTo:
+  - mesh
+  kind: core
+- id: solve
+  name: Solvers
+  role: Direct and preconditioned CG on CPU and GPU.
+  tech: Eigen · CUDA
+  talksTo:
+  - assemble
+  kind: core
+- id: post
+  name: Post-processing
+  role: Computes stresses and writes output.
+  tech: VTK files
+  talksTo:
+  - solve
+  kind: core
+- id: verify
+  name: Verification
+  role: Convergence studies and reference comparisons.
+  tech: Python · FEniCSx · CalculiX
+  talksTo:
+  - post
+  kind: offline
+flow:
+- component: mesh
+  text: Gmsh meshes a bracket into **tetrahedra**.
+- component: assemble
+  text: Each element's stiffness comes from **Gauss quadrature** and is added to the sparse matrix.
+- component: solve
+  text: Fixed supports and loads are applied, and **preconditioned CG** solves for displacements.
+- component: post
+  text: Stresses are computed per element and written for viewing.
+interface:
+  lang: cpp
+  code: |-
+    struct Element { std::array<int, 4> nodes; int material; };
+
+    SparseMatrix assemble(const Mesh& m, const std::vector<Material>& mats);
+    Vector solve_pcg(const SparseMatrix& K, const Vector& f, Preconditioner p, double tol, int* iters);
+decisions:
+- choice: Convergence rates as the main test
+  instead: Comparing one picture with a commercial tool
+  why: Rates prove the method is implemented correctly at every mesh size.
+- choice: Preconditioned conjugate gradient
+  instead: Only direct solvers
+  why: Direct solvers run out of memory on large 3D meshes.
+watchOut: Check every element's volume sign when you read a mesh. One element with reversed node order gives a negative
+  Jacobian and silently wrong stiffness.

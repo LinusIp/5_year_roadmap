@@ -1,0 +1,72 @@
+overview: A study of GPUs as physical machines. A harness measures power, clocks and temperature under different kernels
+  and power caps, a thermal model predicts heating and throttling, and a scheduler uses those profiles to get more work
+  out of each joule within a power budget.
+learn:
+- name: Warehouse-scale power and cooling
+  ref: book-datacenter-as-a-computer-3e
+- name: The physics of computation
+  ref: paper-bennett-landauer-notes
+- name: Compute-bound and memory-bound kernels
+  ref: roofline
+- name: Accelerators in data centres
+  ref: paper-tpu-v1-datacenter
+stats:
+- value: '3'
+  label: kernel types profiled
+- value: '1'
+  label: power budget for the scheduler
+components:
+- id: bench
+  name: Workload kernels
+  role: Compute-bound, memory-bound and mixed kernels.
+  tech: CUDA
+  talksTo: []
+  kind: core
+- id: probe
+  name: Sensor sampler
+  role: Reads power, clocks and temperature.
+  tech: NVML · pynvml
+  talksTo:
+  - bench
+  kind: core
+- id: model
+  name: Thermal model
+  role: Predicts temperature and throttling from power.
+  tech: SciPy
+  talksTo:
+  - probe
+  kind: core
+- id: sched
+  name: Power-aware scheduler
+  role: Orders jobs and sets caps to maximise work per joule.
+  tech: Python
+  talksTo:
+  - model
+  kind: core
+flow:
+- component: bench
+  text: A memory-bound kernel runs at a 60% **power cap**.
+- component: probe
+  text: The sampler records power, clocks and temperature many times a second.
+- component: model
+  text: The thermal model is fitted and predicts **throttling** for new workloads.
+- component: sched
+  text: The scheduler gives low caps to memory-bound jobs and high caps to compute-bound ones, saving **energy**.
+interface:
+  lang: python
+  code: |-
+    h = pynvml.nvmlDeviceGetHandleByIndex(0)
+    while running:
+        p_mw = pynvml.nvmlDeviceGetPowerUsage(h)
+        t_c = pynvml.nvmlDeviceGetTemperature(h, pynvml.NVML_TEMPERATURE_GPU)
+        sm_mhz = pynvml.nvmlDeviceGetClockInfo(h, pynvml.NVML_CLOCK_SM)
+        log.append((time.perf_counter(), p_mw / 1000, t_c, sm_mhz))
+decisions:
+- choice: Per-job power caps
+  instead: One cap for every job
+  why: Memory-bound jobs lose little speed at low power, which is where the savings are.
+- choice: A fitted physical model
+  instead: A black-box predictor
+  why: Two parameters with physical meaning extrapolate better and are easy to check.
+watchOut: Let the GPU reach a steady temperature before each measurement, or the same kernel will look faster when cold
+  and slower when hot.

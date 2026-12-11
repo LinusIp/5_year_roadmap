@@ -1,0 +1,73 @@
+overview: Three models predict properties of small molecules from their structure, from fingerprints to a graph network
+  to a 3D model that respects rotation. Scaffold splits test generalisation to new ring systems, and quantum-chemistry calculations
+  check the predictions.
+learn:
+- name: Chemistry fundamentals
+  ref: ocw-mit-5-111sc-chemistry-2014
+- name: Deep learning for molecules
+  ref: book-dmol-deep-learning-molecules
+- name: Message passing
+  ref: paper-neural-message-passing
+- name: Equivariant potentials
+  ref: paper-mace
+- name: Quantum chemistry in Python
+  ref: docs-pyscf
+stats:
+- value: '3'
+  label: models compared
+- value: '50'
+  label: molecules checked with PySCF
+components:
+- id: feat
+  name: Featuriser
+  role: Turns molecules into graphs, fingerprints and coordinates.
+  tech: RDKit
+  talksTo: []
+  kind: core
+- id: split
+  name: Scaffold splitter
+  role: Puts molecules with the same ring system on one side only.
+  tech: RDKit · Python
+  talksTo:
+  - feat
+  kind: core
+- id: models
+  name: Models
+  role: Fingerprint boosting, message passing and a 3D model.
+  tech: LightGBM · PyTorch Geometric
+  talksTo:
+  - split
+  kind: core
+- id: qm
+  name: Quantum check
+  role: Computes properties for held-out molecules.
+  tech: PySCF
+  talksTo: []
+  kind: offline
+flow:
+- component: feat
+  text: Each molecule becomes a **graph** of atoms and bonds with 3D coordinates.
+- component: split
+  text: Molecules are grouped by **scaffold**, and whole groups go to train or test.
+- component: models
+  text: The network passes **messages** between bonded atoms, then sums atoms into a molecule vector.
+- component: qm
+  text: For held-out molecules, PySCF computes the same properties to compare.
+interface:
+  lang: python
+  code: |-
+    class MPNNLayer(nn.Module):
+        def forward(self, h, edge_index, edge_attr):
+            src, dst = edge_index
+            m = self.msg(torch.cat([h[src], h[dst], edge_attr], -1))
+            agg = torch.zeros_like(h).index_add_(0, dst, m)   # sum messages per atom
+            return self.update(h, agg)
+decisions:
+- choice: Scaffold splits
+  instead: Random splits
+  why: Random splits reward memorising near-duplicates.
+- choice: Distances and angles as 3D input
+  instead: Raw coordinates
+  why: Physics does not change under rotation, so the model should not either.
+watchOut: Check units before comparing anything. Datasets mix hartree, electronvolts and kcal/mol, and one wrong conversion
+  makes every number in the table meaningless.

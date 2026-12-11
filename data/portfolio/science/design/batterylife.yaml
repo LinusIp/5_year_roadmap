@@ -1,0 +1,70 @@
+overview: Two ways of predicting battery ageing, physics simulation and machine learning, compared and then combined. PyBaMM
+  simulates degradation under different conditions, a learned model predicts cycle life from the first cycles of real cells,
+  and a hybrid feeds physics into the learner.
+learn:
+- name: Battery simulation
+  ref: repo-pybamm
+- name: Battery model review
+  ref: paper-continuum-battery-models-review
+- name: Degradation mechanisms
+  ref: paper-okane-degradation-how-to-model
+- name: Public ageing data
+  ref: repo-severson-cycle-life-data
+stats:
+- value: '100'
+  label: early cycles used to predict
+- value: '3'
+  label: approaches compared
+components:
+- id: sim
+  name: Physics simulator
+  role: Simulates capacity fade under chosen protocols.
+  tech: PyBaMM
+  talksTo: []
+  kind: core
+- id: feat
+  name: Feature extractor
+  role: Turns early-cycle voltage curves into features.
+  tech: NumPy · pandas
+  talksTo: []
+  kind: core
+- id: model
+  name: Predictors
+  role: Data-driven and hybrid cycle-life models.
+  tech: LightGBM · scikit-learn
+  talksTo:
+  - feat
+  - sim
+  kind: core
+- id: eval
+  name: Evaluation
+  role: Splits by cell and batch and measures error against data size.
+  tech: Python
+  talksTo:
+  - model
+  kind: offline
+flow:
+- component: sim
+  text: PyBaMM simulates fade under fast and slow charging at two **temperatures**.
+- component: feat
+  text: Early **voltage curves** from each real cell become features.
+- component: model
+  text: The hybrid adds **physics features** to the data-driven model.
+- component: eval
+  text: Error is measured on unseen cells as training data shrinks.
+interface:
+  lang: python
+  code: |-
+    model = pybamm.lithium_ion.SPMe(options={"SEI": "solvent-diffusion limited"})
+    exp = pybamm.Experiment(["Charge at 2C until 4.2 V", "Discharge at 1C until 2.5 V"] * 500)
+    sol = pybamm.Simulation(model, experiment=exp).solve()
+    capacity = sol.summary_variables["Capacity [A.h]"]
+decisions:
+- choice: Splits by cell and by batch
+  instead: Random splits of cycles
+  why: Cycles of one cell are nearly identical; only new cells test prediction.
+- choice: Error against training size
+  instead: One headline number
+  why: Physics matters most when data is scarce, and that is what the plot shows.
+watchOut: Never compute a feature using cycles after the prediction point. It is easy to normalise by end-of-life capacity
+  by accident, which leaks the answer.

@@ -1,0 +1,80 @@
+overview: A benchmark of optimisers inspired by evolution, all behind one ask-and-tell interface. A genetic algorithm, NEAT
+  and two evolution strategies are implemented from their papers, one is scaled across many cores by sharing only seeds
+  and scores, and all are compared with PPO on the same tasks.
+learn:
+- name: Metaheuristics
+  ref: book-essentials-of-metaheuristics
+- name: Neuroevolution
+  ref: paper-neat-2002
+- name: CMA-ES
+  ref: paper-cma-es-tutorial
+- name: Scalable evolution strategies
+  ref: paper-evolution-strategies-rl
+- name: Policy-gradient RL
+  ref: spinning-up
+stats:
+- value: '4'
+  label: evolutionary methods
+- value: '5'
+  label: seeds per method and task
+components:
+- id: opt
+  name: Optimisers
+  role: GA, NEAT, CMA-ES and the OpenAI-style strategy behind ask and tell.
+  tech: NumPy · JAX
+  talksTo: []
+  kind: core
+- id: workers
+  name: Workers
+  role: Evaluate candidates in the environment.
+  tech: multiprocessing or Ray
+  talksTo:
+  - env
+  kind: core
+- id: env
+  name: Environments
+  role: Control tasks with fixed versions.
+  tech: Gymnasium or MuJoCo Playground
+  talksTo: []
+  kind: core
+- id: bench
+  name: Benchmark runner
+  role: Fixes seeds and budgets and logs results.
+  tech: Python
+  talksTo:
+  - opt
+  - workers
+  kind: core
+- id: ppo
+  name: PPO baseline
+  role: The reinforcement-learning comparison.
+  tech: standard PPO
+  talksTo:
+  - env
+  kind: offline
+flow:
+- component: opt
+  text: The optimiser **asks** for a population of 256 candidate parameter vectors.
+- component: workers
+  text: Each worker rebuilds its candidate from a shared **random seed** and runs an episode.
+- component: env
+  text: The environment returns a score for each candidate.
+- component: bench
+  text: Scores are **told** to the optimiser, which updates its search distribution.
+interface:
+  lang: python
+  code: |-
+    class Optimizer(Protocol):
+        def ask(self) -> list[np.ndarray]: ...
+        def tell(self, candidates: list[np.ndarray], scores: list[float]) -> None: ...
+        @property
+        def best(self) -> tuple[np.ndarray, float]: ...
+decisions:
+- choice: One ask-and-tell interface
+  instead: Separate scripts per method
+  why: Every method gets the same budget, seeds and logging.
+- choice: Sharing seeds instead of parameters
+  instead: Sending parameter vectors to workers
+  why: Communication stays tiny, which is why evolution strategies scale.
+watchOut: Give PPO the same care as your own methods. Use a standard implementation with its published settings, or the
+  comparison only shows that you tuned one side.

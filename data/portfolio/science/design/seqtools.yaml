@@ -1,0 +1,73 @@
+overview: A small Python library that grows one Rosalind problem at a time, used inside a reproducible pipeline from raw
+  sequencing reads to annotated variants. The same analysis runs in Galaxy, and a comparison script explains every difference
+  between the two.
+learn:
+- name: Molecular biology
+  ref: ocw-mit-7-016-intro-biology-2018
+- name: Bioinformatics by problems
+  ref: practice-rosalind
+- name: Sequence tools in Python
+  ref: tutorial-biopython
+- name: Real analysis workflows
+  ref: training-galaxy
+stats:
+- value: '60'
+  label: Rosalind problems in the library
+- value: '1'
+  label: command to rerun the pipeline
+components:
+- id: lib
+  name: seqtools library
+  role: Sequences, alignment, assembly and phylogeny as tested functions.
+  tech: Python · Biopython
+  talksTo: []
+  kind: core
+- id: pipe
+  name: Pipeline
+  role: Trims, aligns, calls and annotates variants with pinned tools.
+  tech: Snakemake
+  talksTo:
+  - lib
+  kind: core
+- id: cmp
+  name: Comparison
+  role: Lines up variant calls with the Galaxy run.
+  tech: Python
+  talksTo:
+  - pipe
+  - galaxy
+  kind: core
+- id: galaxy
+  name: Galaxy reference
+  role: The same analysis in a published training workflow.
+  tech: Galaxy
+  talksTo: []
+  kind: external
+flow:
+- component: lib
+  text: Each Rosalind problem becomes a library function with a **property test**.
+- component: pipe
+  text: The pipeline trims raw reads, aligns them to the reference and **calls variants**.
+- component: galaxy
+  text: The same reads go through the Galaxy workflow.
+- component: cmp
+  text: The comparison matches calls by position and lists every **disagreement** with its cause.
+interface:
+  lang: python
+  code: |-
+    def reverse_complement(seq: str) -> str: ...
+    def global_align(a: str, b: str, scoring: Scoring) -> Alignment: ...
+    def de_bruijn(reads: list[str], k: int) -> Graph: ...
+
+    @given(dna())
+    def test_revcomp_involution(s):
+        assert reverse_complement(reverse_complement(s)) == s
+decisions:
+- choice: One library instead of a script per problem
+  instead: Throwaway Rosalind scripts
+  why: The pipeline reuses the code, and tests keep it correct.
+- choice: A Galaxy run as the reference
+  instead: Trusting your own pipeline
+  why: A result biologists already trust is the only fair check.
+watchOut: Sequence formats disagree on whether positions start at 0 or 1. Pick one inside the library and convert at the
+  edges, or your variant positions will be off by one.
