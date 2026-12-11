@@ -57,7 +57,17 @@ login wall with nothing behind it; anything you could not open.
 
 ## 4. Verify every row
 
-For each candidate, open its page with WebFetch and check that:
+For each candidate, open its page and check that it is what you are adding. Open it with the shell, which goes
+through this environment's network (WebFetch may not reach the same sites):
+
+```bash
+curl -sSL --max-time 30 -A "Mozilla/5.0 (Atlas library curator)" "<url>" -o /tmp/page.html -w "%{http_code} %{url_effective}\n"
+grep -o "<title>[^<]*" /tmp/page.html | head -1          # the page's title
+grep -oi "<word from the title or author>" /tmp/page.html | head -3
+```
+
+A 403 that names "network settings" means the site is not allowed in this environment: do not look for the same
+material on another host; list the host in your report (section 7) so the owner can allow it. Then check that:
 
 - it loads and is the thing you are adding (the title, the author, the provider match);
 - what you write about it is on the page: its level, what it covers, whether it is free, roughly how long it takes;
@@ -115,5 +125,5 @@ both pass. Do not edit any other file. Do not commit or push: the owner reviews 
 
 ## 7. Report
 
-End with: the file and its row count; counts by type and level; the areas covered and any you could not cover well
+End with: the file and its row count; the hosts that were blocked, if any; counts by type and level; the areas covered and any you could not cover well
 (and why); every row with `cost: paid`; and the rejected candidates with one reason each.
