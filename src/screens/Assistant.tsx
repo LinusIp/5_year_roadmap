@@ -67,10 +67,14 @@ export function Assistant() {
     prepareSignIn();
     void loadLibrary();
   }, []);
-  // A block body on purpose: newer browsers return a Promise from scrollIntoView, and an effect that returns anything
-  // but a clean-up function crashes React ("destroy is not a function").
+  // Keeps the newest message in view by scrolling this window only. scrollIntoView would also scroll every page this
+  // one is embedded in (the website's "Build your own Atlas"), pulling a visitor down the site as the chat loads. The
+  // first render has nothing to follow, so it does not scroll at all.
   useEffect(() => {
-    end.current?.scrollIntoView({ block: 'end', behavior: 'smooth' });
+    const el = end.current;
+    if (!el || conversation.entries.length === 0) return;
+    const target = el.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
+    if (target > window.scrollY) window.scrollTo({ top: target, behavior: 'smooth' });
   }, [conversation.entries.length, busy]);
 
   const signedIn = account.phase === 'signed-in';
