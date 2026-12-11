@@ -104,8 +104,8 @@ comments. Each row, in this field order:
 
 Optional fields when true: `reference: true` (consulted, not completed), `blog: true`, `note: "Free with an
 account"`, `after: [<id of a row it builds on>]`, `alternatives: [<id of a row that can replace it>]` (only ids that
-exist). Leave out `priority`, `fromYear`, `roadmap`, `research` and `subject`: the owner sets those when a row joins
-a plan.
+exist). A row graded 5 also takes `priority: 1` (the Library's rule: the canon comes first). Leave out `priority` on
+every other row, and `fromYear`, `roadmap`, `research` and `subject`: the owner sets those when a row joins a plan.
 
 **The summary** is one sentence, under 200 characters, concrete ("Hundreds of graded mechanics problems with full
 solutions, from statics to rigid-body dynamics"), never hype ("amazing", "comprehensive", "must-read", "the best").
