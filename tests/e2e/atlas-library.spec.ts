@@ -170,7 +170,7 @@ test('the DevOps and Simulation paths list their resources under Optional', asyn
 
 test('the Math and Engineering paths list their resources under Optional, and old Engineering links open', async ({ page }) => {
   await open(page, './#/library?path=math');
-  await expect(page.getByRole('heading', { level: 1, name: 'Math and physics' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Math and science' })).toBeVisible();
   const math = page.getByRole('button', { name: /^Optional for this path/ });
   if ((await math.getAttribute('aria-expanded')) === 'false') await math.click();
   await showMoreUntil(page, page.getByRole('button', { name: /^Joy of Cryptography/ }));
