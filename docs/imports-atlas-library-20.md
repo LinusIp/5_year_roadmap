@@ -26,7 +26,12 @@ Biology" → `ocw-mit-7-016-intro-biology-2018`, "U-Net" → `paper-unet` (a rea
 `paper-nnunet`, "nnU-Net (code)" → `repo-nnunet`, "ML for Healthcare" → `ocw-mit-6-s897-ml-healthcare-2019`,
 "Neuromatch Academy" → `repo-neuromatch-compneuro`, and the rest by their short titles.
 
-**Links.** `check:links --in data/resources/library-atlas-20.yaml` from the build environment: 5 of 36 answered 200
-(the three MIT OCW courses, PDB-101, Rosalind); the other 31 hosts (arXiv, bioRxiv, PubMed Central, web.mit.edu,
-GitHub and the project sites) are not reachable from that environment's network, so they are unchecked there, not
-broken. Every row carries the file's own check, `lastVerified: 2026-12-11`, and no URL was changed.
+**Links.** From the build container, `check:links --in data/resources/library-atlas-20.yaml` reached 5 of the 36 hosts
+(its network allows few). A one-off CI job (`links-atlas-20`, removed again before the merge) ran the same check from the
+GitHub runner: **32 ok, 2 failed, 2 to check by hand.**
+
+- Failed, for the owner to look at (no URL was changed, as the prompt asks):
+  - `paper-turing-morphogenesis-1952`: https://web.mit.edu/8.592/www/lectures/lec28/TuringPhilTransB1952.pdf answers
+    404.
+  - `docs-monai`: https://docs.monai.io/en/stable/ did not resolve from the runner (`getaddrinfo ENOTFOUND`).
+- To check by hand (bot walls, 403): `paper-dna-fountain` (bioRxiv) and `book-datacenter-as-a-computer-3e` (OAPEN).
