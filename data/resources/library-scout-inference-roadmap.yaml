@@ -1,0 +1,677 @@
+# Library additions from the topic scout, 2026-12-13.
+# Source: "The only roadmap you need to become an Inference Engineer", a YouTube Short by Forward Pass
+# (https://www.youtube.com/shorts/FROQYloBOFg, 105 s). Only its title and description could be read, not its
+# transcript, so the topic list is the scout's own reading of a 2026 inference engineer's roadmap. The Library already
+# held ~710 inference rows; these rows fill only the thin or missing topics (Ollama, ONNX Runtime, MLPerf, serving
+# platforms, observability, benchmarking tools, LoRA serving, courses and lectures). Every link opened with curl on
+# 2026-12-13 (YouTube rows checked through YouTube's oEmbed endpoint: title and channel). None is on the plan.
+
+# ---- Local inference: Ollama and GGUF (4)
+
+- id: "tool-ollama"
+  title: "Ollama"
+  provider: "Ollama"
+  type: "tool"
+  url: "https://ollama.com/"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Runs open-weight models locally behind a small REST and OpenAI-compatible API, with a model library to pull from; the quickest way to see local inference end to end."
+  quality: 4
+  tags: [inference]
+
+- id: "article-ollama-new-model-scheduling"
+  title: "New model scheduling"
+  provider: "Ollama Blog"
+  type: "article"
+  url: "https://ollama.com/blog/new-model-scheduling"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "How Ollama's engine now measures a model's exact memory need before loading it, to cut out-of-memory crashes, raise GPU use and schedule across several GPUs."
+  quality: 3
+  tags: [inference]
+  after: [tool-ollama]
+
+- id: "docs-hf-hub-gguf"
+  title: "GGUF (Hugging Face Hub documentation)"
+  short: "GGUF on the HF Hub"
+  provider: "Hugging Face"
+  type: "article"
+  url: "https://huggingface.co/docs/hub/gguf"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "The GGUF file format used by llama.cpp and Ollama, and a table of its quantization types (legacy, K-quants and IQ quants) with what each stores per weight."
+  quality: 4
+  reference: true
+  tags: [inference]
+  after: [article-hf-introduction-to-ggml]
+
+- id: "docs-hf-hub-ollama"
+  title: "Use Ollama with any GGUF Model on Hugging Face Hub"
+  short: "Ollama with HF GGUFs"
+  provider: "Hugging Face"
+  type: "tutorial"
+  url: "https://huggingface.co/docs/hub/ollama"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "Runs any GGUF repository on the Hub with one ollama command, choosing the quantization, chat template, system prompt and sampling parameters, private repos included."
+  quality: 3
+  tags: [inference]
+  after: [tool-ollama, docs-hf-hub-gguf]
+
+# ---- ONNX Runtime (3)
+
+- id: "docs-onnxruntime-genai"
+  title: "Generate API (ONNX Runtime GenAI)"
+  short: "ONNX Runtime GenAI"
+  provider: "Microsoft (ONNX Runtime)"
+  type: "article"
+  url: "https://onnxruntime.ai/docs/genai/"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "ONNX Runtime's generative loop: token-by-token generation with KV cache handling, greedy, beam and top-p/top-k search, chat templates and structured output, with tutorials."
+  quality: 3
+  tags: [inference]
+  after: [onnx-runtime-docs]
+
+- id: "docs-onnxruntime-quantization"
+  title: "Quantize ONNX models"
+  provider: "Microsoft (ONNX Runtime)"
+  type: "article"
+  url: "https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "8-bit linear quantization in ONNX Runtime: the QDQ representation, static and dynamic quantization, debugging accuracy loss, transformer models, GPU and Int4 weight quantization."
+  quality: 4
+  tags: [inference]
+  after: [onnx-runtime-docs]
+
+- id: "docs-onnxruntime-tensorrt-ep"
+  title: "NVIDIA TensorRT Execution Provider (ONNX Runtime)"
+  short: "ORT TensorRT EP"
+  provider: "Microsoft (ONNX Runtime)"
+  type: "article"
+  url: "https://onnxruntime.ai/docs/execution-providers/TensorRT-ExecutionProvider.html"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "How ONNX Runtime partitions a graph and hands TensorRT the subgraphs it supports, with the engine-cache, precision and shape options that decide its speed."
+  quality: 3
+  reference: true
+  tags: [inference]
+  after: [onnx-runtime-docs]
+
+# ---- Benchmarking: metrics, tools and MLPerf (7)
+
+- id: "docs-nvidia-nim-benchmarking-metrics"
+  title: "Metrics (NVIDIA NIM LLM Benchmarking)"
+  short: "NIM benchmarking metrics"
+  provider: "NVIDIA"
+  type: "article"
+  url: "https://docs.nvidia.com/nim/benchmarking/llm/metrics"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Exact definitions of time to first token, inter-token latency, end-to-end latency, tokens and requests per second, and why tools disagree unless their definitions match."
+  quality: 4
+  reference: true
+  tags: [inference]
+  after: [nvidia-blog-llm-benchmarking-concepts]
+
+- id: "docs-vllm-benchmark-cli"
+  title: "Benchmark CLI (vLLM)"
+  short: "vLLM Benchmark CLI"
+  provider: "vLLM project"
+  type: "practice"
+  url: "https://docs.vllm.ai/en/latest/benchmarking/cli/"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "vllm bench serve, throughput and latency: load a server with ShareGPT or synthetic datasets at a set request rate and read TTFT, TPOT and ITL percentiles."
+  quality: 4
+  tags: [inference]
+  after: [vllm-docs]
+
+- id: "article-anyscale-llmperf-metrics"
+  title: "Reproducible Performance Metrics for LLM inference"
+  short: "Anyscale LLMPerf metrics"
+  provider: "Anyscale Blog"
+  type: "article"
+  url: "https://www.anyscale.com/blog/reproducible-performance-metrics-for-llm-inference"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Introduces LLMPerf and argues which numbers matter when comparing LLM endpoints (TTFT, inter-token latency, end-to-end latency, cost per token) and how to measure them fairly."
+  quality: 3
+  tags: [inference]
+
+- id: "paper-etalon-llm-inference-evaluation"
+  title: "Etalon: Holistic Performance Evaluation Framework for LLM Inference Systems"
+  short: "Etalon"
+  provider: "Amey Agrawal et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2407.07000"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Shows how TTFT, TBT and TPOT hide stalls users notice, and proposes the fluidity-index metric that scores token delivery against per-token deadlines."
+  quality: 3
+  tags: [inference]
+
+- id: "mlperf-inference-datacenter"
+  title: "MLPerf Inference: Datacenter"
+  short: "MLPerf Inference Datacenter"
+  provider: "MLCommons"
+  type: "article"
+  url: "https://mlcommons.org/benchmarks/inference-datacenter/"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "The industry's audited inference benchmark for servers: the models, the offline and server scenarios, their latency limits, and every round's results in a filterable table."
+  quality: 4
+  reference: true
+  tags: [inference]
+  after: [paper-mlperf-inference-benchmark]
+
+- id: "mlperf-inference-edge"
+  title: "MLPerf Inference: Edge"
+  provider: "MLCommons"
+  type: "article"
+  url: "https://mlcommons.org/benchmarks/inference-edge/"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "MLPerf's suite for edge systems: the benchmarks and metrics it uses and each round's published results."
+  quality: 3
+  reference: true
+  tags: [inference]
+  after: [paper-mlperf-inference-benchmark]
+
+- id: "docs-triton-model-analyzer"
+  title: "Triton Model Analyzer"
+  provider: "NVIDIA"
+  type: "article"
+  url: "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/model_analyzer/README.html"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Sweeps batch sizes, instance counts and concurrency for Triton models and reports the configurations that fit a latency budget and throughput target."
+  quality: 3
+  tags: [inference]
+  after: [docs-nvidia-triton-inference-server]
+
+# ---- Observability (2)
+
+- id: "docs-vllm-production-metrics"
+  title: "Production Metrics (vLLM)"
+  short: "vLLM Production Metrics"
+  provider: "vLLM project"
+  type: "article"
+  url: "https://docs.vllm.ai/en/latest/usage/metrics/"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "The Prometheus metrics a vLLM server exports (time to first token, queue time, KV cache use, preemptions) and a Grafana dashboard to watch them."
+  quality: 4
+  reference: true
+  tags: [inference]
+  after: [vllm-docs]
+
+- id: "docs-triton-metrics"
+  title: "Metrics (Triton Inference Server)"
+  short: "Triton metrics"
+  provider: "NVIDIA"
+  type: "article"
+  url: "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/metrics.html"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Triton's Prometheus endpoint: request, latency, queue and GPU utilisation and memory counters, plus custom metrics, for alerting and capacity planning."
+  quality: 3
+  reference: true
+  tags: [inference]
+  after: [docs-nvidia-triton-inference-server]
+
+# ---- Serving platforms: KServe, Ray Serve, Kubernetes, Dynamo, Triton (10)
+
+- id: "docs-kserve-llminferenceservice"
+  title: "Deploy Your First LLM with LLMInferenceService"
+  short: "KServe LLMInferenceService"
+  provider: "KServe (CNCF)"
+  type: "tutorial"
+  url: "https://kserve.github.io/website/docs/getting-started/genai-first-llmisvc"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Deploys an LLM with KServe's LLMInferenceService, the Kubernetes resource for prefix-aware routing, disaggregated serving and fine-grained GPU scheduling."
+  quality: 4
+  tags: [inference]
+
+- id: "docs-kserve-generative-runtime"
+  title: "Runtime Overview (KServe generative inference)"
+  short: "KServe GenAI runtime"
+  provider: "KServe (CNCF)"
+  type: "article"
+  url: "https://kserve.github.io/website/docs/model-serving/generative-inference/overview"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "KServe's Hugging Face runtime with a vLLM backend: architecture, OpenAI-style endpoints, supported tasks, performance settings and vLLM-specific configuration."
+  quality: 3
+  reference: true
+  tags: [inference]
+  after: [docs-kserve-llminferenceservice]
+
+- id: "docs-ray-serve"
+  title: "Ray Serve: Scalable and Programmable Serving"
+  short: "Ray Serve"
+  provider: "Anyscale (Ray project)"
+  type: "article"
+  url: "https://docs.ray.io/en/latest/serve/index.html"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Ray Serve's model of deployments, replicas and composed applications in Python, the base for multi-model and multi-node serving on Ray clusters."
+  quality: 4
+  tags: [inference]
+
+- id: "docs-ray-serve-llm"
+  title: "Serving LLMs (Ray Serve LLM)"
+  short: "Ray Serve LLM"
+  provider: "Anyscale (Ray project)"
+  type: "article"
+  url: "https://docs.ray.io/en/latest/serve/llm/index.html"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Ray Serve LLM: an OpenAI-compatible API over vLLM engines, with multi-node, multi-model deployment, autoscaling, load balancing and LoRA multiplexing."
+  quality: 4
+  tags: [inference]
+  after: [docs-ray-serve]
+
+- id: "docs-ray-serve-autoscaling"
+  title: "Ray Serve Autoscaling"
+  provider: "Anyscale (Ray project)"
+  type: "article"
+  url: "https://docs.ray.io/en/latest/serve/autoscaling-guide.html"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Scaling replicas on ongoing requests: target load per replica, min and max replicas, scaling delays and smoothing, and how replica scaling meets cluster autoscaling."
+  quality: 3
+  tags: [inference]
+  after: [docs-ray-serve]
+
+- id: "docs-vllm-kubernetes"
+  title: "Using Kubernetes (vLLM)"
+  short: "vLLM on Kubernetes"
+  provider: "vLLM project"
+  type: "tutorial"
+  url: "https://docs.vllm.ai/en/latest/deployment/k8s/"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Deploys a vLLM server on Kubernetes with plain manifests, and points to Helm, the vLLM production stack, KServe, LWS and other operators for larger setups."
+  quality: 3
+  tags: [inference]
+  after: [vllm-docs]
+
+- id: "docs-nvidia-dynamo"
+  title: "NVIDIA Dynamo Documentation"
+  short: "Dynamo docs"
+  provider: "NVIDIA"
+  type: "article"
+  url: "https://docs.nvidia.com/dynamo/latest/"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "Dynamo's official docs: disaggregated prefill and decode, the KV-aware router, the planner, and Kubernetes deployment over vLLM, SGLang and TensorRT-LLM backends."
+  quality: 4
+  tags: [inference]
+  after: [nvidia-dynamo]
+
+- id: "article-nvidia-introducing-dynamo"
+  title: "NVIDIA Dynamo, A Low-Latency Distributed Inference Framework for Scaling Reasoning AI Models"
+  short: "Introducing NVIDIA Dynamo"
+  provider: "NVIDIA Technical Blog"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/introducing-nvidia-dynamo-a-low-latency-distributed-inference-framework-for-scaling-reasoning-ai-models/"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The design behind Dynamo: disaggregated prefill and decode, GPU scheduling on demand, LLM-aware routing to reuse KV cache, fast GPU-to-GPU transfer and KV offloading."
+  quality: 4
+  tags: [inference]
+  alternatives: [docs-nvidia-dynamo]
+
+- id: "docs-triton-batchers"
+  title: "Batchers (Triton Inference Server)"
+  short: "Triton batchers"
+  provider: "NVIDIA"
+  type: "article"
+  url: "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/batcher.html"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Triton's dynamic and sequence batchers and the recommended process for tuning maximum batch size, preferred sizes and queue delay against latency."
+  quality: 3
+  reference: true
+  tags: [inference]
+  after: [docs-nvidia-triton-inference-server]
+
+- id: "video-llm-d-kv-cache-aware-routing"
+  title: "KV Cache-Aware Routing and P/D Disaggregation on Kubernetes"
+  short: "llm-d routing talk"
+  provider: "AI Engineer (Red Hat speakers)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=YXowceUKYJI"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.5
+  summary: "A Red Hat talk at AI Engineer on routing requests to the pods that hold their KV cache and splitting prefill and decode into separately scaled pods on Kubernetes."
+  quality: 3
+  tags: [inference]
+  after: [docs-llm-d]
+
+# ---- Scheduling, parallelism and LoRA serving (5)
+
+- id: "docs-vllm-optimization-tuning"
+  title: "Optimization and Tuning (vLLM)"
+  short: "vLLM Optimization & Tuning"
+  provider: "vLLM project"
+  type: "article"
+  url: "https://docs.vllm.ai/en/latest/configuration/optimization/"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "The knobs behind vLLM's latency and throughput: preemption when the KV cache fills, chunked prefill and its token budget, parallelism choices and CUDA graphs."
+  quality: 4
+  tags: [inference]
+  after: [vllm-docs]
+
+- id: "docs-vllm-parallelism-scaling"
+  title: "Parallelism and Scaling (vLLM)"
+  short: "vLLM Parallelism & Scaling"
+  provider: "vLLM project"
+  type: "article"
+  url: "https://docs.vllm.ai/en/latest/serving/parallelism_scaling/"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "When to use tensor and pipeline parallelism, single-node and multi-node deployment with Ray, and tuning the network (GPUDirect RDMA) for tensor-parallel traffic."
+  quality: 4
+  tags: [inference]
+  after: [vllm-docs]
+
+- id: "docs-vllm-lora-adapters"
+  title: "LoRA Adapters (vLLM)"
+  short: "vLLM LoRA Adapters"
+  provider: "vLLM project"
+  type: "article"
+  url: "https://docs.vllm.ai/en/latest/features/lora/"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Serving many LoRA adapters on one base model in vLLM: max_loras and max_lora_rank, loading and unloading adapters at runtime, and per-request adapter selection."
+  quality: 4
+  tags: [inference]
+  after: [vllm-docs]
+
+- id: "paper-s-lora"
+  title: "S-LoRA: Serving Thousands of Concurrent LoRA Adapters"
+  short: "S-LoRA"
+  provider: "Ying Sheng et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2311.03285"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Serves thousands of LoRA adapters on one or a few GPUs with Unified Paging of adapter weights and KV cache, custom kernels and a tensor-parallel scheme for adapters."
+  quality: 4
+  tags: [inference]
+  alternatives: [paper-punica-multi-lora]
+
+- id: "paper-deepspeed-fastgen"
+  title: "DeepSpeed-FastGen: High-throughput Text Generation for LLMs via MII and DeepSpeed-Inference"
+  short: "DeepSpeed-FastGen"
+  provider: "Connor Holmes et al. (Microsoft DeepSpeed)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2401.08671"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Dynamic SplitFuse: splitting long prompts and fusing them with decode steps so every forward pass carries a steady token count, an early form of chunked prefill."
+  quality: 3
+  tags: [inference]
+
+# ---- Overviews, roofline and cost (4)
+
+- id: "paper-llm-inference-unveiled-roofline"
+  title: "LLM Inference Unveiled: Survey and Roofline Model Insights"
+  short: "LLM Inference Unveiled"
+  provider: "Zhihang Yuan et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2402.16363"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Surveys LLM inference techniques through the roofline model, showing which are memory- or compute-bound, with the LLM-Viewer tool to run the analysis yourself."
+  quality: 4
+  tags: [inference]
+
+- id: "paper-survey-efficient-llm-inference"
+  title: "A Survey on Efficient Inference for Large Language Models"
+  short: "Efficient inference survey"
+  provider: "Zixuan Zhou et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2404.14294"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Maps efficient-inference work into data-level, model-level and system-level methods, with comparative experiments, as a reading map for the field."
+  quality: 3
+  reference: true
+  tags: [inference]
+
+- id: "article-nvidia-trillion-parameter-inference"
+  title: "Demystifying AI Inference Deployments for Trillion Parameter Large Language Models"
+  short: "Trillion-param inference"
+  provider: "NVIDIA Technical Blog"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/demystifying-ai-inference-deployments-for-trillion-parameter-large-language-models/"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Throughput per GPU against interactivity per user: how tensor, pipeline and expert parallelism and prompt chunking move a deployment along that curve, and what that does to total cost of ownership."
+  quality: 4
+  tags: [inference]
+
+- id: "video-moyou-llm-inference-optimization"
+  title: "Mastering LLM Inference Optimization From Theory to Cost Effective Deployment"
+  short: "Moyou: LLM inference talk"
+  provider: "AI Engineer (Mark Moyou, NVIDIA)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=9tvJ_GYJA-o"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "A talk from AI Engineer World's Fair 2024 on prefill versus decode, measuring a workload, batching, quantization and sizing GPUs for cost per token."
+  quality: 4
+  tags: [inference]
+
+# ---- Courses and lecture series (4)
+
+- id: "course-dlai-efficiently-serving-llms"
+  title: "Efficiently Serving LLMs"
+  provider: "DeepLearning.AI on Coursera (Travis Addair, Predibase)"
+  type: "course"
+  url: "https://www.coursera.org/projects/efficiently-serving-llms"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "A short hands-on course that builds text generation with a KV cache, then continuous batching, quantization and multi-LoRA serving in the style of the LoRAX server."
+  quality: 4
+  tags: [inference]
+
+- id: "course-dlai-quantization-fundamentals"
+  title: "Quantization Fundamentals with Hugging Face"
+  short: "Quantization Fundamentals"
+  provider: "DeepLearning.AI on Coursera (Younes Belkada, Marc Sun)"
+  type: "course"
+  url: "https://www.coursera.org/projects/quantization-fundamentals"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Data types and linear quantization from first principles, then loading models in bfloat16 and 8-bit with Transformers and Quanto to see the memory saved."
+  quality: 3
+  tags: [inference]
+
+- id: "course-dlai-quantization-in-depth"
+  title: "Quantization in Depth"
+  provider: "DeepLearning.AI on Coursera (Younes Belkada, Marc Sun)"
+  type: "course"
+  url: "https://www.coursera.org/projects/quantization-in-depth"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Implements linear quantization from scratch in PyTorch at per-tensor, per-channel and per-group granularity, down to packing 2-bit weights into bytes."
+  quality: 4
+  tags: [inference]
+  after: [course-dlai-quantization-fundamentals]
+
+- id: "video-mit-6-5940-fall-2024"
+  title: "EfficientML.ai Course, 2024 Fall, MIT 6.5940: lecture videos"
+  short: "MIT 6.5940 videos"
+  provider: "MIT HAN Lab (Song Han)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL80kAHvQbh-qGtNc54A6KW4i4bkTPjiRF"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 30
+  summary: "The recorded Fall 2024 lectures of MIT 6.5940: pruning, quantization, distillation, efficient LLM inference and on-device deployment, from the AWQ and SmoothQuant lab."
+  quality: 5
+  priority: 1
+  tags: [inference]
+  after: [mit-6-5940]
