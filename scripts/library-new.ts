@@ -1,6 +1,6 @@
 /**
  * Checks a batch of new Library rows (a YAML file in data/resources/) before it is kept: no id and no link the
- * Library already has (links compared without scheme, "www.", trailing slash or query), no title twice, and a count
+ * Library already has (links compared without scheme, "www.", trailing slash, fragment or utm_ tags), no title twice, and a count
  * per track, type and level so the curator sees the batch's shape. The full schema check is `npm run validate:data`.
  *
  *   node scripts/library-new.ts data/resources/library-curated-biology.yaml
@@ -29,14 +29,20 @@ if (!file) {
 
 const dir = resolve('data/resources');
 const target = resolve(file);
-const norm = (url: string): string =>
-  url
-    .trim()
+// The query stays (YouTube's ?list= and ?v= are the resource); only a fragment and tracking tags (utm_*) go.
+const norm = (url: string): string => {
+  const [base = '', query = ''] = url.trim().replace(/#.*$/, '').split('?');
+  const kept = query
+    .split('&')
+    .filter((p) => p && !/^utm_/i.test(p))
+    .join('&');
+  const path = base
     .toLowerCase()
     .replace(/^https?:\/\//, '')
     .replace(/^www\./, '')
-    .replace(/[?#].*$/, '')
     .replace(/\/+$/, '');
+  return kept ? path + '?' + kept : path;
+};
 const titleKey = (t: string): string => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 const read = (path: string): Row[] => (parse(readFileSync(path, 'utf8')) as Row[] | null) ?? [];

@@ -1,0 +1,456 @@
+# The library's YouTube lecture shelf (2026-12-13): lecture-video playlists for AI engineering and deep learning, from the
+# AI Engineer conference channel, Carnegie Mellon (Graham Neubig's channel), Stanford Online, MIT OpenCourseWare and MIT
+# 6.S191's own channel. One row per playlist (a course's lectures, a conference's talks or a track), never one per video;
+# the AI Engineer channel itself is a row to follow (`blog: true`). Each playlist opened on 2026-12-13 and matched on its
+# title and its owner, the official channel. A course the Library already has keeps its row; its videos follow it
+# (`after`). None is on the plan.
+
+# ---- AI Engineer conference talks (youtube.com/@aiDotEngineer) (11)
+
+- id: "video-ai-engineer-channel"
+  title: "AI Engineer (YouTube channel)"
+  short: "AI Engineer channel"
+  provider: "AI Engineer (swyx and Ben Dunphy)"
+  type: "lectures"
+  url: "https://www.youtube.com/@aiDotEngineer"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "The AI Engineer conferences' channel: World's Fair, Summit, NYC and CODE talks and workshops from people building with LLMs, posted as each event happens."
+  blog: true
+  quality: 4
+
+- id: "video-aie-worlds-fair-2026"
+  title: "AI Engineer World's Fair 2026: complete playlist"
+  short: "AIE World's Fair 2026"
+  provider: "AI Engineer"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLDyBmFH9HlVc"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 197
+  summary: "Every talk from the 2026 World's Fair in San Francisco, 563 videos across agents, evals, inference, voice, RAG and infrastructure tracks; a reference to browse by topic."
+  reference: true
+  quality: 4
+
+- id: "video-aie-worlds-fair-2026-workshops"
+  title: "Full Workshops: AI Engineer World's Fair 2026"
+  short: "AIE WF 2026 workshops"
+  provider: "AI Engineer"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLdaH-g_u9XSM"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "The 40 hands-on workshops of the 2026 World's Fair, each a build-along of an agent, eval harness or serving stack."
+  quality: 4
+
+- id: "video-aie-nyc-2026"
+  title: "AI Engineer NYC 2026: complete playlist"
+  short: "AIE NYC 2026"
+  provider: "AI Engineer"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLLKkCXQeuCis"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 56
+  summary: "All 160 talks from AI Engineer NYC 2026, the East Coast edition, heavy on agents in production and enterprise deployments."
+  reference: true
+  quality: 3
+
+- id: "video-aie-code-2026"
+  title: "AI Engineer CODE 2026: complete playlist"
+  short: "AIE CODE 2026"
+  provider: "AI Engineer"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLZUQJ1aon-40"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 21
+  summary: "The 59 talks of the 2026 CODE summit, on coding agents and AI-assisted software engineering."
+  quality: 4
+
+- id: "video-aie-agentic-engineering"
+  title: "Agentic Engineering @ AI Engineer"
+  short: "AIE: Agentic Engineering"
+  provider: "AI Engineer"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLQorOn5nOmSA"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 9
+  summary: "The conference's agent-building track: tool use, planning loops, harness design and running agents reliably."
+  quality: 4
+
+- id: "video-aie-post-training"
+  title: "Post-training @ AI Engineer"
+  short: "AIE: Post-training"
+  provider: "AI Engineer"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLbJzt_272Brg"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 10
+  summary: "Talks on fine-tuning, RL from feedback and RL environments for adapting open models, from the teams doing it."
+  quality: 4
+
+- id: "video-aie-memory"
+  title: "Memory & Continual Learning @ AI Engineer"
+  short: "AIE: Memory"
+  provider: "AI Engineer"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLJiIolUBAW0E"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 7
+  summary: "Long-term memory for agents and continual learning: retrieval-backed memory, context management and learning after deployment."
+  quality: 3
+
+- id: "video-aie-platform-engineering"
+  title: "Platform Engineering (Sandboxing, Orchestration) @ AI Engineer"
+  short: "AIE: Platform Eng"
+  provider: "AI Engineer"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLEHFHSBaOThI"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai, devops]
+  level: "advanced"
+  cost: "free"
+  estHours: 11
+  summary: "The infrastructure under agents: sandboxes for running generated code, orchestration, isolation and scaling."
+  quality: 3
+
+- id: "video-aie-computer-use"
+  title: "Computer Use (CUA) @ AI Engineer"
+  short: "AIE: Computer Use"
+  provider: "AI Engineer"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLEz0frWjePik"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Agents that operate browsers and desktops: perception, action spaces, benchmarks and the failure modes seen in practice."
+  quality: 3
+
+- id: "video-aie-data-rl-environments"
+  title: "Data (Datasets and RL Environments) @ AI Engineer"
+  short: "AIE: Data & RL envs"
+  provider: "AI Engineer"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLaXbGEDlQFt0"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 7
+  summary: "Building datasets and reinforcement-learning environments for training and evaluating models and agents."
+  quality: 3
+
+
+# ---- Carnegie Mellon: agents and NLP (Graham Neubig's channel) (3)
+
+- id: "video-cmu-11-768-ai-agents-2026"
+  title: "CMU 11-768 AI Agents (Fall 2026): lecture videos"
+  short: "CMU 11-768 AI Agents"
+  provider: "Carnegie Mellon University (Graham Neubig, Daniel Fried)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLSN0qpDfUvTM"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 27
+  summary: "CMU's course on AI agents: building agents from scratch, tool use, planning, multi-step evaluation and reinforcement learning for agents."
+  quality: 5
+  priority: 1
+
+- id: "video-cmu-advanced-nlp-2024"
+  title: "CMU Advanced NLP (Fall 2024): lecture videos"
+  short: "CMU Advanced NLP 2024"
+  provider: "Carnegie Mellon University (Graham Neubig)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL8PYTP1V4I8D4BeyjwWczukWq9d8PNyZp"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "CMU 11-711 in 23 lectures, from language-model basics to retrieval, fine-tuning, and tool use and LLM agents (lecture 15)."
+  quality: 5
+  priority: 1
+
+- id: "video-cmu-inference-algorithms-2025"
+  title: "CMU Inference Algorithms for Language Modeling (Fall 2025): lecture videos"
+  short: "CMU Inference for LMs"
+  provider: "Carnegie Mellon University (Graham Neubig)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL8PYTP1V4I8DY15Ob83nmwBAVyNtUQadX"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 16
+  summary: "Decoding and inference-time algorithms for language models: sampling, search, reranking, self-refinement and the compute cost of reasoning."
+  quality: 4
+
+
+# ---- Stanford: deep learning and AI (Stanford Online) (11)
+
+- id: "video-stanford-cs230-2025"
+  title: "Stanford CS230 Deep Learning (Autumn 2025): lecture videos"
+  short: "CS230 videos 2025"
+  provider: "Stanford Online (Andrew Ng, Kian Katanforoosh)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLoROMvodv4rNRRGdS0rBbXOUGA0wjdh1X"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 13
+  summary: "The 2025 in-class lectures of CS230: neural-network projects, strategy, debugging and careers, alongside the Deep Learning Specialization."
+  quality: 5
+  priority: 1
+  after: [cs230]
+
+- id: "video-stanford-cs231n-2025"
+  title: "Stanford CS231N Deep Learning for Computer Vision (2025): lecture videos"
+  short: "CS231N videos 2025"
+  provider: "Stanford Online"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 23
+  summary: "The 2025 lectures of CS231N: image classification to CNNs, transformers for vision, detection, generative models and 3D vision."
+  quality: 5
+  priority: 1
+  after: [stanford-cs231n]
+
+- id: "video-stanford-cs224n-2024"
+  title: "Stanford CS224N NLP with Deep Learning (Spring 2024): lecture videos"
+  short: "CS224N videos 2024"
+  provider: "Stanford Online (Christopher Manning)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLoROMvodv4rOaMFbaqxPDoLWjDaRAdP9D"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "Christopher Manning's 2024 CS224N lectures: word vectors to transformers, pretraining, post-training and evaluation of language models."
+  quality: 5
+  priority: 1
+  after: [stanford-cs224n]
+
+- id: "video-stanford-cs25"
+  title: "Stanford CS25 Transformers United: talks"
+  short: "CS25 talks"
+  provider: "Stanford Online"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLoROMvodv4rNiJRchCzutFw5ItR_Z27CM"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 55
+  summary: "Seminar talks by the researchers behind transformer advances, 50 across several years: architectures, scaling, reasoning and applications."
+  quality: 4
+  after: [stanford-cs25]
+
+- id: "video-stanford-cs336-2026"
+  title: "Stanford CS336 Language Modeling from Scratch (Spring 2026): lecture videos"
+  short: "CS336 videos 2026"
+  provider: "Stanford Online (Percy Liang, Tatsunori Hashimoto)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 23
+  summary: "The 2026 lectures of CS336: tokenizers, transformer internals, GPU kernels, parallelism, scaling laws, data and alignment, all built from scratch."
+  quality: 5
+  priority: 1
+  after: [stanford-cs336]
+
+- id: "video-stanford-cme295-2025"
+  title: "Stanford CME295 Transformers and Large Language Models (Autumn 2025): lecture videos"
+  short: "CME295 Transformers & LLMs"
+  provider: "Stanford Online (Afshine and Shervine Amidi)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLoROMvodv4rOCXd21gf0CF4xr35yINeOy"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 14
+  summary: "A compact course on how transformers and LLMs work, from attention and tokenization to training, fine-tuning, reasoning and agents."
+  quality: 4
+
+- id: "video-stanford-cs224r"
+  title: "Stanford CS224R Deep Reinforcement Learning: lecture videos"
+  short: "CS224R Deep RL"
+  provider: "Stanford Online (Chelsea Finn)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLoROMvodv4rPwxE0ONYRa_itZFdaKCylL"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai, robotics]
+  level: "advanced"
+  cost: "free"
+  estHours: 25
+  summary: "Deep reinforcement learning: policy gradients, actor-critic, offline RL, model-based RL and RL for language models."
+  quality: 4
+
+- id: "video-stanford-cs329z-2026"
+  title: "Stanford CS329Z Engineering AI Agents (Autumn 2026): lecture videos"
+  short: "CS329Z Engineering Agents"
+  provider: "Stanford Online"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLPRcF5HR02_U"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 23
+  summary: "Stanford's course on engineering AI agents: architectures, tools and protocols, evaluation, reliability and deployment."
+  quality: 4
+
+- id: "video-stanford-cs329a"
+  title: "Stanford CS329A Self-Improving AI Agents: lecture videos"
+  short: "CS329A Self-Improving"
+  provider: "Stanford Online"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLangBM27OtEA"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 12
+  summary: "Research-level lectures on agents that improve themselves: self-play, self-critique, learning from interaction and test-time compute."
+  quality: 4
+
+- id: "video-stanford-cme296"
+  title: "Stanford CME296 Diffusion & Large Vision Models: lecture videos"
+  short: "CME296 Diffusion"
+  provider: "Stanford Online"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLoROMvodv4rNdy8rt2rZ4T2xM0OjADnfu"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 12
+  summary: "Diffusion models and large vision models: score matching, samplers, latent diffusion and vision-language models."
+  research: "diffusion"
+  quality: 4
+
+- id: "video-stanford-cs312"
+  title: "Stanford CS312 Deep Learning Alchemy: lecture videos"
+  short: "CS312 DL Alchemy"
+  provider: "Stanford Online"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLXRTcAYPI4AU"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 16
+  summary: "The empirical craft of training deep networks: optimizers, normalization, initialization and the tricks that make training work."
+  quality: 3
+
+
+# ---- MIT: deep learning (MIT OpenCourseWare and 6.S191) (3)
+
+- id: "video-mit-6-7960-2024"
+  title: "MIT 6.7960 Deep Learning (Fall 2024): lecture videos"
+  short: "MIT 6.7960 videos"
+  provider: "MIT OpenCourseWare (Phillip Isola, Sara Beery, Jeremy Bernstein)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUl4u3cNGP63URZnh5iqBzDTDYPUTQT-8"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 31
+  summary: "The graduate deep learning course on OCW: representation learning, architectures, generative models, scaling and theory, in 24 lectures."
+  quality: 5
+  priority: 1
+  after: [course-mit-6-7960]
+
+- id: "video-mit-15-773-2024"
+  title: "MIT 15.773 Hands-On Deep Learning (Spring 2024): lecture videos"
+  short: "MIT 15.773 Hands-On DL"
+  provider: "MIT OpenCourseWare (Rama Ramakrishnan)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUl4u3cNGP60YyhMjYmXuVmX562QcClSp"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 14
+  summary: "A practical first course in deep learning from MIT Sloan: networks, vision, text, transformers and LLMs, built in Keras."
+  quality: 4
+
+- id: "video-mit-6-s191"
+  title: "MIT 6.S191 Introduction to Deep Learning: lecture videos"
+  short: "MIT 6.S191 videos"
+  provider: "MIT (Alexander Amini, Ava Amini)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI"
+  urlVerified: true
+  lastVerified: 2026-12-13
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 81
+  summary: "Every edition of MIT's intro to deep learning on its own channel, 90 videos: foundations, sequence models, vision, generative models and guest lectures."
+  quality: 5
+  priority: 1
+  after: [mit-6-s191]
