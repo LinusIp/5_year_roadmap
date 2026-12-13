@@ -1449,3 +1449,15 @@ Verified on this machine (Linux, Chromium 140):
 - Tests: `tests/unit/portfolio.test.ts` (the Science set, its progress line and Plan row, directions, short labels, an
   SWE id copied into it), `tests/e2e/portfolio-science.spec.ts`; screenshots of the Science list and mdgpu at 390 px.
 
+## The YouTube lecture shelf: AI engineering and deep learning videos
+
+- `data/resources/library-curated-ai-video.yaml`: 28 rows, one per playlist, every one opened on 2026-12-13 and matched
+  on its title and its official channel. The AI Engineer channel (followed, `blog: true`) and ten of its playlists
+  (World's Fair 2026 and its workshops, NYC and CODE 2026, the agentic engineering, post-training, memory, platform,
+  computer-use and data tracks); CMU 11-768 AI Agents (Fall 2026), Advanced NLP (Fall 2024) and Inference Algorithms
+  (Fall 2025) from Graham Neubig's channel; Stanford CS230, CS231N, CS224N, CS25, CS336, CME295, CS224R, CS329Z, CS329A,
+  CME296 and CS312 from Stanford Online; MIT 6.7960 and 15.773 from MIT OpenCourseWare and 6.S191 from its own channel.
+  A course the Library had keeps its row and its videos follow it (`after`). Resources: 8,024 to 8,052.
+- `scripts/library-new.ts` compares links with their query (YouTube's `?list=` is the resource), dropping only a
+  fragment and `utm_` tags.
+
