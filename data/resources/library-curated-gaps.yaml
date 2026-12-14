@@ -1,0 +1,753 @@
+# The Atlas Library's gap-filling shelf: the holes left after the curated STEM pass. Cloud observability and APIs
+# (OpenTelemetry, Grafana, gRPC, Kubernetes basics, the Terraform and Prometheus books), Ethereum and Solidity, CS
+# practice and systems (Codeforces, Kattis, Berkeley CS186, the two standard operating-systems texts), the classic
+# physics, maths and olympiad references, anatomy and physiology (textbooks, atlases, histology, the teaching YouTube
+# channels), graphics and game development (WebGL2, Fundamentals of Computer Graphics, Freya Holmer, The Coding Train,
+# Unity Learn) and Stanford's CS229 lecture videos. Added by the library curator on 2026-12-14; every link opened
+# that day and its title and provider matched (YouTube channels and playlists on their title and owner). None is on
+# the plan.
+
+# ---- Cloud, observability and APIs (7)
+
+- id: "tutorial-opentelemetry-concepts"
+  title: "OpenTelemetry Concepts"
+  short: "OpenTelemetry concepts"
+  provider: "OpenTelemetry (CNCF)"
+  type: "tutorial"
+  url: "https://opentelemetry.io/docs/concepts/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "The project's own map of observability: traces, metrics, logs, context propagation, resources, instrumentation and the collector, in plain terms."
+  quality: 4
+  tags: [observability, opentelemetry, tracing]
+
+- id: "repo-opentelemetry-demo"
+  title: "OpenTelemetry Demo"
+  short: "OTel Astronomy Shop demo"
+  provider: "OpenTelemetry (CNCF)"
+  type: "repo"
+  url: "https://github.com/open-telemetry/opentelemetry-demo"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [devops, architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "A polyglot microservices shop instrumented end to end with OpenTelemetry, run with Docker or Kubernetes, to explore real traces, metrics and logs."
+  quality: 4
+  tags: [observability, opentelemetry, microservices]
+
+- id: "tutorial-grafana-fundamentals"
+  title: "Grafana fundamentals"
+  provider: "Grafana Labs"
+  type: "tutorial"
+  url: "https://grafana.com/tutorials/grafana-fundamentals/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Grafana's own hands-on tutorial: add data sources, build dashboards from Prometheus metrics and Loki logs, annotate and set up alerts."
+  quality: 4
+  tags: [observability, grafana, dashboards]
+
+- id: "tutorial-grpc-introduction"
+  title: "Introduction to gRPC"
+  provider: "gRPC (CNCF)"
+  type: "tutorial"
+  url: "https://grpc.io/docs/what-is-grpc/introduction/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [systems, architecture]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Official introduction to gRPC and protocol buffers: service definitions, generated stubs and how RPC calls flow between clients and servers."
+  quality: 4
+  tags: [grpc, protobuf, rpc]
+
+- id: "course-lfs158-intro-kubernetes"
+  title: "Introduction to Kubernetes (LFS158)"
+  short: "LFS158 Intro to Kubernetes"
+  provider: "The Linux Foundation"
+  type: "course"
+  url: "https://training.linuxfoundation.org/training/introduction-to-kubernetes/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 18
+  summary: "Free self-paced Linux Foundation course on Kubernetes architecture, pods, deployments, services, volumes and configuration, a step before the CKAD."
+  quality: 4
+  tags: [kubernetes, containers]
+
+- id: "book-terraform-up-and-running"
+  title: "Terraform: Up and Running, 3rd Edition"
+  short: "Terraform: Up and Running"
+  provider: "Yevgeniy Brikman (O'Reilly)"
+  type: "book"
+  url: "https://www.oreilly.com/library/view/terraform-up-and/9781098116736/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [devops]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 25
+  summary: "The standard Terraform book: state, modules, testing, zero-downtime deploys and team workflows for infrastructure as code."
+  quality: 5
+  priority: 1
+  tags: [terraform, infrastructure-as-code]
+
+- id: "book-prometheus-up-and-running"
+  title: "Prometheus: Up & Running, 2nd Edition"
+  short: "Prometheus: Up & Running"
+  provider: "Julien Pivotto, Brian Brazil (O'Reilly)"
+  type: "book"
+  url: "https://www.oreilly.com/library/view/-/9781098131135/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [devops]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 20
+  summary: "Prometheus from instrumentation and exporters to PromQL, recording rules, alerting and running it in production."
+  quality: 4
+  tags: [observability, prometheus, monitoring]
+
+# ---- Ethereum and smart contracts (3)
+
+- id: "tutorial-ethereum-developer-docs"
+  title: "Ethereum development documentation"
+  short: "Ethereum developer docs"
+  provider: "ethereum.org"
+  type: "tutorial"
+  url: "https://ethereum.org/en/developers/docs/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [systems]
+  level: "intro"
+  cost: "free"
+  estHours: 10
+  summary: "The foundation's developer docs: accounts, transactions, the EVM, gas, nodes and clients, smart contracts, standards and scaling."
+  quality: 4
+  tags: [ethereum, blockchain, smart-contracts]
+
+- id: "tutorial-solidity-docs"
+  title: "Solidity documentation"
+  provider: "Solidity team (Ethereum Foundation)"
+  type: "tutorial"
+  url: "https://docs.soliditylang.org/en/latest/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "The language reference and guide for Solidity: types, contracts, inheritance, the ABI, memory layout and security considerations."
+  reference: true
+  quality: 4
+  tags: [solidity, smart-contracts]
+
+- id: "book-mastering-ethereum"
+  title: "Mastering Ethereum"
+  provider: "Andreas M. Antonopoulos, Gavin Wood et al."
+  type: "book"
+  url: "https://github.com/ethereumbook/ethereumbook"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 25
+  summary: "Open-licensed book on how Ethereum works: keys, wallets, transactions, the EVM, smart contracts, security and consensus."
+  quality: 4
+  tags: [ethereum, blockchain]
+
+# ---- CS practice, systems and blogs (6)
+
+- id: "practice-codeforces-problemset"
+  title: "Codeforces Problemset"
+  provider: "Codeforces"
+  type: "practice"
+  url: "https://codeforces.com/problemset"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Thousands of contest problems filterable by rating and tag, with editorials, the main ladder for competitive programming practice."
+  quality: 5
+  priority: 1
+  tags: [competitive-programming, algorithms]
+
+- id: "practice-open-kattis"
+  title: "Kattis"
+  provider: "Kattis"
+  type: "practice"
+  url: "https://open.kattis.com/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Large open archive of programming problems, many from ICPC regionals, with an online judge and difficulty ratings."
+  quality: 4
+  tags: [competitive-programming, algorithms, icpc]
+
+- id: "course-berkeley-cs186-sp24"
+  title: "Berkeley CS186 Introduction to Database Systems (Spring 2024)"
+  short: "Berkeley CS186"
+  provider: "UC Berkeley"
+  type: "course"
+  url: "https://cs186berkeley.net/sp24/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 90
+  summary: "Full course site: SQL, disks and B+ trees, joins, query optimisation, transactions, recovery, with the RookieDB Java projects."
+  quality: 4
+  tags: [databases]
+
+- id: "book-silberschatz-os-concepts"
+  title: "Operating System Concepts, 10th Edition"
+  short: "OS Concepts (Silberschatz)"
+  provider: "Silberschatz, Galvin, Gagne (Wiley)"
+  type: "book"
+  url: "https://os-book.com/OS10"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [systems]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 80
+  summary: "The standard OS textbook; its companion site has slides, practice-exercise solutions and source code for processes, memory and file systems."
+  quality: 5
+  priority: 1
+  tags: [operating-systems]
+
+- id: "book-tanenbaum-modern-os"
+  title: "Modern Operating Systems, 5th Edition"
+  short: "Modern OS (Tanenbaum)"
+  provider: "Andrew S. Tanenbaum, Herbert Bos (Pearson)"
+  type: "book"
+  url: "https://www.pearson.com/store/en-ca/p/modern-operating-systems/P200000003295/9780137618880"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [systems]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 80
+  summary: "Tanenbaum's OS text covering processes, memory, file systems, I/O, virtualisation, security and case studies of Linux, Android and Windows."
+  quality: 4
+  tags: [operating-systems]
+
+- id: "blog-jane-street-tech"
+  title: "Jane Street Tech Blog"
+  provider: "Jane Street"
+  type: "article"
+  url: "https://blog.janestreet.com/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [languages, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Engineering posts on OCaml, compilers, type systems, performance and trading-system design from Jane Street's developers."
+  blog: true
+  quality: 4
+  tags: [engineering-blog, ocaml, functional-programming]
+
+# ---- AI lecture videos (1)
+
+- id: "video-stanford-cs229-2018"
+  title: "Stanford CS229 Machine Learning, Autumn 2018 (YouTube playlist)"
+  short: "CS229 2018 lectures"
+  provider: "Stanford Online"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "Andrew Ng's CS229 lectures: linear and logistic regression, GLMs, generative models, SVMs, learning theory, EM, PCA and reinforcement learning."
+  quality: 5
+  priority: 1
+  tags: [machine-learning, stanford]
+
+# ---- Physics, maths, electronics and olympiads (9)
+
+- id: "book-riley-hobson-bence-math-methods"
+  title: "Mathematical Methods for Physics and Engineering, 3rd Edition"
+  short: "Riley, Hobson & Bence"
+  provider: "K. F. Riley, M. P. Hobson, S. J. Bence (Cambridge)"
+  type: "book"
+  url: "https://www.cambridge.org/9780521679718"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math, physics]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 150
+  summary: "The broad maths-methods text for physicists: vector calculus, ODEs and PDEs, Fourier and complex methods, group theory and probability, 800+ exercises."
+  quality: 5
+  priority: 1
+  tags: [mathematical-methods, problems]
+
+- id: "book-morin-classical-mechanics"
+  title: "Introduction to Classical Mechanics: With Problems and Solutions"
+  short: "Morin: Classical Mechanics"
+  provider: "David Morin (Cambridge)"
+  type: "book"
+  url: "https://www.cambridge.org/st/academic/subjects/physics/general-and-classical-physics/introduction-classical-mechanics-problems-and-solutions"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 120
+  summary: "Harvard's first-year mechanics text with 250+ worked problems, a favourite for olympiad training and for building physical intuition."
+  quality: 5
+  priority: 1
+  tags: [classical-mechanics, problems, olympiad]
+
+- id: "book-schwartz-qft-standard-model"
+  title: "Quantum Field Theory and the Standard Model"
+  short: "Schwartz: QFT"
+  provider: "Matthew D. Schwartz (Cambridge)"
+  type: "book"
+  url: "https://www.cambridge.org/highereducation/books/quantum-field-theory-and-the-standard-model/A4CD66B998F2C696DCC75B984A7D5799"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 200
+  summary: "Modern graduate QFT text from scattering and renormalisation through gauge theories to the Standard Model, with 191 exercises."
+  quality: 5
+  priority: 1
+  tags: [quantum-field-theory, particle-physics]
+
+- id: "book-peskin-schroeder-qft"
+  title: "An Introduction to Quantum Field Theory"
+  short: "Peskin & Schroeder"
+  provider: "Michael E. Peskin, Daniel V. Schroeder"
+  type: "book"
+  url: "https://physics.weber.edu/schroeder/qftbook.html"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 200
+  summary: "The classic graduate QFT textbook; the author's page carries the contents, errata and notes for readers."
+  quality: 5
+  priority: 1
+  tags: [quantum-field-theory, particle-physics]
+
+- id: "book-spivak-calculus"
+  title: "Calculus, 4th Edition"
+  short: "Spivak: Calculus"
+  provider: "Michael Spivak (Publish or Perish)"
+  type: "book"
+  url: "https://mathpop.com/products/calculus-4th-edition"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 150
+  summary: "Rigorous single-variable calculus built from the axioms of the real numbers, with 625+ demanding problems; the bridge into analysis."
+  quality: 5
+  priority: 1
+  tags: [calculus, analysis, proofs]
+
+- id: "problems-imo-official"
+  title: "International Mathematical Olympiad: problems"
+  short: "IMO problems"
+  provider: "International Mathematical Olympiad"
+  type: "problems"
+  url: "https://www.imo-official.org/problems.aspx"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "Every IMO paper since 1959 in many languages, from the official site; the reference set for olympiad maths training."
+  reference: true
+  quality: 5
+  priority: 1
+  tags: [olympiad, problems]
+
+- id: "practice-art-of-problem-solving"
+  title: "Art of Problem Solving"
+  short: "AoPS"
+  provider: "Art of Problem Solving"
+  type: "practice"
+  url: "https://artofproblemsolving.com/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 0
+  summary: "The home of competition maths: a wiki of past contest problems and solutions, forums, Alcumus practice and paid courses."
+  quality: 5
+  priority: 1
+  tags: [olympiad, problems, competition-math]
+
+- id: "problems-ipho-official"
+  title: "International Physics Olympiad"
+  short: "IPhO past problems"
+  provider: "International Physics Olympiad"
+  type: "problems"
+  url: "https://www.ipho-new.org/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "The official IPhO site, with its archive of past theory and experimental problems and solutions."
+  reference: true
+  quality: 4
+  tags: [olympiad, problems]
+
+- id: "book-sedra-smith-microelectronic"
+  title: "Microelectronic Circuits, 8th Edition"
+  short: "Sedra & Smith"
+  provider: "Adel S. Sedra, Kenneth C. Smith (Oxford University Press)"
+  type: "book"
+  url: "https://pages.oup.com/he/us/sedra-smith"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ee]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 150
+  summary: "The standard analog and digital electronics text: diodes, MOSFETs and BJTs, amplifiers, frequency response, feedback and op-amp circuits."
+  quality: 5
+  priority: 1
+  tags: [electronics, analog]
+
+# ---- Anatomy and physiology (12)
+
+- id: "book-grays-anatomy-42"
+  title: "Gray's Anatomy, 42nd Edition"
+  short: "Gray's Anatomy"
+  provider: "Susan Standring (Elsevier)"
+  type: "book"
+  url: "https://shop.elsevier.com/books/grays-anatomy/standring/978-0-7020-7705-0"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 0
+  summary: "The definitive reference of human anatomy, organised by region with clinical and developmental context."
+  reference: true
+  quality: 5
+  priority: 1
+  tags: [anatomy, reference]
+
+- id: "book-netter-atlas-anatomy"
+  title: "Netter Atlas of Human Anatomy: Classic Regional Approach, 8th Edition"
+  short: "Netter Atlas"
+  provider: "Frank H. Netter (Elsevier)"
+  type: "book"
+  url: "https://shop.elsevier.com/books/netter-atlas-of-human-anatomy-classic-regional-approach/netter/978-0-323-68042-4"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 0
+  summary: "The standard illustrated atlas: 550+ hand-painted plates of the body region by region."
+  reference: true
+  quality: 5
+  priority: 1
+  tags: [anatomy, atlas]
+
+- id: "book-moore-clinically-oriented-anatomy"
+  title: "Moore's Clinically Oriented Anatomy, 10th Edition"
+  short: "Moore's Clinical Anatomy"
+  provider: "Arthur F. Dalley, Anne M. R. Agur (Wolters Kluwer)"
+  type: "book"
+  url: "https://shop.lww.com/p/9781975209544"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 120
+  summary: "The teaching textbook of gross anatomy, region by region, with clinical blue boxes linking structure to injury and disease."
+  quality: 5
+  priority: 1
+  tags: [anatomy]
+
+- id: "book-guyton-hall-physiology"
+  title: "Guyton and Hall Textbook of Medical Physiology, 14th Edition"
+  short: "Guyton & Hall Physiology"
+  provider: "John E. Hall, Michael E. Hall (Elsevier)"
+  type: "book"
+  url: "https://shop.elsevier.com/books/guyton-and-hall-textbook-of-medical-physiology/hall/978-0-323-59712-8"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 150
+  summary: "The standard physiology text: cells, nerve and muscle, heart and circulation, kidneys, respiration, the nervous system and endocrinology."
+  quality: 5
+  priority: 1
+  tags: [physiology]
+
+- id: "tutorial-kenhub"
+  title: "Kenhub"
+  provider: "Kenhub"
+  type: "tutorial"
+  url: "https://www.kenhub.com/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 0
+  summary: "Anatomy and histology articles, videos, an atlas and spaced-repetition quizzes; a free plan covers part of it."
+  quality: 4
+  tags: [anatomy, histology, quizzes]
+
+- id: "tutorial-teachmephysiology"
+  title: "TeachMePhysiology"
+  provider: "TeachMeSeries"
+  type: "tutorial"
+  url: "https://www.teachmephysiology.com/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 0
+  summary: "180+ concise physiology articles by system, with a question bank in its paid tier; sister site to TeachMeAnatomy."
+  quality: 4
+  tags: [physiology]
+
+- id: "book-neuroscience-online-uthealth"
+  title: "Neuroscience Online"
+  provider: "UTHealth McGovern Medical School, Dept. of Neurobiology and Anatomy"
+  type: "book"
+  url: "https://nba.uth.tmc.edu/neuroscience/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "Open-access electronic neuroscience textbook: cellular and molecular neurophysiology, sensory and motor systems, and higher functions."
+  quality: 4
+  tags: [neuroscience, neuroanatomy]
+
+- id: "tutorial-michigan-histology"
+  title: "Michigan Histology and Virtual Microscopy"
+  short: "Michigan Histology"
+  provider: "University of Michigan Medical School"
+  type: "tutorial"
+  url: "https://histology.medicine.umich.edu/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "Histology lab manual, virtual slides you can pan and zoom, and SecondLook self-tests, free under a Creative Commons licence."
+  quality: 4
+  tags: [histology, microscopy]
+
+- id: "video-aclands-anatomy"
+  title: "Acland's Video Atlas of Human Anatomy"
+  short: "Acland's Video Atlas"
+  provider: "Robert D. Acland (Wolters Kluwer)"
+  type: "lectures"
+  url: "https://www.wolterskluwer.com/en/solutions/lippincott-clinical-context/aclands-video-atlas-of-human-anatomy"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 30
+  summary: "About 330 narrated videos of real unembalmed specimens, showing structures in three dimensions and in motion."
+  quality: 4
+  tags: [anatomy, video]
+
+- id: "video-anatomyzone-channel"
+  title: "AnatomyZone (YouTube channel)"
+  short: "AnatomyZone"
+  provider: "AnatomyZone"
+  type: "lectures"
+  url: "https://www.youtube.com/@AnatomyZone"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "Short 3D anatomy tutorials region by region: bones, muscles, vessels, nerves and neuroanatomy."
+  quality: 4
+  tags: [anatomy, video]
+
+- id: "video-ninja-nerd-channel"
+  title: "Ninja Nerd (YouTube channel)"
+  short: "Ninja Nerd"
+  provider: "Ninja Nerd"
+  type: "lectures"
+  url: "https://www.youtube.com/@NinjaNerdOfficial"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Long whiteboard lectures on physiology, anatomy, pathology and pharmacology, organised in playlists by body system."
+  quality: 4
+  tags: [physiology, anatomy, video]
+
+- id: "video-armando-hasudungan-channel"
+  title: "Armando Hasudungan (YouTube channel)"
+  short: "Armando Hasudungan"
+  provider: "Armando Hasudungan"
+  type: "lectures"
+  url: "https://www.youtube.com/@ArmandoHasudungan"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "Hand-drawn explanations of physiology, pathology, immunology and pharmacology, each topic in one compact video."
+  quality: 4
+  tags: [physiology, video]
+
+# ---- Graphics and game development (6)
+
+- id: "book-fundamentals-computer-graphics-5"
+  title: "Fundamentals of Computer Graphics, 5th Edition"
+  short: "Marschner & Shirley FCG"
+  provider: "Steve Marschner, Peter Shirley (CRC Press)"
+  type: "book"
+  url: "https://cs.cornell.edu/~srm/fcg5"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 100
+  summary: "The standard undergraduate graphics text: ray tracing, rasterisation, transforms, shading, texture mapping, sampling and animation."
+  quality: 5
+  priority: 1
+  tags: [rendering, textbook]
+
+- id: "tutorial-webgl2-fundamentals"
+  title: "WebGL2 Fundamentals"
+  provider: "Gregg Tavares"
+  type: "tutorial"
+  url: "https://webgl2fundamentals.org/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [graphics]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "WebGL2 from first principles: shaders, buffers, 2D and 3D matrices, textures, lighting and render targets, with live examples."
+  quality: 4
+  tags: [webgl, shaders]
+
+- id: "blog-graphics-programming-weekly"
+  title: "Graphics Programming weekly"
+  provider: "Jendrik Illner"
+  type: "article"
+  url: "https://www.jendrikillner.com/tags/weekly/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "A weekly digest of new graphics articles, talks and papers since 2017, the easiest way to follow the field."
+  blog: true
+  quality: 4
+  tags: [rendering, newsletter]
+
+- id: "video-freya-holmer-channel"
+  title: "Freya Holmér (YouTube channel)"
+  short: "Freya Holmér"
+  provider: "Freya Holmér"
+  type: "lectures"
+  url: "https://www.youtube.com/@acegikmo"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [graphics, gamedev]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Visual deep dives into splines, Bézier curves and shaders, plus her math-for-game-devs lecture series."
+  quality: 4
+  tags: [math, shaders, video]
+
+- id: "video-coding-train-channel"
+  title: "The Coding Train (YouTube channel)"
+  short: "The Coding Train"
+  provider: "Daniel Shiffman"
+  type: "lectures"
+  url: "https://www.youtube.com/@TheCodingTrain"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [graphics, simulation]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "Creative-coding challenges and courses in p5.js and Processing: physics simulations, fractals, generative art and neural networks."
+  quality: 4
+  tags: [creative-coding, p5js, video]
+
+- id: "course-unity-learn-pathways"
+  title: "Unity Learn pathways"
+  provider: "Unity Technologies"
+  type: "course"
+  url: "https://learn.unity.com/pathways"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [gamedev]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "Unity's free guided pathways, from Unity Essentials and Junior Programmer to creative core skills, each built around small projects."
+  quality: 4
+  tags: [unity, game-engine]
