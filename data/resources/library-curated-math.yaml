@@ -1,0 +1,801 @@
+# Mathematics foundations: the core undergraduate sequence from precalculus to real analysis and abstract algebra,
+# with ordinary and partial differential equations, discrete mathematics and proofs, probability, statistics,
+# numerical methods and problem solving. Added by the library curator on 2026-12-14; every link opened with curl
+# that day. The Library already holds MIT 18.01SC, 18.02SC, 18.03SC, 18.06 (Spring 2010), 18.05, 18.600, 18.100A,
+# 18.701, 6.042J and 6.1200J, Harvard Stat 110's site, Paul's Online Math Notes, OpenStax Calculus, Active Calculus,
+# CLP, Book of Proof, Hefferon, Axler, Strang, Abbott, Lebl and Judson, so they are not repeated here.
+
+# ---- Precalculus (4)
+
+- id: "openstax-precalculus-2e"
+  title: "Precalculus 2e"
+  short: "OpenStax Precalculus 2e"
+  provider: "OpenStax (Rice University)"
+  type: "book"
+  url: "https://openstax.org/books/precalculus-2e/pages/preface"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intro"
+  cost: "free"
+  estHours: 100
+  summary: "Twelve chapters by Jay Abramson and co-authors on functions, trigonometry, systems, analytic geometry, sequences and a first look at limits, with worked examples and exercises."
+  quality: 4
+  tags: [precalculus, trigonometry]
+  alternatives: [openstax-algebra-and-trigonometry-2e]
+
+- id: "openstax-algebra-and-trigonometry-2e"
+  title: "Algebra and Trigonometry 2e"
+  short: "OpenStax Algebra and Trig"
+  provider: "OpenStax (Rice University)"
+  type: "book"
+  url: "https://openstax.org/books/algebra-and-trigonometry-2e/pages/preface"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intro"
+  cost: "free"
+  estHours: 120
+  summary: "The precalculus content with a fuller algebra review up front: equations, inequalities, polynomial, exponential and log functions, the unit circle, identities and conic sections."
+  quality: 4
+  tags: [precalculus, algebra, trigonometry]
+  alternatives: [openstax-precalculus-2e]
+
+- id: "pauls-notes-algebra"
+  title: "Paul's Online Notes: Algebra"
+  short: "Paul's Notes: Algebra"
+  provider: "Paul Dawkins (Lamar University)"
+  type: "tutorial"
+  url: "https://tutorial.math.lamar.edu/Classes/Alg/Alg.aspx"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "Dawkins' college algebra notes: exponents, radicals, polynomials, solving equations and inequalities, functions, exponentials and logarithms, and linear systems, with practice problems."
+  quality: 4
+  tags: [precalculus, algebra]
+
+- id: "3b1b-lockdown-math"
+  title: "Lockdown math (3Blue1Brown live lectures)"
+  short: "3b1b Lockdown math"
+  provider: "3Blue1Brown (Grant Sanderson)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLZHQObOWTQDP5CVelJJ1bNDouqrAhVPev"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intro"
+  cost: "free"
+  estHours: 12
+  summary: "Eleven live lectures on the precalculus ideas students skim: the quadratic formula, trigonometry, complex numbers, Euler's formula, logarithms and the natural log."
+  quality: 4
+  tags: [precalculus, complex-numbers]
+
+# ---- Single-variable calculus (7)
+
+- id: "mit-18-01-fall-2006"
+  title: "MIT 18.01 Single Variable Calculus (Fall 2006)"
+  short: "MIT 18.01 Jerison 2006"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intro"
+  cost: "free"
+  estHours: 130
+  summary: "David Jerison's full first-semester calculus course: 35 videotaped lectures, lecture notes, readings, problem sets and exams with solutions."
+  quality: 5
+  priority: 1
+  tags: [calculus]
+  alternatives: [mit-18-01]
+
+- id: "mit-18-01-fall-2006-videos"
+  title: "MIT 18.01 Single Variable Calculus, Fall 2006 (lecture videos)"
+  short: "18.01 lecture playlist"
+  provider: "MIT OpenCourseWare (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL590CCC2BC5AF3BC1"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "The 35 Jerison lectures of 18.01 on MIT OpenCourseWare's own channel: derivatives, limits, applications, integration techniques and series."
+  quality: 4
+  tags: [calculus]
+  alternatives: [mit-18-01-fall-2006]
+
+- id: "mit-res-18-005-highlights-of-calculus"
+  title: "Highlights of Calculus (RES.18-005)"
+  short: "Strang: Highlights of Calc"
+  provider: "MIT OpenCourseWare (Gilbert Strang)"
+  type: "lectures"
+  url: "https://ocw.mit.edu/courses/res-18-005-highlights-of-calculus-spring-2010/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intro"
+  cost: "free"
+  estHours: 8
+  summary: "Gilbert Strang's short video series on what calculus is and why it works, from slopes and exponentials to the big picture of integrals, with lecture notes."
+  quality: 4
+  tags: [calculus]
+
+- id: "whitman-calculus-guichard"
+  title: "Whitman Calculus"
+  short: "Whitman Calculus"
+  provider: "David Guichard (Whitman College), via Open Textbook Library"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/whitman-calculus"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intro"
+  cost: "free"
+  estHours: 120
+  summary: "Open single-variable calculus text covering differential and integral calculus and infinite series, used at Whitman, Boise State and Minnesota, with reviewed exercises."
+  quality: 4
+  tags: [calculus]
+
+- id: "professor-leonard-calculus-1"
+  title: "Calculus 1 (Full Length Videos)"
+  short: "Professor Leonard Calc 1"
+  provider: "Professor Leonard (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLF797E961509B4EB5"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intro"
+  cost: "free"
+  estHours: 50
+  summary: "Thirty-two full-length classroom lectures, from a review of lines, functions and trigonometry through limits, continuity, derivatives and their applications, worked slowly at the board."
+  quality: 4
+  tags: [calculus]
+
+- id: "pauls-notes-calculus-1-practice"
+  title: "Paul's Online Notes: Calculus I Practice Problems"
+  short: "Paul's Calc I problems"
+  provider: "Paul Dawkins (Lamar University)"
+  type: "problems"
+  url: "https://tutorial.math.lamar.edu/Problems/CalcI/CalcI.aspx"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "Practice problems with full worked solutions for every section of Dawkins' Calculus I notes, from limits to integrals; the same site carries sets for Calculus II, III and differential equations."
+  quality: 4
+  tags: [calculus, practice]
+  after: [pauls-online-math-notes]
+
+- id: "stewart-calculus-early-transcendentals-9e"
+  title: "Calculus: Early Transcendentals (9th ed.)"
+  short: "Stewart Calculus 9e"
+  provider: "James Stewart, Daniel Clegg, Saleem Watson (Cengage)"
+  type: "book"
+  url: "https://www.cengage.com/c/calculus-early-transcendentals-9e-stewart-clegg-watson/9781337613927/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 250
+  summary: "The standard three-semester calculus text in North American universities, single variable through vector calculus, known for its large graded exercise sets."
+  quality: 5
+  priority: 1
+  tags: [calculus, multivariable-calculus]
+
+# ---- Multivariable calculus (3)
+
+- id: "mit-18-02-fall-2007"
+  title: "MIT 18.02 Multivariable Calculus (Fall 2007)"
+  short: "MIT 18.02 Auroux 2007"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intro"
+  cost: "free"
+  estHours: 130
+  summary: "Denis Auroux's videotaped course: vectors and matrices, partial derivatives, double and triple integrals, line and surface integrals, Green, Stokes and divergence theorems, with psets and exams."
+  quality: 5
+  priority: 1
+  tags: [multivariable-calculus]
+  alternatives: [mit-18-02]
+
+- id: "mit-18-02-fall-2007-videos"
+  title: "MIT 18.02 Multivariable Calculus, Fall 2007 (lecture videos)"
+  short: "18.02 lecture playlist"
+  provider: "MIT OpenCourseWare (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL4C4C8A7D06566F38"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "The 35 Auroux lectures of 18.02 on MIT OpenCourseWare's channel, for watching the course without the course site."
+  quality: 4
+  tags: [multivariable-calculus]
+  alternatives: [mit-18-02-fall-2007]
+
+- id: "mit-18-022-calculus-of-several-variables"
+  title: "MIT 18.022 Calculus of Several Variables (Fall 2010)"
+  short: "MIT 18.022 Several Variables"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/18-022-calculus-of-several-variables-fall-2010/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 120
+  summary: "James McKernan's proof-minded version of 18.02 covering the same topics with more emphasis on concepts, with lecture notes, problem sets and exams."
+  quality: 4
+  tags: [multivariable-calculus]
+
+# ---- Linear algebra (4)
+
+- id: "mit-18-06sc-linear-algebra"
+  title: "MIT 18.06SC Linear Algebra (Fall 2011)"
+  short: "MIT 18.06SC Linear Algebra"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intro"
+  cost: "free"
+  estHours: 130
+  summary: "The self-study edition of Strang's 18.06: his lectures plus short recitation videos working problems, lecture summaries, problem sets and exams with solutions."
+  quality: 5
+  priority: 1
+  tags: [linear-algebra]
+  alternatives: [mit-18-06]
+
+- id: "mit-18-06-spring-2005-videos"
+  title: "MIT 18.06 Linear Algebra, Spring 2005 (lecture videos)"
+  short: "18.06 lecture playlist"
+  provider: "MIT OpenCourseWare (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLE7DDD91010BC51F8"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "Gilbert Strang's 35 classic 18.06 lectures on MIT OpenCourseWare's channel: elimination, the four subspaces, projections, determinants, eigenvalues, SVD."
+  quality: 4
+  tags: [linear-algebra]
+  alternatives: [mit-18-06]
+
+- id: "mit-18-700-linear-algebra"
+  title: "MIT 18.700 Linear Algebra (Fall 2013)"
+  short: "MIT 18.700 Linear Algebra"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/18-700-linear-algebra-fall-2013/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 120
+  summary: "David Vogan's rigorous, proof-based linear algebra: vector spaces, linear maps, determinants, eigenvalues, inner products and canonical forms, with readings and problem sets."
+  quality: 4
+  tags: [linear-algebra, proofs]
+  after: [mit-18-06sc-linear-algebra]
+
+- id: "nicholson-linear-algebra-with-applications"
+  title: "Linear Algebra with Applications"
+  short: "Nicholson Linear Algebra"
+  provider: "W. Keith Nicholson (Lyryx), via Open Textbook Library"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/linear-algebra-with-applications"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intro"
+  cost: "free"
+  estHours: 130
+  summary: "Open text balancing computation, theory and applications for science and engineering students, with many exercises; revised 2023 and reviewed on the Open Textbook Library."
+  quality: 4
+  tags: [linear-algebra]
+
+# ---- Ordinary differential equations (4)
+
+- id: "mit-18-03-spring-2010"
+  title: "MIT 18.03 Differential Equations (Spring 2010)"
+  short: "MIT 18.03 Mattuck/Miller"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 130
+  summary: "Arthur Mattuck's lectures with Haynes Miller's notes: first-order and linear ODEs, Fourier series, Laplace transforms, linear systems and nonlinear phase portraits, with psets and exams."
+  quality: 5
+  priority: 1
+  tags: [differential-equations]
+  alternatives: [mit-18-03]
+
+- id: "mit-18-03-spring-2006-videos"
+  title: "MIT 18.03 Differential Equations, Spring 2006 (lecture videos)"
+  short: "18.03 lecture playlist"
+  provider: "MIT OpenCourseWare (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLEC88901EBADDD980"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 28
+  summary: "Mattuck's 33 differential equations lectures on MIT OpenCourseWare's channel, the videos used by the 2010 course site."
+  quality: 4
+  tags: [differential-equations]
+  alternatives: [mit-18-03-spring-2010]
+
+- id: "mit-18-034-honors-differential-equations"
+  title: "MIT 18.034 Honors Differential Equations (Spring 2009)"
+  short: "MIT 18.034 Honors ODEs"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/18-034-honors-differential-equations-spring-2009/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "The 18.03 material with more theory, including existence and uniqueness theorems, taught by Vera Mikyoung Hur, with lecture notes, problem sets and exams."
+  quality: 4
+  tags: [differential-equations, proofs]
+  after: [mit-18-03-spring-2010]
+
+- id: "trench-elementary-differential-equations"
+  title: "Elementary Differential Equations with Boundary Value Problems"
+  short: "Trench Differential Eqns"
+  provider: "William F. Trench (Trinity University), via LibreTexts"
+  type: "book"
+  url: "https://math.libretexts.org/Bookshelves/Differential_Equations/Elementary_Differential_Equations_with_Boundary_Value_Problems_(Trench)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 110
+  summary: "Open ODE text for students who have finished calculus: first- and higher-order equations, series solutions, Laplace transforms, linear systems and boundary value problems, with exercises."
+  quality: 4
+  tags: [differential-equations]
+
+# ---- Partial differential equations (2)
+
+- id: "mit-18-152-intro-pde"
+  title: "MIT 18.152 Introduction to Partial Differential Equations (Fall 2011)"
+  short: "MIT 18.152 PDEs"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/18-152-introduction-to-partial-differential-equations-fall-2011/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "advanced"
+  cost: "free"
+  estHours: 110
+  summary: "Jared Speck's course on the three main types of PDE, diffusion, elliptic and hyperbolic, with the mathematical tools and applications, lecture notes, problem sets and exams."
+  quality: 4
+  tags: [pde]
+
+- id: "mit-18-303-linear-pde"
+  title: "MIT 18.303 Linear Partial Differential Equations (Fall 2006)"
+  short: "MIT 18.303 Linear PDEs"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "advanced"
+  cost: "free"
+  estHours: 100
+  summary: "Matthew Hancock's applied course on the heat, wave and Laplace equations by separation of variables, Fourier series and transforms, with lecture notes, problem sets and exams."
+  quality: 4
+  tags: [pde, fourier-analysis]
+
+# ---- Discrete mathematics and proofs (7)
+
+- id: "mit-6-042j-fall-2010-videos"
+  title: "MIT 6.042J Mathematics for Computer Science, Fall 2010 (lecture videos)"
+  short: "6.042J lecture playlist"
+  provider: "MIT OpenCourseWare (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLB7540DEDD482705B"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 25
+  summary: "Tom Leighton's 25 lectures on proofs, induction, number theory, graphs, counting and discrete probability, on MIT OpenCourseWare's channel."
+  quality: 4
+  tags: [discrete-math, proofs]
+  alternatives: [mit-6-042j]
+
+- id: "mit-18-200-discrete-applied-math"
+  title: "MIT 18.200 Principles of Discrete Applied Mathematics (Spring 2024)"
+  short: "MIT 18.200 Discrete Math"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 110
+  summary: "Peter Shor and Ankur Moitra's course on counting, probability, graphs, linear programming, number-theoretic algorithms, compression and codes, with lecture videos, notes and psets."
+  quality: 4
+  tags: [discrete-math, combinatorics]
+
+- id: "applied-discrete-structures"
+  title: "Applied Discrete Structures"
+  short: "Applied Discrete Structures"
+  provider: "Al Doerr and Ken Levasseur (UMass Lowell), via LibreTexts"
+  type: "book"
+  url: "https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/Applied_Discrete_Structures_(Doerr_and_Levasseur)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 120
+  summary: "Two-semester open discrete mathematics text for computer science majors: sets, logic, relations, recursion, graphs, trees, Boolean algebra, groups and finite-state machines."
+  quality: 4
+  tags: [discrete-math]
+
+- id: "morris-proofs-and-concepts"
+  title: "Proofs and Concepts: The Fundamentals of Abstract Mathematics"
+  short: "Proofs and Concepts"
+  provider: "Dave Witte Morris and Joy Morris (University of Lethbridge), via Open Textbook Library"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/proofs-and-concepts-the-fundamentals-of-abstract-mathematics"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "Free bridge-course text introducing proofs, logic, sets, functions and other fundamentals of abstract mathematics, written for self-study as well as class."
+  quality: 4
+  tags: [proofs]
+  alternatives: [book-of-proof]
+
+- id: "sundstrom-mathematical-reasoning"
+  title: "Mathematical Reasoning: Writing and Proof"
+  short: "Sundstrom: Writing and Proof"
+  provider: "Ted Sundstrom (Grand Valley State University), via LibreTexts"
+  type: "book"
+  url: "https://math.libretexts.org/Bookshelves/Mathematical_Logic_and_Proof/Book%3A_Mathematical_Reasoning__Writing_and_Proof_(Sundstrom)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intro"
+  cost: "free"
+  estHours: 70
+  summary: "Open text for the first transition-to-proofs course: logic, direct and indirect proof, induction, sets, functions, equivalence relations and topics in number theory, with preview activities."
+  quality: 4
+  tags: [proofs]
+
+- id: "rosen-discrete-mathematics"
+  title: "Discrete Mathematics and Its Applications"
+  short: "Rosen Discrete Math"
+  provider: "Kenneth H. Rosen (McGraw Hill)"
+  type: "book"
+  url: "https://www.mheducation.com/highered/product/discrete-mathematics-and-its-applications-rosen.html"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math, swe]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 150
+  summary: "The most widely assigned discrete mathematics text for computer science: logic, proofs, induction, counting, relations, graphs and trees, with thousands of exercises."
+  quality: 4
+  tags: [discrete-math]
+
+- id: "mit-18-781-theory-of-numbers"
+  title: "MIT 18.781 Theory of Numbers (Spring 2012)"
+  short: "MIT 18.781 Number Theory"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "advanced"
+  cost: "free"
+  estHours: 100
+  summary: "Abhinav Kumar's undergraduate elementary number theory course: divisibility, congruences, quadratic reciprocity, Diophantine equations and continued fractions, with notes, psets and exams."
+  quality: 4
+  tags: [number-theory]
+
+# ---- Probability (3)
+
+- id: "harvard-stat-110-videos"
+  title: "Statistics 110: Probability (lecture videos)"
+  short: "Stat 110 lecture playlist"
+  provider: "Harvard University (YouTube), Joe Blitzstein"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL2SOU6wwxB0uwwH80KTQ6ht66KWxbzTIo"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Joe Blitzstein's 35 Stat 110 lectures on Harvard University's channel: counting, conditioning, random variables, expectation, joint distributions, limit theorems and Markov chains."
+  quality: 5
+  priority: 1
+  tags: [probability]
+  alternatives: [harvard-stat-110]
+
+- id: "3b1b-central-limit-theorem"
+  title: "Central limit theorem (3Blue1Brown)"
+  short: "3b1b Central limit theorem"
+  provider: "3Blue1Brown (Grant Sanderson)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLZHQObOWTQDOMxJDswBaLu8xBMKxSTvg8"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Four animated videos on the central limit theorem, why pi appears in the normal distribution, convolutions of random variables, and why a sum of Gaussians is Gaussian."
+  quality: 4
+  tags: [probability]
+
+- id: "ross-first-course-in-probability"
+  title: "A First Course in Probability (10th ed.)"
+  short: "Ross: First Course in Prob."
+  provider: "Sheldon Ross (Pearson)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/first-course-in-probability-a/P200000006334"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 150
+  summary: "The standard calculus-based first probability text: combinatorics, conditional probability, discrete and continuous random variables, joint distributions and limit theorems, with many problems."
+  quality: 5
+  priority: 1
+  tags: [probability]
+
+# ---- Statistics (2)
+
+- id: "openstax-introductory-statistics-2e"
+  title: "Introductory Statistics 2e"
+  short: "OpenStax Intro Statistics"
+  provider: "OpenStax (Rice University)"
+  type: "book"
+  url: "https://openstax.org/books/introductory-statistics-2e/pages/preface"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intro"
+  cost: "free"
+  estHours: 100
+  summary: "One-semester algebra-based statistics: sampling, descriptive statistics, probability, distributions, the central limit theorem, confidence intervals, hypothesis tests, regression and ANOVA."
+  quality: 4
+  tags: [statistics]
+
+- id: "rice-mathematical-statistics-and-data-analysis"
+  title: "Mathematical Statistics and Data Analysis (3rd ed.)"
+  short: "Rice: Math Stats"
+  provider: "John A. Rice (Cengage)"
+  type: "book"
+  url: "https://www.cengage.com/c/mathematical-statistics-and-data-analysis-with-cd-data-sets-3e-rice/9780534399429/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 160
+  summary: "Calculus-based mathematical statistics built around real data sets: estimation, likelihood, testing, the bootstrap, ANOVA and linear least squares, a standard upper-division text."
+  quality: 4
+  tags: [statistics]
+
+# ---- Real analysis (4)
+
+- id: "mit-18-100a-fall-2020-videos"
+  title: "MIT 18.100A Real Analysis, Fall 2020 (lecture videos)"
+  short: "18.100A lecture playlist"
+  provider: "MIT OpenCourseWare (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUl4u3cNGP61O7HkcF7UImpM0cR_L2gSw"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "Casey Rodriguez's 25 real analysis lectures on MIT OpenCourseWare's channel, from the real numbers and sequences to continuity, differentiation, Riemann integration and uniform convergence."
+  quality: 4
+  tags: [real-analysis]
+  alternatives: [mit-18100a-real-analysis]
+
+- id: "francis-su-real-analysis"
+  title: "Real Analysis: Lectures by Professor Francis Su"
+  short: "Francis Su Real Analysis"
+  provider: "Francis Su (Harvey Mudd College), YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL0E754696F72137EC"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "Harvey Mudd's Math 131 in 26 recorded lectures, following Rudin: constructing the rationals and reals, the least upper bound property, metric spaces, compactness, sequences, continuity."
+  quality: 4
+  tags: [real-analysis]
+
+- id: "mit-18-100b-analysis-i"
+  title: "MIT 18.100B Analysis I (Fall 2010)"
+  short: "MIT 18.100B Analysis I"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/18-100b-analysis-i-fall-2010/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "Katrin Wehrheim's analysis course in the setting of metric spaces, with lecture notes, readings, problem sets and exams; the more abstract counterpart of 18.100A."
+  quality: 4
+  tags: [real-analysis]
+  after: [mit-18100a-real-analysis]
+
+- id: "trench-introduction-to-real-analysis"
+  title: "Introduction to Real Analysis (Trench)"
+  short: "Trench Real Analysis"
+  provider: "William F. Trench (Trinity University), via LibreTexts"
+  type: "book"
+  url: "https://math.libretexts.org/Bookshelves/Analysis/Introduction_to_Real_Analysis_(Trench)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 150
+  summary: "Open two-term real analysis text for juniors and seniors: the real numbers, limits, continuity, differentiation, integration, series, and functions of several variables, with exercises."
+  quality: 4
+  tags: [real-analysis]
+
+# ---- Abstract algebra (2)
+
+- id: "mit-18-703-modern-algebra"
+  title: "MIT 18.703 Modern Algebra (Spring 2013)"
+  short: "MIT 18.703 Modern Algebra"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 110
+  summary: "James McKernan's undergraduate algebra course on groups, rings and fields with an eye to applications, with full lecture notes, problem sets and exams."
+  quality: 4
+  tags: [abstract-algebra]
+
+- id: "visual-group-theory-macauley"
+  title: "Visual Group Theory (lectures)"
+  short: "Visual Group Theory"
+  provider: "Matthew Macauley (Clemson University), YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLwV-9DG53NDxU337smpTwm6sef4x-SCLv"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 35
+  summary: "Over 40 lectures from Clemson's Math 4120 built on Carter's Visual Group Theory: Cayley graphs, subgroups, homomorphisms, group actions, Sylow theorems, rings and Galois theory."
+  quality: 4
+  tags: [abstract-algebra, group-theory]
+
+# ---- Numerical methods (3)
+
+- id: "mit-18-330-numerical-analysis"
+  title: "MIT 18.330 Introduction to Numerical Analysis (Spring 2012)"
+  short: "MIT 18.330 Numerical"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 100
+  summary: "Laurent Demanet's undergraduate numerical analysis: floating point, interpolation, quadrature, root finding, ODE solvers and spectral methods, with lecture notes and problem sets."
+  quality: 4
+  tags: [numerical-methods]
+
+- id: "mit-18-335j-numerical-methods-2019"
+  title: "MIT 18.335J Introduction to Numerical Methods (Spring 2019)"
+  short: "MIT 18.335J on OCW"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "Steven G. Johnson's graduate-level numerical methods: accuracy and stability, dense and sparse numerical linear algebra, iterative solvers and optimization, with notes, psets and exams."
+  quality: 4
+  tags: [numerical-methods, numerical-linear-algebra]
+  alternatives: [repo-mitmath-18335]
+
+- id: "burden-faires-numerical-analysis"
+  title: "Numerical Analysis (10th ed.)"
+  short: "Burden & Faires Numerical"
+  provider: "Richard L. Burden, J. Douglas Faires, Annette M. Burden (Cengage)"
+  type: "book"
+  url: "https://www.cengage.com/c/numerical-analysis-10e-burden-faires-burden/9781305253667/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 150
+  summary: "The long-standing undergraduate numerical analysis text: root finding, interpolation, numerical integration, initial and boundary value problems, and linear and nonlinear systems."
+  quality: 4
+  tags: [numerical-methods]
+
+# ---- Problem solving (1)
+
+- id: "mit-18-a34-putnam-seminar"
+  title: "MIT 18.A34 Mathematical Problem Solving (Putnam Seminar) (Fall 2018)"
+  short: "MIT Putnam Seminar"
+  provider: "MIT OpenCourseWare"
+  type: "problems"
+  url: "https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math]
+  level: "advanced"
+  cost: "free"
+  estHours: 60
+  summary: "Yufei Zhao's seminar for students preparing for the Putnam Competition, with themed problem sets and readings on competition techniques."
+  quality: 4
+  tags: [problem-solving]
+  after: [practice-putnam-archive-kedlaya]
+
