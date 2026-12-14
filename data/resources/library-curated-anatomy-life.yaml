@@ -1,0 +1,536 @@
+# The Atlas Library's curated human anatomy and physiology shelf, with the biology and chemistry gaps the earlier
+# curated batches flagged as thin (ecology, plant biology, evo-devo, analytical, instrumental and computational
+# chemistry). Open textbooks, university courses, official lecture playlists, teaching sites and the paid canon.
+# Added by the library curator on 2026-12-14; every link opened with curl that day and its title and owner matched.
+
+# ---- Gross anatomy and imaging (6)
+
+- id: "libretexts-human-anatomy-oeri"
+  title: "Human Anatomy (OERI)"
+  provider: "LibreTexts (ASCCC Open Educational Resources Initiative)"
+  type: "book"
+  url: "https://med.libretexts.org/Bookshelves/Anatomy_and_Physiology/Human_Anatomy_(OERI)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 90
+  summary: "Free first-semester human anatomy text in 23 chapters, from tissues and the skeleton through every organ system to the reproductive system."
+  quality: 4
+  tags: [anatomy, gross-anatomy]
+  alternatives: [openstax-anatomy-and-physiology-2e]
+
+- id: "stanford-scalpel-clinical-anatomy"
+  title: "SCALPEL: Stanford Medicine Anatomy Course"
+  short: "Stanford SCALPEL anatomy"
+  provider: "Stanford Center for Health Education (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLuhZ6_ONjgInl0H4--KLB38D9b0aZ0rfr"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 25
+  summary: "Stanford Clinical Anatomy Lecture and Practical E-Learning series: 43 lessons based on the Stanford School of Medicine clinical anatomy course, region by region."
+  quality: 4
+  tags: [anatomy, gross-anatomy, clinical-anatomy]
+
+- id: "coursera-michigan-anatomy-specialization"
+  title: "Anatomy Specialization"
+  short: "Michigan Anatomy (Coursera)"
+  provider: "University of Michigan (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/anatomy"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 65
+  summary: "Four University of Michigan courses covering musculoskeletal, cardiovascular, respiratory, gastrointestinal and other systems with histology and clinical correlations."
+  quality: 4
+  tags: [anatomy, gross-anatomy, histology]
+  note: "Free to audit; certificate paid"
+
+- id: "teachmeanatomy"
+  title: "TeachMeAnatomy"
+  provider: "TeachMeSeries"
+  type: "tutorial"
+  url: "https://teachmeanatomy.info/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Illustrated region-by-region anatomy articles (limbs, trunk, head and neck, neuroanatomy, basics, embryology and imaging) with clinical notes; the question bank is a paid add-on."
+  quality: 4
+  reference: true
+  tags: [anatomy, gross-anatomy, neuroanatomy]
+
+- id: "khan-academy-human-anatomy-and-physiology"
+  title: "Human anatomy and physiology | Health & Medicine"
+  short: "Khan Academy A&P"
+  provider: "Khan Academy (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLSQl0a2vh4HCAXMlb3xNdpGU3UvtcPD93"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 25
+  summary: "Khan Academy Medicine's 152-video playlist through circulatory, respiratory, renal, nervous, endocrine and other systems, taught by physicians at the whiteboard."
+  quality: 4
+  tags: [anatomy, physiology]
+
+- id: "mheducation-saladin-anatomy-and-physiology"
+  title: "Anatomy & Physiology: The Unity of Form and Function"
+  short: "Saladin A&P"
+  provider: "McGraw Hill (Kenneth S. Saladin)"
+  type: "book"
+  url: "https://www.mheducation.com/highered/product/anatomy-and-physiology-the-unity-of-form-and-function-saladin.html"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "intro"
+  cost: "paid"
+  estHours: 160
+  summary: "Saladin's two-semester A&P text (10th edition) known for close writing on structure-function links, evolution and clinical applications across every system."
+  quality: 4
+  tags: [anatomy, physiology]
+  note: "Paid"
+
+# ---- Human physiology (8)
+
+- id: "coursera-duke-introductory-human-physiology"
+  title: "Introductory Human Physiology"
+  provider: "Duke University (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/physiology"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 22
+  summary: "Duke's Jennifer Carbrey and Emma Jakoi teach homeostasis and the nervous, cardiovascular, respiratory, renal, gastrointestinal and endocrine systems with quizzes."
+  quality: 4
+  tags: [physiology]
+  note: "Free to audit; certificate paid"
+
+- id: "west-lectures-in-respiratory-physiology"
+  title: "Lectures in Respiratory Physiology, John B West MD, PhD"
+  short: "West respiratory lectures"
+  provider: "UC San Diego, Qualcomm Institute (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLE69608EC343F5691"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "John West, author of the standard respiratory physiology text, gives a complete 14-lecture course on ventilation, diffusion, blood flow, gas transport and mechanics."
+  quality: 4
+  tags: [physiology, respiratory]
+
+- id: "strong-medicine-cardiovascular-physiology"
+  title: "Cardiovascular Physiology"
+  short: "Strong Med CV physiology"
+  provider: "Strong Medicine, Eric Strong (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLYojB5NEEakWY3ZS0acDMw4nbEZV-y7pk"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "A physician's eight-lecture course on cardiovascular physiology for medical, nursing and graduate students: cardiac cycle, pressure-volume loops, output and regulation."
+  quality: 4
+  tags: [physiology, cardiovascular]
+
+- id: "libretexts-acid-base-physiology-brandis"
+  title: "Acid-base Physiology (Brandis)"
+  provider: "LibreTexts (Kerry Brandis)"
+  type: "book"
+  url: "https://med.libretexts.org/Bookshelves/Anatomy_and_Physiology/Book%3A_Acid-base_Physiology_(Brandis)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 25
+  summary: "An anaesthetist's systematic text on acid-base control and the four primary disorders, ending in a structured method for reading blood gases and quantitative analysis."
+  quality: 4
+  tags: [physiology, renal, respiratory]
+
+- id: "libretexts-fluid-physiology-brandis"
+  title: "Fluid Physiology (Brandis)"
+  provider: "LibreTexts (Kerry Brandis)"
+  type: "book"
+  url: "https://med.libretexts.org/Bookshelves/Anatomy_and_Physiology/Fluid_Physiology_(Brandis)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "Body fluid compartments, water balance, capillary fluid dynamics and the control of compartment volumes, through to the applied physiology of IV fluids."
+  quality: 4
+  tags: [physiology, renal]
+  after: [libretexts-acid-base-physiology-brandis]
+
+- id: "mit-ocw-hst-121-gastroenterology"
+  title: "Gastroenterology"
+  short: "MIT HST.121 Gastroenterology"
+  provider: "MIT OpenCourseWare (Harvard-MIT HST)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/hst-121-gastroenterology-fall-2005/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "Harvard-MIT medical course with lecture notes on the anatomy, physiology and biochemistry of the GI tract, pancreas, liver and biliary system, then GI pathology."
+  quality: 4
+  tags: [physiology, gastrointestinal, medical]
+
+- id: "mit-ocw-hst-151-principles-of-pharmacology"
+  title: "Principles of Pharmacology"
+  short: "MIT HST.151 Pharmacology"
+  provider: "MIT OpenCourseWare (Harvard-MIT HST)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/hst-151-principles-of-pharmacology-spring-2005/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 45
+  summary: "Rosow, Standaert and Strichartz's medical course on drug action from biophysics and physiology: receptors, kinetics, distribution and metabolism, with notes, problem sets and exams."
+  quality: 4
+  tags: [pharmacology, physiology, medical]
+
+- id: "mheducation-vanders-human-physiology"
+  title: "Vander's Human Physiology"
+  provider: "McGraw Hill (Eric P. Widmaier et al.)"
+  type: "book"
+  url: "https://www.mheducation.com/highered/product/vanders-human-physiology-widmaier.html"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 140
+  summary: "The long-running mechanism-first undergraduate physiology text: homeostasis, cell physiology, then integrated control of each organ system."
+  quality: 4
+  tags: [physiology]
+  note: "Paid"
+
+# ---- Neuroanatomy and neuroscience (6)
+
+- id: "ubc-medicine-neuroanatomy-season-1"
+  title: "UBC Medicine Neuroanatomy: Season 1"
+  short: "UBC Neuroanatomy"
+  provider: "UBC Medicine Educational Media (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL242bEng6nyIdshvi_ZUid_i3YctT75q9"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Nine short videos from the UBC medical school on brain specimens: surface anatomy, cranial nerves, brainstem, ventricles and blood supply."
+  quality: 4
+  tags: [neuroanatomy]
+
+- id: "mit-ocw-9-14-brain-structure-and-its-origins"
+  title: "Brain Structure and Its Origins"
+  short: "MIT 9.14 Brain Structure"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/9-14-brain-structure-and-its-origins-spring-2014/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 60
+  summary: "Gerald Schneider's course on vertebrate functional neuroanatomy through evolution and development, with lecture notes, problem sets and exams."
+  quality: 4
+  tags: [neuroanatomy, neuroscience]
+
+- id: "edx-harvardx-fundamentals-of-neuroscience-part-3"
+  title: "Fundamentals of Neuroscience, Part 3: The Brain"
+  short: "HarvardX Neuroscience 3"
+  provider: "HarvardX (edX)"
+  type: "course"
+  url: "https://www.edx.org/learn/neuroscience/harvard-university-fundamentals-of-neuroscience-part-3-the-brain"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 30
+  summary: "Third course of the HarvardX neuroscience series, on brain organization and systems: sensory pathways, motor control and higher functions, over seven weeks."
+  quality: 4
+  tags: [neuroscience, neuroanatomy]
+  note: "Free to audit; certificate paid"
+
+- id: "coursera-uchicago-understanding-the-brain"
+  title: "Understanding the Brain: The Neurobiology of Everyday Life"
+  short: "Understanding the Brain"
+  provider: "University of Chicago (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/neurobiology"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 30
+  summary: "Peggy Mason's introductory neurobiology course, explaining neurons, sensory and motor systems and brain anatomy through everyday behaviour."
+  quality: 4
+  tags: [neuroscience]
+  note: "Free to audit; certificate paid"
+
+- id: "libretexts-foundations-of-neuroscience-henley"
+  title: "Foundations of Neuroscience (Henley)"
+  provider: "LibreTexts (Casey Henley, Michigan State University)"
+  type: "book"
+  url: "https://med.libretexts.org/Bookshelves/Neuroscience/Foundations_of_Neuroscience_(Henley)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 35
+  summary: "Open undergraduate neurobiology text written for the Michigan State course: neuron function, synapses, nervous system organization, sensory and motor systems."
+  quality: 4
+  tags: [neuroscience]
+
+- id: "stanford-sapolsky-human-behavioral-biology"
+  title: "Lecture Collection | Human Behavioral Biology"
+  short: "Sapolsky Behavioral Biology"
+  provider: "Stanford University (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL848F2368C90DDC3D"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Robert Sapolsky's 25-lecture Stanford course linking behaviour to evolution, genetics, endocrinology, neuroscience and ecology."
+  quality: 4
+  tags: [neuroscience, endocrine, evolution]
+
+# ---- Ecology and conservation (4)
+
+- id: "mit-ocw-1-018j-ecology-i-earth-system"
+  title: "Ecology I: The Earth System"
+  short: "MIT 1.018J Ecology I"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/1-018j-ecology-i-the-earth-system-fall-2009/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "Penny Chisholm and Edward DeLong's course on Earth as one ecological system: photosynthesis, carbon and nitrogen cycles, energy flow, with notes, problem sets and exams."
+  quality: 4
+  tags: [ecology]
+
+- id: "libretexts-quantitative-ecology-lehman"
+  title: "Quantitative Ecology - A New Unified Approach (Lehman, Loberg, and Clark)"
+  short: "Quantitative Ecology"
+  provider: "LibreTexts (Lehman, Loberg and Clark, University of Minnesota)"
+  type: "book"
+  url: "https://bio.libretexts.org/Bookshelves/Ecology/Book%3A_Quantitative_Ecology_-_A_New_Unified_Approach_(Lehman_Loberg_and_Clark)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio, math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 50
+  summary: "Ecology built from one family of population models: growth, chaos, phase space, predation, disease, competition and mutualism, with humans as a worked case."
+  quality: 4
+  tags: [ecology, population-ecology, modeling]
+
+- id: "libretexts-conservation-biology-sub-saharan-africa"
+  title: "Conservation Biology in Sub-Saharan Africa (Wilson and Primack)"
+  short: "Conservation Bio (Primack)"
+  provider: "LibreTexts (John W. Wilson and Richard B. Primack)"
+  type: "book"
+  url: "https://bio.libretexts.org/Bookshelves/Ecology/Conservation_Biology_in_Sub-Saharan_Africa_(Wilson_and_Primack)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Open conservation biology text co-written by Primack, an author of the field's standard textbook: biodiversity, threats, applied population biology and protected areas."
+  quality: 4
+  tags: [conservation, ecology]
+
+- id: "macmillan-ecology-economy-of-nature"
+  title: "Ecology: The Economy of Nature"
+  short: "Economy of Nature"
+  provider: "Macmillan Learning (Rick Relyea)"
+  type: "book"
+  url: "https://www.macmillanlearning.com/college/us/product/Ecology-The-Economy-of-Nature/p/1319524834"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 120
+  summary: "The widely assigned undergraduate ecology text (10th edition), from adaptations to environments through populations, communities, ecosystems and global ecology."
+  quality: 4
+  tags: [ecology]
+  note: "Paid"
+
+# ---- Plant biology, biodiversity and evo-devo (1)
+
+- id: "cornell-biopl3420-plant-physiology"
+  title: "BIOPL3420 - Plant Physiology"
+  short: "Cornell Plant Physiology"
+  provider: "Cornell University (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLs7Y2nGwfz4FL4ZJgONHsl1qp-AZPr3tJ"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 25
+  summary: "Twenty-seven recorded lectures from Cornell's plant physiology course: water relations, photosynthesis, nutrition, hormones and development."
+  quality: 4
+  tags: [plant-biology]
+
+# ---- Analytical and instrumental chemistry (3)
+
+- id: "libretexts-instrumental-analysis"
+  title: "Instrumental Analysis (LibreTexts)"
+  provider: "LibreTexts"
+  type: "book"
+  url: "https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Instrumental_Analysis_(LibreTexts)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [chem]
+  level: "intermediate"
+  cost: "free"
+  estHours: 70
+  summary: "Open instrumental analysis course text: electronics and noise, optical instruments, atomic and molecular spectroscopy, mass spectrometry, electroanalysis and chromatography."
+  quality: 4
+  tags: [analytical-chemistry, instrumental-analysis]
+
+- id: "libretexts-physical-methods-chemistry-nano-barron"
+  title: "Physical Methods in Chemistry and Nano Science (Barron)"
+  short: "Physical Methods (Barron)"
+  provider: "LibreTexts (Andrew R. Barron, Rice University)"
+  type: "book"
+  url: "https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Physical_Methods_in_Chemistry_and_Nano_Science_(Barron)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [chem]
+  level: "advanced"
+  cost: "free"
+  estHours: 50
+  summary: "Survey of research characterization methods grouped by question: elemental and thermal analysis, chromatography, kinetics, solid-state and nanoscale structure, surfaces."
+  quality: 4
+  tags: [analytical-chemistry, characterization]
+
+- id: "uci-chem-203-organic-spectroscopy"
+  title: "Chemistry 203, Organic Spectroscopy"
+  short: "UCI Organic Spectroscopy"
+  provider: "UC Irvine, James S. Nowick (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLC86CC98DDF0CDDAC"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [chem]
+  level: "advanced"
+  cost: "free"
+  estHours: 30
+  summary: "James Nowick's 28-lecture graduate course on structure determination by IR, mass spectrometry and one- and two-dimensional NMR, with problem-solving sessions."
+  quality: 4
+  tags: [spectroscopy, analytical-chemistry, organic-chemistry]
+
+# ---- Computational and quantum chemistry (3)
+
+- id: "cramer-computational-chemistry-umn"
+  title: "ComputationalChemistryUMN"
+  short: "Cramer Comp Chem (UMN)"
+  provider: "Chris Cramer, University of Minnesota (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLkNVwyLvX_TFBLHCvApmvafqqQUHb6JwF"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [chem]
+  level: "advanced"
+  cost: "free"
+  estHours: 25
+  summary: "All 49 videos from Chem 4021/8021 at Minnesota by the author of Essentials of Computational Chemistry: potential surfaces, force fields, Hartree-Fock, DFT and solvation."
+  quality: 4
+  tags: [computational-chemistry, quantum-chemistry]
+
+- id: "sherrill-introduction-to-computational-chemistry"
+  title: "Introduction to Computational Chemistry"
+  short: "Sherrill Comp Chem"
+  provider: "David Sherrill, Georgia Tech (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLFYoDkTAQWKBarFNED2smakjXwK5hkUrP"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [chem]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "Twenty-one lectures by a Georgia Tech quantum chemist on molecular mechanics, Hartree-Fock, basis sets, electron correlation and DFT in practice."
+  quality: 4
+  tags: [computational-chemistry, quantum-chemistry]
+  alternatives: [cramer-computational-chemistry-umn]
+
+- id: "libretexts-quantum-chemistry-spectroscopy-fleming"
+  title: "Quantum Chemistry with Applications in Spectroscopy (Fleming)"
+  short: "Quantum Chemistry (Fleming)"
+  provider: "LibreTexts (Patrick Fleming)"
+  type: "book"
+  url: "https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Chemistry_with_Applications_in_Spectroscopy_(Fleming)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [chem]
+  level: "intermediate"
+  cost: "free"
+  estHours: 50
+  summary: "Undergraduate quantum chemistry tied to measurements: particle in a box, group theory, vibrational and rotational spectroscopy, hydrogen atom, approximate methods and molecules."
+  quality: 4
+  tags: [quantum-chemistry, spectroscopy]
+
+# ---- Environmental and geochemistry (1)
+
+- id: "libretexts-environmental-toxicology-van-gestel"
+  title: "Environmental Toxicology (van Gestel et al.)"
+  short: "Environmental Toxicology"
+  provider: "LibreTexts (van Gestel et al.)"
+  type: "book"
+  url: "https://chem.libretexts.org/Bookshelves/Environmental_Chemistry/Environmental_Toxicology_(van_Gestel_et_al.)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [chem, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 50
+  summary: "Open university text spanning environmental chemistry, chemical fate and exposure, toxicology, ecotoxicology and risk assessment."
+  quality: 4
+  tags: [environmental-chemistry, toxicology]
+

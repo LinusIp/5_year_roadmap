@@ -1,0 +1,724 @@
+# The Atlas Library's curated computer science foundations shelf: programming fundamentals, how computers work and
+# computer architecture, operating systems, networking, theory of computation, discrete mathematics, algorithms,
+# compilers, security and software construction. It fills gaps around what the Library already holds (OSTEP, xv6,
+# CS:APP, CLRS, Princeton algs4, the MIT 6.006/6.046/18.404J/6.1200 course pages and others are not repeated).
+# Added by the library curator on 2026-12-14; every link opened with curl that day and its title matched. For YouTube
+# playlists the title and the owning channel were also checked.
+
+# ---- Programming fundamentals (5)
+
+- id: "mit-6-100l-intro-cs-python-fall-2022"
+  title: "MIT 6.100L Introduction to CS and Programming using Python (Fall 2022)"
+  short: "MIT 6.100L Intro CS (Python)"
+  provider: "MIT OpenCourseWare (Ana Bell)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 120
+  summary: "MIT's first programming course for students with no experience, in Python 3, with lecture videos, notes, readings and graded problem sets."
+  quality: 4
+  tags: [programming-fundamentals, python]
+
+- id: "mit-6-100l-fall-2022-youtube"
+  title: "MIT 6.100L Introduction to CS and Programming using Python, Fall 2022 (YouTube playlist)"
+  short: "MIT 6.100L lectures"
+  provider: "MIT OpenCourseWare (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUl4u3cNGP62A-ynp6v6-LGBCzeH3VAQB"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "The 26 recorded lectures of MIT 6.100L, from variables and branching through recursion, object-oriented programming and algorithmic complexity."
+  quality: 4
+  tags: [programming-fundamentals, python]
+  after: [mit-6-100l-intro-cs-python-fall-2022]
+
+- id: "mit-6-0002-computational-thinking-fall-2016"
+  title: "MIT 6.0002 Introduction to Computational Thinking and Data Science (Fall 2016)"
+  short: "MIT 6.0002"
+  provider: "MIT OpenCourseWare (Guttag, Grimson, Bell)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 80
+  summary: "The follow-on to MIT's first Python course: optimization, graph search, simulation, statistical thinking and experimental data, with videos and problem sets."
+  quality: 4
+  tags: [programming-fundamentals, python]
+  after: [mit-6-100l-intro-cs-python-fall-2022]
+
+- id: "princeton-coursera-programming-with-a-purpose"
+  title: "Computer Science: Programming with a Purpose"
+  provider: "Princeton University on Coursera (Sedgewick, Wayne)"
+  type: "course"
+  url: "https://www.coursera.org/learn/cs-programming-java"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "Princeton's first programming course in Java, covering the first half of Computer Science: An Interdisciplinary Approach; all features free on Coursera."
+  quality: 4
+  tags: [programming-fundamentals, java]
+
+- id: "stanford-cs106a-python"
+  title: "Stanford CS106A Programming Methodology"
+  short: "Stanford CS106A"
+  provider: "Stanford University"
+  type: "course"
+  url: "https://web.stanford.edu/class/cs106a/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 90
+  summary: "Stanford's first programming course in Python, with posted lectures from loops, functions and images through strings, grids, files, lists and dictionaries."
+  quality: 4
+  tags: [programming-fundamentals, python]
+
+# ---- How computers work and computer architecture (5)
+
+- id: "coursera-nand2tetris-part-1"
+  title: "Build a Modern Computer from First Principles: From Nand to Tetris (Project-Centered Course)"
+  short: "Nand to Tetris Part I"
+  provider: "Hebrew University of Jerusalem on Coursera (Shimon Schocken, Noam Nisan)"
+  type: "course"
+  url: "https://www.coursera.org/learn/build-a-computer"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [swe, systems]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 60
+  summary: "Six hands-on projects that build a working computer from NAND gates: logic, arithmetic, memory, a CPU, machine language and an assembler."
+  quality: 5
+  priority: 1
+  tags: [computer-organization, digital-logic]
+
+- id: "coursera-nand2tetris-part-2"
+  title: "Build a Modern Computer from First Principles: Nand to Tetris Part II (project-centered course)"
+  short: "Nand to Tetris Part II"
+  provider: "Hebrew University of Jerusalem on Coursera (Shimon Schocken, Noam Nisan)"
+  type: "course"
+  url: "https://www.coursera.org/learn/nand2tetris2"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [swe, systems]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 70
+  summary: "The software half of Nand to Tetris: build a virtual machine, a compiler for a Java-like language and a small operating system on the Part I computer."
+  quality: 5
+  priority: 1
+  tags: [computer-organization, compilers, operating-systems]
+  after: [coursera-nand2tetris-part-1]
+
+- id: "princeton-coursera-computer-architecture"
+  title: "Computer Architecture (Princeton, Coursera)"
+  short: "Princeton Comp. Architecture"
+  provider: "Princeton University on Coursera (David Wentzlaff)"
+  type: "course"
+  url: "https://www.coursera.org/learn/comparch"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 60
+  summary: "Graduate-style course on the architecture of modern microprocessors: pipelining, caches, out-of-order and superscalar execution, VLIW, vector and multicore; all features free."
+  quality: 4
+  tags: [computer-architecture]
+
+- id: "mit-6-823-computer-system-architecture-fall-2005"
+  title: "MIT 6.823 Computer System Architecture (Fall 2005)"
+  short: "MIT 6.823"
+  provider: "MIT OpenCourseWare (Krste Asanovic, Joel Emer)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/6-823-computer-system-architecture-fall-2005/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 90
+  summary: "Graduate architecture from Asanovic and Emer: ISA design, pipelining, caches and virtual memory, out-of-order superscalar, VLIW, vector and multithreading, with problem sets and exams."
+  quality: 4
+  tags: [computer-architecture]
+
+- id: "mit-6-004-spring-2017-youtube"
+  title: "MIT 6.004 Computation Structures, Spring 2017 (YouTube playlist)"
+  short: "MIT 6.004 videos"
+  provider: "MIT OpenCourseWare (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUl4u3cNGP62WVs95MNq3dQBqY2vGOtQ2"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "172 short videos for MIT 6.004, from digital abstraction and combinational logic through a pipelined processor, caches, virtual memory and interrupts."
+  quality: 4
+  tags: [computer-organization, digital-logic]
+
+# ---- Operating systems (2)
+
+- id: "mit-6-828-operating-system-engineering-fall-2012"
+  title: "MIT 6.828 Operating System Engineering (Fall 2012)"
+  short: "MIT 6.828 (2012)"
+  provider: "MIT OpenCourseWare (Frans Kaashoek)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/6-828-operating-system-engineering-fall-2012/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 150
+  summary: "The x86 predecessor of MIT 6.1810: lectures on UNIX and research papers, and labs that build a small operating system in C with some x86 assembly."
+  quality: 4
+  tags: [operating-systems]
+
+- id: "stanford-cs111-operating-systems-principles"
+  title: "Stanford CS111 Operating Systems Principles"
+  short: "Stanford CS111"
+  provider: "Stanford University"
+  type: "course"
+  url: "https://web.stanford.edu/class/cs111/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 100
+  summary: "Stanford's operating systems course with posted lectures and code on the Unix V6 filesystem, crash recovery, processes, pipes, threads, locks and condition variables."
+  quality: 4
+  tags: [operating-systems]
+
+# ---- Computer networking (2)
+
+- id: "kurose-ross-interactive-problems"
+  title: "Interactive Problems, Computer Networking: A Top Down Approach"
+  short: "Kurose-Ross problems"
+  provider: "Jim Kurose and Keith Ross (UMass Amherst)"
+  type: "problems"
+  url: "https://gaia.cs.umass.edu/kurose_ross/interactive/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [systems]
+  level: "intro"
+  cost: "free"
+  estHours: 25
+  summary: "The textbook authors' generated end-of-chapter exercises for all eight chapters, each with a fresh instance and a worked answer, from delay to routing and security."
+  quality: 4
+  tags: [networking]
+
+- id: "stanford-cs244-advanced-topics-in-networking"
+  title: "CS244: Advanced Topics in Networking, Spring 2025"
+  short: "Stanford CS244"
+  provider: "Stanford University (Philip Levis)"
+  type: "course"
+  url: "https://web.stanford.edu/class/cs244/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 80
+  summary: "Graduate networking course built on reading research papers on Internet architecture, protocols and systems, and on replicating a published result."
+  quality: 4
+  tags: [networking]
+
+# ---- Theory of computation (6)
+
+- id: "mit-18-404j-fall-2020-youtube"
+  title: "MIT 18.404J Theory of Computation, Fall 2020 (YouTube playlist)"
+  short: "MIT 18.404J lectures"
+  provider: "MIT OpenCourseWare (Michael Sipser, YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUl4u3cNGP60_JNv2MmK3wkOt9syvfQWY"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 35
+  summary: "Michael Sipser's 25 recorded lectures: finite automata, context-free languages, Turing machines, decidability, reducibility, time and space complexity."
+  quality: 5
+  priority: 1
+  tags: [theory-of-computation, automata, complexity]
+
+- id: "sipser-introduction-to-the-theory-of-computation-3e"
+  title: "Introduction to the Theory of Computation, 3rd Edition"
+  short: "Sipser, Theory of Comp."
+  provider: "Cengage (Michael Sipser)"
+  type: "book"
+  url: "https://www.cengage.com/c/introduction-to-the-theory-of-computation-3e-sipser/9781133187790/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [swe]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 150
+  summary: "The standard textbook on automata, computability and complexity, with clear proofs and exercises; the text of MIT 18.404J and most theory courses."
+  quality: 5
+  priority: 1
+  tags: [theory-of-computation, automata, complexity]
+
+- id: "hopcroft-motwani-ullman-automata-theory"
+  title: "Introduction to Automata Theory, Languages, and Computation"
+  short: "Hopcroft, Motwani, Ullman"
+  provider: "Pearson (Hopcroft, Motwani, Ullman)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/introduction-to-automata-theory-languages-and-computation/P200000003517"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [swe]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 140
+  summary: "The classic automata and formal languages text, with fuller treatment of regular expressions, grammars, parsing and undecidability than Sipser."
+  quality: 4
+  tags: [theory-of-computation, automata]
+  alternatives: [sipser-introduction-to-the-theory-of-computation-3e]
+
+- id: "mit-6-045j-automata-computability-complexity-spring-2011"
+  title: "MIT 6.045J Automata, Computability, and Complexity (Spring 2011)"
+  short: "MIT 6.045J"
+  provider: "MIT OpenCourseWare (Scott Aaronson)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/6-045j-automata-computability-and-complexity-spring-2011/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 80
+  summary: "Scott Aaronson's tour of theoretical CS: automata, Turing machines, computability, P versus NP, randomness, cryptography, learning theory and quantum computing."
+  quality: 4
+  tags: [theory-of-computation, complexity]
+
+- id: "cmu-15-251-great-ideas-in-tcs"
+  title: "15-251 Great Ideas in Theoretical Computer Science"
+  short: "CMU 15-251"
+  provider: "Carnegie Mellon University"
+  type: "course"
+  url: "https://www.cs.cmu.edu/~15251/notes.html"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 120
+  summary: "CMU's theory course notes, with a separate solutions manual for the exercises: proofs, automata, Turing machines, computability, complexity, graphs and randomness."
+  quality: 4
+  tags: [theory-of-computation, discrete-math]
+
+- id: "mit-18-405j-advanced-complexity-theory-spring-2016"
+  title: "MIT 18.405J Advanced Complexity Theory (Spring 2016)"
+  short: "MIT 18.405J"
+  provider: "MIT OpenCourseWare (Dana Moshkovitz)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/18-405j-advanced-complexity-theory-spring-2016/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 90
+  summary: "Graduate complexity theory: circuits, the polynomial hierarchy, interactive proofs, relativization, pseudorandomness, derandomization and PCPs, with notes and problem sets."
+  quality: 4
+  tags: [complexity]
+  after: [mit-18-404j-fall-2020-youtube]
+
+# ---- Discrete mathematics (1)
+
+- id: "mit-6-042j-mathematics-for-cs-spring-2015"
+  title: "MIT 6.042J Mathematics for Computer Science (Spring 2015)"
+  short: "MIT 6.042J (2015)"
+  provider: "MIT OpenCourseWare (Albert Meyer, Adam Chlipala)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 120
+  summary: "The flipped-classroom version of MIT's discrete math course, in three parts (proofs, structures, counting and probability), with short videos, problem sets and exams."
+  quality: 4
+  tags: [discrete-math]
+
+# ---- Algorithms and data structures (9)
+
+- id: "mit-6-006-spring-2020-youtube"
+  title: "MIT 6.006 Introduction to Algorithms, Spring 2020 (YouTube playlist)"
+  short: "MIT 6.006 (2020) lectures"
+  provider: "MIT OpenCourseWare (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUl4u3cNGP63EdVPNLG3ToM6LaEUuStEY"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "The 32 lectures and recitations of the current MIT 6.006: data structures, sorting, hashing, graph search, shortest paths and dynamic programming."
+  quality: 5
+  priority: 1
+  tags: [algorithms, data-structures]
+
+- id: "mit-6-006-fall-2011-youtube"
+  title: "MIT 6.006 Introduction to Algorithms, Fall 2011 (YouTube playlist)"
+  short: "MIT 6.006 (2011) lectures"
+  provider: "MIT OpenCourseWare (Erik Demaine, Srini Devadas, YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUl4u3cNGP61Oq3tWYp6V_F-5jb5L2iHb"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 50
+  summary: "The widely watched 2011 version of 6.006 by Demaine and Devadas: 47 lectures and recitations from peak finding and heaps to graphs, DP and numerics."
+  quality: 4
+  tags: [algorithms, data-structures]
+  alternatives: [mit-6-006-spring-2020-youtube]
+
+- id: "mit-6-046j-spring-2015-youtube"
+  title: "MIT 6.046J Design and Analysis of Algorithms, Spring 2015 (YouTube playlist)"
+  short: "MIT 6.046J lectures"
+  provider: "MIT OpenCourseWare (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUl4u3cNGP6317WaSNfmCvGym2ucw3oGp"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "34 lectures and recitations from MIT's second algorithms course: divide and conquer, amortization, randomization, network flow, NP-completeness, approximation and cryptography."
+  quality: 5
+  priority: 1
+  tags: [algorithms]
+  after: [mit-6-006-spring-2020-youtube]
+
+- id: "mit-6-851-spring-2012-youtube"
+  title: "MIT 6.851 Advanced Data Structures, Spring 2012 (YouTube playlist)"
+  short: "MIT 6.851 lectures"
+  provider: "MIT OpenCourseWare (Erik Demaine, YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUl4u3cNGP61hsJNdULdudlRL493b-XZf"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 30
+  summary: "Erik Demaine's 22 graduate lectures on persistent and retroactive structures, dynamic optimality, memory hierarchy, hashing, integer and succinct structures."
+  quality: 4
+  tags: [data-structures]
+
+- id: "mit-6-854j-advanced-algorithms-fall-2008"
+  title: "MIT 6.854J Advanced Algorithms (Fall 2008)"
+  short: "MIT 6.854J"
+  provider: "MIT OpenCourseWare (Michel Goemans)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2008/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 100
+  summary: "Graduate algorithms for doctoral students in theory, with lecture notes and problem sets on topics beyond the introductory courses such as flows, linear programming and approximation."
+  quality: 4
+  tags: [algorithms]
+
+- id: "coursera-stanford-algorithms-specialization"
+  title: "Algorithms Specialization (Stanford, Coursera)"
+  short: "Stanford Algorithms"
+  provider: "Stanford University on Coursera (Tim Roughgarden)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/algorithms"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [swe]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 130
+  summary: "Tim Roughgarden's four courses on divide and conquer, graph search, greedy algorithms, dynamic programming and NP-completeness, with programming assignments."
+  quality: 4
+  tags: [algorithms]
+
+- id: "coursera-ucsd-data-structures-algorithms-specialization"
+  title: "Data Structures and Algorithms Specialization (UC San Diego, Coursera)"
+  short: "UCSD DSA (Coursera)"
+  provider: "University of California San Diego on Coursera (Kulikov, Kane et al.)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/data-structures-algorithms"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [swe]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 150
+  summary: "UCSD specialization built around many auto-graded programming challenges in algorithmic toolbox, data structures, graphs and string algorithms."
+  quality: 4
+  tags: [algorithms, data-structures, practice]
+
+- id: "kleinberg-tardos-algorithm-design"
+  title: "Algorithm Design"
+  short: "Kleinberg and Tardos"
+  provider: "Pearson (Jon Kleinberg, Éva Tardos)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [swe]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 150
+  summary: "The standard text on designing algorithms from real problems: greedy, divide and conquer, dynamic programming, network flow, NP-completeness, approximation, local search."
+  quality: 5
+  priority: 1
+  tags: [algorithms]
+
+- id: "cmu-15-210-parallel-sequential-data-structures-algorithms"
+  title: "15-210 Parallel and Sequential Data Structures and Algorithms"
+  short: "CMU 15-210"
+  provider: "Carnegie Mellon University"
+  type: "course"
+  url: "https://www.cs.cmu.edu/~15210/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 120
+  summary: "CMU's second algorithms course, taught with parallelism from the start: work and span, divide and conquer, sequences, graphs and DP, with lecture notes and slides."
+  quality: 4
+  tags: [algorithms, data-structures, parallel-algorithms]
+
+# ---- Compilers and program analysis (2)
+
+- id: "aho-lam-sethi-ullman-compilers-dragon-book"
+  title: "Compilers: Principles, Techniques, and Tools"
+  short: "Dragon Book"
+  provider: "Pearson (Aho, Lam, Sethi, Ullman)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/compilers-principles-techniques-and-tools/P200000003472"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [swe]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 180
+  summary: "The reference compiler text: lexing, parsing, syntax-directed translation, type checking, intermediate code, code generation and data-flow optimization."
+  quality: 5
+  priority: 1
+  tags: [compilers]
+
+- id: "mit-6-035-computer-language-engineering-spring-2010"
+  title: "MIT 6.035 Computer Language Engineering (Spring 2010)"
+  short: "MIT 6.035"
+  provider: "MIT OpenCourseWare (Saman Amarasinghe, Martin Rinard)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "MIT's compiler course, with lecture notes and exams, built around a team project that implements a full compiler with an optimizing back end."
+  quality: 4
+  tags: [compilers]
+
+# ---- Security fundamentals (3)
+
+- id: "mit-6-857-network-and-computer-security-spring-2014"
+  title: "MIT 6.857 Network and Computer Security (Spring 2014)"
+  short: "MIT 6.857"
+  provider: "MIT OpenCourseWare (Ronald Rivest)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/6-857-network-and-computer-security-spring-2014/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 90
+  summary: "Ron Rivest's upper-level security course, with lecture notes, problem sets and projects on cryptography, authentication, protocols and network security."
+  quality: 4
+  tags: [security, cryptography]
+
+- id: "mit-6-858-computer-systems-security-fall-2014"
+  title: "MIT 6.858 Computer Systems Security (Fall 2014)"
+  short: "MIT 6.858 (2014)"
+  provider: "MIT OpenCourseWare (Nickolai Zeldovich)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 110
+  summary: "Design of secure systems through research papers and hands-on labs: threat models, OS security, capabilities, information flow, network protocols and web security."
+  quality: 4
+  tags: [security]
+
+- id: "mit-6-858-fall-2014-youtube"
+  title: "MIT 6.858 Computer Systems Security, Fall 2014 (YouTube playlist)"
+  short: "MIT 6.858 lectures"
+  provider: "MIT OpenCourseWare (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUl4u3cNGP62K2DjQLRxDNRi0z2IRWnNh"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 30
+  summary: "The 22 recorded lectures of MIT 6.858 on buffer overflows, privilege separation, sandboxing, web security, TLS, Tor and side channels."
+  quality: 4
+  tags: [security]
+  after: [mit-6-858-computer-systems-security-fall-2014]
+
+# ---- Software construction and engineering practice (1)
+
+- id: "mit-6-005-software-construction-spring-2016"
+  title: "MIT 6.005 Software Construction (Spring 2016)"
+  short: "MIT 6.005"
+  provider: "MIT OpenCourseWare (Max Goldman, Rob Miller)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/6-005-software-construction-spring-2016/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 120
+  summary: "How to write code that is safe from bugs, easy to understand and ready for change: specs, testing, abstract data types, invariants, concurrency, with problem sets."
+  quality: 4
+  tags: [software-engineering]
+
+# ---- Databases (1)
+
+- id: "andy-pavlo-blog"
+  title: "Andy Pavlo // Blog"
+  short: "Andy Pavlo's blog"
+  provider: "Andy Pavlo (Carnegie Mellon University)"
+  type: "article"
+  url: "https://www.cs.cmu.edu/~pavlo/blog/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "CMU database professor's blog, best known for his yearly databases year-in-review posts on systems, vendors and trends such as PostgreSQL and vector databases."
+  quality: 4
+  blog: true
+  tags: [databases]
+
+# ---- Official YouTube lecture playlists (5)
+
+- id: "cs50x-2025-lectures-youtube"
+  title: "CS50x 2025 Lectures (YouTube playlist)"
+  short: "CS50x 2025 lectures"
+  provider: "CS50 (Harvard University, YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLhQjrBD2T383q7Vn8QnTsVgSvyLpsqL_R"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 25
+  summary: "The 13 recorded lectures of Harvard's CS50x 2025, David Malan's introduction to computer science and programming."
+  quality: 4
+  tags: [programming-fundamentals]
+
+- id: "the-cherno-cpp-series-youtube"
+  title: "C++ (The Cherno, YouTube playlist)"
+  short: "The Cherno C++ series"
+  provider: "The Cherno (Yan Chernikov, YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 25
+  summary: "115 short videos on C++, from setting up a compiler and how C++ compiles and links through pointers, classes, templates and modern C++ features."
+  quality: 4
+  tags: [programming-fundamentals, cpp]
+
+- id: "mit-6-1200j-spring-2024-youtube"
+  title: "MIT 6.1200J Mathematics for Computer Science, Spring 2024 (YouTube playlist)"
+  short: "MIT 6.1200J lectures"
+  provider: "MIT OpenCourseWare (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUl4u3cNGP61VNvICqk2HXJTonnKgAc9d"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "The 24 recorded lectures of MIT's current discrete math course: proofs, induction, number theory, graphs, counting and discrete probability."
+  quality: 4
+  tags: [discrete-math]
+
+- id: "mit-6-046j-fall-2005-youtube"
+  title: "MIT 6.046J / 18.410J Introduction to Algorithms (SMA 5503), Fall 2005 (YouTube playlist)"
+  short: "MIT 6.046J (2005) lectures"
+  provider: "MIT OpenCourseWare (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL8B24C31197EC371C"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "The 23 recorded lectures of MIT's 2005 introduction to algorithms, the classic video version of the course before 6.006 and 6.046 were split."
+  quality: 4
+  tags: [algorithms]
+  alternatives: [mit-6-006-spring-2020-youtube]
+
+- id: "mit-6-172-fall-2018-youtube"
+  title: "MIT 6.172 Performance Engineering of Software Systems, Fall 2018 (YouTube playlist)"
+  short: "MIT 6.172 lectures"
+  provider: "MIT OpenCourseWare (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUl4u3cNGP63VIBQVWguXxZZi0566y7Wf"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 30
+  summary: "23 lectures on making software fast, from matrix multiplication and the Bentley rules for optimizing work to bit hacks, caches and parallelism."
+  quality: 4
+  tags: [performance, computer-architecture]
+

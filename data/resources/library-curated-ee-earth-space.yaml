@@ -1,0 +1,518 @@
+# Electrical engineering, signals and control, embedded and power, plus astronomy, earth and climate science and
+# materials science: open textbooks (OpenStax, LibreTexts), MIT OpenCourseWare and other university courses, NPTEL,
+# official YouTube lecture playlists, manufacturer learning centres (Texas Instruments), USGS and NASA education
+# pages, and the paid textbook canon linked at the publisher.
+# Added by the library curator on 2026-12-14; every link opened with curl on that date.
+
+# ---- Circuits and electronics (10)
+- id: "fiore-dc-electrical-circuit-analysis"
+  title: "DC Electrical Circuit Analysis - A Practical Approach (Fiore)"
+  short: "DC Circuit Analysis (Fiore)"
+  provider: "LibreTexts (James M. Fiore, Mohawk Valley Community College)"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/DC_Electrical_Circuit_Analysis_-_A_Practical_Approach_(Fiore)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ee]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "Open DC circuits text: series and parallel networks, network theorems, nodal and mesh analysis with dependent sources, capacitors, inductors and magnetic circuits, with end-of-chapter problems."
+  quality: 4
+  tags: [circuits]
+
+- id: "fiore-ac-electrical-circuit-analysis"
+  title: "AC Electrical Circuit Analysis: A Practical Approach (Fiore)"
+  short: "AC Circuit Analysis (Fiore)"
+  provider: "LibreTexts (James M. Fiore, Mohawk Valley Community College)"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/AC_Electrical_Circuit_Analysis%3A_A_Practical_Approach_(Fiore)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ee]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "Sequel to Fiore's DC text: phasors, impedance, series-parallel AC networks, AC theorems, nodal and mesh analysis, power and resonance, with practice problems per chapter."
+  quality: 4
+  tags: [circuits]
+
+- id: "fiore-semiconductor-devices"
+  title: "Semiconductor Devices - Theory and Application (Fiore)"
+  short: "Semiconductors (Fiore)"
+  provider: "LibreTexts (James M. Fiore, Mohawk Valley Community College)"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Semiconductor_Devices_-_Theory_and_Application_(Fiore)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ee]
+  level: "intermediate"
+  cost: "free"
+  estHours: 70
+  summary: "Diodes, BJTs, JFETs, MOSFETs and IGBTs from device physics to biasing, small-signal amplifiers and class A, B and D power stages, with problems per chapter."
+  quality: 4
+  tags: [analog-electronics]
+
+- id: "fiore-op-amps-linear-ics"
+  title: "Operational Amplifiers and Linear Integrated Circuits - Theory and Application (Fiore)"
+  short: "Op Amps & Linear ICs (Fiore)"
+  provider: "LibreTexts (James M. Fiore, Mohawk Valley Community College)"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Operational_Amplifiers_and_Linear_Integrated_Circuits_-_Theory_and_Application_(Fiore)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ee]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "Op amp internals, negative feedback, practical limits (slew rate, offsets, bandwidth), oscillators, active filters, regulators and data conversion, with exercises."
+  quality: 4
+  tags: [analog-electronics, op-amps]
+
+- id: "roberge-operational-amplifiers-theory-practice"
+  title: "Operational Amplifiers: Theory and Practice (Roberge)"
+  short: "Op Amps (Roberge)"
+  provider: "LibreTexts (James K. Roberge, MIT)"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Operational_Amplifiers%3A_Theory_and_Practice_(Roberge)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ee, controls]
+  level: "advanced"
+  cost: "free"
+  estHours: 90
+  summary: "MIT's classic feedback-centred op amp text: loop modelling, stability and compensation, nonlinear systems, op amp design techniques and IC op amp internals."
+  quality: 4
+  tags: [op-amps, feedback]
+
+- id: "johnson-fundamentals-electrical-engineering"
+  title: "Electrical Engineering (Johnson)"
+  short: "EE Fundamentals (Johnson)"
+  provider: "LibreTexts (Don H. Johnson, Rice University)"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Introductory_Electrical_Engineering/Electrical_Engineering_(Johnson)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ee]
+  level: "intro"
+  cost: "free"
+  estHours: 50
+  summary: "Rice's first EE course text: signals and systems, analog signal processing with circuits, the frequency domain, digital signal processing and information communication."
+  quality: 4
+  tags: [circuits, signals]
+
+- id: "mit-6-101-introductory-analog-electronics-lab"
+  title: "Introductory Analog Electronics Laboratory (MIT 6.101, Spring 2007)"
+  short: "MIT 6.101 Analog Lab"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/6-101-introductory-analog-electronics-laboratory-spring-2007/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ee]
+  level: "intermediate"
+  cost: "free"
+  estHours: 120
+  summary: "MIT's hands-on analog lab: transistor amplifiers, op amps, feedback and power circuits built on the bench, with problem sets, exams and final design projects."
+  quality: 4
+  tags: [analog-electronics, lab]
+
+- id: "razavi-design-of-analog-cmos-integrated-circuits"
+  title: "Design of Analog CMOS Integrated Circuits (2nd ed.)"
+  short: "Razavi Analog CMOS"
+  provider: "McGraw Hill (Behzad Razavi)"
+  type: "book"
+  url: "https://www.mheducation.com/highered/product/design-of-analog-cmos-integrated-circuits-razavi.html"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ee, hardware]
+  level: "advanced"
+  cost: "paid"
+  estHours: 200
+  summary: "The standard graduate analog IC text: MOS models, single-stage and differential amplifiers, current mirrors, frequency response, noise, feedback, op amps and stability."
+  quality: 5
+  priority: 1
+  note: "Paid"
+  tags: [analog-ic]
+
+- id: "pearson-oppenheim-willsky-signals-and-systems"
+  title: "Signals and Systems (2nd ed., Oppenheim, Willsky and Nawab)"
+  short: "Oppenheim & Willsky"
+  provider: "Pearson (Alan V. Oppenheim, Alan S. Willsky, S. Hamid Nawab)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/signals-and-systems/P200000003155"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ee, controls]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 200
+  summary: "The canonical signals and systems text: LTI systems, convolution, Fourier series and transforms, sampling, Laplace and z-transforms, and feedback, with hundreds of problems."
+  quality: 5
+  priority: 1
+  note: "Paid"
+  tags: [signals]
+
+- id: "mit-6-002-circuits-electronics-2007-playlist"
+  title: "MIT 6.002 Circuits and Electronics, Spring 2007 (video lectures)"
+  short: "MIT 6.002 lectures"
+  provider: "YouTube (MIT OpenCourseWare, Anant Agarwal)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL9F74AFA03AA06A11"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ee]
+  level: "intro"
+  cost: "free"
+  estHours: 25
+  summary: "Anant Agarwal's 26 recorded 6.002 lectures: lumped circuit abstraction, digital abstraction, MOSFET models, small-signal amplifiers, RC and RLC dynamics and op amps, with live demos."
+  quality: 4
+  tags: [circuits]
+
+# ---- Manufacturer learning centres and tools (2)
+- id: "ti-precision-labs"
+  title: "TI Precision Labs"
+  provider: "Texas Instruments"
+  type: "course"
+  url: "https://www.ti.com/en-us/design-development/educational-resources/video/series/precision-labs"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ee, embedded]
+  level: "intermediate"
+  cost: "free"
+  estHours: 80
+  summary: "TI's video classroom for analog signal-chain design: series on amplifiers, data converters, sensors, isolation, clocks and microcontrollers, with downloadable slides and exercises."
+  quality: 4
+  tags: [analog-electronics, signal-chain]
+
+- id: "ti-precision-labs-adcs"
+  title: "Precision labs series: Analog-to-digital converters (ADCs)"
+  short: "TI Precision Labs: ADCs"
+  provider: "Texas Instruments"
+  type: "lectures"
+  url: "https://www.ti.com/en-us/design-development/educational-resources/video/series/precision-labs/ti-precision-labs-analog-to-digital-converters-adcs"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ee]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "Video series on ADC architectures, SAR and delta-sigma converters, noise, drive circuits, references and specifications, from TI's applications engineers."
+  quality: 4
+  tags: [data-converters]
+
+# ---- Signals and signal processing (4)
+- id: "oppenheim-schafer-dtsp-ocw"
+  title: "Discrete-Time Signal Processing: Oppenheim and Schafer (RES.6-DTSP)"
+  short: "Oppenheim & Schafer DTSP"
+  provider: "MIT OpenCourseWare (Alan V. Oppenheim and Ronald W. Schafer)"
+  type: "book"
+  url: "https://ocw.mit.edu/courses/res-6-dtsp-discrete-time-signal-processing/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ee, controls]
+  level: "advanced"
+  cost: "free"
+  estHours: 200
+  summary: "The full third edition of the standard DSP text, free on OCW: z-transform, sampling, filter design, the DFT and FFT, and parametric signal modelling."
+  quality: 5
+  priority: 1
+  tags: [dsp]
+
+- id: "baraniuk-signals-and-systems-libretexts"
+  title: "Signals and Systems (Baraniuk et al.)"
+  short: "Signals & Systems (Baraniuk)"
+  provider: "LibreTexts (Richard Baraniuk et al., Rice University)"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Signal_Processing_and_Modeling/Signals_and_Systems_(Baraniuk_et_al.)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ee, controls]
+  level: "intermediate"
+  cost: "free"
+  estHours: 80
+  summary: "Open signals and systems text from Rice: continuous and discrete time analysis, Fourier series and transforms, sampling, Laplace and z-transforms, with interactive examples."
+  quality: 4
+  tags: [signals]
+
+- id: "epfl-digital-signal-processing-1"
+  title: "Digital Signal Processing 1: Basic Concepts and Algorithms"
+  short: "EPFL DSP 1"
+  provider: "Coursera (EPFL, Paolo Prandoni and Martin Vetterli)"
+  type: "course"
+  url: "https://www.coursera.org/learn/dsp1"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ee]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 20
+  summary: "Prandoni and Vetterli's EPFL course: discrete-time signals, vector-space view of signals, the DFT and DTFT, with Python notebooks; first of a four-part series."
+  quality: 4
+  tags: [dsp]
+
+- id: "mit-res-6-008-digital-signal-processing-1975"
+  title: "MIT RES.6-008 Digital Signal Processing, 1975"
+  short: "MIT RES.6-008 DSP (1975)"
+  provider: "YouTube (MIT OpenCourseWare, Alan V. Oppenheim)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL8157CA8884571BA2"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ee]
+  level: "advanced"
+  cost: "free"
+  estHours: 20
+  summary: "Alan Oppenheim's original 1975 DSP lecture series: discrete-time systems, z-transform, DFT and FFT, and IIR and FIR filter design, with sampling demonstrations."
+  quality: 4
+  tags: [dsp]
+
+# ---- Control systems (5)
+- id: "pearson-ogata-modern-control-engineering"
+  title: "Modern Control Engineering (5th ed., Ogata)"
+  short: "Ogata Modern Control"
+  provider: "Pearson (Katsuhiko Ogata)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/modern-control-engineering/P200000003521"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [controls]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 200
+  summary: "The long-standing control textbook: modelling, transient and steady-state analysis, root locus, frequency response, PID and state-space design, with MATLAB examples and solved problems."
+  quality: 5
+  priority: 1
+  note: "Paid"
+  tags: [classical-control, state-space]
+
+- id: "pearson-franklin-feedback-control-dynamic-systems"
+  title: "Feedback Control of Dynamic Systems (8th ed., Franklin, Powell and Emami-Naeini)"
+  short: "Franklin & Powell Feedback"
+  provider: "Pearson (Gene F. Franklin, J. David Powell, Abbas Emami-Naeini)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/feedback-control-of-dynamic-systems/P200000003343"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [controls]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 200
+  summary: "Design-centred feedback control text: dynamic response, stability, root locus, frequency response, state-space and digital control, with case studies."
+  quality: 5
+  priority: 1
+  note: "Paid"
+  tags: [classical-control, state-space]
+
+- id: "mit-6-243j-dynamics-of-nonlinear-systems"
+  title: "Dynamics of Nonlinear Systems (MIT 6.243J, Fall 2003)"
+  short: "MIT 6.243J"
+  provider: "MIT OpenCourseWare (Alexandre Megretski)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/6-243j-dynamics-of-nonlinear-systems-fall-2003/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [controls]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "Graduate course on nonlinear systems: existence and uniqueness, Lyapunov stability, describing functions, feedback linearisation, with lecture notes, problem sets and exams."
+  quality: 4
+  tags: [nonlinear-control]
+
+- id: "brian-douglas-classical-control-theory-playlist"
+  title: "Classical Control Theory (Brian Douglas)"
+  short: "Classical Control (Douglas)"
+  provider: "YouTube (Brian Douglas)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUMWjy5jgHK1NC52DXXrriwihVrYZKqjk"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [controls]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "46 short lectures on transfer functions, block diagrams, root locus, Bode and Nyquist plots, gain and phase margins and lead-lag compensation, drawn on a whiteboard."
+  quality: 4
+  tags: [classical-control]
+
+- id: "mit-electronic-feedback-systems-1985"
+  title: "MIT Electronic Feedback Systems (1985)"
+  short: "MIT Electronic Feedback"
+  provider: "YouTube (MIT OpenCourseWare, James K. Roberge)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUl4u3cNGP62in17jH_DiJMkCGNM6Xni-"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [controls, ee]
+  level: "advanced"
+  cost: "free"
+  estHours: 20
+  summary: "James Roberge's 20 recorded lectures on feedback in electronic systems: loop transmission, stability, root locus, compensation and op amp design, with bench demonstrations."
+  quality: 4
+  tags: [feedback, op-amps]
+
+# ---- Embedded systems (1)
+- id: "quantum-leaps-modern-embedded-systems-programming"
+  title: "Modern Embedded Systems Programming Course (Miro Samek)"
+  short: "Modern Embedded (Samek)"
+  provider: "YouTube (Quantum Leaps, LLC)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLPW8O6W-1chwyTzI3BHwBLbGQoPFxPAPM"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [embedded]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "58 lessons on ARM Cortex-M from bare-metal C and the startup code through interrupts, RTOS kernels, active objects and state machines, on a real board."
+  quality: 4
+  tags: [arm-cortex-m, rtos]
+
+# ---- Power and energy (1)
+- id: "mit-22-081j-introduction-to-sustainable-energy"
+  title: "Introduction to Sustainable Energy (MIT 22.081J, Fall 2010)"
+  short: "MIT 22.081J"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/22-081j-introduction-to-sustainable-energy-fall-2010/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 120
+  summary: "Quantitative survey of energy supply and demand: fossil, nuclear, solar, wind, geothermal and bio energy, storage and efficiency, with lecture notes and problem sets."
+  quality: 4
+  tags: [energy]
+
+# ---- Materials science (2)
+- id: "mit-3-23-electrical-optical-magnetic-properties"
+  title: "Electrical, Optical, and Magnetic Properties of Materials (MIT 3.23, Fall 2007)"
+  short: "MIT 3.23"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/3-23-electrical-optical-and-magnetic-properties-of-materials-fall-2007/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [engineering, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "Graduate materials course on band theory, electronic transport, semiconductors, optical response and magnetism in solids, with lecture notes and problem sets."
+  quality: 4
+  tags: [electronic-materials]
+
+- id: "taylor-sparks-materials-science-101"
+  title: "Materials Sciences 101 - Introduction to Materials Science & Engineering"
+  short: "Materials Sci 101 (Sparks)"
+  provider: "YouTube (Taylor Sparks, University of Utah)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLL0SWcFqypCm4xCn64xO7RS62PPzy-oP8"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "184 short lectures from Utah's MSE 2010: bonding, crystallography, defects, diffusion, mechanical properties, phase diagrams, ceramics, polymers and electronic materials."
+  quality: 4
+  tags: [materials-intro]
+
+# ---- Earth, ocean and climate science (6)
+- id: "mit-12-001-introduction-to-geology"
+  title: "Introduction to Geology (MIT 12.001, Fall 2013)"
+  short: "MIT 12.001"
+  provider: "MIT OpenCourseWare (Oliver Jagoutz and Taylor Perron)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 100
+  summary: "MIT's first geology course: minerals and rocks, plate tectonics, the rock cycle, structural geology and surface processes, with lecture notes and problem sets."
+  quality: 4
+  tags: [geology]
+
+- id: "mit-12-510-introduction-to-seismology"
+  title: "Introduction to Seismology (MIT 12.510, Spring 2010)"
+  short: "MIT 12.510"
+  provider: "MIT OpenCourseWare (Robert van der Hilst)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/12-510-introduction-to-seismology-spring-2010/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "Graduate seismology: elastic wave theory, body and surface waves, ray theory, earthquake sources and imaging Earth's interior, with lecture notes and problem sets."
+  quality: 4
+  tags: [seismology, geophysics]
+
+- id: "mit-12-003-atmosphere-ocean-climate-dynamics"
+  title: "Atmosphere, Ocean and Climate Dynamics (MIT 12.003, Fall 2008)"
+  short: "MIT 12.003"
+  provider: "MIT OpenCourseWare (John Marshall)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 120
+  summary: "Marshall and Plumb's course on the general circulation of atmosphere and ocean: radiation balance, convection, rotating fluids, winds, currents and climate, with problem sets and exams."
+  quality: 4
+  tags: [climate, geophysical-fluids]
+
+- id: "mit-12-340-global-warming-science"
+  title: "Global Warming Science (MIT 12.340, Spring 2012)"
+  short: "MIT 12.340"
+  provider: "MIT OpenCourseWare (Kerry Emanuel, Daniel Cziczo and David McGee)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/12-340-global-warming-science-spring-2012/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 80
+  summary: "The physics of climate change: radiative balance and the greenhouse effect, the carbon cycle, climate feedbacks, past climates and models, with notes, problem sets and projects."
+  quality: 4
+  tags: [climate]
+
+- id: "uchicago-global-warming-1"
+  title: "Global Warming I: The Science and Modeling of Climate Change"
+  short: "Global Warming I (Archer)"
+  provider: "Coursera (University of Chicago, David Archer)"
+  type: "course"
+  url: "https://www.coursera.org/learn/global-warming"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 30
+  summary: "David Archer's course on radiation balance, the greenhouse effect, feedbacks and the carbon cycle, using simple online climate models."
+  quality: 4
+  tags: [climate]
+
+- id: "yale-atmosphere-ocean-environmental-change"
+  title: "Atmosphere, Ocean and Environmental Change with Ron Smith"
+  short: "Yale Atmosphere & Ocean"
+  provider: "YouTube (Yale Courses)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL902AF247F4163F61"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "Ron Smith's 36 recorded Yale lectures on the atmosphere and ocean: radiation, humidity and clouds, winds, ocean circulation, El Nino and climate change."
+  quality: 4
+  tags: [climate, oceanography]
+
