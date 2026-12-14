@@ -24,6 +24,6 @@ webcam ─▶ undistort ─▶ detect marker ─▶ PnP pose ─▶ smoother
 
 **Pitfalls.** OpenCV's camera looks down +z with y down while OpenGL looks down −z with y up, so the model appears mirrored or behind the camera. Building the projection from the focal length but ignoring the principal point. Calibration images that are all frontal, which leaves focal length and distortion poorly constrained. The planar-pose ambiguity that flips the model at near-frontal views. Motion blur from auto-exposure in a dim room.
 
-**References.** learnopengl, gamemath-3d-primer, scratchapixel, mit-18-06, stanford-cs231n, build-your-own-x.
+**References.** learnopengl, gamemath-3d-primer, mit-18-06, stanford-cs231n, build-your-own-x.
 
 **Write-up.** A GIF of the model riding the marker while the camera moves, the calibration report, the jitter and reprojection table, a diagram of the coordinate frames, and what you would add next (markerless tracking or SLAM).

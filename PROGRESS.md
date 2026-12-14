@@ -1471,3 +1471,9 @@ meet the other sets'. All are electives with no dates, in the doc's order; the f
 (2, 7, 10, 11, 12, 13). References use Library ids where the Library has the resource; the rest keep the doc's links.
 Registered in `PORTFOLIO_SETS` as `llm` (#/portfolio/llm); tests in `tests/unit/portfolio.test.ts` and
 `tests/e2e/portfolio-llm.spec.ts`.
+
+## Scratchapixel removed
+
+scratchapixel.com's homepage carried a hidden link to a dark-web market (2026-12-14), so its two Library rows
+(`scratchapixel`, `tutorial-scratchapixel-rasterization`) are gone. The 14 project designs and 3 tech docs that cited
+it now point to tinyrenderer, the PBR book or CMU 15-462 for the same topic. No other dark-web links are in `data/`.
