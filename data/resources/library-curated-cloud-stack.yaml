@@ -1,0 +1,749 @@
+# The Atlas Library's curated cloud and modern-tech-stack shelf: Docker and containers, Kubernetes (concepts and the
+# CKA-level operating tasks), AWS (core service guides, Well-Architected material, resilience whitepapers, courses,
+# certifications and re:Invent talks), infrastructure as code, CI/CD, observability, HTTP and API fundamentals (MDN),
+# distributed systems and decentralized systems. It fills the gaps around what the Library already holds (Docker and
+# Kubernetes getting-started, Well-Architected Framework and Reliability pillar, DDIA, MIT 6.5840, Kleppmann's
+# lectures, the classic papers in data/papers.yaml, the Bitcoin whitepaper and the Princeton book). Added by the
+# library curator on 2026-12-14; every link opened with curl that day and its title and provider matched (YouTube
+# playlists on their title and owning channel). None is on the plan.
+
+# ---- Docker and containers (5)
+
+- id: "docker-dockerfile-reference"
+  title: "Dockerfile reference"
+  provider: "Docker"
+  type: "tutorial"
+  url: "https://docs.docker.com/reference/dockerfile/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "Every Dockerfile instruction (FROM, RUN, COPY, CMD, ENTRYPOINT, ARG, ENV) with its exact semantics, shell and exec forms, and build-cache behaviour."
+  reference: true
+  quality: 4
+  tags: [docker, images]
+  after: [docker-get-started]
+
+- id: "docker-build-best-practices"
+  title: "Building best practices"
+  short: "Docker build best practices"
+  provider: "Docker"
+  type: "article"
+  url: "https://docs.docker.com/build/building/best-practices/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Docker's own guidance on small, reproducible images: base-image choice, multi-stage builds, layer caching order, pinning, .dockerignore and non-root users."
+  quality: 4
+  tags: [docker, images]
+  after: [docker-dockerfile-reference]
+
+- id: "docker-compose-docs"
+  title: "Docker Compose"
+  provider: "Docker"
+  type: "tutorial"
+  url: "https://docs.docker.com/compose/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "Official Compose documentation: defining multi-container applications in compose.yaml, services, networks, volumes, profiles and the file reference."
+  quality: 4
+  tags: [docker, compose]
+  after: [docker-get-started]
+
+- id: "docker-networking-overview"
+  title: "Networking overview"
+  short: "Docker networking"
+  provider: "Docker"
+  type: "tutorial"
+  url: "https://docs.docker.com/engine/network/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [devops, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "How container networking works in Docker Engine: bridge, host, overlay and none drivers, published ports, DNS between containers and packet filtering."
+  quality: 4
+  tags: [docker, networking]
+
+- id: "docker-engine-security"
+  title: "Docker Engine security"
+  provider: "Docker"
+  type: "article"
+  url: "https://docs.docker.com/engine/security/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [devops, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The container isolation model from the inside: kernel namespaces, control groups, the daemon's attack surface, Linux capabilities and seccomp/AppArmor profiles."
+  quality: 4
+  tags: [docker, security, namespaces]
+
+# ---- Kubernetes (11)
+
+- id: "k8s-cluster-architecture"
+  title: "Cluster Architecture"
+  short: "K8s cluster architecture"
+  provider: "Kubernetes (CNCF)"
+  type: "article"
+  url: "https://kubernetes.io/docs/concepts/architecture/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [devops, systems]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "The control plane (API server, etcd, scheduler, controller manager) and node components (kubelet, kube-proxy, container runtime) and how they talk to each other."
+  quality: 4
+  tags: [kubernetes, architecture]
+  after: [kubernetes-tutorials]
+
+- id: "k8s-controllers"
+  title: "Controllers"
+  short: "K8s controllers"
+  provider: "Kubernetes (CNCF)"
+  type: "article"
+  url: "https://kubernetes.io/docs/concepts/architecture/controller/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [devops, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The control-loop idea at the heart of Kubernetes: desired versus current state, controllers acting through the API server, and direct control of external systems."
+  quality: 4
+  tags: [kubernetes, control-loops]
+  after: [k8s-cluster-architecture]
+
+- id: "k8s-services-networking"
+  title: "Services, Load Balancing, and Networking"
+  short: "K8s networking concepts"
+  provider: "Kubernetes (CNCF)"
+  type: "article"
+  url: "https://kubernetes.io/docs/concepts/services-networking/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [devops, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "The Kubernetes network model and its pieces: Services, EndpointSlices, DNS, Ingress, the Gateway API, network policies and dual-stack addressing."
+  quality: 4
+  tags: [kubernetes, networking]
+  after: [k8s-cluster-architecture]
+
+- id: "k8s-api-concepts"
+  title: "Kubernetes API Concepts"
+  provider: "Kubernetes (CNCF)"
+  type: "article"
+  url: "https://kubernetes.io/docs/reference/using-api/api-concepts/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [devops, architecture]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "How the resource-based Kubernetes REST API works: resource versions, watches and bookmarks, list pagination, server-side apply, dry-run and optimistic concurrency."
+  quality: 4
+  tags: [kubernetes, api-design]
+  after: [k8s-controllers]
+
+- id: "k8s-rbac"
+  title: "Using RBAC Authorization"
+  short: "Kubernetes RBAC"
+  provider: "Kubernetes (CNCF)"
+  type: "tutorial"
+  url: "https://kubernetes.io/docs/reference/access-authn-authz/rbac/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Roles, ClusterRoles and their bindings, aggregated roles, default roles and privilege-escalation rules: the access-control model tested in the CKA and CKAD."
+  quality: 4
+  tags: [kubernetes, security, cka]
+
+- id: "k8s-kubeadm-create-cluster"
+  title: "Creating a cluster with kubeadm"
+  short: "kubeadm cluster setup"
+  provider: "Kubernetes (CNCF)"
+  type: "tutorial"
+  url: "https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Bootstrapping a real cluster with kubeadm init and join, installing a Pod network add-on and tearing it down: the hands-on core of CKA preparation."
+  quality: 4
+  tags: [kubernetes, cka, cluster-operations]
+
+- id: "k8s-etcd-operations"
+  title: "Operating etcd clusters for Kubernetes"
+  short: "Operating etcd for K8s"
+  provider: "Kubernetes (CNCF)"
+  type: "tutorial"
+  url: "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [devops, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Running the cluster's backing store: etcd sizing, securing peers and clients, snapshot backup and restore, scaling and upgrades."
+  quality: 4
+  tags: [kubernetes, etcd, cka]
+  after: [k8s-kubeadm-create-cluster]
+
+- id: "k8s-troubleshooting-clusters"
+  title: "Troubleshooting Clusters"
+  provider: "Kubernetes (CNCF)"
+  type: "tutorial"
+  url: "https://kubernetes.io/docs/tasks/debug/debug-cluster/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [devops]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Diagnosing node and control-plane failures: reading component logs, common failure modes and their root causes, auditing, and debugging nodes with kubectl and crictl."
+  quality: 4
+  tags: [kubernetes, debugging, cka]
+
+- id: "k8s-troubleshooting-applications"
+  title: "Troubleshooting Applications"
+  provider: "Kubernetes (CNCF)"
+  type: "tutorial"
+  url: "https://kubernetes.io/docs/tasks/debug/debug-application/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Debugging Pods, Services, StatefulSets and init containers, ephemeral debug containers and termination messages, step by step."
+  quality: 4
+  tags: [kubernetes, debugging, ckad]
+
+- id: "k8s-configure-pods-containers"
+  title: "Configure Pods and Containers"
+  provider: "Kubernetes (CNCF)"
+  type: "practice"
+  url: "https://kubernetes.io/docs/tasks/configure-pod-container/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "Short hands-on tasks covering resource limits, probes, volumes, ConfigMaps, Secrets, security contexts and service accounts: the CKAD syllabus as exercises."
+  quality: 4
+  tags: [kubernetes, ckad]
+  after: [kubernetes-tutorials]
+
+- id: "video-kubecon-na-2026"
+  title: "KubeCon + CloudNativeCon North America 2026"
+  short: "KubeCon NA 2026 talks"
+  provider: "CNCF (Cloud Native Computing Foundation)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLTr_Dw92PnXU"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [devops]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "All 387 talks from KubeCon North America 2026, from fleet operations and autoscaling to inference on Kubernetes; a reference to browse by topic."
+  reference: true
+  quality: 4
+  tags: [kubernetes, cloud-native]
+
+# ---- AWS and cloud architecture (11)
+
+- id: "aws-architecture-center"
+  title: "AWS Architecture Center"
+  provider: "Amazon Web Services"
+  type: "article"
+  url: "https://aws.amazon.com/architecture/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Reference architectures, architecture diagrams, Well-Architected lenses and solution guidance from AWS, indexed by technology and industry."
+  reference: true
+  quality: 4
+  tags: [aws, reference-architectures]
+
+- id: "aws-wa-security-pillar"
+  title: "Security - AWS Well-Architected Framework"
+  short: "AWS WA Security pillar"
+  provider: "Amazon Web Services"
+  type: "article"
+  url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [architecture, devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "The Security pillar's design principles and best practices: identity and access management, detection, infrastructure and data protection, incident response."
+  quality: 4
+  tags: [aws, well-architected, security]
+  after: [aws-well-architected-framework]
+
+- id: "aws-vpc-how-it-works"
+  title: "How Amazon VPC works"
+  provider: "Amazon Web Services"
+  type: "article"
+  url: "https://docs.aws.amazon.com/vpc/latest/userguide/how-it-works.html"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [architecture, systems]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Cloud networking from the ground up: VPCs, subnets, IP addressing, route tables, internet and NAT gateways, and how traffic leaves and enters a VPC."
+  quality: 4
+  tags: [aws, networking]
+
+- id: "aws-iam-user-guide"
+  title: "What is IAM? (AWS Identity and Access Management User Guide)"
+  short: "AWS IAM User Guide"
+  provider: "Amazon Web Services"
+  type: "tutorial"
+  url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [architecture, devops]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "Users, roles, policies and how AWS evaluates a request: the identity model every other AWS service relies on."
+  quality: 4
+  tags: [aws, iam, security]
+  alternatives: [aws-iam-best-practices]
+
+- id: "aws-s3-user-guide"
+  title: "What is Amazon S3? (Amazon S3 User Guide)"
+  short: "Amazon S3 User Guide"
+  provider: "Amazon Web Services"
+  type: "tutorial"
+  url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [architecture, systems]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "Object storage explained by its maker: buckets, keys, storage classes, the strong read-after-write consistency model, versioning, access control and lifecycle."
+  quality: 4
+  tags: [aws, storage]
+
+- id: "aws-lambda-developer-guide"
+  title: "What is AWS Lambda? (AWS Lambda Developer Guide)"
+  short: "AWS Lambda Developer Guide"
+  provider: "Amazon Web Services"
+  type: "tutorial"
+  url: "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [architecture, devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Serverless functions in depth: the execution environment and its lifecycle, event sources, concurrency and scaling, permissions and deployment packaging."
+  quality: 4
+  tags: [aws, serverless]
+
+- id: "aws-dynamodb-developer-guide"
+  title: "What is Amazon DynamoDB? (Amazon DynamoDB Developer Guide)"
+  short: "DynamoDB Developer Guide"
+  provider: "Amazon Web Services"
+  type: "tutorial"
+  url: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [architecture, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "Partition and sort keys, secondary indexes, capacity modes, transactions, streams and single-table data modeling for a managed key-value store."
+  quality: 4
+  tags: [aws, databases, nosql]
+  after: [paper-dynamodb-2022]
+
+- id: "aws-eks-best-practices"
+  title: "Amazon EKS Best Practices Guide"
+  short: "EKS Best Practices"
+  provider: "Amazon Web Services"
+  type: "article"
+  url: "https://docs.aws.amazon.com/eks/latest/best-practices/introduction.html"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [devops]
+  level: "advanced"
+  cost: "free"
+  estHours: 15
+  summary: "Field guidance for production Kubernetes on AWS: security, reliability, cluster autoscaling with Karpenter and Auto Mode, networking, scalability and cost."
+  quality: 4
+  tags: [aws, kubernetes]
+  after: [docs-kubernetes-concepts]
+
+- id: "aws-availability-and-beyond"
+  title: "Availability and Beyond: Understanding and Improving the Resilience of Distributed Systems on AWS"
+  short: "Availability and Beyond"
+  provider: "Amazon Web Services"
+  type: "article"
+  url: "https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/availability-and-beyond-improving-resilience.html"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [architecture, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "A rigorous treatment of availability: how to model it from dependencies and redundancy, how to measure it, and the design choices that raise it."
+  quality: 4
+  tags: [aws, resilience, availability]
+  after: [aws-wa-reliability-pillar]
+
+- id: "aws-fault-isolation-boundaries"
+  title: "AWS Fault Isolation Boundaries"
+  provider: "Amazon Web Services"
+  type: "article"
+  url: "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/abstract-and-introduction.html"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [architecture, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "How Availability Zones, Regions, control planes and data planes contain failures, and how to build workloads that stay up without depending on control planes."
+  quality: 4
+  tags: [aws, resilience, static-stability]
+  after: [aws-availability-and-beyond]
+
+- id: "coursera-aws-cloud-technical-essentials"
+  title: "AWS Cloud Technical Essentials"
+  short: "AWS Cloud Tech Essentials"
+  provider: "Amazon Web Services (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/aws-cloud-technical-essentials"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [architecture, devops]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 16
+  summary: "AWS's own four-week beginner course: IAM, compute, networking, storage, databases, monitoring and scaling, built around one employee-directory application."
+  note: "Free to audit; certificate paid"
+  quality: 4
+  tags: [aws, cloud-fundamentals]
+  alternatives: [aws-skill-builder]
+
+# ---- Infrastructure as code and CI/CD (2)
+
+- id: "aws-cdk-developer-guide"
+  title: "What is the AWS CDK? (AWS CDK v2 Developer Guide)"
+  short: "AWS CDK Developer Guide"
+  provider: "Amazon Web Services"
+  type: "tutorial"
+  url: "https://docs.aws.amazon.com/cdk/v2/guide/home.html"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "Infrastructure as code in TypeScript, Python, Java, C# or Go: constructs, stacks, apps, synthesis to CloudFormation, and the cdk deploy workflow."
+  quality: 4
+  tags: [iac, aws]
+
+- id: "aws-devops-guidance"
+  title: "DevOps Guidance (AWS Well-Architected)"
+  short: "AWS WA DevOps Guidance"
+  provider: "Amazon Web Services"
+  type: "article"
+  url: "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/devops-guidance.html"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "AWS's DevOps Sagas: organizational adoption, development lifecycle, quality assurance, automated governance and observability, each with indicators and anti-patterns."
+  quality: 4
+  tags: [ci-cd, devops]
+
+# ---- Observability (1)
+
+- id: "video-observability-day-2026"
+  title: "Observability Day 2026"
+  provider: "CNCF (Cloud Native Computing Foundation)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLDqJ1x56vKNI"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "28 talks from CNCF's observability day: OpenTelemetry and Prometheus metrics, the Collector, eBPF instrumentation, profiling and building an SLO platform."
+  quality: 4
+  tags: [observability, opentelemetry, prometheus]
+  after: [opentelemetry-docs]
+
+# ---- HTTP and APIs (5)
+
+- id: "mdn-http-docs"
+  title: "HTTP: Hypertext Transfer Protocol (MDN)"
+  short: "MDN HTTP docs"
+  provider: "MDN Web Docs (Mozilla)"
+  type: "tutorial"
+  url: "https://developer.mozilla.org/en-US/docs/Web/HTTP"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [architecture, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "The standard developer reference for HTTP: guides to the protocol plus reference pages for every header, method and status code."
+  reference: true
+  quality: 5
+  priority: 1
+  tags: [http, apis]
+
+- id: "mdn-http-overview"
+  title: "Overview of HTTP"
+  provider: "MDN Web Docs (Mozilla)"
+  type: "article"
+  url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [architecture, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "HTTP from first principles: clients, servers and proxies, statelessness with cookies, connections, and the anatomy of requests and responses."
+  quality: 4
+  tags: [http]
+
+- id: "mdn-http-request-methods"
+  title: "HTTP request methods"
+  provider: "MDN Web Docs (Mozilla)"
+  type: "article"
+  url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [architecture, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "GET, POST, PUT, PATCH, DELETE and the rest, with which are safe, idempotent and cacheable: the vocabulary of REST API design."
+  quality: 4
+  tags: [http, rest]
+
+- id: "mdn-http-caching"
+  title: "HTTP caching"
+  provider: "MDN Web Docs (Mozilla)"
+  type: "article"
+  url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [architecture, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Private and shared caches, Cache-Control directives, freshness and heuristic caching, validation with ETag, Vary, and cache-busting patterns."
+  quality: 4
+  tags: [http, caching]
+
+- id: "mdn-cors"
+  title: "Cross-Origin Resource Sharing (CORS)"
+  provider: "MDN Web Docs (Mozilla)"
+  type: "article"
+  url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [architecture, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Why browsers block cross-origin requests and how servers opt in: simple versus preflighted requests, credentials and every Access-Control header."
+  quality: 4
+  tags: [http, security]
+
+# ---- Distributed systems (5)
+
+- id: "paper-part-time-parliament"
+  title: "The Part-Time Parliament"
+  provider: "Leslie Lamport (Microsoft Research)"
+  type: "paper"
+  url: "https://www.microsoft.com/en-us/research/publication/part-time-parliament/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "The original Paxos paper, told as the legislature of a Greek island; read it after Paxos Made Simple for the full multi-decree protocol."
+  quality: 4
+  tags: [distributed-systems, consensus, paxos]
+  after: [paper-paxos-made-simple]
+
+- id: "coursera-uiuc-cloud-computing-concepts-1"
+  title: "Cloud Computing Concepts, Part 1"
+  short: "Cloud Computing Concepts 1"
+  provider: "University of Illinois Urbana-Champaign (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/cloud-computing"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [systems]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 35
+  summary: "Indranil Gupta's course on the distributed algorithms under the cloud: MapReduce, gossip, membership, P2P systems, key-value stores, time and snapshots, multicast."
+  note: "Free to audit; certificate paid"
+  quality: 4
+  tags: [distributed-systems, cloud, p2p]
+
+- id: "coursera-uiuc-cloud-computing-concepts-2"
+  title: "Cloud Computing Concepts: Part 2"
+  short: "Cloud Computing Concepts 2"
+  provider: "University of Illinois Urbana-Champaign (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/cloud-computing-2"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [systems]
+  level: "advanced"
+  cost: "audit-free"
+  estHours: 35
+  summary: "The continuation: leader election, mutual exclusion, distributed file systems, transactions, replication control and stream processing."
+  note: "Free to audit; certificate paid"
+  quality: 4
+  tags: [distributed-systems, replication]
+  after: [coursera-uiuc-cloud-computing-concepts-1]
+
+- id: "video-ucsc-cse138-distributed-systems-2021"
+  title: "CSE138 (Distributed Systems) lectures, Spring 2021"
+  short: "UCSC CSE138 lectures"
+  provider: "Lindsey Kuper (UC Santa Cruz)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLNPUF5QyWU8PydLG2cIJrCvnn5I_exhYx"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "19 undergraduate lectures: clocks and causality, causal broadcast, Chandy-Lamport snapshots, Paxos, replication, eventual consistency, Dynamo, sharding, MapReduce."
+  quality: 4
+  tags: [distributed-systems, consensus]
+  alternatives: [kleppmann-distributed-systems]
+
+- id: "mit-6-033-computer-system-engineering"
+  title: "Computer System Engineering (MIT 6.033, Spring 2018)"
+  short: "MIT 6.033"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [systems, architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 90
+  summary: "MIT's systems design course: modularity, naming, client/server, networking, fault tolerance, atomicity and security, with lecture notes, recitation papers and assignments."
+  quality: 5
+  priority: 1
+  tags: [systems-design, fault-tolerance]
+  after: [mit-6-5840]
+
+# ---- Decentralized systems (2)
+
+- id: "coursera-princeton-bitcoin-cryptocurrency"
+  title: "Bitcoin and Cryptocurrency Technologies (Princeton, Coursera)"
+  short: "Princeton Bitcoin course"
+  provider: "Princeton University (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/cryptocurrency"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [systems]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 25
+  summary: "Arvind Narayanan's 11-module course: cryptographic hash chains, decentralization and Nakamoto consensus, mining, Bitcoin script, anonymity and altcoins."
+  note: "Free to audit; certificate paid"
+  quality: 5
+  priority: 1
+  tags: [blockchain, bitcoin, consensus]
+  alternatives: [book-princeton-bitcoin-crypto-tech]
+
+- id: "mit-15-s12-blockchain-and-money"
+  title: "Blockchain and Money (MIT 15.S12, Fall 2018)"
+  short: "MIT Blockchain and Money"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/15-s12-blockchain-and-money-fall-2018/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [systems]
+  level: "intro"
+  cost: "free"
+  estHours: 35
+  summary: "Gary Gensler's Sloan course: Bitcoin, distributed ledgers and smart contracts, then blockchain's uses in finance, with video lectures, slides, readings and study questions."
+  quality: 4
+  tags: [blockchain, smart-contracts, fintech]
+  after: [paper-bitcoin-whitepaper]
+
+# ---- University lecture playlists (2)
+
+- id: "video-umass-cs677-distributed-systems-2024"
+  title: "UMass CS677: Distributed Systems - Spring 2024"
+  short: "UMass CS677 lectures"
+  provider: "UMass Amherst (UMass OS channel)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLacuG5pysFbBpWHfKUU9Dfdk8RmQ7B9EH"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [systems, devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 32
+  summary: "25 graduate lectures joining distributed systems to the cloud: RPC, cluster scheduling, virtualization, clocks, consistency, replication, BFT, Paxos and Raft, GFS and HDFS."
+  quality: 4
+  tags: [distributed-systems, cloud, virtualization]
+
+- id: "video-mit-15-s12-blockchain-and-money"
+  title: "MIT 15.S12 Blockchain and Money, Fall 2018"
+  short: "MIT 15.S12 lectures"
+  provider: "MIT OpenCourseWare"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUl4u3cNGP63UUkfL0onkxF6MYgVa04Fn"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [systems]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "The 23 recorded lectures of Gary Gensler's Blockchain and Money course on MIT OpenCourseWare's channel."
+  quality: 4
+  tags: [blockchain, fintech]
+  after: [mit-15-s12-blockchain-and-money]

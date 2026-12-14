@@ -1461,6 +1461,16 @@ Verified on this machine (Linux, Chromium 140):
 - `scripts/library-new.ts` compares links with their query (YouTube's `?list=` is the resource), dropping only a
   fragment and `utm_` tags.
 
+## The STEM-wide Library expansion: 292 curated rows
+
+Eight library curators, one per area, each searching the web and official YouTube channels, every link opened and
+matched on 2026-12-14, duplicates checked against the resource files and the reading queue. They found 501; the 209
+they graded three stars were left out, so the Library keeps 95% of graded rows at four stars and up:
+`library-curated-physics.yaml` (58), `-math.yaml` (46), `-cs-foundations.yaml` (42), `-ee-earth-space.yaml` (31),
+`-cloud-stack.yaml` (44), `-graphics-sim-games.yaml` (23), `-ai-gaps.yaml` (16) and `-anatomy-life.yaml` (32).
+Resources: 8,091 to 8,383. `scripts/library-new.ts` also checks `data/papers.yaml` now, and the library curator adds
+only four- and five-star rows. A 40-link random sample re-opened after the runs: 40 ok.
+Screenshot baselines were redrawn on CI for the new Library counts (8,383 resources).
 
 ## The LLM path: a fourth portfolio set
 

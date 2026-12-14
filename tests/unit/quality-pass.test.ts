@@ -57,7 +57,9 @@ describe('the rows the pass dropped', () => {
     // 7,751 after the coverage pass, 7,820 after the Science pass (library v31: 36 rows, and MIT 5.111SC aliased to the
     // row the Library had), 8,024 with the library curator's biology, chemistry and mechanical files (204 rows, every
     // link opened when added).
-    expect(raw.resources.length).toBeLessThan(8_100);
+    // 8,383 after the STEM-wide curators (292 rows: physics, math, CS foundations, EE and earth and space, cloud, graphics
+    // and games, AI gaps, anatomy and life sciences).
+    expect(raw.resources.length).toBeLessThan(8_800);
     expect(raw.resources.length).toBeGreaterThan(7_600);
     // 30 Days of Python was graded 1 or 2, but it is on the plan (phase y1-p0, lane B) with its units and its certificate.
     expect(ids.has('30-days-of-python')).toBe(true);

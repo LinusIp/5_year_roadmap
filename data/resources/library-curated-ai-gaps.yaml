@@ -1,0 +1,275 @@
+# AI engineering gap-fill (2026-12-14), added by the library curator. The Library (and data/papers.yaml, which already
+# holds the canonical transformer, diffusion, serving and agent papers) was searched by title, link and id first; these
+# are the true gaps left: Lilian Weng posts, Karpathy's YouTube channel, Formal Algorithms for Transformers, the Principles
+# of Diffusion Models book, a few diffusion, serving and agent papers, three Hugging Face courses and recent Anthropic
+# posts on agent harnesses, containment, memory and evaluation. Every link was opened with curl on 2026-12-14 and matched
+# on its title and authors. None is on the plan.
+
+# ---- Transformers and LLMs: posts, papers and lectures (5)
+
+- id: "paper-formal-algorithms-transformers"
+  title: "Formal Algorithms for Transformers"
+  short: "Formal Algorithms"
+  provider: "Mary Phuong and Marcus Hutter (DeepMind)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2207.09238"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Sixteen pages of precise pseudocode (15 algorithms) for tokenisation, attention, encoder, decoder and the training and sampling loops of GPT- and BERT-style models."
+  quality: 4
+  research: "genai"
+  tags: [transformers]
+  after: [paper-attention]
+
+- id: "article-weng-prompt-engineering"
+  title: "Prompt Engineering"
+  provider: "Lilian Weng (Lil'Log)"
+  type: "article"
+  url: "https://lilianweng.github.io/posts/2023-03-15-prompt-engineering/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "A referenced survey of prompting methods: zero- and few-shot, instruction prompting, chain-of-thought variants, self-consistency, retrieval and tool-augmented prompting."
+  quality: 4
+
+- id: "article-weng-adversarial-attacks-llms"
+  title: "Adversarial Attacks on LLMs"
+  provider: "Lilian Weng (Lil'Log)"
+  type: "article"
+  url: "https://lilianweng.github.io/posts/2023-10-25-adv-attack-llm/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Survey of attacks on aligned language models, from token-level and gradient-based attacks to jailbreak prompting and red-teaming, with defences."
+  quality: 4
+  tags: [security]
+
+- id: "video-karpathy-youtube-channel"
+  title: "Andrej Karpathy (YouTube channel)"
+  short: "Karpathy on YouTube"
+  provider: "Andrej Karpathy"
+  type: "lectures"
+  url: "https://www.youtube.com/@AndrejKarpathy"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "Karpathy's own channel: the build-from-scratch series (micrograd to GPT-2), the general-audience LLM talks and new lectures as he posts them."
+  blog: true
+  quality: 5
+  priority: 1
+  alternatives: [karpathy-zero-to-hero]
+
+- id: "article-weng-train-large-models"
+  title: "How to Train Really Large Models on Many GPUs?"
+  short: "Weng: train large models"
+  provider: "Lilian Weng (Lil'Log)"
+  type: "article"
+  url: "https://lilianweng.github.io/posts/2021-09-25-train-large/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Data, pipeline and tensor parallelism, mixture-of-experts, ZeRO and activation recomputation explained with the papers behind each."
+  quality: 4
+  tags: [distributed-training]
+
+# ---- Diffusion and flow models (4)
+
+- id: "book-principles-of-diffusion-models"
+  title: "The Principles of Diffusion Models"
+  short: "Principles of Diffusion"
+  provider: "Chieh-Hsin Lai, Yang Song, Dongjun Kim, Yuki Mitsufuji, Stefano Ermon"
+  type: "book"
+  url: "https://arxiv.org/abs/2510.21890"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 50
+  summary: "A free book that derives the variational, score-based and flow-based views of diffusion from shared ideas, then covers guidance, fast solvers and distillation."
+  quality: 4
+  research: "diffusion"
+  tags: [diffusion, flow-matching]
+  after: [ddpm]
+
+- id: "article-weng-diffusion-video"
+  title: "Diffusion Models for Video Generation"
+  provider: "Lilian Weng (Lil'Log)"
+  type: "article"
+  url: "https://lilianweng.github.io/posts/2024-04-12-diffusion-video/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Follows on from her image-diffusion post to video: architectures trained from scratch, adapting image models, and the temporal-consistency techniques behind them."
+  quality: 4
+  research: "diffusion"
+  tags: [diffusion, video]
+
+- id: "article-weng-flow-models"
+  title: "Flow-based Deep Generative Models"
+  provider: "Lilian Weng (Lil'Log)"
+  type: "article"
+  url: "https://lilianweng.github.io/posts/2018-10-13-flow-models/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Normalising flows from the change-of-variables formula through RealNVP, Glow and autoregressive flows; the background for continuous flows and flow matching."
+  quality: 4
+  research: "diffusion"
+  tags: [flow-matching]
+
+- id: "paper-sdxl"
+  title: "SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis"
+  short: "SDXL paper"
+  provider: "Podell et al. (Stability AI)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2307.01952"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Scaling latent diffusion: a three-times-larger U-Net, a second text encoder, new conditioning schemes, multi-aspect-ratio training and a refinement model."
+  quality: 4
+  research: "diffusion"
+  tags: [diffusion]
+
+# ---- LLM serving and inference (1)
+
+- id: "article-anthropic-postmortem-three-issues"
+  title: "A postmortem of three recent issues"
+  short: "Anthropic serving postmortem"
+  provider: "Anthropic"
+  type: "article"
+  url: "https://www.anthropic.com/research/a-postmortem-of-three-recent-issues"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "How a routing error, TPU output corruption and an approximate top-k compiler bug degraded Claude's responses across serving platforms, and why they were hard to find."
+  quality: 4
+  tags: [inference]
+
+# ---- Agents: tool use, harnesses and evaluation (6)
+
+- id: "course-hf-context-course"
+  title: "The Context Course"
+  short: "HF Context Course"
+  provider: "Hugging Face"
+  type: "course"
+  url: "https://huggingface.co/learn/context-course"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 25
+  summary: "Context engineering for code agents in six units: agent skills, MCP servers, plugins, sub-agents, hooks, and a bonus unit building a minimal agent loop."
+  quality: 4
+  tags: [agents]
+
+- id: "course-hf-training-agents"
+  title: "Training Agents course"
+  short: "HF Training Agents"
+  provider: "Hugging Face"
+  type: "course"
+  url: "https://huggingface.co/learn/training-agents-course"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "Post-training models to act as agents: SFT on agent traces, distillation, GRPO, multi-turn RL environments, sandboxed rollouts, ending in a Qwen fine-tuning project."
+  quality: 4
+  tags: [agents, post-training]
+
+- id: "article-anthropic-advanced-tool-use"
+  title: "Introducing advanced tool use for Claude"
+  short: "Advanced tool use"
+  provider: "Anthropic"
+  type: "article"
+  url: "https://www.anthropic.com/research/advanced-tool-use"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Tool search for large tool libraries, programmatic tool calling from code and tool-use examples, with the context-cost reasoning behind each."
+  quality: 4
+  tags: [agents]
+
+- id: "article-anthropic-components-of-agent-memory"
+  title: "The components of agent memory"
+  short: "Components of agent memory"
+  provider: "Anthropic"
+  type: "article"
+  url: "https://www.anthropic.com/research/components-of-agent-memory"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "How an agent decides what to remember before it knows the next task, and an offline 'dreaming' pass that reorganises memory and corrects mistakes."
+  quality: 4
+  tags: [agents]
+
+- id: "article-anthropic-how-we-contain-claude"
+  title: "How we contain Claude across products"
+  short: "Containing agents"
+  provider: "Anthropic"
+  type: "article"
+  url: "https://www.anthropic.com/research/how-we-contain-claude"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Containment for agents in claude.ai, Claude Code and Cowork: sandboxes, network and file boundaries, and limiting an agent's blast radius as it grows more capable."
+  quality: 4
+  tags: [agents, security]
+
+- id: "article-anthropic-infrastructure-noise-evals"
+  title: "Infrastructure noise in agentic coding evals"
+  short: "Infra noise in agent evals"
+  provider: "Anthropic"
+  type: "article"
+  url: "https://www.anthropic.com/research/infrastructure-noise"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Measures how much container resources and other infrastructure settings alone move agentic coding benchmark scores, and what that means for comparing models."
+  quality: 4
+  tags: [agents, evals]
+

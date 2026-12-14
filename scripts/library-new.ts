@@ -1,6 +1,6 @@
 /**
  * Checks a batch of new Library rows (a YAML file in data/resources/) before it is kept: no id and no link the
- * Library already has (links compared without scheme, "www.", trailing slash, fragment or utm_ tags), no title twice, and a count
+ * Library already has (its resource files and the reading queue, data/papers.yaml) (links compared without scheme, "www.", trailing slash, fragment or utm_ tags), no title twice, and a count
  * per track, type and level so the curator sees the batch's shape. The full schema check is `npm run validate:data`.
  *
  *   node scripts/library-new.ts data/resources/library-curated-biology.yaml
@@ -51,9 +51,11 @@ const read = (path: string): Row[] => (parse(readFileSync(path, 'utf8')) as Row[
 const ids = new Map<string, string>();
 const urls = new Map<string, string>();
 const titles = new Map<string, string>();
-for (const name of readdirSync(dir).filter((n) => n.endsWith('.yaml'))) {
-  const path = join(dir, name);
+// The resource files and the reading queue's papers (data/papers.yaml): a paper the queue holds is in the Library too.
+const sources = [...readdirSync(dir).filter((n) => n.endsWith('.yaml')).map((n) => join(dir, n)), resolve('data/papers.yaml')];
+for (const path of sources) {
   if (path === target) continue;
+  const name = basename(path);
   for (const r of read(path)) {
     if (r.id) ids.set(r.id, name);
     if (r.url) urls.set(norm(r.url), name + ' (' + r.id + ')');

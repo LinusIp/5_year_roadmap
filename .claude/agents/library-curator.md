@@ -98,7 +98,7 @@ comments. Each row, in this field order:
   cost: "free"                          # free | audit-free | paid (paid needs note: "Paid")
   estHours: 120                         # an honest total to work through it; 0 for a reference work
   summary: "One specific sentence: what it covers and what makes it worth the time."
-  quality: 5                            # 5 canon, 4 strong, 3 useful; below 3 is not added
+  quality: 5                            # 5 canon, 4 strong. Add only 4 and 5: the Library keeps 95% of graded rows at four stars and up
   tags: [cell-biology]                  # optional, kebab-case areas inside the subject
 ```
 

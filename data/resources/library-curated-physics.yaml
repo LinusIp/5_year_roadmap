@@ -1,0 +1,989 @@
+# Physics, from the first course to graduate level: classical mechanics, electromagnetism, waves and optics,
+# thermal and statistical physics, quantum mechanics, special and general relativity, astrophysics and cosmology,
+# mathematical methods, computational physics, and solid-state, nuclear and particle physics.
+# Added by the library curator on 2026-12-14; every link opened with curl that day.
+# The Library already holds MIT 8.01SC to 8.06, 8.07, 8.09, 8.044, 8.333, 8.962, 8.286 on OCW, Yale PHYS 200/201,
+# the Feynman Lectures, Susskind's Theoretical Minimum (classical and quantum), David Tong's notes, OpenStax
+# University Physics, Griffiths, Kleppner, Taylor, Purcell, Schroeder, Sakurai and Shankar, so they are not repeated.
+# YouTube playlists are official MIT OpenCourseWare or Stanford uploads, checked for title and owner channel.
+
+# ---- Introductory physics (4)
+
+- id: "openstax-college-physics-2e"
+  title: "College Physics 2e"
+  short: "OpenStax College Physics"
+  provider: "OpenStax (Rice University)"
+  type: "book"
+  url: "https://openstax.org/books/college-physics-2e/pages/preface"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 160
+  summary: "Algebra-based two-semester physics text (algebra and trigonometry, no calculus) from kinematics to modern physics, with very detailed worked examples and end-of-chapter problems."
+  quality: 4
+  tags: [introductory-physics]
+
+- id: "young-freedman-university-physics-16e"
+  title: "University Physics with Modern Physics, 16th edition"
+  short: "Young & Freedman"
+  provider: "Pearson (Hugh D. Young and Roger A. Freedman)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/university-physics-with-modern-physics/P200000012703/9780135342282"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intro"
+  cost: "paid"
+  estHours: 200
+  summary: "The standard calculus-based first-year text: mechanics, waves, thermodynamics, electromagnetism, optics and modern physics in 44 chapters with a large graded problem bank."
+  quality: 4
+  tags: [introductory-physics]
+  note: "Paid"
+
+- id: "nptel-mechanics-heat-oscillations-waves-balakrishnan"
+  title: "Mechanics, Heat, Oscillations and Waves"
+  short: "NPTEL Mechanics & Waves"
+  provider: "NPTEL (IIT Madras, Prof. V. Balakrishnan)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/115106090"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 45
+  summary: "Balakrishnan's first-year video course: dimensional analysis, laws of motion, conservation laws, rotation, heat and oscillations and waves, taught with unusual physical insight."
+  quality: 4
+  tags: [classical-mechanics, waves, thermodynamics]
+
+- id: "libretexts-mechanics-and-relativity-idema"
+  title: "Mechanics and Relativity (Idema)"
+  short: "Mechanics & Relativity"
+  provider: "LibreTexts (Timon Idema, TU Delft)"
+  type: "book"
+  url: "https://phys.libretexts.org/Bookshelves/University_Physics/Mechanics_and_Relativity_(Idema)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "TU Delft first-year text that runs from Newton's laws, energy, momentum and rigid-body rotation through oscillations and waves to Lorentz transformations and spacetime diagrams."
+  quality: 4
+  tags: [classical-mechanics, special-relativity]
+
+# ---- Classical mechanics (7)
+
+- id: "libretexts-classical-mechanics-dourmashkin"
+  title: "Classical Mechanics (Dourmashkin)"
+  short: "Dourmashkin Mechanics"
+  provider: "LibreTexts (Peter Dourmashkin, MIT)"
+  type: "book"
+  url: "https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Classical_Mechanics_(Dourmashkin)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 90
+  summary: "The MIT 8.01 course text: vectors, kinematics, Newton's laws, momentum, energy, collisions, rotational dynamics and static equilibrium, written by the 8.01 lecturer."
+  quality: 4
+  tags: [classical-mechanics]
+  after: [mit-8-01]
+
+- id: "thornton-marion-classical-dynamics-5e"
+  title: "Classical Dynamics of Particles and Systems, 5th Edition"
+  short: "Thornton & Marion"
+  provider: "Cengage (Stephen T. Thornton and Jerry B. Marion)"
+  type: "book"
+  url: "https://www.cengage.com/c/classical-dynamics-of-particles-and-systems-5e-thornton-marion/9780534408961"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 120
+  summary: "Long-standing junior-level mechanics text: oscillations, central forces, Lagrangian and Hamiltonian dynamics, rigid bodies, coupled oscillators and special relativity."
+  quality: 4
+  tags: [classical-mechanics]
+  note: "Paid"
+
+- id: "libretexts-variational-principles-cline"
+  title: "Variational Principles in Classical Mechanics (Cline)"
+  short: "Cline Variational Mechanics"
+  provider: "LibreTexts (Douglas Cline, University of Rochester)"
+  type: "book"
+  url: "https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Variational_Principles_in_Classical_Mechanics_(Cline)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 100
+  summary: "Junior-level mechanics built on variational principles: Lagrangian and Hamiltonian dynamics, nonlinear systems and chaos, central forces, rigid bodies, coupled oscillators and continuous systems."
+  quality: 4
+  tags: [classical-mechanics, analytical-mechanics]
+
+- id: "nptel-classical-physics-balakrishnan"
+  title: "Classical Physics"
+  short: "NPTEL Classical Physics"
+  provider: "NPTEL (IIT Madras, Prof. V. Balakrishnan)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/122106027"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 45
+  summary: "Video lectures from Newtonian mechanics through Lagrangian and Hamiltonian dynamics, symmetry and Noether's theorem, discrete-time dynamics, then the microcanonical ensemble and thermodynamics."
+  quality: 4
+  tags: [classical-mechanics, analytical-mechanics, statistical-physics]
+
+- id: "goldstein-classical-mechanics-3e"
+  title: "Classical Mechanics, 3rd edition"
+  short: "Goldstein Mechanics"
+  provider: "Pearson (Herbert Goldstein, Charles P. Poole and John L. Safko)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/classical-mechanics/P200000006871/9780201657029"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "advanced"
+  cost: "paid"
+  estHours: 180
+  summary: "The graduate mechanics text: variational principles, central forces, rigid bodies, small oscillations, Hamilton's equations, canonical transformations, Hamilton-Jacobi theory, chaos and field theory."
+  quality: 5
+  priority: 1
+  tags: [classical-mechanics, analytical-mechanics]
+  note: "Paid"
+
+- id: "libretexts-essential-graduate-physics-classical-mechanics-likharev"
+  title: "Essential Graduate Physics - Classical Mechanics (Likharev)"
+  short: "Likharev Classical Mechanics"
+  provider: "LibreTexts (Konstantin Likharev, Stony Brook University)"
+  type: "book"
+  url: "https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Essential_Graduate_Physics_-_Classical_Mechanics_(Likharev)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 90
+  summary: "Graduate-core mechanics with worked problems: Lagrangian mechanics, rigid bodies, oscillations and waves, elasticity, fluid mechanics, deterministic chaos and advanced analytical mechanics."
+  quality: 4
+  tags: [classical-mechanics, analytical-mechanics]
+
+- id: "mit-12-620j-classical-mechanics-computational-2008"
+  title: "MIT 12.620J Classical Mechanics: A Computational Approach (Fall 2008)"
+  short: "MIT 12.620J Computational CM"
+  provider: "MIT OpenCourseWare (Gerald Sussman and Jack Wisdom)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "Sussman and Wisdom's course: Lagrangian and Hamiltonian mechanics and phase-space structure expressed as runnable Scheme programs, with assignments and readings."
+  quality: 4
+  tags: [analytical-mechanics, computational-physics]
+
+# ---- Electromagnetism (3)
+
+- id: "mit-8-022-electricity-magnetism-2004"
+  title: "MIT 8.022 Physics II: Electricity and Magnetism (Fall 2004)"
+  short: "MIT 8.022 E&M"
+  provider: "MIT OpenCourseWare (Gabriella Sciolla)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/8-022-physics-ii-electricity-and-magnetism-fall-2004/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics, ee]
+  level: "intermediate"
+  cost: "free"
+  estHours: 130
+  summary: "MIT's advanced freshman electromagnetism (Purcell level): fields and potentials, special relativity and magnetism, circuits and Maxwell's equations, with notes, problem sets, labs and exams."
+  quality: 4
+  tags: [electromagnetism]
+  alternatives: [mit-8-02]
+
+- id: "mit-8-311-electromagnetic-theory-2004"
+  title: "MIT 8.311 Electromagnetic Theory (Spring 2004)"
+  short: "MIT 8.311 EM Theory"
+  provider: "MIT OpenCourseWare (Leonid Levitov)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/8-311-electromagnetic-theory-spring-2004/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 140
+  summary: "Graduate electrodynamics: electrostatics, magnetostatics, induction, Maxwell's equations, radiation and wave propagation, fields in matter and conservation laws, with lecture notes, problem sets and exams."
+  quality: 4
+  tags: [electromagnetism]
+  after: [mit-8-07-electromagnetism-ii-fall-2012]
+
+- id: "libretexts-essential-graduate-physics-electrodynamics-likharev"
+  title: "Essential Graduate Physics - Classical Electrodynamics (Likharev)"
+  short: "Likharev Electrodynamics"
+  provider: "LibreTexts (Konstantin Likharev, Stony Brook University)"
+  type: "book"
+  url: "https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Essential_Graduate_Physics_-_Classical_Electrodynamics_(Likharev)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 100
+  summary: "Graduate electrodynamics with solved problems: conductors, dielectrics, DC currents, magnetism, wave propagation, special relativity and radiation by relativistic charges."
+  quality: 4
+  tags: [electromagnetism]
+
+# ---- Waves and optics (3)
+
+- id: "hecht-optics-5e"
+  title: "Optics, 5th edition"
+  short: "Hecht Optics"
+  provider: "Pearson (Eugene Hecht)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/optics/P200000006793/9780137526420"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 150
+  summary: "The standard undergraduate optics text: wave motion, propagation of light, geometrical optics, polarization, interference, diffraction, Fourier optics, coherence and lasers."
+  quality: 5
+  priority: 1
+  tags: [optics, waves]
+  note: "Paid"
+
+- id: "libretexts-optics-konijnenberg-adam-urbach"
+  title: "Optics (Konijnenberg, Adam, and Urbach)"
+  short: "TU Delft Optics"
+  provider: "LibreTexts (Sander Konijnenberg, Aurèle Adam and Paul Urbach, TU Delft)"
+  type: "book"
+  url: "https://phys.libretexts.org/Bookshelves/Optics/BSc_Optics_(Konijnenberg_Adam_and_Urbach)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 70
+  summary: "TU Delft optics for late bachelor and early master students, starting from Maxwell's equations: geometrical optics, instruments, polarization, interference and coherence, scalar diffraction and lasers."
+  quality: 4
+  tags: [optics]
+
+- id: "phet-fourier-making-waves"
+  title: "Fourier: Making Waves (PhET simulation)"
+  provider: "PhET Interactive Simulations (University of Colorado Boulder)"
+  type: "practice"
+  url: "https://phet.colorado.edu/en/simulations/fourier-making-waves"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics, math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Build waveforms from harmonics and explore Fourier series, wave packets and the width-in-space versus width-in-wavenumber trade-off behind the uncertainty principle."
+  quality: 4
+  tags: [waves, fourier-analysis, simulation]
+
+# ---- Thermal and statistical physics (4)
+
+- id: "libretexts-statistical-mechanics-styer"
+  title: "Statistical Mechanics (Styer)"
+  short: "Styer Statistical Mechanics"
+  provider: "LibreTexts (Dan Styer, Oberlin College)"
+  type: "book"
+  url: "https://phys.libretexts.org/Bookshelves/Thermodynamics_and_Statistical_Mechanics/Statistical_Mechanics_(Styer)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 80
+  summary: "Advanced undergraduate statistical mechanics: principles, thermodynamics, ensembles, classical and quantal ideal gases, lattice vibrations, interacting fluids and phase transitions."
+  quality: 4
+  tags: [statistical-physics, thermodynamics]
+
+- id: "mit-8-08-statistical-physics-ii-2005"
+  title: "MIT 8.08 Statistical Physics II (Spring 2005)"
+  short: "MIT 8.08 Stat Phys II"
+  provider: "MIT OpenCourseWare (Xiao-Gang Wen)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/8-08-statistical-physics-ii-spring-2005/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 110
+  summary: "Probability distributions for classical and quantum systems, microcanonical, canonical and grand canonical ensembles, and thermodynamic equilibrium, with lecture notes and problem sets."
+  quality: 4
+  tags: [statistical-physics]
+  after: [mit-8-044-statistical-physics-i-2013]
+
+- id: "libretexts-essential-graduate-physics-statistical-mechanics-likharev"
+  title: "Essential Graduate Physics - Statistical Mechanics (Likharev)"
+  short: "Likharev Stat Mech"
+  provider: "LibreTexts (Konstantin Likharev, Stony Brook University)"
+  type: "book"
+  url: "https://phys.libretexts.org/Bookshelves/Thermodynamics_and_Statistical_Mechanics/Essential_Graduate_Physics_-_Statistical_Mechanics_(Likharev)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 70
+  summary: "Graduate statistical physics with solved problems: thermodynamics review, statistical principles, ideal and real gases, phase transitions, fluctuations and kinetics."
+  quality: 4
+  tags: [statistical-physics]
+
+- id: "mit-8-333-statistical-mechanics-i-youtube"
+  title: "MIT 8.333 Statistical Mechanics I: Statistical Mechanics of Particles, Fall 2013 (YouTube)"
+  short: "8.333 Kardar videos"
+  provider: "MIT OpenCourseWare (Mehran Kardar)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUl4u3cNGP60gl3fdUTKRrt5t_GPx2sRg"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 35
+  summary: "Kardar's 26 graduate lectures on the official MIT OCW channel: thermodynamics, probability, kinetic theory, classical and interacting particles, and quantum statistical mechanics."
+  quality: 4
+  tags: [statistical-physics]
+  alternatives: [mit-8-333-statistical-mechanics-i-2013]
+
+# ---- Quantum mechanics (7)
+
+- id: "nptel-quantum-physics-balakrishnan"
+  title: "Quantum Physics"
+  short: "NPTEL Quantum Physics"
+  provider: "NPTEL (IIT Madras, Prof. V. Balakrishnan)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/122106034"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 45
+  summary: "Balakrishnan's video course built on linear vector spaces: uncertainty principle, operators and functions in Hilbert space, the Schrodinger equation, the oscillator and Hermite polynomials."
+  quality: 4
+  tags: [quantum-mechanics]
+
+- id: "mit-8-04-quantum-physics-i-2016-youtube"
+  title: "MIT 8.04 Quantum Physics I, Spring 2016 (YouTube)"
+  short: "8.04 Zwiebach videos"
+  provider: "MIT OpenCourseWare (Barton Zwiebach)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUl4u3cNGP60cspQn3N9dYRPiyVWDd80G"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Zwiebach's 8.04 as 115 short segment videos on the official MIT OCW channel, from wavefunctions and the Schrodinger equation to scattering, angular momentum and hydrogen."
+  quality: 4
+  tags: [quantum-mechanics]
+  alternatives: [mit-8-04]
+
+- id: "mit-8-05-quantum-physics-ii-2013-youtube"
+  title: "MIT 8.05 Quantum Physics II, Fall 2013 (YouTube)"
+  short: "8.05 Zwiebach videos"
+  provider: "MIT OpenCourseWare (Barton Zwiebach)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUl4u3cNGP60QlYNsy52fctVBOlk-4lYx"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 35
+  summary: "The 26 lectures of 8.05 on the official MIT OCW channel: vector spaces and operators, Dirac notation, the oscillator, angular momentum and spin, and addition of angular momenta."
+  quality: 4
+  tags: [quantum-mechanics]
+  alternatives: [mit-8-05]
+
+- id: "mit-8-322-quantum-theory-ii-2003"
+  title: "MIT 8.322 Quantum Theory II (Spring 2003)"
+  short: "MIT 8.322 Quantum Theory II"
+  provider: "MIT OpenCourseWare (Washington Taylor)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/8-322-quantum-theory-ii-spring-2003/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 130
+  summary: "Second graduate quantum semester: time-dependent perturbation theory, quantized radiation field, Berry's phase, symmetries, many-particle systems, scattering and the Dirac equation, with notes and problem sets."
+  quality: 4
+  tags: [quantum-mechanics]
+  after: [mit-8-321-quantum-theory-i-2017]
+
+- id: "libretexts-advanced-quantum-mechanics-kok"
+  title: "Advanced Quantum Mechanics (Kok)"
+  short: "Kok Advanced QM"
+  provider: "LibreTexts (Pieter Kok, University of Sheffield)"
+  type: "book"
+  url: "https://phys.libretexts.org/Bookshelves/Quantum_Mechanics/Advanced_Quantum_Mechanics_(Kok)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics, quantum]
+  level: "advanced"
+  cost: "free"
+  estHours: 60
+  summary: "Hilbert-space quantum mechanics with a quantum-information slant: postulates, pictures, density operators, entanglement, open systems, spin, identical particles and many-body problems."
+  quality: 4
+  tags: [quantum-mechanics, quantum-information]
+
+- id: "libretexts-quantum-mechanics-iii-chong"
+  title: "Quantum Mechanics III (Chong)"
+  short: "Chong QM III"
+  provider: "LibreTexts (Yidong Chong, Nanyang Technological University)"
+  type: "book"
+  url: "https://phys.libretexts.org/Bookshelves/Quantum_Mechanics/Quantum_Mechanics_III_(Chong)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 50
+  summary: "Advanced course notes on scattering and resonances, entanglement, identical particles and a first look at quantum electrodynamics, with Python sources for the numerical examples."
+  quality: 4
+  tags: [quantum-mechanics]
+
+- id: "libretexts-essential-graduate-physics-quantum-mechanics-likharev"
+  title: "Essential Graduate Physics - Quantum Mechanics (Likharev)"
+  short: "Likharev Quantum Mechanics"
+  provider: "LibreTexts (Konstantin Likharev, Stony Brook University)"
+  type: "book"
+  url: "https://phys.libretexts.org/Bookshelves/Quantum_Mechanics/Essential_Graduate_Physics_-_Quantum_Mechanics_(Likharev)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 100
+  summary: "Graduate quantum mechanics with solved problems: wave mechanics, bra-ket formalism, exactly solvable problems, perturbation theory, open systems, many particles and relativistic QM."
+  quality: 4
+  tags: [quantum-mechanics]
+
+# ---- Special and general relativity (5)
+
+- id: "coursera-understanding-einstein-special-relativity"
+  title: "Understanding Einstein: The Special Theory of Relativity"
+  short: "Understanding Einstein"
+  provider: "Coursera (Stanford University; Larry Randles Lagerstrom)"
+  type: "course"
+  url: "https://www.coursera.org/learn/einstein-relativity"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 50
+  summary: "Stanford course that reconstructs special relativity from Einstein's postulates with only algebra: time dilation, length contraction, simultaneity, paradoxes and E = mc^2."
+  quality: 4
+  tags: [special-relativity]
+  note: "Free to audit"
+
+- id: "mit-8-20-special-relativity-2021"
+  title: "MIT 8.20 Introduction to Special Relativity (January IAP 2021)"
+  short: "MIT 8.20 Special Relativity"
+  provider: "MIT OpenCourseWare (Markus Klute)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/8-20-introduction-to-special-relativity-january-iap-2021/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "Short MIT course with video lectures, problem sets and exams on the postulates, length contraction, time dilation, Lorentz transformations and relativistic kinematics."
+  quality: 4
+  tags: [special-relativity]
+
+- id: "mit-8-033-relativity-2006"
+  title: "MIT 8.033 Relativity (Fall 2006)"
+  short: "MIT 8.033 Relativity"
+  provider: "MIT OpenCourseWare (Max Tegmark)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/8-033-relativity-fall-2006/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 120
+  summary: "MIT's sophomore relativity course: postulates, Lorentz transformation, paradoxes, relativistic electromagnetism and particle physics, and a first look at general relativity, with notes, problem sets and exams."
+  quality: 4
+  tags: [special-relativity, general-relativity]
+
+- id: "stanford-susskind-general-relativity-youtube"
+  title: "Lecture Collection | General Relativity (Leonard Susskind)"
+  short: "Susskind GR (Stanford)"
+  provider: "Stanford University (Leonard Susskind, Stanford Continuing Studies)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLpGHT1n4-mAvcXwzOIz3dHnGZaQP1LEib"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "Ten Theoretical Minimum lectures on the official Stanford channel: gravity as spacetime curvature, the equivalence principle, tensors, black holes and Big Bang cosmology."
+  quality: 4
+  tags: [general-relativity]
+
+- id: "mit-8-962-general-relativity-2020-youtube"
+  title: "MIT 8.962 General Relativity, Spring 2020 (YouTube)"
+  short: "8.962 Hughes videos"
+  provider: "MIT OpenCourseWare (Scott Hughes)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUl4u3cNGP629n_3fX7HmKKgin_rqGzbx"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 30
+  summary: "Scott Hughes's 23 graduate lectures on the official MIT OCW channel: tensors, geodesics, curvature, the Einstein equation, gravitational radiation, cosmology and black holes."
+  quality: 4
+  tags: [general-relativity]
+  alternatives: [mit-8-962-general-relativity-2020]
+
+# ---- Astrophysics and cosmology (11)
+
+- id: "openstax-astronomy-2e"
+  title: "Astronomy 2e"
+  short: "OpenStax Astronomy 2e"
+  provider: "OpenStax (Rice University)"
+  type: "book"
+  url: "https://openstax.org/books/astronomy-2e/pages/preface"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 100
+  summary: "Introductory astronomy text for one- or two-semester courses using only algebra: the sky, the solar system, stars and their evolution, galaxies and cosmology."
+  quality: 4
+  tags: [astronomy, astrophysics]
+
+- id: "yale-astr-160-frontiers-controversies-astrophysics"
+  title: "Frontiers and Controversies in Astrophysics (ASTR 160)"
+  short: "Yale ASTR 160"
+  provider: "Open Yale Courses (Charles Bailyn)"
+  type: "course"
+  url: "https://oyc.yale.edu/astronomy/astr-160"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "Bailyn's recorded Yale course (Spring 2007) on three fast-moving areas, extrasolar planets, black holes and dark energy, with problem sets and transcripts."
+  quality: 4
+  tags: [astrophysics, cosmology]
+
+- id: "mit-8-282j-introduction-to-astronomy-2006"
+  title: "MIT 8.282J Introduction to Astronomy (Spring 2006)"
+  short: "MIT 8.282J Astronomy"
+  provider: "MIT OpenCourseWare (Saul Rappaport)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/8-282j-introduction-to-astronomy-spring-2006/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 100
+  summary: "Quantitative introduction to the physics of the solar system, stars, the interstellar medium, the Galaxy and the universe, with problem sets and exams."
+  quality: 4
+  tags: [astrophysics]
+
+- id: "libretexts-celestial-mechanics-tatum"
+  title: "Celestial Mechanics (Tatum)"
+  short: "Tatum Celestial Mechanics"
+  provider: "LibreTexts (Jeremy Tatum, University of Victoria)"
+  type: "book"
+  url: "https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Celestial_Mechanics_(Tatum)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 90
+  summary: "Working celestial mechanics: numerical methods, conics, the celestial sphere and time, the two-body problem, ephemerides, astrometry, orbit determination and perturbation theory."
+  quality: 4
+  tags: [celestial-mechanics, astrophysics]
+
+- id: "mit-8-901-astrophysics-i-2006"
+  title: "MIT 8.901 Astrophysics I (Spring 2006)"
+  short: "MIT 8.901 Astrophysics I"
+  provider: "MIT OpenCourseWare (Deepto Chakrabarty)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/8-901-astrophysics-i-spring-2006/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 110
+  summary: "Graduate-level stellar astrophysics from stellar structure and evolution to galactic dynamics and dark matter, with readings and problem sets."
+  quality: 4
+  tags: [astrophysics]
+
+- id: "libretexts-fundamentals-of-stellar-astrophysics-collins"
+  title: "The Fundamentals of Stellar Astrophysics (Collins)"
+  short: "Collins Stellar Astrophysics"
+  provider: "LibreTexts (George W. Collins II)"
+  type: "book"
+  url: "https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/The_Fundamentals_of_Stellar_Astrophysics_(Collins)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 100
+  summary: "Theory-driven stellar astrophysics: polytropes, energy generation and transport, stellar evolution, relativistic and distorted stars, pulsation, radiative transfer and spectral line formation."
+  quality: 4
+  tags: [astrophysics]
+
+- id: "mit-8-902-astrophysics-ii-2004"
+  title: "MIT 8.902 Astrophysics II (Fall 2004)"
+  short: "MIT 8.902 Astrophysics II"
+  provider: "MIT OpenCourseWare (Paul Schechter)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2004/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 100
+  summary: "Second graduate astrophysics semester: galactic dynamics, groups and clusters of galaxies, Newtonian and Robertson-Walker cosmology and galaxy formation, with lecture notes."
+  quality: 4
+  tags: [astrophysics, cosmology]
+  after: [mit-8-901-astrophysics-i-2006]
+
+- id: "mit-8-286-early-universe-youtube"
+  title: "MIT 8.286 The Early Universe, Fall 2013 (YouTube)"
+  short: "8.286 Guth videos"
+  provider: "MIT OpenCourseWare (Alan Guth)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUl4u3cNGP61Bf9I0WDDriuDqEnywoxra"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "Alan Guth's 23 lectures on the official MIT OCW channel: the expanding universe, redshift, non-Euclidean geometry, black-body radiation, vacuum energy and inflation."
+  quality: 4
+  tags: [cosmology]
+  alternatives: [mit-8-286-early-universe]
+
+- id: "mit-8-942-cosmology-2001"
+  title: "MIT 8.942 Cosmology (Fall 2001)"
+  short: "MIT 8.942 Cosmology"
+  provider: "MIT OpenCourseWare (Edmund Bertschinger)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/8-942-cosmology-fall-2001/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 110
+  summary: "Graduate astrophysical cosmology: the cosmic microwave background, high-redshift galaxies, structure formation, inflation, nucleosynthesis and baryosynthesis, with lecture notes and problem sets."
+  quality: 4
+  tags: [cosmology]
+
+- id: "baumann-tasi-lectures-on-inflation"
+  title: "TASI Lectures on Inflation"
+  short: "Baumann Inflation"
+  provider: "arXiv (Daniel Baumann)"
+  type: "paper"
+  url: "https://arxiv.org/abs/0907.5424"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 25
+  summary: "Five summer-school lectures on inflation: FRW initial-condition problems, quantum fluctuations as seeds of structure, the full scalar and tensor spectrum calculation, and CMB tests."
+  quality: 4
+  tags: [cosmology]
+
+- id: "hogg-distance-measures-in-cosmology"
+  title: "Distance measures in cosmology"
+  provider: "arXiv (David W. Hogg)"
+  type: "paper"
+  url: "https://arxiv.org/abs/astro-ph/9905116"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Short reference with the formulae for comoving, angular-diameter and luminosity distances, k-corrections, comoving volume, lookback time and age, with consistent terminology."
+  quality: 4
+  reference: true
+  tags: [cosmology]
+
+# ---- Mathematical methods and computational physics (3)
+
+- id: "libretexts-complex-methods-for-the-sciences-chong"
+  title: "Complex Methods for the Sciences (Chong)"
+  short: "Chong Complex Methods"
+  provider: "LibreTexts (Yidong Chong, Nanyang Technological University)"
+  type: "book"
+  url: "https://phys.libretexts.org/Bookshelves/Mathematical_Physics_and_Pedagogy/Complex_Methods_for_the_Sciences_(Chong)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics, math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 50
+  summary: "Mathematical methods course for physicists: complex numbers, oscillations and waves, complex derivatives, branch cuts, contour integration, Fourier series and transforms, and Green's functions."
+  quality: 4
+  tags: [mathematical-methods]
+
+- id: "nptel-selected-topics-in-mathematical-physics-balakrishnan"
+  title: "Selected Topics in Mathematical Physics"
+  short: "NPTEL Math Physics"
+  provider: "NPTEL (IIT Madras, Prof. V. Balakrishnan)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/115106086"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics, math]
+  level: "advanced"
+  cost: "free"
+  estHours: 45
+  summary: "Graduate video course: analytic functions, residues, linear response and dispersion relations, analytic continuation and the gamma function, Mobius maps, Laplace and Fourier transforms."
+  quality: 4
+  tags: [mathematical-methods]
+
+- id: "libretexts-computational-physics-chong"
+  title: "Computational Physics (Chong)"
+  short: "Chong Computational Physics"
+  provider: "LibreTexts (Yidong Chong, Nanyang Technological University)"
+  type: "book"
+  url: "https://phys.libretexts.org/Bookshelves/Mathematical_Physics_and_Pedagogy/Computational_Physics_(Chong)"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 50
+  summary: "Upper-undergraduate computational physics in Python and SciPy: numerical linear algebra, eigenvalue and sparse problems, integration, ODEs, discrete Fourier transforms and Markov chain Monte Carlo."
+  quality: 4
+  tags: [computational-physics]
+
+# ---- Solid-state, nuclear and particle physics, field theory, lab (3)
+
+- id: "ashcroft-mermin-solid-state-physics"
+  title: "Solid State Physics, 1st Edition"
+  short: "Ashcroft & Mermin"
+  provider: "Cengage (Neil W. Ashcroft and N. David Mermin)"
+  type: "book"
+  url: "https://www.cengage.com/c/solid-state-physics-1e-ashcroft-mermin/9780030839931"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "advanced"
+  cost: "paid"
+  estHours: 200
+  summary: "The graduate solid-state text, from the Drude and Sommerfeld theories of metals through crystal lattices, band structure, phonons, semiconductors and magnetism to superconductivity."
+  quality: 5
+  priority: 1
+  tags: [condensed-matter]
+  note: "Paid"
+
+- id: "mit-8-324-relativistic-qft-ii-2010"
+  title: "MIT 8.324 Relativistic Quantum Field Theory II (Fall 2010)"
+  short: "MIT 8.324 QFT II"
+  provider: "MIT OpenCourseWare (Hong Liu)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/8-324-relativistic-quantum-field-theory-ii-fall-2010/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 140
+  summary: "Second semester of MIT's QFT sequence: develops topics from 8.323 in depth and adds advanced material, with lecture notes, readings and problem sets."
+  quality: 4
+  tags: [quantum-field-theory]
+  after: [mit-8-323-relativistic-qft-i-2023]
+
+- id: "mit-8-13-14-junior-lab-2016"
+  title: "MIT 8.13-14 Experimental Physics I & II \"Junior Lab\" (Fall 2016 - Spring 2017)"
+  short: "MIT Junior Lab"
+  provider: "MIT OpenCourseWare (Sean Robinson, Gunther Roland, Janet Conrad)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/8-13-14-experimental-physics-i-ii-junior-lab-fall-2016-spring-2017/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 60
+  summary: "Readings and course materials for MIT's year-long junior laboratory in experimental physics (8.13 in the fall, 8.14 in the spring)."
+  quality: 4
+  tags: [experimental-physics]
+
+# ---- Official lecture playlists on YouTube (8)
+# Each opened at youtube.com/playlist?list=<id>; title and owner channel checked (MIT OpenCourseWare or Stanford).
+
+- id: "mit-8-01sc-classical-mechanics-2016-youtube"
+  title: "MIT 8.01SC Classical Mechanics, Fall 2016 (YouTube)"
+  short: "8.01SC videos"
+  provider: "MIT OpenCourseWare (Deepto Chakrabarty, Peter Dourmashkin and others)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUl4u3cNGP61qDex7XslwNJ-xxxEFzMNV"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 35
+  summary: "The 215 short concept and problem-solving videos of MIT 8.01SC on the official MIT OCW channel, covering Newtonian mechanics from kinematics to rigid-body rotation."
+  quality: 4
+  tags: [classical-mechanics]
+  alternatives: [mit-8-01]
+
+- id: "mit-8-03sc-vibrations-and-waves-2016-youtube"
+  title: "MIT 8.03SC Physics III: Vibrations and Waves, Fall 2016 (YouTube)"
+  short: "8.03SC Lee videos"
+  provider: "MIT OpenCourseWare (Yen-Jie Lee)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUl4u3cNGP61R5sPDPKVfcFlu95wSs2Kx"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 45
+  summary: "Yen-Jie Lee's 36 videos on the official MIT OCW channel, the third core MIT physics course: oscillators, coupled systems, the wave equation, electromagnetic waves and optics."
+  quality: 4
+  tags: [waves, oscillations, optics]
+  alternatives: [mit-8-03]
+
+- id: "mit-8-04-quantum-physics-i-2013-youtube"
+  title: "MIT 8.04 Quantum Physics I, Spring 2013 (YouTube)"
+  short: "8.04 Adams videos"
+  provider: "MIT OpenCourseWare (Allan Adams)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUl4u3cNGP61-9PEhRognw5vryrSEVLPr"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 35
+  summary: "Allan Adams's 25 full-length 8.04 lectures on the official MIT OCW channel, a lively first course in wavefunctions, operators and the Schrodinger equation."
+  quality: 4
+  tags: [quantum-mechanics]
+  alternatives: [mit-8-04-adams, mit-8-04-quantum-physics-i-2016-youtube]
+
+- id: "mit-8-06-quantum-physics-iii-2018-youtube"
+  title: "MIT 8.06 Quantum Physics III, Spring 2018 (YouTube)"
+  short: "8.06 Zwiebach videos"
+  provider: "MIT OpenCourseWare (Barton Zwiebach)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUl4u3cNGP60Zcz8LnCDFI8RPqRhJbb4L"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 35
+  summary: "Zwiebach's 8.06 in 100 videos on the official MIT OCW channel: model systems such as two-dimensional electron systems, the fine structure of hydrogen, lasers and particle scattering."
+  quality: 4
+  tags: [quantum-mechanics]
+  alternatives: [mit-8-06]
+  after: [mit-8-05-quantum-physics-ii-2013-youtube]
+
+- id: "mit-8-20-special-relativity-2021-youtube"
+  title: "MIT 8.20 Introduction to Special Relativity, January IAP 2021 (YouTube)"
+  short: "8.20 Klute videos"
+  provider: "MIT OpenCourseWare (Markus Klute)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUl4u3cNGP61Zc3rR6wVM0kpsiyIq0fk8"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 15
+  summary: "Markus Klute's 52 short videos on the official MIT OCW channel introducing special relativity: postulates, time dilation, length contraction and Lorentz transformations."
+  quality: 4
+  tags: [special-relativity]
+  alternatives: [mit-8-20-special-relativity-2021]
+
+- id: "mit-8-421-atomic-optical-physics-i-2014-youtube"
+  title: "MIT 8.421 Atomic and Optical Physics I, Spring 2014 (YouTube)"
+  short: "8.421 Ketterle videos"
+  provider: "MIT OpenCourseWare (Wolfgang Ketterle)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUl4u3cNGP62FPGcyFJkzhqq9c5cHCK32"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics, quantum]
+  level: "advanced"
+  cost: "free"
+  estHours: 35
+  summary: "Nobel laureate Wolfgang Ketterle's 25 graduate lectures on the official MIT OCW channel, the first half of MIT's foundations of contemporary atomic and optical physics."
+  quality: 4
+  tags: [atomic-physics, quantum-optics]
+  alternatives: [mit-8-421-atomic-optical-physics-i]
+
+- id: "mit-8-701-nuclear-particle-physics-2020-youtube"
+  title: "MIT 8.701 Introduction to Nuclear and Particle Physics, Fall 2020 (YouTube)"
+  short: "8.701 Klute videos"
+  provider: "MIT OpenCourseWare (Markus Klute)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUl4u3cNGP60Do91PdN978llIsvjKW0au"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 25
+  summary: "Introductory graduate course on the phenomenology and experimental foundations of nuclear and particle physics, as 67 short videos on the official MIT OCW channel."
+  quality: 4
+  tags: [nuclear-physics, particle-physics]
+  alternatives: [course-mit-8-701-nuclear-particle]
+
+- id: "mit-8-323-relativistic-qft-i-2023-youtube"
+  title: "MIT 8.323 Relativistic Quantum Field Theory I, Spring 2023 (YouTube)"
+  short: "8.323 Liu videos"
+  provider: "MIT OpenCourseWare (Hong Liu)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUl4u3cNGP61AV6bhf4mB3tCyWQrI_uU5"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 35
+  summary: "Hong Liu's 26 lectures on the official MIT OCW channel: a one-term, self-contained first course in quantum field theory, its concepts and basic techniques."
+  quality: 4
+  tags: [quantum-field-theory]
+  alternatives: [mit-8-323-relativistic-qft-i-2023]
+

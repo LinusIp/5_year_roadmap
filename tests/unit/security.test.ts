@@ -52,8 +52,9 @@ describe('Security & defence', () => {
     const tagged = hits.filter((r) => r.tags?.includes('security'));
     // 557 in the ninth file; the quality audit of the tenth (ATLAS-LIBRARY, 15,364 rows) removed the NSA WPA3 report, and
     // the quality pass (ATLAS-QUALITY-AUDIT, 16,448 rows) dropped 74 more it graded 1 or 2, and the "four stars and up"
-    // pass (7,640 rows) 390 more whose topic a stronger row covers.
-    expect(tagged.length).toBe(92);
+    // pass (7,640 rows) 390 more whose topic a stronger row covers. The STEM-wide curators added 10 (MIT 6.857 and 6.858,
+    // CS50 Cybersecurity, Docker and Kubernetes security, the AWS security pillar and IAM guide, MDN CORS).
+    expect(tagged.length).toBe(102);
     expect(hits.length).toBeGreaterThan(150);
     const tracks = new Set<string>(hits.map((r) => r.tracks[0]!));
     for (const t of ['systems', 'devops', 'architecture', 'ai']) expect(tracks.has(t)).toBe(true);

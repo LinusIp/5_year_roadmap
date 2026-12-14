@@ -1,0 +1,384 @@
+# 3D graphics, rendering, simulation and game development, with the emphasis on how they are built: graphics APIs
+# (Vulkan, OpenGL, WebGPU, WebGL), rendering courses and lecture series, shaders, game-engine architecture and game
+# loops, game networking, physics engines, and engine documentation with real learning value (Godot, Unreal).
+# Fills gaps around the Library's existing graphics, simulation and game-dev rows; most of the canon (LearnOpenGL,
+# PBRT, Real-Time Rendering, Game Programming Patterns, Box2D, Ten Minute Physics) was already there.
+# Added by the library curator on 2026-12-14; every link opened with curl on that date (YouTube playlists checked
+# for title and owner channel).
+
+# ---- Graphics APIs and the GPU pipeline (6)
+- id: "mdn-webgpu-api"
+  title: "WebGPU API"
+  provider: "MDN Web Docs (Mozilla)"
+  type: "tutorial"
+  url: "https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Reference and guided overview of WebGPU: adapters and devices, buffers, bind groups, render and compute pipelines and WGSL shaders, with a worked triangle and compute example."
+  quality: 4
+  reference: true
+  tags: [webgpu, graphics-api]
+
+- id: "youtube-brendan-galea-vulkan-game-engine"
+  title: "Vulkan (c++) Game Engine Tutorials"
+  short: "Galea Vulkan Engine"
+  provider: "Brendan Galea (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL8327DO66nu9qYVKLDmdLW_84-yE4auCR"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [graphics, gamedev]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "31 videos building a small Vulkan engine in C++: device setup, pipeline stages, swap chain, command buffers, push constants, transforms, descriptors and lighting."
+  quality: 4
+  tags: [vulkan, engine-architecture]
+
+- id: "youtube-cherno-opengl-series"
+  title: "OpenGL (The Cherno)"
+  short: "Cherno OpenGL"
+  provider: "The Cherno (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLlrATfBNZ98foTJPJ_Ev03o2oq3-GGOS2"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [graphics]
+  level: "intro"
+  cost: "free"
+  estHours: 15
+  summary: "31 episodes of modern OpenGL in C++: vertex buffers, attributes, shaders, index buffers, uniforms, vertex arrays and abstracting the API into a small renderer."
+  quality: 4
+  tags: [opengl]
+
+- id: "ue-graphics-programming-overview"
+  title: "Graphics Programming Overview for Unreal Engine"
+  short: "UE graphics programming"
+  provider: "Epic Games (Unreal Engine documentation)"
+  type: "tutorial"
+  url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/graphics-programming-overview-for-unreal-engine"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [graphics, gamedev]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "Entry point to Unreal's renderer for programmers: game-thread and rendering-thread ownership, the RHI, the FScene representation and the main rendering and material classes."
+  quality: 4
+  tags: [engine-architecture, renderer]
+
+- id: "godot-internal-rendering-architecture"
+  title: "Internal rendering architecture (Godot)"
+  short: "Godot renderer internals"
+  provider: "Godot Engine documentation"
+  type: "article"
+  url: "https://docs.godotengine.org/en/stable/engine_details/architecture/internal_rendering_architecture.html"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [graphics, gamedev]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "The design decisions behind Godot 4's renderer: Forward+, Mobile and Compatibility backends, the RenderingDevice abstraction over Vulkan, D3D12 and Metal, and the culling and lighting paths."
+  quality: 4
+  tags: [engine-architecture, renderer]
+
+- id: "nvidia-gpu-gems-1-online"
+  title: "GPU Gems: Programming Techniques, Tips and Tricks for Real-Time Graphics (online edition)"
+  short: "GPU Gems (online)"
+  provider: "NVIDIA Developer (ed. Randima Fernando)"
+  type: "book"
+  url: "https://developer.nvidia.com/gpugems/gpugems/foreword"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "The first GPU Gems volume, free online: chapters on water, skin, shadows, lighting, image processing and early GPU simulation from working graphics programmers."
+  quality: 4
+  reference: true
+  tags: [shaders, real-time-rendering]
+
+# ---- Rendering theory: courses and lecture series (5)
+- id: "stanford-cs148-intro-graphics"
+  title: "CS 148: Introduction to Computer Graphics and Imaging"
+  short: "Stanford CS148"
+  provider: "Stanford University"
+  type: "course"
+  url: "https://web.stanford.edu/class/cs148/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [graphics]
+  level: "intro"
+  cost: "free"
+  estHours: 80
+  summary: "Stanford's first graphics course: triangles, rasterization, light and colour, BRDFs and shading, then ray tracing and acceleration structures, with public lecture slides and assignments."
+  quality: 4
+  tags: [rendering, ray-tracing]
+
+- id: "youtube-tuwien-rendering-2021s"
+  title: "Rendering (186.101, 2021S)"
+  short: "TU Wien Rendering 2021"
+  provider: "Computer Graphics at TU Wien (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLmIqTlJ6KsE2yXzeq02hqCDpOdtj6n6A9"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 25
+  summary: "TU Wien's path-tracing course in 12 lectures: light, Monte Carlo, the rendering equation, acceleration structures, importance sampling, MIS, next event estimation and materials."
+  quality: 4
+  tags: [path-tracing, monte-carlo]
+
+- id: "youtube-ravi-ramamoorthi-graphics-lectures"
+  title: "Ravi Ramamoorthi: Computer Graphics and Rendering lectures"
+  short: "Ramamoorthi lectures"
+  provider: "Ravi Ramamoorthi, UC San Diego (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/user/raviramamoorthi/playlists"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "Short lecture videos from UCSD CSE 167 (transforms, OpenGL, shading, ray tracing) and CSE 168 rendering (Monte Carlo integration, path tracing, importance sampling, BRDFs)."
+  quality: 4
+  tags: [rendering, path-tracing, opengl]
+
+- id: "youtube-siggraph-university"
+  title: "SIGGRAPH University"
+  provider: "ACM SIGGRAPH (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUPhVMQuDB_aWSKj7L_-3Ot_nxBze_YMy"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [graphics, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "Recorded SIGGRAPH courses, including Physically Based Shading in Theory and Practice, An Introduction to Physics-Based Animation and My Favorite Samples."
+  quality: 4
+  tags: [physically-based-shading, physics-based-animation, sampling]
+
+- id: "youtube-advances-rtr-siggraph-2025"
+  title: "SIGGRAPH 2025 - Advances in Real-Time Rendering in Games"
+  short: "Advances RTR 2025 (video)"
+  provider: "SIGGRAPH Advances in Real-Time Rendering (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLabw4gCouThnBwFY38Xjv2evL1K6g1H01"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Video of the 2025 course: ray tracing Assassin's Creed Shadows, idTech 8 global illumination, MegaLights in UE5, strand-based hair and ReSTIR subsurface scattering."
+  quality: 4
+  tags: [real-time-rendering, global-illumination]
+
+# ---- Shaders and GPU programming for graphics (1)
+- id: "youtube-freya-shaders-for-game-devs"
+  title: "Shaders For Game Devs"
+  provider: "Freya Holmér (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLImQaTpSAdsCnJon-Eir92SZMl7tPBS4Z"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [graphics, gamedev]
+  level: "intro"
+  cost: "free"
+  estHours: 15
+  summary: "Three long lectures on writing shaders: basics, blending and textures; SDFs and lighting through a healthbar assignment; normal maps, tangent space and image-based lighting."
+  quality: 4
+  tags: [shaders, hlsl]
+
+# ---- How game engines are built (3)
+- id: "youtube-cherno-game-engine-series"
+  title: "Game Engine (The Cherno)"
+  short: "Cherno Game Engine"
+  provider: "The Cherno (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLlrATfBNZ98dC-V-N3m0Go4deliWHPFwT"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [gamedev, graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 80
+  summary: "Over 120 episodes building the Hazel engine in C++: entry point, logging, events, window and layer systems, an OpenGL renderer, batch rendering, ECS scenes and an editor."
+  quality: 4
+  tags: [engine-architecture, ecs]
+
+- id: "youtube-gdc-everything-programming"
+  title: "Everything Programming (GDC)"
+  short: "GDC programming talks"
+  provider: "GDC (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL2e4mYbwSTbaw1l65rE0Gv6_B9ctOzYyW"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [gamedev, graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 80
+  summary: "100 GDC programming talks: the rendering of INSIDE, Spider-Man's technical postmortem, Zelda's physics, Horizon's GPU placement, procedural generation and Math for Game Programmers."
+  quality: 4
+  tags: [conference-talks, engine-architecture]
+
+- id: "godot-step-by-step"
+  title: "Step by step (Godot)"
+  provider: "Godot Engine documentation"
+  type: "tutorial"
+  url: "https://docs.godotengine.org/en/stable/getting_started/step_by_step/index.html"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [gamedev]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "The official introduction to Godot's model: nodes and scenes, instancing, scripting, player input, signals and the processing callbacks every game uses."
+  quality: 4
+  tags: [godot, scene-graph]
+
+# ---- Game development foundations (4)
+- id: "mdn-anatomy-of-a-video-game"
+  title: "Anatomy of a video game"
+  provider: "MDN Web Docs (Mozilla)"
+  type: "article"
+  url: "https://developer.mozilla.org/en-US/docs/Games/Anatomy"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [gamedev]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Builds a browser game's main loop step by step with requestAnimationFrame, then separates update from render and covers fixed and variable timesteps."
+  quality: 4
+  tags: [game-loop]
+
+- id: "coursera-msu-game-design-development-unity"
+  title: "Game Design and Development with Unity"
+  short: "MSU Game Dev with Unity"
+  provider: "Michigan State University (Coursera, Brian Winn)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/game-design-and-development"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [gamedev]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 80
+  summary: "Five-course specialization that builds a 2D shooter, 2D platformer, 3D shooter and 3D platformer in Unity, ending with an original game prototype."
+  quality: 4
+  tags: [unity, game-design]
+
+- id: "youtube-mit-cms608-game-design"
+  title: "MIT CMS.608 Game Design, Spring 2014"
+  short: "MIT CMS.608 Game Design"
+  provider: "MIT OpenCourseWare (YouTube, Philip Tan)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUl4u3cNGP63YWzCDORR965yCmHiCKF9Z"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [gamedev]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "24 MIT lectures on designing games: mechanics, meaningful decisions, prototyping and playtesting, the MDA framework, randomness and player choice, and multiplayer dynamics."
+  quality: 4
+  tags: [game-design]
+
+- id: "youtube-jorge-rodriguez-math-for-game-developers"
+  title: "Math for Game Developers"
+  short: "Math for Game Devs (Jorge)"
+  provider: "Jorge Rodriguez (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLW3Zl3wyJwWOpdhYedlD-yCB7WQoHf-My"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [math, gamedev]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "Over 100 short videos tying game mechanics to maths: vectors, dot and cross products, matrices, Euler angles, quaternions, interpolation, geometry tests and rendering transforms."
+  quality: 4
+  tags: [linear-algebra, quaternions]
+
+# ---- Game networking (3)
+- id: "gaffer-game-networking-series"
+  title: "Game Networking (Gaffer On Games)"
+  short: "Gaffer: Game Networking"
+  provider: "Glenn Fiedler (Gaffer On Games)"
+  type: "article"
+  url: "https://gafferongames.com/categories/game-networking/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [gamedev, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "The classic series on networking for action games: UDP vs TCP, virtual connections over UDP, reliability, ordering and congestion avoidance, and what every programmer needs to know."
+  quality: 4
+  blog: true
+  tags: [networking, netcode]
+
+- id: "gaffer-networked-physics-series"
+  title: "Networked Physics (Gaffer On Games)"
+  short: "Gaffer: Networked Physics"
+  provider: "Glenn Fiedler (Gaffer On Games)"
+  type: "article"
+  url: "https://gafferongames.com/categories/networked-physics/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [gamedev, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "Synchronising a physics simulation across the network three ways, deterministic lockstep, snapshot interpolation and state synchronization, plus snapshot compression and VR."
+  quality: 4
+  blog: true
+  tags: [networking, netcode, determinism]
+
+- id: "gaffer-building-a-game-network-protocol"
+  title: "Building a Game Network Protocol (Gaffer On Games)"
+  short: "Gaffer: Network Protocol"
+  provider: "Glenn Fiedler (Gaffer On Games)"
+  type: "article"
+  url: "https://gafferongames.com/categories/building-a-game-network-protocol/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [gamedev, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "Designs a UDP game protocol from packets up: reading and writing packets, serialization, fragmentation and reassembly, large blocks, reliable ordered messages and client-server connection."
+  quality: 4
+  blog: true
+  tags: [networking, serialization]
+
+# ---- Physics engines and simulation (1)
+- id: "gaffer-physics-in-3d"
+  title: "Physics in 3D (Gaffer On Games)"
+  short: "Gaffer: Physics in 3D"
+  provider: "Glenn Fiedler (Gaffer On Games)"
+  type: "article"
+  url: "https://gafferongames.com/post/physics_in_3d/"
+  urlVerified: true
+  lastVerified: 2026-12-14
+  tracks: [simulation, gamedev]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Extends a point-mass integrator to 3D rigid bodies: momentum and angular momentum, inertia tensors, quaternion orientation and spin, as used in game physics engines."
+  quality: 4
+  blog: true
+  tags: [rigid-bodies]
+
