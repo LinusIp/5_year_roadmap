@@ -7,7 +7,7 @@ import { open } from './helpers.ts';
 
 /**
  * The portfolio's third set (ATLAS-SCIENCE): Science 2027–28, seventeen electives where software meets other fields,
- * with no path. Three sets behind the switcher (first words at 390 px, the full titles their names), #/portfolio/science,
+ * with no path. Four sets (with the LLM path) behind the switcher (first words at 390 px, the full titles their names), #/portfolio/science,
  * no Path chip and no "path milestones", the level chips, the direction chips, two project pages with their tech docs
  * and diagrams, and all 67 portfolio projects kept apart from the plan's, the Library's and the Internships screen's.
  */
@@ -22,13 +22,13 @@ const NVIDIA = read('projects.json').projects;
 const setRadio = (page: Page, name: string) => page.getByRole('radiogroup', { name: 'Portfolio set' }).getByRole('radio', { name });
 const cards = (page: Page) => page.locator('[data-portfolio-card]');
 
-test('the switcher shows three sets with short labels at 390 px, and #/portfolio/science deep-links', async ({ page }) => {
+test('the switcher shows four sets with short labels at 390 px, and #/portfolio/science deep-links', async ({ page }) => {
   await page.clock.install({ time: DECEMBER });
   await open(page, './#/portfolio');
   const radios = page.getByRole('radiogroup', { name: 'Portfolio set' }).getByRole('radio');
-  await expect(radios).toHaveCount(3);
+  await expect(radios).toHaveCount(4);
   // Each shows its title's first word, and keeps the full title as its name.
-  await expect(radios).toHaveText(['NVIDIA', 'SWE', 'Science']);
+  await expect(radios).toHaveText(['NVIDIA', 'SWE', 'Science', 'LLM']);
   await setRadio(page, 'Science 2027–28').click();
   await expect(page).toHaveURL(/#\/portfolio\/science$/);
   await expect(setRadio(page, 'Science 2027–28')).toHaveAttribute('aria-checked', 'true');

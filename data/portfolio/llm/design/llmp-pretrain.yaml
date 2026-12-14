@@ -1,0 +1,67 @@
+overview: A complete run of a small LLM training pipeline, from tokenizer to chat model. Pretraining spreads batches across
+  eight GPUs, then fine-tuning and RL turn the base model into a chat model. One controlled change measures what a single
+  decision is worth.
+learn:
+- name: The pipeline
+  ref: nanochat
+- name: GPT-2 reproduction
+  ref: repo-karpathy-build-nanogpt
+- name: Parallelism
+  ref: ultra-scale-playbook
+stats:
+- value: 8×H100
+  label: for the one rented run
+- value: '1'
+  label: controlled ablation
+components:
+- id: tok
+  name: Tokenizer
+  role: Learns the vocabulary from the training data.
+  tech: Rust BPE
+  talksTo: []
+  kind: core
+- id: pre
+  name: Pretraining
+  role: Trains the base model across GPUs in bf16.
+  tech: PyTorch DDP
+  talksTo:
+  - tok
+  kind: core
+- id: post
+  name: SFT and RL
+  role: Teach chat format and improve answers.
+  tech: PyTorch
+  talksTo:
+  - pre
+  kind: core
+- id: engine
+  name: KV-cached engine
+  role: Serves the model for evaluation and chat.
+  tech: PyTorch
+  talksTo:
+  - post
+  kind: core
+- id: eval
+  name: Evaluator
+  role: Computes CORE and logs MFU.
+  tech: Python
+  talksTo:
+  - engine
+  kind: offline
+flow:
+- component: tok
+  text: The tokenizer is trained on the data mix.
+- component: pre
+  text: Pretraining runs **data parallel** on eight GPUs.
+- component: post
+  text: '**SFT** and a short **RL** stage make it a chat model.'
+- component: engine
+  text: The KV-cached engine answers prompts.
+decisions:
+- choice: Debug at small depth first
+  instead: Debug on the rented node
+  why: Rented hours are the expensive resource; bugs are cheap to find small.
+- choice: One-variable ablation
+  instead: Several changes in one run
+  why: Only a single change can be attributed to its result.
+watchOut: Budget the rented run. Write down the exact command and config before you start the meter.

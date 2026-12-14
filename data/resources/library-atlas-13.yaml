@@ -8292,25 +8292,6 @@
 # ---- Graphics and rendering (13)
   quality: 4
 
-- id: "tutorial-scratchapixel-rasterization"
-  title: "Rasterization: a Practical Implementation"
-  short: "Scratchapixel Rasterizer"
-  provider: "Scratchapixel"
-  type: "article"
-  url: "https://www.scratchapixel.com/lessons/3d-basic-rendering/rasterization-practical-implementation/overview-rasterization-algorithm.html"
-  urlVerified: true
-  lastVerified: 2026-10-21
-  tracks: [graphics]
-  level: "intermediate"
-  cost: "free"
-  estHours: 6
-  summary: "Builds a software rasterizer with edge functions, depth buffer and perspective-correct interpolation, with full derivations."
-  fromYear: 2
-  priority: 2
-  roadmap: "game-developer"
-  after: [tinyrenderer]
-  quality: 4
-
 - id: "article-ciechanowski-cameras-and-lenses"
   title: "Cameras and Lenses"
   short: "Cameras & lenses (Bartosz)"
@@ -8419,7 +8400,6 @@
   fromYear: 3
   priority: 2
   roadmap: "game-developer"
-  after: [tutorial-scratchapixel-rasterization]
   quality: 4
 
 - id: "article-raph-2d-graphics-modern-gpu"

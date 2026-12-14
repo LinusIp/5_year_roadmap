@@ -1,0 +1,78 @@
+overview: 'A cheap way to adapt an open model: train small add-on matrices instead of the whole network. The base weights
+  stay frozen, in 4-bit for QLoRA, so a model of several billion parameters fits on one GPU. SFT and then preference tuning
+  are each measured on an eval set.'
+learn:
+- name: LoRA
+  ref: paper-lora
+- name: QLoRA
+  ref: paper-qlora
+- name: Libraries to compare
+  ref: practice-hf-trl
+- name: RL for reasoning
+  ref: repo-stanford-cs336-assignment5
+stats:
+- value: 1B–8B
+  label: model sizes
+- value: '3'
+  label: 'implementations compared: yours, TRL, Unsloth'
+components:
+- id: base
+  name: Frozen base model
+  role: Holds the original weights, 4-bit in QLoRA.
+  tech: bitsandbytes NF4
+  talksTo: []
+  kind: core
+- id: lora
+  name: LoRA adapters
+  role: Add a trainable low-rank update to chosen layers.
+  tech: PyTorch
+  talksTo:
+  - base
+  kind: core
+- id: sft
+  name: SFT trainer
+  role: Trains adapters on chat-formatted examples.
+  tech: PyTorch
+  talksTo:
+  - lora
+  kind: core
+- id: pref
+  name: Preference trainer
+  role: Runs DPO or GRPO on top of SFT.
+  tech: PyTorch · TRL
+  talksTo:
+  - lora
+  kind: core
+- id: eval
+  name: Eval harness
+  role: Scores base, SFT and preference models.
+  tech: Python
+  talksTo:
+  - sft
+  - pref
+  kind: offline
+flow:
+- component: base
+  text: Base weights load frozen, quantized to **4-bit**.
+- component: lora
+  text: Small **low-rank** matrices are attached to attention and MLP layers.
+- component: sft
+  text: SFT trains them on your instructions.
+- component: pref
+  text: '**DPO** or **GRPO** trains on preferred answers.'
+- component: eval
+  text: The eval set compares every stage.
+interface:
+  lang: python
+  code: |-
+    class LoRALinear(nn.Module):
+        def __init__(self, base: nn.Linear, r: int, alpha: float, dropout: float = 0.0): ...
+        def merge(self) -> nn.Linear: ...
+decisions:
+- choice: Write LoRA yourself first
+  instead: Start with a library
+  why: You can only judge Unsloth's speed-ups if you know the baseline.
+- choice: A task you care about
+  instead: A generic benchmark
+  why: A real use makes the eval meaningful and the write-up worth reading.
+watchOut: Build the eval set before training and never look at its answers while tuning, or the scores will flatter you.

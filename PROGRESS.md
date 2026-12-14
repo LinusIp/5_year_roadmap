@@ -1471,3 +1471,19 @@ they graded three stars were left out, so the Library keeps 95% of graded rows a
 Resources: 8,091 to 8,383. `scripts/library-new.ts` also checks `data/papers.yaml` now, and the library curator adds
 only four- and five-star rows. A 40-link random sample re-opened after the runs: 40 ok.
 Screenshot baselines were redrawn on CI for the new Library counts (8,383 resources).
+
+## The LLM path: a fourth portfolio set
+
+`data/portfolio/llm/` holds the "Project-based learning path: LLM inference, serving and GPU kernels" doc as a portfolio
+set: fourteen projects in seven phases (foundations, training, diffusion, inference speed, serving, GPU kernels,
+capstone), 61 milestones, 555 h at about 15 h a week, each with a tech doc and a design. Ids start `llmp-` so they never
+meet the other sets'. All are electives with no dates, in the doc's order; the focus note names the shortest path
+(2, 7, 10, 11, 12, 13). References use Library ids where the Library has the resource; the rest keep the doc's links.
+Registered in `PORTFOLIO_SETS` as `llm` (#/portfolio/llm); tests in `tests/unit/portfolio.test.ts` and
+`tests/e2e/portfolio-llm.spec.ts`.
+
+## Scratchapixel removed
+
+scratchapixel.com's homepage carried a hidden link to a dark-web market (2026-12-14), so its two Library rows
+(`scratchapixel`, `tutorial-scratchapixel-rasterization`) are gone. The 14 project designs and 3 tech docs that cited
+it now point to tinyrenderer, the PBR book or CMU 15-462 for the same topic. No other dark-web links are in `data/`.

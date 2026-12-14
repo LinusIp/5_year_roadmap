@@ -59,6 +59,7 @@ describe('the rows the pass dropped', () => {
     // link opened when added).
     // 8,383 after the STEM-wide curators (292 rows: physics, math, CS foundations, EE and earth and space, cloud, graphics
     // and games, AI gaps, anatomy and life sciences).
+    // 8,381 with Scratchapixel's two rows removed (its homepage hid a dark-web market link).
     expect(raw.resources.length).toBeLessThan(8_800);
     expect(raw.resources.length).toBeGreaterThan(7_600);
     // 30 Days of Python was graded 1 or 2, but it is on the plan (phase y1-p0, lane B) with its units and its certificate.

@@ -34,6 +34,8 @@ const swe = sweLoaded.portfolio!;
 const sweProject = (id: string): PortfolioProject => swe.projects.find((p) => p.id === id)!;
 const scienceLoaded = loadPortfolio({ seed, internships, aliases: aliases.aliases }, PORTFOLIO_SETS[2]);
 const science = scienceLoaded.portfolio!;
+const llmLoaded = loadPortfolio({ seed, internships, aliases: aliases.aliases }, PORTFOLIO_SETS[3]);
+const llm = llmLoaded.portfolio!;
 const state = (patch: Partial<PortfolioState> = {}): PortfolioState => ({ id: 'nanoserve', milestones: [], doneWhen: [], ship: [], ...patch });
 
 const dirs: string[] = [];
@@ -213,7 +215,7 @@ describe('the SWE 2027–28 catalogue', () => {
   it('keeps every id apart from the NVIDIA set’s, and a project id in both sets fails', () => {
     const both = loadPortfolios({ seed, internships, aliases: aliases.aliases });
     expect(both.errors).toEqual([]);
-    expect(both.sets.map((s) => s.key)).toEqual(['nvidia', 'swe', 'science']);
+    expect(both.sets.map((s) => s.key)).toEqual(['nvidia', 'swe', 'science', 'llm']);
     const dir = mkdtempSync(join(tmpdir(), 'atlas-portfolio-'));
     dirs.push(dir);
     cpSync(join(DATA_DIR, 'portfolio'), join(dir, 'portfolio'), { recursive: true });
@@ -264,6 +266,29 @@ describe('the SWE 2027–28 catalogue', () => {
     // An elective is named only while it is being built.
     expect(planRowMeta(swe.projects, new Map([['kernel', state({ id: 'kernel', status: 'building' })]]), '2026-12-02')).toBe('40 projects · building kernel');
     expect(progressLine(swe.projects.filter((p) => p.core), new Map(), '2026-12-02', 'path milestones')).toBe('0 of 55 path milestones · 0 building');
+  });
+});
+
+describe('the LLM path set', () => {
+  it('loads with no errors: 14 projects in order, 61 milestones, 555 h, 7 phases, every project an elective with no schedule', () => {
+    expect(llmLoaded.errors).toEqual([]);
+    expect(llmLoaded.warnings).toEqual([]);
+    expect(llm.key).toBe('llm');
+    expect(llm.title).toBe('LLM path');
+    expect(llm.projects).toHaveLength(14);
+    expect(llm.projects.reduce((n, p) => n + p.milestones.length, 0)).toBe(61);
+    expect(llm.projects.reduce((n, p) => n + p.estHours, 0)).toBe(555);
+    expect(llm.specs?.map((s) => s.id)).toEqual(['foundations', 'training', 'diffusion', 'inference', 'serving', 'kernels', 'capstone']);
+    expect(llm.projects.every((p) => p.core === false && p.schedule.length === 0 && isElective(p))).toBe(true);
+    expect(llm.projects.map((p) => p.number)).toEqual(Array.from({ length: 14 }, (_, i) => i + 1));
+    expect(llm.projects[0]!.id).toBe('llmp-autograd');
+    expect(llm.projects[13]!.id).toBe('llmp-agent');
+  });
+
+  it('counts its milestones in the progress line and has a short switcher label', () => {
+    expect(progressLine(llm.projects, new Map(), '2026-12-14')).toBe('0 of 61 milestones · 0 building');
+    expect(planRowMeta(llm.projects, new Map(), '2026-12-14')).toBe('14 electives · none started');
+    expect(shortSetName(llm.title!)).toBe('LLM');
   });
 });
 

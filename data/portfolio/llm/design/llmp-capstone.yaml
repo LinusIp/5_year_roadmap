@@ -1,0 +1,76 @@
+overview: Your serving engine running on kernels you wrote yourself. Attention reads the paged cache directly, and mixture-of-experts
+  layers run every expert in one grouped matrix multiply. The result is compared with vLLM for a dense and an MoE model.
+learn:
+- name: Grouped GEMM for MoE
+  ref: article-pytorch-triton-moe-grouped-gemm
+- name: MoE inference
+  ref: article-pytorch-accelerating-moe-model
+- name: The frontier
+  ref: article-hazy-no-bubbles-megakernel
+- name: Reference to beat
+  ref: repo-vllm
+stats:
+- value: '2'
+  label: 'models: dense and MoE'
+- value: '4'
+  label: custom kernel families
+components:
+- id: sched
+  name: Scheduler
+  role: Your Project 10 batching and block manager.
+  tech: Python
+  talksTo:
+  - runner
+  kind: core
+- id: runner
+  name: Model runner
+  role: Calls custom kernels per layer.
+  tech: PyTorch
+  talksTo:
+  - pattn
+  - fused
+  - moe
+  kind: core
+- id: pattn
+  name: Paged decode attention
+  role: Reads KV from the block table.
+  tech: CUDA · Triton
+  talksTo: []
+  kind: core
+- id: fused
+  name: Fused and int4 ops
+  role: RMSNorm, SwiGLU and int4 matmul.
+  tech: Triton
+  talksTo: []
+  kind: core
+- id: moe
+  name: MoE grouped GEMM
+  role: Permutes tokens and runs all experts together.
+  tech: Triton
+  talksTo: []
+  kind: core
+- id: nsys
+  name: Nsight Systems
+  role: Per-kernel timeline.
+  tech: Nsight Systems
+  talksTo: []
+  kind: external
+flow:
+- component: sched
+  text: The scheduler forms the batch and **block tables**.
+- component: runner
+  text: Each layer calls your kernels.
+- component: pattn
+  text: Decode attention reads **paged KV** directly.
+- component: fused
+  text: Norms, activations and quantized matmuls run fused.
+- component: moe
+  text: MoE layers **permute** tokens, run a **grouped GEMM** and restore order.
+decisions:
+- choice: One kernel swap at a time
+  instead: Swap everything then benchmark
+  why: Each swap's gain and any regression stay attributable.
+- choice: A public MoE model too
+  instead: Only your own MoE
+  why: A public model makes the vLLM comparison meaningful to readers.
+watchOut: Keep a PyTorch fallback for every kernel behind a flag, so you can bisect a wrong output in minutes.

@@ -1,0 +1,81 @@
+overview: 'Smaller numbers for model weights: 8-bit and 4-bit instead of 16-bit. Clever rounding methods keep accuracy, and
+  a custom kernel unpacks the weights on the fly. Because decode is limited by reading weights, smaller weights mean faster
+  tokens.'
+learn:
+- name: Quantization lectures and labs
+  ref: mit-6-5940
+- name: AWQ
+  ref: awq
+- name: NF4 format
+  ref: paper-qlora
+- name: Baseline
+  ref: llama-cpp
+stats:
+- value: '4'
+  label: formats compared
+- value: 4 GB
+  label: GPU running a 3B–4B model
+components:
+- id: calib
+  name: Calibration
+  role: Collects activations from sample text.
+  tech: PyTorch
+  talksTo: []
+  kind: offline
+- id: quantizer
+  name: Quantizers
+  role: Group-wise, GPTQ and AWQ rounding.
+  tech: PyTorch
+  talksTo:
+  - calib
+  kind: offline
+- id: pack
+  name: Packed weights
+  role: int4 values with group scales.
+  tech: PyTorch
+  talksTo:
+  - quantizer
+  kind: core
+- id: kernel
+  name: int4 matmul
+  role: Dequantizes in registers and multiplies.
+  tech: Triton
+  talksTo:
+  - pack
+  kind: core
+- id: engine
+  name: Engine
+  role: Your Project 7 decode loop using the kernel.
+  tech: PyTorch
+  talksTo:
+  - kernel
+  kind: core
+- id: eval
+  name: Evaluator
+  role: Perplexity and tokens per second.
+  tech: Python
+  talksTo:
+  - engine
+  kind: offline
+flow:
+- component: pack
+  text: Packed **4-bit** weights load with their group scales.
+- component: engine
+  text: Each decode step calls the quantized layers.
+- component: kernel
+  text: The kernel **dequantizes in registers** and multiplies.
+- component: engine
+  text: Fewer bytes read per token means faster decode.
+interface:
+  lang: python
+  code: |-
+    def quantize_gptq(layer: nn.Linear, calib: torch.Tensor, bits: int = 4, group: int = 128) -> PackedLinear: ...
+    def int4_matmul(x: torch.Tensor, packed: torch.Tensor, scales: torch.Tensor, zeros: torch.Tensor) -> torch.Tensor: ...
+decisions:
+- choice: Weight-only quantization
+  instead: Weights and activations
+  why: Decode is memory bound, so weights are where the bytes are.
+- choice: Triton before CUDA
+  instead: CUDA first
+  why: Triton gets a correct, fast kernel sooner; CUDA is the stretch.
+watchOut: Test packing round trips on random tensors of odd sizes; off-by-one nibble bugs give plausible but wrong outputs.

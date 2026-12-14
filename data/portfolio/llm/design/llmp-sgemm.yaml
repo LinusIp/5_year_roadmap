@@ -1,0 +1,74 @@
+overview: CUDA kernels written from scratch, ending with a matrix multiply close to NVIDIA's own library. Each version changes
+  how threads share data through shared memory and registers. Profiler evidence explains every speed-up.
+learn:
+- name: Warm-up
+  ref: gpu-puzzles
+- name: The worklog to follow
+  ref: siboehm-cuda-matmul
+- name: Lectures
+  ref: gpu-mode-lectures
+- name: Reference
+  ref: cuda-guide
+stats:
+- value: '% of cuBLAS'
+  label: for every version
+- value: '2'
+  label: 'GPUs: laptop Ampere and H100'
+components:
+- id: kernels
+  name: Kernel versions
+  role: Naive through tensor-core SGEMM.
+  tech: CUDA C++
+  talksTo: []
+  kind: core
+- id: launcher
+  name: Launcher
+  role: Picks grid, block and tile sizes.
+  tech: C++
+  talksTo:
+  - kernels
+  kind: core
+- id: check
+  name: Correctness check
+  role: Compares every kernel with cuBLAS.
+  tech: C++ · cuBLAS
+  talksTo:
+  - kernels
+  kind: core
+- id: bench
+  name: Benchmark
+  role: Times kernels and computes GFLOPS.
+  tech: CUDA events
+  talksTo:
+  - launcher
+  kind: core
+- id: ncu
+  name: Nsight Compute
+  role: Reports bandwidth, occupancy and stalls.
+  tech: Nsight Compute
+  talksTo: []
+  kind: external
+flow:
+- component: launcher
+  text: The launcher picks a **grid** and **tile** shape.
+- component: kernels
+  text: Blocks load tiles into **shared memory**.
+- component: kernels
+  text: Threads compute several outputs from **registers**.
+- component: check
+  text: Results are compared with cuBLAS.
+- component: bench
+  text: GFLOPS and percentage of cuBLAS are recorded.
+interface:
+  lang: cuda
+  code: |-
+    template <int BM, int BN, int BK, int TM, int TN>
+    __global__ void sgemm_blocktiled(int M, int N, int K, float alpha, const float* A, const float* B, float beta, float* C);
+decisions:
+- choice: One kernel per step
+  instead: Jump to the best version
+  why: Each step isolates one idea and shows its gain.
+- choice: Benchmark two architectures
+  instead: Only the laptop GPU
+  why: The H100 shows which tricks carry across hardware.
+watchOut: Check correctness before profiling; a fast wrong kernel wastes hours of Nsight reading.

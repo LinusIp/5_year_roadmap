@@ -1,0 +1,71 @@
+overview: Image generators built three ways, from a basic denoising model to a latent Diffusion Transformer. Each learns to
+  turn noise into an image a step at a time. A final speed pass measures how much faster sampling gets with fewer steps and
+  compiled bf16 code.
+learn:
+- name: Course with labs
+  ref: course-mit-6s184-flow-matching-diffusion
+- name: From the foundations
+  ref: fastai-part-2
+- name: Papers
+  ref: ddpm
+- name: Probability
+  ref: harvard-stat-110
+stats:
+- value: '3'
+  label: 'models: DDPM, flow matching, DiT'
+- value: FID
+  label: reported for each
+components:
+- id: vae
+  name: VAE
+  role: Compresses images to latents and back.
+  tech: pretrained
+  talksTo: []
+  kind: external
+- id: denoiser
+  name: Denoiser
+  role: 'Predicts noise or velocity: U-Net, then DiT.'
+  tech: PyTorch
+  talksTo: []
+  kind: core
+- id: sched
+  name: Noise schedule
+  role: Sets noise levels for training and sampling.
+  tech: PyTorch
+  talksTo:
+  - denoiser
+  kind: core
+- id: sampler
+  name: Sampler
+  role: Steps from noise to an image with guidance.
+  tech: DDIM · flow ODE
+  talksTo:
+  - denoiser
+  - sched
+  kind: core
+- id: fid
+  name: FID evaluator
+  role: Scores sample quality.
+  tech: Python
+  talksTo:
+  - sampler
+  kind: offline
+flow:
+- component: sched
+  text: Training picks a random **noise level** for each image.
+- component: denoiser
+  text: The network predicts the noise or the **velocity**.
+- component: sampler
+  text: Sampling starts from noise and steps toward an image.
+- component: sampler
+  text: '**Classifier-free guidance** mixes conditional and unconditional predictions.'
+- component: denoiser
+  text: In latent mode the DiT works on VAE latent patches.
+decisions:
+- choice: Same model for DDPM and flow matching
+  instead: A new model for each
+  why: Only the objective changes, so the comparison is clean.
+- choice: Pretrained VAE
+  instead: Train a VAE too
+  why: The project is about diffusion; a good VAE is a solved part.
+watchOut: FID is noisy and sensitive to sample count. Fix the number of samples and the reference set before comparing anything.

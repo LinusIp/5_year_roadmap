@@ -1,0 +1,72 @@
+overview: A way to generate several tokens per expensive model pass. A cheap draft guesses ahead and the large model checks
+  all guesses at once. A careful acceptance rule keeps the output exactly as if the large model had sampled alone.
+learn:
+- name: The original paper
+  ref: speculative-decoding-leviathan
+- name: Medusa heads
+  ref: medusa
+- name: EAGLE
+  ref: eagle
+- name: Probability
+  ref: harvard-stat-110
+stats:
+- value: exact
+  label: output distribution, tested
+- value: '2'
+  label: 'draft types: model and heads'
+components:
+- id: draft
+  name: Draft
+  role: Proposes the next few tokens cheaply.
+  tech: small model or heads
+  talksTo: []
+  kind: core
+- id: target
+  name: Target model
+  role: Scores all proposals in one pass.
+  tech: your engine
+  talksTo:
+  - draft
+  kind: core
+- id: accept
+  name: Acceptance rule
+  role: Accepts or rejects tokens and resamples.
+  tech: PyTorch
+  talksTo:
+  - target
+  kind: core
+- id: trainer
+  name: Head trainer
+  role: Trains Medusa or EAGLE heads.
+  tech: PyTorch
+  talksTo:
+  - target
+  kind: offline
+- id: test
+  name: Distribution test
+  role: Checks outputs match plain sampling.
+  tech: Python
+  talksTo:
+  - accept
+  kind: offline
+flow:
+- component: draft
+  text: The draft proposes **k tokens** ahead.
+- component: target
+  text: The target scores all k in **one forward pass**.
+- component: accept
+  text: Each token is accepted by the **rejection-sampling** rule.
+- component: accept
+  text: At the first rejection a corrected token is sampled.
+interface:
+  lang: python
+  code: |-
+    def speculative_generate(target, draft, prompt_ids: list[int], k: int, max_new: int, temperature: float) -> tuple[list[int], Stats]: ...
+decisions:
+- choice: Exact rejection sampling
+  instead: Greedy-only verification
+  why: It works for any temperature and keeps outputs identical in distribution.
+- choice: Test the distribution
+  instead: Trust the math
+  why: A statistical test catches implementation slips the math cannot.
+watchOut: Measure acceptance on the kinds of prompts you care about; code and chat give very different rates.

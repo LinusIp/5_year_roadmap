@@ -1,0 +1,67 @@
+overview: A small library that computes gradients automatically. Every operation remembers its inputs, so calling backward
+  walks the graph in reverse and applies the chain rule. Tests compare each gradient with PyTorch.
+learn:
+- name: Backprop from scratch
+  ref: karpathy-zero-to-hero
+- name: Reference engine
+  ref: repo-micrograd
+- name: Calculus for ML
+  ref: mml-book
+stats:
+- value: 100%
+  label: of ops covered by gradient tests
+- value: '1'
+  label: 'reference: PyTorch'
+components:
+- id: value
+  name: Value and Tensor
+  role: Hold data, gradient and the op that made them.
+  tech: Python · NumPy
+  talksTo: []
+  kind: core
+- id: ops
+  name: Op library
+  role: Forward and local backward rule for each op.
+  tech: NumPy
+  talksTo:
+  - value
+  kind: core
+- id: graph
+  name: Backward pass
+  role: Orders the graph and applies the chain rule.
+  tech: topological sort
+  talksTo:
+  - value
+  kind: core
+- id: tests
+  name: Gradient tests
+  role: Check every op against PyTorch and finite differences.
+  tech: pytest · PyTorch
+  talksTo:
+  - ops
+  kind: offline
+flow:
+- component: ops
+  text: A forward pass builds the **graph** as ops run.
+- component: value
+  text: Each result keeps pointers to its inputs.
+- component: graph
+  text: Backward visits nodes in **reverse topological order**.
+- component: ops
+  text: Each op adds its local gradient to its inputs.
+interface:
+  lang: python
+  code: |-
+    class Tensor:
+        def __init__(self, data, _children=(), _op=""): ...
+        def backward(self) -> None: ...
+        def __matmul__(self, other: "Tensor") -> "Tensor": ...
+decisions:
+- choice: NumPy arrays under the tensor
+  instead: Pure Python lists
+  why: Speed stays reasonable while the code stays readable.
+- choice: PyTorch as the test oracle
+  instead: Only finite differences
+  why: PyTorch catches shape and broadcasting errors that numeric checks miss.
+watchOut: Broadcasting is where most gradient bugs hide. Test every op with inputs of different shapes, not just matching
+  ones.
