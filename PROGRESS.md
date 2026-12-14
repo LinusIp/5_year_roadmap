@@ -1470,3 +1470,4 @@ they graded three stars were left out, so the Library keeps 95% of graded rows a
 `-cloud-stack.yaml` (44), `-graphics-sim-games.yaml` (23), `-ai-gaps.yaml` (16) and `-anatomy-life.yaml` (32).
 Resources: 8,091 to 8,383. `scripts/library-new.ts` also checks `data/papers.yaml` now, and the library curator adds
 only four- and five-star rows. A 40-link random sample re-opened after the runs: 40 ok.
+Screenshot baselines were redrawn on CI for the new Library counts (8,383 resources).
