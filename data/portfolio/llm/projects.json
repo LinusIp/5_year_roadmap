@@ -1,0 +1,1581 @@
+{
+ "version": 1,
+ "updated": "2026-12-14",
+ "title": "LLM path",
+ "source_doc": {
+  "title": "Project-based learning path: LLM inference, serving and GPU kernels",
+  "url": "https://claude.ai/artifact/S8FfcePhKPoi781GtnPFNL",
+  "note": "Private to the owner's claude.ai account. The doc is the source of truth; this file is a structured copy."
+ },
+ "intro": "Fourteen projects take you from autograd to your own GPU kernels, and together they grow into one portfolio piece: a from-scratch LLM inference engine with custom kernels, MoE support and an OpenAI-compatible server, benchmarked against vLLM, with an agent assistant running on it.",
+ "focus_note": "Build them in order: each project uses the one before. If time is short, 2, 7, 10, 11, 12 and 13 form the shortest path to an inference-systems portfolio; add 4 and 5 for MoE and fine-tuning depth. Projects 11 and 12 can run in parallel with 7 to 10 if you want kernels earlier for the NVIDIA applications.",
+ "specs": [
+  {
+   "id": "foundations",
+   "title": "Foundations",
+   "blurb": "Autograd and a GPT written from scratch, so every later optimization rests on code you understand."
+  },
+  {
+   "id": "training",
+   "title": "Training, MoE and fine-tuning",
+   "blurb": "Pretraining, a Mixture-of-Experts model and fine-tuning: the models the rest of the path serves."
+  },
+  {
+   "id": "diffusion",
+   "title": "Diffusion models",
+   "blurb": "Diffusion from the math to a fast sampler."
+  },
+  {
+   "id": "inference",
+   "title": "Inference speed",
+   "blurb": "A fast single-request engine, quantization and speculative decoding."
+  },
+  {
+   "id": "serving",
+   "title": "Serving",
+   "blurb": "Continuous batching, a paged KV cache and an OpenAI-compatible server, benchmarked against vLLM."
+  },
+  {
+   "id": "kernels",
+   "title": "GPU kernels",
+   "blurb": "CUDA and Triton, from a fast SGEMM to FlashAttention."
+  },
+  {
+   "id": "capstone",
+   "title": "Capstone",
+   "blurb": "Your kernels inside your engine, and an agent assistant running on it."
+  }
+ ],
+ "levels": [
+  {
+   "level": 1,
+   "title": "Foundation",
+   "note": "Build the basics from scratch, 15–30 h."
+  },
+  {
+   "level": 2,
+   "title": "Core",
+   "note": "A full working system measured against a strong baseline, 30–45 h."
+  },
+  {
+   "level": 3,
+   "title": "Advanced",
+   "note": "Production-grade inference work, 25–60 h."
+  }
+ ],
+ "rules": [
+  {
+   "id": "llmp-rule-1",
+   "title": "A public repo",
+   "detail": "Tests and a one-command reproduce script."
+  },
+  {
+   "id": "llmp-rule-2",
+   "title": "A benchmark table",
+   "detail": "Tokens per second, latency, memory or loss against a strong baseline such as PyTorch eager, cuBLAS, Hugging Face or vLLM."
+  },
+  {
+   "id": "llmp-rule-3",
+   "title": "A short write-up",
+   "detail": "On your blog: what you built, the numbers, and one thing that surprised you."
+  }
+ ],
+ "habits": "Develop and debug on your laptop, scale on free GPUs (Kaggle, Colab, Modal's monthly credit), and rent only for runs that need big memory or Hopper features. Start one engine repo at Project 7 and keep growing it through Project 13.",
+ "overrun_rule": "If a project runs 50% over its estimate, stop at the last milestone with a measured result, write it up and move on; the engine projects (7, 10, 13) are the ones to protect.",
+ "time_note": "estHours assume about 15 hours a week and are estimates, not from a source: 555 h across the fourteen projects. Expected spend is roughly $100 to $200 beyond free credits, mostly the Project 3 run and H100 hours for Projects 12 and 13. None has dates; pick them up in order.",
+ "events": [],
+ "roles": [],
+ "projects": [
+  {
+   "id": "llmp-autograd",
+   "number": 1,
+   "code": "autograd",
+   "spec": "foundations",
+   "level": 1,
+   "title": "Autograd engine and a tested tensor library",
+   "table_title": "Autograd and tensors",
+   "summary": "Build a scalar autograd engine, then extend it to small tensors with broadcasting, matmul, softmax and cross-entropy, every op checked against PyTorch with gradient tests.",
+   "proves": "You understand backpropagation well enough to write it yourself and prove it correct.",
+   "why": "Every later optimization in this path rests on code you fully understand. Writing backprop by hand shows why computational graphs work and why numerical tricks like log-sum-exp exist.",
+   "stack": [
+    "Python",
+    "NumPy",
+    "PyTorch (as the reference)",
+    "pytest"
+   ],
+   "weeks": 1.0,
+   "estHours": 15,
+   "core": false,
+   "track": "ai",
+   "areas": [],
+   "schedule": [],
+   "milestones": [
+    {
+     "id": "llmp-autograd-m1",
+     "title": "Scalar autograd",
+     "detail": "A micrograd-style Value class with a topological backward pass and a tiny MLP trained on toy data.",
+     "hours": 4,
+     "stretch": false
+    },
+    {
+     "id": "llmp-autograd-m2",
+     "title": "Tensor ops",
+     "detail": "Small tensors with broadcasting, matmul, softmax and cross-entropy, each with its backward rule.",
+     "hours": 6,
+     "stretch": false
+    },
+    {
+     "id": "llmp-autograd-m3",
+     "title": "Gradient tests",
+     "detail": "Finite-difference and PyTorch comparisons for every op, run in CI.",
+     "hours": 3,
+     "stretch": false
+    },
+    {
+     "id": "llmp-autograd-m4",
+     "title": "Manual backprop write-up",
+     "detail": "Do the manual backprop exercise from lecture 5 and write it up.",
+     "hours": 2,
+     "stretch": false
+    }
+   ],
+   "done_when": [
+    {
+     "id": "llmp-autograd-d1",
+     "text": "Every op has a gradient-check test against PyTorch, and the tests run in CI."
+    },
+    {
+     "id": "llmp-autograd-d2",
+     "text": "A small MLP trains with your engine and its loss matches the same model in PyTorch."
+    },
+    {
+     "id": "llmp-autograd-d3",
+     "text": "A short post on the manual backprop exercise is published."
+    }
+   ],
+   "hardware_note": "Laptop CPU.",
+   "read_first": [
+    {
+     "title": "Neural Networks: Zero to Hero",
+     "url": "https://karpathy.ai/zero-to-hero.html",
+     "library_id": "karpathy-zero-to-hero"
+    },
+    {
+     "title": "micrograd",
+     "url": "https://github.com/karpathy/micrograd",
+     "library_id": "repo-micrograd"
+    },
+    {
+     "title": "CS50's Introduction to Programming with Python",
+     "url": "https://cs50.harvard.edu/python",
+     "library_id": "course-harvard-cs50p"
+    },
+    {
+     "title": "Mathematics for Machine Learning",
+     "url": "https://mml-book.github.io/",
+     "library_id": "mml-book"
+    }
+   ],
+   "tech_doc": {
+    "url": "https://claude.ai/artifact/S8FfcePhKPoi781GtnPFNL",
+    "tab": "Tab 1"
+   },
+   "related": [],
+   "roles": []
+  },
+  {
+   "id": "llmp-gpt",
+   "number": 2,
+   "code": "gpt",
+   "spec": "foundations",
+   "level": 1,
+   "title": "GPT and BPE tokenizer from scratch",
+   "table_title": "GPT and tokenizer",
+   "summary": "Write a byte-level BPE tokenizer and a decoder-only Transformer with RoPE, RMSNorm, SwiGLU and your own AdamW, train it on TinyStories, then load real Llama or Qwen weights into your code and match Hugging Face.",
+   "proves": "You know every component of a modern LLM and the training loop you will later optimize.",
+   "why": "Every later project serves, speeds up or fine-tunes a model like this one. Matching Hugging Face logits with real weights proves your implementation is not just plausible but exact.",
+   "stack": [
+    "Python",
+    "PyTorch",
+    "TinyStories",
+    "Hugging Face transformers (reference)",
+    "pytest"
+   ],
+   "weeks": 2.0,
+   "estHours": 30,
+   "core": false,
+   "track": "ai",
+   "areas": [],
+   "schedule": [],
+   "milestones": [
+    {
+     "id": "llmp-gpt-m1",
+     "title": "BPE tokenizer",
+     "detail": "Byte-level BPE training and encoding, checked against the CS336 tests.",
+     "hours": 7,
+     "stretch": false
+    },
+    {
+     "id": "llmp-gpt-m2",
+     "title": "Transformer model",
+     "detail": "Decoder-only model with RoPE, RMSNorm, SwiGLU and causal attention.",
+     "hours": 8,
+     "stretch": false
+    },
+    {
+     "id": "llmp-gpt-m3",
+     "title": "Training loop",
+     "detail": "Your own AdamW, a cosine schedule, checkpointing, and a TinyStories run.",
+     "hours": 8,
+     "stretch": false
+    },
+    {
+     "id": "llmp-gpt-m4",
+     "title": "Real weights",
+     "detail": "Load Llama or Qwen weights into your model code and match Hugging Face logits.",
+     "hours": 7,
+     "stretch": false
+    }
+   ],
+   "done_when": [
+    {
+     "id": "llmp-gpt-d1",
+     "text": "The CS336 Assignment 1 unit tests pass."
+    },
+    {
+     "id": "llmp-gpt-d2",
+     "text": "A TinyStories model trains and produces coherent stories, with its loss curve published."
+    },
+    {
+     "id": "llmp-gpt-d3",
+     "text": "Real Llama or Qwen weights in your code match Hugging Face logits to within 1e-3."
+    }
+   ],
+   "hardware_note": "Laptop GPU for small models; a Kaggle T4 for the full TinyStories run.",
+   "read_first": [
+    {
+     "title": "Neural Networks: Zero to Hero",
+     "url": "https://karpathy.ai/zero-to-hero.html",
+     "library_id": "karpathy-zero-to-hero"
+    },
+    {
+     "title": "nanoGPT",
+     "url": "https://github.com/karpathy/nanoGPT",
+     "library_id": "repo-nanogpt"
+    },
+    {
+     "title": "Stanford CS336: Language Modeling from Scratch",
+     "url": "https://stanford-cs336.github.io/spring2025/",
+     "library_id": "stanford-cs336"
+    },
+    {
+     "title": "CS336 Assignment 1: Basics",
+     "url": "https://github.com/stanford-cs336/assignment1-basics",
+     "library_id": "repo-stanford-cs336-assignment1"
+    },
+    {
+     "title": "The Illustrated Transformer",
+     "url": "https://jalammar.github.io/illustrated-transformer/",
+     "library_id": "article-illustrated-transformer"
+    },
+    {
+     "title": "Build a Large Language Model (From Scratch)",
+     "url": "https://github.com/rasbt/LLMs-from-scratch",
+     "library_id": "llms-from-scratch"
+    }
+   ],
+   "tech_doc": {
+    "url": "https://claude.ai/artifact/S8FfcePhKPoi781GtnPFNL",
+    "tab": "Tab 1"
+   },
+   "related": [],
+   "roles": []
+  },
+  {
+   "id": "llmp-pretrain",
+   "number": 3,
+   "code": "pretrain",
+   "spec": "training",
+   "level": 2,
+   "title": "Pretrain a GPT-2-class model end to end",
+   "table_title": "Pretrain end to end",
+   "summary": "Run the nanochat pipeline end to end (tokenizer, pretraining, supervised fine-tuning, RL and a KV-cached inference engine) to get a small chat model you trained yourself, then change one thing and measure its effect.",
+   "proves": "You can run and reason about a full LLM training pipeline, from data to a chat model, and run a controlled experiment on it.",
+   "why": "Mixed precision, distributed data parallel and learning-rate schedules only make sense once you have watched a real run. A single ablation turns following a recipe into research.",
+   "stack": [
+    "PyTorch",
+    "nanochat",
+    "distributed data parallel",
+    "bf16",
+    "a rented 8×H100 node"
+   ],
+   "weeks": 2.0,
+   "estHours": 30,
+   "core": false,
+   "track": "ai",
+   "areas": [],
+   "schedule": [],
+   "milestones": [
+    {
+     "id": "llmp-pretrain-m1",
+     "title": "Small-depth debug run",
+     "detail": "Run the full pipeline at small depth on one Kaggle GPU and read every stage.",
+     "hours": 8,
+     "stretch": false
+    },
+    {
+     "id": "llmp-pretrain-m2",
+     "title": "Speedrun on 8×H100",
+     "detail": "The full nanochat speedrun on a rented node, with logs saved.",
+     "hours": 6,
+     "stretch": false
+    },
+    {
+     "id": "llmp-pretrain-m3",
+     "title": "Ablation",
+     "detail": "Change one thing (a data mix, an architecture tweak or an optimizer) and rerun.",
+     "hours": 10,
+     "stretch": false
+    },
+    {
+     "id": "llmp-pretrain-m4",
+     "title": "Training report",
+     "detail": "Loss curves, CORE score, tokens per second, MFU and the ablation result.",
+     "hours": 6,
+     "stretch": false
+    }
+   ],
+   "done_when": [
+    {
+     "id": "llmp-pretrain-d1",
+     "text": "A chat model you trained yourself answers prompts through the KV-cached engine."
+    },
+    {
+     "id": "llmp-pretrain-d2",
+     "text": "The training report shows loss curves, CORE score, tokens per second and MFU."
+    },
+    {
+     "id": "llmp-pretrain-d3",
+     "text": "The ablation is measured against the baseline run with the same budget."
+    }
+   ],
+   "hardware_note": "Debug on one Kaggle GPU at small depth, then one rented 8×H100 run (about $48 per the nanochat README). A single GPU also works with gradient accumulation, about 8 times slower.",
+   "read_first": [
+    {
+     "title": "nanochat",
+     "url": "https://github.com/karpathy/nanochat",
+     "library_id": "nanochat"
+    },
+    {
+     "title": "build-nanogpt",
+     "url": "https://github.com/karpathy/build-nanogpt",
+     "library_id": "repo-karpathy-build-nanogpt"
+    },
+    {
+     "title": "The Ultra-Scale Playbook",
+     "url": "https://huggingface.co/spaces/nanotron/ultrascale-playbook",
+     "library_id": "ultra-scale-playbook"
+    },
+    {
+     "title": "llm.c",
+     "url": "https://github.com/karpathy/llm.c",
+     "library_id": "repo-llm-c"
+    },
+    {
+     "title": "Missing Semester",
+     "url": "https://missing.csail.mit.edu/",
+     "library_id": "missing-semester"
+    }
+   ],
+   "tech_doc": {
+    "url": "https://claude.ai/artifact/S8FfcePhKPoi781GtnPFNL",
+    "tab": "Tab 1"
+   },
+   "related": [],
+   "roles": []
+  },
+  {
+   "id": "llmp-moe",
+   "number": 4,
+   "code": "moe",
+   "spec": "training",
+   "level": 3,
+   "title": "Mixture-of-Experts LLM from scratch",
+   "table_title": "MoE from scratch",
+   "summary": "Replace the MLP in your GPT with a sparse MoE layer (top-k router, load-balancing loss, expert capacity and token dropping), add DeepSeek-style fine-grained and shared experts, and compare dense and MoE models at equal active parameters.",
+   "proves": "You understand routing, load balancing and why MoE gives more capacity per FLOP, and why it is hard to serve.",
+   "why": "Most frontier open models are MoE. Training one yourself makes later work on grouped GEMM kernels and MoE serving concrete.",
+   "stack": [
+    "PyTorch",
+    "your Project 2 model",
+    "Kaggle T4s",
+    "a rented A100"
+   ],
+   "weeks": 2.7,
+   "estHours": 40,
+   "core": false,
+   "track": "ai",
+   "areas": [],
+   "schedule": [],
+   "milestones": [
+    {
+     "id": "llmp-moe-m1",
+     "title": "Sparse MoE layer",
+     "detail": "Top-k router, expert MLPs, and the dispatch and combine steps.",
+     "hours": 10,
+     "stretch": false
+    },
+    {
+     "id": "llmp-moe-m2",
+     "title": "Load balancing",
+     "detail": "Auxiliary loss, expert capacity and token dropping, with utilization logging.",
+     "hours": 8,
+     "stretch": false
+    },
+    {
+     "id": "llmp-moe-m3",
+     "title": "Fine-grained and shared experts",
+     "detail": "DeepSeek-style expert segmentation and always-on shared experts.",
+     "hours": 8,
+     "stretch": false
+    },
+    {
+     "id": "llmp-moe-m4",
+     "title": "Dense versus MoE",
+     "detail": "Train both at equal active parameters and plot loss against FLOPs.",
+     "hours": 14,
+     "stretch": false
+    }
+   ],
+   "done_when": [
+    {
+     "id": "llmp-moe-d1",
+     "text": "A plot of loss against training FLOPs compares dense and MoE models."
+    },
+    {
+     "id": "llmp-moe-d2",
+     "text": "Expert-utilization heatmaps show a router that stays balanced without collapsing."
+    },
+    {
+     "id": "llmp-moe-d3",
+     "text": "Fine-grained and shared experts are compared with the plain top-k layer."
+    }
+   ],
+   "hardware_note": "Kaggle T4s for small runs; a few rented A100 hours for the dense-versus-MoE comparison.",
+   "read_first": [
+    {
+     "title": "Mixture of Experts Explained",
+     "url": "https://huggingface.co/blog/moe",
+     "library_id": null
+    },
+    {
+     "title": "makeMoE",
+     "url": "https://github.com/AviSoori1x/makeMoE",
+     "library_id": null
+    },
+    {
+     "title": "DeepSeekMoE paper",
+     "url": "https://arxiv.org/abs/2401.06066v1",
+     "library_id": "paper-deepseekmoe"
+    },
+    {
+     "title": "MegaBlocks paper",
+     "url": "https://arxiv.org/abs/2211.15841v1",
+     "library_id": "paper-megablocks"
+    },
+    {
+     "title": "Understanding Deep Learning",
+     "url": "https://udlbook.github.io/udlbook/",
+     "library_id": "udl-book"
+    }
+   ],
+   "tech_doc": {
+    "url": "https://claude.ai/artifact/S8FfcePhKPoi781GtnPFNL",
+    "tab": "Tab 1"
+   },
+   "related": [],
+   "roles": []
+  },
+  {
+   "id": "llmp-finetune",
+   "number": 5,
+   "code": "finetune",
+   "spec": "training",
+   "level": 2,
+   "title": "Fine-tuning: LoRA, QLoRA, SFT and preference tuning",
+   "table_title": "LoRA, QLoRA and DPO",
+   "summary": "Write LoRA yourself, then QLoRA on 4-bit weights, instruction-tune an open 1B to 8B model on a task you care about (for example Uzbek or Russian instructions), run DPO or GRPO on top, and compare with TRL and Unsloth.",
+   "proves": "You can adapt an open model to a real task cheaply and show, with an eval, that it got better.",
+   "why": "Fine-tuning is how most teams use open models. Writing LoRA yourself and beating or matching Unsloth on memory shows you understand what the libraries do.",
+   "stack": [
+    "PyTorch",
+    "bitsandbytes",
+    "Hugging Face TRL",
+    "Unsloth",
+    "Kaggle",
+    "Modal"
+   ],
+   "weeks": 2.7,
+   "estHours": 40,
+   "core": false,
+   "track": "ai",
+   "areas": [],
+   "schedule": [],
+   "milestones": [
+    {
+     "id": "llmp-finetune-m1",
+     "title": "LoRA from scratch",
+     "detail": "A LoRA wrapper around linear layers, with merge and unmerge, tested on a small model.",
+     "hours": 8,
+     "stretch": false
+    },
+    {
+     "id": "llmp-finetune-m2",
+     "title": "QLoRA",
+     "detail": "LoRA on 4-bit NF4 base weights with paged optimizers.",
+     "hours": 8,
+     "stretch": false
+    },
+    {
+     "id": "llmp-finetune-m3",
+     "title": "Instruction tuning",
+     "detail": "SFT on your task with the right chat template, plus an eval set.",
+     "hours": 12,
+     "stretch": false
+    },
+    {
+     "id": "llmp-finetune-m4",
+     "title": "Preference tuning",
+     "detail": "DPO or GRPO on top of the SFT model, compared with TRL and Unsloth.",
+     "hours": 12,
+     "stretch": false
+    }
+   ],
+   "done_when": [
+    {
+     "id": "llmp-finetune-d1",
+     "text": "The adapter is published on Hugging Face with a before-and-after eval table against the base model."
+    },
+    {
+     "id": "llmp-finetune-d2",
+     "text": "Your LoRA is compared with Unsloth on speed and memory."
+    },
+    {
+     "id": "llmp-finetune-d3",
+     "text": "DPO or GRPO improves the eval over SFT alone, or the README explains why not."
+    }
+   ],
+   "hardware_note": "A 1B model with QLoRA fits on your laptop; use Kaggle for 3B and Modal A100 hours for 8B.",
+   "read_first": [
+    {
+     "title": "LoRA paper",
+     "url": "https://arxiv.org/abs/2106.09685",
+     "library_id": "paper-lora"
+    },
+    {
+     "title": "QLoRA paper",
+     "url": "https://arxiv.org/abs/2305.14314",
+     "library_id": "paper-qlora"
+    },
+    {
+     "title": "TRL",
+     "url": "https://github.com/huggingface/trl",
+     "library_id": "practice-hf-trl"
+    },
+    {
+     "title": "Unsloth",
+     "url": "https://github.com/unslothai/unsloth",
+     "library_id": "practice-unsloth"
+    },
+    {
+     "title": "CS336 Assignment 5: Alignment and Reasoning RL",
+     "url": "https://github.com/stanford-cs336/assignment5-alignment",
+     "library_id": "repo-stanford-cs336-assignment5"
+    },
+    {
+     "title": "Hugging Face Deep RL Course",
+     "url": "https://huggingface.co/learn/deep-rl-course/unit0/introduction",
+     "library_id": "hf-deep-rl-course"
+    }
+   ],
+   "tech_doc": {
+    "url": "https://claude.ai/artifact/S8FfcePhKPoi781GtnPFNL",
+    "tab": "Tab 1"
+   },
+   "related": [],
+   "roles": []
+  },
+  {
+   "id": "llmp-diffusion",
+   "number": 6,
+   "code": "diffusion",
+   "spec": "diffusion",
+   "level": 2,
+   "title": "Diffusion: DDPM to a latent Diffusion Transformer",
+   "table_title": "DDPM to latent DiT",
+   "summary": "In three steps: a DDPM with a U-Net on MNIST and CIFAR-10, the same model retrained with flow matching, then a class-conditional Diffusion Transformer in a VAE latent space with classifier-free guidance, finished with a speed pass.",
+   "proves": "You understand diffusion from the math to a fast sampler, and can apply the same inference-speed thinking as for LLMs.",
+   "why": "Diffusion models drive image and video generation and are a large share of GPU inference. Ending with a speed pass ties them to the rest of the path.",
+   "stack": [
+    "PyTorch",
+    "a pretrained VAE",
+    "torch.compile",
+    "bf16",
+    "FID evaluation"
+   ],
+   "weeks": 3.0,
+   "estHours": 45,
+   "core": false,
+   "track": "ai",
+   "areas": [],
+   "schedule": [],
+   "milestones": [
+    {
+     "id": "llmp-diffusion-m1",
+     "title": "DDPM with a U-Net",
+     "detail": "Noise schedule, denoising U-Net and sampler on MNIST and CIFAR-10.",
+     "hours": 12,
+     "stretch": false
+    },
+    {
+     "id": "llmp-diffusion-m2",
+     "title": "Flow matching",
+     "detail": "Retrain the same model with a flow-matching objective and compare.",
+     "hours": 8,
+     "stretch": false
+    },
+    {
+     "id": "llmp-diffusion-m3",
+     "title": "Latent DiT",
+     "detail": "A class-conditional Diffusion Transformer on VAE latents with classifier-free guidance.",
+     "hours": 15,
+     "stretch": false
+    },
+    {
+     "id": "llmp-diffusion-m4",
+     "title": "Speed pass",
+     "detail": "DDIM or few-step sampling, bf16 and torch.compile, measured step by step.",
+     "hours": 10,
+     "stretch": false
+    }
+   ],
+   "done_when": [
+    {
+     "id": "llmp-diffusion-d1",
+     "text": "FID is reported for the DDPM, flow-matching and DiT models."
+    },
+    {
+     "id": "llmp-diffusion-d2",
+     "text": "A sample grid is published for each step."
+    },
+    {
+     "id": "llmp-diffusion-d3",
+     "text": "A sampling-speed table shows images per second before and after each optimization."
+    }
+   ],
+   "hardware_note": "MNIST and CIFAR-10 on your laptop or Kaggle; the latent DiT on Kaggle or a few rented A100 hours.",
+   "read_first": [
+    {
+     "title": "MIT 6.S184: Introduction to Flow Matching and Diffusion Models",
+     "url": "https://diffusion.csail.mit.edu/2026/",
+     "library_id": "course-mit-6s184-flow-matching-diffusion"
+    },
+    {
+     "title": "fast.ai Part 2",
+     "url": "https://course.fast.ai/Lessons/part2.html",
+     "library_id": "fastai-part-2"
+    },
+    {
+     "title": "DDPM paper",
+     "url": "https://arxiv.org/abs/2006.11239",
+     "library_id": "ddpm"
+    },
+    {
+     "title": "DiT paper",
+     "url": "https://arxiv.org/abs/2212.09748",
+     "library_id": "dit"
+    },
+    {
+     "title": "Harvard Stat 110",
+     "url": "https://stat110.hsites.harvard.edu/",
+     "library_id": "harvard-stat-110"
+    }
+   ],
+   "tech_doc": {
+    "url": "https://claude.ai/artifact/S8FfcePhKPoi781GtnPFNL",
+    "tab": "Tab 1"
+   },
+   "related": [],
+   "roles": []
+  },
+  {
+   "id": "llmp-fast-decode",
+   "number": 7,
+   "code": "fast-decode",
+   "spec": "inference",
+   "level": 2,
+   "title": "Fast single-request inference engine",
+   "table_title": "Fast single-request engine",
+   "summary": "A decode loop for Llama-style and Qwen-style models with a preallocated KV cache and sampling, then the speed ladder (bf16, torch.compile, static shapes, CUDA graphs), then the hot path ported to C++ and CUDA.",
+   "proves": "You understand prefill versus decode, why decode is bandwidth bound, and how to approach the hardware limit.",
+   "why": "This starts the engine that grows through Project 13. Showing decode speed as a percentage of memory bandwidth is how inference engineers think.",
+   "stack": [
+    "PyTorch",
+    "torch.compile",
+    "CUDA graphs",
+    "C++",
+    "CUDA"
+   ],
+   "weeks": 2.7,
+   "estHours": 40,
+   "core": false,
+   "track": "inference",
+   "areas": [],
+   "schedule": [],
+   "milestones": [
+    {
+     "id": "llmp-fast-decode-m1",
+     "title": "Decode loop and KV cache",
+     "detail": "Prefill and decode with a preallocated KV cache and greedy, temperature, top-k and top-p sampling.",
+     "hours": 10,
+     "stretch": false
+    },
+    {
+     "id": "llmp-fast-decode-m2",
+     "title": "Speed ladder",
+     "detail": "bf16, torch.compile, static shapes and CUDA graphs, measured at each step.",
+     "hours": 12,
+     "stretch": false
+    },
+    {
+     "id": "llmp-fast-decode-m3",
+     "title": "C++ and CUDA hot path",
+     "detail": "Port the decode step to C++ and CUDA, following the yalm write-up.",
+     "hours": 14,
+     "stretch": false
+    },
+    {
+     "id": "llmp-fast-decode-m4",
+     "title": "Bandwidth report",
+     "detail": "Decode tokens per second as a percentage of the GPU's memory-bandwidth limit.",
+     "hours": 4,
+     "stretch": false
+    }
+   ],
+   "done_when": [
+    {
+     "id": "llmp-fast-decode-d1",
+     "text": "A table shows time to first token and decode tokens per second at each optimization."
+    },
+    {
+     "id": "llmp-fast-decode-d2",
+     "text": "Decode speed is shown as a percentage of the GPU's memory-bandwidth limit."
+    },
+    {
+     "id": "llmp-fast-decode-d3",
+     "text": "The engine beats Hugging Face generate on the same model and GPU."
+    }
+   ],
+   "hardware_note": "Your laptop GPU with a 0.5B to 1B model; the bandwidth limit is easy to see there.",
+   "read_first": [
+    {
+     "title": "Accelerating Generative AI with PyTorch II: GPT, Fast",
+     "url": "https://pytorch.org/blog/accelerating-generative-ai-2/",
+     "library_id": "article-pytorch-gpt-fast"
+    },
+    {
+     "title": "gpt-fast",
+     "url": "https://github.com/meta-pytorch/gpt-fast",
+     "library_id": "repo-gpt-fast"
+    },
+    {
+     "title": "Fast LLM Inference From Scratch",
+     "url": "https://andrewkchan.dev/posts/yalm.html",
+     "library_id": "article-andrewkchan-yalm"
+    },
+    {
+     "title": "GPU MODE lectures",
+     "url": "https://github.com/gpu-mode/lectures",
+     "library_id": "gpu-mode-lectures"
+    },
+    {
+     "title": "Stanford CS149: Parallel Computing",
+     "url": "https://gfxcourses.stanford.edu/cs149/fall25",
+     "library_id": "cs149"
+    }
+   ],
+   "tech_doc": {
+    "url": "https://claude.ai/artifact/S8FfcePhKPoi781GtnPFNL",
+    "tab": "Tab 1"
+   },
+   "related": [],
+   "roles": []
+  },
+  {
+   "id": "llmp-quant",
+   "number": 8,
+   "code": "quant",
+   "spec": "inference",
+   "level": 2,
+   "title": "Quantization: int8, GPTQ and AWQ",
+   "table_title": "int8, GPTQ and AWQ",
+   "summary": "Weight-only int8 and int4 quantization with group-wise scales, GPTQ and AWQ written yourself, and an int4 dequantize-and-matmul kernel (Triton first, CUDA later), compared against llama.cpp's GGUF formats.",
+   "proves": "You understand quantization error, calibration and why weight-only quantization speeds up memory-bound decode.",
+   "why": "Quantization is the cheapest large speed-up in inference and decides what fits on a small GPU. Running a 3B or 4B model on a 4 GB laptop GPU is a memorable result.",
+   "stack": [
+    "PyTorch",
+    "Triton",
+    "CUDA",
+    "llama.cpp (baseline)"
+   ],
+   "weeks": 2.0,
+   "estHours": 30,
+   "core": false,
+   "track": "inference",
+   "areas": [],
+   "schedule": [],
+   "milestones": [
+    {
+     "id": "llmp-quant-m1",
+     "title": "Group-wise int8 and int4",
+     "detail": "Weight-only quantization with group-wise scales and a perplexity check.",
+     "hours": 6,
+     "stretch": false
+    },
+    {
+     "id": "llmp-quant-m2",
+     "title": "GPTQ",
+     "detail": "Second-order, layer-by-layer quantization with calibration data.",
+     "hours": 8,
+     "stretch": false
+    },
+    {
+     "id": "llmp-quant-m3",
+     "title": "AWQ",
+     "detail": "Activation-aware scaling of salient weight channels.",
+     "hours": 6,
+     "stretch": false
+    },
+    {
+     "id": "llmp-quant-m4",
+     "title": "int4 matmul kernel",
+     "detail": "A dequantize-and-matmul kernel in Triton, plugged into your engine.",
+     "hours": 10,
+     "stretch": false
+    }
+   ],
+   "done_when": [
+    {
+     "id": "llmp-quant-d1",
+     "text": "Perplexity and tokens per second are reported for fp16, int8, GPTQ 4-bit and AWQ 4-bit on the same model."
+    },
+    {
+     "id": "llmp-quant-d2",
+     "text": "A 3B or 4B model runs fully on the 4 GB laptop GPU at a usable speed."
+    },
+    {
+     "id": "llmp-quant-d3",
+     "text": "Results are compared with llama.cpp's GGUF formats."
+    }
+   ],
+   "hardware_note": "Laptop GPU and Kaggle.",
+   "read_first": [
+    {
+     "title": "MIT 6.5940 EfficientML.ai",
+     "url": "https://efficientml.ai/",
+     "library_id": "mit-6-5940"
+    },
+    {
+     "title": "AWQ paper",
+     "url": "https://arxiv.org/abs/2306.00978",
+     "library_id": "awq"
+    },
+    {
+     "title": "QLoRA paper",
+     "url": "https://arxiv.org/abs/2305.14314",
+     "library_id": "paper-qlora"
+    },
+    {
+     "title": "llama.cpp",
+     "url": "https://github.com/ggml-org/llama.cpp",
+     "library_id": "llama-cpp"
+    },
+    {
+     "title": "3Blue1Brown Linear Algebra",
+     "url": "https://3blue1brown.com/topics/linear-algebra",
+     "library_id": "3b1b-linear-algebra"
+    }
+   ],
+   "tech_doc": {
+    "url": "https://claude.ai/artifact/S8FfcePhKPoi781GtnPFNL",
+    "tab": "Tab 1"
+   },
+   "related": [],
+   "roles": []
+  },
+  {
+   "id": "llmp-specdec",
+   "number": 9,
+   "code": "specdec",
+   "spec": "inference",
+   "level": 3,
+   "title": "Speculative decoding",
+   "table_title": "Speculative decoding",
+   "summary": "Draft-model speculative decoding with the exact rejection-sampling rule, then self-speculation with Medusa-style heads or an EAGLE-style draft head that you train, measuring acceptance rate and speed-up across prompts.",
+   "proves": "You can trade spare compute for latency while keeping the output distribution exactly the same.",
+   "why": "Speculative decoding is in every major serving engine. Proving its correctness with a test, not just showing a speed-up, is what makes the work credible.",
+   "stack": [
+    "PyTorch",
+    "your Project 7 engine",
+    "a small draft model",
+    "Kaggle"
+   ],
+   "weeks": 1.7,
+   "estHours": 25,
+   "core": false,
+   "track": "inference",
+   "areas": [],
+   "schedule": [],
+   "milestones": [
+    {
+     "id": "llmp-specdec-m1",
+     "title": "Draft-model speculation",
+     "detail": "A draft model proposes tokens and the target verifies them in one pass.",
+     "hours": 7,
+     "stretch": false
+    },
+    {
+     "id": "llmp-specdec-m2",
+     "title": "Exact rejection sampling",
+     "detail": "The acceptance rule that keeps the target distribution, with a statistical test.",
+     "hours": 6,
+     "stretch": false
+    },
+    {
+     "id": "llmp-specdec-m3",
+     "title": "Draft heads",
+     "detail": "Train Medusa-style heads or an EAGLE-style draft head on the target model.",
+     "hours": 8,
+     "stretch": false
+    },
+    {
+     "id": "llmp-specdec-m4",
+     "title": "Speed-up study",
+     "detail": "Acceptance rate and speed-up by task type and draft length.",
+     "hours": 4,
+     "stretch": false
+    }
+   ],
+   "done_when": [
+    {
+     "id": "llmp-specdec-d1",
+     "text": "A test shows the speculative sampler gives the same output distribution as plain sampling."
+    },
+    {
+     "id": "llmp-specdec-d2",
+     "text": "A chart shows speed-up by task type."
+    },
+    {
+     "id": "llmp-specdec-d3",
+     "text": "Trained draft heads are compared with a separate draft model."
+    }
+   ],
+   "hardware_note": "Laptop for small draft and target pairs; Kaggle to train draft heads.",
+   "read_first": [
+    {
+     "title": "Fast Inference from Transformers via Speculative Decoding",
+     "url": "https://arxiv.org/abs/2211.17192",
+     "library_id": "speculative-decoding-leviathan"
+    },
+    {
+     "title": "Medusa",
+     "url": "https://arxiv.org/abs/2401.10774",
+     "library_id": "medusa"
+    },
+    {
+     "title": "EAGLE",
+     "url": "https://arxiv.org/abs/2401.15077",
+     "library_id": "eagle"
+    },
+    {
+     "title": "Harvard Stat 110",
+     "url": "https://stat110.hsites.harvard.edu/",
+     "library_id": "harvard-stat-110"
+    }
+   ],
+   "tech_doc": {
+    "url": "https://claude.ai/artifact/S8FfcePhKPoi781GtnPFNL",
+    "tab": "Tab 1"
+   },
+   "related": [],
+   "roles": []
+  },
+  {
+   "id": "llmp-serving",
+   "number": 10,
+   "code": "serving",
+   "spec": "serving",
+   "level": 3,
+   "title": "Serving engine: continuous batching, paged KV cache, OpenAI API",
+   "table_title": "Serving engine",
+   "summary": "Turn your engine into a server: continuous batching, a paged KV-cache block manager, prefix caching, chunked prefill, MoE support and a streaming OpenAI-compatible endpoint, load-tested against vLLM.",
+   "proves": "You know what production inference systems do and can measure throughput and tail latency against the standard.",
+   "why": "Serving many users at once is where inference cost is decided. A head-to-head benchmark with vLLM is the clearest proof of skill for inference teams.",
+   "stack": [
+    "Python",
+    "asyncio",
+    "FastAPI",
+    "PyTorch",
+    "vLLM (baseline)",
+    "Modal"
+   ],
+   "weeks": 3.7,
+   "estHours": 55,
+   "core": false,
+   "track": "inference",
+   "areas": [],
+   "schedule": [],
+   "milestones": [
+    {
+     "id": "llmp-serving-m1",
+     "title": "Scheduler and continuous batching",
+     "detail": "Requests join and leave the running batch at every step.",
+     "hours": 12,
+     "stretch": false
+    },
+    {
+     "id": "llmp-serving-m2",
+     "title": "Paged KV cache",
+     "detail": "A block manager with block tables, and prefix caching.",
+     "hours": 14,
+     "stretch": false
+    },
+    {
+     "id": "llmp-serving-m3",
+     "title": "Chunked prefill and MoE",
+     "detail": "Long prompts split across steps; your Project 4 MoE model served.",
+     "hours": 10,
+     "stretch": false
+    },
+    {
+     "id": "llmp-serving-m4",
+     "title": "OpenAI-compatible API",
+     "detail": "Streaming /v1/chat/completions with FastAPI.",
+     "hours": 7,
+     "stretch": false
+    },
+    {
+     "id": "llmp-serving-m5",
+     "title": "Load test against vLLM",
+     "detail": "Throughput and p50 and p99 latency against request rate on the same GPU.",
+     "hours": 12,
+     "stretch": false
+    }
+   ],
+   "done_when": [
+    {
+     "id": "llmp-serving-d1",
+     "text": "Throughput and p50 and p99 latency curves against request rate are published next to vLLM on the same hardware."
+    },
+    {
+     "id": "llmp-serving-d2",
+     "text": "The OpenAI Python client streams chat completions from your server."
+    },
+    {
+     "id": "llmp-serving-d3",
+     "text": "Prefix caching measurably cuts time to first token on shared prompts."
+    }
+   ],
+   "hardware_note": "Develop on your laptop with a 0.5B model; benchmark on a Modal L4 or A100.",
+   "read_first": [
+    {
+     "title": "Continuous batching for LLM inference",
+     "url": "https://anyscale.com/blog/continuous-batching-llm-inference",
+     "library_id": "article-anyscale-continuous-batching"
+    },
+    {
+     "title": "PagedAttention paper",
+     "url": "https://arxiv.org/abs/2309.06180",
+     "library_id": "pagedattention"
+    },
+    {
+     "title": "nano-vllm",
+     "url": "https://github.com/GeeeekExplorer/nano-vllm",
+     "library_id": "nano-vllm"
+    },
+    {
+     "title": "vLLM",
+     "url": "https://github.com/vllm-project/vllm",
+     "library_id": "repo-vllm"
+    },
+    {
+     "title": "SGLang",
+     "url": "https://docs.sglang.io/",
+     "library_id": "sglang-docs"
+    },
+    {
+     "title": "CMU 11-868: LLM Systems",
+     "url": "https://llmsystem.github.io/llmsystem2026spring",
+     "library_id": null
+    }
+   ],
+   "tech_doc": {
+    "url": "https://claude.ai/artifact/S8FfcePhKPoi781GtnPFNL",
+    "tab": "Tab 1"
+   },
+   "related": [],
+   "roles": []
+  },
+  {
+   "id": "llmp-sgemm",
+   "number": 11,
+   "code": "sgemm",
+   "spec": "kernels",
+   "level": 3,
+   "title": "CUDA from zero to a fast SGEMM",
+   "table_title": "CUDA to fast SGEMM",
+   "summary": "Warm up with GPU Puzzles and kernels for vector add, reduction, softmax, layer norm and transpose, then take a single-precision matmul from naive to tiled, register-blocked and vectorized versions approaching cuBLAS, and finish with a tensor-core version.",
+   "proves": "You can write and profile CUDA kernels and explain each speed-up from the hardware.",
+   "why": "This is the most direct match for NVIDIA GPU computing roles. A matmul worklog with Nsight Compute evidence is a well-known, respected portfolio piece.",
+   "stack": [
+    "CUDA C++",
+    "Nsight Compute",
+    "cuBLAS (baseline)",
+    "your laptop GPU",
+    "a Modal H100"
+   ],
+   "weeks": 3.0,
+   "estHours": 45,
+   "core": false,
+   "track": "inference",
+   "areas": [],
+   "schedule": [],
+   "milestones": [
+    {
+     "id": "llmp-sgemm-m1",
+     "title": "GPU Puzzles and basic kernels",
+     "detail": "GPU Puzzles, then vector add, reduction, softmax, layer norm and transpose.",
+     "hours": 10,
+     "stretch": false
+    },
+    {
+     "id": "llmp-sgemm-m2",
+     "title": "Naive to tiled SGEMM",
+     "detail": "Naive, coalesced and shared-memory tiled matmul kernels.",
+     "hours": 10,
+     "stretch": false
+    },
+    {
+     "id": "llmp-sgemm-m3",
+     "title": "Register blocking and vectorization",
+     "detail": "Thread-level tiling, vectorized loads and bank-conflict fixes.",
+     "hours": 13,
+     "stretch": false
+    },
+    {
+     "id": "llmp-sgemm-m4",
+     "title": "Tensor cores",
+     "detail": "A WMMA half-precision matmul.",
+     "hours": 6,
+     "stretch": false
+    },
+    {
+     "id": "llmp-sgemm-m5",
+     "title": "Worklog",
+     "detail": "GFLOPS chart and Nsight Compute evidence for every version, on two GPUs.",
+     "hours": 6,
+     "stretch": false
+    }
+   ],
+   "done_when": [
+    {
+     "id": "llmp-sgemm-d1",
+     "text": "A worklog post shows GFLOPS for each kernel version as a percentage of cuBLAS, on the laptop GPU and an H100."
+    },
+    {
+     "id": "llmp-sgemm-d2",
+     "text": "Nsight Compute screenshots explain each jump in speed."
+    },
+    {
+     "id": "llmp-sgemm-d3",
+     "text": "Every kernel is checked against a reference implementation in tests."
+    }
+   ],
+   "hardware_note": "Laptop GPU (Ampere, compute capability 8.6); one H100 run on Modal to compare architectures.",
+   "read_first": [
+    {
+     "title": "GPU Puzzles",
+     "url": "https://github.com/srush/GPU-Puzzles",
+     "library_id": "gpu-puzzles"
+    },
+    {
+     "title": "How to Optimize a CUDA Matmul Kernel for cuBLAS-like Performance",
+     "url": "https://siboehm.com/articles/22/CUDA-MMM",
+     "library_id": "siboehm-cuda-matmul"
+    },
+    {
+     "title": "GPU MODE lectures",
+     "url": "https://github.com/gpu-mode/lectures",
+     "library_id": "gpu-mode-lectures"
+    },
+    {
+     "title": "CUDA C++ Programming Guide",
+     "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html",
+     "library_id": "cuda-guide"
+    },
+    {
+     "title": "learncpp.com",
+     "url": "https://www.learncpp.com/",
+     "library_id": "learncpp"
+    },
+    {
+     "title": "Stanford CS149: Parallel Computing",
+     "url": "https://gfxcourses.stanford.edu/cs149/fall25",
+     "library_id": "cs149"
+    }
+   ],
+   "tech_doc": {
+    "url": "https://claude.ai/artifact/S8FfcePhKPoi781GtnPFNL",
+    "tab": "Tab 1"
+   },
+   "related": [],
+   "roles": []
+  },
+  {
+   "id": "llmp-triton",
+   "number": 12,
+   "code": "triton",
+   "spec": "kernels",
+   "level": 3,
+   "title": "Triton kernels: fused ops and FlashAttention",
+   "table_title": "Triton and FlashAttention",
+   "summary": "Triton kernels for fused softmax, RMSNorm, SwiGLU, an autotuned matmul, and FlashAttention forward and backward, plugged into your model and engine with correctness tests against PyTorch.",
+   "proves": "You can write fused, IO-aware GPU kernels and integrate them into a real model.",
+   "why": "Kernel fusion and FlashAttention are the core of modern LLM performance. Triton is how many teams write new kernels quickly.",
+   "stack": [
+    "Triton",
+    "PyTorch",
+    "your laptop GPU",
+    "a Modal H100"
+   ],
+   "weeks": 3.0,
+   "estHours": 45,
+   "core": false,
+   "track": "inference",
+   "areas": [],
+   "schedule": [],
+   "milestones": [
+    {
+     "id": "llmp-triton-m1",
+     "title": "Triton Puzzles and fused ops",
+     "detail": "Triton Puzzles, then fused softmax, RMSNorm and SwiGLU.",
+     "hours": 10,
+     "stretch": false
+    },
+    {
+     "id": "llmp-triton-m2",
+     "title": "Autotuned matmul",
+     "detail": "A Triton matmul with autotuned block sizes.",
+     "hours": 7,
+     "stretch": false
+    },
+    {
+     "id": "llmp-triton-m3",
+     "title": "FlashAttention forward",
+     "detail": "Tiled attention with online softmax.",
+     "hours": 12,
+     "stretch": false
+    },
+    {
+     "id": "llmp-triton-m4",
+     "title": "FlashAttention backward",
+     "detail": "The backward pass with recomputation, tested against PyTorch.",
+     "hours": 10,
+     "stretch": false
+    },
+    {
+     "id": "llmp-triton-m5",
+     "title": "Integration and benchmark",
+     "detail": "Kernels inside your model and engine; the H100 attention benchmark.",
+     "hours": 6,
+     "stretch": false
+    }
+   ],
+   "done_when": [
+    {
+     "id": "llmp-triton-d1",
+     "text": "The FlashAttention kernel beats PyTorch's naive attention and comes within a stated percentage of FlashAttention-2 at several sequence lengths."
+    },
+    {
+     "id": "llmp-triton-d2",
+     "text": "Forward and backward gradient tests pass against PyTorch."
+    },
+    {
+     "id": "llmp-triton-d3",
+     "text": "Your model and engine run with the fused kernels."
+    }
+   ],
+   "hardware_note": "Laptop GPU; a Modal H100 for the final attention benchmark.",
+   "read_first": [
+    {
+     "title": "Triton Puzzles",
+     "url": "https://github.com/srush/Triton-Puzzles",
+     "library_id": "triton-puzzles"
+    },
+    {
+     "title": "Triton fused softmax tutorial",
+     "url": "https://triton-lang.org/main/getting-started/tutorials/02-fused-softmax.html",
+     "library_id": "tutorial-triton-fused-softmax"
+    },
+    {
+     "title": "CS336 Assignment 2: Systems",
+     "url": "https://github.com/stanford-cs336/assignment2-systems",
+     "library_id": "repo-stanford-cs336-assignment2"
+    },
+    {
+     "title": "FlashAttention paper",
+     "url": "https://arxiv.org/abs/2205.14135",
+     "library_id": "paper-flashattention"
+    },
+    {
+     "title": "FlashAttention-2 paper",
+     "url": "https://arxiv.org/abs/2307.08691",
+     "library_id": "flashattention-2"
+    },
+    {
+     "title": "flash-attention-minimal",
+     "url": "https://www.github.com/tspeterkim/flash-attention-minimal",
+     "library_id": null
+    }
+   ],
+   "tech_doc": {
+    "url": "https://claude.ai/artifact/S8FfcePhKPoi781GtnPFNL",
+    "tab": "Tab 1"
+   },
+   "related": [],
+   "roles": []
+  },
+  {
+   "id": "llmp-capstone",
+   "number": 13,
+   "code": "capstone",
+   "spec": "capstone",
+   "level": 3,
+   "title": "Capstone: your kernels inside your engine, MoE included",
+   "table_title": "Kernels inside your engine",
+   "summary": "Replace the PyTorch ops in your server with your own kernels: a paged-attention decode kernel reading your block table, fused RMSNorm and SwiGLU, your int4 matmul, and a grouped GEMM for MoE experts, then serve your MoE model and a public one through the OpenAI API.",
+   "proves": "You understand how kernels, memory layout and scheduling interact in a real inference system.",
+   "why": "This is the daily work of inference teams, and it joins every earlier project into one flagship repo benchmarked against vLLM.",
+   "stack": [
+    "CUDA",
+    "Triton",
+    "PyTorch",
+    "Nsight Systems",
+    "your serving engine",
+    "a Modal H100"
+   ],
+   "weeks": 4.0,
+   "estHours": 60,
+   "core": false,
+   "track": "inference",
+   "areas": [],
+   "schedule": [],
+   "milestones": [
+    {
+     "id": "llmp-capstone-m1",
+     "title": "Paged-attention decode kernel",
+     "detail": "A decode attention kernel that reads your block table directly.",
+     "hours": 16,
+     "stretch": false
+    },
+    {
+     "id": "llmp-capstone-m2",
+     "title": "Fused ops and int4",
+     "detail": "Fused RMSNorm and SwiGLU and your int4 matmul inside the server.",
+     "hours": 10,
+     "stretch": false
+    },
+    {
+     "id": "llmp-capstone-m3",
+     "title": "MoE grouped GEMM",
+     "detail": "Token permutation, a grouped GEMM over experts and un-permutation.",
+     "hours": 16,
+     "stretch": false
+    },
+    {
+     "id": "llmp-capstone-m4",
+     "title": "Serve dense and MoE models",
+     "detail": "Your Project 4 MoE model and a public MoE model through the OpenAI API.",
+     "hours": 8,
+     "stretch": false
+    },
+    {
+     "id": "llmp-capstone-m5",
+     "title": "Results page",
+     "detail": "Comparison with vLLM and a per-kernel time breakdown from Nsight Systems.",
+     "hours": 10,
+     "stretch": false
+    }
+   ],
+   "done_when": [
+    {
+     "id": "llmp-capstone-d1",
+     "text": "A results page compares your engine with vLLM on throughput, latency and memory for a dense and an MoE model."
+    },
+    {
+     "id": "llmp-capstone-d2",
+     "text": "A per-kernel time breakdown from Nsight Systems is published."
+    },
+    {
+     "id": "llmp-capstone-d3",
+     "text": "All custom kernels pass correctness tests against PyTorch references."
+    }
+   ],
+   "hardware_note": "Modal H100 for the final benchmarks; laptop for development.",
+   "read_first": [
+    {
+     "title": "Accelerating MoEs with a Triton persistent cache-aware grouped GEMM kernel",
+     "url": "https://pytorch.org/blog/accelerating-moes-with-a-triton-persistent-cache-aware-grouped-gemm-kernel/",
+     "library_id": "article-pytorch-triton-moe-grouped-gemm"
+    },
+    {
+     "title": "Accelerating MoE model inference",
+     "url": "https://pytorch.org/blog/accelerating-moe-model/",
+     "library_id": "article-pytorch-accelerating-moe-model"
+    },
+    {
+     "title": "Llama-1B megakernel post",
+     "url": "https://hazyresearch.stanford.edu/blog/2025-05-27-no-bubbles",
+     "library_id": "article-hazy-no-bubbles-megakernel"
+    },
+    {
+     "title": "vLLM",
+     "url": "https://github.com/vllm-project/vllm",
+     "library_id": "repo-vllm"
+    },
+    {
+     "title": "GPU MODE lectures",
+     "url": "https://github.com/gpu-mode/lectures",
+     "library_id": "gpu-mode-lectures"
+    }
+   ],
+   "tech_doc": {
+    "url": "https://claude.ai/artifact/S8FfcePhKPoi781GtnPFNL",
+    "tab": "Tab 1"
+   },
+   "related": [],
+   "roles": []
+  },
+  {
+   "id": "llmp-agent",
+   "number": 14,
+   "code": "agent",
+   "spec": "capstone",
+   "level": 3,
+   "title": "Your own agent assistant on your own engine",
+   "table_title": "Agent assistant",
+   "summary": "An original personal-assistant app: one chat where a coordinator agent answers you, hands long jobs to background workers, tracks them as tasks, keeps a long-term memory file, runs scheduled check-ins and reaches your apps through MCP connectors, running on your own serving engine.",
+   "proves": "You can build a useful agent system and measure how your engine's serving choices affect its latency and cost.",
+   "why": "Agents stress serving in ways chat does not: long contexts, many turns and shared prefixes. Running one on your own engine closes the loop from kernels to product.",
+   "stack": [
+    "Python",
+    "FastAPI",
+    "a web front end",
+    "Model Context Protocol",
+    "your serving engine",
+    "a hosted model as fallback"
+   ],
+   "weeks": 3.7,
+   "estHours": 55,
+   "core": false,
+   "track": "ai",
+   "areas": [],
+   "schedule": [],
+   "milestones": [
+    {
+     "id": "llmp-agent-m1",
+     "title": "Coordinator chat",
+     "detail": "A chat with tool calling and structured JSON output on your engine.",
+     "hours": 12,
+     "stretch": false
+    },
+    {
+     "id": "llmp-agent-m2",
+     "title": "Workers and tasks",
+     "detail": "Background worker agents for long jobs, tracked as tasks.",
+     "hours": 12,
+     "stretch": false
+    },
+    {
+     "id": "llmp-agent-m3",
+     "title": "Memory and check-ins",
+     "detail": "A long-term memory file and scheduled check-ins.",
+     "hours": 9,
+     "stretch": false
+    },
+    {
+     "id": "llmp-agent-m4",
+     "title": "MCP connectors",
+     "detail": "Connect your apps through MCP.",
+     "hours": 8,
+     "stretch": false
+    },
+    {
+     "id": "llmp-agent-m5",
+     "title": "Evals and caching study",
+     "detail": "50 or more real tasks with success rate, and the prefix-caching effect on time to first token.",
+     "hours": 14,
+     "stretch": false
+    }
+   ],
+   "done_when": [
+    {
+     "id": "llmp-agent-d1",
+     "text": "A live demo video shows the assistant handling real tasks."
+    },
+    {
+     "id": "llmp-agent-d2",
+     "text": "An eval set of 50 or more real tasks reports success rate."
+    },
+    {
+     "id": "llmp-agent-d3",
+     "text": "A table shows how prefix caching in your engine cut time to first token for agent turns."
+    }
+   ],
+   "hardware_note": "Laptop for the app; your Modal-hosted engine or a hosted API for the model.",
+   "read_first": [
+    {
+     "title": "Building effective agents",
+     "url": "https://www.anthropic.com/engineering/building-effective-agents",
+     "library_id": "anthropic-building-effective-agents"
+    },
+    {
+     "title": "How we built our multi-agent research system",
+     "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+     "library_id": "article-anthropic-multi-agent-research"
+    },
+    {
+     "title": "Model Context Protocol specification",
+     "url": "https://modelcontextprotocol.io/specification/latest",
+     "library_id": "spec-mcp-specification"
+    },
+    {
+     "title": "MDN Learn web development",
+     "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+     "library_id": "course-mdn-learn-web-development"
+    },
+    {
+     "title": "FastAPI tutorial",
+     "url": "https://fastapi.tiangolo.com/tutorial/",
+     "library_id": "docs-fastapi-tutorial"
+    }
+   ],
+   "tech_doc": {
+    "url": "https://claude.ai/artifact/S8FfcePhKPoi781GtnPFNL",
+    "tab": "Tab 1"
+   },
+   "related": [],
+   "roles": []
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+overview: A server that answers many chat requests at once on one GPU. A scheduler adds and removes requests from the running
+  batch at every step, and the key-value cache is stored in small pages so memory is not wasted. It speaks the OpenAI API
+  and is benchmarked against vLLM.
+learn:
+- name: Continuous batching
+  ref: article-anyscale-continuous-batching
+- name: Paged KV cache
+  ref: pagedattention
+- name: A small reference
+  ref: nano-vllm
+- name: The standard to beat
+  ref: repo-vllm
+- name: Async web APIs
+  ref: docs-fastapi-tutorial
+stats:
+- value: p99
+  label: latency against request rate
+- value: '1'
+  label: 'baseline: vLLM, same GPU'
+components:
+- id: api
+  name: OpenAI API
+  role: Streams chat completions.
+  tech: FastAPI · SSE
+  talksTo:
+  - sched
+  kind: core
+- id: sched
+  name: Scheduler
+  role: Picks sequences each step; chunks prefills.
+  tech: asyncio
+  talksTo:
+  - blocks
+  - runner
+  kind: core
+- id: blocks
+  name: Block manager
+  role: Allocates and shares KV-cache blocks.
+  tech: Python
+  talksTo: []
+  kind: core
+- id: runner
+  name: Model runner
+  role: Runs one batched step over paged KV.
+  tech: PyTorch
+  talksTo:
+  - blocks
+  kind: core
+- id: load
+  name: Load tester
+  role: Sends requests at set rates and records latency.
+  tech: Python
+  talksTo:
+  - api
+  kind: offline
+- id: vllm
+  name: vLLM
+  role: Baseline on the same GPU and model.
+  tech: vLLM
+  talksTo: []
+  kind: external
+flow:
+- component: api
+  text: A request arrives at **/v1/chat/completions**.
+- component: sched
+  text: It joins the queue and the **running batch** at the next step.
+- component: blocks
+  text: The block manager assigns **KV pages**, reusing shared prefixes.
+- component: runner
+  text: One batched step produces a token for every running sequence.
+- component: api
+  text: New tokens stream back to each client.
+interface:
+  lang: python
+  code: |-
+    class Scheduler:
+        def add(self, req: Request) -> None: ...
+        def step(self) -> list[StepOutput]: ...  # one batched forward pass
+decisions:
+- choice: Design first, then read nano-vllm
+  instead: Copy nano-vllm
+  why: Your own design is what you can explain in an interview.
+- choice: Same GPU and model as vLLM
+  instead: Compare with published numbers
+  why: Only a same-hardware run is a fair comparison.
+watchOut: Tail latency is where schedulers fail. Always plot p99, not just averages, and test with bursty arrivals.

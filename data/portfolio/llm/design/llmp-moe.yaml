@@ -1,0 +1,75 @@
+overview: A sparse Mixture-of-Experts layer in place of the dense MLP of your GPT. A router sends each token to a few expert
+  networks, so the model has more parameters but each token uses only some of them. Training dense and MoE versions at the
+  same compute shows the gain.
+learn:
+- name: Routing papers
+  ref: paper-deepseekmoe
+- name: Block-sparse experts
+  ref: paper-megablocks
+- name: Transformer background
+  ref: udl-book
+stats:
+- value: top-k
+  label: routing with capacity
+- value: '2'
+  label: models compared at equal active parameters
+components:
+- id: router
+  name: Router
+  role: Scores tokens and picks top-k experts.
+  tech: PyTorch
+  talksTo: []
+  kind: core
+- id: dispatch
+  name: Dispatch and combine
+  role: Groups tokens by expert and scatters outputs back.
+  tech: PyTorch
+  talksTo:
+  - router
+  kind: core
+- id: experts
+  name: Expert MLPs
+  role: Run the feed-forward for their tokens.
+  tech: SwiGLU
+  talksTo:
+  - dispatch
+  kind: core
+- id: balance
+  name: Balance loss
+  role: Penalizes uneven expert use.
+  tech: PyTorch
+  talksTo:
+  - router
+  kind: core
+- id: logs
+  name: Utilization logger
+  role: Records per-expert load over training.
+  tech: Python
+  talksTo:
+  - router
+  kind: offline
+flow:
+- component: router
+  text: Each token gets scores for every expert; the **top k** are kept.
+- component: dispatch
+  text: Tokens are grouped by expert, up to the **capacity**.
+- component: experts
+  text: Each expert runs on its group.
+- component: dispatch
+  text: Outputs are weighted and scattered back to token order.
+- component: balance
+  text: An **auxiliary loss** pushes toward even use.
+interface:
+  lang: python
+  code: |-
+    class MoELayer(nn.Module):
+        def __init__(self, d: int, n_experts: int, k: int, capacity: float, n_shared: int = 0): ...
+        def forward(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]: ...  # output, aux loss
+decisions:
+- choice: Equal active parameters
+  instead: Equal total parameters
+  why: Active parameters set the FLOPs per token, so the comparison is fair.
+- choice: Log utilization from day one
+  instead: Check only final loss
+  why: Collapse shows up in utilization long before it hurts loss.
+watchOut: Watch expert utilization, not just loss. A collapsed router can still lower loss while wasting most experts.

@@ -1,0 +1,84 @@
+overview: An engine that generates text for one request as fast as the GPU allows. The prompt is processed once and stored
+  in a key-value cache, then each new token reuses it. Compilation, CUDA graphs and a C++ path push decode close to the memory-bandwidth
+  limit.
+learn:
+- name: GPT, Fast
+  ref: article-pytorch-gpt-fast
+- name: From-scratch engine
+  ref: article-andrewkchan-yalm
+- name: GPU basics
+  ref: gpu-mode-lectures
+- name: Parallel computing
+  ref: cs149
+stats:
+- value: '% of bandwidth'
+  label: the headline metric
+- value: '4'
+  label: steps on the speed ladder
+components:
+- id: loader
+  name: Model loader
+  role: Loads Llama or Qwen weights in bf16.
+  tech: safetensors
+  talksTo: []
+  kind: core
+- id: kv
+  name: KV cache
+  role: Preallocated keys and values for every layer.
+  tech: PyTorch
+  talksTo: []
+  kind: core
+- id: step
+  name: Decode step
+  role: Runs one token through the model.
+  tech: torch.compile · CUDA graphs
+  talksTo:
+  - kv
+  kind: core
+- id: sample
+  name: Sampler
+  role: Greedy, temperature, top-k and top-p.
+  tech: PyTorch
+  talksTo:
+  - step
+  kind: core
+- id: cpp
+  name: C++ and CUDA path
+  role: The same step without Python.
+  tech: C++ · CUDA
+  talksTo:
+  - kv
+  kind: offline
+- id: bench
+  name: Benchmark
+  role: Measures TTFT, tokens per second and bandwidth.
+  tech: Python
+  talksTo:
+  - step
+  kind: offline
+flow:
+- component: loader
+  text: Weights load once in **bf16**.
+- component: step
+  text: '**Prefill** runs the prompt and fills the KV cache.'
+- component: kv
+  text: Each decode step appends one key and value per layer.
+- component: step
+  text: The step runs as a captured **CUDA graph**.
+- component: sample
+  text: The sampler picks the next token.
+interface:
+  lang: python
+  code: |-
+    class Engine:
+        def __init__(self, model_path: str, max_seq: int, dtype=torch.bfloat16): ...
+        def generate(self, prompt_ids: list[int], max_new: int, temperature: float = 0.0, top_k: int = 0, top_p: float = 1.0) -> Iterator[int]: ...
+decisions:
+- choice: Preallocated KV cache
+  instead: Growing tensors
+  why: Static shapes allow compilation and CUDA graphs.
+- choice: Report against bandwidth
+  instead: Report raw tokens per second
+  why: A percentage of the limit shows how much is left to gain.
+watchOut: Always synchronize before stopping a timer, and drop the warm-up runs; otherwise you are timing kernel launches,
+  not work.

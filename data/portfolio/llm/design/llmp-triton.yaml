@@ -1,0 +1,76 @@
+overview: Fast GPU kernels written in Triton, a Python-like language for GPU blocks. Fusing several operations into one kernel
+  saves trips to memory, and FlashAttention computes attention tile by tile without storing the whole matrix. Tests check
+  every kernel against PyTorch.
+learn:
+- name: Warm-up
+  ref: triton-puzzles
+- name: First fused kernel
+  ref: tutorial-triton-fused-softmax
+- name: Assignment with tests
+  ref: repo-stanford-cs336-assignment2
+- name: The papers
+  ref: paper-flashattention
+stats:
+- value: '5'
+  label: 'kernels: softmax, RMSNorm, SwiGLU, matmul, attention'
+- value: fwd + bwd
+  label: attention, both tested
+components:
+- id: fused
+  name: Fused ops
+  role: Softmax, RMSNorm and SwiGLU in one pass each.
+  tech: Triton
+  talksTo: []
+  kind: core
+- id: matmul
+  name: Autotuned matmul
+  role: Picks block sizes per shape.
+  tech: Triton autotune
+  talksTo: []
+  kind: core
+- id: attn
+  name: FlashAttention
+  role: Tiled attention with online softmax.
+  tech: Triton
+  talksTo: []
+  kind: core
+- id: glue
+  name: PyTorch glue
+  role: Autograd functions that call the kernels.
+  tech: PyTorch
+  talksTo:
+  - fused
+  - matmul
+  - attn
+  kind: core
+- id: tests
+  name: Tests and benchmarks
+  role: Compare with PyTorch and FlashAttention-2.
+  tech: pytest · Triton testing
+  talksTo:
+  - glue
+  kind: offline
+flow:
+- component: glue
+  text: The model calls a custom **autograd function**.
+- component: attn
+  text: Query tiles stream over key and value tiles with **online softmax**.
+- component: fused
+  text: Norms and activations run **fused** in one memory pass.
+- component: matmul
+  text: Projections use the autotuned matmul.
+- component: glue
+  text: The backward pass **recomputes** attention tile by tile.
+interface:
+  lang: python
+  code: |-
+    @triton.jit
+    def flash_attn_fwd(Q, K, V, O, L, stride_qm, stride_kn, stride_vn, N_CTX, BLOCK_M: tl.constexpr, BLOCK_N: tl.constexpr, CAUSAL: tl.constexpr): ...
+decisions:
+- choice: Triton for this project
+  instead: CUDA for everything
+  why: Block-level programming makes fusion and FlashAttention reachable in weeks.
+- choice: Test gradients, not only outputs
+  instead: Forward-only tests
+  why: Backward bugs are common and invisible in forward tests.
+watchOut: Compare against FlashAttention-2 at the same precision, causal setting and head size, or the percentage means nothing.

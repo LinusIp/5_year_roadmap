@@ -1,0 +1,87 @@
+overview: A personal assistant with one chat and helpers working in the background. A coordinator answers you, hands long
+  jobs to worker agents and keeps track of them as tasks. It runs on your own serving engine, so you can measure how caching
+  speeds up each turn.
+learn:
+- name: Agent patterns
+  ref: anthropic-building-effective-agents
+- name: Orchestrator and workers
+  ref: article-anthropic-multi-agent-research
+- name: Connectors
+  ref: spec-mcp-specification
+- name: Web APIs
+  ref: docs-fastapi-tutorial
+stats:
+- value: 50+
+  label: real tasks in the eval set
+- value: TTFT
+  label: measured with and without prefix caching
+components:
+- id: ui
+  name: Chat app
+  role: One chat with task updates.
+  tech: web front end
+  talksTo:
+  - coord
+  kind: core
+- id: coord
+  name: Coordinator
+  role: Answers, plans and delegates.
+  tech: Python · tool calling
+  talksTo:
+  - workers
+  - memory
+  - mcp
+  - engine
+  kind: core
+- id: workers
+  name: Worker agents
+  role: Run long jobs in the background as tasks.
+  tech: Python
+  talksTo:
+  - engine
+  - mcp
+  kind: core
+- id: memory
+  name: Memory and scheduler
+  role: Long-term memory file and check-ins.
+  tech: Python
+  talksTo: []
+  kind: core
+- id: mcp
+  name: MCP connectors
+  role: Tools for your apps.
+  tech: Model Context Protocol
+  talksTo: []
+  kind: external
+- id: engine
+  name: Your serving engine
+  role: Serves the model with prefix caching.
+  tech: Project 10 server
+  talksTo: []
+  kind: external
+- id: evals
+  name: Eval harness
+  role: Runs real tasks and scores them.
+  tech: Python
+  talksTo:
+  - coord
+  kind: offline
+flow:
+- component: ui
+  text: You send a message in the **chat**.
+- component: coord
+  text: The coordinator answers or **delegates** a long job.
+- component: workers
+  text: A worker runs the job as a **task** and reports back.
+- component: memory
+  text: Facts are saved to **memory** and check-ins are scheduled.
+- component: coord
+  text: Each model call goes to your engine, reusing cached prefixes.
+decisions:
+- choice: Your own engine as the main model
+  instead: Only a hosted API
+  why: It makes the caching study possible and ties the path together.
+- choice: A hosted fallback
+  instead: Fail when the engine is down
+  why: The app stays usable while you change the engine.
+watchOut: Design the eval set from tasks you really do, and include ones that need workers, or it will only measure the chat.

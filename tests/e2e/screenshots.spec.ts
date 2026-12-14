@@ -285,7 +285,7 @@ for (const theme of ['light', 'dark'] as const) {
     await importDemo(page, theme);
     await open(page, './#/portfolio/science');
     await expect(page.locator('[data-portfolio-card]')).toHaveCount(17);
-    await expect(page.getByRole('radiogroup', { name: 'Portfolio set' }).getByRole('radio')).toHaveText(['NVIDIA', 'SWE', 'Science']);
+    await expect(page.getByRole('radiogroup', { name: 'Portfolio set' }).getByRole('radio')).toHaveText(['NVIDIA', 'SWE', 'Science', 'LLM']);
     await expect(page).toHaveScreenshot('portfolio-science-' + theme + '.png', { animations: 'disabled', maxDiffPixelRatio: 0.002 });
     await open(page, './#/portfolio/mdgpu');
     await expect(page.locator('[data-direction]').first()).toBeVisible();

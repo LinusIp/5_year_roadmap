@@ -1,0 +1,75 @@
+overview: A small GPT written from scratch with its own tokenizer. Text becomes tokens through learned byte merges, and the
+  model predicts the next token with stacked attention blocks. Loading real open-model weights checks the code against Hugging
+  Face.
+learn:
+- name: Let's build GPT
+  ref: karpathy-zero-to-hero
+- name: Assignment with tests
+  ref: repo-stanford-cs336-assignment1
+- name: Attention explained
+  ref: article-illustrated-transformer
+- name: Second reference
+  ref: llms-from-scratch
+stats:
+- value: 1e-3 max
+  label: logit match tolerance
+- value: '4'
+  label: 'modern components: RoPE, RMSNorm, SwiGLU, AdamW'
+components:
+- id: tok
+  name: BPE tokenizer
+  role: Learns merges and turns text into token ids.
+  tech: Python
+  talksTo: []
+  kind: core
+- id: model
+  name: Transformer
+  role: Turns token ids into next-token logits.
+  tech: PyTorch
+  talksTo:
+  - tok
+  kind: core
+- id: train
+  name: Trainer
+  role: Runs AdamW steps, schedules and checkpoints.
+  tech: PyTorch
+  talksTo:
+  - model
+  kind: core
+- id: loader
+  name: Weight loader
+  role: Maps Llama or Qwen checkpoints onto your modules.
+  tech: safetensors
+  talksTo:
+  - model
+  kind: offline
+- id: ref
+  name: Hugging Face
+  role: Reference logits for the same weights.
+  tech: transformers
+  talksTo: []
+  kind: external
+flow:
+- component: tok
+  text: Text is encoded into **token ids** by BPE merges.
+- component: model
+  text: Embeddings pass through blocks of **attention and SwiGLU**.
+- component: model
+  text: The final projection gives next-token logits.
+- component: train
+  text: Cross-entropy loss updates weights with **AdamW**.
+interface:
+  lang: python
+  code: |-
+    class GPT(nn.Module):
+        def forward(self, idx: torch.Tensor) -> torch.Tensor: ...  # (B, T) -> (B, T, vocab)
+
+    def load_hf_weights(model: GPT, path: str) -> None: ...
+decisions:
+- choice: Byte-level BPE
+  instead: Character tokens
+  why: It handles any text and matches how real models tokenize.
+- choice: Match real weights
+  instead: Judge by loss alone
+  why: A model can train well with subtle bugs; exact logits cannot hide them.
+watchOut: Real-weight loading fails silently on small mismatches. Compare logits layer by layer, not just at the output.

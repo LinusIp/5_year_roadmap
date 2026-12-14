@@ -1461,3 +1461,13 @@ Verified on this machine (Linux, Chromium 140):
 - `scripts/library-new.ts` compares links with their query (YouTube's `?list=` is the resource), dropping only a
   fragment and `utm_` tags.
 
+
+## The LLM path: a fourth portfolio set
+
+`data/portfolio/llm/` holds the "Project-based learning path: LLM inference, serving and GPU kernels" doc as a portfolio
+set: fourteen projects in seven phases (foundations, training, diffusion, inference speed, serving, GPU kernels,
+capstone), 61 milestones, 555 h at about 15 h a week, each with a tech doc and a design. Ids start `llmp-` so they never
+meet the other sets'. All are electives with no dates, in the doc's order; the focus note names the shortest path
+(2, 7, 10, 11, 12, 13). References use Library ids where the Library has the resource; the rest keep the doc's links.
+Registered in `PORTFOLIO_SETS` as `llm` (#/portfolio/llm); tests in `tests/unit/portfolio.test.ts` and
+`tests/e2e/portfolio-llm.spec.ts`.
