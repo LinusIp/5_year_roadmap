@@ -245,3 +245,118 @@ describe('service worker registration on the page', () => {
     expect(replaced).toHaveLength(1);
   });
 });
+
+describe('updating by itself', () => {
+  beforeEach(() => vi.useFakeTimers());
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  /** A page with events that can be fired, a focused element and session storage. */
+  function page() {
+    const doc: Record<string, Handler[]> = {};
+    const win: Record<string, Handler[]> = {};
+    const store = new Map<string, string>();
+    const state = { visibilityState: 'visible', activeElement: null as unknown };
+    vi.stubGlobal('document', {
+      get visibilityState() {
+        return state.visibilityState;
+      },
+      get activeElement() {
+        return state.activeElement;
+      },
+      addEventListener: (type: string, h: Handler) => (doc[type] ??= []).push(h),
+    });
+    const reloads: number[] = [];
+    vi.stubGlobal('window', { location: { reload: () => reloads.push(1) }, addEventListener: (type: string, h: Handler) => (win[type] ??= []).push(h) });
+    vi.stubGlobal('sessionStorage', { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => store.set(k, v) });
+    const fire = (type: string) => (doc[type] ?? []).forEach((h) => h({}));
+    return { state, fire, win, store };
+  }
+
+  async function ready() {
+    const swListeners = new Map<string, Handler>();
+    vi.stubGlobal('navigator', { serviceWorker: { controller: new FakeWorker('activated'), addEventListener: (t: string, h: Handler) => swListeners.set(t, h) } });
+    const sw = await load();
+    const reg = new FakeRegistration();
+    const worker = new FakeWorker('installed');
+    return { sw, reg, worker, attach: () => { reg.waiting = worker; sw.attach(reg as unknown as ServiceWorkerRegistration); } };
+  }
+
+  it('brings a new version in on its own when the app has just opened and nothing was touched', async () => {
+    page();
+    const { sw, worker, attach } = await ready();
+    sw.enableAutoUpdate();
+    attach();
+    expect(worker.sent).toContain('skip-waiting');
+  });
+
+  it('waits once the person has started using the app, then brings it in when the app goes to the background', async () => {
+    const p = page();
+    const { sw, worker, attach } = await ready();
+    sw.enableAutoUpdate();
+    p.fire('pointerdown');
+    attach();
+    expect(worker.sent).not.toContain('skip-waiting');
+    p.state.visibilityState = 'hidden';
+    p.fire('visibilitychange');
+    expect(worker.sent).toContain('skip-waiting');
+  });
+
+  it('waits more than ten seconds after opening, until the app comes back into view untouched', async () => {
+    const p = page();
+    const { sw, worker, attach } = await ready();
+    sw.enableAutoUpdate();
+    vi.advanceTimersByTime(11_000);
+    attach();
+    expect(worker.sent).not.toContain('skip-waiting');
+    p.fire('visibilitychange'); // back into view
+    expect(worker.sent).toContain('skip-waiting');
+  });
+
+  it('never interrupts typing, typed text on the screen, or a hold such as music playing', async () => {
+    const p = page();
+    const { sw, worker, attach } = await ready();
+    sw.enableAutoUpdate();
+    p.state.activeElement = { tagName: 'TEXTAREA' };
+    attach();
+    expect(worker.sent).not.toContain('skip-waiting');
+
+    p.state.activeElement = null;
+    p.fire('input'); // typed, then left the field
+    p.state.visibilityState = 'hidden';
+    p.fire('visibilitychange');
+    expect(worker.sent).not.toContain('skip-waiting');
+    (p.win.hashchange ?? []).forEach((h) => h({})); // another screen: what was typed is gone anyway
+
+    let playing = true;
+    const release = sw.holdUpdatesWhile(() => playing);
+    p.fire('visibilitychange');
+    expect(worker.sent).not.toContain('skip-waiting');
+    playing = false;
+    release();
+    p.fire('visibilitychange');
+    expect(worker.sent).toContain('skip-waiting');
+  });
+
+  it('brings in at most one version in two minutes, so it can never reload in a loop', async () => {
+    const p = page();
+    p.store.set('atlas-auto-update', String(Date.now()));
+    const { sw, worker, attach } = await ready();
+    sw.enableAutoUpdate();
+    attach();
+    expect(worker.sent).not.toContain('skip-waiting');
+    vi.advanceTimersByTime(121_000);
+    p.state.visibilityState = 'hidden';
+    p.fire('visibilitychange');
+    expect(worker.sent).toContain('skip-waiting');
+  });
+
+  it('stays off unless turned on: tapping Reload is still the only way in the tests above', async () => {
+    page();
+    const { worker, attach } = await ready();
+    attach();
+    expect(worker.sent).not.toContain('skip-waiting');
+  });
+});

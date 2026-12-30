@@ -7,6 +7,7 @@ import { addPlanEdit } from '../db/edits.ts';
 import { saveCore } from '../screens/settings/shared.tsx';
 import { buildFullPlan, buildProposal, getPhase, planOverview, searchLibrary } from './tools.ts';
 import type { AssistantContext, Proposal } from './tools.ts';
+import { holdUpdatesWhile } from '../pwa/register.ts';
 
 export interface Part {
   text?: string;
@@ -208,6 +209,10 @@ function clean(value: unknown): unknown {
   return value;
 }
 
+/** Replies on their way, across every agent; a new version of the app waits for them. */
+let replying = 0;
+holdUpdatesWhile(() => replying > 0);
+
 export class Conversation {
   readonly history: Content[] = [];
   readonly entries: ChatEntry[] = [];
@@ -222,6 +227,15 @@ export class Conversation {
 
   /** Runs one turn. `ctx` is read fresh each time, so an applied proposal is seen in the next answer. */
   async send(text: string, ctx: AssistantContext, onUpdate: () => void = () => undefined): Promise<void> {
+    replying += 1;
+    try {
+      await this.turn(text, ctx, onUpdate);
+    } finally {
+      replying -= 1;
+    }
+  }
+
+  private async turn(text: string, ctx: AssistantContext, onUpdate: () => void): Promise<void> {
     const note = this.notes.length ? '[' + this.notes.join(' ') + ']\n' : '';
     this.notes = [];
     this.entries.push({ kind: 'person', text });
