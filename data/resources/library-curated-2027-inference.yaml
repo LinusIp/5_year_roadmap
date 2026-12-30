@@ -1,0 +1,956 @@
+# Atlas Library: LLM inference engines and ML compilers, for building an inference engine in 2027.
+# Added by the library curator on 2026-12-29 to fill gaps next to the Library's many existing inference rows.
+# Every link opened with curl on 2026-12-29. GitHub pages were checked through raw.githubusercontent.com (README or
+# file content) and git ls-remote, since github.com HTML is not reachable here; YouTube rows through YouTube's oEmbed
+# endpoint (title and channel). Duplicates checked with scripts/library-new.ts.
+
+# ---- Courses (2)
+
+- id: "course-cmu-15-779-advanced-ml-systems-llm"
+  title: "15-779: Advanced Topics in Machine Learning Systems (LLM Edition)"
+  short: "CMU 15-779 LLM Systems"
+  provider: "Carnegie Mellon University (Zhihao Jia)"
+  type: "course"
+  url: "https://www.cs.cmu.edu/~zhihaoj2/15-779/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 90
+  summary: "Fall 2025 graduate course with slides and paper lists: GPU and CUDA programming, megakernels, Triton and TVM-style compilers, auto-tuning, superoptimisation and parallelism for LLMs."
+  quality: 5
+  priority: 1
+  tags: [inference]
+
+- id: "course-cmu-15-849-ml-systems"
+  title: "15-849: Machine Learning Systems"
+  short: "CMU 15-849 ML Systems"
+  provider: "Carnegie Mellon University (Zhihao Jia)"
+  type: "course"
+  url: "https://www.cs.cmu.edu/~zhihaoj2/15-849/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 80
+  summary: "Graduate seminar with slides and required readings on how models are lowered to kernels: ML compilation, graph optimisation, automated kernel generation, memory and distributed execution."
+  quality: 4
+  tags: [inference]
+
+# ---- Engines: source and design docs (10)
+
+- id: "repo-sglang"
+  title: "SGLang"
+  provider: "SGLang project (LMSYS)"
+  type: "repo"
+  url: "https://github.com/sgl-project/sglang"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 30
+  summary: "Source of the SGLang serving engine: RadixAttention prefix cache, zero-overhead scheduler, PD disaggregation, expert parallelism and speculative decoding in one readable Python and kernel codebase."
+  quality: 5
+  priority: 1
+  tags: [inference]
+
+- id: "repo-exllamav3"
+  title: "ExLlamaV3"
+  provider: "turboderp"
+  type: "repo"
+  url: "https://github.com/turboderp-org/exllamav3"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 10
+  summary: "Local inference library for consumer GPUs: the QTIP-based EXL3 weight format, 2-8 bit KV-cache quantisation, tensor and expert parallelism, continuous batching and speculative decoding."
+  quality: 4
+  tags: [inference]
+
+- id: "repo-modular-max-framework"
+  title: "MAX framework (source)"
+  provider: "Modular"
+  type: "repo"
+  url: "https://github.com/modular/modular/tree/main/max"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 10
+  summary: "Source of Modular's MAX inference server: Python model pipelines and graph ops on top of Mojo GPU and CPU kernels, behind an OpenAI-compatible endpoint."
+  quality: 4
+  tags: [inference, compilers]
+
+- id: "tutorial-tinygrad-abstractions3"
+  title: "tinygrad abstractions3: front to back"
+  provider: "tinygrad"
+  type: "tutorial"
+  url: "https://github.com/tinygrad/tinygrad/blob/master/docs/abstractions3.py"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "A runnable walkthrough of tinygrad's stack from Tensor code through scheduling, lowering and kernel execution; the shortest way into its engine's internals."
+  quality: 4
+  tags: [inference, compilers]
+  after: [repo-tinygrad]
+
+- id: "docs-llama-cpp-server"
+  title: "LLaMA.cpp HTTP Server"
+  provider: "ggml-org"
+  type: "tutorial"
+  url: "https://github.com/ggml-org/llama.cpp/tree/master/tools/server"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "How llama.cpp's server exposes parallel decoding, continuous batching, OpenAI-compatible routes, schema-constrained JSON and monitoring; the serving layer over ggml."
+  quality: 4
+  tags: [inference]
+
+- id: "article-trtllm-deepseek-r1-b200-latency"
+  title: "Pushing Latency Boundaries: Optimizing DeepSeek-R1 Performance on NVIDIA B200 GPUs"
+  short: "TRT-LLM R1 on B200"
+  provider: "NVIDIA TensorRT LLM team"
+  type: "article"
+  url: "https://github.com/NVIDIA/TensorRT-LLM/blob/main/docs/source/blogs/tech_blog/blog01_Pushing_Latency_Boundaries_Optimizing_DeepSeek-R1_Performance_on_NVIDIA_B200_GPUs.md"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.5
+  summary: "The TensorRT LLM team's first tech blog: the kernel, parallelism and MTP speculative-decoding choices behind min-latency DeepSeek-R1 serving on B200."
+  quality: 4
+  tags: [inference]
+
+- id: "docs-tgi"
+  title: "Text Generation Inference"
+  short: "TGI docs"
+  provider: "Hugging Face"
+  type: "tutorial"
+  url: "https://huggingface.co/docs/text-generation-inference/index"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Documentation of Hugging Face's serving engine, with conceptual guides to paged and flash attention, quantisation, speculation, tensor parallelism and streaming."
+  quality: 4
+  tags: [inference]
+
+- id: "docs-tgi-architecture"
+  title: "Text Generation Inference Architecture"
+  provider: "Hugging Face"
+  type: "article"
+  url: "https://huggingface.co/docs/text-generation-inference/architecture"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The call flow between TGI's launcher, Rust router and model servers over gRPC, and how the router batches requests; a compact engine design document."
+  quality: 4
+  tags: [inference]
+  after: [docs-tgi]
+
+- id: "docs-tgi-v3-chunking"
+  title: "TGI v3 overview"
+  provider: "Hugging Face"
+  type: "article"
+  url: "https://huggingface.co/docs/text-generation-inference/conceptual/chunking"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "How TGI v3 cut memory use, added chunked prefill and a prefix cache to keep long conversations warm, with its benchmark method against vLLM on long prompts."
+  quality: 4
+  tags: [inference]
+  after: [docs-tgi]
+
+- id: "docs-tgi-speculation"
+  title: "Speculation (TGI)"
+  provider: "Hugging Face"
+  type: "article"
+  url: "https://huggingface.co/docs/text-generation-inference/conceptual/speculation"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Short guide to speculative decoding in TGI with Medusa heads and n-gram speculation, and when each pays off."
+  quality: 4
+  tags: [inference]
+  after: [docs-tgi]
+
+# ---- vLLM design docs (7)
+
+- id: "docs-vllm-model-runner-v2"
+  title: "Model Runner V2 Design Document"
+  provider: "vLLM project"
+  type: "article"
+  url: "https://docs.vllm.ai/en/latest/design/model_runner_v2/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.5
+  summary: "Why vLLM rewrote its model runner after V1: the design mistakes found, and the new approach to input preparation, sampling (Gumbel-max), Triton kernels and UVA."
+  quality: 4
+  tags: [inference]
+  after: [vllm-docs]
+
+- id: "docs-vllm-dual-batch-overlap"
+  title: "Dual Batch Overlap"
+  provider: "vLLM project"
+  type: "article"
+  url: "https://docs.vllm.ai/en/latest/design/dbo/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "How vLLM splits a batch into micro-batches to overlap MoE all-to-all communication with computation in DP+EP deployments."
+  quality: 4
+  tags: [inference]
+  after: [vllm-docs]
+
+- id: "docs-vllm-context-parallel"
+  title: "Context Parallelism Architecture"
+  provider: "vLLM project"
+  type: "article"
+  url: "https://docs.vllm.ai/en/latest/design/context_parallel/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.5
+  summary: "vLLM's two context-parallel axes for long context: one for compute-bound prefill (TTFT) and one for sharding the memory-bound decode KV cache (TPOT)."
+  quality: 4
+  tags: [inference]
+  after: [vllm-docs]
+
+- id: "docs-vllm-speculative-decoding"
+  title: "Speculative Decoding (vLLM)"
+  provider: "vLLM project"
+  type: "tutorial"
+  url: "https://docs.vllm.ai/en/latest/features/speculative_decoding/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The speculation methods vLLM supports (EAGLE, MTP, draft models, n-gram and others), how to configure them and when they reduce inter-token latency."
+  quality: 4
+  tags: [inference]
+  after: [vllm-docs]
+
+- id: "docs-vllm-disagg-prefill"
+  title: "Disaggregated Prefilling (experimental)"
+  provider: "vLLM project"
+  type: "tutorial"
+  url: "https://docs.vllm.ai/en/latest/features/disagg_prefill/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.5
+  summary: "How vLLM runs prefill and decode in separate instances and moves the KV cache between them through connector abstractions, with the motivation and examples."
+  quality: 4
+  tags: [inference]
+  after: [vllm-docs]
+
+- id: "docs-vllm-fused-moe-modular-kernel"
+  title: "Fused MoE Modular Kernel"
+  provider: "vLLM project"
+  type: "article"
+  url: "https://docs.vllm.ai/en/latest/design/fused_moe_modular_kernel/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.5
+  summary: "The decomposition of vLLM's fused MoE layer into pluggable dispatch/combine and expert-compute stages, so all-to-all backends and GEMM kernels can be mixed."
+  quality: 4
+  tags: [inference]
+  after: [vllm-docs]
+
+- id: "docs-vllm-expert-parallel-deployment"
+  title: "Expert Parallel Deployment"
+  provider: "vLLM project"
+  type: "tutorial"
+  url: "https://docs.vllm.ai/en/latest/serving/expert_parallel_deployment/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Running large MoE models with expert parallelism in vLLM: DeepEP and other all-to-all backends, DP+EP layouts, load balancing and multi-node setup."
+  quality: 4
+  tags: [inference]
+  after: [vllm-docs]
+
+# ---- Engineering blogs: Hugging Face, PyTorch, NVIDIA (13)
+
+- id: "article-hf-tgi-benchmarking"
+  title: "Benchmarking Text Generation Inference"
+  provider: "Hugging Face"
+  type: "article"
+  url: "https://huggingface.co/blog/tgi-benchmarking"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "How to read TGI's benchmarking tool: latency versus throughput across batch sizes, and how to pick a deployment point from the curves."
+  quality: 4
+  tags: [inference]
+  blog: true
+
+- id: "article-hf-kv-cache-quantization"
+  title: "Unlocking Longer Generation with Key-Value Cache Quantization"
+  provider: "Hugging Face"
+  type: "article"
+  url: "https://huggingface.co/blog/kv-cache-quantization"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Why the KV cache dominates memory in long generation and how int4/int2 KV quantisation (quanto, HQQ backends) trades memory for quality and speed in Transformers."
+  quality: 4
+  tags: [inference]
+  blog: true
+
+- id: "article-hf-assisted-generation"
+  title: "Assisted Generation: a new direction toward low-latency text generation"
+  provider: "Hugging Face (Joao Gante)"
+  type: "article"
+  url: "https://huggingface.co/blog/assisted-generation"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Joao Gante's explanation of why decoding is memory-bound and how a small assistant model drafting tokens for verification lowers latency without changing outputs."
+  quality: 4
+  tags: [inference]
+  blog: true
+
+- id: "article-hf-dynamic-speculation"
+  title: "Faster Assisted Generation with Dynamic Speculation"
+  provider: "Hugging Face and Intel Labs"
+  type: "article"
+  url: "https://huggingface.co/blog/dynamic_speculation_lookahead"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.75
+  summary: "Shows that the best speculation lookahead changes per step and how a dynamic schedule beats a fixed number of draft tokens."
+  quality: 4
+  tags: [inference]
+  blog: true
+  after: [article-hf-assisted-generation]
+
+- id: "article-pytorch-fp8-triton-llama3"
+  title: "Accelerating Llama3 FP8 Inference with Triton Kernels"
+  provider: "PyTorch (Adnan Hoque, Less Wright, Chih Chieh Yang)"
+  type: "article"
+  url: "https://pytorch.org/blog/accelerating-llama3/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "A Triton FP8 GEMM using SplitK for small-batch, memory-bound decode on Hopper, with the SM90 features used and how CUDA graphs realise kernel speedups end to end."
+  quality: 4
+  tags: [inference]
+  blog: true
+
+- id: "article-pytorch-int4-decoding-gqa"
+  title: "INT4 Decoding GQA CUDA Optimizations for LLM Inference"
+  provider: "PyTorch"
+  type: "article"
+  url: "https://pytorch.org/blog/int4-decoding/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Step-by-step optimisation of a grouped-query decode attention kernel over an INT4 KV cache, compared with xFormers Split-K and FlashAttention on A100 and H100."
+  quality: 4
+  tags: [inference]
+  blog: true
+
+- id: "article-pytorch-cuda-free-inference"
+  title: "CUDA-Free Inference for LLMs"
+  provider: "PyTorch (Adnan Hoque, Less Wright, Raghu Ganti, Mudhakar Srivatsa)"
+  type: "article"
+  url: "https://pytorch.org/blog/cuda-free-inference-for-llms/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Running Llama3-8B and Granite-8B with every kernel in Triton, micro-benchmarking each kernel against its CUDA counterpart and where the gaps remain."
+  quality: 4
+  tags: [inference, compilers]
+  blog: true
+
+- id: "article-pytorch-torchao"
+  title: "PyTorch Native Architecture Optimization: torchao"
+  provider: "PyTorch Foundation"
+  type: "article"
+  url: "https://pytorch.org/blog/pytorch-native-architecture-optimization/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.75
+  summary: "Launch post for torchao, PyTorch's library of low-bit dtypes, weight-only and KV-cache quantisation and sparsity, with Llama 3 inference speed and memory results."
+  quality: 4
+  tags: [inference]
+  blog: true
+
+- id: "article-pytorch-flexattention-inference"
+  title: "FlexAttention Part II: FlexAttention for Inference"
+  provider: "PyTorch"
+  type: "article"
+  url: "https://pytorch.org/blog/flexattention-for-inference/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.5
+  summary: "FlexDecoding, FlexAttention's decode backend: short-query attention over a long KV cache, paged attention support and its use in gpt-fast-style engines."
+  quality: 4
+  tags: [inference]
+  blog: true
+
+- id: "article-nvidia-trtllm-kv-cache-reuse"
+  title: "Introducing New KV Cache Reuse Optimizations in NVIDIA TensorRT-LLM"
+  provider: "NVIDIA Technical Blog (John Thomson)"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/introducing-new-kv-cache-reuse-optimizations-in-nvidia-tensorrt-llm/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.5
+  summary: "Priority-based KV-cache eviction and a KV-cache event API for cache-aware routing in TensorRT-LLM's prefix reuse."
+  quality: 4
+  tags: [inference]
+  blog: true
+
+- id: "article-nvidia-trtllm-kv-early-reuse"
+  title: "5x Faster Time to First Token with NVIDIA TensorRT-LLM KV Cache Early Reuse"
+  provider: "NVIDIA Technical Blog (Amr Elmeleegy)"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/5x-faster-time-to-first-token-with-nvidia-tensorrt-llm-kv-cache-early-reuse/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.5
+  summary: "Sharing a system prompt's KV cache while it is still being computed, flexible block sizes and efficient eviction to cut time to first token."
+  quality: 4
+  tags: [inference]
+  blog: true
+  after: [article-nvidia-trtllm-kv-cache-reuse]
+
+- id: "article-nvidia-intro-speculative-decoding"
+  title: "An Introduction to Speculative Decoding for Reducing Latency in AI Inference"
+  provider: "NVIDIA Technical Blog"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/an-introduction-to-speculative-decoding-for-reducing-latency-in-ai-inference/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Draft-target speculation, EAGLE and multi-token prediction explained from the memory-bandwidth bottleneck of decode, with how each is deployed."
+  quality: 4
+  tags: [inference]
+  blog: true
+
+- id: "article-nvidia-model-quantization-concepts"
+  title: "Model Quantization: Concepts, Methods, and Why It Matters"
+  provider: "NVIDIA Technical Blog (Ruixiang Wang)"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/model-quantization-concepts-methods-and-why-it-matters/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "First of a three-part series: number formats from FP8 to NVFP4, scaling granularity, and how PTQ methods such as AWQ and SmoothQuant fit together."
+  quality: 4
+  tags: [inference]
+  blog: true
+
+# ---- Benchmarking (2)
+
+- id: "repo-mlperf-inference"
+  title: "MLPerf Inference Benchmark Suite (reference implementations)"
+  provider: "MLCommons"
+  type: "repo"
+  url: "https://github.com/mlcommons/inference"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "Reference implementations, LoadGen and rules behind MLPerf Inference: the scenarios, accuracy targets and latency constraints every published inference result is measured under."
+  quality: 5
+  priority: 1
+  tags: [inference]
+  reference: true
+  after: [mlperf-inference-datacenter]
+
+- id: "article-nvidia-genai-perf-benchmarking"
+  title: "LLM Inference Benchmarking Guide: NVIDIA GenAI-Perf and NIM"
+  provider: "NVIDIA Technical Blog (Vinh Nguyen)"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/llm-performance-benchmarking-measuring-nvidia-nim-performance-with-genai-perf/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.75
+  summary: "Benchmarking an LLM endpoint with GenAI-Perf: TTFT, inter-token latency and throughput swept over concurrency. GenAI-Perf is now phased out for AIPerf; the method carries over."
+  quality: 4
+  tags: [inference]
+  blog: true
+  after: [nvidia-blog-llm-benchmarking-concepts]
+
+# ---- Papers: serving, scheduling and KV cache (8)
+
+- id: "paper-fastserve"
+  title: "Fast Distributed Inference Serving for Large Language Models (FastServe)"
+  provider: "arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/2305.05920"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Token-level preemption with a skip-join multi-level feedback queue to avoid head-of-line blocking, plus KV-cache swapping between GPU and host."
+  quality: 4
+  tags: [inference]
+
+- id: "paper-tetriinfer"
+  title: "Inference without Interference: Disaggregate LLM Inference for Mixed Downstream Workloads (TetriInfer)"
+  provider: "arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/2401.11181"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Splits prefill and decode onto separate instances, chunks prompts to fixed sizes and schedules decode by predicted length to cut interference."
+  quality: 4
+  tags: [inference]
+  after: [distserve]
+
+- id: "paper-preble"
+  title: "Preble: Efficient Distributed Prompt Scheduling for LLM Serving"
+  provider: "arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/2407.00023"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Extends prefix caching to a cluster: schedules requests across GPUs to balance KV-cache reuse against load for long shared prompts."
+  quality: 4
+  tags: [inference]
+  after: [sglang-radixattention]
+
+- id: "paper-prompt-cache"
+  title: "Prompt Cache: Modular Attention Reuse for Low-Latency Inference"
+  provider: "arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/2311.04934"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Precomputes and stores attention states of recurring prompt segments (system messages, templates, documents) and reuses them across prompts to cut TTFT."
+  quality: 4
+  tags: [inference]
+
+- id: "paper-cachedattention"
+  title: "Cost-Efficient Large Language Model Serving for Multi-turn Conversations with CachedAttention"
+  provider: "arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/2403.19708"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Keeps multi-turn conversation KV caches in a host-memory and disk hierarchy and overlaps loading with compute, so history is not recomputed every turn."
+  quality: 4
+  tags: [inference]
+
+- id: "paper-vidur"
+  title: "Vidur: A Large-Scale Simulation Framework For LLM Inference"
+  provider: "arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/2405.05465"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Profiles operators once and simulates whole serving deployments to search parallelism, batching and scheduling configurations without running them on GPUs."
+  quality: 4
+  tags: [inference]
+
+- id: "paper-webllm"
+  title: "WebLLM: A High-Performance In-Browser LLM Inference Engine"
+  provider: "arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/2412.15803"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "The MLC team's in-browser engine: WebGPU kernels generated by MLC-LLM and TVM, run behind an OpenAI-style API in a web worker."
+  quality: 4
+  tags: [inference, compilers]
+  after: [repo-mlc-llm]
+
+# ---- Papers: speculative decoding (3)
+
+- id: "paper-sequoia"
+  title: "Sequoia: Scalable, Robust, and Hardware-aware Speculative Decoding"
+  provider: "arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/2402.12374"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Builds draft token trees by dynamic programming and adapts tree size to the hardware, keeping speedups as the speculation budget grows."
+  quality: 4
+  tags: [inference]
+
+- id: "paper-triforce"
+  title: "TriForce: Lossless Acceleration of Long Sequence Generation with Hierarchical Speculative Decoding"
+  provider: "arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/2404.11912"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Hierarchical speculation for long context: a retrieval-based partial KV cache drafts for the full model, itself drafted by a tiny model."
+  quality: 4
+  tags: [inference]
+
+- id: "paper-magicdec"
+  title: "MagicDec: Breaking the Latency-Throughput Tradeoff for Long Context Generation with Speculative Decoding"
+  provider: "arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/2408.11049"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Shows speculative decoding speeds up even large batches when context is long, because the KV cache, not weights, becomes the bottleneck; uses sparse-KV drafts."
+  quality: 4
+  tags: [inference]
+
+# ---- Papers: quantisation (3)
+
+- id: "paper-zeroquant"
+  title: "ZeroQuant: Efficient and Affordable Post-Training Quantization for Large-Scale Transformers"
+  provider: "arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/2206.01861"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "DeepSpeed's end-to-end INT8 PTQ pipeline: group-wise weights, token-wise activations, layer-by-layer distillation and fused inference kernels."
+  quality: 4
+  tags: [inference]
+
+- id: "paper-omniquant"
+  title: "OmniQuant: Omnidirectionally Calibrated Quantization for Large Language Models"
+  provider: "arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/2308.13137"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Learns weight clipping and an equivalent transformation shifting outliers from activations to weights, giving strong W4A16, W3A16 and W4A4 results."
+  quality: 4
+  tags: [inference]
+  after: [smoothquant]
+
+- id: "paper-atom"
+  title: "Atom: Low-bit Quantization for Efficient and Accurate LLM Serving"
+  provider: "arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/2310.19102"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Mixed-precision 4-bit weight-and-activation quantisation with outlier channel reordering and fused kernels, designed around batched serving throughput."
+  quality: 4
+  tags: [inference]
+  after: [paper-qserve]
+
+# ---- Papers: MoE serving (2)
+
+- id: "paper-mixtral-offloading"
+  title: "Fast Inference of Mixture-of-Experts Language Models with Offloading"
+  provider: "arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/2312.17238"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Runs Mixtral on consumer GPUs by caching recently used experts on GPU (LRU) and speculatively prefetching the next layer's experts from host memory."
+  quality: 4
+  tags: [inference]
+
+- id: "paper-moe-infinity"
+  title: "MoE-Infinity: Efficient MoE Inference on Personal Machines with Sparsity-Aware Expert Cache"
+  provider: "arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/2401.14361"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Exploits batch-size-one activation sparsity to trace expert reuse and drive prefetching and caching for offloaded MoE inference."
+  quality: 4
+  tags: [inference]
+  after: [paper-mixtral-offloading]
+
+# ---- Papers: ML compilers (4)
+
+- id: "paper-relay-ir"
+  title: "Relay: A New IR for Machine Learning Frameworks"
+  provider: "arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/1810.00952"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "TVM's functional, statically typed high-level IR: how control flow, shapes and optimisations such as fusion are expressed before lowering to kernels."
+  quality: 4
+  tags: [inference, compilers]
+  after: [paper-tvm]
+
+- id: "paper-glow"
+  title: "Glow: Graph Lowering Compiler Techniques for Neural Networks"
+  provider: "arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/1805.00907"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Meta's two-level IR compiler: a high-level graph for domain optimisations and a low-level address-only IR for memory scheduling and code generation."
+  quality: 4
+  tags: [inference, compilers]
+
+- id: "paper-xla-operator-fusion"
+  title: "Operator Fusion in XLA: Analysis and Evaluation"
+  provider: "arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/2301.13062"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "A close study of XLA's fusion passes on GPU: what they fuse, the speedups achieved and the low-level effects, with a case study on a JAX model."
+  quality: 4
+  tags: [compilers]
+
+- id: "paper-triton-distributed"
+  title: "Triton-distributed: Programming Overlapping Kernels on Distributed AI Systems with the Triton Compiler"
+  provider: "arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/2504.19442"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Adds OpenSHMEM-style communication primitives to Triton so compute-communication overlap for TP, EP and MoE layers is written as compiled kernels."
+  quality: 4
+  tags: [inference, compilers]
+
+# ---- Talks (official channels) (6)
+
+- id: "video-state-of-vllm-2026"
+  title: "State of vLLM 2026 | Inferact | Ray Summit 2026"
+  provider: "Anyscale (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=ha-Tp0-SNoA"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "The vLLM maintainers' 2026 Ray Summit update on the engine's architecture, hardware support and roadmap."
+  quality: 4
+  tags: [inference]
+
+- id: "video-vllm-multi-gpu-evolution"
+  title: "The Evolution of Multi-GPU Inference in vLLM | Ray Summit 2024"
+  provider: "Anyscale (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=oMb_WiUwf5o"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.5
+  summary: "How vLLM's tensor and pipeline parallel inference evolved, including the CPU-overhead bottlenecks found along the way and the results."
+  quality: 4
+  tags: [inference]
+
+- id: "video-vllm-office-hours-63-2027-roadmap"
+  title: "[vLLM Office Hours #63] vLLM 2026 in review and 2027 roadmap"
+  provider: "Red Hat (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=0-Xjw7kTy4k"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "December 2026 office hours: a review of vLLM's year, including the core engine rebuild, and the project's 2027 roadmap."
+  quality: 4
+  tags: [inference]
+
+- id: "video-sglang-summit-2026-dev-history"
+  title: "SGLang Dev History, SGLang Ecosystem & Miles | SGLang Summit 2026"
+  provider: "LMSYS Org Official (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=9vKWwEU0OkI"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The SGLang team on the engine's development history, hierarchical caching for agent workloads, SGLang v1.0 and the Miles RL framework."
+  quality: 4
+  tags: [inference]
+
+- id: "video-pytorch-distserve-talk"
+  title: "DistServe: disaggregating prefill and decoding for goodput-optimized LLM inference"
+  provider: "PyTorch Foundation (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=Bh-jlh5vlF0"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.5
+  summary: "The DistServe authors present prefill-decode disaggregation and goodput-oriented placement."
+  quality: 4
+  tags: [inference]
+
+- id: "video-tillet-triton-language"
+  title: "The Triton Language (Philippe Tillet)"
+  provider: "PyTorch Foundation (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=G951lCm_qnk"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.5
+  summary: "Triton's creator on the language's block-level programming model and how its compiler lowers it to efficient GPU code."
+  quality: 4
+  tags: [inference]

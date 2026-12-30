@@ -1,0 +1,704 @@
+# AI systems and AI research for 2027 (2026-12-29), added by the library curator. For someone who wants to understand and
+# build large AI systems and do AI research: distributed training, scaling laws, pretraining and post-training, evals,
+# mechanistic interpretability, research skills, research codebases and graduate courses. The Library already holds the
+# canon (CS336, CS25, the Ultra-Scale Playbook, the Scaling Book, Megatron-LM, ZeRO, FSDP, TorchTitan, Kaplan, Chinchilla,
+# InstructGPT, DPO, GRPO, DeepSeek-R1, the Transformer Circuits thread, ARENA, TransformerLens, Hamming, Schulman,
+# Karpathy's recipe, nanoGPT and modded-nanogpt), so every candidate was checked by link and title against
+# data/resources/ and data/papers.yaml first; these are the gaps. Every link was opened with curl (GitHub repositories
+# through a read-only git clone) on 2026-12-29 and matched on its title and authors. None is on the plan.
+
+# ---- Distributed training: guides, papers and codebases (8)
+
+- id: "docs-hf-parallelism-methods"
+  title: "Parallelism methods"
+  provider: "Hugging Face (Transformers docs)"
+  type: "tutorial"
+  url: "https://huggingface.co/docs/transformers/perf_train_gpu_many"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "A practical map of data, ZeRO, tensor, pipeline, sequence and expert parallelism with guidance on which to combine for a given model size and GPU count."
+  quality: 4
+  tags: [distributed-training]
+  alternatives: [ultra-scale-playbook]
+
+- id: "docs-hf-accelerate-fsdp"
+  title: "Fully Sharded Data Parallel"
+  short: "Accelerate FSDP guide"
+  provider: "Hugging Face (Accelerate docs)"
+  type: "tutorial"
+  url: "https://huggingface.co/docs/accelerate/usage_guides/fsdp"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "How to configure FSDP sharding strategies, CPU offload, wrapping policies and checkpointing for real training scripts, with a mapping to DeepSpeed ZeRO stages."
+  quality: 4
+  tags: [distributed-training]
+
+- id: "paper-zero-plus-plus"
+  title: "ZeRO++: Extremely Efficient Collective Communication for Giant Model Training"
+  short: "ZeRO++"
+  provider: "Guanhua Wang et al. (Microsoft DeepSpeed)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2306.10209"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Cuts ZeRO's communication volume with quantized weight gathers, hierarchical partitioning and quantized gradients, for training on low-bandwidth clusters or at small per-GPU batch."
+  quality: 4
+  tags: [distributed-training]
+  after: [paper-zero]
+
+- id: "paper-sequence-parallelism-li"
+  title: "Sequence Parallelism: Long Sequence Training from System Perspective"
+  short: "Sequence Parallelism"
+  provider: "Shenggui Li et al. (NUS, Colossal-AI)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2105.13120"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "The early paper that splits the sequence dimension across devices and passes key and value chunks in a ring, the idea behind later ring attention and context parallelism."
+  quality: 4
+  tags: [distributed-training]
+
+- id: "paper-usp-unified-sequence-parallelism"
+  title: "USP: A Unified Sequence Parallelism Approach for Long Context Generative AI"
+  short: "USP"
+  provider: "Jiarui Fang and Shangchun Zhao"
+  type: "paper"
+  url: "https://arxiv.org/abs/2405.07719"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Compares DeepSpeed-Ulysses and ring attention and combines them into one hybrid sequence-parallel scheme, with practical guidance on mixing it with data, tensor and ZeRO parallelism."
+  quality: 4
+  tags: [distributed-training]
+  after: [paper-deepspeed-ulysses, paper-ring-attention]
+
+- id: "paper-horovod"
+  title: "Horovod: fast and easy distributed deep learning in TensorFlow"
+  short: "Horovod"
+  provider: "Alexander Sergeev and Mike Del Balso (Uber)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1802.05799"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "A short paper that brought ring all-reduce from HPC to deep learning; the clearest introduction to why data-parallel gradient averaging scales the way it does."
+  quality: 4
+  tags: [distributed-training]
+
+- id: "repo-gpt-neox"
+  title: "GPT-NeoX"
+  provider: "EleutherAI"
+  type: "repo"
+  url: "https://github.com/EleutherAI/gpt-neox"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 20
+  summary: "EleutherAI's Megatron- and DeepSpeed-based library for training billion-parameter models from scratch, used for Pythia and many open models; readable 3D-parallel training code."
+  quality: 4
+  tags: [distributed-training]
+
+- id: "repo-opt-chronicles"
+  title: "Chronicles of OPT development"
+  short: "OPT-175B logbook"
+  provider: "Meta AI (metaseq)"
+  type: "article"
+  url: "https://github.com/facebookresearch/metaseq/tree/main/projects/OPT/chronicles"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "The full logbook and progress notes from training OPT-175B: loss spikes, restarts, hardware failures and the decisions made, a rare honest record of a large training run."
+  quality: 4
+  tags: [distributed-training]
+
+# ---- Scaling laws and compute-optimal training (6)
+
+- id: "paper-reconciling-kaplan-chinchilla"
+  title: "Reconciling Kaplan and Chinchilla Scaling Laws"
+  short: "Kaplan vs Chinchilla"
+  provider: "Tim Pearce and Jinyeop Song"
+  type: "paper"
+  url: "https://arxiv.org/abs/2406.12907"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Explains why Kaplan and Chinchilla found different compute-optimal exponents (0.73 vs 0.50), tracing most of the gap to counting non-embedding parameters at small scale."
+  quality: 4
+  tags: [machine-learning]
+  after: [paper-scaling-laws, paper-chinchilla]
+
+- id: "paper-scaling-laws-for-precision"
+  title: "Scaling Laws for Precision"
+  provider: "Tanishq Kumar et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2411.04330"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Precision-aware scaling laws: low-precision training lowers a model's effective parameter count, and post-training quantization hurts more the more data a model has seen."
+  quality: 4
+  tags: [machine-learning]
+  after: [paper-chinchilla]
+
+- id: "paper-observational-scaling-laws"
+  title: "Observational Scaling Laws and the Predictability of Language Model Performance"
+  short: "Observational Scaling Laws"
+  provider: "Yangjun Ruan, Chris J. Maddison and Tatsunori Hashimoto"
+  type: "paper"
+  url: "https://arxiv.org/abs/2405.10938"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Builds scaling laws from about 100 public models instead of training a family, predicting emergent and agentic benchmark results from a low-dimensional capability space."
+  quality: 4
+  tags: [machine-learning, evals]
+
+- id: "paper-power-lines-weight-decay-batch-size"
+  title: "Power Lines: Scaling Laws for Weight Decay and Batch Size in LLM Pre-training"
+  short: "Power Lines"
+  provider: "Shane Bergsma et al. (Cerebras)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2505.13738"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Scaling laws for hyperparameters: keeping the AdamW timescale constant fixes how weight decay scales with batch and data, plus power laws for optimal and critical batch size."
+  quality: 4
+  tags: [machine-learning]
+
+- id: "paper-critical-batch-size-scaling"
+  title: "How Does Critical Batch Size Scale in Pre-training?"
+  short: "Critical Batch Size"
+  provider: "Hanlin Zhang et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2410.21676"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Measures the batch size beyond which more data parallelism stops paying off and finds it grows mainly with data size rather than model size, with theory to match."
+  quality: 4
+  tags: [machine-learning, distributed-training]
+
+- id: "paper-data-mixing-laws"
+  title: "Data Mixing Laws: Optimizing Data Mixtures by Predicting Language Modeling Performance"
+  short: "Data Mixing Laws"
+  provider: "Jiasheng Ye et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2403.16952"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Fits functional forms that predict loss from domain mixture proportions, then nests them with size and step scaling laws to choose a pretraining mixture from small runs."
+  quality: 4
+  tags: [machine-learning]
+
+# ---- Pretraining: playbooks and open codebases (5)
+
+- id: "smol-training-playbook"
+  title: "The Smol Training Playbook"
+  short: "Smol Training Playbook"
+  provider: "Hugging Face"
+  type: "book"
+  url: "https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 20
+  summary: "Hugging Face's end-to-end account of training SmolLM3: ablation methodology, architecture and data choices, the infrastructure, the long run itself and post-training, with interactive charts."
+  quality: 5
+  priority: 1
+  tags: [distributed-training, post-training]
+  after: [ultra-scale-playbook]
+
+- id: "repo-allenai-olmo"
+  title: "OLMo: Open Language Model"
+  short: "OLMo repository"
+  provider: "Allen Institute for AI (Ai2)"
+  type: "repo"
+  url: "https://github.com/allenai/OLMo"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 20
+  summary: "The training and evaluation code of Ai2's fully open OLMo models, released with data, configs and checkpoints, so a whole pretraining recipe can be read and rerun."
+  quality: 4
+  tags: [distributed-training]
+
+- id: "repo-marin"
+  title: "Marin"
+  provider: "Marin community (Stanford CRFM and Open Athena)"
+  type: "repo"
+  url: "https://github.com/marin-community/marin"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 20
+  summary: "An open-development lab for foundation models in JAX (now including Levanter): data curation, pretraining, post-training and evaluation, with every experiment and failure recorded."
+  quality: 4
+  tags: [distributed-training]
+
+- id: "repo-huggingface-smollm"
+  title: "Smol Models"
+  short: "SmolLM repository"
+  provider: "Hugging Face"
+  type: "repo"
+  url: "https://github.com/huggingface/smollm"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "Pretraining, post-training and evaluation configs and code for the SmolLM family of small open models, the working companion to the Smol Training Playbook."
+  quality: 4
+  after: [smol-training-playbook]
+
+- id: "paper-continual-pretraining-rewarm"
+  title: "Continual Pre-Training of Large Language Models: How to (re)warm your model?"
+  short: "Continual Pre-Training"
+  provider: "Kshitij Gupta et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2308.04014"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Experiments on rewarming and re-decaying the learning rate when continuing to pretrain on new data, and how that trades new-data loss against forgetting."
+  quality: 4
+  tags: [machine-learning]
+
+# ---- Post-training: RLHF, preference optimization and RL for reasoning (10)
+
+- id: "paper-secrets-of-rlhf-ppo"
+  title: "Secrets of RLHF in Large Language Models Part I: PPO"
+  short: "Secrets of RLHF: PPO"
+  provider: "Rui Zheng et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2307.04964"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Dissects PPO for language models, showing which tricks (policy constraints, normalization, initialization) keep RLHF training stable, and introduces the PPO-max recipe."
+  quality: 4
+  tags: [post-training]
+  after: [paper-instructgpt]
+
+- id: "paper-rlaif-vs-rlhf"
+  title: "RLAIF vs. RLHF: Scaling Reinforcement Learning from Human Feedback with AI Feedback"
+  short: "RLAIF vs. RLHF"
+  provider: "Harrison Lee et al. (Google)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2309.00267"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Shows preference labels from an off-the-shelf LLM match human labels for summarization and dialogue RL, and tests direct LLM-as-reward without a trained reward model."
+  quality: 4
+  tags: [post-training]
+
+- id: "paper-orpo"
+  title: "ORPO: Monolithic Preference Optimization without Reference Model"
+  short: "ORPO"
+  provider: "Jiwoo Hong, Noah Lee and James Thorne"
+  type: "paper"
+  url: "https://arxiv.org/abs/2403.07691"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Folds preference alignment into supervised fine-tuning with an odds-ratio penalty, removing the reference model and the separate alignment stage."
+  quality: 4
+  tags: [post-training]
+  after: [paper-dpo]
+
+- id: "paper-hybridflow-verl"
+  title: "HybridFlow: A Flexible and Efficient RLHF Framework"
+  short: "HybridFlow (verl)"
+  provider: "Guangming Sheng et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2409.19256"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "The systems paper behind verl: how to place and reshard actor, critic, reward and rollout models across GPUs so RLHF dataflows run fast without rewriting the training loop."
+  quality: 4
+  tags: [post-training, distributed-training]
+
+- id: "paper-openrlhf"
+  title: "OpenRLHF: An Easy-to-use, Scalable and High-performance RLHF Framework"
+  short: "OpenRLHF paper"
+  provider: "Jian Hu et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2405.11143"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Design of an RLHF and RLVR framework built on Ray, vLLM and DeepSpeed, explaining how generation and training are scheduled to remove the rollout bottleneck."
+  quality: 4
+  tags: [post-training, distributed-training]
+  after: [practice-openrlhf]
+
+- id: "repo-prime-rl"
+  title: "prime-rl: Async RL Training at Scale"
+  short: "prime-rl"
+  provider: "Prime Intellect"
+  type: "repo"
+  url: "https://github.com/PrimeIntellect-ai/prime-rl"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 15
+  summary: "A hackable framework for fully asynchronous RL on language models with FSDP2 and vLLM, scaling to 1000+ GPUs and MoE models, with low-precision training and inference."
+  quality: 4
+  tags: [post-training, distributed-training]
+
+- id: "paper-magistral"
+  title: "Magistral"
+  provider: "Mistral AI"
+  type: "paper"
+  url: "https://arxiv.org/abs/2506.10910"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Mistral's report on its first reasoning model, trained with pure RL on its own models and infrastructure rather than distilled traces, including what RL on text alone preserves."
+  quality: 4
+  tags: [post-training]
+  after: [paper-deepseekmath-grpo]
+
+- id: "paper-minimax-m1"
+  title: "MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention"
+  short: "MiniMax-M1"
+  provider: "MiniMax"
+  type: "paper"
+  url: "https://arxiv.org/abs/2506.13585"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "An open-weight hybrid-attention reasoning model trained with large-scale RL, introducing CISPO, which clips importance-sampling weights instead of token updates."
+  quality: 4
+  tags: [post-training]
+
+- id: "hf-llm-course-open-r1"
+  title: "Open R1 for Students"
+  short: "HF course: GRPO"
+  provider: "Hugging Face (LLM Course, chapter 12)"
+  type: "tutorial"
+  url: "https://huggingface.co/learn/llm-course/chapter12/1"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 5
+  summary: "A short course chapter on RL for reasoning: reads the DeepSeek-R1 and DeepSeekMath papers, explains GRPO, then implements GRPO training with TRL in exercises."
+  quality: 4
+  tags: [post-training]
+
+- id: "hf-smol-course"
+  title: "smol-course"
+  provider: "Hugging Face"
+  type: "course"
+  url: "https://huggingface.co/learn/smol-course"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "A hands-on course in post-training small models: instruction tuning, preference alignment and evaluation with TRL, done on modest hardware."
+  quality: 4
+  tags: [post-training]
+
+# ---- Evaluation (1)
+
+- id: "paper-signal-and-noise-evals"
+  title: "Signal and Noise: A Framework for Reducing Uncertainty in Language Model Evaluation"
+  short: "Signal and Noise"
+  provider: "David Heineman et al. (Ai2)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2508.13144"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Defines a benchmark's signal and noise and shows how their ratio predicts whether small-scale experiments will rank models correctly at scale, with fixes to improve it."
+  quality: 4
+  tags: [evals]
+
+# ---- Mechanistic interpretability (6)
+
+- id: "video-neel-nanda-channel"
+  title: "Neel Nanda (YouTube channel)"
+  short: "Neel Nanda on YouTube"
+  provider: "Neel Nanda (Google DeepMind)"
+  type: "lectures"
+  url: "https://www.youtube.com/@neelnanda2469"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "Long paper walkthroughs and live research reviews in mechanistic interpretability (circuit discovery, neurons in a haystack, copy suppression) from the head of DeepMind's mech interp team."
+  quality: 4
+  tags: [transformers]
+  after: [arena]
+
+- id: "repo-saelens"
+  title: "SAELens"
+  provider: "Decode Research (Joseph Bloom et al.)"
+  type: "repo"
+  url: "https://github.com/decoderesearch/SAELens"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 10
+  summary: "The standard library for training, loading and analysing sparse autoencoders on language model activations, with TransformerLens and Hugging Face integrations."
+  quality: 4
+  tags: [transformers]
+  after: [docs-transformerlens]
+
+- id: "paper-attribution-patching-acd"
+  title: "Attribution Patching Outperforms Automated Circuit Discovery"
+  short: "Attribution Patching"
+  provider: "Aaquib Syed, Can Rager and Arthur Conmy"
+  type: "paper"
+  url: "https://arxiv.org/abs/2310.10348"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Shows a gradient-based linear approximation to activation patching finds circuits better and far cheaper than ACDC, needing only two forward passes and one backward pass."
+  quality: 4
+  tags: [transformers]
+
+- id: "paper-causal-abstraction-mech-interp"
+  title: "Causal Abstraction: A Theoretical Foundation for Mechanistic Interpretability"
+  short: "Causal Abstraction"
+  provider: "Atticus Geiger et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2301.04709"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "The formal theory that unifies activation patching, causal mediation, circuits and distributed alignment search as tests of whether a high-level algorithm abstracts a network."
+  quality: 4
+  tags: [transformers]
+
+- id: "paper-lms-represent-space-time"
+  title: "Language Models Represent Space and Time"
+  short: "Space and Time"
+  provider: "Wes Gurnee and Max Tegmark"
+  type: "paper"
+  url: "https://arxiv.org/abs/2310.02207"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Linear probes on Llama-2 recover coordinates of places and dates of events, a clean, reproducible example of linear world representations inside a language model."
+  quality: 4
+  tags: [transformers]
+
+- id: "paper-mech-interp-ai-safety-review"
+  title: "Mechanistic Interpretability for AI Safety -- A Review"
+  short: "Mech Interp Review"
+  provider: "Leonard Bereska and Efstratios Gavves"
+  type: "paper"
+  url: "https://arxiv.org/abs/2404.14082"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "A survey of mechanistic interpretability's concepts (features, superposition, circuits), its observational and interventional methods, and its uses and limits for safety."
+  quality: 4
+  tags: [transformers, security]
+
+# ---- Reproductions and speedruns (1)
+
+- id: "repo-cifar10-airbench"
+  title: "CIFAR-10 Airbench"
+  provider: "Keller Jordan"
+  type: "repo"
+  url: "https://github.com/KellerJordan/cifar10-airbench"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Single-file scripts that reach 94% CIFAR-10 accuracy in about 2.6 A100-seconds, a speedrun baseline for fast, honest optimizer and architecture experiments."
+  quality: 4
+  tags: [machine-learning]
+
+# ---- Graduate courses and lectures (5)
+
+- id: "video-stanford-cs336-2025"
+  title: "Stanford CS336 Language Modeling from Scratch I 2025"
+  short: "CS336 lectures (2025)"
+  provider: "Stanford Online (Percy Liang and Tatsunori Hashimoto)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLoROMvodv4rOY23Y0BoGoBGgQ1zmU_MT_"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 25
+  summary: "The recorded CS336 lectures: tokenization, architectures, mixture of experts, GPUs and kernels, parallelism, scaling laws, inference, evaluation, data, SFT, RLHF and RL."
+  quality: 5
+  priority: 1
+  tags: [transformers, distributed-training]
+  after: [stanford-cs336]
+
+- id: "video-stanford-cs229-building-llms"
+  title: "Stanford CS229 I Machine Learning I Building Large Language Models (LLMs)"
+  short: "Building LLMs (CS229)"
+  provider: "Stanford Online (Yann Dubois)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=9vM4p9NN0Ts"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "One lecture that surveys how a modern LLM is built: pretraining data, tokenization, evaluation, scaling laws, systems, then SFT and preference tuning."
+  quality: 4
+  tags: [transformers]
+
+- id: "princeton-cos597g-understanding-llms"
+  title: "COS 597G (Fall 2022): Understanding Large Language Models"
+  short: "Princeton COS 597G"
+  provider: "Princeton University (Danqi Chen)"
+  type: "course"
+  url: "https://www.cs.princeton.edu/courses/archive/fall22/cos597G/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 60
+  summary: "A graduate seminar's schedule, slides and required readings on BERT, T5 and GPT-3, prompting, in-context learning, scaling, retrieval, RLHF and LLM risks."
+  quality: 4
+  tags: [transformers]
+
+- id: "stanford-cs329h-human-preferences"
+  title: "Stanford CS329H | Machine Learning from Human Preferences"
+  short: "Stanford CS329H"
+  provider: "Stanford University (Sanmi Koyejo)"
+  type: "course"
+  url: "https://web.stanford.edu/class/cs329h/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 60
+  summary: "A graduate course with a textbook and videos on learning from preferences: choice models, RLHF and DPO, assistance games and bandits, and preference aggregation."
+  quality: 4
+  tags: [post-training]
+  after: [book-rlhf-lambert]
+
+- id: "video-sasha-rush-channel"
+  title: "Sasha Rush (YouTube channel)"
+  short: "Sasha Rush on YouTube"
+  provider: "Sasha Rush (Cornell Tech)"
+  type: "lectures"
+  url: "https://www.youtube.com/@srush_nlp"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "Clear research explainers and invited talks on LLMs, from state space models and DPO distillation to DeepSeek and test-time compute, plus GPU and MiniTorch material."
+  quality: 4
+  tags: [transformers]
