@@ -1,0 +1,122 @@
+{
+ "id": "y27-gpu",
+ "number": 3,
+ "code": "gpu",
+ "title": "gpu: a CUDA and Triton kernel library with Nsight evidence",
+ "table_title": "GPU kernel library",
+ "summary": "A small GPU kernel library in CUDA C++ and Triton: reductions and softmax, a tiled GEMM that climbs step by step towards cuBLAS, a fused FlashAttention-style attention forward pass, and a 4-bit weight-only quantised GEMM. An autotuner picks tile sizes per shape and GPU, and every claim is backed by a benchmark table and an Nsight Compute report.",
+ "proves": "You can reason about GPU hardware from first principles and write, profile and tune kernels that come close to vendor libraries, with evidence rather than anecdotes.",
+ "why": "Almost every second of LLM training and inference is spent in a handful of GPU kernels, and the people who can write and explain them are rare. This month turns January's CPU intuition (caches, vectors, threads, the roofline) into a GPU mental model, and it teaches the senior habit of working from a hardware budget: compute what the kernel should reach, measure what it does reach, and let the profiler explain the gap. April's compiler will generate calls to these kernels and July's inference engine will run on them. Prerequisites: January's C++ kernels, cache and roofline reasoning and benchmark harness; February's habit of testing against a reference; comfortable C++ with pointers and arrays; basic Python and PyTorch tensors; matrix multiplication and softmax on paper.",
+ "stack": [
+  "CUDA C++",
+  "Triton",
+  "PyTorch",
+  "cuBLAS (baseline)",
+  "Nsight Compute",
+  "Nsight Systems",
+  "pytest"
+ ],
+ "weeks": 4.0,
+ "estHours": 120,
+ "core": true,
+ "track": "inference",
+ "areas": [
+  "March 2027",
+  "GPU kernels",
+  "Quantisation"
+ ],
+ "schedule": [
+  {
+   "from": "2027-03",
+   "to": "2027-03",
+   "what": "March: build, profile and tune a CUDA and Triton kernel library for GEMM, fused attention and quantised GEMM."
+  }
+ ],
+ "milestones": [
+  {
+   "id": "y27-gpu-m1",
+   "title": "CUDA foundations and harness",
+   "detail": "Vector add, a bandwidth probe, reductions and a row softmax in CUDA, a PyTorch-extension build, a correctness suite against PyTorch and a benchmark harness that reports achieved GB/s and TFLOP/s against the measured roofline.",
+   "hours": 20,
+   "stretch": false
+  },
+  {
+   "id": "y27-gpu-m2",
+   "title": "Tiled GEMM towards cuBLAS",
+   "detail": "FP16 GEMM in CUDA from naive to coalesced, shared-memory tiled, register-blocked, vectorised and tensor-core (WMMA or mma.sync) versions, each step profiled, plus a Triton GEMM for comparison.",
+   "hours": 34,
+   "stretch": false
+  },
+  {
+   "id": "y27-gpu-m3",
+   "title": "Fused attention",
+   "detail": "A FlashAttention-2-style forward pass with online softmax and causal masking, first in Triton then in CUDA, checked against PyTorch's reference attention and measured against the unfused version.",
+   "hours": 30,
+   "stretch": false
+  },
+  {
+   "id": "y27-gpu-m4",
+   "title": "Quantised GEMM",
+   "detail": "Symmetric INT8 and group-wise 4-bit weight-only formats, a packer, and a GEMM that dequantises in registers, tuned for decode (batch 1 to 16) and prefill shapes, with error measured against FP16.",
+   "hours": 20,
+   "stretch": false
+  },
+  {
+   "id": "y27-gpu-m5",
+   "title": "Autotuner and Nsight evidence",
+   "detail": "A cached autotuner that searches tile and warp configurations per shape and GPU, Nsight Compute reports and roofline charts for every kernel, and a write-up of what each optimisation bought.",
+   "hours": 16,
+   "stretch": false
+  }
+ ],
+ "done_when": [
+  {
+   "id": "y27-gpu-d1",
+   "text": "Every kernel passes a pytest suite against PyTorch references within stated tolerances, and the FP16 tensor-core GEMM reaches at least 70% of cuBLAS throughput at M = N = K = 4096 on the same GPU."
+  },
+  {
+   "id": "y27-gpu-d2",
+   "text": "The fused attention forward pass matches PyTorch reference attention (max absolute error below 1e-2 in FP16) for sequence lengths 512 to 8192, and is faster than the unfused matmul-softmax-matmul version at sequence length 4096."
+  },
+  {
+   "id": "y27-gpu-d3",
+   "text": "The 4-bit weight-only GEMM is at least 1.5 times faster than the cuBLAS FP16 GEMM at batch 1 with K = N = 4096, and each kernel has an Nsight Compute report and a point on a measured roofline chart."
+  }
+ ],
+ "hardware_note": "Any NVIDIA GPU with tensor cores (RTX 20-series or newer, or a free Colab T4) is enough for development; rent an L4 or A100 by the hour for final numbers, and check first that the machine allows Nsight Compute to read performance counters.",
+ "read_first": [
+  {
+   "title": "How to Optimize a CUDA Matmul Kernel for cuBLAS-like Performance",
+   "url": "https://siboehm.com/articles/22/CUDA-MMM",
+   "library_id": "siboehm-cuda-matmul"
+  },
+  {
+   "title": "Programming Massively Parallel Processors: A Hands-on Approach (5th ed.)",
+   "url": "https://shop.elsevier.com/books/programming-massively-parallel-processors/hwu/978-0-443-43900-1",
+   "library_id": "pmpp-book"
+  },
+  {
+   "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+   "url": "https://arxiv.org/abs/2205.14135",
+   "library_id": "flashattention"
+  },
+  {
+   "title": "Triton: official tutorials (GPU kernels in Python)",
+   "url": "https://triton-lang.org/main/getting-started/tutorials/index.html",
+   "library_id": "triton-tutorials"
+  },
+  {
+   "title": "A Visual Guide to Quantization",
+   "url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-quantization",
+   "library_id": "visual-guide-quantization"
+  },
+  {
+   "title": "Nsight Systems and Nsight Compute documentation",
+   "url": "https://docs.nvidia.com/nsight-compute/",
+   "library_id": "nsight-compute-docs"
+  }
+ ],
+ "tech_doc": null,
+ "related": [],
+ "roles": []
+}

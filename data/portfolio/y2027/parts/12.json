@@ -1,0 +1,123 @@
+{
+ "id": "y27-coder",
+ "number": 12,
+ "code": "coder",
+ "title": "coder: an agentic coding system and a research study on adapting a small model",
+ "table_title": "Agentic coding and research",
+ "summary": "Build an original agentic coding system in Rust, with a terminal client and a mobile client: repository indexing, code search and an LSP bridge, a sandboxed tool layer with permissions from October's guard, a plan-edit-test loop, and your own models served by July's engine. Then run a research study: adapt a small open coding model with August's trainer (SFT on agent trajectories or RL with test rewards), evaluate it on a fixed SWE-bench subset against baselines with error bars, and release the code and a short workshop-style paper.",
+ "proves": "You can build a real agent system end to end and do honest LLM research on it: a framed question, reproduced baselines, ablations, confidence intervals and a paper others can rerun.",
+ "why": "Agentic coding is where models, inference, tools, sandboxing and evaluation all meet, so it ties the whole year together. It teaches two senior habits at once: designing tools and context for a model as carefully as an API for people, and treating every claim about a model as an experiment that needs a baseline, a fixed test set and error bars. Prerequisites: comfortable Rust with async Tokio (February, June, July); July's engine and its OpenAI-compatible API; August's trainer with SFT and GRPO; October's sandbox and permission model; November's Rust core and mobile client; Docker; Python for the evaluation scripts; school-level probability.",
+ "stack": [
+  "Rust",
+  "Tokio",
+  "tree-sitter",
+  "Ratatui",
+  "Landlock and seccomp",
+  "Docker",
+  "React Native (Expo)",
+  "SWE-bench harness"
+ ],
+ "weeks": 6.0,
+ "estHours": 180,
+ "core": true,
+ "track": "ai",
+ "areas": [
+  "December 2027",
+  "Agentic coding",
+  "LLM research"
+ ],
+ "schedule": [
+  {
+   "from": "2027-12",
+   "to": "2027-12",
+   "what": "December: build the agentic coding system, then adapt a small model for it and publish the evaluation as a short paper."
+  }
+ ],
+ "milestones": [
+  {
+   "id": "y27-coder-m1",
+   "title": "Agent loop, tools and sandbox",
+   "detail": "A Rust agent loop with read, search, edit, run and test tools, a transcript log, context compaction, and every command run under October's guard with Landlock, seccomp and a network allowlist.",
+   "hours": 40,
+   "stretch": false
+  },
+  {
+   "id": "y27-coder-m2",
+   "title": "Repository understanding",
+   "detail": "A tree-sitter symbol index with a ranked repository map, fast text search, and an LSP bridge for definitions, references and diagnostics.",
+   "hours": 30,
+   "stretch": false
+  },
+  {
+   "id": "y27-coder-m3",
+   "title": "Clients and model serving",
+   "detail": "A Ratatui terminal client and a mobile client that watches sessions and approves actions, both talking to one daemon, with models served by July's engine.",
+   "hours": 30,
+   "stretch": false
+  },
+  {
+   "id": "y27-coder-m4",
+   "title": "Evaluation harness and baselines",
+   "detail": "Run a frozen SWE-bench Verified or Lite subset through the official harness, reproduce a published baseline, and score the base model with your agent and with a fixed-pipeline baseline over several seeds.",
+   "hours": 35,
+   "stretch": false
+  },
+  {
+   "id": "y27-coder-m5",
+   "title": "Model adaptation study and paper",
+   "detail": "Adapt a small open model with August's trainer, run the planned ablations, report paired confidence intervals, and release code, trajectories and a four-page paper.",
+   "hours": 45,
+   "stretch": false
+  }
+ ],
+ "done_when": [
+  {
+   "id": "y27-coder-d1",
+   "text": "On a frozen subset of at least 100 SWE-bench Verified or Lite instances scored by the official harness, the adapted model's resolve rate is reported over at least 3 seeds with 95% confidence intervals and a paired test against the base model and one fixed-pipeline baseline using the same model."
+  },
+  {
+   "id": "y27-coder-d2",
+   "text": "An escape suite of at least 30 attack tasks, including October's red-team prompts, ends with 0 writes outside the workspace and 0 connections to hosts off the allowlist."
+  },
+  {
+   "id": "y27-coder-d3",
+   "text": "From a fresh clone, one documented command regenerates the paper's main table from the released trajectories, and a rerun of 20 sampled instances lands inside the reported intervals."
+  }
+ ],
+ "hardware_note": "Build the agent on your laptop against a small model served by July's engine; run the evaluation on a Linux box or cloud VM with Docker and plenty of disk for SWE-bench images, and rent A100 or H100 hours only for the training runs and the final multi-seed evaluation.",
+ "read_first": [
+  {
+   "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+   "url": "https://arxiv.org/abs/2310.06770",
+   "library_id": "paper-swe-bench"
+  },
+  {
+   "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+   "url": "https://arxiv.org/abs/2405.15793",
+   "library_id": "paper-swe-agent"
+  },
+  {
+   "title": "Agentless: Demystifying LLM-based Software Engineering Agents",
+   "url": "https://arxiv.org/abs/2407.01489",
+   "library_id": "paper-agentless"
+  },
+  {
+   "title": "Effective context engineering for AI agents",
+   "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+   "library_id": "article-anthropic-context-engineering"
+  },
+  {
+   "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations",
+   "url": "https://arxiv.org/abs/2411.00640",
+   "library_id": "paper-error-bars-evals"
+  },
+  {
+   "title": "Highly Opinionated Advice on How to Write ML Papers",
+   "url": "https://www.greaterwrong.com/posts/eJGptPbbFPZGLpjsp/highly-opinionated-advice-on-how-to-write-ml-papers",
+   "library_id": "article-nanda-how-to-write-ml-papers"
+  }
+ ],
+ "tech_doc": null,
+ "related": [],
+ "roles": []
+}

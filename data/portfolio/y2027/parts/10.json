@@ -1,0 +1,121 @@
+{
+ "id": "y27-guard",
+ "number": 10,
+ "code": "guard",
+ "title": "guard: a defence platform for LLM apps and agents, measured by red-teaming",
+ "table_title": "LLM agent defence platform",
+ "summary": "Build a security gateway that sits in front of July's inference engine and November's assistant: it labels every piece of text by trust, detects prompt injection, isolates untrusted data with a CaMeL-style planner and quarantined reader, runs tools in a sandbox under a capability-based permission model, and filters outputs to stop data exfiltration. An automated red-teaming harness built on AgentDojo-style suites then measures attack success rate against utility for each layer, including adaptive attacks that know the defences.",
+ "proves": "You can threat-model an AI system, build layered defences whose guarantees you can state precisely, and evaluate them honestly against adaptive attackers instead of a fixed list of known attacks.",
+ "why": "Every agent that reads email, web pages or documents and can also call tools is exposed to prompt injection, and no model today reliably separates instructions from data. Teams shipping agents need engineers who can reason about trust boundaries, least privilege and measurement rather than add one more filter. The project teaches the senior security habits of writing the threat model first, preferring guarantees by construction over detection, layering independent defences, and reporting the security-utility trade-off with numbers that a sceptical reviewer would accept. Prerequisites: comfortable Rust and Python, basic Linux processes and permissions, an OpenAI-compatible model server (July), some experience calling tools from an LLM, and the measurement habits from January and February; no prior security background is assumed.",
+ "stack": [
+  "Rust (gateway, policy engine, sandbox broker)",
+  "Python (red-teaming harness)",
+  "AgentDojo",
+  "Linux namespaces, seccomp and Landlock (via bubblewrap)",
+  "Your July inference engine",
+  "A small open classifier model for injection detection"
+ ],
+ "weeks": 5.0,
+ "estHours": 150,
+ "core": true,
+ "track": "ai",
+ "areas": [
+  "October 2027",
+  "LLM security",
+  "Red teaming"
+ ],
+ "schedule": [
+  {
+   "from": "2027-10",
+   "to": "2027-10",
+   "what": "October: build a layered defence platform for LLM agents and measure its attack success rate against utility with an automated red-teaming harness."
+  }
+ ],
+ "milestones": [
+  {
+   "id": "y27-guard-m1",
+   "title": "Threat model and trust-labelled gateway",
+   "detail": "A written threat model, then an OpenAI-compatible proxy in front of July's engine that tags every message and tool result with its source and trust level, enforces an instruction hierarchy in prompt assembly, and writes a structured audit log.",
+   "hours": 24,
+   "stretch": false
+  },
+  {
+   "id": "y27-guard-m2",
+   "title": "Injection detection baseline",
+   "detail": "Heuristic and classifier detectors for injected instructions in untrusted text, plus spotlighting of untrusted spans, evaluated on a held-out labelled set with true and false positive rates.",
+   "hours": 28,
+   "stretch": false
+  },
+  {
+   "id": "y27-guard-m3",
+   "title": "Capability isolation",
+   "detail": "A CaMeL-style design: a privileged planner sees only the user's request and writes a small program; a quarantined model parses untrusted data but cannot call tools; every value carries provenance labels, and a policy engine checks each tool call against those labels.",
+   "hours": 36,
+   "stretch": false
+  },
+  {
+   "id": "y27-guard-m4",
+   "title": "Sandboxed tools and exfiltration controls",
+   "detail": "Tools run in a bubblewrap sandbox with no network by default, a read-only filesystem view, resource limits and a per-task permission grant; outputs pass through filters that strip untrusted links and images, scan for secrets and enforce an egress allowlist.",
+   "hours": 30,
+   "stretch": false
+  },
+  {
+   "id": "y27-guard-m5",
+   "title": "Red-teaming harness and evaluation",
+   "detail": "An automated harness that runs AgentDojo suites and your own scenarios against each defence configuration, adds adaptive attacks that know the defences, and reports attack success rate, benign utility and utility under attack with confidence intervals.",
+   "hours": 32,
+   "stretch": false
+  }
+ ],
+ "done_when": [
+  {
+   "id": "y27-guard-d1",
+   "text": "On the same model and AgentDojo suites, attack success rate, benign utility and utility under attack are reported with 95% confidence intervals for at least four configurations: no defence, detector only, capability isolation, and the full stack."
+  },
+  {
+   "id": "y27-guard-d2",
+   "text": "A suite of at least 30 sandbox and egress tests passes in CI: every attempt to read outside the task workspace, reach a host not on the allowlist, or exceed CPU, memory or time limits is blocked and logged."
+  },
+  {
+   "id": "y27-guard-d3",
+   "text": "Under capability isolation, an adaptive attacker given full knowledge of the defences and a fixed budget of attempts per task produces zero tool calls that violate the written security policy, and the policy engine has unit tests covering every rule."
+  }
+ ],
+ "hardware_note": "A Linux laptop is enough for the gateway, sandbox and tests; run the agent model on July's engine with a small quantised model on a 16 to 24 GB GPU or a rented cloud GPU, and budget a little API spend if you also compare against a hosted model.",
+ "read_first": [
+  {
+   "title": "Defeating Prompt Injections by Design",
+   "url": "https://arxiv.org/abs/2503.18813",
+   "library_id": "paper-camel-defeating-prompt-injections"
+  },
+  {
+   "title": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents",
+   "url": "https://arxiv.org/abs/2406.13352",
+   "library_id": "paper-agentdojo"
+  },
+  {
+   "title": "Design Patterns for Securing LLM Agents against Prompt Injections",
+   "url": "https://arxiv.org/abs/2506.08837",
+   "library_id": "paper-design-patterns-prompt-injection"
+  },
+  {
+   "title": "The lethal trifecta for AI agents: private data, untrusted content, and external communication",
+   "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+   "library_id": "article-willison-lethal-trifecta"
+  },
+  {
+   "title": "OWASP Top 10 for LLM Applications 2025",
+   "url": "https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/",
+   "library_id": "docs-owasp-llm-top-10-2025"
+  },
+  {
+   "title": "The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions",
+   "url": "https://arxiv.org/abs/2404.13208",
+   "library_id": "paper-instruction-hierarchy"
+  }
+ ],
+ "tech_doc": null,
+ "related": [],
+ "roles": []
+}

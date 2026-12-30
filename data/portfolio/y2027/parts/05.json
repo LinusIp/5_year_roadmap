@@ -1,0 +1,121 @@
+{
+ "id": "y27-pathtracer",
+ "number": 5,
+ "code": "pathtracer",
+ "title": "pathtracer: a physically based GPU path tracer checked against Mitsuba",
+ "table_title": "GPU path tracer",
+ "summary": "A progressive, physically based path tracer that runs on the GPU in Rust with wgpu compute shaders: your own SAH BVH, GGX microfacet and diffuse materials, next-event estimation with multiple importance sampling, and an edge-aware denoiser. Every image is checked against Mitsuba 3 on the same scenes, so correctness is a number, not an impression.",
+ "proves": "You can turn an integral equation into fast, verified GPU code and prove it correct against an independent reference renderer.",
+ "why": "Path tracing is the cleanest place to learn Monte Carlo estimation, variance and importance sampling, which reappear in neural rendering, diffusion models and reinforcement learning. It also teaches a senior habit that graphics makes unavoidable: a pretty picture is not evidence, so you build a reference, an error metric and statistical tests before you trust any change. Prerequisites: working Rust from February, GPU execution and memory thinking from March (warps, occupancy, coalescing), January's habit of measuring throughput, and vectors, dot products and basic probability (mean and variance), which the book reviews.",
+ "stack": [
+  "Rust",
+  "wgpu",
+  "WGSL compute shaders",
+  "Mitsuba 3 (reference)",
+  "OpenEXR",
+  "Python (NumPy) for image metrics"
+ ],
+ "weeks": 4.3,
+ "estHours": 130,
+ "core": true,
+ "track": "graphics",
+ "areas": [
+  "May 2027",
+  "Rendering",
+  "Monte Carlo"
+ ],
+ "schedule": [
+  {
+   "from": "2027-05",
+   "to": "2027-05",
+   "what": "May: build a GPU path tracer with a BVH, microfacet materials, multiple importance sampling and a denoiser, and match Mitsuba 3 to a measured error."
+  }
+ ],
+ "milestones": [
+  {
+   "id": "y27-pathtracer-m1",
+   "title": "CPU reference tracer and comparison harness",
+   "detail": "A small single-threaded Rust path tracer for diffuse scenes, scene loading, linear EXR output, and a script that renders the same scene in Mitsuba 3 and reports relative MSE and a difference image.",
+   "hours": 24,
+   "stretch": false
+  },
+  {
+   "id": "y27-pathtracer-m2",
+   "title": "SAH BVH and GPU traversal",
+   "detail": "Binned SAH BVH built on the CPU, flattened into a GPU buffer, and traversed with a stack in a wgpu compute shader; rays per second measured against a midpoint-split BVH.",
+   "hours": 30,
+   "stretch": false
+  },
+  {
+   "id": "y27-pathtracer-m3",
+   "title": "Microfacet materials and multiple importance sampling",
+   "detail": "Lambert, GGX conductor and rough dielectric BSDFs with importance sampling, next-event estimation to area lights, MIS with the power heuristic, Russian roulette, plus a white furnace test and a chi-square test for every sampler.",
+   "hours": 32,
+   "stretch": false
+  },
+  {
+   "id": "y27-pathtracer-m4",
+   "title": "Progressive rendering and denoiser",
+   "detail": "Accumulation across frames with camera-move reset, a G-buffer with albedo and normals, and an edge-aware a-trous wavelet denoiser in compute, compared against Intel Open Image Denoise.",
+   "hours": 26,
+   "stretch": false
+  },
+  {
+   "id": "y27-pathtracer-m5",
+   "title": "Validation against Mitsuba and report",
+   "detail": "Error against Mitsuba 3 on three test scenes, error-versus-samples curves for BSDF-only, light-only and MIS sampling, a performance profile, and a written report.",
+   "hours": 18,
+   "stretch": false
+  }
+ ],
+ "done_when": [
+  {
+   "id": "y27-pathtracer-d1",
+   "text": "On three test scenes (a Cornell box, a GGX roughness sweep and a multi-light scene) the converged GPU image has relative MSE below 0.01 against a Mitsuba 3 render of the same scene, with difference images published."
+  },
+  {
+   "id": "y27-pathtracer-d2",
+   "text": "Every BSDF sampler passes a chi-square test of its samples against its pdf at five roughness values, and white furnace tests return 1.0 within 1% for a Lambertian surface of albedo 1 and for the GGX weak furnace test."
+  },
+  {
+   "id": "y27-pathtracer-d3",
+   "text": "At equal sample count, MIS gives lower relative MSE than BSDF-only and light-only sampling on the multi-light scene, and the SAH BVH traces more rays per second than the midpoint BVH, both shown in plotted measurements."
+  }
+ ],
+ "hardware_note": "Any GPU that wgpu supports works, including an integrated laptop GPU or an Apple M-series Mac; a mid-range discrete GPU makes high-sample reference renders faster, and Mitsuba 3 runs on the CPU if no supported GPU is available.",
+ "read_first": [
+  {
+   "title": "Physically Based Rendering: From Theory to Implementation (pbr-book.org)",
+   "url": "https://pbr-book.org/",
+   "library_id": "pbr-book"
+  },
+  {
+   "title": "Ray Tracing in One Weekend: the book series (Peter Shirley and others)",
+   "url": "https://raytracing.github.io/",
+   "library_id": "rtiow"
+  },
+  {
+   "title": "How to build a BVH - Part 1: Basics",
+   "url": "https://jacco.ompf2.com/2022/04/13/how-to-build-a-bvh-part-1-basics",
+   "library_id": "article-bikker-bvh-part1-basics"
+  },
+  {
+   "title": "Optimally Combining Sampling Techniques for Monte Carlo Rendering",
+   "url": "https://graphics.stanford.edu/papers/combine/",
+   "library_id": "paper-veach-guibas-1995-mis"
+  },
+  {
+   "title": "Mitsuba 3: a retargetable forward and inverse renderer",
+   "url": "https://github.com/mitsuba-renderer/mitsuba3",
+   "library_id": "practice-mitsuba3"
+  },
+  {
+   "title": "Learn Wgpu",
+   "url": "https://sotrh.github.io/learn-wgpu/",
+   "library_id": "learn-wgpu"
+  }
+ ],
+ "tech_doc": null,
+ "related": [],
+ "roles": []
+}

@@ -1,0 +1,121 @@
+{
+ "id": "y27-consensus",
+ "number": 6,
+ "code": "consensus",
+ "title": "consensus: a replicated, sharded key-value store proven under simulation and chaos",
+ "table_title": "Raft sharded KV store",
+ "summary": "Build a distributed key-value store in Rust on top of February's storage engine: Raft consensus with leader election, log replication, snapshots and membership change, a linearisable client API, and sharding with live rebalancing between Raft groups. Every node runs inside a deterministic simulator that injects crashes, partitions and message loss from a seed, and the real cluster is then attacked Jepsen-style while a linearisability checker judges the recorded histories.",
+ "proves": "You can build a fault-tolerant system whose correctness you can argue from invariants and demonstrate with reproducible failure testing, not just hope for.",
+ "why": "Every large AI system is a distributed system: training jobs, inference fleets and the databases behind them all have to agree on state while machines fail. Consensus is the hardest small algorithm in common use, and it teaches the senior habit of separating safety from liveness, writing invariants down, and building the test harness before the feature so that rare bugs become reproducible seeds. Prerequisites: comfortable Rust with traits, ownership and basic async (from February), February's storage engine with its write-ahead log and crash tests, and January's habit of measuring before claiming; no prior distributed-systems experience is assumed.",
+ "stack": [
+  "Rust",
+  "Tokio",
+  "serde",
+  "Your February storage engine",
+  "Rust linearisability checker (Porcupine-style)",
+  "Linux tc and iptables for fault injection"
+ ],
+ "weeks": 4.3,
+ "estHours": 130,
+ "core": true,
+ "track": "systems",
+ "areas": [
+  "June 2027",
+  "Distributed systems",
+  "Correctness testing"
+ ],
+ "schedule": [
+  {
+   "from": "2027-06",
+   "to": "2027-06",
+   "what": "June: build a Raft-replicated, sharded key-value store and prove it correct with deterministic simulation and chaos testing."
+  }
+ ],
+ "milestones": [
+  {
+   "id": "y27-consensus-m1",
+   "title": "Deterministic simulator",
+   "detail": "Nodes as pure state machines driven by a seeded simulator that owns time, the network and disk, with crash, partition, delay and loss injection and exact replay from a seed.",
+   "hours": 22,
+   "stretch": false
+  },
+  {
+   "id": "y27-consensus-m2",
+   "title": "Raft core",
+   "detail": "Leader election, log replication, commit rules and persistence of term, vote and log through February's write-ahead log, with Raft's safety invariants checked after every simulated step.",
+   "hours": 34,
+   "stretch": false
+  },
+  {
+   "id": "y27-consensus-m3",
+   "title": "Linearisable KV and membership change",
+   "detail": "A key-value state machine with client sessions for exactly-once writes, ReadIndex linearisable reads, snapshots with log compaction, and adding or removing servers one at a time.",
+   "hours": 26,
+   "stretch": false
+  },
+  {
+   "id": "y27-consensus-m4",
+   "title": "Sharding and rebalancing",
+   "detail": "A configuration group maps key ranges to Raft groups; shards migrate between groups under load without losing or duplicating acknowledged writes.",
+   "hours": 24,
+   "stretch": false
+  },
+  {
+   "id": "y27-consensus-m5",
+   "title": "Chaos testing and checker",
+   "detail": "Run the real cluster as processes, inject partitions, kills and clock jumps, record client histories and check them with your own linearisability checker; publish throughput and latency.",
+   "hours": 24,
+   "stretch": false
+  }
+ ],
+ "done_when": [
+  {
+   "id": "y27-consensus-d1",
+   "text": "10,000 seeded simulation runs with random crashes, partitions and message loss finish with zero invariant violations, and a failing seed replays to an identical trace twice in a row."
+  },
+  {
+   "id": "y27-consensus-d2",
+   "text": "The linearisability checker accepts the histories of at least 50 chaos runs against a 5-node cluster and rejects all 3 deliberately planted bugs (stale follower reads, a skipped vote persist, a double-applied retry)."
+  },
+  {
+   "id": "y27-consensus-d3",
+   "text": "A shard moves between two Raft groups under steady load with 0 lost or duplicated acknowledged writes, and write throughput and p50 and p99 latency are reported for 3 and 5 replicas."
+  }
+ ],
+ "hardware_note": "A laptop is enough: the simulator runs thousands of clusters on one core, and the chaos tests run 5 to 9 local processes or containers; a few cheap cloud VMs are optional for real network latency.",
+ "read_first": [
+  {
+   "title": "In Search of an Understandable Consensus Algorithm (Raft)",
+   "url": "https://raft.github.io/raft.pdf",
+   "library_id": "paper-raft"
+  },
+  {
+   "title": "Students' Guide to Raft",
+   "url": "https://thesquareplanet.com/blog/students-guide-to-raft/",
+   "library_id": "students-guide-to-raft"
+  },
+  {
+   "title": "Consensus: Bridging Theory and Practice",
+   "url": "https://purl.stanford.edu/qr033xr6097",
+   "library_id": "ongaro-raft-dissertation"
+  },
+  {
+   "title": "Jepsen: Consistency Models",
+   "url": "https://jepsen.io/consistency",
+   "library_id": "docs-jepsen-consistency-models"
+  },
+  {
+   "title": "Testing Distributed Systems for Linearizability",
+   "url": "https://anishathalye.com/testing-distributed-systems-for-linearizability/",
+   "library_id": "athalye-testing-linearizability"
+  },
+  {
+   "title": "TigerBeetle: VOPR (deterministic simulation testing)",
+   "url": "https://docs.tigerbeetle.com/about/vopr",
+   "library_id": "docs-tigerbeetle-vopr"
+  }
+ ],
+ "tech_doc": null,
+ "related": [],
+ "roles": []
+}

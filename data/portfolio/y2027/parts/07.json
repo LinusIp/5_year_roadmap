@@ -1,0 +1,123 @@
+{
+ "id": "y27-inference",
+ "number": 7,
+ "code": "inference",
+ "title": "inference: an LLM inference engine in Rust and CUDA",
+ "table_title": "LLM inference engine",
+ "summary": "An inference engine written in Rust with your own CUDA kernels that loads open Llama and Qwen checkpoints and serves them through a streaming OpenAI-compatible API. It manages memory with a paged KV cache, schedules requests with continuous batching, runs int4 and FP8 quantised weights and speeds up decoding with speculative sampling. It is benchmarked against vLLM and llama.cpp on the same GPU and model.",
+ "proves": "You can build, explain and measure a production-shaped LLM serving stack from the kernel up, and defend every throughput and latency number against the standard engines.",
+ "why": "Inference is where most of the cost of running language models goes, and every serving team works on the same few problems: keeping the GPU busy, fitting the KV cache in memory, and holding tail latency down under load. This month joins March's kernels and April's compiler ideas into a full system, and it teaches the senior habit of reasoning from a budget: estimate the bytes and FLOPs per token before writing code, check correctness against a reference implementation logit by logit, and only then optimise against a measured baseline. November's Duet assistant will use this engine as a model backend. Prerequisites: February's Rust (ownership, traits, error handling, async basics); March's CUDA kernels, especially fused attention and quantised GEMM, and its Nsight workflow; April's graph and fusion ideas; January's roofline and percentile habits; the transformer block on paper (attention, MLP, normalisation), which the book reviews.",
+ "stack": [
+  "Rust",
+  "CUDA",
+  "cudarc",
+  "tokio",
+  "axum",
+  "safetensors",
+  "vLLM (baseline)",
+  "llama.cpp (baseline)"
+ ],
+ "weeks": 4.7,
+ "estHours": 140,
+ "core": true,
+ "track": "inference",
+ "areas": [
+  "July 2027",
+  "LLM inference",
+  "Serving"
+ ],
+ "schedule": [
+  {
+   "from": "2027-07",
+   "to": "2027-07",
+   "what": "July: build a Rust and CUDA engine that loads Llama and Qwen, serves them with a paged KV cache, continuous batching, int4 and FP8 weights and speculative decoding behind an OpenAI-compatible API, and benchmark it against vLLM and llama.cpp."
+  }
+ ],
+ "milestones": [
+  {
+   "id": "y27-inference-m1",
+   "title": "Model loading and a correct forward pass",
+   "detail": "Load Llama and Qwen safetensors and tokenizers, run prefill and decode on your March kernels, and match reference logits within a stated tolerance.",
+   "hours": 30,
+   "stretch": false
+  },
+  {
+   "id": "y27-inference-m2",
+   "title": "Paged KV cache and continuous batching",
+   "detail": "A block allocator with per-sequence block tables, a paged attention kernel, and a scheduler that adds and removes sequences at every step with preemption.",
+   "hours": 32,
+   "stretch": false
+  },
+  {
+   "id": "y27-inference-m3",
+   "title": "Int4 and FP8 quantisation",
+   "detail": "Group-wise int4 weights (AWQ or GPTQ checkpoints) and FP8 weights where the GPU supports it, with perplexity and task accuracy measured against FP16.",
+   "hours": 26,
+   "stretch": false
+  },
+  {
+   "id": "y27-inference-m4",
+   "title": "Speculative decoding",
+   "detail": "Draft-model speculative sampling with the rejection rule, a statistical test that the output distribution is unchanged, and acceptance rate and speed-up reported.",
+   "hours": 22,
+   "stretch": false
+  },
+  {
+   "id": "y27-inference-m5",
+   "title": "OpenAI API and benchmarks against vLLM and llama.cpp",
+   "detail": "Streaming /v1/chat/completions, a load generator with Poisson arrivals, and throughput, time to first token and inter-token latency curves next to both baselines.",
+   "hours": 30,
+   "stretch": false
+  }
+ ],
+ "done_when": [
+  {
+   "id": "y27-inference-d1",
+   "text": "Greedy decoding of a 1B-class Llama and a Qwen model matches the Hugging Face reference token for token on 50 prompts, and logits agree within a stated tolerance in FP16."
+  },
+  {
+   "id": "y27-inference-d2",
+   "text": "Throughput and p50 and p99 time to first token and inter-token latency are published against request rate next to vLLM and llama.cpp on the same GPU, model and precision."
+  },
+  {
+   "id": "y27-inference-d3",
+   "text": "Int4 weights stay within a stated perplexity increase over FP16 on WikiText-2, and speculative decoding gives a measured speed-up at batch size 1 while a chi-squared test finds no change in the sampled token distribution."
+  }
+ ],
+ "hardware_note": "Develop on any CUDA GPU with 8 GB or more using 0.5B to 1B models; rent an hour-billed L4 or A100 (or an H100 or L40S for FP8, which needs Ada or Hopper) for benchmark runs.",
+ "read_first": [
+  {
+   "title": "Transformer Inference Arithmetic",
+   "url": "https://kipp.ly/p/transformer-inference-arithmetic",
+   "library_id": "kipply-inference-arithmetic"
+  },
+  {
+   "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention (vLLM)",
+   "url": "https://arxiv.org/abs/2309.06180",
+   "library_id": "pagedattention"
+  },
+  {
+   "title": "How continuous batching enables 23x throughput in LLM inference while reducing p50 latency",
+   "url": "https://www.anyscale.com/blog/continuous-batching-llm-inference",
+   "library_id": "article-anyscale-continuous-batching"
+  },
+  {
+   "title": "Fast Inference from Transformers via Speculative Decoding",
+   "url": "https://arxiv.org/abs/2211.17192",
+   "library_id": "speculative-decoding-leviathan"
+  },
+  {
+   "title": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+   "url": "https://arxiv.org/abs/2306.00978",
+   "library_id": "awq"
+  },
+  {
+   "title": "vLLM documentation and source",
+   "url": "https://docs.vllm.ai/en/latest/",
+   "library_id": "vllm-docs"
+  }
+ ],
+ "tech_doc": null,
+ "related": [],
+ "roles": []
+}

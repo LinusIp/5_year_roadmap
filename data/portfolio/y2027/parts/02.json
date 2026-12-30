@@ -1,0 +1,122 @@
+{
+ "id": "y27-storage",
+ "number": 2,
+ "code": "storage",
+ "title": "storage: a crash-safe B+tree engine with WAL and MVCC in Rust",
+ "table_title": "Crash-safe storage engine",
+ "summary": "A single-node storage engine in Rust: a page file, a buffer pool, a B+tree, a write-ahead log with ARIES-style recovery, snapshot-isolated transactions with MVCC and a tiny SQL front end. It is proven crash-safe by kill-and-recover tests, fault injection, property tests and fuzzing, and benchmarked against SQLite and RocksDB on the same machine.",
+ "proves": "You can build software that keeps its promises when the power goes out, and you can show it with tests and numbers rather than claims.",
+ "why": "Every database, queue, vector store and training checkpoint sits on the same ideas: pages, logs, recovery and isolation. Building them yourself teaches the senior habit that matters most for systems work: write the invariants down first, then attack your own code with crashes, random inputs and a simple model until it stops breaking. It also makes you productive in Rust, which you will use again in June, July, November and December. Prerequisites: comfortable with one programming language and the command line; basic Rust (ownership, borrowing, Result and the ? operator, traits), which you can reach with Rustlings and the first ten chapters of the Rust book in the first week; sorted arrays, binary search and trees from any algorithms course; the January habits of a benchmark harness, warm-up runs and percentiles.",
+ "stack": [
+  "Rust",
+  "cargo test and proptest",
+  "cargo-fuzz (libFuzzer)",
+  "criterion",
+  "SQLite via rusqlite (baseline)",
+  "RocksDB via the rocksdb crate (baseline)",
+  "Linux fsync and O_DIRECT"
+ ],
+ "weeks": 3.7,
+ "estHours": 110,
+ "core": true,
+ "track": "systems",
+ "areas": [
+  "February 2027",
+  "Storage engines",
+  "Rust"
+ ],
+ "schedule": [
+  {
+   "from": "2027-02",
+   "to": "2027-02",
+   "what": "February: learn the Rust you need, then build a pager, buffer pool, B+tree, write-ahead log, MVCC transactions and a tiny SQL layer, and prove them with crash, property and fuzz tests against SQLite and RocksDB."
+  }
+ ],
+ "milestones": [
+  {
+   "id": "y27-storage-m1",
+   "title": "Rust ramp-up and page file",
+   "detail": "Rustlings and the core Rust book chapters, then a pager that reads and writes fixed 4 KiB pages with checksums, and a slotted-page layout with unit tests.",
+   "hours": 18,
+   "stretch": false
+  },
+  {
+   "id": "y27-storage-m2",
+   "title": "Buffer pool and B+tree",
+   "detail": "A fixed-size buffer pool with pin counts, dirty bits and clock eviction, and a B+tree with insert, delete, point lookup, range scan and node splits, checked against a BTreeMap model.",
+   "hours": 26,
+   "stretch": false
+  },
+  {
+   "id": "y27-storage-m3",
+   "title": "Write-ahead log and recovery",
+   "detail": "Log records with LSNs and checksums, group commit with fsync, the WAL rule in the buffer pool, checkpoints, and ARIES-style analysis, redo and undo on restart.",
+   "hours": 24,
+   "stretch": false
+  },
+  {
+   "id": "y27-storage-m4",
+   "title": "MVCC transactions and tiny SQL",
+   "detail": "Snapshot isolation with versioned keys, begin, commit and abort, write-write conflict detection and garbage collection, plus a parser and executor for CREATE TABLE, INSERT, SELECT with WHERE on the key, UPDATE and DELETE.",
+   "hours": 24,
+   "stretch": false
+  },
+  {
+   "id": "y27-storage-m5",
+   "title": "Crash, fuzz and baseline benchmarks",
+   "detail": "A kill-and-recover harness with fault injection, cargo-fuzz targets, a history checker for isolation, and benchmarks against SQLite and RocksDB with the January harness habits.",
+   "hours": 18,
+   "stretch": false
+  }
+ ],
+ "done_when": [
+  {
+   "id": "y27-storage-d1",
+   "text": "A crash harness runs at least 1,000 kill-and-recover cycles (SIGKILL plus injected torn and lost writes) and after every recovery all acknowledged commits are present and no aborted or uncommitted write is visible: 0 failures."
+  },
+  {
+   "id": "y27-storage-d2",
+   "text": "Property tests compare the engine with an in-memory BTreeMap model over at least 10,000 random operation sequences, and each cargo-fuzz target runs for at least one hour, with no failures."
+  },
+  {
+   "id": "y27-storage-d3",
+   "text": "Throughput and p50 and p99 latency for durable inserts, point reads and range scans on 1 million keys are published next to SQLite (WAL mode, synchronous=FULL) and RocksDB (sync writes) on the same machine."
+  }
+ ],
+ "hardware_note": "Any laptop with an SSD and Linux (or a Linux VM) is enough; run the final benchmarks on a local NVMe drive, not a network or tmpfs disk, so fsync costs are real.",
+ "read_first": [
+  {
+   "title": "The Rust Programming Language ('the book')",
+   "url": "https://doc.rust-lang.org/book/",
+   "library_id": "rust-book"
+  },
+  {
+   "title": "CMU 15-445/645 Database Systems (BusTub projects)",
+   "url": "https://15445.courses.cs.cmu.edu/",
+   "library_id": "cmu-15-445"
+  },
+  {
+   "title": "Database Internals: A Deep Dive into How Distributed Data Systems Work",
+   "url": "https://www.oreilly.com/library/view/-/9781492040330/",
+   "library_id": "book-database-internals"
+  },
+  {
+   "title": "Write-Ahead Logging (SQLite)",
+   "url": "https://www.sqlite.org/wal.html",
+   "library_id": "docs-sqlite-wal"
+  },
+  {
+   "title": "All File Systems Are Not Created Equal: On the Complexity of Crafting Crash-Consistent Applications",
+   "url": "https://www.usenix.org/conference/osdi14/technical-sessions/presentation/pillai",
+   "library_id": "paper-all-file-systems-not-equal"
+  },
+  {
+   "title": "toyDB",
+   "url": "https://github.com/erikgrinaker/toydb",
+   "library_id": "repo-toydb"
+  }
+ ],
+ "tech_doc": null,
+ "related": [],
+ "roles": []
+}

@@ -1,13 +1,15 @@
 # Computer graphics for a 2027 spent on graphics alongside AI: real-time and ray-traced rendering talks and tutorials
 # (SIGGRAPH Advances, Graphics Programming Conference, Rendering Engine Architecture, Vulkanised, DXR and Vulkan ray
 # tracing), GPU work in ray tracing shaders, and neural graphics (NeRF follow-ups, 3D Gaussian Splatting follow-ups,
-# neural rendering and differentiable rendering surveys, neural shading on RTX hardware), plus shader and math practice.
+# neural rendering and differentiable rendering surveys, neural shading on RTX hardware), plus shader and math practice,
+# GPU optimisation (mesh shaders, culling, profiling) and C++ UI libraries for apps and tools (RmlUi, Slint).
 # Fills gaps around the Library's existing graphics rows; most of the canon (LearnOpenGL, PBRT, Real-Time Rendering,
 # Ray Tracing Gems I and II, Foundations of Game Engine Development, Filament, the PBS course notes, CMU 15-462, CS248A,
 # Utah CS 6610, TU Wien Rendering, NeRF, 3DGS, Instant-NGP, Mitsuba 3, nvdiffrast, ReSTIR, NRD, the Vulkan RT tutorial,
 # Shadertoy, The Book of Shaders and the expert blogs) was already there.
 # Added by the library curator on 2026-12-29; every link opened with curl on that date (YouTube playlists and videos
-# matched on title and owner channel).
+# matched on title and owner channel). The optimisation and UI rows were added on 2026-12-30; the GitHub repos were
+# checked by cloning them and reading their READMEs.
 
 # ---- Real-time rendering: conference courses and talks (8)
 - id: "youtube-advances-rtr-siggraph-2021"
@@ -39,7 +41,7 @@
   level: "advanced"
   cost: "free"
   estHours: 3
-  summary: "Video of the 2020 course: software variable-rate shading in Call of Duty: Modern Warfare, rendering Doom Eternal, and Pixar's talk on moving from ray to path tracing."
+  summary: "Video of the 2020 course: software variable-rate shading in Call of Duty: Modern Warfare, rendering Doom Eternal, and a talk on moving from ray tracing to path tracing."
   quality: 4
   tags: [real-time-rendering, path-tracing, conference-talks]
 
@@ -135,7 +137,7 @@
   level: "advanced"
   cost: "free"
   estHours: 1
-  summary: "Meta engineers on structuring a Vulkan renderer for tile-based mobile VR GPUs, from Vulkanised 2024 on the official Vulkan channel."
+  summary: "Meta engineers on writing an efficient Vulkan renderer for the Quest Pro and Quest 3 headsets, from Vulkanised 2024 on the official Vulkan channel."
   quality: 4
   tags: [vulkan, renderer, conference-talks]
 
@@ -281,7 +283,7 @@
   level: "intro"
   cost: "free"
   estHours: 2
-  summary: "Three Coding Adventure videos building a GPU ray tracer step by step: diffuse and specular materials, more ray tracing, and glass with refraction."
+  summary: "Three Coding Adventure videos building a ray tracer in shaders step by step: a first ray tracer, more ray tracing, then ray-traced glass."
   quality: 4
   tags: [ray-tracing, shaders]
   after: [rtiow]
@@ -399,7 +401,7 @@
   tracks: [graphics, ai]
   level: "advanced"
   cost: "free"
-  estHours: 8
+  estHours: 0
   summary: "Survey that formalises coordinate-based neural fields (encodings, architectures, forward maps) and maps their uses in shape, image, animation and 3D reconstruction."
   quality: 4
   reference: true
@@ -417,7 +419,7 @@
   tracks: [graphics, ai]
   level: "advanced"
   cost: "free"
-  estHours: 6
+  estHours: 0
   summary: "Systematic overview of 3D Gaussian Splatting: the underlying principles, then the follow-up work on efficiency, realism, dynamics, editing and applications."
   quality: 4
   reference: true
@@ -537,7 +539,7 @@
   tracks: [graphics, ai]
   level: "advanced"
   cost: "free"
-  estHours: 4
+  estHours: 0
   summary: "Surveys and benchmarks methods that shrink 3DGS scenes for mobile and headsets: pruning, quantisation, codebooks and structured representations, with a unified comparison."
   quality: 4
   reference: true
@@ -556,7 +558,7 @@
   tracks: [graphics, ai]
   level: "advanced"
   cost: "free"
-  estHours: 6
+  estHours: 0
   summary: "The first state-of-the-art report on neural rendering: how deep generative models combine with graphics knowledge for controllable image synthesis, relighting and novel views."
   quality: 4
   reference: true
@@ -573,7 +575,7 @@
   tracks: [graphics, ai]
   level: "advanced"
   cost: "free"
-  estHours: 8
+  estHours: 0
   summary: "Follow-up report centred on learned 3D scene representations after NeRF: volumetric rendering, fundamentals, generalisation, dynamic scenes, relighting and editing."
   quality: 5
   priority: 1
@@ -592,7 +594,7 @@
   tracks: [graphics, ai]
   level: "advanced"
   cost: "free"
-  estHours: 5
+  estHours: 0
   summary: "Reviews how gradients are taken through rasterizers and ray tracers for meshes, voxels, point clouds and implicit surfaces, with libraries and applications."
   quality: 4
   reference: true
@@ -680,3 +682,122 @@
   summary: "GDC 2015 tutorial by Squirrel Eiserloh on homogeneous coordinates and how they drive projection and the illusion of 3D, on GDC's official channel."
   quality: 4
   tags: [math]
+
+# ---- GPU performance and optimisation: mesh shaders, culling, profiling (4)
+- id: "youtube-zeux-niagara-streams"
+  title: "niagara: Vulkan renderer stream series"
+  short: "niagara Vulkan streams"
+  provider: "Arseny Kapoulkine (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL0JVLUVCkk-l7CWCn3-cdftR0oajugYvd"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 80
+  summary: "33 streams building a GPU-driven Vulkan renderer from scratch: mesh shaders, meshlet and triangle culling, depth-pyramid occlusion culling, LOD, bindless and ray-traced shadows."
+  quality: 4
+  tags: [vulkan, renderer, real-time-rendering]
+
+- id: "nvidia-blog-peak-performance-percentage"
+  title: "The Peak-Performance-Percentage Analysis Method for Optimizing Any GPU Workload"
+  short: "Peak-performance GPU triage"
+  provider: "NVIDIA Technical Blog"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/the-peak-performance-analysis-method-for-optimizing-any-gpu-workload/"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "A step-by-step triage method for GPU frames: capture in Nsight Graphics, break down frame time, read per-unit speed-of-light percentages and cache hit rates, then find the limiter."
+  quality: 4
+  tags: [real-time-rendering]
+  after: [nvidia-nsight-graphics]
+
+- id: "nvidia-blog-mesh-shaders-professional-graphics"
+  title: "Using Mesh Shaders for Professional Graphics"
+  short: "Mesh shaders in practice"
+  provider: "NVIDIA Technical Blog"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/using-mesh-shaders-for-professional-graphics/"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Meshlet data structures and mesh shader use cases with an OpenGL/Vulkan CAD sample: avoiding the index-buffer bottleneck, in-pipeline LOD, cluster and primitive culling."
+  quality: 4
+  tags: [real-time-rendering, shaders]
+
+- id: "nvidia-blog-advanced-api-performance-mesh-shaders"
+  title: "Advanced API Performance: Mesh Shaders"
+  short: "Mesh shader perf tips"
+  provider: "NVIDIA Technical Blog"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/advanced-api-performance-mesh-shaders/"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "Short recommended and not-recommended lists for mesh and task shader performance on NVIDIA GPUs, with Vulkan-specific notes."
+  quality: 4
+  reference: true
+  tags: [shaders]
+  after: [nvidia-blog-mesh-shaders-professional-graphics]
+
+# ---- C++ UI libraries for apps and tools (2)
+- id: "rmlui"
+  title: "RmlUi - The HTML/CSS User Interface Library Evolved"
+  short: "RmlUi"
+  provider: "The RmlUi Team (GitHub)"
+  type: "tool"
+  url: "https://github.com/mikke89/RmlUi"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [graphics, gamedev]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "C++ UI library for games and apps driven by HTML/CSS-like documents: its own layout engine, animations, data bindings and a debugger, emitting draw calls to your own renderer."
+  quality: 4
+  reference: true
+  tags: [renderer]
+
+- id: "bamboui"
+  title: "BamboUI: a GPU-rendered C++20 UI framework"
+  short: "BamboUI"
+  provider: "Scrakk Team (GitHub)"
+  type: "tool"
+  url: "https://github.com/Scrakk-Team/BamboUI"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "A new native UI library in C++20 with a fluent API and its own WebGPU (Dawn) renderer, layout engine, text shaping and components. Very new and unproven in production; worth reading for how a GPU-drawn UI is built."
+  quality: 3
+  reference: true
+  tags: [renderer]
+
+- id: "slint"
+  title: "Slint"
+  provider: "SixtyFPS GmbH (GitHub)"
+  type: "tool"
+  url: "https://github.com/slint-ui/slint"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [graphics, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Declarative GUI toolkit: write the UI in .slint markup and the logic in C++, Rust, JavaScript or Python, for desktop, mobile, web and microcontrollers, with live preview."
+  quality: 4
+  reference: true
+  note: "Free under GPLv3 or a royalty-free licence; commercial licence available"

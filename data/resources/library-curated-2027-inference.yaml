@@ -640,21 +640,6 @@
   quality: 4
   tags: [inference]
 
-- id: "paper-flashdecoding-plus-plus"
-  title: "FlashDecoding++: Faster Large Language Model Inference on GPUs"
-  provider: "arXiv"
-  type: "paper"
-  url: "https://arxiv.org/abs/2311.01282"
-  urlVerified: true
-  lastVerified: 2026-12-29
-  tracks: [ai, systems]
-  level: "advanced"
-  cost: "free"
-  estHours: 3
-  summary: "Removes synchronised softmax updates with a unified max, optimises flat GEMMs with double buffering and picks kernels per shape heuristically for decode."
-  quality: 4
-  tags: [inference]
-
 - id: "paper-vidur"
   title: "Vidur: A Large-Scale Simulation Framework For LLM Inference"
   provider: "arXiv"

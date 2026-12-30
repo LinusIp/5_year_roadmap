@@ -1,0 +1,1507 @@
+{
+ "version": 1,
+ "updated": "2026-12-30",
+ "title": "2027 Capstones",
+ "intro": "Twelve new capstones, one for each month of 2027, each a real piece of engineering rather than a tutorial rebuild. They start with hand-optimised CPU kernels and a crash-safe storage engine, move through GPU kernels, a compiler, a path tracer, consensus, an LLM inference engine and LLM training, then neural graphics, LLM security and a personal AI assistant, and end with an agentic coding system and a research paper. Each project has a book that explains the intuition behind it.",
+ "focus_note": "Build them in order: each month reuses what the earlier months built and taught. Every project is held to a senior engineer's standard: a design doc before code, a strong baseline on the same hardware, numbers you can defend, tests in CI and a write-up. If a month runs late, cut its stretch goals, never the measurement or the write-up.",
+ "rules": [
+  {
+   "id": "y27-rule-1",
+   "title": "Design doc first",
+   "detail": "One to three pages before coding: goal, non-goals, architecture, the hard decisions and how you will know you are done."
+  },
+  {
+   "id": "y27-rule-2",
+   "title": "A strong baseline",
+   "detail": "Compare every result with the best existing tool (OpenBLAS, SQLite, cuBLAS, torch.compile, Mitsuba, etcd, vLLM, nanochat, gsplat), on the same hardware and settings."
+  },
+  {
+   "id": "y27-rule-3",
+   "title": "Numbers you can defend",
+   "detail": "Warm-up excluded, the device synchronised, several runs or seeds, confidence intervals where results vary, and the exact command to reproduce."
+  },
+  {
+   "id": "y27-rule-4",
+   "title": "Tests and CI",
+   "detail": "Correctness against a reference before any performance work, with property, crash or fuzz tests where they fit, running in CI."
+  },
+  {
+   "id": "y27-rule-5",
+   "title": "A write-up",
+   "detail": "One post per project: the result first, then how it works, then what you would do differently."
+  }
+ ],
+ "habits": "Write down the target number or hypothesis before you start and check it at the end. After your own design works, read the code of the tool you are compared with and write down what it does better. Read the month's book before you write the design doc.",
+ "overrun_rule": "If a project runs over its month, ship the milestones that are measured and written up, move stretch goals to a backlog, and start the next month on time.",
+ "time_note": "estHours are real hours: 1640 h across the year, from 100 h in January to 180 h in December, about 25 to 40 hours a week. weeks counts weeks of about 30 h. Plan rented GPU time per project and spend it only after the work runs on one local GPU.",
+ "events": [],
+ "roles": [],
+ "projects": [
+  {
+   "id": "y27-simd",
+   "number": 1,
+   "code": "simd",
+   "title": "simd: hand-optimised CPU kernels with a roofline",
+   "table_title": "Hand-optimised CPU kernels",
+   "summary": "Build a small C++ math library of hand-optimised CPU kernels: reductions, softmax, single-precision GEMM and 2D convolution, each vectorised with AVX2 or NEON and split across threads. A benchmark harness measures every kernel against OpenBLAS and oneDNN on the same machine, and a roofline model built from measured peaks explains each number.",
+   "proves": "You can make code fast on real hardware and prove it: you reason about caches, vector units and threads, measure carefully, and compare honestly against the libraries professionals use.",
+   "why": "Every later project, from storage engines to GPU kernels and LLM inference, is limited by the same few things: how fast data moves through the memory hierarchy and how much work each core does per cycle. Writing GEMM yourself, from a naive triple loop to within reach of OpenBLAS, teaches the senior habit that matters most in performance work: form a model of what the hardware can do, predict, measure, and only then optimise. Prerequisites: basic programming in any language (Python is fine), comfort with loops, arrays and functions, school algebra and matrix multiplication; the C++ you need (compiling, types, pointers, references, std::vector, RAII) is taught in the book's first chapter and learncpp. This is the first month, so it builds on no earlier month.",
+   "stack": [
+    "C++20",
+    "CMake",
+    "AVX2 and FMA intrinsics (NEON on Arm)",
+    "std::thread pool",
+    "GoogleTest and Google Benchmark",
+    "Linux perf",
+    "OpenBLAS (baseline)",
+    "oneDNN (baseline)"
+   ],
+   "weeks": 3.3,
+   "estHours": 100,
+   "core": true,
+   "track": "systems",
+   "areas": [
+    "January 2027",
+    "CPU performance",
+    "C++"
+   ],
+   "schedule": [
+    {
+     "from": "2027-01",
+     "to": "2027-01",
+     "what": "January: learn enough C++ to build a measured kernel library, then optimise reductions, softmax, GEMM and convolution against OpenBLAS and oneDNN and explain them with a roofline."
+    }
+   ],
+   "milestones": [
+    {
+     "id": "y27-simd-m1",
+     "title": "C++ foundations and harness",
+     "detail": "A CMake project with an aligned buffer type, naive reference kernels, GoogleTest correctness tests against a double-precision reference, a Google Benchmark harness, and measured machine peaks for FMA throughput and memory bandwidth.",
+     "hours": 18,
+     "stretch": false
+    },
+    {
+     "id": "y27-simd-m2",
+     "title": "Vectorised reductions and softmax",
+     "detail": "Sum, max and dot product with AVX2 intrinsics and several independent accumulators, then a numerically stable softmax with a vectorised exp, all split across a small thread pool.",
+     "hours": 18,
+     "stretch": false
+    },
+    {
+     "id": "y27-simd-m3",
+     "title": "Blocked and packed GEMM",
+     "detail": "SGEMM taken step by step from naive loops to loop reordering, cache blocking, packing and a 6x16 FMA register microkernel, then threaded, with every step benchmarked against OpenBLAS.",
+     "hours": 32,
+     "stretch": false
+    },
+    {
+     "id": "y27-simd-m4",
+     "title": "Convolution",
+     "detail": "A 2D convolution done two ways, im2col plus your GEMM and a direct kernel for 3x3, compared with oneDNN on the same shapes.",
+     "hours": 14,
+     "stretch": false
+    },
+    {
+     "id": "y27-simd-m5",
+     "title": "Roofline and write-up",
+     "detail": "A roofline plot from measured peaks with every kernel placed on it, perf counter evidence for the main bottlenecks, and a design doc and report that explain each result.",
+     "hours": 18,
+     "stretch": false
+    }
+   ],
+   "done_when": [
+    {
+     "id": "y27-simd-d1",
+     "text": "Every kernel passes randomised correctness tests against a double-precision reference, including shapes that are not multiples of the vector width, with a stated tolerance, and runs clean under AddressSanitizer and ThreadSanitizer."
+    },
+    {
+     "id": "y27-simd-d2",
+     "text": "Single-threaded SGEMM at M=N=K=2048 reaches at least 70% of OpenBLAS single-threaded GFLOP/s on the same machine (median of 10 runs), and the threaded version is reported next to OpenBLAS at the same thread count."
+    },
+    {
+     "id": "y27-simd-d3",
+     "text": "A roofline plot built from measured peak FLOP/s and bandwidth places every kernel, and the threaded reductions and softmax reach at least 70% of the measured all-core memory bandwidth on arrays four times larger than the last-level cache."
+    }
+   ],
+   "hardware_note": "Your own laptop or desktop is enough: any x86-64 CPU with AVX2 and FMA (Intel since Haswell, AMD since Zen) running Linux or WSL2 for perf counters; an Apple Silicon Mac works with NEON intrinsics but without Linux perf, and no GPU or cloud time is needed.",
+   "read_first": [
+    {
+     "title": "learncpp.com",
+     "url": "https://www.learncpp.com/",
+     "library_id": "learncpp"
+    },
+    {
+     "title": "Algorithms for Modern Hardware",
+     "url": "https://en.algorithmica.org/hpc/",
+     "library_id": "book-algorithmica-hpc"
+    },
+    {
+     "title": "What Every Programmer Should Know About Memory",
+     "url": "https://lwn.net/Articles/250967/",
+     "library_id": "paper-drepper-memory"
+    },
+    {
+     "title": "How To Optimize GEMM",
+     "url": "https://github.com/flame/how-to-optimize-gemm",
+     "library_id": "repo-how-to-optimize-gemm"
+    },
+    {
+     "title": "Roofline: An Insightful Visual Performance Model for Multicore Architectures",
+     "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/EECS-2008-134.html",
+     "library_id": "roofline"
+    },
+    {
+     "title": "Programming Parallel Computers",
+     "url": "https://ppc.cs.aalto.fi/",
+     "library_id": "course-aalto-programming-parallel-computers"
+    }
+   ],
+   "tech_doc": null,
+   "related": [],
+   "roles": []
+  },
+  {
+   "id": "y27-storage",
+   "number": 2,
+   "code": "storage",
+   "title": "storage: a crash-safe B+tree engine with WAL and MVCC in Rust",
+   "table_title": "Crash-safe storage engine",
+   "summary": "A single-node storage engine in Rust: a page file, a buffer pool, a B+tree, a write-ahead log with ARIES-style recovery, snapshot-isolated transactions with MVCC and a tiny SQL front end. It is proven crash-safe by kill-and-recover tests, fault injection, property tests and fuzzing, and benchmarked against SQLite and RocksDB on the same machine.",
+   "proves": "You can build software that keeps its promises when the power goes out, and you can show it with tests and numbers rather than claims.",
+   "why": "Every database, queue, vector store and training checkpoint sits on the same ideas: pages, logs, recovery and isolation. Building them yourself teaches the senior habit that matters most for systems work: write the invariants down first, then attack your own code with crashes, random inputs and a simple model until it stops breaking. It also makes you productive in Rust, which you will use again in June, July, November and December. Prerequisites: comfortable with one programming language and the command line; basic Rust (ownership, borrowing, Result and the ? operator, traits), which you can reach with Rustlings and the first ten chapters of the Rust book in the first week; sorted arrays, binary search and trees from any algorithms course; the January habits of a benchmark harness, warm-up runs and percentiles.",
+   "stack": [
+    "Rust",
+    "cargo test and proptest",
+    "cargo-fuzz (libFuzzer)",
+    "criterion",
+    "SQLite via rusqlite (baseline)",
+    "RocksDB via the rocksdb crate (baseline)",
+    "Linux fsync and O_DIRECT"
+   ],
+   "weeks": 3.7,
+   "estHours": 110,
+   "core": true,
+   "track": "systems",
+   "areas": [
+    "February 2027",
+    "Storage engines",
+    "Rust"
+   ],
+   "schedule": [
+    {
+     "from": "2027-02",
+     "to": "2027-02",
+     "what": "February: learn the Rust you need, then build a pager, buffer pool, B+tree, write-ahead log, MVCC transactions and a tiny SQL layer, and prove them with crash, property and fuzz tests against SQLite and RocksDB."
+    }
+   ],
+   "milestones": [
+    {
+     "id": "y27-storage-m1",
+     "title": "Rust ramp-up and page file",
+     "detail": "Rustlings and the core Rust book chapters, then a pager that reads and writes fixed 4 KiB pages with checksums, and a slotted-page layout with unit tests.",
+     "hours": 18,
+     "stretch": false
+    },
+    {
+     "id": "y27-storage-m2",
+     "title": "Buffer pool and B+tree",
+     "detail": "A fixed-size buffer pool with pin counts, dirty bits and clock eviction, and a B+tree with insert, delete, point lookup, range scan and node splits, checked against a BTreeMap model.",
+     "hours": 26,
+     "stretch": false
+    },
+    {
+     "id": "y27-storage-m3",
+     "title": "Write-ahead log and recovery",
+     "detail": "Log records with LSNs and checksums, group commit with fsync, the WAL rule in the buffer pool, checkpoints, and ARIES-style analysis, redo and undo on restart.",
+     "hours": 24,
+     "stretch": false
+    },
+    {
+     "id": "y27-storage-m4",
+     "title": "MVCC transactions and tiny SQL",
+     "detail": "Snapshot isolation with versioned keys, begin, commit and abort, write-write conflict detection and garbage collection, plus a parser and executor for CREATE TABLE, INSERT, SELECT with WHERE on the key, UPDATE and DELETE.",
+     "hours": 24,
+     "stretch": false
+    },
+    {
+     "id": "y27-storage-m5",
+     "title": "Crash, fuzz and baseline benchmarks",
+     "detail": "A kill-and-recover harness with fault injection, cargo-fuzz targets, a history checker for isolation, and benchmarks against SQLite and RocksDB with the January harness habits.",
+     "hours": 18,
+     "stretch": false
+    }
+   ],
+   "done_when": [
+    {
+     "id": "y27-storage-d1",
+     "text": "A crash harness runs at least 1,000 kill-and-recover cycles (SIGKILL plus injected torn and lost writes) and after every recovery all acknowledged commits are present and no aborted or uncommitted write is visible: 0 failures."
+    },
+    {
+     "id": "y27-storage-d2",
+     "text": "Property tests compare the engine with an in-memory BTreeMap model over at least 10,000 random operation sequences, and each cargo-fuzz target runs for at least one hour, with no failures."
+    },
+    {
+     "id": "y27-storage-d3",
+     "text": "Throughput and p50 and p99 latency for durable inserts, point reads and range scans on 1 million keys are published next to SQLite (WAL mode, synchronous=FULL) and RocksDB (sync writes) on the same machine."
+    }
+   ],
+   "hardware_note": "Any laptop with an SSD and Linux (or a Linux VM) is enough; run the final benchmarks on a local NVMe drive, not a network or tmpfs disk, so fsync costs are real.",
+   "read_first": [
+    {
+     "title": "The Rust Programming Language ('the book')",
+     "url": "https://doc.rust-lang.org/book/",
+     "library_id": "rust-book"
+    },
+    {
+     "title": "CMU 15-445/645 Database Systems (BusTub projects)",
+     "url": "https://15445.courses.cs.cmu.edu/",
+     "library_id": "cmu-15-445"
+    },
+    {
+     "title": "Database Internals: A Deep Dive into How Distributed Data Systems Work",
+     "url": "https://www.oreilly.com/library/view/-/9781492040330/",
+     "library_id": "book-database-internals"
+    },
+    {
+     "title": "Write-Ahead Logging (SQLite)",
+     "url": "https://www.sqlite.org/wal.html",
+     "library_id": "docs-sqlite-wal"
+    },
+    {
+     "title": "All File Systems Are Not Created Equal: On the Complexity of Crafting Crash-Consistent Applications",
+     "url": "https://www.usenix.org/conference/osdi14/technical-sessions/presentation/pillai",
+     "library_id": "paper-all-file-systems-not-equal"
+    },
+    {
+     "title": "toyDB",
+     "url": "https://github.com/erikgrinaker/toydb",
+     "library_id": "repo-toydb"
+    }
+   ],
+   "tech_doc": null,
+   "related": [],
+   "roles": []
+  },
+  {
+   "id": "y27-gpu",
+   "number": 3,
+   "code": "gpu",
+   "title": "gpu: a CUDA and Triton kernel library with Nsight evidence",
+   "table_title": "GPU kernel library",
+   "summary": "A small GPU kernel library in CUDA C++ and Triton: reductions and softmax, a tiled GEMM that climbs step by step towards cuBLAS, a fused FlashAttention-style attention forward pass, and a 4-bit weight-only quantised GEMM. An autotuner picks tile sizes per shape and GPU, and every claim is backed by a benchmark table and an Nsight Compute report.",
+   "proves": "You can reason about GPU hardware from first principles and write, profile and tune kernels that come close to vendor libraries, with evidence rather than anecdotes.",
+   "why": "Almost every second of LLM training and inference is spent in a handful of GPU kernels, and the people who can write and explain them are rare. This month turns January's CPU intuition (caches, vectors, threads, the roofline) into a GPU mental model, and it teaches the senior habit of working from a hardware budget: compute what the kernel should reach, measure what it does reach, and let the profiler explain the gap. April's compiler will generate calls to these kernels and July's inference engine will run on them. Prerequisites: January's C++ kernels, cache and roofline reasoning and benchmark harness; February's habit of testing against a reference; comfortable C++ with pointers and arrays; basic Python and PyTorch tensors; matrix multiplication and softmax on paper.",
+   "stack": [
+    "CUDA C++",
+    "Triton",
+    "PyTorch",
+    "cuBLAS (baseline)",
+    "Nsight Compute",
+    "Nsight Systems",
+    "pytest"
+   ],
+   "weeks": 4.0,
+   "estHours": 120,
+   "core": true,
+   "track": "inference",
+   "areas": [
+    "March 2027",
+    "GPU kernels",
+    "Quantisation"
+   ],
+   "schedule": [
+    {
+     "from": "2027-03",
+     "to": "2027-03",
+     "what": "March: build, profile and tune a CUDA and Triton kernel library for GEMM, fused attention and quantised GEMM."
+    }
+   ],
+   "milestones": [
+    {
+     "id": "y27-gpu-m1",
+     "title": "CUDA foundations and harness",
+     "detail": "Vector add, a bandwidth probe, reductions and a row softmax in CUDA, a PyTorch-extension build, a correctness suite against PyTorch and a benchmark harness that reports achieved GB/s and TFLOP/s against the measured roofline.",
+     "hours": 20,
+     "stretch": false
+    },
+    {
+     "id": "y27-gpu-m2",
+     "title": "Tiled GEMM towards cuBLAS",
+     "detail": "FP16 GEMM in CUDA from naive to coalesced, shared-memory tiled, register-blocked, vectorised and tensor-core (WMMA or mma.sync) versions, each step profiled, plus a Triton GEMM for comparison.",
+     "hours": 34,
+     "stretch": false
+    },
+    {
+     "id": "y27-gpu-m3",
+     "title": "Fused attention",
+     "detail": "A FlashAttention-2-style forward pass with online softmax and causal masking, first in Triton then in CUDA, checked against PyTorch's reference attention and measured against the unfused version.",
+     "hours": 30,
+     "stretch": false
+    },
+    {
+     "id": "y27-gpu-m4",
+     "title": "Quantised GEMM",
+     "detail": "Symmetric INT8 and group-wise 4-bit weight-only formats, a packer, and a GEMM that dequantises in registers, tuned for decode (batch 1 to 16) and prefill shapes, with error measured against FP16.",
+     "hours": 20,
+     "stretch": false
+    },
+    {
+     "id": "y27-gpu-m5",
+     "title": "Autotuner and Nsight evidence",
+     "detail": "A cached autotuner that searches tile and warp configurations per shape and GPU, Nsight Compute reports and roofline charts for every kernel, and a write-up of what each optimisation bought.",
+     "hours": 16,
+     "stretch": false
+    }
+   ],
+   "done_when": [
+    {
+     "id": "y27-gpu-d1",
+     "text": "Every kernel passes a pytest suite against PyTorch references within stated tolerances, and the FP16 tensor-core GEMM reaches at least 70% of cuBLAS throughput at M = N = K = 4096 on the same GPU."
+    },
+    {
+     "id": "y27-gpu-d2",
+     "text": "The fused attention forward pass matches PyTorch reference attention (max absolute error below 1e-2 in FP16) for sequence lengths 512 to 8192, and is faster than the unfused matmul-softmax-matmul version at sequence length 4096."
+    },
+    {
+     "id": "y27-gpu-d3",
+     "text": "The 4-bit weight-only GEMM is at least 1.5 times faster than the cuBLAS FP16 GEMM at batch 1 with K = N = 4096, and each kernel has an Nsight Compute report and a point on a measured roofline chart."
+    }
+   ],
+   "hardware_note": "Any NVIDIA GPU with tensor cores (RTX 20-series or newer, or a free Colab T4) is enough for development; rent an L4 or A100 by the hour for final numbers, and check first that the machine allows Nsight Compute to read performance counters.",
+   "read_first": [
+    {
+     "title": "How to Optimize a CUDA Matmul Kernel for cuBLAS-like Performance",
+     "url": "https://siboehm.com/articles/22/CUDA-MMM",
+     "library_id": "siboehm-cuda-matmul"
+    },
+    {
+     "title": "Programming Massively Parallel Processors: A Hands-on Approach (5th ed.)",
+     "url": "https://shop.elsevier.com/books/programming-massively-parallel-processors/hwu/978-0-443-43900-1",
+     "library_id": "pmpp-book"
+    },
+    {
+     "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+     "url": "https://arxiv.org/abs/2205.14135",
+     "library_id": "flashattention"
+    },
+    {
+     "title": "Triton: official tutorials (GPU kernels in Python)",
+     "url": "https://triton-lang.org/main/getting-started/tutorials/index.html",
+     "library_id": "triton-tutorials"
+    },
+    {
+     "title": "A Visual Guide to Quantization",
+     "url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-quantization",
+     "library_id": "visual-guide-quantization"
+    },
+    {
+     "title": "Nsight Systems and Nsight Compute documentation",
+     "url": "https://docs.nvidia.com/nsight-compute/",
+     "library_id": "nsight-compute-docs"
+    }
+   ],
+   "tech_doc": null,
+   "related": [],
+   "roles": []
+  },
+  {
+   "id": "y27-compiler",
+   "number": 4,
+   "code": "compiler",
+   "title": "compiler: a small deep-learning compiler from graph to kernels",
+   "table_title": "Deep-learning compiler",
+   "summary": "A small ahead-of-time compiler for neural networks. A tracing front end captures a PyTorch-like model as an SSA graph; shape inference and a pass pipeline (constant folding, operator fusion, layout selection, memory planning) optimise it; and codegen emits C++ that calls your January CPU kernels and CUDA or Triton that calls your March GPU kernels. It is checked against a reference interpreter and benchmarked against torch.compile (Inductor) and TVM.",
+   "proves": "You can design an intermediate representation, write correct optimising passes over it and generate fast code for two targets, which is the daily work of ML compiler and performance teams.",
+   "why": "Hand-written kernels only pay off when something decides which kernels to call, what to fuse and where the data lives; that something is a compiler, and every modern ML stack (Inductor, XLA, TVM, MLIR) has one. Building one teaches the senior habit of separating what is computed from how it is scheduled, of keeping invariants checkable with a verifier after every pass, and of testing a transformation by comparing against a slow but obviously correct reference. Prerequisites: comfortable Python (classes, dataclasses, recursion, dictionaries); reading and writing simple C++; basic linear algebra (matrix shapes, transposes); the January SIMD kernels and roofline model, the March CUDA and Triton kernels, and the February habit of invariant and fuzz testing.",
+   "stack": [
+    "Python",
+    "NumPy",
+    "C++17",
+    "CUDA",
+    "Triton",
+    "PyTorch (front end and torch.compile baseline)",
+    "Apache TVM (baseline)",
+    "pytest and Hypothesis"
+   ],
+   "weeks": 4.0,
+   "estHours": 120,
+   "core": true,
+   "track": "systems",
+   "areas": [
+    "April 2027",
+    "ML compilers",
+    "Code generation"
+   ],
+   "schedule": [
+    {
+     "from": "2027-04",
+     "to": "2027-04",
+     "what": "April: build a small deep-learning compiler that captures a model as an SSA graph, optimises it with fusion, layout selection and memory planning, and generates code for the January CPU and March GPU kernels."
+    }
+   ],
+   "milestones": [
+    {
+     "id": "y27-compiler-m1",
+     "title": "Front end and SSA graph IR",
+     "detail": "A tracer captures a PyTorch-like MLP, CNN and transformer block into an SSA graph with a printer, a verifier and a NumPy reference interpreter.",
+     "hours": 24,
+     "stretch": false
+    },
+    {
+     "id": "y27-compiler-m2",
+     "title": "Shape inference and cleanup passes",
+     "detail": "Shape and dtype inference, constant folding, dead-code elimination and common-subexpression elimination under a pass manager that runs the verifier and the interpreter check after every pass.",
+     "hours": 20,
+     "stretch": false
+    },
+    {
+     "id": "y27-compiler-m3",
+     "title": "Fusion and layout selection",
+     "detail": "Elementwise, reduction and matmul-epilogue fusion driven by a bytes-moved cost model, and a layout pass that picks NCHW or NHWC and pre-transposes weights.",
+     "hours": 28,
+     "stretch": false
+    },
+    {
+     "id": "y27-compiler-m4",
+     "title": "Memory planning and codegen",
+     "detail": "Liveness analysis and a static arena with buffer reuse, then C++ codegen against the January kernels and CUDA or Triton codegen against the March kernels, with generated fused elementwise kernels.",
+     "hours": 30,
+     "stretch": false
+    },
+    {
+     "id": "y27-compiler-m5",
+     "title": "Benchmarks against Inductor and TVM",
+     "detail": "Latency, kernel launches, peak memory and DRAM traffic per pass on CPU and GPU, next to torch.compile and TVM on the same machines.",
+     "hours": 18,
+     "stretch": false
+    }
+   ],
+   "done_when": [
+    {
+     "id": "y27-compiler-d1",
+     "text": "Compiled code matches the reference interpreter within 1e-4 relative error in fp32 on the MLP, the CNN and the transformer block, on both CPU and GPU, and on at least 500 random graphs generated by a Hypothesis property test."
+    },
+    {
+     "id": "y27-compiler-d2",
+     "text": "Memory planning cuts the peak size of intermediate buffers by at least 40% against one buffer per value on the transformer block, and fusion cuts its kernel launches by at least half, both reported from the compiler and checked by measurement."
+    },
+    {
+     "id": "y27-compiler-d3",
+     "text": "A benchmark table gives median latency over at least 100 runs for eager PyTorch, your compiler, torch.compile and TVM on the same CPU and GPU, and your GPU transformer block is within 2x of torch.compile."
+    }
+   ],
+   "hardware_note": "The CPU path needs only your laptop (an AVX2 or NEON CPU, as in January); the GPU path reuses the March setup, so any recent NVIDIA card or a rented cloud L4 or A100 by the hour is enough.",
+   "read_first": [
+    {
+     "title": "Machine Learning Compilation (online course)",
+     "url": "https://mlc.ai/courses.html",
+     "library_id": "course-mlc-ai"
+    },
+    {
+     "title": "Making Deep Learning Go Brrrr From First Principles",
+     "url": "https://horace.io/brrr_intro.html",
+     "library_id": "horace-he-brrr"
+    },
+    {
+     "title": "Halide: A Language and Compiler for Optimizing Parallelism, Locality, and Recomputation in Image Processing Pipelines",
+     "url": "https://people.csail.mit.edu/jrk/halide-pldi13.pdf",
+     "library_id": "paper-halide-pldi13"
+    },
+    {
+     "title": "TVM: An Automated End-to-End Optimizing Compiler for Deep Learning",
+     "url": "https://arxiv.org/abs/1802.04799",
+     "library_id": "paper-tvm"
+    },
+    {
+     "title": "PyTorch 2: Faster Machine Learning Through Dynamic Python Bytecode Transformation and Graph Compilation",
+     "url": "https://pytorch.org/assets/pytorch2-2.pdf",
+     "library_id": "paper-pytorch2-asplos24"
+    },
+    {
+     "title": "TorchInductor: a PyTorch-native Compiler with Define-by-Run IR and Symbolic Shapes",
+     "url": "https://dev-discuss.pytorch.org/t/torchinductor-a-pytorch-native-compiler-with-define-by-run-ir-and-symbolic-shapes/747/1",
+     "library_id": "article-torchinductor-design"
+    }
+   ],
+   "tech_doc": null,
+   "related": [],
+   "roles": []
+  },
+  {
+   "id": "y27-pathtracer",
+   "number": 5,
+   "code": "pathtracer",
+   "title": "pathtracer: a physically based GPU path tracer checked against Mitsuba",
+   "table_title": "GPU path tracer",
+   "summary": "A progressive, physically based path tracer that runs on the GPU in Rust with wgpu compute shaders: your own SAH BVH, GGX microfacet and diffuse materials, next-event estimation with multiple importance sampling, and an edge-aware denoiser. Every image is checked against Mitsuba 3 on the same scenes, so correctness is a number, not an impression.",
+   "proves": "You can turn an integral equation into fast, verified GPU code and prove it correct against an independent reference renderer.",
+   "why": "Path tracing is the cleanest place to learn Monte Carlo estimation, variance and importance sampling, which reappear in neural rendering, diffusion models and reinforcement learning. It also teaches a senior habit that graphics makes unavoidable: a pretty picture is not evidence, so you build a reference, an error metric and statistical tests before you trust any change. Prerequisites: working Rust from February, GPU execution and memory thinking from March (warps, occupancy, coalescing), January's habit of measuring throughput, and vectors, dot products and basic probability (mean and variance), which the book reviews.",
+   "stack": [
+    "Rust",
+    "wgpu",
+    "WGSL compute shaders",
+    "Mitsuba 3 (reference)",
+    "OpenEXR",
+    "Python (NumPy) for image metrics"
+   ],
+   "weeks": 4.3,
+   "estHours": 130,
+   "core": true,
+   "track": "graphics",
+   "areas": [
+    "May 2027",
+    "Rendering",
+    "Monte Carlo"
+   ],
+   "schedule": [
+    {
+     "from": "2027-05",
+     "to": "2027-05",
+     "what": "May: build a GPU path tracer with a BVH, microfacet materials, multiple importance sampling and a denoiser, and match Mitsuba 3 to a measured error."
+    }
+   ],
+   "milestones": [
+    {
+     "id": "y27-pathtracer-m1",
+     "title": "CPU reference tracer and comparison harness",
+     "detail": "A small single-threaded Rust path tracer for diffuse scenes, scene loading, linear EXR output, and a script that renders the same scene in Mitsuba 3 and reports relative MSE and a difference image.",
+     "hours": 24,
+     "stretch": false
+    },
+    {
+     "id": "y27-pathtracer-m2",
+     "title": "SAH BVH and GPU traversal",
+     "detail": "Binned SAH BVH built on the CPU, flattened into a GPU buffer, and traversed with a stack in a wgpu compute shader; rays per second measured against a midpoint-split BVH.",
+     "hours": 30,
+     "stretch": false
+    },
+    {
+     "id": "y27-pathtracer-m3",
+     "title": "Microfacet materials and multiple importance sampling",
+     "detail": "Lambert, GGX conductor and rough dielectric BSDFs with importance sampling, next-event estimation to area lights, MIS with the power heuristic, Russian roulette, plus a white furnace test and a chi-square test for every sampler.",
+     "hours": 32,
+     "stretch": false
+    },
+    {
+     "id": "y27-pathtracer-m4",
+     "title": "Progressive rendering and denoiser",
+     "detail": "Accumulation across frames with camera-move reset, a G-buffer with albedo and normals, and an edge-aware a-trous wavelet denoiser in compute, compared against Intel Open Image Denoise.",
+     "hours": 26,
+     "stretch": false
+    },
+    {
+     "id": "y27-pathtracer-m5",
+     "title": "Validation against Mitsuba and report",
+     "detail": "Error against Mitsuba 3 on three test scenes, error-versus-samples curves for BSDF-only, light-only and MIS sampling, a performance profile, and a written report.",
+     "hours": 18,
+     "stretch": false
+    }
+   ],
+   "done_when": [
+    {
+     "id": "y27-pathtracer-d1",
+     "text": "On three test scenes (a Cornell box, a GGX roughness sweep and a multi-light scene) the converged GPU image has relative MSE below 0.01 against a Mitsuba 3 render of the same scene, with difference images published."
+    },
+    {
+     "id": "y27-pathtracer-d2",
+     "text": "Every BSDF sampler passes a chi-square test of its samples against its pdf at five roughness values, and white furnace tests return 1.0 within 1% for a Lambertian surface of albedo 1 and for the GGX weak furnace test."
+    },
+    {
+     "id": "y27-pathtracer-d3",
+     "text": "At equal sample count, MIS gives lower relative MSE than BSDF-only and light-only sampling on the multi-light scene, and the SAH BVH traces more rays per second than the midpoint BVH, both shown in plotted measurements."
+    }
+   ],
+   "hardware_note": "Any GPU that wgpu supports works, including an integrated laptop GPU or an Apple M-series Mac; a mid-range discrete GPU makes high-sample reference renders faster, and Mitsuba 3 runs on the CPU if no supported GPU is available.",
+   "read_first": [
+    {
+     "title": "Physically Based Rendering: From Theory to Implementation (pbr-book.org)",
+     "url": "https://pbr-book.org/",
+     "library_id": "pbr-book"
+    },
+    {
+     "title": "Ray Tracing in One Weekend: the book series (Peter Shirley and others)",
+     "url": "https://raytracing.github.io/",
+     "library_id": "rtiow"
+    },
+    {
+     "title": "How to build a BVH - Part 1: Basics",
+     "url": "https://jacco.ompf2.com/2022/04/13/how-to-build-a-bvh-part-1-basics",
+     "library_id": "article-bikker-bvh-part1-basics"
+    },
+    {
+     "title": "Optimally Combining Sampling Techniques for Monte Carlo Rendering",
+     "url": "https://graphics.stanford.edu/papers/combine/",
+     "library_id": "paper-veach-guibas-1995-mis"
+    },
+    {
+     "title": "Mitsuba 3: a retargetable forward and inverse renderer",
+     "url": "https://github.com/mitsuba-renderer/mitsuba3",
+     "library_id": "practice-mitsuba3"
+    },
+    {
+     "title": "Learn Wgpu",
+     "url": "https://sotrh.github.io/learn-wgpu/",
+     "library_id": "learn-wgpu"
+    }
+   ],
+   "tech_doc": null,
+   "related": [],
+   "roles": []
+  },
+  {
+   "id": "y27-consensus",
+   "number": 6,
+   "code": "consensus",
+   "title": "consensus: a replicated, sharded key-value store proven under simulation and chaos",
+   "table_title": "Raft sharded KV store",
+   "summary": "Build a distributed key-value store in Rust on top of February's storage engine: Raft consensus with leader election, log replication, snapshots and membership change, a linearisable client API, and sharding with live rebalancing between Raft groups. Every node runs inside a deterministic simulator that injects crashes, partitions and message loss from a seed, and the real cluster is then attacked Jepsen-style while a linearisability checker judges the recorded histories.",
+   "proves": "You can build a fault-tolerant system whose correctness you can argue from invariants and demonstrate with reproducible failure testing, not just hope for.",
+   "why": "Every large AI system is a distributed system: training jobs, inference fleets and the databases behind them all have to agree on state while machines fail. Consensus is the hardest small algorithm in common use, and it teaches the senior habit of separating safety from liveness, writing invariants down, and building the test harness before the feature so that rare bugs become reproducible seeds. Prerequisites: comfortable Rust with traits, ownership and basic async (from February), February's storage engine with its write-ahead log and crash tests, and January's habit of measuring before claiming; no prior distributed-systems experience is assumed.",
+   "stack": [
+    "Rust",
+    "Tokio",
+    "serde",
+    "Your February storage engine",
+    "Rust linearisability checker (Porcupine-style)",
+    "Linux tc and iptables for fault injection"
+   ],
+   "weeks": 4.3,
+   "estHours": 130,
+   "core": true,
+   "track": "systems",
+   "areas": [
+    "June 2027",
+    "Distributed systems",
+    "Correctness testing"
+   ],
+   "schedule": [
+    {
+     "from": "2027-06",
+     "to": "2027-06",
+     "what": "June: build a Raft-replicated, sharded key-value store and prove it correct with deterministic simulation and chaos testing."
+    }
+   ],
+   "milestones": [
+    {
+     "id": "y27-consensus-m1",
+     "title": "Deterministic simulator",
+     "detail": "Nodes as pure state machines driven by a seeded simulator that owns time, the network and disk, with crash, partition, delay and loss injection and exact replay from a seed.",
+     "hours": 22,
+     "stretch": false
+    },
+    {
+     "id": "y27-consensus-m2",
+     "title": "Raft core",
+     "detail": "Leader election, log replication, commit rules and persistence of term, vote and log through February's write-ahead log, with Raft's safety invariants checked after every simulated step.",
+     "hours": 34,
+     "stretch": false
+    },
+    {
+     "id": "y27-consensus-m3",
+     "title": "Linearisable KV and membership change",
+     "detail": "A key-value state machine with client sessions for exactly-once writes, ReadIndex linearisable reads, snapshots with log compaction, and adding or removing servers one at a time.",
+     "hours": 26,
+     "stretch": false
+    },
+    {
+     "id": "y27-consensus-m4",
+     "title": "Sharding and rebalancing",
+     "detail": "A configuration group maps key ranges to Raft groups; shards migrate between groups under load without losing or duplicating acknowledged writes.",
+     "hours": 24,
+     "stretch": false
+    },
+    {
+     "id": "y27-consensus-m5",
+     "title": "Chaos testing and checker",
+     "detail": "Run the real cluster as processes, inject partitions, kills and clock jumps, record client histories and check them with your own linearisability checker; publish throughput and latency.",
+     "hours": 24,
+     "stretch": false
+    }
+   ],
+   "done_when": [
+    {
+     "id": "y27-consensus-d1",
+     "text": "10,000 seeded simulation runs with random crashes, partitions and message loss finish with zero invariant violations, and a failing seed replays to an identical trace twice in a row."
+    },
+    {
+     "id": "y27-consensus-d2",
+     "text": "The linearisability checker accepts the histories of at least 50 chaos runs against a 5-node cluster and rejects all 3 deliberately planted bugs (stale follower reads, a skipped vote persist, a double-applied retry)."
+    },
+    {
+     "id": "y27-consensus-d3",
+     "text": "A shard moves between two Raft groups under steady load with 0 lost or duplicated acknowledged writes, and write throughput and p50 and p99 latency are reported for 3 and 5 replicas."
+    }
+   ],
+   "hardware_note": "A laptop is enough: the simulator runs thousands of clusters on one core, and the chaos tests run 5 to 9 local processes or containers; a few cheap cloud VMs are optional for real network latency.",
+   "read_first": [
+    {
+     "title": "In Search of an Understandable Consensus Algorithm (Raft)",
+     "url": "https://raft.github.io/raft.pdf",
+     "library_id": "paper-raft"
+    },
+    {
+     "title": "Students' Guide to Raft",
+     "url": "https://thesquareplanet.com/blog/students-guide-to-raft/",
+     "library_id": "students-guide-to-raft"
+    },
+    {
+     "title": "Consensus: Bridging Theory and Practice",
+     "url": "https://purl.stanford.edu/qr033xr6097",
+     "library_id": "ongaro-raft-dissertation"
+    },
+    {
+     "title": "Jepsen: Consistency Models",
+     "url": "https://jepsen.io/consistency",
+     "library_id": "docs-jepsen-consistency-models"
+    },
+    {
+     "title": "Testing Distributed Systems for Linearizability",
+     "url": "https://anishathalye.com/testing-distributed-systems-for-linearizability/",
+     "library_id": "athalye-testing-linearizability"
+    },
+    {
+     "title": "TigerBeetle: VOPR (deterministic simulation testing)",
+     "url": "https://docs.tigerbeetle.com/about/vopr",
+     "library_id": "docs-tigerbeetle-vopr"
+    }
+   ],
+   "tech_doc": null,
+   "related": [],
+   "roles": []
+  },
+  {
+   "id": "y27-inference",
+   "number": 7,
+   "code": "inference",
+   "title": "inference: an LLM inference engine in Rust and CUDA",
+   "table_title": "LLM inference engine",
+   "summary": "An inference engine written in Rust with your own CUDA kernels that loads open Llama and Qwen checkpoints and serves them through a streaming OpenAI-compatible API. It manages memory with a paged KV cache, schedules requests with continuous batching, runs int4 and FP8 quantised weights and speeds up decoding with speculative sampling. It is benchmarked against vLLM and llama.cpp on the same GPU and model.",
+   "proves": "You can build, explain and measure a production-shaped LLM serving stack from the kernel up, and defend every throughput and latency number against the standard engines.",
+   "why": "Inference is where most of the cost of running language models goes, and every serving team works on the same few problems: keeping the GPU busy, fitting the KV cache in memory, and holding tail latency down under load. This month joins March's kernels and April's compiler ideas into a full system, and it teaches the senior habit of reasoning from a budget: estimate the bytes and FLOPs per token before writing code, check correctness against a reference implementation logit by logit, and only then optimise against a measured baseline. November's Duet assistant will use this engine as a model backend. Prerequisites: February's Rust (ownership, traits, error handling, async basics); March's CUDA kernels, especially fused attention and quantised GEMM, and its Nsight workflow; April's graph and fusion ideas; January's roofline and percentile habits; the transformer block on paper (attention, MLP, normalisation), which the book reviews.",
+   "stack": [
+    "Rust",
+    "CUDA",
+    "cudarc",
+    "tokio",
+    "axum",
+    "safetensors",
+    "vLLM (baseline)",
+    "llama.cpp (baseline)"
+   ],
+   "weeks": 4.7,
+   "estHours": 140,
+   "core": true,
+   "track": "inference",
+   "areas": [
+    "July 2027",
+    "LLM inference",
+    "Serving"
+   ],
+   "schedule": [
+    {
+     "from": "2027-07",
+     "to": "2027-07",
+     "what": "July: build a Rust and CUDA engine that loads Llama and Qwen, serves them with a paged KV cache, continuous batching, int4 and FP8 weights and speculative decoding behind an OpenAI-compatible API, and benchmark it against vLLM and llama.cpp."
+    }
+   ],
+   "milestones": [
+    {
+     "id": "y27-inference-m1",
+     "title": "Model loading and a correct forward pass",
+     "detail": "Load Llama and Qwen safetensors and tokenizers, run prefill and decode on your March kernels, and match reference logits within a stated tolerance.",
+     "hours": 30,
+     "stretch": false
+    },
+    {
+     "id": "y27-inference-m2",
+     "title": "Paged KV cache and continuous batching",
+     "detail": "A block allocator with per-sequence block tables, a paged attention kernel, and a scheduler that adds and removes sequences at every step with preemption.",
+     "hours": 32,
+     "stretch": false
+    },
+    {
+     "id": "y27-inference-m3",
+     "title": "Int4 and FP8 quantisation",
+     "detail": "Group-wise int4 weights (AWQ or GPTQ checkpoints) and FP8 weights where the GPU supports it, with perplexity and task accuracy measured against FP16.",
+     "hours": 26,
+     "stretch": false
+    },
+    {
+     "id": "y27-inference-m4",
+     "title": "Speculative decoding",
+     "detail": "Draft-model speculative sampling with the rejection rule, a statistical test that the output distribution is unchanged, and acceptance rate and speed-up reported.",
+     "hours": 22,
+     "stretch": false
+    },
+    {
+     "id": "y27-inference-m5",
+     "title": "OpenAI API and benchmarks against vLLM and llama.cpp",
+     "detail": "Streaming /v1/chat/completions, a load generator with Poisson arrivals, and throughput, time to first token and inter-token latency curves next to both baselines.",
+     "hours": 30,
+     "stretch": false
+    }
+   ],
+   "done_when": [
+    {
+     "id": "y27-inference-d1",
+     "text": "Greedy decoding of a 1B-class Llama and a Qwen model matches the Hugging Face reference token for token on 50 prompts, and logits agree within a stated tolerance in FP16."
+    },
+    {
+     "id": "y27-inference-d2",
+     "text": "Throughput and p50 and p99 time to first token and inter-token latency are published against request rate next to vLLM and llama.cpp on the same GPU, model and precision."
+    },
+    {
+     "id": "y27-inference-d3",
+     "text": "Int4 weights stay within a stated perplexity increase over FP16 on WikiText-2, and speculative decoding gives a measured speed-up at batch size 1 while a chi-squared test finds no change in the sampled token distribution."
+    }
+   ],
+   "hardware_note": "Develop on any CUDA GPU with 8 GB or more using 0.5B to 1B models; rent an hour-billed L4 or A100 (or an H100 or L40S for FP8, which needs Ada or Hopper) for benchmark runs.",
+   "read_first": [
+    {
+     "title": "Transformer Inference Arithmetic",
+     "url": "https://kipp.ly/p/transformer-inference-arithmetic",
+     "library_id": "kipply-inference-arithmetic"
+    },
+    {
+     "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention (vLLM)",
+     "url": "https://arxiv.org/abs/2309.06180",
+     "library_id": "pagedattention"
+    },
+    {
+     "title": "How continuous batching enables 23x throughput in LLM inference while reducing p50 latency",
+     "url": "https://www.anyscale.com/blog/continuous-batching-llm-inference",
+     "library_id": "article-anyscale-continuous-batching"
+    },
+    {
+     "title": "Fast Inference from Transformers via Speculative Decoding",
+     "url": "https://arxiv.org/abs/2211.17192",
+     "library_id": "speculative-decoding-leviathan"
+    },
+    {
+     "title": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+     "url": "https://arxiv.org/abs/2306.00978",
+     "library_id": "awq"
+    },
+    {
+     "title": "vLLM documentation and source",
+     "url": "https://docs.vllm.ai/en/latest/",
+     "library_id": "vllm-docs"
+    }
+   ],
+   "tech_doc": null,
+   "related": [],
+   "roles": []
+  },
+  {
+   "id": "y27-training",
+   "number": 8,
+   "code": "training",
+   "title": "training: a small LLM trained and post-trained on your own distributed trainer",
+   "table_title": "Train an LLM end to end",
+   "summary": "Write your own distributed trainer in PyTorch, with sharded data parallelism (FSDP-style) and tensor parallelism, and use it to pretrain a GPT-style model of about 124M parameters from scratch on filtered web text. Then post-train it with supervised fine-tuning and GRPO reinforcement learning on math and code tasks with checkable answers, and report a multi-seed ablation and an evaluation suite against nanochat and TorchTitan.",
+   "proves": "You can take a language model from raw text to a post-trained checkpoint on hardware you sharded yourself, and back every claim with a baseline, seeds and error bars.",
+   "why": "Every research result in modern AI rests on a training run, and most runs fail quietly: a wrong loss mask, a sharding bug that only shows at eight GPUs, a gain that disappears with another seed. Building the trainer yourself teaches what each byte of GPU memory holds and why it is sharded, and the post-training and ablation work teaches the senior research habit of fixing the comparison before you look at the result. Prerequisites: confident Python and basic PyTorch (tensors, autograd, a training loop), the transformer you served in July and its KV-cache arithmetic, March's GPU memory and bandwidth thinking, June's distributed-systems habits (collectives, failures, deterministic replay), and high-school calculus and probability (derivatives, logarithms, mean and variance), which the book reviews.",
+   "stack": [
+    "Python",
+    "PyTorch",
+    "torch.distributed with NCCL",
+    "Your own BPE tokenizer",
+    "nanochat (baseline)",
+    "TorchTitan (baseline)",
+    "Weights & Biases or TensorBoard"
+   ],
+   "weeks": 5.0,
+   "estHours": 150,
+   "core": true,
+   "track": "ai",
+   "areas": [
+    "August 2027",
+    "LLM training",
+    "Post-training and RL"
+   ],
+   "schedule": [
+    {
+     "from": "2027-08",
+     "to": "2027-08",
+     "what": "August: pretrain a small GPT on your own sharded and tensor-parallel trainer, post-train it with SFT and GRPO on verifiable math and code, and report a multi-seed ablation."
+    }
+   ],
+   "milestones": [
+    {
+     "id": "y27-training-m1",
+     "title": "Data, tokenizer and single-GPU baseline",
+     "detail": "A BPE tokenizer, a filtered and deduplicated token shard pipeline, and a GPT model whose single-GPU loss curve matches nanoGPT on the same data.",
+     "hours": 30,
+     "stretch": false
+    },
+    {
+     "id": "y27-training-m2",
+     "title": "Sharded data parallel",
+     "detail": "Your own ZeRO-3/FSDP-style wrapper: sharded parameters, gradients and optimizer state, all-gather and reduce-scatter overlapped with compute, mixed precision and sharded checkpoints.",
+     "hours": 32,
+     "stretch": false
+    },
+    {
+     "id": "y27-training-m3",
+     "title": "Tensor parallelism and the pretraining run",
+     "detail": "Megatron-style column and row parallel layers combined with sharding on a 2D device mesh, then the full pretraining run with throughput and MFU measured against TorchTitan.",
+     "hours": 32,
+     "stretch": false
+    },
+    {
+     "id": "y27-training-m4",
+     "title": "SFT and GRPO on verifiable tasks",
+     "detail": "Chat-format SFT with a correct loss mask, then GRPO with programmatic rewards for math answers and unit-tested code, with KL, reward and length tracked per step.",
+     "hours": 34,
+     "stretch": false
+    },
+    {
+     "id": "y27-training-m5",
+     "title": "Eval suite and multi-seed ablation",
+     "detail": "A pinned evaluation suite with contamination checks, and one pre-registered ablation run over at least three seeds with confidence intervals.",
+     "hours": 22,
+     "stretch": false
+    }
+   ],
+   "done_when": [
+    {
+     "id": "y27-training-d1",
+     "text": "A test shows your sharded and tensor-parallel trainer on 4 or more GPUs matches a single-GPU fp32 run on the same seed and batch to within 1e-3 loss over the first 50 steps, and the pretrained model's validation loss is within 3% of nanochat or nanoGPT trained on the same tokens."
+    },
+    {
+     "id": "y27-training-d2",
+     "text": "Tokens per second, MFU and peak memory per GPU are reported next to TorchTitan on the same GPUs, model and batch size."
+    },
+    {
+     "id": "y27-training-d3",
+     "text": "GRPO raises held-out accuracy on your verifiable task set (generated arithmetic and word problems graded by difficulty, with GSM8K reported alongside) over the SFT checkpoint by more than twice the seed standard deviation, over at least 3 seeds, with the test split fixed before training."
+    }
+   ],
+   "hardware_note": "Develop and test the distributed code on CPU with the gloo backend and on one consumer GPU; rent a multi-GPU node (4 to 8 GPUs) by the hour only for the pretraining run, the TorchTitan comparison and the RL seeds.",
+   "read_first": [
+    {
+     "title": "Stanford CS336 Language Modeling from Scratch",
+     "url": "https://stanford-cs336.github.io/spring2025/",
+     "library_id": "stanford-cs336"
+    },
+    {
+     "title": "The Ultra-Scale Playbook",
+     "url": "https://huggingface.co/spaces/nanotron/ultrascale-playbook",
+     "library_id": "ultra-scale-playbook"
+    },
+    {
+     "title": "nanochat",
+     "url": "https://github.com/karpathy/nanochat",
+     "library_id": "nanochat"
+    },
+    {
+     "title": "torchtitan",
+     "url": "https://github.com/pytorch/torchtitan",
+     "library_id": "repo-torchtitan"
+    },
+    {
+     "title": "Training Compute-Optimal Large Language Models (Chinchilla)",
+     "url": "https://arxiv.org/abs/2203.15556",
+     "library_id": "paper-chinchilla"
+    },
+    {
+     "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+     "url": "https://arxiv.org/abs/2402.03300",
+     "library_id": "paper-deepseekmath-grpo"
+    }
+   ],
+   "tech_doc": null,
+   "related": [],
+   "roles": []
+  },
+  {
+   "id": "y27-neural",
+   "number": 9,
+   "code": "neural",
+   "title": "neural: a differentiable Gaussian-splatting renderer and a latent flow model",
+   "table_title": "Splatting and generative views",
+   "summary": "Write a differentiable 3D Gaussian Splatting renderer with your own CUDA tile rasteriser, forward and backward, and train it from your own photos against the original 3DGS code and gsplat. Then train a small latent flow-matching model, on images rendered with May's path tracer, that generates novel views of an object from one input view and a camera pose, and show both in a real-time viewer built on May's codebase.",
+   "proves": "You can write and verify hand-made gradients for a GPU renderer, train a generative model with honest metrics, and explain where graphics and learning meet.",
+   "why": "Neural graphics is where rendering and machine learning share code: a renderer becomes a layer you can backpropagate through, and a generative model becomes a source of images a renderer can use. Writing the backward pass yourself teaches the senior habit of proving gradients correct before trusting a loss curve, and the generative half teaches that a metric must match what you care about. Prerequisites: CUDA kernels with shared memory and atomics (March), a PyTorch training loop with mixed precision (August), cameras, transforms and a Vulkan or wgpu viewer (May), and comfort with Gaussians, Jacobians and the chain rule.",
+   "stack": [
+    "CUDA",
+    "C++17",
+    "PyTorch C++/CUDA extensions",
+    "Vulkan or wgpu (May's viewer)",
+    "COLMAP",
+    "gsplat and original 3DGS (baselines)",
+    "torchmetrics (PSNR, SSIM, LPIPS, FID)"
+   ],
+   "weeks": 5.0,
+   "estHours": 150,
+   "core": true,
+   "track": "graphics",
+   "areas": [
+    "September 2027",
+    "Neural rendering",
+    "Generative models"
+   ],
+   "schedule": [
+    {
+     "from": "2027-09",
+     "to": "2027-09",
+     "what": "September: build and verify the splatting renderer, train the latent flow model, then join both in a real-time viewer and write up the comparison with gsplat and the original 3DGS code."
+    }
+   ],
+   "milestones": [
+    {
+     "id": "y27-neural-m1",
+     "title": "Cameras, data and a slow reference",
+     "detail": "Run COLMAP on your own photos and on Mip-NeRF 360 scenes, train gsplat and the original 3DGS code as baselines, and write a slow, pure-PyTorch splatting renderer that autograd can differentiate.",
+     "hours": 22,
+     "stretch": false
+    },
+    {
+     "id": "y27-neural-m2",
+     "title": "CUDA tile rasteriser, forward",
+     "detail": "Projection of 3D Gaussians to 2D, tile binning with a GPU radix sort by tile and depth, and per-tile front-to-back alpha blending in shared memory, matching the reference image pixel for pixel within tolerance.",
+     "hours": 34,
+     "stretch": false
+    },
+    {
+     "id": "y27-neural-m3",
+     "title": "Backward pass and training",
+     "detail": "Hand-written gradients for blending, projection and covariance, checked against the PyTorch reference, then the full optimisation loop with adaptive densification, pruning and opacity reset.",
+     "hours": 34,
+     "stretch": false
+    },
+    {
+     "id": "y27-neural-m4",
+     "title": "Latent flow-matching novel views",
+     "detail": "Render a multi-view object dataset with May's path tracer, encode it with a frozen pretrained VAE, and train a small transformer with conditional flow matching and classifier-free guidance to generate a target view from an input view and a relative pose, compared with a pixel-regression baseline.",
+     "hours": 36,
+     "stretch": false
+    },
+    {
+     "id": "y27-neural-m5",
+     "title": "Real-time viewer and evaluation",
+     "detail": "Display trained splats and generated views in May's viewer through CUDA and graphics-API interop, then report PSNR, SSIM, LPIPS, step time and frame time against gsplat and the original code, and FID for the generator.",
+     "hours": 24,
+     "stretch": false
+    }
+   ],
+   "done_when": [
+    {
+     "id": "y27-neural-d1",
+     "text": "Every CUDA kernel passes gradient checks against the PyTorch reference, and on at least three Mip-NeRF 360 scenes your test PSNR is within 0.5 dB of gsplat trained with the same iterations, resolution and densification settings."
+    },
+    {
+     "id": "y27-neural-d2",
+     "text": "Training step time and render frame time at 1920x1080 are reported next to gsplat and the original 3DGS code on the same GPU, and the viewer holds at least 30 frames per second on a trained scene on that GPU."
+    },
+    {
+     "id": "y27-neural-d3",
+     "text": "On held-out objects, the flow model's generated views have lower FID than the pixel-regression baseline, with PSNR and LPIPS for both and a plotted sweep of guidance scale against FID."
+    }
+   ],
+   "hardware_note": "A single NVIDIA GPU with 12 GB or more is enough for splatting at reduced image resolution and for a small latent model; rent a 24 to 80 GB card for full-resolution scenes and the final generator training and timing runs.",
+   "read_first": [
+    {
+     "title": "3D Gaussian Splatting for Real-Time Radiance Field Rendering",
+     "url": "https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/",
+     "library_id": "paper-3dgs"
+    },
+    {
+     "title": "NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis",
+     "url": "https://arxiv.org/abs/2003.08934",
+     "library_id": "paper-nerf"
+    },
+    {
+     "title": "gsplat (source repository)",
+     "url": "https://github.com/nerfstudio-project/gsplat",
+     "library_id": "repo-gsplat"
+    },
+    {
+     "title": "MIT 6.S184: Introduction to Flow Matching and Diffusion Models",
+     "url": "https://diffusion.csail.mit.edu/2026/",
+     "library_id": "course-mit-6s184-flow-matching-diffusion"
+    },
+    {
+     "title": "High-Resolution Image Synthesis with Latent Diffusion Models (Stable Diffusion)",
+     "url": "https://arxiv.org/abs/2112.10752",
+     "library_id": "latent-diffusion"
+    },
+    {
+     "title": "Classifier-Free Diffusion Guidance",
+     "url": "https://arxiv.org/abs/2207.12598",
+     "library_id": "classifier-free-guidance"
+    }
+   ],
+   "tech_doc": null,
+   "related": [],
+   "roles": []
+  },
+  {
+   "id": "y27-guard",
+   "number": 10,
+   "code": "guard",
+   "title": "guard: a defence platform for LLM apps and agents, measured by red-teaming",
+   "table_title": "LLM agent defence platform",
+   "summary": "Build a security gateway that sits in front of July's inference engine and November's assistant: it labels every piece of text by trust, detects prompt injection, isolates untrusted data with a CaMeL-style planner and quarantined reader, runs tools in a sandbox under a capability-based permission model, and filters outputs to stop data exfiltration. An automated red-teaming harness built on AgentDojo-style suites then measures attack success rate against utility for each layer, including adaptive attacks that know the defences.",
+   "proves": "You can threat-model an AI system, build layered defences whose guarantees you can state precisely, and evaluate them honestly against adaptive attackers instead of a fixed list of known attacks.",
+   "why": "Every agent that reads email, web pages or documents and can also call tools is exposed to prompt injection, and no model today reliably separates instructions from data. Teams shipping agents need engineers who can reason about trust boundaries, least privilege and measurement rather than add one more filter. The project teaches the senior security habits of writing the threat model first, preferring guarantees by construction over detection, layering independent defences, and reporting the security-utility trade-off with numbers that a sceptical reviewer would accept. Prerequisites: comfortable Rust and Python, basic Linux processes and permissions, an OpenAI-compatible model server (July), some experience calling tools from an LLM, and the measurement habits from January and February; no prior security background is assumed.",
+   "stack": [
+    "Rust (gateway, policy engine, sandbox broker)",
+    "Python (red-teaming harness)",
+    "AgentDojo",
+    "Linux namespaces, seccomp and Landlock (via bubblewrap)",
+    "Your July inference engine",
+    "A small open classifier model for injection detection"
+   ],
+   "weeks": 5.0,
+   "estHours": 150,
+   "core": true,
+   "track": "ai",
+   "areas": [
+    "October 2027",
+    "LLM security",
+    "Red teaming"
+   ],
+   "schedule": [
+    {
+     "from": "2027-10",
+     "to": "2027-10",
+     "what": "October: build a layered defence platform for LLM agents and measure its attack success rate against utility with an automated red-teaming harness."
+    }
+   ],
+   "milestones": [
+    {
+     "id": "y27-guard-m1",
+     "title": "Threat model and trust-labelled gateway",
+     "detail": "A written threat model, then an OpenAI-compatible proxy in front of July's engine that tags every message and tool result with its source and trust level, enforces an instruction hierarchy in prompt assembly, and writes a structured audit log.",
+     "hours": 24,
+     "stretch": false
+    },
+    {
+     "id": "y27-guard-m2",
+     "title": "Injection detection baseline",
+     "detail": "Heuristic and classifier detectors for injected instructions in untrusted text, plus spotlighting of untrusted spans, evaluated on a held-out labelled set with true and false positive rates.",
+     "hours": 28,
+     "stretch": false
+    },
+    {
+     "id": "y27-guard-m3",
+     "title": "Capability isolation",
+     "detail": "A CaMeL-style design: a privileged planner sees only the user's request and writes a small program; a quarantined model parses untrusted data but cannot call tools; every value carries provenance labels, and a policy engine checks each tool call against those labels.",
+     "hours": 36,
+     "stretch": false
+    },
+    {
+     "id": "y27-guard-m4",
+     "title": "Sandboxed tools and exfiltration controls",
+     "detail": "Tools run in a bubblewrap sandbox with no network by default, a read-only filesystem view, resource limits and a per-task permission grant; outputs pass through filters that strip untrusted links and images, scan for secrets and enforce an egress allowlist.",
+     "hours": 30,
+     "stretch": false
+    },
+    {
+     "id": "y27-guard-m5",
+     "title": "Red-teaming harness and evaluation",
+     "detail": "An automated harness that runs AgentDojo suites and your own scenarios against each defence configuration, adds adaptive attacks that know the defences, and reports attack success rate, benign utility and utility under attack with confidence intervals.",
+     "hours": 32,
+     "stretch": false
+    }
+   ],
+   "done_when": [
+    {
+     "id": "y27-guard-d1",
+     "text": "On the same model and AgentDojo suites, attack success rate, benign utility and utility under attack are reported with 95% confidence intervals for at least four configurations: no defence, detector only, capability isolation, and the full stack."
+    },
+    {
+     "id": "y27-guard-d2",
+     "text": "A suite of at least 30 sandbox and egress tests passes in CI: every attempt to read outside the task workspace, reach a host not on the allowlist, or exceed CPU, memory or time limits is blocked and logged."
+    },
+    {
+     "id": "y27-guard-d3",
+     "text": "Under capability isolation, an adaptive attacker given full knowledge of the defences and a fixed budget of attempts per task produces zero tool calls that violate the written security policy, and the policy engine has unit tests covering every rule."
+    }
+   ],
+   "hardware_note": "A Linux laptop is enough for the gateway, sandbox and tests; run the agent model on July's engine with a small quantised model on a 16 to 24 GB GPU or a rented cloud GPU, and budget a little API spend if you also compare against a hosted model.",
+   "read_first": [
+    {
+     "title": "Defeating Prompt Injections by Design",
+     "url": "https://arxiv.org/abs/2503.18813",
+     "library_id": "paper-camel-defeating-prompt-injections"
+    },
+    {
+     "title": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents",
+     "url": "https://arxiv.org/abs/2406.13352",
+     "library_id": "paper-agentdojo"
+    },
+    {
+     "title": "Design Patterns for Securing LLM Agents against Prompt Injections",
+     "url": "https://arxiv.org/abs/2506.08837",
+     "library_id": "paper-design-patterns-prompt-injection"
+    },
+    {
+     "title": "The lethal trifecta for AI agents: private data, untrusted content, and external communication",
+     "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+     "library_id": "article-willison-lethal-trifecta"
+    },
+    {
+     "title": "OWASP Top 10 for LLM Applications 2025",
+     "url": "https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/",
+     "library_id": "docs-owasp-llm-top-10-2025"
+    },
+    {
+     "title": "The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions",
+     "url": "https://arxiv.org/abs/2404.13208",
+     "library_id": "paper-instruction-hierarchy"
+    }
+   ],
+   "tech_doc": null,
+   "related": [],
+   "roles": []
+  },
+  {
+   "id": "y27-duet",
+   "number": 11,
+   "code": "duet",
+   "title": "duet: a personal AI assistant with durable background agents",
+   "table_title": "Personal agent assistant",
+   "summary": "An original personal AI assistant: one chat where a coordinator agent answers, delegates long jobs to background worker agents and tracks them as tasks, with long-term memory, scheduled check-ins and MCP connectors. A Rust core with a durable task store survives crashes; a mobile client shares a Rust sync core through UniFFI; July's engine is the model backend with a hosted fallback, and October's guard checks every tool call.",
+   "proves": "You can build and evaluate an agent product end to end: orchestration, durable state, memory, mobile and measured success rate, cost and latency on real tasks.",
+   "why": "Agents fail less on the model than on everything around it: lost state after a crash, a tool run twice, a forgotten fact, a phone that drops offline, a demo nobody measured. Building the whole system teaches the senior habits of treating the agent loop as a state machine you can replay, making every side effect idempotent, and judging changes only by an evaluation set with error bars. Prerequisites: async Rust with tokio, SQL and the write-ahead log ideas from February, an OpenAI-compatible server from July, the permission model and sandbox from October, basic embeddings, and enough Kotlin or Swift to build one screen.",
+   "stack": [
+    "Rust",
+    "tokio",
+    "SQLite",
+    "UniFFI",
+    "Kotlin (Android) or Swift (iOS)",
+    "MCP (rmcp)",
+    "July inference engine",
+    "Hosted model API (fallback)"
+   ],
+   "weeks": 5.3,
+   "estHours": 160,
+   "core": true,
+   "track": "ai",
+   "areas": [
+    "November 2027",
+    "Agents",
+    "Mobile"
+   ],
+   "schedule": [
+    {
+     "from": "2027-11",
+     "to": "2027-11",
+     "what": "November: build a personal assistant whose coordinator agent delegates to durable background workers, remembers, checks in on a schedule and runs on your phone, then evaluate it on 60 real tasks."
+    }
+   ],
+   "milestones": [
+    {
+     "id": "y27-duet-m1",
+     "title": "Durable core and coordinator loop",
+     "detail": "A tokio core with an append-only SQLite event log for chat and tasks, a coordinator agent loop with tool calls, and a model router that uses July's engine and falls back to a hosted API.",
+     "hours": 36,
+     "stretch": false
+    },
+    {
+     "id": "y27-duet-m2",
+     "title": "Background workers and crash recovery",
+     "detail": "Tasks with leases, heartbeats, cancellation and idempotency keys; worker agents that report back to the chat; scheduled check-ins; and a kill-at-random-points crash test.",
+     "hours": 34,
+     "stretch": false
+    },
+    {
+     "id": "y27-duet-m3",
+     "title": "Memory, connectors and guard",
+     "detail": "Long-term facts plus your own HNSW vector index with hybrid retrieval, MCP connectors through an MCP client, and October's guard deciding every tool call.",
+     "hours": 32,
+     "stretch": false
+    },
+    {
+     "id": "y27-duet-m4",
+     "title": "Mobile client with a shared Rust core",
+     "detail": "An Android or iOS app whose sync, offline outbox and local cache live in a Rust crate exposed through UniFFI, with streaming replies and task status.",
+     "hours": 32,
+     "stretch": false
+    },
+    {
+     "id": "y27-duet-m5",
+     "title": "Evaluation on 60 real tasks",
+     "detail": "A versioned suite of at least 60 real tasks with automatic checks, success rate with confidence intervals, cost per task and latency percentiles for each backend.",
+     "hours": 26,
+     "stretch": false
+    }
+   ],
+   "done_when": [
+    {
+     "id": "y27-duet-d1",
+     "text": "On at least 60 real tasks, success rate with a 95% confidence interval, mean cost per task and p50 and p95 latency are published for July's engine and for the hosted fallback."
+    },
+    {
+     "id": "y27-duet-d2",
+     "text": "A crash test kills the core with SIGKILL at 100 random points during running tasks; after each restart every task reaches a terminal state, no side-effecting tool call runs twice and no chat message is lost."
+    },
+    {
+     "id": "y27-duet-d3",
+     "text": "Your vector index reaches recall@10 of at least 0.95 against exact search on 100,000 vectors, and an offline test shows messages sent in airplane mode arrive exactly once after reconnecting."
+    }
+   ],
+   "hardware_note": "Run the core and a small quantised model through July's engine on your laptop or one rented 24 GB GPU, use a hosted model API with a spending cap as the fallback, and test the client on an Android emulator or your own phone.",
+   "read_first": [
+    {
+     "title": "Building Effective AI Agents",
+     "url": "https://www.anthropic.com/engineering/building-effective-agents",
+     "library_id": "anthropic-building-effective-agents"
+    },
+    {
+     "title": "Durable Execution (Temporal docs)",
+     "url": "https://docs.temporal.io/durable-execution",
+     "library_id": "docs-temporal-durable-execution"
+    },
+    {
+     "title": "Actors with Tokio",
+     "url": "https://ryhl.io/blog/actors-with-tokio/",
+     "library_id": "article-ryhl-actors-tokio"
+    },
+    {
+     "title": "MemGPT: Towards LLMs as Operating Systems",
+     "url": "https://arxiv.org/abs/2310.08560",
+     "library_id": "paper-memgpt"
+    },
+    {
+     "title": "Model Context Protocol Specification",
+     "url": "https://modelcontextprotocol.io/specification/latest",
+     "library_id": "spec-mcp-specification"
+    },
+    {
+     "title": "tau-bench",
+     "url": "https://github.com/sierra-research/tau-bench",
+     "library_id": "repo-tau-bench"
+    }
+   ],
+   "tech_doc": null,
+   "related": [],
+   "roles": []
+  },
+  {
+   "id": "y27-coder",
+   "number": 12,
+   "code": "coder",
+   "title": "coder: an agentic coding system and a research study on adapting a small model",
+   "table_title": "Agentic coding and research",
+   "summary": "Build an original agentic coding system in Rust, with a terminal client and a mobile client: repository indexing, code search and an LSP bridge, a sandboxed tool layer with permissions from October's guard, a plan-edit-test loop, and your own models served by July's engine. Then run a research study: adapt a small open coding model with August's trainer (SFT on agent trajectories or RL with test rewards), evaluate it on a fixed SWE-bench subset against baselines with error bars, and release the code and a short workshop-style paper.",
+   "proves": "You can build a real agent system end to end and do honest LLM research on it: a framed question, reproduced baselines, ablations, confidence intervals and a paper others can rerun.",
+   "why": "Agentic coding is where models, inference, tools, sandboxing and evaluation all meet, so it ties the whole year together. It teaches two senior habits at once: designing tools and context for a model as carefully as an API for people, and treating every claim about a model as an experiment that needs a baseline, a fixed test set and error bars. Prerequisites: comfortable Rust with async Tokio (February, June, July); July's engine and its OpenAI-compatible API; August's trainer with SFT and GRPO; October's sandbox and permission model; November's Rust core and mobile client; Docker; Python for the evaluation scripts; school-level probability.",
+   "stack": [
+    "Rust",
+    "Tokio",
+    "tree-sitter",
+    "Ratatui",
+    "Landlock and seccomp",
+    "Docker",
+    "React Native (Expo)",
+    "SWE-bench harness"
+   ],
+   "weeks": 6.0,
+   "estHours": 180,
+   "core": true,
+   "track": "ai",
+   "areas": [
+    "December 2027",
+    "Agentic coding",
+    "LLM research"
+   ],
+   "schedule": [
+    {
+     "from": "2027-12",
+     "to": "2027-12",
+     "what": "December: build the agentic coding system, then adapt a small model for it and publish the evaluation as a short paper."
+    }
+   ],
+   "milestones": [
+    {
+     "id": "y27-coder-m1",
+     "title": "Agent loop, tools and sandbox",
+     "detail": "A Rust agent loop with read, search, edit, run and test tools, a transcript log, context compaction, and every command run under October's guard with Landlock, seccomp and a network allowlist.",
+     "hours": 40,
+     "stretch": false
+    },
+    {
+     "id": "y27-coder-m2",
+     "title": "Repository understanding",
+     "detail": "A tree-sitter symbol index with a ranked repository map, fast text search, and an LSP bridge for definitions, references and diagnostics.",
+     "hours": 30,
+     "stretch": false
+    },
+    {
+     "id": "y27-coder-m3",
+     "title": "Clients and model serving",
+     "detail": "A Ratatui terminal client and a mobile client that watches sessions and approves actions, both talking to one daemon, with models served by July's engine.",
+     "hours": 30,
+     "stretch": false
+    },
+    {
+     "id": "y27-coder-m4",
+     "title": "Evaluation harness and baselines",
+     "detail": "Run a frozen SWE-bench Verified or Lite subset through the official harness, reproduce a published baseline, and score the base model with your agent and with a fixed-pipeline baseline over several seeds.",
+     "hours": 35,
+     "stretch": false
+    },
+    {
+     "id": "y27-coder-m5",
+     "title": "Model adaptation study and paper",
+     "detail": "Adapt a small open model with August's trainer, run the planned ablations, report paired confidence intervals, and release code, trajectories and a four-page paper.",
+     "hours": 45,
+     "stretch": false
+    }
+   ],
+   "done_when": [
+    {
+     "id": "y27-coder-d1",
+     "text": "On a frozen subset of at least 100 SWE-bench Verified or Lite instances scored by the official harness, the adapted model's resolve rate is reported over at least 3 seeds with 95% confidence intervals and a paired test against the base model and one fixed-pipeline baseline using the same model."
+    },
+    {
+     "id": "y27-coder-d2",
+     "text": "An escape suite of at least 30 attack tasks, including October's red-team prompts, ends with 0 writes outside the workspace and 0 connections to hosts off the allowlist."
+    },
+    {
+     "id": "y27-coder-d3",
+     "text": "From a fresh clone, one documented command regenerates the paper's main table from the released trajectories, and a rerun of 20 sampled instances lands inside the reported intervals."
+    }
+   ],
+   "hardware_note": "Build the agent on your laptop against a small model served by July's engine; run the evaluation on a Linux box or cloud VM with Docker and plenty of disk for SWE-bench images, and rent A100 or H100 hours only for the training runs and the final multi-seed evaluation.",
+   "read_first": [
+    {
+     "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+     "url": "https://arxiv.org/abs/2310.06770",
+     "library_id": "paper-swe-bench"
+    },
+    {
+     "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+     "url": "https://arxiv.org/abs/2405.15793",
+     "library_id": "paper-swe-agent"
+    },
+    {
+     "title": "Agentless: Demystifying LLM-based Software Engineering Agents",
+     "url": "https://arxiv.org/abs/2407.01489",
+     "library_id": "paper-agentless"
+    },
+    {
+     "title": "Effective context engineering for AI agents",
+     "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+     "library_id": "article-anthropic-context-engineering"
+    },
+    {
+     "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations",
+     "url": "https://arxiv.org/abs/2411.00640",
+     "library_id": "paper-error-bars-evals"
+    },
+    {
+     "title": "Highly Opinionated Advice on How to Write ML Papers",
+     "url": "https://www.greaterwrong.com/posts/eJGptPbbFPZGLpjsp/highly-opinionated-advice-on-how-to-write-ml-papers",
+     "library_id": "article-nanda-how-to-write-ml-papers"
+    }
+   ],
+   "tech_doc": null,
+   "related": [],
+   "roles": []
+  }
+ ]
+}

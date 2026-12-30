@@ -1,0 +1,122 @@
+{
+ "id": "y27-neural",
+ "number": 9,
+ "code": "neural",
+ "title": "neural: a differentiable Gaussian-splatting renderer and a latent flow model",
+ "table_title": "Splatting and generative views",
+ "summary": "Write a differentiable 3D Gaussian Splatting renderer with your own CUDA tile rasteriser, forward and backward, and train it from your own photos against the original 3DGS code and gsplat. Then train a small latent flow-matching model, on images rendered with May's path tracer, that generates novel views of an object from one input view and a camera pose, and show both in a real-time viewer built on May's codebase.",
+ "proves": "You can write and verify hand-made gradients for a GPU renderer, train a generative model with honest metrics, and explain where graphics and learning meet.",
+ "why": "Neural graphics is where rendering and machine learning share code: a renderer becomes a layer you can backpropagate through, and a generative model becomes a source of images a renderer can use. Writing the backward pass yourself teaches the senior habit of proving gradients correct before trusting a loss curve, and the generative half teaches that a metric must match what you care about. Prerequisites: CUDA kernels with shared memory and atomics (March), a PyTorch training loop with mixed precision (August), cameras, transforms and a Vulkan or wgpu viewer (May), and comfort with Gaussians, Jacobians and the chain rule.",
+ "stack": [
+  "CUDA",
+  "C++17",
+  "PyTorch C++/CUDA extensions",
+  "Vulkan or wgpu (May's viewer)",
+  "COLMAP",
+  "gsplat and original 3DGS (baselines)",
+  "torchmetrics (PSNR, SSIM, LPIPS, FID)"
+ ],
+ "weeks": 5.0,
+ "estHours": 150,
+ "core": true,
+ "track": "graphics",
+ "areas": [
+  "September 2027",
+  "Neural rendering",
+  "Generative models"
+ ],
+ "schedule": [
+  {
+   "from": "2027-09",
+   "to": "2027-09",
+   "what": "September: build and verify the splatting renderer, train the latent flow model, then join both in a real-time viewer and write up the comparison with gsplat and the original 3DGS code."
+  }
+ ],
+ "milestones": [
+  {
+   "id": "y27-neural-m1",
+   "title": "Cameras, data and a slow reference",
+   "detail": "Run COLMAP on your own photos and on Mip-NeRF 360 scenes, train gsplat and the original 3DGS code as baselines, and write a slow, pure-PyTorch splatting renderer that autograd can differentiate.",
+   "hours": 22,
+   "stretch": false
+  },
+  {
+   "id": "y27-neural-m2",
+   "title": "CUDA tile rasteriser, forward",
+   "detail": "Projection of 3D Gaussians to 2D, tile binning with a GPU radix sort by tile and depth, and per-tile front-to-back alpha blending in shared memory, matching the reference image pixel for pixel within tolerance.",
+   "hours": 34,
+   "stretch": false
+  },
+  {
+   "id": "y27-neural-m3",
+   "title": "Backward pass and training",
+   "detail": "Hand-written gradients for blending, projection and covariance, checked against the PyTorch reference, then the full optimisation loop with adaptive densification, pruning and opacity reset.",
+   "hours": 34,
+   "stretch": false
+  },
+  {
+   "id": "y27-neural-m4",
+   "title": "Latent flow-matching novel views",
+   "detail": "Render a multi-view object dataset with May's path tracer, encode it with a frozen pretrained VAE, and train a small transformer with conditional flow matching and classifier-free guidance to generate a target view from an input view and a relative pose, compared with a pixel-regression baseline.",
+   "hours": 36,
+   "stretch": false
+  },
+  {
+   "id": "y27-neural-m5",
+   "title": "Real-time viewer and evaluation",
+   "detail": "Display trained splats and generated views in May's viewer through CUDA and graphics-API interop, then report PSNR, SSIM, LPIPS, step time and frame time against gsplat and the original code, and FID for the generator.",
+   "hours": 24,
+   "stretch": false
+  }
+ ],
+ "done_when": [
+  {
+   "id": "y27-neural-d1",
+   "text": "Every CUDA kernel passes gradient checks against the PyTorch reference, and on at least three Mip-NeRF 360 scenes your test PSNR is within 0.5 dB of gsplat trained with the same iterations, resolution and densification settings."
+  },
+  {
+   "id": "y27-neural-d2",
+   "text": "Training step time and render frame time at 1920x1080 are reported next to gsplat and the original 3DGS code on the same GPU, and the viewer holds at least 30 frames per second on a trained scene on that GPU."
+  },
+  {
+   "id": "y27-neural-d3",
+   "text": "On held-out objects, the flow model's generated views have lower FID than the pixel-regression baseline, with PSNR and LPIPS for both and a plotted sweep of guidance scale against FID."
+  }
+ ],
+ "hardware_note": "A single NVIDIA GPU with 12 GB or more is enough for splatting at reduced image resolution and for a small latent model; rent a 24 to 80 GB card for full-resolution scenes and the final generator training and timing runs.",
+ "read_first": [
+  {
+   "title": "3D Gaussian Splatting for Real-Time Radiance Field Rendering",
+   "url": "https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/",
+   "library_id": "paper-3dgs"
+  },
+  {
+   "title": "NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis",
+   "url": "https://arxiv.org/abs/2003.08934",
+   "library_id": "paper-nerf"
+  },
+  {
+   "title": "gsplat (source repository)",
+   "url": "https://github.com/nerfstudio-project/gsplat",
+   "library_id": "repo-gsplat"
+  },
+  {
+   "title": "MIT 6.S184: Introduction to Flow Matching and Diffusion Models",
+   "url": "https://diffusion.csail.mit.edu/2026/",
+   "library_id": "course-mit-6s184-flow-matching-diffusion"
+  },
+  {
+   "title": "High-Resolution Image Synthesis with Latent Diffusion Models (Stable Diffusion)",
+   "url": "https://arxiv.org/abs/2112.10752",
+   "library_id": "latent-diffusion"
+  },
+  {
+   "title": "Classifier-Free Diffusion Guidance",
+   "url": "https://arxiv.org/abs/2207.12598",
+   "library_id": "classifier-free-guidance"
+  }
+ ],
+ "tech_doc": null,
+ "related": [],
+ "roles": []
+}

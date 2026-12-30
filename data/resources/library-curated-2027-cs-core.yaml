@@ -1,0 +1,869 @@
+# The Atlas Library's 2027 core CS shelf under AI systems work: low-level C++ and hardware performance, memory models
+# and concurrency, Linux performance, data structures and algorithms, object-oriented design and testing, distributed
+# systems, and system and ML system design. It fills gaps around what the Library already holds (CS:APP, CLRS, OSTEP,
+# cppreference pages, the C++ Core Guidelines, the Rust books, Agner Fog, Algorithmica, Easyperf, DDIA, the System
+# Design Primer, MIT 6.5840, Kleppmann's lectures, the Raft paper and others are not repeated). Most book and blog
+# hosts were blocked in this environment, so most of this batch is lecture series and conference talks on official
+# or author channels.
+# Added by the library curator on 2026-12-29 and 2026-12-30; every link opened on its lastVerified date and its title
+# and owner matched (YouTube titles and owning channels checked through YouTube's own pages and oEmbed endpoint).
+
+# ---- Low-level C++, hardware and performance (13)
+
+- id: "cppcon-youtube-channel"
+  title: "CppCon (YouTube channel)"
+  provider: "CppCon"
+  type: "lectures"
+  url: "https://www.youtube.com/@CppCon"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "The C++ conference's official channel: every session since 2014, from Back to Basics tracks to talks on performance, concurrency and the standard."
+  quality: 4
+  reference: true
+
+- id: "talk-meyers-cpu-caches-why-you-care"
+  title: "code::dive conference 2014 - Scott Meyers: Cpu Caches and Why You Care"
+  short: "Meyers: CPU caches"
+  provider: "code::dive (Nokia Technology Center Wroclaw)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=WDIkqP4JbkE"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Scott Meyers shows how cache lines, prefetching and false sharing decide the speed of ordinary C++ loops and data layouts."
+  quality: 4
+
+- id: "talk-carruth-going-nowhere-faster"
+  title: "CppCon 2017: Chandler Carruth “Going Nowhere Faster”"
+  short: "Carruth: nowhere faster"
+  provider: "CppCon"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=2EWejmkKlxs"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [architecture]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Chandler Carruth benchmarks tight loops live and reads the assembly and perf counters to explain branch prediction and pipeline effects."
+  quality: 4
+
+- id: "talk-doumler-know-your-hardware"
+  title: "CppCon 2016: Timur Doumler “Want fast C++? Know your hardware!”"
+  short: "Doumler: know your hardware"
+  provider: "CppCon"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=BP6NxVxDQIs"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "A tour of the hardware effects C++ programmers meet, such as the cache hierarchy, prefetching, alignment and branch prediction, with benchmarks."
+  quality: 4
+
+- id: "talk-pikus-branchless-programming"
+  title: "Branchless Programming in C++ - Fedor Pikus - CppCon 2021"
+  short: "Pikus: branchless C++"
+  provider: "CppCon"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=g-WPhYREFjk"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [architecture]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Fedor Pikus measures when branch mispredictions cost time and how to rewrite hot code without branches, and when the compiler already does."
+  quality: 4
+
+- id: "talk-pikus-design-for-performance"
+  title: "CppCon 2018: Fedor Pikus “Design for Performance”"
+  short: "Pikus: design for perf"
+  provider: "CppCon"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=m25p3EtBua4"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "How to design interfaces and data structures so that performance can still be improved later, with measured examples."
+  quality: 4
+
+- id: "talk-steagall-simd-thinking-part-1"
+  title: "Adventures in SIMD-Thinking (part 1 of 2) - Bob Steagall - CppCon 2020"
+  short: "Steagall: SIMD-Thinking"
+  provider: "CppCon"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=qejTqnxQRcw"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [architecture]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Bob Steagall shows how to think in SIMD terms, building small vectorised algorithms with AVX-512 intrinsics step by step; part 2 follows on the channel."
+  quality: 4
+
+- id: "talk-lemire-parsing-json-really-quickly"
+  title: "Parsing JSON Really Quickly: Lessons Learned"
+  short: "Lemire: parsing JSON fast"
+  provider: "InfoQ (QCon)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=wlvKAT7SZIQ"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [architecture]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Daniel Lemire explains how simdjson parses gigabytes per second with SIMD, branchless code and careful measurement."
+  quality: 4
+
+- id: "talk-click-crash-course-modern-hardware"
+  title: "A Crash Course in Modern Hardware by Cliff Click"
+  short: "Click: modern hardware"
+  provider: "Devoxx"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=OFgxAFdxYAQ"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Cliff Click walks one small example through an out-of-order CPU to show that cache misses, not instructions, dominate run time."
+  quality: 4
+
+- id: "talk-kulukundis-cache-friendly-hash-table"
+  title: "CppCon 2017: Matt Kulukundis “Designing a Fast, Efficient, Cache-friendly Hash Table, Step by Step”"
+  short: "Kulukundis: SwissTable"
+  provider: "CppCon"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=ncHmEUmJZf4"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "The design of Google's SwissTable (absl::flat_hash_map): open addressing, metadata bytes and SIMD probing, built up step by step."
+  quality: 4
+
+- id: "talk-alexandrescu-speed-minds-of-people"
+  title: "Sorting Algorithms: Speed Is Found In The Minds of People - Andrei Alexandrescu - CppCon 2019"
+  short: "Alexandrescu: sorting speed"
+  provider: "CppCon"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=FJJTYQYB1JQ"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Andrei Alexandrescu tunes insertion sort and small-sort cutoffs and shows why textbook operation counts mispredict real speed."
+  quality: 4
+
+- id: "talk-parent-better-code-data-structures"
+  title: "CppCon 2015: Sean Parent \"Better Code: Data Structures\""
+  short: "Parent: Better Code"
+  provider: "CppCon"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=sWgDk-o-6ZE"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Sean Parent on why the standard containers are often misused and underused, and how to choose or build data structures that fit the algorithms."
+  quality: 4
+
+- id: "talk-stroustrup-delivering-safe-cpp"
+  title: "Delivering Safe C++ - Bjarne Stroustrup - CppCon 2023"
+  short: "Stroustrup: safe C++"
+  provider: "CppCon"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=I8UvQKvOSSw"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Bjarne Stroustrup's CppCon 2023 keynote on memory and type safety in C++: the Core Guidelines, profiles and what the language can enforce."
+  quality: 4
+
+# ---- Memory models, concurrency and OS performance (6)
+
+- id: "talk-pikus-cpp-atomics-basic-to-advanced"
+  title: "CppCon 2017: Fedor Pikus “C++ atomics, from basic to advanced. What do they really do?”"
+  short: "Pikus: C++ atomics"
+  provider: "CppCon"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=ZQFzMfHIxng"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "What std::atomic and the memory orders compile to on real CPUs, with benchmarks of lock-free versus locked code and the costs of each ordering."
+  quality: 4
+
+- id: "talk-boehm-weakly-ordered-atomics"
+  title: "CppCon 2016: Hans Boehm “Using weakly ordered C++ atomics correctly”"
+  short: "Boehm: weak atomics"
+  provider: "CppCon"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=M15UKpNlpeM"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Hans Boehm, an author of the C++ memory model, on when acquire, release and relaxed atomics are safe and the bugs they invite."
+  quality: 4
+
+- id: "talk-pikus-rcu-for-non-kernel-programmers"
+  title: "CppCon 2017: Fedor Pikus “Read, Copy, Update, then what? RCU for non-kernel programmers”"
+  short: "Pikus: RCU"
+  provider: "CppCon"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=rxQ5K9lo034"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Read-copy-update explained outside the Linux kernel: the idea, how readers avoid locks, and how to reclaim memory safely in user space."
+  quality: 4
+
+- id: "talk-gregg-linux-performance-tools"
+  title: "Linux Performance Tools, Brendan Gregg, part 1 of 2"
+  short: "Gregg: Linux perf tools"
+  provider: "Brendan Gregg"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=FJW8nGV4jxY"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Brendan Gregg's two-part tutorial on observing a Linux system: methodologies, then observability, benchmarking and tuning tools (part 2 on his channel)."
+  quality: 4
+  tags: [operating-systems]
+
+- id: "talk-berger-performance-matters"
+  title: "\"Performance Matters\" by Emery Berger"
+  short: "Berger: Performance Matters"
+  provider: "Strange Loop Conference"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=r-TLSBdHe1A"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Emery Berger on why benchmark results mislead (layout effects, noise) and on causal profiling with Coz to find what really speeds a program up."
+  quality: 4
+
+- id: "talk-cantrill-rewrite-os-in-rust"
+  title: "Is It Time to Rewrite the Operating System in Rust?"
+  short: "Cantrill: OS in Rust"
+  provider: "InfoQ (QCon)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=HgtRAbE1nBM"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [systems, languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Bryan Cantrill weighs Rust for kernels and firmware against C, from ownership and safety to what an OS needs from its language."
+  quality: 4
+  tags: [operating-systems]
+
+# ---- Data structures and algorithms (8)
+
+- id: "roughgarden-algorithms-illuminated-part-1-lectures"
+  title: "Algorithms Illuminated, Part 1: The Basics"
+  short: "Roughgarden AI Part 1"
+  provider: "Tim Roughgarden Lectures (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLEGCF-WLh2RLHqXx6-GZr_w7LgqKDXxN_"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 15
+  summary: "Tim Roughgarden's Stanford lectures for his book: asymptotics, divide and conquer, master method, QuickSort and randomized selection (37 videos)."
+  quality: 5
+  priority: 1
+  tags: [algorithms]
+
+- id: "roughgarden-algorithms-illuminated-part-2-lectures"
+  title: "Algorithms Illuminated, Part 2: Graph Algorithms and Data Structures"
+  short: "Roughgarden AI Part 2"
+  provider: "Tim Roughgarden Lectures (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLEGCF-WLh2RJ5W-pt-KE9GUArTDzVwL1P"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "Graph search, connectivity, Dijkstra, heaps, search trees, hash tables and Bloom filters, in 28 lectures that follow Part 2 of the book."
+  quality: 5
+  priority: 1
+  tags: [algorithms, data-structures]
+  after: [roughgarden-algorithms-illuminated-part-1-lectures]
+
+- id: "roughgarden-algorithms-illuminated-part-4-lectures"
+  title: "Algorithms Illuminated, Part 4: Algorithms for NP-Hard Problems"
+  short: "Roughgarden AI Part 4"
+  provider: "Tim Roughgarden Lectures (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLEGCF-WLh2RK6lq3iSsiU84rWVee3A-hz"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 12
+  summary: "How to cope with NP-hard problems in practice: heuristics, local search, dynamic programming, MIP and SAT solvers, and reductions."
+  quality: 4
+  tags: [algorithms]
+  after: [roughgarden-algorithms-illuminated-part-2-lectures]
+
+- id: "roughgarden-stanford-cs261-second-course-algorithms"
+  title: "A Second Course in Algorithms (Stanford CS261, Winter 2016)"
+  short: "Stanford CS261"
+  provider: "Tim Roughgarden Lectures (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLEGCF-WLh2RJh2yDxlJJjnKswWdoO8gAc"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 25
+  summary: "Twenty graduate-level lectures: max flow, matching, linear programming and duality, online algorithms, multiplicative weights and approximation."
+  quality: 4
+  tags: [algorithms]
+
+- id: "fiset-data-structures-playlist"
+  title: "Data structures playlist"
+  short: "Fiset: data structures"
+  provider: "WilliamFiset (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLDV1Zeh2NRsB6SWUrDFW2RmDotAfPbeHu"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 9
+  summary: "55 short videos with animations and Java code: arrays, linked lists, heaps, union-find, Fenwick trees, hash tables, balanced trees and suffix arrays."
+  quality: 4
+  tags: [data-structures]
+
+- id: "fiset-graph-theory-playlist"
+  title: "Graph Theory Playlist"
+  short: "Fiset: graph theory"
+  provider: "WilliamFiset (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLDV1Zeh2NRsDGO4--qE8yH72HFL1Km93P"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "43 videos on graph algorithms with code: BFS and DFS, topological sort, shortest paths, bridges, SCCs, MSTs and network flow."
+  quality: 4
+  tags: [algorithms]
+
+- id: "abdul-bari-algorithms-playlist"
+  title: "Algorithms"
+  short: "Abdul Bari: Algorithms"
+  provider: "Abdul Bari (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLDN4rrl48XKpZkf03iYFl-O29szjTrs_O"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "84 whiteboard lectures on a classic undergraduate algorithms course: analysis, divide and conquer, greedy, dynamic programming, graphs and NP-completeness."
+  quality: 4
+  tags: [algorithms]
+
+- id: "errichto-algo-lectures"
+  title: "Algo Lectures"
+  short: "Errichto lectures"
+  provider: "Errichto Algorithms (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLl0KD3g-oDOHpWRyyGBUJ9jmul0lUOD80"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 30
+  summary: "Long competitive-programming lectures by Kamil Debowski: expected value, combinatorics, bitwise tricks, DP and problem solving with C++ code."
+  quality: 4
+  tags: [algorithms]
+
+# ---- Object-oriented design, refactoring and testing (13)
+
+- id: "okhravi-design-patterns-playlist"
+  title: "Design Patterns in Object Oriented Programming"
+  short: "Okhravi: design patterns"
+  provider: "Christopher Okhravi (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLrhzvIcii6GNjpARdnO4ueTUAVR9eMBpc"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [architecture]
+  level: "intro"
+  cost: "free"
+  estHours: 8
+  summary: "The Gang of Four patterns taught one per episode from Head First Design Patterns: strategy, observer, decorator, factory, adapter, facade and more."
+  quality: 4
+
+- id: "okhravi-object-oriented-design-playlist"
+  title: "Object-Oriented Design"
+  short: "Okhravi: OO design"
+  provider: "Christopher Okhravi (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLrhzvIcii6GMNEfebXDXuphcdlZE1-qHG"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [architecture]
+  level: "intro"
+  cost: "free"
+  estHours: 5
+  summary: "22 videos on object-oriented design principles, starting with each of the SOLID principles, with examples."
+  quality: 4
+
+- id: "talk-iglberger-solid-principles"
+  title: "Breaking Dependencies: The SOLID Principles - Klaus Iglberger - CppCon 2020"
+  short: "Iglberger: SOLID"
+  provider: "CppCon"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=Ntraj80qN2k"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [architecture, languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Each SOLID principle explained as a way to manage dependencies, with C++ examples and how the principles map onto modern C++ and templates."
+  quality: 4
+
+- id: "talk-iglberger-designing-classes"
+  title: "Back to Basics: Designing Classes (part 1 of 2) - Klaus Iglberger - CppCon 2021"
+  short: "Iglberger: designing classes"
+  provider: "CppCon"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=motLOioLJfg"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Klaus Iglberger's guidelines for designing maintainable C++ classes, from separating concerns to data members and special member functions; part 2 follows."
+  quality: 4
+
+- id: "talk-metz-all-the-little-things"
+  title: "RailsConf 2014 - All the Little Things by Sandi Metz"
+  short: "Metz: All the Little Things"
+  provider: "Confreaks"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=8bZh5LMaSmE"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [architecture]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Sandi Metz refactors the Gilded Rose kata in small safe steps, showing how many small objects beat one large conditional."
+  quality: 4
+
+- id: "talk-metz-nothing-is-something"
+  title: "RailsConf 2015 - Nothing is Something"
+  short: "Metz: Nothing is Something"
+  provider: "Confreaks"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=OMPfEXIlTVE"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Sandi Metz on the null object pattern and composition over inheritance, refactoring a small program until behaviour is injected rather than subclassed."
+  quality: 4
+
+- id: "talk-diederich-stop-writing-classes"
+  title: "Stop Writing Classes"
+  provider: "Next Day Video (PyCon US 2012)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=o9pEzgHorH0"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [architecture]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Jack Diederich's PyCon 2012 talk on classes that should have been functions, and how removing needless abstraction simplifies code."
+  quality: 4
+
+- id: "talk-rhodes-clean-architecture-python"
+  title: "The Clean Architecture in Python"
+  short: "Rhodes: Clean Architecture"
+  provider: "Next Day Video (PyCon US)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=DJtef410XaM"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Brandon Rhodes applies the clean architecture idea to Python: pushing I/O to the edges and keeping a functional core that is easy to test."
+  quality: 4
+
+- id: "talk-bernhardt-boundaries"
+  title: "Ruby Conf 12 - Boundaries by Gary Bernhardt"
+  short: "Bernhardt: Boundaries"
+  provider: "Confreaks"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=yTkzNHF6rMs"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Gary Bernhardt's functional core, imperative shell: isolate side effects at the boundaries so that most code is pure values and fast to test."
+  quality: 4
+
+- id: "talk-cooper-tdd-where-did-it-all-go-wrong"
+  title: "TDD, Where Did It All Go Wrong (Ian Cooper)"
+  short: "Cooper: TDD went wrong"
+  provider: "DevTernity Conference"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=EZ05e7EMOLM"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Ian Cooper rereads Kent Beck to argue that tests should target behaviour at module boundaries, not classes, to keep refactoring cheap."
+  quality: 4
+
+- id: "talk-rainsberger-integrated-tests-are-a-scam"
+  title: "Integrated Tests Are A Scam (J.B. Rainsberger)"
+  short: "Integrated Tests Are a Scam"
+  provider: "DevTernity Conference"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=fhFa4tkFUFw"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "J.B. Rainsberger on why piling up integrated tests fails to scale and how collaboration and contract tests give confidence instead."
+  quality: 4
+
+- id: "talk-hughes-testing-the-hard-stuff"
+  title: "John Hughes - Testing the Hard Stuff and Staying Sane"
+  short: "Hughes: testing hard stuff"
+  provider: "ClojureTV (Clojure/West)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=zi0rHwfiX1Q"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "QuickCheck's co-author shows property-based testing on real systems, from automotive software to race conditions found in a database."
+  quality: 4
+
+- id: "talk-muratori-the-big-oops"
+  title: "Casey Muratori – The Big OOPs: Anatomy of a Thirty-five-year Mistake – BSC 2025"
+  short: "Muratori: The Big OOPs"
+  provider: "Better Software Conference"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=wo84LFzx5nI"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Casey Muratori traces where class-hierarchy OOP came from, through Simula, C++ and early papers, and argues for designing around systems and data instead."
+  quality: 4
+
+# ---- System design and ML system design (6)
+
+- id: "bytebytego-youtube-channel"
+  title: "ByteByteGo (YouTube channel)"
+  provider: "ByteByteGo (Alex Xu)"
+  type: "lectures"
+  url: "https://www.youtube.com/@ByteByteGo"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [architecture]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "Short animated explainers from the System Design Interview authors on caching, databases, load balancing, APIs and real-world architectures."
+  quality: 4
+  reference: true
+
+- id: "talk-mastering-chaos-netflix-microservices"
+  title: "Mastering Chaos - A Netflix Guide to Microservices"
+  short: "Netflix: Mastering Chaos"
+  provider: "InfoQ (QCon)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=CZ3wIuvmHeM"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Josh Evans on how Netflix runs microservices at scale: dependencies, caching with EVCache, failure isolation, chaos testing and organisational lessons."
+  quality: 4
+  tags: [distributed-systems]
+
+- id: "talk-scaling-instagram-infrastructure"
+  title: "Scaling Instagram Infrastructure"
+  short: "Scaling Instagram"
+  provider: "InfoQ (QCon)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=hnpzNAPiC0E"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Lisa Guo's case study of Instagram's growth: multi-data-center Django, Cassandra and memcache, and CPU tuning of uWSGI and Python."
+  quality: 4
+  tags: [distributed-systems]
+
+- id: "hussein-nasser-youtube-channel"
+  title: "Hussein Nasser (YouTube channel)"
+  provider: "Hussein Nasser"
+  type: "lectures"
+  url: "https://www.youtube.com/@hnasr"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Long-form backend engineering explainers: TCP, HTTP/2 and 3, proxies, connection pooling, database internals and how real outages happened."
+  quality: 4
+  tags: [networking]
+  reference: true
+
+- id: "talk-huyen-principles-good-ml-systems-design"
+  title: "Stanford MLSys Seminar Episode 5: Chip Huyen"
+  short: "Huyen: ML systems design"
+  provider: "Stanford MLSys Seminars"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=c_AUuTuPA5k"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Chip Huyen's seminar talk on the principles of good machine learning systems design, the material behind her Stanford CS 329S course."
+  quality: 4
+
+- id: "jordan-has-no-life-systems-design-2"
+  title: "Systems Design 2.0"
+  short: "Jordan: Systems Design 2.0"
+  provider: "Jordan has no life (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLjTveVh7FakLdTmm42TMxbN8PvVn5g4KJ"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "60 videos that work through DDIA-style concepts for system design: indexes, isolation levels, replication, partitioning, consensus, batch and stream processing."
+  quality: 4
+  tags: [distributed-systems]
+
+# ---- Profiling, compiler optimisation and lock-free programming (5)
+
+- id: "talk-carruth-understanding-compiler-optimization"
+  title: "Understanding Compiler Optimization - Chandler Carruth - Opening Keynote Meeting C++ 2015"
+  short: "Carruth: compiler optimizing"
+  provider: "Meeting Cpp"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=FnGCDLhaxKU"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Chandler Carruth walks through how LLVM optimises C++: canonicalisation, inlining, SROA and loop passes, and what that means for the code you write."
+  quality: 4
+
+- id: "talk-bakhvalov-performance-analysis-tuning-modern-cpu"
+  title: "Performance Analysis & Tuning on Modern CPU - Denis Bakhvalov."
+  short: "Bakhvalov: modern CPU perf"
+  provider: "easyperf (Denis Bakhvalov)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=Ho3bCIJcMcc"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The author of the Performance Analysis and Tuning book presents its method: benchmarking noise, perf counters, Top-Down analysis and typical CPU bottlenecks."
+  quality: 4
+
+- id: "talk-gregg-blazing-performance-flame-graphs"
+  title: "LISA13 - Blazing Performance with Flame Graphs"
+  short: "Gregg: flame graphs"
+  provider: "USENIX"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=nZfNehCzGdw"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Brendan Gregg's LISA 2013 talk introducing flame graphs for CPU, off-CPU, memory and I/O profiling, with real cases from production systems."
+  quality: 4
+
+- id: "talk-sutter-lock-free-programming-part-2"
+  title: "CppCon 2014: Herb Sutter \"Lock-Free Programming (or, Juggling Razor Blades), Part II\""
+  short: "Sutter: lock-free part II"
+  provider: "CppCon"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=CmxkPChOcvw"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "The second half of Herb Sutter's lock-free tutorial: a lock-free singly linked list, the ABA problem and memory reclamation in C++."
+  quality: 4
+
+- id: "talk-van-eerd-lock-free-by-example"
+  title: "CppCon 2014: Tony Van Eerd \"Lock-free by Example\""
+  short: "Van Eerd: lock-free example"
+  provider: "CppCon"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=Xf35TLFKiO8"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Tony Van Eerd builds a lock-free multi-producer, multi-consumer queue step by step and shows the races each version still has."
+  quality: 4
+
+# ---- Distributed systems: consensus and testing (4)
+
+- id: "talk-lamport-paxos-turing-award-part-1"
+  title: "Leslie Lamport — The Paxos algorithm or how to win a Turing Award. Part 1."
+  short: "Lamport: Paxos lecture"
+  provider: "SPTDC (Summer School on Practice and Theory of Distributed Computing)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=tw3gsBms-f8"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Leslie Lamport explains how to reason about concurrent systems mathematically, using Paxos as the example; Part 2 continues on the same channel."
+  quality: 4
+  tags: [distributed-systems]
+
+- id: "talk-howard-distributed-consensus-revised"
+  title: "Distributed Consensus Revised by Heidi Howard [PWLConf 2019]"
+  short: "Howard: consensus revised"
+  provider: "Papers We Love"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=Pqc6X3sj6q8"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Heidi Howard summarises her thesis: a generalised view of Paxos built on quorum intersection, and the family of consensus algorithms it yields."
+  quality: 4
+  tags: [distributed-systems]
+
+- id: "talk-kingsbury-jepsen-ii-linearizable-boogaloo"
+  title: "\"Jepsen II: Linearizable Boogaloo\" by Kyle Kingsbury"
+  short: "Jepsen II"
+  provider: "Strange Loop Conference"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=QdkS6ZjeR7Q"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Kyle Kingsbury explains ACID, linearizability and eventual consistency by partitioning real databases with Jepsen and showing what they lose."
+  quality: 4
+  tags: [distributed-systems]
+
+- id: "talk-kingsbury-jepsen-15-what-are-transactions"
+  title: "Jepsen 15: What Even Are Transactions? by Kyle Kingsbury"
+  short: "Jepsen 15: transactions"
+  provider: "TigerBeetle"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=ecZp6cWhDjg"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "What ACID transactions promise in practice, the isolation anomalies databases allow, and how Jepsen finds them with generative testing and fault injection."
+  quality: 4
+  tags: [distributed-systems]

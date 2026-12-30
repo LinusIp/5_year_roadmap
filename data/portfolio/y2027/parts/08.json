@@ -1,0 +1,122 @@
+{
+ "id": "y27-training",
+ "number": 8,
+ "code": "training",
+ "title": "training: a small LLM trained and post-trained on your own distributed trainer",
+ "table_title": "Train an LLM end to end",
+ "summary": "Write your own distributed trainer in PyTorch, with sharded data parallelism (FSDP-style) and tensor parallelism, and use it to pretrain a GPT-style model of about 124M parameters from scratch on filtered web text. Then post-train it with supervised fine-tuning and GRPO reinforcement learning on math and code tasks with checkable answers, and report a multi-seed ablation and an evaluation suite against nanochat and TorchTitan.",
+ "proves": "You can take a language model from raw text to a post-trained checkpoint on hardware you sharded yourself, and back every claim with a baseline, seeds and error bars.",
+ "why": "Every research result in modern AI rests on a training run, and most runs fail quietly: a wrong loss mask, a sharding bug that only shows at eight GPUs, a gain that disappears with another seed. Building the trainer yourself teaches what each byte of GPU memory holds and why it is sharded, and the post-training and ablation work teaches the senior research habit of fixing the comparison before you look at the result. Prerequisites: confident Python and basic PyTorch (tensors, autograd, a training loop), the transformer you served in July and its KV-cache arithmetic, March's GPU memory and bandwidth thinking, June's distributed-systems habits (collectives, failures, deterministic replay), and high-school calculus and probability (derivatives, logarithms, mean and variance), which the book reviews.",
+ "stack": [
+  "Python",
+  "PyTorch",
+  "torch.distributed with NCCL",
+  "Your own BPE tokenizer",
+  "nanochat (baseline)",
+  "TorchTitan (baseline)",
+  "Weights & Biases or TensorBoard"
+ ],
+ "weeks": 5.0,
+ "estHours": 150,
+ "core": true,
+ "track": "ai",
+ "areas": [
+  "August 2027",
+  "LLM training",
+  "Post-training and RL"
+ ],
+ "schedule": [
+  {
+   "from": "2027-08",
+   "to": "2027-08",
+   "what": "August: pretrain a small GPT on your own sharded and tensor-parallel trainer, post-train it with SFT and GRPO on verifiable math and code, and report a multi-seed ablation."
+  }
+ ],
+ "milestones": [
+  {
+   "id": "y27-training-m1",
+   "title": "Data, tokenizer and single-GPU baseline",
+   "detail": "A BPE tokenizer, a filtered and deduplicated token shard pipeline, and a GPT model whose single-GPU loss curve matches nanoGPT on the same data.",
+   "hours": 30,
+   "stretch": false
+  },
+  {
+   "id": "y27-training-m2",
+   "title": "Sharded data parallel",
+   "detail": "Your own ZeRO-3/FSDP-style wrapper: sharded parameters, gradients and optimizer state, all-gather and reduce-scatter overlapped with compute, mixed precision and sharded checkpoints.",
+   "hours": 32,
+   "stretch": false
+  },
+  {
+   "id": "y27-training-m3",
+   "title": "Tensor parallelism and the pretraining run",
+   "detail": "Megatron-style column and row parallel layers combined with sharding on a 2D device mesh, then the full pretraining run with throughput and MFU measured against TorchTitan.",
+   "hours": 32,
+   "stretch": false
+  },
+  {
+   "id": "y27-training-m4",
+   "title": "SFT and GRPO on verifiable tasks",
+   "detail": "Chat-format SFT with a correct loss mask, then GRPO with programmatic rewards for math answers and unit-tested code, with KL, reward and length tracked per step.",
+   "hours": 34,
+   "stretch": false
+  },
+  {
+   "id": "y27-training-m5",
+   "title": "Eval suite and multi-seed ablation",
+   "detail": "A pinned evaluation suite with contamination checks, and one pre-registered ablation run over at least three seeds with confidence intervals.",
+   "hours": 22,
+   "stretch": false
+  }
+ ],
+ "done_when": [
+  {
+   "id": "y27-training-d1",
+   "text": "A test shows your sharded and tensor-parallel trainer on 4 or more GPUs matches a single-GPU fp32 run on the same seed and batch to within 1e-3 loss over the first 50 steps, and the pretrained model's validation loss is within 3% of nanochat or nanoGPT trained on the same tokens."
+  },
+  {
+   "id": "y27-training-d2",
+   "text": "Tokens per second, MFU and peak memory per GPU are reported next to TorchTitan on the same GPUs, model and batch size."
+  },
+  {
+   "id": "y27-training-d3",
+   "text": "GRPO raises held-out accuracy on your verifiable task set (generated arithmetic and word problems graded by difficulty, with GSM8K reported alongside) over the SFT checkpoint by more than twice the seed standard deviation, over at least 3 seeds, with the test split fixed before training."
+  }
+ ],
+ "hardware_note": "Develop and test the distributed code on CPU with the gloo backend and on one consumer GPU; rent a multi-GPU node (4 to 8 GPUs) by the hour only for the pretraining run, the TorchTitan comparison and the RL seeds.",
+ "read_first": [
+  {
+   "title": "Stanford CS336 Language Modeling from Scratch",
+   "url": "https://stanford-cs336.github.io/spring2025/",
+   "library_id": "stanford-cs336"
+  },
+  {
+   "title": "The Ultra-Scale Playbook",
+   "url": "https://huggingface.co/spaces/nanotron/ultrascale-playbook",
+   "library_id": "ultra-scale-playbook"
+  },
+  {
+   "title": "nanochat",
+   "url": "https://github.com/karpathy/nanochat",
+   "library_id": "nanochat"
+  },
+  {
+   "title": "torchtitan",
+   "url": "https://github.com/pytorch/torchtitan",
+   "library_id": "repo-torchtitan"
+  },
+  {
+   "title": "Training Compute-Optimal Large Language Models (Chinchilla)",
+   "url": "https://arxiv.org/abs/2203.15556",
+   "library_id": "paper-chinchilla"
+  },
+  {
+   "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+   "url": "https://arxiv.org/abs/2402.03300",
+   "library_id": "paper-deepseekmath-grpo"
+  }
+ ],
+ "tech_doc": null,
+ "related": [],
+ "roles": []
+}

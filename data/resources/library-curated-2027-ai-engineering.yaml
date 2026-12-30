@@ -6,25 +6,10 @@
 # Every link was opened with curl (YouTube videos through YouTube's oEmbed endpoint, GitHub repositories with a
 # shallow git clone of the README) on 2026-12-29 and matched on title and author. Many hosts were not reachable from
 # this environment (see the curator's report), so books and several expert blogs could not be added. None is on a plan.
+# Added 2026-12-30: 2024-2025 frontier model reports and system cards, reasoning-model reports and long-context and
+# multimodal model reports, all opened on arXiv or anthropic.com that day.
 
-# ---- Transformer internals: attention, positions, MoE, state-space and multimodal models (14)
-
-- id: "article-hf-mixture-of-experts-explained"
-  title: "Mixture of Experts Explained"
-  short: "HF: MoE Explained"
-  provider: "Hugging Face blog"
-  type: "article"
-  url: "https://huggingface.co/blog/moe"
-  urlVerified: true
-  lastVerified: 2026-12-29
-  tracks: [ai]
-  level: "intermediate"
-  cost: "free"
-  estHours: 2
-  summary: "Sparse MoE layers from first principles: routing and sparsity, load-balancing losses, Switch Transformers, router z-loss, expert capacity, fine-tuning MoEs and when sparse beats dense."
-  quality: 5
-  priority: 1
-  tags: [transformers]
+# ---- Transformer internals: attention, positions, MoE, state-space and multimodal models (10)
 
 - id: "doc-hf-optimizing-llms-speed-memory"
   title: "Optimizing LLMs for Speed and Memory"
@@ -91,21 +76,6 @@
   quality: 4
   tags: [transformers]
 
-- id: "paper-differential-transformer"
-  title: "Differential Transformer"
-  provider: "Tianzhu Ye, Li Dong, Yuqing Xia, Yutao Sun et al. (Microsoft Research, arXiv)"
-  type: "paper"
-  url: "https://arxiv.org/abs/2410.05258"
-  urlVerified: true
-  lastVerified: 2026-12-29
-  tracks: [ai]
-  level: "advanced"
-  cost: "free"
-  estHours: 3
-  summary: "An attention variant that subtracts two softmax maps to cancel attention noise, with gains in language modelling, long-context retrieval and hallucination over a matched Transformer."
-  quality: 4
-  tags: [transformers]
-
 - id: "paper-rwkv-7-goose"
   title: "RWKV-7 \"Goose\" with Expressive Dynamic State Evolution"
   short: "RWKV-7 Goose"
@@ -122,39 +92,6 @@
   quality: 4
   tags: [transformers]
 
-- id: "paper-minimax-m1-lightning-attention"
-  title: "MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention"
-  short: "MiniMax-M1"
-  provider: "MiniMax (arXiv)"
-  type: "paper"
-  url: "https://arxiv.org/abs/2506.13585"
-  urlVerified: true
-  lastVerified: 2026-12-29
-  tracks: [ai]
-  level: "advanced"
-  cost: "free"
-  estHours: 4
-  summary: "Report on an open-weight 456B-parameter hybrid model that mixes linear (lightning) and softmax attention with MoE, natively serving a 1M-token context, plus its RL training."
-  quality: 4
-  tags: [transformers]
-
-- id: "paper-survey-mixture-of-experts-llms"
-  title: "A Survey on Mixture of Experts in Large Language Models"
-  short: "MoE in LLMs survey"
-  provider: "Weilin Cai, Juyong Jiang, Fan Wang, Jing Tang et al. (arXiv)"
-  type: "paper"
-  url: "https://arxiv.org/abs/2407.06204"
-  urlVerified: true
-  lastVerified: 2026-12-29
-  tracks: [ai]
-  level: "advanced"
-  cost: "free"
-  estHours: 6
-  summary: "A taxonomy of MoE design for LLMs: gating functions, expert networks, routing and load balancing, system support for training and inference, and the open problems."
-  quality: 4
-  reference: true
-  tags: [transformers]
-
 - id: "paper-survey-multimodal-llms"
   title: "A Survey on Multimodal Large Language Models"
   short: "Multimodal LLM survey"
@@ -166,7 +103,7 @@
   tracks: [ai]
   level: "intermediate"
   cost: "free"
-  estHours: 6
+  estHours: 0
   summary: "Map of multimodal LLMs: architectures (encoder, connector, LLM), training stages and data, evaluation and extensions such as multimodal in-context learning and chain of thought."
   quality: 4
   reference: true
@@ -352,22 +289,6 @@
   quality: 4
   tags: [evals]
 
-- id: "paper-who-validates-the-validators"
-  title: "Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences"
-  short: "Who Validates the Validators"
-  provider: "Shreya Shankar, J. D. Zamfirescu-Pereira, Björn Hartmann, Aditya G. Parameswaran et al. (UC Berkeley, arXiv)"
-  type: "paper"
-  url: "https://arxiv.org/abs/2404.12272"
-  urlVerified: true
-  lastVerified: 2026-12-29
-  tracks: [ai]
-  level: "intermediate"
-  cost: "free"
-  estHours: 2
-  summary: "The EvalGen study: LLM-generated evaluators must be aligned to human grading, and criteria drift as people grade outputs; the basis of much current eval practice."
-  quality: 4
-  tags: [evals]
-
 - id: "cookbook-hf-llm-as-a-judge"
   title: "Using LLM-as-a-judge for an automated and versatile evaluation"
   short: "HF cookbook: LLM judge"
@@ -426,7 +347,7 @@
   tracks: [ai]
   level: "intermediate"
   cost: "free"
-  estHours: 5
+  estHours: 0
   summary: "Organises RAG into naive, advanced and modular designs and surveys retrieval, augmentation and generation techniques with the benchmarks and metrics used to evaluate them."
   quality: 4
   reference: true
@@ -895,7 +816,7 @@
 
 - id: "doc-hf-accelerate-fsdp-vs-deepspeed"
   title: "FSDP vs DeepSpeed (Accelerate documentation)"
-  short: "Accelerate: FSDP vs DeepSpeed"
+  short: "FSDP vs DeepSpeed"
   provider: "Hugging Face Accelerate docs"
   type: "tutorial"
   url: "https://huggingface.co/docs/accelerate/main/en/concept_guides/fsdp_and_deepspeed"
@@ -941,3 +862,232 @@
   estHours: 10
   summary: "The main neural network library for JAX, now built around the NNX API with Python-object modules, used for training models from MNIST to large transformers on TPUs and GPUs."
   quality: 4
+
+# ---- Frontier model reports and system cards, 2024-2025 (4)
+
+- id: "paper-gemini-2-5-report"
+  title: "Gemini 2.5: Pushing the Frontier with Advanced Reasoning, Multimodality, Long Context, and Next Generation Agentic Capabilities"
+  short: "Gemini 2.5 report"
+  provider: "Gemini Team, Google DeepMind (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2507.06261"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Google's report on the Gemini 2.X family: sparse MoE thinking models with long context, up to three hours of video input, agentic use, evaluations and the safety process."
+  quality: 4
+  tags: [transformers]
+
+- id: "paper-gpt-oss-model-card"
+  title: "gpt-oss-120b & gpt-oss-20b Model Card"
+  short: "gpt-oss model card"
+  provider: "OpenAI (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2508.10925"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Model card for OpenAI's open-weight MoE reasoning models: architecture, the harmony chat format, adjustable reasoning effort, tool use, benchmarks and the safety testing."
+  quality: 4
+  tags: [transformers]
+
+- id: "paper-gpt-4o-system-card"
+  title: "GPT-4o System Card"
+  provider: "OpenAI (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2410.21276"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "A full system card for an end-to-end omni model over text, audio, image and video: capabilities, red teaming, Preparedness Framework scores and the mitigations shipped."
+  quality: 4
+  tags: [security]
+
+- id: "paper-glm-4-5"
+  title: "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models"
+  short: "GLM-4.5"
+  provider: "GLM-4.5 Team, Zhipu AI and Tsinghua University (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2508.06471"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Open 355B-parameter MoE (32B active) with hybrid thinking and direct modes: 23T-token pre-training, expert-model iteration and RL for agentic, reasoning and coding tasks."
+  quality: 4
+  tags: [transformers, post-training]
+
+# ---- Reasoning models and test-time compute (4)
+
+- id: "paper-phi-4-reasoning"
+  title: "Phi-4-reasoning Technical Report"
+  short: "Phi-4-reasoning"
+  provider: "Microsoft (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2504.21318"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "How a 14B model learns to reason: SFT on curated teachable prompts with o3-mini traces, then a short outcome-based RL phase, with a careful look at evaluation variance."
+  quality: 4
+  tags: [post-training]
+
+- id: "paper-llama-nemotron-reasoning"
+  title: "Llama-Nemotron: Efficient Reasoning Models"
+  short: "Llama-Nemotron"
+  provider: "NVIDIA (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2505.00949"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Open reasoning models from 8B to 253B built with neural architecture search on Llama 3, distillation, SFT and large-scale RL, with a switch to turn reasoning on and off."
+  quality: 4
+  tags: [post-training]
+
+- id: "paper-prorl-prolonged-rl"
+  title: "ProRL: Prolonged Reinforcement Learning Expands Reasoning Boundaries in Large Language Models"
+  short: "ProRL"
+  provider: "Mingjie Liu, Shizhe Diao et al. (NVIDIA, arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2505.24864"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Argues that long, stabilised RL runs (KL control, reference resets, diverse tasks) find reasoning strategies the base model cannot reach even with heavy sampling."
+  quality: 4
+  tags: [post-training]
+
+- id: "article-anthropic-extended-thinking"
+  title: "Claude's extended thinking"
+  short: "Anthropic: extended thinking"
+  provider: "Anthropic"
+  type: "article"
+  url: "https://www.anthropic.com/news/visible-extended-thinking"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "How a thinking budget trades test-time compute for accuracy, with serial and parallel scaling results, and the faithfulness and safety questions of showing the thought process."
+  quality: 4
+  tags: [post-training]
+
+# ---- Long-context and multimodal model reports (6)
+
+- id: "paper-qwen2-5-1m"
+  title: "Qwen2.5-1M Technical Report"
+  short: "Qwen2.5-1M"
+  provider: "Qwen Team, Alibaba (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2501.15383"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Extending open models to a 1M-token context: long-data synthesis, progressive pre-training, multi-stage SFT, and an inference framework with sparse attention and length extrapolation."
+  quality: 4
+  tags: [transformers]
+
+- id: "paper-qwen3-vl"
+  title: "Qwen3-VL Technical Report"
+  short: "Qwen3-VL"
+  provider: "Qwen Team, Alibaba (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2511.21631"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Dense and MoE vision-language models with native 256K interleaved text, image and video context, and the architecture and training changes behind their long-context grounding."
+  quality: 4
+  tags: [transformers]
+
+- id: "paper-qwen2-5-omni"
+  title: "Qwen2.5-Omni Technical Report"
+  short: "Qwen2.5-Omni"
+  provider: "Qwen Team, Alibaba (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2503.20215"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "An end-to-end model that streams text, image, audio and video in and text and speech out, with time-aligned multimodal RoPE and a Thinker-Talker split for generation."
+  quality: 4
+  tags: [transformers]
+
+- id: "paper-kimi-vl"
+  title: "Kimi-VL Technical Report"
+  short: "Kimi-VL"
+  provider: "Kimi Team, Moonshot AI (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2504.07491"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "An efficient MoE vision-language model with about 3B active parameters, a native-resolution vision encoder, 128K context and a long-chain-of-thought Thinking variant."
+  quality: 4
+  tags: [transformers]
+
+- id: "paper-internvl3"
+  title: "InternVL3: Exploring Advanced Training and Test-Time Recipes for Open-Source Multimodal Models"
+  short: "InternVL3"
+  provider: "Shanghai AI Laboratory et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2504.10479"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Native multimodal pre-training that learns vision and language together in one stage instead of bolting vision onto a text LLM, plus its post-training and test-time scaling recipes."
+  quality: 4
+  tags: [transformers]
+
+- id: "paper-deepseek-ocr"
+  title: "DeepSeek-OCR: Contexts Optical Compression"
+  short: "DeepSeek-OCR"
+  provider: "DeepSeek-AI (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2510.18234"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Tests rendering long text as images to compress context: about 97% OCR precision at under 10x fewer vision tokens than text tokens, a new angle on long-context memory."
+  quality: 4
+  tags: [transformers]

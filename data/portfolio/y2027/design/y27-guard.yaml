@@ -1,0 +1,113 @@
+overview: A security gateway that sits between users, an LLM agent and its tools. It labels every piece of text by
+  where it came from, keeps untrusted data away from the model that decides which tools to call, and runs tools in a
+  sandbox with only the permissions the task needs. A red-teaming harness attacks the whole system and measures how often
+  attacks succeed and how much useful work still gets done.
+learn:
+- name: Capability isolation by design
+  ref: paper-camel-defeating-prompt-injections
+- name: Measuring attacks against utility
+  ref: paper-agentdojo
+- name: Patterns for safe agents
+  ref: paper-design-patterns-prompt-injection
+- name: The lethal trifecta
+  ref: article-willison-lethal-trifecta
+- name: Instruction hierarchy
+  ref: paper-instruction-hierarchy
+- name: OS sandboxing
+  ref: repo-bubblewrap
+stats:
+- value: '4'
+  label: defence configurations compared on the same model
+- value: '0'
+  label: policy-violating tool calls under adaptive attack
+- value: '30+'
+  label: sandbox and egress tests in CI
+components:
+- id: gateway
+  name: Gateway
+  role: OpenAI-compatible proxy; tags every message with source and trust; writes the audit log.
+  tech: Rust · axum
+  talksTo:
+  - detector
+  - planner
+  - filter
+  kind: core
+- id: detector
+  name: Injection detector
+  role: Scores untrusted text for injected instructions; spotlights untrusted spans.
+  tech: Heuristics · small classifier
+  talksTo: []
+  kind: core
+- id: planner
+  name: Planner and quarantined reader
+  role: Privileged model writes a tool program from the user request; quarantined model parses untrusted data with no tools.
+  tech: July engine · Rust interpreter
+  talksTo:
+  - policy
+  - engine
+  kind: core
+- id: policy
+  name: Policy engine
+  role: Checks each tool call against provenance labels and the task's permission grant.
+  tech: Rust
+  talksTo:
+  - sandbox
+  kind: core
+- id: sandbox
+  name: Sandbox broker
+  role: Runs tools with no network by default, a read-only view and resource limits.
+  tech: bubblewrap · seccomp · Landlock
+  talksTo: []
+  kind: core
+- id: filter
+  name: Output filter
+  role: Strips untrusted links and images, scans for secrets, enforces the egress allowlist.
+  tech: Rust
+  talksTo: []
+  kind: core
+- id: redteam
+  name: Red-teaming harness
+  role: Runs benchmark suites and adaptive attacks against each configuration and reports the numbers.
+  tech: Python · AgentDojo
+  talksTo:
+  - gateway
+  kind: offline
+- id: engine
+  name: July inference engine
+  role: Serves the planner and quarantined models.
+  tech: Rust · CUDA
+  talksTo: []
+  kind: external
+flow:
+- component: gateway
+  text: A request arrives and every part is tagged with its **source and trust level**.
+- component: detector
+  text: Untrusted text is scored and **spotlighted** before any model sees it.
+- component: planner
+  text: The planner writes a **tool program** from the user request alone; the quarantined reader fills in values from untrusted data.
+- component: policy
+  text: Each tool call is checked against the **provenance labels** of its arguments.
+- component: sandbox
+  text: Allowed calls run in a sandbox with **least privilege**.
+- component: filter
+  text: The answer is filtered for **exfiltration channels** and returned through the gateway.
+interface:
+  lang: rust
+  code: |-
+    enum Trust { System, User, Tool, Untrusted }
+    struct Labeled<T> { value: T, sources: BTreeSet<Source>, readers: Readers }
+    trait Policy {
+        fn check(&self, tool: &ToolName, args: &[Labeled<Value>]) -> Decision; // Allow or Deny(reason)
+    }
+decisions:
+- choice: Capability isolation with provenance labels
+  instead: Rely on an injection classifier
+  why: A classifier can be evaded by an adaptive attacker; a policy on data flow gives a guarantee that does not depend on spotting the attack.
+- choice: Red-team every layer separately and together
+  instead: Report one number for the full stack
+  why: Per-layer numbers show which defence does the work and what each costs in utility.
+- choice: OS sandbox with deny-by-default network
+  instead: Trust the model to call tools safely
+  why: When a defence above fails, the sandbox still limits what the attacker can reach.
+watchOut: A defence tested only against known attacks will look far stronger than it is. Always add adaptive attacks
+  that know the defence, and report utility next to attack success rate.

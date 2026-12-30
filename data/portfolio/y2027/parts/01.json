@@ -1,0 +1,123 @@
+{
+ "id": "y27-simd",
+ "number": 1,
+ "code": "simd",
+ "title": "simd: hand-optimised CPU kernels with a roofline",
+ "table_title": "Hand-optimised CPU kernels",
+ "summary": "Build a small C++ math library of hand-optimised CPU kernels: reductions, softmax, single-precision GEMM and 2D convolution, each vectorised with AVX2 or NEON and split across threads. A benchmark harness measures every kernel against OpenBLAS and oneDNN on the same machine, and a roofline model built from measured peaks explains each number.",
+ "proves": "You can make code fast on real hardware and prove it: you reason about caches, vector units and threads, measure carefully, and compare honestly against the libraries professionals use.",
+ "why": "Every later project, from storage engines to GPU kernels and LLM inference, is limited by the same few things: how fast data moves through the memory hierarchy and how much work each core does per cycle. Writing GEMM yourself, from a naive triple loop to within reach of OpenBLAS, teaches the senior habit that matters most in performance work: form a model of what the hardware can do, predict, measure, and only then optimise. Prerequisites: basic programming in any language (Python is fine), comfort with loops, arrays and functions, school algebra and matrix multiplication; the C++ you need (compiling, types, pointers, references, std::vector, RAII) is taught in the book's first chapter and learncpp. This is the first month, so it builds on no earlier month.",
+ "stack": [
+  "C++20",
+  "CMake",
+  "AVX2 and FMA intrinsics (NEON on Arm)",
+  "std::thread pool",
+  "GoogleTest and Google Benchmark",
+  "Linux perf",
+  "OpenBLAS (baseline)",
+  "oneDNN (baseline)"
+ ],
+ "weeks": 3.3,
+ "estHours": 100,
+ "core": true,
+ "track": "systems",
+ "areas": [
+  "January 2027",
+  "CPU performance",
+  "C++"
+ ],
+ "schedule": [
+  {
+   "from": "2027-01",
+   "to": "2027-01",
+   "what": "January: learn enough C++ to build a measured kernel library, then optimise reductions, softmax, GEMM and convolution against OpenBLAS and oneDNN and explain them with a roofline."
+  }
+ ],
+ "milestones": [
+  {
+   "id": "y27-simd-m1",
+   "title": "C++ foundations and harness",
+   "detail": "A CMake project with an aligned buffer type, naive reference kernels, GoogleTest correctness tests against a double-precision reference, a Google Benchmark harness, and measured machine peaks for FMA throughput and memory bandwidth.",
+   "hours": 18,
+   "stretch": false
+  },
+  {
+   "id": "y27-simd-m2",
+   "title": "Vectorised reductions and softmax",
+   "detail": "Sum, max and dot product with AVX2 intrinsics and several independent accumulators, then a numerically stable softmax with a vectorised exp, all split across a small thread pool.",
+   "hours": 18,
+   "stretch": false
+  },
+  {
+   "id": "y27-simd-m3",
+   "title": "Blocked and packed GEMM",
+   "detail": "SGEMM taken step by step from naive loops to loop reordering, cache blocking, packing and a 6x16 FMA register microkernel, then threaded, with every step benchmarked against OpenBLAS.",
+   "hours": 32,
+   "stretch": false
+  },
+  {
+   "id": "y27-simd-m4",
+   "title": "Convolution",
+   "detail": "A 2D convolution done two ways, im2col plus your GEMM and a direct kernel for 3x3, compared with oneDNN on the same shapes.",
+   "hours": 14,
+   "stretch": false
+  },
+  {
+   "id": "y27-simd-m5",
+   "title": "Roofline and write-up",
+   "detail": "A roofline plot from measured peaks with every kernel placed on it, perf counter evidence for the main bottlenecks, and a design doc and report that explain each result.",
+   "hours": 18,
+   "stretch": false
+  }
+ ],
+ "done_when": [
+  {
+   "id": "y27-simd-d1",
+   "text": "Every kernel passes randomised correctness tests against a double-precision reference, including shapes that are not multiples of the vector width, with a stated tolerance, and runs clean under AddressSanitizer and ThreadSanitizer."
+  },
+  {
+   "id": "y27-simd-d2",
+   "text": "Single-threaded SGEMM at M=N=K=2048 reaches at least 70% of OpenBLAS single-threaded GFLOP/s on the same machine (median of 10 runs), and the threaded version is reported next to OpenBLAS at the same thread count."
+  },
+  {
+   "id": "y27-simd-d3",
+   "text": "A roofline plot built from measured peak FLOP/s and bandwidth places every kernel, and the threaded reductions and softmax reach at least 70% of the measured all-core memory bandwidth on arrays four times larger than the last-level cache."
+  }
+ ],
+ "hardware_note": "Your own laptop or desktop is enough: any x86-64 CPU with AVX2 and FMA (Intel since Haswell, AMD since Zen) running Linux or WSL2 for perf counters; an Apple Silicon Mac works with NEON intrinsics but without Linux perf, and no GPU or cloud time is needed.",
+ "read_first": [
+  {
+   "title": "learncpp.com",
+   "url": "https://www.learncpp.com/",
+   "library_id": "learncpp"
+  },
+  {
+   "title": "Algorithms for Modern Hardware",
+   "url": "https://en.algorithmica.org/hpc/",
+   "library_id": "book-algorithmica-hpc"
+  },
+  {
+   "title": "What Every Programmer Should Know About Memory",
+   "url": "https://lwn.net/Articles/250967/",
+   "library_id": "paper-drepper-memory"
+  },
+  {
+   "title": "How To Optimize GEMM",
+   "url": "https://github.com/flame/how-to-optimize-gemm",
+   "library_id": "repo-how-to-optimize-gemm"
+  },
+  {
+   "title": "Roofline: An Insightful Visual Performance Model for Multicore Architectures",
+   "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/EECS-2008-134.html",
+   "library_id": "roofline"
+  },
+  {
+   "title": "Programming Parallel Computers",
+   "url": "https://ppc.cs.aalto.fi/",
+   "library_id": "course-aalto-programming-parallel-computers"
+  }
+ ],
+ "tech_doc": null,
+ "related": [],
+ "roles": []
+}

@@ -1,0 +1,123 @@
+{
+ "id": "y27-duet",
+ "number": 11,
+ "code": "duet",
+ "title": "duet: a personal AI assistant with durable background agents",
+ "table_title": "Personal agent assistant",
+ "summary": "An original personal AI assistant: one chat where a coordinator agent answers, delegates long jobs to background worker agents and tracks them as tasks, with long-term memory, scheduled check-ins and MCP connectors. A Rust core with a durable task store survives crashes; a mobile client shares a Rust sync core through UniFFI; July's engine is the model backend with a hosted fallback, and October's guard checks every tool call.",
+ "proves": "You can build and evaluate an agent product end to end: orchestration, durable state, memory, mobile and measured success rate, cost and latency on real tasks.",
+ "why": "Agents fail less on the model than on everything around it: lost state after a crash, a tool run twice, a forgotten fact, a phone that drops offline, a demo nobody measured. Building the whole system teaches the senior habits of treating the agent loop as a state machine you can replay, making every side effect idempotent, and judging changes only by an evaluation set with error bars. Prerequisites: async Rust with tokio, SQL and the write-ahead log ideas from February, an OpenAI-compatible server from July, the permission model and sandbox from October, basic embeddings, and enough Kotlin or Swift to build one screen.",
+ "stack": [
+  "Rust",
+  "tokio",
+  "SQLite",
+  "UniFFI",
+  "Kotlin (Android) or Swift (iOS)",
+  "MCP (rmcp)",
+  "July inference engine",
+  "Hosted model API (fallback)"
+ ],
+ "weeks": 5.3,
+ "estHours": 160,
+ "core": true,
+ "track": "ai",
+ "areas": [
+  "November 2027",
+  "Agents",
+  "Mobile"
+ ],
+ "schedule": [
+  {
+   "from": "2027-11",
+   "to": "2027-11",
+   "what": "November: build a personal assistant whose coordinator agent delegates to durable background workers, remembers, checks in on a schedule and runs on your phone, then evaluate it on 60 real tasks."
+  }
+ ],
+ "milestones": [
+  {
+   "id": "y27-duet-m1",
+   "title": "Durable core and coordinator loop",
+   "detail": "A tokio core with an append-only SQLite event log for chat and tasks, a coordinator agent loop with tool calls, and a model router that uses July's engine and falls back to a hosted API.",
+   "hours": 36,
+   "stretch": false
+  },
+  {
+   "id": "y27-duet-m2",
+   "title": "Background workers and crash recovery",
+   "detail": "Tasks with leases, heartbeats, cancellation and idempotency keys; worker agents that report back to the chat; scheduled check-ins; and a kill-at-random-points crash test.",
+   "hours": 34,
+   "stretch": false
+  },
+  {
+   "id": "y27-duet-m3",
+   "title": "Memory, connectors and guard",
+   "detail": "Long-term facts plus your own HNSW vector index with hybrid retrieval, MCP connectors through an MCP client, and October's guard deciding every tool call.",
+   "hours": 32,
+   "stretch": false
+  },
+  {
+   "id": "y27-duet-m4",
+   "title": "Mobile client with a shared Rust core",
+   "detail": "An Android or iOS app whose sync, offline outbox and local cache live in a Rust crate exposed through UniFFI, with streaming replies and task status.",
+   "hours": 32,
+   "stretch": false
+  },
+  {
+   "id": "y27-duet-m5",
+   "title": "Evaluation on 60 real tasks",
+   "detail": "A versioned suite of at least 60 real tasks with automatic checks, success rate with confidence intervals, cost per task and latency percentiles for each backend.",
+   "hours": 26,
+   "stretch": false
+  }
+ ],
+ "done_when": [
+  {
+   "id": "y27-duet-d1",
+   "text": "On at least 60 real tasks, success rate with a 95% confidence interval, mean cost per task and p50 and p95 latency are published for July's engine and for the hosted fallback."
+  },
+  {
+   "id": "y27-duet-d2",
+   "text": "A crash test kills the core with SIGKILL at 100 random points during running tasks; after each restart every task reaches a terminal state, no side-effecting tool call runs twice and no chat message is lost."
+  },
+  {
+   "id": "y27-duet-d3",
+   "text": "Your vector index reaches recall@10 of at least 0.95 against exact search on 100,000 vectors, and an offline test shows messages sent in airplane mode arrive exactly once after reconnecting."
+  }
+ ],
+ "hardware_note": "Run the core and a small quantised model through July's engine on your laptop or one rented 24 GB GPU, use a hosted model API with a spending cap as the fallback, and test the client on an Android emulator or your own phone.",
+ "read_first": [
+  {
+   "title": "Building Effective AI Agents",
+   "url": "https://www.anthropic.com/engineering/building-effective-agents",
+   "library_id": "anthropic-building-effective-agents"
+  },
+  {
+   "title": "Durable Execution (Temporal docs)",
+   "url": "https://docs.temporal.io/durable-execution",
+   "library_id": "docs-temporal-durable-execution"
+  },
+  {
+   "title": "Actors with Tokio",
+   "url": "https://ryhl.io/blog/actors-with-tokio/",
+   "library_id": "article-ryhl-actors-tokio"
+  },
+  {
+   "title": "MemGPT: Towards LLMs as Operating Systems",
+   "url": "https://arxiv.org/abs/2310.08560",
+   "library_id": "paper-memgpt"
+  },
+  {
+   "title": "Model Context Protocol Specification",
+   "url": "https://modelcontextprotocol.io/specification/latest",
+   "library_id": "spec-mcp-specification"
+  },
+  {
+   "title": "tau-bench",
+   "url": "https://github.com/sierra-research/tau-bench",
+   "library_id": "repo-tau-bench"
+  }
+ ],
+ "tech_doc": null,
+ "related": [],
+ "roles": []
+}

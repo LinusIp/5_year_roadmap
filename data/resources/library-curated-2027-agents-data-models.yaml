@@ -651,22 +651,6 @@
 
 # ---- New model ideas: diffusion design and scaling (3)
 
-- id: "paper-simple-diffusion"
-  title: "Simple diffusion: End-to-end diffusion for high resolution images"
-  short: "Simple diffusion"
-  provider: "Hoogeboom, Heek and Salimans"
-  type: "paper"
-  url: "https://arxiv.org/abs/2301.11093"
-  urlVerified: true
-  lastVerified: 2026-12-29
-  tracks: [ai]
-  level: "advanced"
-  cost: "free"
-  estHours: 3
-  summary: "Pixel-space diffusion at high resolution without latents or cascades, by shifting the noise schedule and scaling the U-Net's low-resolution layers."
-  quality: 4
-  tags: [diffusion]
-
 - id: "paper-scaling-laws-diffusion-transformers"
   title: "Scaling Laws For Diffusion Transformers"
   short: "DiT scaling laws"

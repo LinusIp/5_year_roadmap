@@ -1,0 +1,120 @@
+overview: A personal assistant with one chat. A coordinator agent answers quick questions itself and hands long jobs
+  to background worker agents, which run as durable tasks that survive crashes. It remembers facts, checks in on a
+  schedule, reaches outside services through MCP, and runs on your phone through a shared Rust core.
+learn:
+- name: Agent loops and orchestration
+  ref: anthropic-building-effective-agents
+- name: Durable execution
+  ref: docs-temporal-durable-execution
+- name: Actors in async Rust
+  ref: article-ryhl-actors-tokio
+- name: Memory beyond the context window
+  ref: paper-memgpt
+- name: Vector search with HNSW
+  ref: paper-hnsw
+- name: Connectors through MCP
+  ref: spec-mcp-specification
+stats:
+- value: '60+'
+  label: real tasks in the evaluation
+- value: '100'
+  label: random crash points survived
+- value: '2'
+  label: 'model backends: July engine and hosted'
+components:
+- id: app
+  name: Mobile app
+  role: Chat, task list and check-ins; streams replies.
+  tech: Kotlin or Swift · UniFFI
+  talksTo:
+  - sync
+  kind: core
+- id: sync
+  name: Rust sync core
+  role: Local cache, offline outbox, idempotent upload.
+  tech: Rust · SQLite
+  talksTo:
+  - coord
+  kind: core
+- id: coord
+  name: Coordinator
+  role: Answers, retrieves memory, creates and tracks tasks.
+  tech: Rust · tokio
+  talksTo:
+  - store
+  - memory
+  - router
+  kind: core
+- id: store
+  name: Task store
+  role: Event log, tasks with leases, schedules.
+  tech: SQLite (WAL)
+  talksTo: []
+  kind: core
+- id: workers
+  name: Worker agents
+  role: Lease tasks, run tool loops, checkpoint each step.
+  tech: Rust · tokio
+  talksTo:
+  - store
+  - router
+  - guard
+  kind: core
+- id: memory
+  name: Memory
+  role: Facts plus your own HNSW index and keyword search.
+  tech: Rust
+  talksTo:
+  - store
+  kind: core
+- id: guard
+  name: Guard and connectors
+  role: October's policy checks, then MCP tool calls.
+  tech: Rust · rmcp
+  talksTo: []
+  kind: core
+- id: router
+  name: Model router
+  role: July's engine first, hosted API on failure.
+  tech: OpenAI-compatible HTTP
+  talksTo: []
+  kind: external
+flow:
+- component: app
+  text: You send a message; the **sync core** stores it in the outbox with an idempotency key.
+- component: sync
+  text: It uploads the message once, even after a dropped connection.
+- component: coord
+  text: The coordinator appends it to the **event log**, retrieves memory and asks the model what to do.
+- component: memory
+  text: Hybrid search returns the few facts that matter, not the whole history.
+- component: store
+  text: A long job becomes a **task** with a lease; check-ins become tasks when due.
+- component: workers
+  text: A worker runs the task step by step, each tool call checked by the **guard**, and posts the result to the chat.
+- component: guard
+  text: Allowed calls go to MCP connectors; risky ones wait for your approval on the phone.
+interface:
+  lang: rust
+  code: |-
+    pub trait TaskStore {
+        async fn create(&self, spec: TaskSpec, key: IdempotencyKey) -> Result<TaskId>;
+        async fn lease(&self, worker: WorkerId, ttl: Duration) -> Result<Option<Lease>>;
+        async fn checkpoint(&self, lease: &Lease, step: StepRecord) -> Result<()>;
+        async fn finish(&self, lease: Lease, outcome: Outcome) -> Result<()>;
+    }
+decisions:
+- choice: SQLite event log with leases
+  instead: In-memory queues
+  why: A crash must not lose a task, and replaying the log makes every run debuggable.
+- choice: One coordinator plus workers
+  instead: A free-for-all of peer agents
+  why: One owner of the conversation keeps context small and failures easy to trace.
+- choice: Shared Rust sync core through UniFFI
+  instead: Sync logic written twice in Kotlin and Swift
+  why: Offline and exactly-once logic is subtle; writing and testing it once is safer.
+- choice: Your own HNSW index
+  instead: A hosted vector database
+  why: You learn the recall and latency trade-off and keep personal memory on your machine.
+watchOut: The hard bugs live between a side effect and the record of it. Always write the intent with an idempotency
+  key before calling a tool, and test by killing the process, not by reading the code.
