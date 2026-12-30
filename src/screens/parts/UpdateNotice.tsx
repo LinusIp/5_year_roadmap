@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react';
 import { applyUpdate, onUpdateReady } from '../../pwa/register.ts';
 
 /**
- * The update prompt, on every screen: a new version has installed and waits; Reload brings it in. It sits above
- * the tab bar where the sync notices appear, and stays until tapped. One pill, not a filled button: a screen keeps
+ * The update prompt, on every screen: a new version has installed and waits; Reload brings it in. Mostly a new
+ * version comes in by itself at a quiet moment (register.ts, `enableAutoUpdate`); the pill is for when the app was
+ * busy then and the person wants it now. It sits above the tab bar where the sync notices appear, and stays until tapped. One pill, not a filled button: a screen keeps
  * its own.
  */
 export function UpdateNotice() {

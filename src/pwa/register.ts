@@ -2,8 +2,8 @@
  * Registers the service worker that the build generates (scripts/lib/vite-plugin-sw.ts).
  *
  * Only in production: the dev server has no sw.js, and a worker caching dev modules would make every edit
- * look like it had no effect. A new version installs in the background and waits; the page offers a reload
- * rather than swapping code under the user mid-session.
+ * look like it had no effect. A new version installs in the background and waits, then comes in by itself at a
+ * moment that cannot interrupt (see `enableAutoUpdate`), never mid-task; the page also offers a reload by hand.
  *
  * The page asks for updates itself (on open, and when it comes back into view) rather than leaving it all to
  * the browser's check on navigation, watches an install that was already under way when the page loaded (the
@@ -40,6 +40,103 @@ export function onUpdateReady(listener: Listener): () => void {
   listeners.add(listener);
   if (waiting) listener();
   return () => listeners.delete(listener);
+}
+
+/**
+ * Updating by itself. A waiting version is brought in without a tap at a moment it cannot interrupt: when the app
+ * has just opened or come back into view and has not been touched yet, or when it goes into the background. It
+ * waits while something would be lost: a field has focus, something was typed on this screen (until the screen
+ * changes), or a part of the app holds it (`holdUpdatesWhile`: the focus player or timer, an assistant reply on its
+ * way). It never brings in two versions within two minutes, so a version that keeps arriving cannot reload the page
+ * in a loop; the Reload pill stays as the way to do it by hand.
+ */
+const holds = new Set<() => boolean>();
+let auto = false;
+let shownAt = 0;
+let touched = false;
+let typed = false;
+const FRESH_MS = 10_000;
+const AUTO_GUARD_MS = 120_000;
+const GUARD_KEY = 'atlas-auto-update';
+
+/** Holds automatic updates while `busy()` is true. Returns a function that removes the hold. */
+export function holdUpdatesWhile(busy: () => boolean): () => void {
+  holds.add(busy);
+  return () => holds.delete(busy);
+}
+
+function editing(): boolean {
+  const el = typeof document !== 'undefined' ? (document.activeElement as HTMLElement | null) : null;
+  if (!el || !el.tagName) return false;
+  if (el.isContentEditable || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') return true;
+  if (el.tagName !== 'INPUT') return false;
+  return !['button', 'checkbox', 'radio', 'range', 'submit', 'reset', 'color', 'file'].includes((el as HTMLInputElement).type);
+}
+
+/** Whether bringing in a new version now could lose something. */
+export function updateWouldInterrupt(): boolean {
+  if (typed || editing()) return true;
+  for (const busy of holds) {
+    try {
+      if (busy()) return true;
+    } catch {
+      return true;
+    }
+  }
+  return false;
+}
+
+function guarded(): boolean {
+  try {
+    return Date.now() - Number(globalThis.sessionStorage?.getItem(GUARD_KEY) ?? 0) < AUTO_GUARD_MS;
+  } catch {
+    return false;
+  }
+}
+
+function autoApply(moment: 'fresh' | 'hidden'): void {
+  if (!auto || !waiting || updateWouldInterrupt() || guarded()) return;
+  if (moment === 'fresh' && (touched || Date.now() - shownAt > FRESH_MS)) return;
+  try {
+    globalThis.sessionStorage?.setItem(GUARD_KEY, String(Date.now()));
+  } catch {
+    // No session storage: the two-minute guard is lost, nothing else.
+  }
+  applyUpdate();
+}
+
+/** Turns on updating by itself (production only; the tests turn it on themselves). */
+export function enableAutoUpdate(): void {
+  if (auto || typeof document === 'undefined' || typeof document.addEventListener !== 'function') return;
+  auto = true;
+  shownAt = Date.now();
+  const touch = (): void => {
+    touched = true;
+  };
+  document.addEventListener('pointerdown', touch, { capture: true, passive: true });
+  document.addEventListener('keydown', touch, { capture: true });
+  document.addEventListener(
+    'input',
+    () => {
+      typed = true;
+    },
+    { capture: true },
+  );
+  if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+    window.addEventListener('hashchange', () => {
+      typed = false;
+    });
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      autoApply('hidden');
+    } else {
+      shownAt = Date.now();
+      touched = false;
+      autoApply('fresh');
+    }
+  });
+  onUpdateReady(() => autoApply(document.visibilityState === 'hidden' ? 'hidden' : 'fresh'));
 }
 
 export function applyUpdate(): void {
@@ -242,6 +339,7 @@ export async function resetOfflineCopy(): Promise<string | null> {
 export function registerServiceWorker(): void {
   if (!import.meta.env.PROD || !canRegister()) return;
   attachRetries();
+  enableAutoUpdate();
   // Relative to the page, so it works under /5_year_roadmap/ on GitHub Pages and anywhere else. After `load` so the
   // first paint is not competing with the worker's install; now if the page has already loaded.
   if (document.readyState === 'complete') void ensureRegistration();

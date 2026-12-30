@@ -11,6 +11,7 @@ import { useSyncExternalStore } from 'react';
 import { AtlasSounds, clearMediaSession, setMediaSession, soundName } from './sounds.ts';
 import type { SoundKind } from './sounds.ts';
 import { timerEndsAt } from './focus.ts';
+import { holdUpdatesWhile } from '../pwa/register.ts';
 import type { TimerOption } from './focus.ts';
 
 export interface PlayerSession {
@@ -55,6 +56,8 @@ export interface EmbedControls {
 const FADE_SECONDS = 5;
 
 let state: PlayerState = { session: null, status: 'idle', timer: null, block: null, sound: null, volume: 80, layerVolume: 40, docked: true };
+// A new version of the app waits while something plays or a timer runs: reloading would cut it off.
+holdUpdatesWhile(() => state.status !== 'idle' || state.timer !== null);
 const listeners = new Set<() => void>();
 let controls: EmbedControls | null = null;
 let sounds: AtlasSounds | null = null;
