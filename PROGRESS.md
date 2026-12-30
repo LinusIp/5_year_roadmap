@@ -1507,3 +1507,4 @@ Rust and CUDA LLM inference engine, distributed LLM training with SFT and GRPO, 
 model, an LLM security platform with a red-team harness, a personal assistant with a mobile client, and a Rust agentic
 coding system with a research paper. Each has a tech doc, a design, and a book (`books/y27-<code>.md`, 8,500 to 9,500
 words, 11 or 12 chapters with questions) that explains the intuition behind it. Every reference is a Library id.
+Screenshots were redrawn on CI for the five-set switcher and the larger Library.
