@@ -1497,3 +1497,14 @@ every link opened and matched on 2026-12-29 or 2026-12-30, duplicates checked ac
 UI libraries; BamboUI is the one three-star row, new and unproven, added because the user asked for it),
 `-cs-core.yaml` (55) and `-ai-security.yaml` (59). Resources: 8,425 to 8,849. Many publisher, blog and course hosts
 were blocked by this environment's network, so books and written guides on them are missing.
+
+## 2027 Capstones: a fifth project set, with a book for each project
+
+`data/portfolio/y2027/`: twelve new capstones, one per month of 2027, 1,640 h, harder each month and each written
+fresh rather than drawn from the Library: CPU SIMD kernels (C++), a crash-safe storage engine (Rust), a CUDA and Triton
+kernel library, a deep-learning compiler, a GPU path tracer, a Raft sharded KV store with deterministic simulation, a
+Rust and CUDA LLM inference engine, distributed LLM training with SFT and GRPO, Gaussian splatting with a latent flow
+model, an LLM security platform with a red-team harness, a personal assistant with a mobile client, and a Rust agentic
+coding system with a research paper. Each has a tech doc, a design, and a book (`books/y27-<code>.md`, 8,500 to 9,500
+words, 11 or 12 chapters with questions) that explains the intuition behind it. Every reference is a Library id.
+Screenshots were redrawn on CI for the five-set switcher and the larger Library.

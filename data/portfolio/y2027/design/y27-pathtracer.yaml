@@ -1,0 +1,105 @@
+overview: A renderer that simulates how light bounces around a scene and runs on the GPU through wgpu compute shaders.
+  Each pixel averages many random light paths, so the image starts noisy and sharpens as frames accumulate. A BVH makes
+  each ray cheap, importance sampling makes each path count, a denoiser cleans the early frames, and Mitsuba 3 provides
+  the reference that proves the result is correct.
+learn:
+- name: The theory and a full renderer
+  ref: pbr-book
+- name: A first path tracer, step by step
+  ref: rtiow
+- name: Building a BVH
+  ref: article-bikker-bvh-part1-basics
+- name: Multiple importance sampling
+  ref: paper-veach-guibas-1995-mis
+- name: GGX microfacet materials
+  ref: paper-microfacet
+- name: Compute shaders in Rust
+  ref: learn-wgpu
+stats:
+- value: '< 0.01'
+  label: relative MSE against Mitsuba 3
+- value: '3'
+  label: sampling strategies compared at equal samples
+- value: '130 h'
+  label: planned effort
+components:
+- id: host
+  name: Scene host
+  role: Loads scenes, builds the BVH, uploads buffers and drives frames.
+  tech: Rust · wgpu
+  talksTo:
+  - bvh
+  - trace
+  kind: core
+- id: bvh
+  name: BVH builder
+  role: Builds a binned SAH tree and flattens it for the GPU.
+  tech: Rust
+  talksTo: []
+  kind: core
+- id: trace
+  name: Path tracing kernel
+  role: Traverses the BVH, samples lights and BSDFs with MIS, accumulates radiance.
+  tech: WGSL compute
+  talksTo:
+  - accum
+  kind: core
+- id: accum
+  name: Accumulator and G-buffer
+  role: Keeps the running average, albedo and normals per pixel.
+  tech: WGSL · storage textures
+  talksTo:
+  - denoise
+  kind: core
+- id: denoise
+  name: Denoiser
+  role: Edge-aware a-trous filter guided by albedo and normals.
+  tech: WGSL compute
+  talksTo: []
+  kind: core
+- id: harness
+  name: Comparison harness
+  role: Renders references and computes error, plots and difference images.
+  tech: Python · NumPy · OpenEXR
+  talksTo:
+  - mitsuba
+  - host
+  kind: offline
+- id: mitsuba
+  name: Mitsuba 3
+  role: Independent reference renderer for the same scenes.
+  tech: Mitsuba 3
+  talksTo: []
+  kind: external
+flow:
+- component: host
+  text: The host loads a scene and asks for a **BVH**.
+- component: bvh
+  text: The builder splits triangles by **surface area heuristic** and flattens the tree.
+- component: trace
+  text: Each frame traces one path per pixel, combining light and BSDF samples with **MIS**.
+- component: accum
+  text: New radiance joins the **running average**; a camera move resets it.
+- component: denoise
+  text: The filter smooths noise while keeping **edges** from normals and albedo.
+- component: harness
+  text: Linear EXR output is compared with **Mitsuba 3** to give relative MSE.
+interface:
+  lang: rust
+  code: |-
+    trait Bsdf {
+        fn eval(&self, wo: Vec3, wi: Vec3) -> Vec3;            // f(wo, wi)
+        fn sample(&self, wo: Vec3, u: Vec2) -> Option<(Vec3, f32)>; // (wi, pdf)
+        fn pdf(&self, wo: Vec3, wi: Vec3) -> f32;
+    }
+decisions:
+- choice: wgpu compute with your own BVH
+  instead: Vulkan hardware ray tracing first
+  why: Writing traversal yourself teaches what RT cores accelerate, and wgpu runs on any laptop; hardware ray queries are a stretch backend.
+- choice: Mitsuba 3 as an independent reference
+  instead: Judging images by eye
+  why: Small pdf errors look plausible; only a numeric comparison catches them.
+- choice: Statistical tests for every sampler
+  instead: Testing only whole images
+  why: A chi-square and a furnace test locate a bug in one function instead of one image.
+watchOut: Compare linear images with identical cameras and light units, and never reuse random sequences across pixels or frames, or the error will look like bias you cannot explain.

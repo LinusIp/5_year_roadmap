@@ -1,0 +1,113 @@
+overview: A small library of fast GPU kernels for the operations that dominate LLM work, written in CUDA C++ and Triton.
+  Each operation has a reference version, several hand-written versions and an autotuner that picks the best one for each
+  shape and GPU. Every speed claim comes with a benchmark next to cuBLAS or PyTorch and an Nsight Compute report.
+learn:
+- name: GEMM from naive to near cuBLAS
+  ref: siboehm-cuda-matmul
+- name: The GPU programming model
+  ref: pmpp-book
+- name: IO-aware fused attention
+  ref: flashattention
+- name: Kernels in Python with Triton
+  ref: triton-tutorials
+- name: Quantisation formats
+  ref: visual-guide-quantization
+- name: Reading the profiler
+  ref: nsight-compute-docs
+stats:
+- value: '70%'
+  label: 'of cuBLAS FP16 GEMM at 4096, the floor'
+- value: '1.5x'
+  label: 4-bit decode GEMM over FP16 cuBLAS
+- value: '4'
+  label: 'kernel families: reduce, GEMM, attention, quantised GEMM'
+components:
+- id: ops
+  name: Op registry
+  role: Exposes each operation as a PyTorch custom op and routes to an implementation.
+  tech: Python · torch.library
+  talksTo:
+  - tuner
+  - cuda
+  - triton
+  kind: core
+- id: cuda
+  name: CUDA kernels
+  role: Reductions, softmax, tiled and tensor-core GEMM, fused attention, dequantising GEMM.
+  tech: CUDA C++ · mma.sync
+  talksTo: []
+  kind: core
+- id: triton
+  name: Triton kernels
+  role: GEMM, fused attention and quantised GEMM written at block level.
+  tech: Triton
+  talksTo: []
+  kind: core
+- id: tuner
+  name: Autotuner
+  role: Benchmarks candidate tile and warp configurations per shape and GPU and caches the winner.
+  tech: Python · JSON cache
+  talksTo:
+  - cuda
+  - triton
+  kind: core
+- id: tests
+  name: Correctness suite
+  role: Compares every implementation with a PyTorch reference over a grid of shapes.
+  tech: pytest · PyTorch
+  talksTo:
+  - ops
+  kind: offline
+- id: bench
+  name: Benchmark harness
+  role: Times kernels, computes TFLOP/s and GB/s, and plots them on a measured roofline.
+  tech: Python · CUDA events
+  talksTo:
+  - ops
+  - cublas
+  kind: offline
+- id: nsight
+  name: Nsight Compute
+  role: Explains each kernel's gap to its roofline ceiling.
+  tech: ncu · nsys
+  talksTo:
+  - cuda
+  - triton
+  kind: external
+- id: cublas
+  name: cuBLAS and PyTorch
+  role: Baselines on the same GPU, dtype and layout.
+  tech: cuBLAS · PyTorch
+  talksTo: []
+  kind: external
+flow:
+- component: ops
+  text: A caller asks for **gemm**, **attention** or **qgemm** with given shapes and dtypes.
+- component: tuner
+  text: The autotuner looks up the **shape and GPU key**; on a miss it times each candidate and caches the fastest.
+- component: cuda
+  text: The chosen CUDA kernel stages tiles through **shared memory** into **registers** and tensor cores.
+- component: triton
+  text: Or the Triton kernel does the same at block level, compiled for this GPU.
+- component: ops
+  text: The result returns as a PyTorch tensor, checked by the suite against the **reference**.
+interface:
+  lang: python
+  code: |-
+    import gpukern as gk
+    c = gk.gemm(a, b)                                # fp16, autotuned
+    o = gk.attention(q, k, v, causal=True)           # fused, O(N) memory
+    qw = gk.quantize_w4(w, group_size=128)           # packed int4 + scales
+    y = gk.qgemm(x, qw)                              # dequantise in registers
+decisions:
+- choice: Write each kernel in both CUDA and Triton
+  instead: Pick one language
+  why: CUDA shows exactly what the hardware does; Triton shows how much a compiler can do for you, which sets up April.
+- choice: Measure the roofline on your own GPU
+  instead: Use datasheet peaks
+  why: Datasheet numbers assume boost clocks and ideal conditions; a measured ceiling makes percentages honest.
+- choice: Weight-only 4-bit with FP16 activations
+  instead: Full INT4 activations and weights
+  why: Decode is memory-bound, so shrinking weights gives most of the speed with little accuracy loss.
+watchOut: GPU timing lies easily. Always warm up, synchronise, lock or record clocks, and compare against cuBLAS with the
+  same dtype, layout and shape.

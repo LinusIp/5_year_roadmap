@@ -1,0 +1,116 @@
+overview: A small C++ library of fast CPU math kernels for reductions, softmax, matrix multiplication and convolution.
+  Each kernel uses the CPU's vector registers and several threads, and is checked against a simple reference version.
+  A benchmark harness compares every kernel with OpenBLAS and oneDNN on the same machine, and a roofline chart shows
+  how close each one gets to what the hardware allows.
+learn:
+- name: C++ from scripting
+  ref: learncpp
+- name: How modern CPUs run code
+  ref: book-algorithmica-hpc
+- name: Caches and memory
+  ref: paper-drepper-memory
+- name: GEMM step by step
+  ref: repo-how-to-optimize-gemm
+- name: The roofline model
+  ref: roofline
+- name: Vector intrinsics
+  ref: docs-intel-intrinsics-guide
+stats:
+- value: '70%'
+  label: of OpenBLAS single-threaded SGEMM at 2048
+- value: '4'
+  label: 'kernel families: reductions, softmax, GEMM, convolution'
+- value: '2'
+  label: 'baselines: OpenBLAS and oneDNN'
+components:
+- id: buf
+  name: Aligned buffers
+  role: Own aligned memory and hand out spans.
+  tech: C++20 · RAII
+  talksTo: []
+  kind: core
+- id: pool
+  name: Thread pool
+  role: Splits work into chunks across pinned threads.
+  tech: std::thread
+  talksTo: []
+  kind: core
+- id: kern
+  name: Kernels
+  role: Reductions, softmax and convolution, vectorised and threaded.
+  tech: AVX2 · FMA · NEON
+  talksTo:
+  - buf
+  - pool
+  - gemm
+  kind: core
+- id: gemm
+  name: GEMM engine
+  role: Blocks, packs and runs a 6x16 register microkernel.
+  tech: AVX2 · FMA
+  talksTo:
+  - buf
+  - pool
+  kind: core
+- id: bench
+  name: Benchmark harness
+  role: Times kernels and baselines on the same inputs and writes CSV.
+  tech: Google Benchmark · perf
+  talksTo:
+  - kern
+  - gemm
+  - base
+  kind: core
+- id: tests
+  name: Correctness tests
+  role: Compares every kernel with a double-precision reference.
+  tech: GoogleTest · sanitizers
+  talksTo:
+  - kern
+  - gemm
+  kind: offline
+- id: roof
+  name: Roofline report
+  role: Turns measured peaks and results into plots and tables.
+  tech: Python · matplotlib
+  talksTo:
+  - bench
+  kind: offline
+- id: base
+  name: Baselines
+  role: Reference speed on the same machine.
+  tech: OpenBLAS · oneDNN
+  talksTo: []
+  kind: external
+flow:
+- component: buf
+  text: Inputs are allocated in **aligned buffers** and filled with random values.
+- component: bench
+  text: The harness measures **peak FLOP/s and bandwidth**, then calls each kernel and baseline.
+- component: pool
+  text: The thread pool hands each thread a **contiguous chunk** of the work.
+- component: gemm
+  text: GEMM **packs** blocks of A and B and runs the register microkernel over them.
+- component: kern
+  text: Softmax, reductions and convolution stream data through **vector registers**.
+- component: bench
+  text: Medians and spreads are written to CSV and placed on the **roofline**.
+interface:
+  lang: cpp
+  code: |-
+    // C = alpha * A * B + beta * C, row-major, single precision
+    void sgemm(int M, int N, int K, float alpha,
+               const float* A, int lda, const float* B, int ldb,
+               float beta, float* C, int ldc, ThreadPool& pool);
+    void softmax_rows(std::span<float> x, int rows, int cols, ThreadPool& pool);
+decisions:
+- choice: Intrinsics behind a reference version of every kernel
+  instead: Rely on compiler auto-vectorisation
+  why: You see and control every instruction, and the reference keeps you honest about correctness.
+- choice: BLIS-style packing and a register microkernel
+  instead: Only loop tiling
+  why: Packing makes memory access contiguous and is what lets GEMM approach peak.
+- choice: Baselines run on the same machine, single-threaded and threaded
+  instead: Compare with published numbers
+  why: Only a same-machine run at the same thread count is a fair comparison.
+watchOut: Lock the measurement setup before optimising, with pinned threads, a known frequency policy and baselines at the same thread count, or you will chase noise. Test sizes that are not multiples of your block sizes, because that is where kernels break.

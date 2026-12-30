@@ -1,0 +1,114 @@
+overview: An engine that runs open language models such as Llama and Qwen on one GPU and answers many chat requests at
+  once. A scheduler changes the running batch at every step, the key-value cache is kept in small pages, and weights can
+  be stored in 4 or 8 bits. A small draft model guesses tokens that the large model checks in one pass, and the whole
+  thing speaks the OpenAI API and is measured against vLLM and llama.cpp.
+learn:
+- name: Bytes and FLOPs per token
+  ref: kipply-inference-arithmetic
+- name: Paged KV cache
+  ref: pagedattention
+- name: Continuous batching
+  ref: article-anyscale-continuous-batching
+- name: Weight quantisation
+  ref: awq
+- name: Speculative sampling
+  ref: speculative-decoding-leviathan
+- name: Tail latency
+  ref: paper-tail-at-scale
+stats:
+- value: '2'
+  label: 'baselines: vLLM and llama.cpp, same GPU'
+- value: 'p99'
+  label: time to first token and inter-token latency
+- value: '3'
+  label: 'precisions: FP16, FP8, int4'
+components:
+- id: api
+  name: OpenAI API
+  role: Streams chat completions over server-sent events.
+  tech: Rust · axum · tokio
+  talksTo:
+  - sched
+  kind: core
+- id: sched
+  name: Scheduler
+  role: Picks sequences each step; preempts when memory runs out.
+  tech: Rust
+  talksTo:
+  - blocks
+  - runner
+  kind: core
+- id: blocks
+  name: Block manager
+  role: Allocates fixed-size KV pages and keeps block tables.
+  tech: Rust
+  talksTo: []
+  kind: core
+- id: runner
+  name: Model runner
+  role: Runs one batched forward pass over paged KV.
+  tech: Rust · CUDA · cudarc
+  talksTo:
+  - blocks
+  - sampler
+  kind: core
+- id: sampler
+  name: Sampler and verifier
+  role: Samples tokens and accepts or rejects draft tokens.
+  tech: Rust · CUDA
+  talksTo:
+  - api
+  kind: core
+- id: loader
+  name: Weight loader
+  role: Reads safetensors and quantised checkpoints into GPU memory.
+  tech: Rust · safetensors
+  talksTo:
+  - runner
+  kind: offline
+- id: bench
+  name: Load generator
+  role: Sends Poisson arrivals and records latency percentiles.
+  tech: Rust or Python
+  talksTo:
+  - api
+  kind: offline
+- id: baselines
+  name: vLLM and llama.cpp
+  role: Baselines on the same GPU, model and precision.
+  tech: vLLM · llama.cpp
+  talksTo: []
+  kind: external
+flow:
+- component: api
+  text: A request arrives at **/v1/chat/completions** and is tokenized.
+- component: sched
+  text: It joins the waiting queue and enters the **running batch** at the next step.
+- component: blocks
+  text: The block manager hands out **KV pages** and records them in the sequence's block table.
+- component: runner
+  text: One batched step runs **prefill** for new prompts and **decode** for the rest.
+- component: sampler
+  text: Tokens are sampled, or draft tokens are **verified** with the rejection rule.
+- component: api
+  text: New tokens stream back; finished sequences free their pages.
+interface:
+  lang: rust
+  code: |-
+    pub trait Engine {
+        fn add_request(&mut self, req: Request) -> RequestId;
+        fn step(&mut self) -> Vec<StepOutput>; // one batched forward pass
+        fn abort(&mut self, id: RequestId);
+    }
+decisions:
+- choice: Match reference logits before any optimisation
+  instead: Judge correctness by reading generated text
+  why: Fluent text hides off-by-one bugs; a logit diff finds them at once.
+- choice: Fixed-size KV pages with block tables
+  instead: One contiguous buffer per sequence sized for the maximum length
+  why: Paging wastes at most one partial page per sequence, so far more sequences fit.
+- choice: Rejection-based speculative sampling
+  instead: Accept draft tokens that match the target's greedy choice
+  why: The rejection rule provably keeps the target model's distribution for any temperature.
+watchOut: Decode is memory-bound, so a faster matmul alone rarely helps; measure bytes moved per token. Always test with
+  bursty arrivals and report p99, because schedulers fail in the tail.
