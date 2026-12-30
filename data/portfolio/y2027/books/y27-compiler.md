@@ -526,7 +526,11 @@ How do you write passes you can trust?
 Keep passes small and single-purpose, and run them through one driver:
 
 ```python
-PIPELINE = [ConstantFold(), DeadCodeElim(), CSE(), Fuse(), SelectLayout(), PlanMemory()]
+PIPELINE = [ConstantFold(), DeadCodeElim(), CSE(),      # cleanup
+            SelectLayout(),                             # inserts transposes (Chapter 8)
+            ConstantFold(), DeadCodeElim(),             # fold transposes of weights away
+            Fuse(),                                     # absorbs the remaining transposes
+            PlanMemory()]                               # on the kernel-level graph (Chapter 9)
 
 def run_pipeline(g, check_inputs=None):
     for p in PIPELINE:
@@ -538,6 +542,12 @@ def run_pipeline(g, check_inputs=None):
         dump(g, f"after_{p.name}.txt")         # readable IR for debugging
     return g
 ```
+
+The order is not arbitrary, and Chapters 8 and 9 explain each choice. Layout selection runs before fusion so that fusion
+can absorb the transposes it inserts. Constant folding runs a second time after layout selection, because layout
+selection is what creates `transpose(weight)` nodes, and only folding turns them into pre-transposed constants. Memory
+planning runs last, on fused kernels. Note one limit of this loop: the interpreter computes every value in its own
+NumPy array, so it cannot see the arena offsets that `PlanMemory` chooses. Chapter 9 adds a separate check for those.
 
 Three habits are built into this loop: verify after every pass, compare with the interpreter after every pass in tests,
 and dump the IR so you can read what each pass did. When something goes wrong, you diff two text files.
@@ -575,10 +585,11 @@ model, weights are constants for inference, so whole chains fold:
           %y  = matmul %x, %wt
 ```
 
-Now the transpose happens once at compile time instead of on every call. Two cautions. Folding can grow the model: if a
-node broadcasts a small constant to a huge shape, storing the result costs memory, so do not fold when the output is
-much larger than the inputs. And folding must compute in the same dtype the runtime would; folding fp16 arithmetic in
-fp64 gives different rounding.
+Now the transpose happens once at compile time instead of on every call. Folding is cheap, so run it more than once: any
+pass that adds nodes over constants (Chapter 8's layout pass is the main one) gives it new work. Two cautions. Folding
+can grow the model: if a node broadcasts a small constant to a huge shape, storing the result costs memory, so do not
+fold when the output is much larger than the inputs. And folding must compute in the same dtype the runtime would;
+folding fp16 arithmetic in fp64 gives different rounding.
 
 ### Common-subexpression elimination
 
@@ -644,7 +655,10 @@ This gives three fusion patterns that cover most of the benefit:
 3. **Epilogues on heavy ops.** A matmul or convolution computes an output tile in registers before writing it. Bias
    add, activation, residual add and casts can be applied to that tile before the write. This is called **epilogue
    fusion**, and libraries such as CUTLASS are built around it. You need your March GEMM to accept an epilogue, either
-   as a template parameter in CUDA or as generated code in Triton.
+   as a template parameter in CUDA or as generated code in Triton. Apply it only once the output tile is complete,
+   after the **last** K block. If a kernel accumulates C over several K blocks (a CPU GEMM that adds each K panel's
+   contribution into C in memory, as BLIS-style kernels do, or a split-K GPU kernel), then `relu` applied after an
+   early block clips a partial sum and the result is wrong, and a bias added per block is added several times.
 
 ### Legality: the cycle rule
 
@@ -782,9 +796,11 @@ IR dump.
 
 Layout and fusion interact. A transpose that becomes a separate kernel costs a full read and write; a transpose fused
 into an elementwise kernel just changes how that kernel indexes its input, and can be almost free. Run layout selection
-before fusion, so fusion can absorb the inserted transposes into neighbouring kernels, and test whether the other order
-gives a better result on your models. Pass ordering decisions like this are a classic compiler trade-off: there is no
-order that is best for every program.
+before fusion, so fusion can absorb the inserted transposes into neighbouring kernels. Then run constant folding and
+dead-code elimination again before fusion: transposes of weights become constants (step 4 above), and only transposes of
+activations are left for fusion to absorb. This is the order in Chapter 6's pipeline. Test whether the other order gives
+a better result on your models, and record what you find. Pass ordering decisions like this are a classic compiler
+trade-off: there is no order that is best for every program.
 
 ### Check your understanding
 
@@ -832,7 +848,25 @@ while t3 is written). That is the peak here. A good planner gets close to it.
 Be precise about when a value's range ends. A node's inputs and outputs are live at the same time while the node runs
 (unless the operation is safe to run **in place**), so a value's range includes the node that last reads it. Off-by-one
 errors here are the classic memory-planning bug: the planner reuses a buffer one node too early, and the result is
-silently wrong for some inputs. The interpreter check catches it; the verifier cannot.
+silently wrong for some inputs.
+
+The reference interpreter cannot catch this. It gives every value its own NumPy array and never looks at offsets, so a
+wrong plan and a right plan interpret identically. The end-to-end test of generated code might catch it, but only if
+the overwritten bytes happen to change the output for the inputs you tried. Check the plan directly instead, with a
+**plan verifier** that runs after `PlanMemory` and knows nothing about how the plan was made:
+
+```python
+def verify_plan(values):                  # each value: offset, size, start, end (inclusive)
+    for a, b in itertools.combinations(values, 2):
+        live_together = a.start <= b.end and b.start <= a.end
+        same_bytes = a.offset < b.offset + b.size and b.offset < a.offset + a.size
+        if live_together and same_bytes and not allowed_in_place(a, b):
+            raise PlanError(f"{a.name} and {b.name} share bytes while both are live")
+```
+
+Live ranges here include the node that last reads a value, and `allowed_in_place` permits only the in-place case
+described below. The check is quadratic, which is fine for graphs of a few thousand values. Run it in every test, and
+run it on Hypothesis's random graphs too: a buggy planner fails it deterministically, without needing an unlucky input.
 
 ### Packing buffers into an arena
 
@@ -884,7 +918,8 @@ overhead.
 ### Check your understanding
 
 1. Recompute the naive total and the peak if t3 were also read by node 5.
-2. Why must a value's live range include the node that last reads it?
+2. Why must a value's live range include the node that last reads it? Why can the reference interpreter not detect a
+   plan that breaks this rule, and what does the plan verifier check instead?
 3. Why does greedy-by-size place large values first?
 4. Which values may never be updated in place, and why?
 
@@ -936,10 +971,13 @@ extern "C" void k3_bias_gelu(const float* __restrict t0, const float* __restrict
 }
 ```
 
-Shapes are compile-time constants here, which lets the C++ compiler unroll and vectorise. For the GPU target, emit a
+The column count (512) is a compile-time constant here, which lets the C++ compiler unroll and vectorise the inner loop
+without a remainder. The row count stays a run-time argument: the outer loop is split across threads anyway, so a
+constant buys little there, and the same kernel then serves every batch size. `extern "C"` turns off C++ name mangling,
+so the symbol in the library is plainly `k3_bias_gelu` and Python can find it by that name. For the GPU target, emit a
 Triton kernel (one program per block of elements, with `tl.load`, arithmetic and `tl.store` and masks for the last
-block) or CUDA C++ with one thread per element. Triton is easier to generate because it handles vectorisation and
-memory coalescing within a block for you; this is also why Inductor emits Triton.
+block) or CUDA C++ with one thread per element. Triton is easier to generate because it handles vectorisation and memory
+coalescing within a block for you; this is also why Inductor emits Triton.
 
 ### Generating the host program
 
@@ -947,15 +985,25 @@ The rest of codegen is a straight walk over the kernel graph in order. For each 
 pointers as `arena + offset`, then emit a call.
 
 ```cpp
-void run(const float* x, float* y, char* arena, const Weights& w) {
-  float* t0 = (float*)(arena + 0);
-  gemm_bias_relu(x, w.fc1_t, w.fc1_b, t0, 8, 256, 784);   // January kernel with epilogue
-  gemm_bias(t0, w.fc2_t, w.fc2_b, y, 8, 10, 256);
+extern "C" void run(const float* x, float* y, char* arena, const float* const* w) {
+  float* t0 = (float*)(arena + 0);                    // offset 0 from the memory planner
+  gemm_bias_relu(x, w[0], w[1], t0, 8, 256, 784);     // January kernel, epilogue after the last K block
+  gemm_bias(t0, w[2], w[3], y, 8, 10, 256);           // w[]: fc1_t, fc1_b, fc2_t, fc2_b, in a fixed order
 }
 ```
 
-Then compile it (call `c++ -O3 -march=native -fopenmp -shared` or `nvcc`), load the shared library with `ctypes`, and
-wrap it in a Python callable. Cache compiled libraries by a hash of the generated source, so that recompiling an
+Every function Python calls must be `extern "C"` and take only plain C types: pointers, integers and floats. `ctypes`
+looks symbols up by their C name and knows nothing about C++ references, classes or overloading, so a
+`const Weights&` parameter or a mangled name cannot be called from it. Pass the weights as an array of pointers in an
+order the compiler records next to the library. The January and March kernels you call must also be declared
+`extern "C"` in their headers, or linked as C++ with matching declarations.
+
+Then compile it (call `c++ -O3 -march=native -fopenmp -shared -fPIC`, or `nvcc -shared -Xcompiler -fPIC` for CUDA),
+load the shared library with `ctypes`, and wrap it in a Python callable. `-fPIC` makes position-independent code, which
+a shared library needs because it is loaded at an address chosen at run time; without it the link can fail with a
+"recompile with -fPIC" error, depending on your toolchain's defaults. In Python, set each function's `argtypes`
+(for example `ctypes.POINTER(ctypes.c_float)` and `ctypes.c_int64`) and `restype = None`, so arguments are converted
+correctly instead of guessed. Cache compiled libraries by a hash of the generated source, so that recompiling an
 unchanged graph is instant.
 
 ### Lowering, the general lesson
@@ -968,9 +1016,12 @@ Inductor's output for the same model (set `TORCH_LOGS="output_code"`) and compar
 ### Check your understanding
 
 1. Give one schedule change for GEMM and explain why it cannot change the result (in exact arithmetic).
-2. Why are shapes emitted as constants, and what is lost by doing so?
+2. Why is the column count emitted as a constant while the row count is a run-time argument, and what would be lost by
+   making every shape a constant?
 3. Why does generating Triton take less effort than generating CUDA C++ for a fused elementwise kernel?
 4. What does the generated host program need from the memory planner, and from the layout pass?
+5. Why must `run` be declared `extern "C"`, and why does it take an array of weight pointers instead of a C++ struct
+   reference?
 
 ---
 
@@ -1015,7 +1066,8 @@ It also exposes surprises, such as layout selection helping on CPU but not GPU.
 ### Expected failure modes
 
 - **Silent wrong answers.** Buffer reuse one node too early, a broadcast indexed with the wrong stride, a fused
-  reduction that reads partial results. Defence: interpreter comparison on every test and random graphs.
+  reduction that reads partial results, an epilogue applied to a partial sum. Defence: interpreter comparison on every
+  test and random graphs, plus the plan verifier from Chapter 9, since the interpreter never sees arena offsets.
 - **Numerical drift.** Fused and reordered arithmetic rounds differently. Defence: relative tolerances chosen per dtype,
   and inputs that are well scaled.
 - **Overfitting to one model.** Passes that only work on the transformer block. Defence: three models and random graphs.
@@ -1040,9 +1092,14 @@ compile time versus run time. None has a right answer in general. Say which you 
 |---|---|---|---|
 | m1. Front end and SSA graph IR | 24 | Ch 1, 3, 4 | The three models written in your PyTorch-like API |
 | m2. Shape inference and cleanup passes | 20 | Ch 5, 6 | Verifier and interpreter from m1, Hypothesis installed |
-| m3. Fusion and layout selection | 28 | Ch 2, 7, 8 | Measured bandwidth, peak FLOP/s and launch cost on both machines |
+| m3. Layout selection and fusion | 28 | Ch 2, 7, 8 | Measured bandwidth, peak FLOP/s and launch cost on both machines |
 | m4. Memory planning and codegen | 30 | Ch 9, 10 | January and March kernels built as libraries with a C interface |
 | m5. Benchmarks against Inductor and TVM | 18 | Ch 11 | torch.compile and a pinned TVM version working on the same models |
+
+**Pacing.** April gives you about 4.3 weeks, so 120 hours is about 28 hours a week. At that pace m1 (24 h) takes most
+of week 1; m2 (20 h) runs from the end of week 1 to the middle of week 2; m3 (28 h) runs to the middle of week 3; m4
+(30 h) runs into the second half of week 4; and m5 (18 h) takes the rest of the month. If m3 or m4 overruns, keep the
+verifier, the interpreter check and the plan verifier, and cut a stretch goal instead.
 
 Chapter 2 is worth rereading before m5: the roofline is how you explain the benchmark numbers, not just how you predict
 them.

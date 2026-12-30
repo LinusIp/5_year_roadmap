@@ -52,7 +52,7 @@ components:
 - id: viewer
   name: Real-time viewer
   role: Shows splats and generated views interactively.
-  tech: May's Vulkan or wgpu viewer · CUDA interop
+  tech: May's Rust wgpu viewer · WGSL · pinned host copy from CUDA
   talksTo:
   - raster
   - flow
@@ -60,7 +60,7 @@ components:
 - id: pt
   name: May's path tracer
   role: Renders the multi-view training set for the generator.
-  tech: Vulkan or wgpu
+  tech: Rust · wgpu
   talksTo: []
   kind: offline
 - id: base
@@ -79,7 +79,7 @@ flow:
 - component: flow
   text: From one view and a pose, the model integrates a **learned velocity field** from noise to a target latent.
 - component: viewer
-  text: The viewer renders trained splats and generated views **every frame** as the camera moves.
+  text: Each frame, the viewer copies the CUDA image into a **wgpu texture** as the camera moves, and shows generated views on request.
 interface:
   lang: cpp
   code: |-
@@ -98,5 +98,8 @@ decisions:
 - choice: Train the generator on path-traced renders
   instead: Download a multi-view dataset
   why: Exact poses, clean held-out objects, and it ties the project to May's renderer.
+- choice: Copy each CUDA frame through pinned host memory into a wgpu texture
+  instead: Zero-copy memory sharing between CUDA and the graphics API
+  why: wgpu has no stable, portable way to import CUDA memory, and an 8 MB frame copy fits easily in a 33 ms budget; measure it before optimising.
 watchOut: Densification can hide a wrong gradient by growing Gaussians that paper over it, so run gradient checks on
   tiny scenes before any long training run. Compare with baselines only at identical resolution, iterations and test split.

@@ -2,7 +2,7 @@
 
 **A guide to the November 2027 capstone (project 11 of 12, about 160 hours)**
 
-This book is for you if you have finished, or nearly finished, the earlier months of the 2027 path: you can write async Rust, you built a crash-safe storage engine in February, an inference server with an OpenAI-compatible API in July, and a guard for tools in October. You do not need to have built an agent before, used a mobile toolkit before, or know anything about vector search. Each of those is explained here from the ground up.
+This book is for you if you have finished, or nearly finished, the earlier months of the 2027 path: you can write async Rust with tokio (June), you built a crash-safe storage engine in February, an inference server with an OpenAI-compatible API, tool calling and prefix caching in July, and a guard for tools in October. You do not need to have built an agent before, used a mobile toolkit before, or know anything about vector search. Each of those is explained here from the ground up.
 
 The project is an original design. It takes inspiration from the current wave of personal assistant apps, where one chat can hand long jobs to helpers that keep working in the background, but it copies no product. The name "duet" is just the project code: a coordinator and its workers, a phone and a server, a local model and a hosted one.
 
@@ -35,6 +35,8 @@ Here is the whole idea in a diagram:
 ```
 
 The model sees the conversation plus a list of tools it may use, each described by a name, a sentence of text and a JSON schema for its arguments. In the OpenAI-compatible chat format that your July engine speaks, the request has a `tools` array, and the reply may contain `tool_calls` instead of, or as well as, plain text. Your program runs each call, appends a message with role `tool` and the matching `tool_call_id`, and calls the model again. The loop stops when the model replies without asking for a tool, or when you stop it.
+
+duet relies on July for this. Your engine renders `tools` through the model's chat template and decodes tool-call arguments under a JSON-schema grammar, so even a small local model returns calls that parse; and its prefix caching, below, keeps the repeated prompt cheap. If either is missing or broken, fix it in the engine rather than working around it here. The hosted fallback provides tool calling itself, and most hosted APIs offer some form of prompt caching; check their documentation for how it is billed.
 
 The ReAct paper gave this pattern its common name: the model alternates between reasoning about what to do and acting, then reads the observation and reasons again. Almost every tool-using agent today is a variation of it.
 
@@ -156,14 +158,23 @@ Then watch two numbers in your evaluation. If the delegation rate is very high, 
 
 ### Fan-out arithmetic
 
-Suppose checking one venue takes a worker 40 seconds and costs about 0.03 (in a made-up currency). Checking three in sequence takes 120 seconds. Three parallel workers take about 40 seconds plus a merge step, but cost the same 0.09 plus the merge. Parallelism buys latency, not savings. And each worker repeats the shared prefix of instructions, so if that prefix is large, parallel workers cost a little more in total than one sequential worker, unless the engine caches the prefix.
+Suppose checking one venue takes a worker four model steps and about 40 seconds. One worker checking three venues in sequence takes about 120 seconds; three parallel workers take about 40 seconds plus a merge step. Parallelism clearly buys latency. What does it do to tokens?
+
+Use chapter 1's cost model: a 3,000-token prefix of instructions and tools, and 500 new tokens per step.
+
+```
+one worker, 12 steps:    12 × 3,000 + 500 × (0 + 1 + ... + 11) = 36,000 + 33,000 = 69,000
+three workers, 4 each:   3 × (4 × 3,000 + 500 × (0 + 1 + 2 + 3)) = 3 × 15,000   = 45,000
+```
+
+Here the parallel design is faster and also cheaper (plus one merge call), because each worker's context stays short: splitting a long run cuts the term that grows with the square of its length. The balance tips the other way when the shared prefix is large and the subtasks are short, because every worker pays the prefix on every step, or when the merge has to read everything the workers saw. Prefix caching in July's engine makes the repeated prefix cheap to prefill, which favours fan-out further. Do this sum with your own numbers before choosing.
 
 ### Check your understanding
 
 1. Name two things that get worse when the coordinator does a 40-step job itself instead of delegating.
 2. What is the main risk of delegation, and what structure reduces it?
 3. Why does duet forbid workers from messaging each other directly?
-4. Three parallel workers each need 20 seconds and a 5-second merge follows. A single worker doing all three in sequence needs 60 seconds. What is the latency of each design, and which costs more in tokens?
+4. Three parallel workers each need 20 seconds and a 5-second merge follows. A single worker doing all three in sequence needs 60 seconds. What is the latency of each design, and what decides which one costs more in tokens?
 
 ## Chapter 3. State: what does the assistant actually know at any moment?
 
@@ -219,22 +230,32 @@ Write down the states a task can be in and the only legal moves between them. Th
    [Succeeded] or [Failed]      (terminal: no move out)
 ```
 
-Encode it as a Rust enum and a single function that applies an event to a state. If an event arrives that is not a legal move, such as `ToolCompleted` for a task that is already `Succeeded`, return an error and log it loudly. Most "impossible" bugs in background systems are illegal transitions that nobody checked.
+Encode it as a Rust enum and a single function that applies an event to a state. Progress events (a model reply, a tool request or result, a heartbeat) are legal only while the task is `Running`, and they leave it there. Anything that is not a legal move, such as `ToolCompleted` for a task that is already `Succeeded`, or for a task that went back to `Queued` because its worker's lease expired, returns an error and is logged loudly. Most "impossible" bugs in background systems are illegal transitions that nobody checked.
 
 ```rust
 fn apply(state: TaskState, ev: &TaskEvent) -> Result<TaskState, Illegal> {
     use TaskState::*;
     match (state, ev) {
-        (Queued, TaskEvent::Leased { .. })            => Ok(Running),
-        (Running, TaskEvent::NeedsApproval { .. })    => Ok(Waiting),
-        (Running, TaskEvent::LeaseExpired)            => Ok(Queued),
-        (Running, TaskEvent::Succeeded { .. })        => Ok(Succeeded),
-        (Waiting, TaskEvent::Approved)                => Ok(Queued),
-        (s, TaskEvent::Cancel) if !s.is_terminal()    => Ok(Cancelled),
+        (Queued, TaskEvent::Leased { .. })             => Ok(Running),
+        (Running, TaskEvent::ModelReplied { .. })
+        | (Running, TaskEvent::ToolRequested { .. })
+        | (Running, TaskEvent::ToolCompleted { .. })
+        | (Running, TaskEvent::Heartbeat { .. })       => Ok(Running),
+        (Running, TaskEvent::NeedsApproval { .. })     => Ok(Waiting),
+        (Running, TaskEvent::LeaseExpired)             => Ok(Queued),
+        (Running, TaskEvent::Succeeded { .. })         => Ok(Succeeded),
+        (Running, TaskEvent::Failed { .. })            => Ok(Failed),
+        (Waiting, TaskEvent::Approved)                 => Ok(Queued),
+        (Waiting, TaskEvent::Denied)                   => Ok(Failed),
+        (s, TaskEvent::Cancel) if !s.is_terminal()     => Ok(Cancelled),
         (s, e) => Err(Illegal(s, e.kind())),
     }
 }
 ```
+
+Check the function against the diagram: every arrow should be one arm, and every arm one arrow. A table-driven test that tries every (state, event) pair and compares the result with a hand-written table of legal moves catches the arms you forgot.
+
+Note that `Waiting` is not terminal. A task can sit there until you answer, which matters when you test crash recovery in chapter 4.
 
 ### Choosing SQLite
 
@@ -295,7 +316,7 @@ On recovery, the worker replays the log. For every `ToolRequested` without a mat
 
 - If the service accepts idempotency keys, call again with the same key. The service returns the original result instead of acting twice. Many payment APIs work this way; Brandur Leach's article on idempotency keys in Postgres shows how to build the server side.
 - If the service can be asked, check first: "is there already a sent email with this key in a header?"
-- If neither is possible, do not guess. Move the task to `Waiting` and ask the user: "I may have sent this email before a crash. Send again?"
+- If neither is possible, do not guess. Move the task to `Waiting` and ask the user: "I may have sent this email before a crash. Send again?" This is the only way a crash should leave a task in a non-terminal state.
 
 The third rule is the senior engineer's rule: when you cannot know, make the uncertainty visible instead of hiding it.
 
@@ -318,16 +339,20 @@ You cannot reason your way to confidence here. You must test. The crash test in 
 ```
 for i in 1..=100:
     start core with a fresh copy of a seeded database
-    submit a fixed set of tasks that use a fake side-effecting tool
+    submit a fixed set of tasks that use two fake side-effecting tools:
+      one that accepts idempotency keys, one that does not
     after a random delay, send SIGKILL
-    restart core; wait until all tasks are terminal or 2 minutes pass
+    restart core; wait until all tasks settle or 2 minutes pass
     check:
-      - every task is Succeeded, Failed, Cancelled or Waiting-for-user
-      - the fake tool's own ledger shows each idempotency key applied once
+      - every task is Succeeded, Failed or Cancelled, except a task whose
+        call to the key-less tool was in flight: it may be Waiting with a
+        "may have run" question, and nothing else may be Waiting
+      - the keyed tool's ledger shows each idempotency key applied once
+      - the key-less tool's ledger shows no call repeated without approval
       - every chat message the client got an ack for is in the log
 ```
 
-The fake tool keeps its own ledger in a separate file, just like a real external service would. That ledger is the independent witness that catches double execution. Record the seed of each run so a failure can be reproduced exactly.
+Each fake tool keeps its own ledger in a separate file, just like a real external service would. Those ledgers are the independent witnesses that catch double execution. The test treats `Waiting` separately because it is not terminal: it is the correct outcome only when the system truly cannot know whether a side effect happened, and the project's "done when" says exactly that. Record the seed of each run so a failure can be reproduced exactly.
 
 ### Check your understanding
 
@@ -453,6 +478,15 @@ When a fact changes ("I moved to Tashkent"), do not overwrite the old one. Mark 
 
 An embedding model turns a piece of text into a vector of a few hundred numbers, such that texts with similar meaning land near each other. "My sister's birthday" and "when was Laylo born" end up close even though they share almost no words. Closeness is usually measured with **cosine similarity**: the dot product of the two vectors after scaling each to length 1. A score near 1 means very similar, near 0 means unrelated. If you normalise every vector once when you store it, cosine similarity is just a dot product.
 
+### Where the vectors come from
+
+Not from the chat model. July's engine serves a generator; embeddings come from a separate, much smaller **embedding model**, an encoder trained so that texts with similar meaning land close together (Sentence-BERT described the classic recipe). You have two practical options:
+
+- **Run a small open model locally.** BAAI's BGE family, published with its training code as FlagEmbedding, includes small English models that output 384 or 768 numbers per text and run acceptably on a laptop CPU. From Rust you can run one with Candle or ONNX Runtime. Personal memory never leaves your machine, and there is no per-call bill.
+- **Call a hosted embeddings endpoint.** Simpler to start, but every fact you store is sent to a third party, and you pay per token.
+
+Whichever you choose, store the model's name and the vector dimension next to every vector. Vectors from two different models are not comparable, so changing the model means re-embedding everything, and the stored name tells you which rows are stale. Embedding runs on the CPU between awaits, so treat it as blocking work (chapter 5). The examples below use 768 dimensions; with a 384-dimension model, halve the memory figures.
+
 ### Exact search and its cost
 
 The simplest search compares the query with every stored vector and keeps the top k. With 100,000 vectors of 768 dimensions in 32-bit floats, that is 768 × 100,000 = 76.8 million multiply-adds per query, reading about 300 MB of memory (100,000 × 768 × 4 bytes). How long that takes depends on your memory bandwidth and SIMD width, which you measured in January; time it on your own machine. For a personal assistant, exact search is often fast enough at first. That is why you should build it first: it is also the ground truth that tells you how good your approximate index is.
@@ -508,7 +542,7 @@ Both July's engine and most hosted services speak the same OpenAI-compatible cha
 
 Make the policy configurable per call site. A morning check-in can wait for the local model; an interactive chat reply should fail over quickly. Use a **circuit breaker**: after several failures in a row, stop trying the local engine for a minute instead of paying a timeout on every request.
 
-Be careful with fallback and quality. Tool-calling ability varies a lot between models, and a small local model may need simpler tool schemas or more examples than a large hosted one. That is exactly what your evaluation should reveal: run the same tasks with the router forced to each backend and compare.
+Be careful with fallback and quality. Tool-calling ability varies a lot between models, and a small local model may need simpler tool schemas or more examples than a large hosted one. July's constrained decoding guarantees that a local model's calls parse and match the schema, but not that it picks the right tool or the right arguments. That is exactly what your evaluation should reveal: run the same tasks with the router forced to each backend and compare.
 
 Streaming matters for the chat. Request `stream: true`, forward tokens to the phone as they arrive, and record time to first token. For background tasks, streaming does not help the user, so you can turn it off and keep code simpler.
 
@@ -518,7 +552,11 @@ The router knows the token counts, so it is the natural place to compute cost. F
 
 ### Connectors through MCP
 
-The Model Context Protocol (MCP) is an open protocol for connecting an AI application to external tools and data. An MCP **server** exposes tools (functions the model can call), resources (data it can read) and prompts. Your core is the **client**. Messages are JSON-RPC 2.0. The client first sends `initialize`, then discovers tools with `tools/list` and calls one with `tools/call`. Servers run as a local subprocess over stdio or as a remote service over the Streamable HTTP transport.
+The Model Context Protocol (MCP) is an open protocol for connecting an AI application to external tools and data. An MCP **server** exposes tools (functions the model can call), resources (data it can read) and prompts. Your core is the **client**. Messages are JSON-RPC 2.0, and servers run as a local subprocess over stdio or as a remote service over HTTP.
+
+In the versions of the specification published in 2025 (2025-06-18 and 2025-11-25, for example), a connection starts with a lifecycle handshake. The client sends `initialize` with the protocol version it wants and its capabilities; the server answers with the version it will use and its own capabilities; the client confirms with an `initialized` notification. Only then does it discover tools with `tools/list` and call one with `tools/call`. Over the Streamable HTTP transport, the server may also hand out a session id in a response header, which the client sends back on later requests.
+
+Treat that description as a starting point, not as the current rules. MCP is young and still changing, and the start-up handshake and session handling are exactly the parts that newer revisions have been reworking. Before you build, read the lifecycle and transport sections of the current version of the specification, note which protocol version each server you connect to speaks, and make your client support the versions your servers actually use, failing with a clear message when a server offers one you do not support. Keep version-specific code behind one small interface in your connector layer, and keep the SDK up to date, since it tracks the specification.
 
 The official Rust SDK (`rmcp`) handles the protocol. Your work is the glue:
 
@@ -591,7 +629,7 @@ pub fn send_message(text: String) -> Result<String, SyncError> { /* write to out
 
 The Kotlin side then calls `sendMessage("hello")` like a normal function. Keep the exported surface small and made of plain data: a few functions and records. Rich Rust types and lifetimes do not cross the boundary, and every exported item is an API you must keep stable.
 
-Flutter (with a Rust bridge) or React Native are valid alternatives the project allows. The architecture stays the same; only the binding tool changes.
+The project uses a native app: Kotlin on Android or Swift on iOS, both calling the same UniFFI-generated bindings. December's coding agent reuses exactly this client shape and Rust sync core, so keep the sync crate generic: events, outbox and catch-up, nothing assistant-specific.
 
 ### The sync protocol
 
@@ -687,6 +725,22 @@ Fill it with your measurements. Then read the failures one by one and label each
 - **Mobile client with a shared Rust core (32 h).** Chapter 8, with chapter 4's outbox and idempotency.
 - **Evaluation on 60 real tasks (26 h).** Chapter 9, with chapter 10's habits.
 
+Before you start, check that July's engine does what milestone 1 needs: tool calls that parse against their schemas, and prefix caching for long, growing conversations. If either is weak, fixing it in the engine comes first.
+
+### The month, week by week
+
+November is about 4.3 weeks, so 160 hours is about 37 hours a week. One plan that fits:
+
+| Week | Hours | Work |
+|---|---|---|
+| 1 | 37 | Walking skeleton and most of milestone 1 (32 h); first draft of the evaluation task set (5 h of milestone 5). |
+| 2 | 37 | Finish milestone 1 (4 h); milestone 2, workers, leases, check-ins and the crash test (33 h). |
+| 3 | 37 | Finish milestone 2 (1 h); milestone 3, memory, MCP and the guard (32 h); start the mobile crate (4 h). |
+| 4 | 37 | Milestone 4, the app and sync (28 h); first full evaluation runs (9 h). |
+| Last 2 days | 12 | Finish milestone 5: final runs on both backends, error analysis and the write-up. |
+
+If something slips, cut a stretch goal or the polish of the app's screens, never the crash test or the evaluation.
+
 ## Further reading
 
 From the Library:
@@ -695,9 +749,9 @@ From the Library:
 - Why Do Multi-Agent LLM Systems Fail? and Lost in the Middle: How Language Models Use Long Contexts, for orchestration.
 - Durable Execution (Temporal docs), Implementing Stripe-like Idempotency Keys in Postgres, Write-Ahead Logging (SQLite) and Event Sourcing (Martin Fowler), for state and durability.
 - Asynchronous Programming in Rust, Tokio documentation and tutorial, and Actors with Tokio, for the core.
-- MemGPT: Towards LLMs as Operating Systems; Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs; hnswlib; Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods; The Probabilistic Relevance Framework: BM25 and Beyond, for memory.
-- Model Context Protocol Specification and MCP Rust SDK (rmcp), for connectors; Design Patterns for Securing LLM Agents against Prompt Injections, for the guard.
-- Build an offline-first app (Android app architecture) and React Native documentation, for mobile.
+- Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks and FlagEmbedding (BGE models and training code), for embeddings; MemGPT: Towards LLMs as Operating Systems; Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs; hnswlib; Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods; The Probabilistic Relevance Framework: BM25 and Beyond, for memory.
+- Model Context Protocol Specification (always read the current version), Model Context Protocol Specification (2025-11-25) for the lifecycle described in chapter 7, and MCP Rust SDK (rmcp), for connectors; Design Patterns for Securing LLM Agents against Prompt Injections, for the guard.
+- Build an offline-first app (Android app architecture), for mobile.
 - tau-bench, A statistical approach to model evaluations, and AI Evals: Everything You Need to Know (Evals FAQ), for evaluation.
 
 Official sources: the UniFFI user guide from Mozilla, the SQLite FTS5 documentation, and the tokio-util documentation for `CancellationToken`.

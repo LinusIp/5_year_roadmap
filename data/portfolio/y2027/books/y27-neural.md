@@ -237,7 +237,7 @@ Notice the 1/Z: distant Gaussians shrink on screen, as they should.
 
 ### Conventions will bite you
 
-Different tools disagree on axes. COLMAP and OpenCV put +Z forward, +Y down. OpenGL puts -Z forward, +Y up. Vulkan's clip space has +Y down again. COLMAP stores world-to-camera rotations as quaternions with w first. Your May viewer has its own convention.
+Different tools disagree on axes. COLMAP and OpenCV put +Z forward, +Y down. OpenGL puts -Z forward, +Y up. Vulkan's clip space has +Y down again. wgpu, which May's viewer uses, follows WebGPU: normalised device coordinates have +Y up and depth from 0 to 1, while texture and framebuffer rows run top to bottom. COLMAP stores world-to-camera rotations as quaternions with w first. Your May viewer has its own camera convention on top of that.
 
 A senior engineer does not fix these by flipping signs until the picture looks right. Write down one convention for the project, write a single conversion function per external format, and test it: project the COLMAP sparse points into an image with your camera code and draw them over the photo. If the dots sit on the corners they came from, your cameras are right. This test takes an hour and saves days.
 
@@ -305,10 +305,12 @@ Sorting the Gaussians separately for every pixel would be far too slow. Sorting 
 
 ```
  Gaussians       duplicate per tile      one radix sort        per-tile ranges
-  g0 -> tiles 3,4   (3,z0) (4,z0)        (3,z2)(3,z0)(4,z0)     tile 3: [0,2)
-  g1 -> tile 9      (9,z1)       ----->  (4,z2)(9,z1)    ---->  tile 4: [2,4)
+  g0 -> tiles 3,4   (3,z0) (4,z0)        (3,z2)(3,z0)(4,z2)     tile 3: [0,2)
+  g1 -> tile 9      (9,z1)       ----->  (4,z0)(9,z1)    ---->  tile 4: [2,4)
   g2 -> tiles 3,4   (3,z2) (4,z2)                               tile 9: [4,5)
 ```
+
+Here g2 is nearer the camera than g0 (z2 < z0), so it comes first in every tile they share.
 
 ### Stage 1: preprocess, one thread per Gaussian
 
@@ -684,17 +686,71 @@ The expected story, which your results should confirm or refute: regression wins
 
 ## Chapter 10. The real-time viewer: where graphics and learning meet
 
-**The question:** your CUDA renderer writes an image into GPU memory. How does it get onto the screen of May's Vulkan or wgpu viewer at 30 frames per second or more?
+**The question:** your CUDA renderer writes an image into GPU memory. How does it get onto the screen of May's wgpu viewer at 30 frames per second or more?
 
 ### The frame budget
 
-At 30 frames per second you have 33.3 ms per frame; at 60, 16.7 ms. The viewer only needs the forward pass, but it runs every frame: preprocess, sort, blend, then present. Time each stage with CUDA events and print a breakdown. The sort and the blend usually dominate; measure which on your scene.
+At 30 frames per second you have 33.3 ms per frame; at 60, 16.7 ms. The viewer only needs the forward pass, but it runs every frame: preprocess, sort, blend, copy, then draw. Time each stage and print a breakdown: CUDA events for the kernels and the copy, wgpu timestamp queries for the draw. The sort and the blend usually dominate; measure which on your scene.
 
-### Sharing memory between CUDA and the graphics API
+### The real path: a host copy into a wgpu texture
 
-Copying the image to the CPU and back works and is a fine first step. A 1920x1080 RGBA8 image is about 8.3 MB; measure the round trip on your machine before deciding it is too slow.
+May's viewer is Rust and wgpu, and wgpu has no stable, portable way to hand its memory to CUDA. So the main path copies each frame through the CPU. It sounds wasteful; do the arithmetic before deciding. A 1920x1080 RGBA8 frame is 1920 × 1080 × 4 = 8,294,400 bytes, about 8.3 MB, so a frame crosses the PCIe bus twice: about 16.6 MB. A PCIe 4.0 x16 link is specified at roughly 32 GB/s each way, so even at half that rate the copies cost around a millisecond, against a 33 ms budget. Measure your own number with CUDA events before you believe it.
 
-The better path on Vulkan is **external memory interop**. Allocate an image or buffer in Vulkan with export enabled (`VK_KHR_external_memory`), import it into CUDA with `cudaImportExternalMemory`, and let the blend kernel write straight into it. Synchronise with shared semaphores (`cudaImportExternalSemaphore`) so Vulkan never reads a half-written frame. If May's viewer uses wgpu, there is no stable, portable API for sharing memory with CUDA at the time of writing, so either copy through the host or port the forward rasteriser to a WGSL compute shader. Porting is a good exercise: your forward kernel has no atomics, so it maps cleanly.
+The pieces, in order:
+
+1. **A C interface to the rasteriser.** Build the CUDA forward pass as a shared library with a few `extern "C"` functions (the same trick as April's ctypes bridge), and declare them in an `extern "C"` block on the Rust side. For example, with names of your choice:
+
+```c
+extern "C" int splat_load(const char* ply_path, SplatScene** out);
+extern "C" int splat_render(SplatScene* s, const CameraParams* cam,
+                            uint8_t* host_rgba, int width, int height);
+```
+
+2. **Render, convert, copy.** `splat_render` runs preprocess, sort and blend into a device buffer, then a tiny kernel packs the float colours into RGBA8, and `cudaMemcpyAsync` copies them into **pinned** host memory (allocated once with `cudaMallocHost`). Pinned memory matters: from ordinary pageable memory the driver must stage the copy through its own buffer, which is slower. Synchronise the stream before returning, so Rust never reads a half-written frame.
+
+3. **Upload.** On the Rust side, `queue.write_texture` copies the bytes into a texture with `bytes_per_row = 4 × width`. At 1920 wide that is 7,680 bytes, a multiple of 256, which is the alignment wgpu requires if you later switch to a staging buffer and `copy_buffer_to_texture`.
+
+4. **Draw with WGSL.** One full-screen triangle and a fragment shader that samples the texture:
+
+```wgsl
+@group(0) @binding(0) var frame: texture_2d<f32>;
+@group(0) @binding(1) var samp: sampler;
+
+struct VsOut { @builtin(position) pos: vec4<f32>, @location(0) uv: vec2<f32> };
+
+@vertex
+fn vs(@builtin(vertex_index) i: u32) -> VsOut {
+    // vertices (-1,-1), (3,-1), (-1,3): one triangle that covers the screen
+    let x = f32((i << 1u) & 2u);
+    let y = f32(i & 2u);
+    var o: VsOut;
+    o.pos = vec4<f32>(x * 2.0 - 1.0, y * 2.0 - 1.0, 0.0, 1.0);
+    o.uv = vec2<f32>(x, 1.0 - y);   // NDC +Y is up, texture rows go down
+    return o;
+}
+
+@fragment
+fn fs(v: VsOut) -> @location(0) vec4<f32> {
+    return textureSample(frame, samp, v.uv);
+}
+```
+
+One trap here: 3DGS colours are trained directly on photo pixel values, which are already sRGB-encoded. If you upload them as plain `Rgba8Unorm` and draw to an sRGB surface, wgpu encodes them a second time and the image looks washed out. Upload as `Rgba8UnormSrgb` (sampling decodes to linear, the surface re-encodes), or draw to a non-sRGB surface.
+
+5. **Overlap.** With two pinned buffers, CUDA can render frame k + 1 while wgpu uploads frame k. That hides the copy behind the render at the cost of one frame of latency. Build the simple serial version first, measure, and add this only if the copy shows up in the breakdown.
+
+On a laptop with both an integrated and an NVIDIA GPU, ask wgpu for the high-performance adapter, and write down which GPU drew the frames next to every timing.
+
+### Generated views
+
+The flow model is not a per-frame renderer: one sample takes many network evaluations, twice as many with guidance. So generated views are produced on request. Keep the model in a small Python process; the viewer's panel sends it an object, a viewpoint change and a guidance scale over a local socket, receives an RGBA image, and uploads it with the same `write_texture` path. Precomputing a grid of views offline is an acceptable fallback.
+
+### Stretch: removing the copy
+
+Two ways, both beyond the month's core:
+
+- **Port the forward rasteriser to WGSL compute**, so the image never leaves wgpu. Preprocessing maps directly (one invocation per Gaussian), and the blend maps to one workgroup per 16x16 tile, with `var<workgroup>` arrays for shared memory and `workgroupBarrier()` for `__syncthreads()`. What does not map: there is no CUB, so you write the prefix sum and the radix sort yourself, using WGSL's atomics, which exist only for 32-bit integers (enough for counting). Core WGSL has no 64-bit integers, so the (tile, depth) key becomes two 32-bit words, or two stable sorts (by depth, then by tile). The block-wide vote for early stopping becomes a workgroup atomic counter. Check the port against the CUDA image with the same tolerance test as Chapter 4.
+- **Zero-copy interop.** On raw Vulkan you can allocate an image with `VK_KHR_external_memory`, import it into CUDA with `cudaImportExternalMemory`, and synchronise with `cudaImportExternalSemaphore`. Through wgpu this means creating the Vulkan image yourself and wrapping it with wgpu's unsafe, backend-specific hal API, which ties you to one backend and one wgpu version. Measure first: if the copy is 3% of the frame, this is not where the time goes.
 
 ### One viewer, two kinds of picture
 
@@ -703,8 +759,10 @@ The viewer shows a trained splat scene with a free camera, and a panel where you
 ### Check your understanding
 
 1. What is the frame budget at 45 frames per second?
-2. Why is synchronisation needed with shared memory, and what artefact appears without it?
-3. Why is the forward kernel easier to port to a compute shader than the backward kernel?
+2. At 60 frames per second and 1920x1080 RGBA8, how many bytes per second cross the PCIe bus on the host-copy path?
+3. Why must the CUDA stream be synchronised before Rust uploads the frame, and what would you see if it were not?
+4. Your splats look pale and low-contrast in the viewer but correct in saved PNGs. What is the likely cause?
+5. Why is the forward kernel easier to port to WGSL than the backward kernel? (Hint: what kind of atomics does the backward pass need?)
 
 ---
 
@@ -739,10 +797,12 @@ The viewer shows a trained splat scene with a free camera, and a panel where you
 | Latent flow-matching novel views | 36 | 7, 8, 9 |
 | Real-time viewer and evaluation | 24 | 6, 9, 10, 11 |
 
+September is about 4.3 weeks, so 150 hours is about 35 hours a week. One way to lay it out: week 1, milestone 1 and the start of the forward rasteriser (start the baseline runs and the path-traced dataset render early, so they run in the background); week 2, finish the forward pass and start the backward pass; week 3, finish training and start the flow model; week 4, finish the flow model and start the viewer; the last few days, the viewer and the evaluation runs.
+
 ---
 
 ## Further reading
 
 **From the Library:** 3D Gaussian Splatting for Real-Time Radiance Field Rendering; NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis; gsplat (source repository) and its documentation; the official 3D Gaussian Splatting code; 3D Gaussian Splatting tutorial (3DV 2024); Differentiable Rendering: A Survey; Mip-Splatting; StopThePop; 3D Gaussian Splatting as Markov Chain Monte Carlo; COLMAP documentation; MIT 6.S184: Introduction to Flow Matching and Diffusion Models; Flow Matching for Generative Modeling; Flow Straight and Fast (rectified flow); Denoising Diffusion Probabilistic Models; High-Resolution Image Synthesis with Latent Diffusion Models; Scalable Diffusion Models with Transformers (DiT); Classifier-Free Diffusion Guidance; Guidance: a cheat code for diffusion models; Zero-1-to-3; the FID paper (GANs Trained by a Two Time-Scale Update Rule); Physically Based Rendering: From Theory to Implementation.
 
-**Official sources:** the CUDA C++ Programming Guide (external resource interoperability), the CUB documentation for DeviceRadixSort, and the Vulkan specification for external memory and semaphores.
+**Official sources:** the CUDA C++ Programming Guide (pinned host memory, asynchronous copies, and external resource interoperability for the stretch), the CUB documentation for DeviceRadixSort, the wgpu documentation and the WGSL specification for the viewer, and the Vulkan specification for external memory and semaphores.

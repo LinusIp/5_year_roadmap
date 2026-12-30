@@ -12,7 +12,7 @@ You do not need any graphics background. You need vectors (addition, dot product
 
 Each chapter starts from a concrete question, builds a mental model in small steps, and ends with questions to check yourself. Read the chapter before the milestone that needs it; Chapter 12 tells you which.
 
-The book is about *why*. For *how* in full detail, keep two references open: *Physically Based Rendering* (the pbrt book, free at pbr-book.org) and the *Ray Tracing in One Weekend* series. When this book and pbrt disagree on notation, trust pbrt.
+The book is about *why*. For *how* in full detail, keep *Physically Based Rendering* (the pbrt book) and the *Ray Tracing in One Weekend* series open. When this book and pbrt disagree on notation, trust pbrt.
 
 Three conventions:
 
@@ -55,7 +55,7 @@ A tiny patch of directions around a direction `w` is written `dω` (a "different
 
 *Radiance* `L` is power per unit area per unit solid angle, with the area measured perpendicular to the direction of travel. Units: W / (m² · sr).
 
-Two facts make radiance the right quantity for rendering:
+Two facts make radiance the right quantity:
 
 1. **Radiance is constant along a ray in empty space.** If you look at a white wall from 1 m or from 10 m, each pixel that sees the wall gets the same brightness; the wall just covers fewer pixels when it is further away. This is why a ray tracer can follow a ray to its first hit and ask "what radiance leaves that point towards me?" without any distance falloff.
 2. **A camera pixel measures radiance, averaged.** A pixel's value is proportional to the radiance arriving through it, averaged over the pixel's area (and, in a real camera, over the lens and exposure time).
@@ -141,7 +141,7 @@ L = (light reaching the eye directly)
   + ...
 ```
 
-Each term is an integral over all possible paths of that length. A *path tracer* estimates this sum by generating random paths and averaging their contributions. That is the whole algorithm. The rest of this book is about doing it with as little noise and as little time as possible, and about proving you did it right.
+Each term is an integral over all paths of that length. A *path tracer* estimates the sum by averaging random paths. That is the whole algorithm; the rest of this book is about less noise, less time, and proving you did it right.
 
 ### The reference comparison depends on the same equation
 
@@ -197,7 +197,15 @@ To halve the noise you need four times as many samples. To cut it by ten, a hund
 
 Each pixel is a Monte Carlo estimate. Neighbouring pixels use different random paths, so they get different random errors. That pixel-to-pixel randomness is the grainy noise in a low-sample render. It is not a bug; it is σ/√N made visible.
 
-A useful consequence for testing: if you plot the error of your image against samples per pixel on a log-log plot, an unbiased renderer gives a straight line with slope −1 for mean squared error (because MSE equals variance, which is proportional to 1/N). If the line flattens out, you have *bias*: some error that more samples will never remove. Your milestone 5 report should contain exactly this plot.
+A useful consequence for testing: if you plot the error of your image against samples per pixel on a log-log plot, an unbiased renderer gives a straight line with slope −1 for mean squared error (because MSE equals variance, which is proportional to 1/N). If the line flattens out, either you have *bias* (some error that more samples will never remove) or your reference is not converged enough. Your milestone 5 report should contain exactly this plot.
+
+The second cause is easy to forget: the reference r is itself a Monte Carlo render. If x and r are rendered independently,
+
+```
+E[(x − r)²] = Var(x) + Var(r) + bias²
+```
+
+Var(x) falls as 1/N, but Var(r) is fixed, so even a perfect renderer's curve flattens at the reference's noise level. Render the reference with many more samples than the largest count on your plot (ten to twenty times more is a reasonable target), and measure the floor: render it twice with different seeds; since E[(r1 − r2)²] = 2 Var(r), half their mean squared difference estimates Var(r). A curve that flattens at that level is limited by the reference; above it, look for bias.
 
 ### Bias versus variance
 
@@ -220,7 +228,7 @@ The small ε (for example 0.01) stops dark pixels from dividing by almost zero. 
 
 1. Show that the estimator stays unbiased for any valid p(x). Where did you use p(x) > 0?
 2. You render at 16 samples per pixel and the noise is too high. Roughly how many samples do you need to halve it?
-3. Your error-versus-samples plot is a straight line until 1,000 samples and then flat. What does that tell you?
+3. Your error-versus-samples plot is a straight line until 1,000 samples and then flat. Name the two possible causes, and the measurement that tells them apart.
 4. Why is relMSE better than plain MSE for a scene with a bright window and a dark corner?
 
 ---
@@ -275,7 +283,7 @@ p_ω = p_A · d² / cos θ_y
 
 where d is the distance from x to y and θ_y is the angle between the light's normal and the direction back to x. A far-away light, or one seen edge-on, covers a small solid angle, so a given area corresponds to a higher density per steradian.
 
-Getting this conversion wrong is a classic bug: the image looks plausible, and lights are just a bit too bright or too dim with distance. Only a reference comparison catches it.
+Getting this wrong is a classic bug: lights look plausible but a bit too bright or dim with distance. Only a reference comparison catches it.
 
 ### When light sampling fails
 
@@ -296,7 +304,7 @@ NEE is excellent for small lights and rough surfaces. It is poor for a mirror-li
 
 ### Veach's scene
 
-In 1995 Eric Veach and Leonidas Guibas showed a now-famous test image: four glossy plates of increasing roughness, lit by four spherical lights of different sizes. With BSDF sampling alone, the small lights reflected in the rough plates are noisy. With light sampling alone, the large lights reflected in the smooth plates are noisy. Each method fails exactly where the other succeeds. You will build a version of this scene; it is your "multi-light scene" for the done-when criteria.
+In 1995 Eric Veach and Leonidas Guibas showed a now-famous image: four glossy plates of increasing roughness, lit by four spherical lights of different sizes. BSDF sampling alone is noisy for small lights in rough plates; light sampling alone is noisy for large lights in smooth plates. Each fails where the other succeeds. You will build a version of this scene; it is your "multi-light scene" for the done-when criteria.
 
 ### Weighting each sample
 
@@ -394,7 +402,9 @@ GGX has a longer tail than older models, which gives the soft glow around highli
 G1(v) = 2 cos θv / (cos θv + sqrt(α² + (1 − α²) cos²θv))
 ```
 
-and a simple G is G1(wi) · G1(wo). (A more accurate "height-correlated" form exists; pbrt-v4 uses it. Whichever you choose, use the same one as your reference, or expect small differences at high roughness.)
+and a simple G is G1(wi) · G1(wo). (A more accurate "height-correlated" form exists; pbrt-v4 uses it. Mitsuba 3 uses the simple separable product G1(wi) · G1(wo), so that is the one to implement if Mitsuba is your reference; otherwise expect small differences at high roughness.)
+
+**A trap with Mitsuba's defaults.** Mitsuba 3's `roughconductor` and `roughdielectric` use the *Beckmann* distribution unless you say otherwise. Set `distribution="ggx"` in every Mitsuba scene, or every glossy comparison will differ in the shape of the highlight's tail. Mitsuba also samples visible normals by default (`sample_visible`); that changes its noise, not its converged image, so it does not need to match your sampler.
 
 **A trap with roughness.** Many engines expose a "roughness" slider r and set α = r², because it feels more linear to artists. Mitsuba's rough materials take `alpha` directly. If your scene file says 0.5 and you square it but Mitsuba does not, every glossy comparison fails. Write down which convention you use.
 
@@ -416,7 +426,74 @@ A better sampler, which samples only facets *visible* from wo, was published by 
 
 ### Rough glass
 
-A rough dielectric reflects some light and refracts the rest through facets. Refraction bends rays by Snell's law and needs a different half vector and Jacobian. It is the hardest material in the project; follow pbrt's derivation closely, and test it alone before mixing it into scenes.
+A rough dielectric reflects some light and refracts the rest through facets. It is the hardest material in the project; here are the formulas from Walter et al. (2007) with the reasoning behind each. Test it alone before mixing it into scenes.
+
+**Setting.** The normal n points out of the glass. wo is on the camera side and wi on the light side, both pointing away from the surface, as always. Let η_o and η_i be the refractive indices on the sides of wo and wi (1.0 for air, 1.5 for the glass). If wo and wi are on the same side, it is reflection; if on opposite sides, transmission.
+
+**Exact dielectric Fresnel.** Glass needs the real Fresnel equations, not Schlick. For a facet normal h, with c = |wo·h| on the incident side and η = η_i / η_o the ratio of the far index to the near one:
+
+```
+sin²θt = (1 − c²) / η²          if sin²θt ≥ 1: F = 1 (total internal reflection)
+ct     = sqrt(1 − sin²θt)
+r_par  = (η·c − ct) / (η·c + ct)
+r_perp = (c − η·ct) / (c + η·ct)
+F      = (r_par² + r_perp²) / 2
+```
+
+At normal incidence into glass, both ratios are ±0.2 and F = 0.04, the 4% quoted above.
+
+**The half vector for refraction.** For reflection, the facet that connects wo and wi is h = normalise(wo + wi), as before. For refraction, Snell's law says the tangential parts of η_o·wo and η_i·wi cancel across the facet, so the sum η_o·wo + η_i·wi points along the facet normal:
+
+```
+h_t = ± normalise(η_o·wo + η_i·wi)      (flip the sign so that h_t·n > 0)
+```
+
+A facet is only valid if wo and wi lie on the correct sides of it: (wo·h)(wo·n) > 0 and (wi·h)(wi·n) > 0. Return zero otherwise.
+
+**Evaluation.** Reflection is the same microfacet BRDF as for metals, with the dielectric F. Transmission (Walter's equation 21) is
+
+```
+f_t = |wi·h| |wo·h| / (|wi·n| |wo·n|)
+      · η_o² · (1 − F) · G(wi, wo) · D(h)
+      / (η_i (wi·h) + η_o (wo·h))²
+```
+
+D·G counts the visible facets along h, (1 − F) is the share each transmits, and the rest is the Jacobian of the refraction mapping, playing the role 1/(4|wo·h|) played for reflection. Walter derives it from how a small cone of facet normals maps to refracted directions:
+
+```
+dω_h / dω_i = η_i² |wi·h| / (η_i (wi·h) + η_o (wo·h))²
+```
+
+The η_o² factor is there because radiance is squeezed into a narrower cone on entering a denser medium (L/η² is what stays constant), so f_t is not symmetric in wi and wo. pbrt-v4 and Mitsuba apply it as a separate "divide by η²" step when tracing from the camera. Beware that in Mitsuba's BSDF code `wi` is the camera-side direction, the reverse of this book.
+
+**Sampling.** Use the same facet sampler as for metals, then choose between reflection and refraction with the Fresnel term itself:
+
+```
+h  = sample a facet normal (pdf p_h(h) = D(h) |h·n|, or visible normals)
+F  = fresnel(wo·h, η)
+if rand() < F:  wi = reflect(wo, h)
+                pdf = p_h(h) · F / (4 |wo·h|)
+else:           wi = refract(wo, h)          // Snell across the facet
+                pdf = p_h(h) · (1 − F) · η_i² |wi·h| / (η_i (wi·h) + η_o (wo·h))²
+```
+
+Refraction about a facet (Walter's equation 40), with c = wo·h and η = η_o / η_i:
+
+```
+wi = (η·c − sign(wo·n) · sqrt(1 + η²(c² − 1))) · h − η·wo
+```
+
+If the value under the square root is negative there is no refracted direction; that is total internal reflection, and F = 1 has already chosen reflection. Check it at normal incidence: wo = h = n gives wi = −n, straight through.
+
+Choosing by F is importance sampling in miniature: each branch is picked in proportion to its share of the energy. With p_h = D·|h·n|, the weight f·|cos θi| / pdf collapses to Walter's equation 41:
+
+```
+weight = |wo·h| · G(wi, wo) / (|wo·n| · |h·n|)       (times (η_o/η_i)² for transmission)
+```
+
+No D, F or Jacobian survive. Computing the weight both ways for random inputs is a cheap unit test.
+
+**Matching Mitsuba.** Its `roughdielectric` takes `int_ior` and `ext_ior` and defaults them to named materials (BK7 glass and air) whose values are not exactly 1.5 and 1.0. Set both explicitly to the numbers your scene uses, together with `distribution="ggx"` and the same `alpha`.
 
 ### Energy loss at high roughness
 
@@ -428,12 +505,47 @@ The microfacet model above counts only light that bounces *once* among the facet
 2. What happens to D(h) as α goes towards 0? What material does that become?
 3. Your glossy spheres are all slightly too sharp compared with Mitsuba. Name the first thing to check.
 4. Why does the GGX pdf contain the factor 1 / (4|wo·h|)?
+5. For glass of index 1.5, light hits a facet from inside at 60° from the facet normal. Is it reflected, refracted, or both?
+6. Why does the rough-glass sampler choose reflection with probability F rather than one half?
 
 ---
 
 ## Chapter 7. From equation to loop: one path, step by step
 
 **The question.** How do the pieces above turn into the actual code that runs for one pixel?
+
+### Camera rays: from a pixel to a direction
+
+Every path starts with a ray from the camera through the pixel. For a pinhole camera you need four things: the eye position e, a forward direction f, an up hint, and a field of view.
+
+Build an orthonormal camera frame first:
+
+```
+f = normalise(target − e)
+r = normalise(cross(f, up))      // right
+u = cross(r, f)                  // true up, already unit length
+```
+
+Imagine an image plane at distance 1 in front of the eye. With a vertical field of view θ, it spans ±tan(θ/2) vertically and that times W/H horizontally: the tangent of half the angle is the half-height of the screen.
+
+For pixel (px, py) in a W × H image, with py counting down from the top, and a random offset (ξx, ξy) in [0, 1) inside the pixel:
+
+```
+sx = 2 · (px + ξx) / W − 1                  // −1 at the left edge, +1 at the right
+sy = 1 − 2 · (py + ξy) / H                  // +1 at the top,   −1 at the bottom
+x  = sx · tan(θ/2) · (W / H)
+y  = sy · tan(θ/2)
+d  = normalise(f + x·r + y·u)
+ray = (origin e, direction d)
+```
+
+Three details decide whether you match Mitsuba:
+
+- **Which axis the angle measures.** Mitsuba's `perspective` sensor applies `fov` to the horizontal axis by default (`fov_axis="x"`). If yours is vertical, convert with tan(θ_v/2) = tan(θ_h/2) · H/W, or set `fov_axis` to match.
+- **The pixel filter.** Averaging over a uniform random offset inside the pixel is a *box filter*. Mitsuba's film uses a Gaussian reconstruction filter by default, which blurs edges slightly; set `<rfilter type="box"/>` in the reference scene.
+- **Handedness.** Render an asymmetric test (one red cube on the left) in both renderers before anything else. A mirrored image is a sign flip in r, and it is much cheaper to find on day one.
+
+The random offset is also your anti-aliasing: it is the pixel average of Chapter 1.
 
 ### The loop
 
@@ -446,7 +558,9 @@ ray      = camera ray through a random point in the pixel
 for depth in 0..MAX_DEPTH:
     hit = intersect(ray)              // Chapter 8
     if no hit: radiance += beta * environment(ray.dir); break
-    if hit is emissive: radiance += beta * Le * mis_weight_for_bsdf_hit; 
+    if hit is emissive: radiance += beta * Le * mis_weight_for_bsdf_hit
+    // one more segment would make the path too long: stop before NEE
+    if depth + 1 >= MAX_DEPTH: break
     // next-event estimation (Chapter 4), weighted by MIS (Chapter 5)
     radiance += beta * sample_light_with_mis(hit)
     // continue the path by sampling the BSDF
@@ -463,15 +577,17 @@ for depth in 0..MAX_DEPTH:
 
 Every line has a chapter behind it. On the first bounce, the emissive hit is the light seen directly by the camera, which gets weight 1 because no light sample competed for it.
 
+About the `depth + 1 >= MAX_DEPTH` check: MAX_DEPTH is the maximum number of segments in a path, and at index `depth` the path already has depth + 1. NEE adds a segment, and so does the BSDF sample. On the last iteration both would make a path too long, and only half of it would be counted: the light sample with its MIS weight, but never the matching BSDF ray, because the loop ends. Breaking before NEE keeps the strategies paired. With this rule MAX_DEPTH = 1 shows only directly seen emitters and 2 gives direct lighting only, exactly Mitsuba's `max_depth`, so pass the same number to both.
+
 ### Russian roulette: stopping without bias
 
 Paths could bounce forever. Cutting them at a fixed depth is biased: it throws away the light that needed more bounces. *Russian roulette* stops a path at random with probability 1 − q, and if it survives, divides β by q. In expectation, q · (β/q) = β, so nothing is lost on average. It is unbiased, and it spends work on paths that still carry a lot of light.
 
-Mitsuba does this too; its `rr_depth` parameter sets the depth at which roulette starts. Roulette adds variance but not bias, so it will not affect the converged comparison, only how fast you converge.
+Mitsuba's `rr_depth` sets where its roulette starts. Roulette adds variance but not bias, so it changes only how fast you converge, not the converged comparison.
 
 ### Random numbers on a GPU
 
-Every pixel, every frame, every bounce needs fresh random numbers, and they must not repeat in patterns. Two common mistakes:
+Every pixel, frame and bounce needs fresh, unpatterned random numbers. Two common mistakes:
 
 - **The same seed in every pixel.** Every pixel makes the same "random" choices, and noise turns into visible structured artefacts.
 - **The same seed every frame.** Accumulating frames then averages the same sample over and over; the image never converges.
@@ -480,7 +596,7 @@ A simple, robust approach: seed each pixel's generator with a hash of (pixel x, 
 
 ### Floating point and self-intersection
 
-The hit point is computed in 32-bit floats and lands slightly above or below the true surface. A new ray starting there may hit the same triangle again at distance 0.0001. The symptom is "shadow acne": speckled black dots on lit surfaces. The fix is to offset the ray origin along the normal by a small amount, or use a robust offset method; pbrt explains a careful version based on error bounds. Mitsuba uses its own careful offsets, so acne in your image will show up clearly in the difference map.
+The hit point, computed in 32-bit floats, lands slightly off the true surface, and a new ray from it may hit the same triangle at distance 0.0001. The symptom is "shadow acne": speckled black dots on lit surfaces. Offset the origin along the normal, or use pbrt's careful offset based on error bounds. Mitsuba offsets carefully, so acne shows clearly in the difference map.
 
 ### Progressive rendering
 
@@ -490,7 +606,7 @@ Instead of rendering 1,024 samples per pixel and then showing the result, render
 avg_n = avg_{n-1} + (sample_n − avg_{n-1}) / n
 ```
 
-The user sees a noisy picture at once, and it sharpens while they watch. When the camera moves, the old samples no longer belong to this view, so reset n to 0. Store the accumulation in 32-bit float per channel; an 8-bit buffer runs out of precision after a few hundred frames.
+The picture appears at once and sharpens while you watch. When the camera moves, reset n to 0. Accumulate in 32-bit float; an 8-bit buffer runs out of precision after a few hundred frames.
 
 Since each pixel is owned by one GPU thread, no atomics are needed for accumulation. That matters on wgpu, where floating-point atomics are not generally available.
 
@@ -500,6 +616,8 @@ Since each pixel is owned by one GPU thread, no atomics are needed for accumulat
 2. Your image looks converged after 50 frames and stops improving, with a faint fixed pattern. What did you forget?
 3. Why must the accumulation buffer be floating point?
 4. What does throughput β represent physically?
+5. Your camera uses a 40° vertical field of view on a 16:9 image. What `fov` do you give Mitsuba if you leave `fov_axis` at its default?
+6. With MAX_DEPTH = 2, list the light paths your loop counts. What changes if you remove the `depth + 1 >= MAX_DEPTH` check?
 
 ---
 
@@ -520,7 +638,41 @@ tfar  = min(max(t0x,t1x), max(t0y,t1y), max(t0z,t1z))
 hit if tnear <= tfar and tfar > 0 and tnear < closest_hit_so_far
 ```
 
-Precompute 1/d once per ray, so the test is multiplies, mins and maxes, with no branches. That suits both SIMD on the CPU (January) and GPU threads.
+Precompute 1/d once per ray, so the test is branch-free multiplies, mins and maxes, which suits CPU SIMD (January) and GPU threads alike.
+
+### Ray-triangle intersection
+
+At a leaf you test the ray o + t·d against each triangle (v0, v1, v2). The standard method is Möller and Trumbore's (1997); derive it once, because every line has a meaning.
+
+A point inside the triangle can be written with two *barycentric* coordinates u and v:
+
+```
+P(u, v) = v0 + u·e1 + v·e2,    e1 = v1 − v0,  e2 = v2 − v0
+inside  ⇔  u ≥ 0, v ≥ 0, u + v ≤ 1
+```
+
+The ray hits that point when o + t·d = v0 + u·e1 + v·e2. Move the unknowns to one side, with s = o − v0:
+
+```
+−t·d + u·e1 + v·e2 = s
+```
+
+That is three equations in three unknowns (t, u, v). Cramer's rule solves it with determinants; a 3×3 determinant of columns a, b, c is the triple product a · (b × c), and rearranging the triple products so cross products are shared gives:
+
+```
+p   = cross(d, e2)
+det = dot(e1, p)              // zero ⇔ ray parallel to the triangle's plane
+if |det| < tiny: miss
+inv = 1 / det
+u   = dot(s, p) · inv;        if u < 0 or u > 1: miss
+q   = cross(s, e1)
+v   = dot(d, q) · inv;        if v < 0 or u + v > 1: miss
+t   = dot(e2, q) · inv;       hit if t_min < t < t_closest
+```
+
+`det` measures how squarely the ray faces the triangle; near zero the ray grazes the plane. The early `u` test rejects many misses after one cross product, which matters because most leaf tests miss. And u and v interpolate vertex normals: (1 − u − v)·n0 + u·n1 + v·n2.
+
+Two cautions. `det` is negative for back faces; a path tracer wants both sides, so test |det| and flip the geometric normal normalise(cross(e1, e2)) to face the ray. And Möller–Trumbore is not *watertight*: a ray through a shared edge can miss both triangles by rounding, giving rare stray pixels along edges. Woop, Benthin and Wald's "Watertight Ray/Triangle Intersection" (2013), used by pbrt-v4, fixes this.
 
 ### A hierarchy of boxes
 
@@ -551,7 +703,7 @@ cost(split) = C_trav + (A_left / A_parent) · N_left · C_tri
 
 C_trav and C_tri are the relative costs of a node visit and a triangle test. Try candidate splits, keep the cheapest, and make a leaf when no split beats simply testing all the triangles.
 
-Testing every possible split is slow. *Binning* is the standard shortcut: divide the box along one axis into, say, 8 to 16 bins, count triangle centroids per bin, and evaluate only the bin boundaries. Jacco Bikker's "How to build a BVH" series walks through exactly this with code and timing at every step, and his tinybvh library is a good place to compare your build later.
+*Binning* avoids testing every split: divide the box along an axis into 8 to 16 bins, count triangle centroids per bin, and evaluate only bin boundaries. Jacco Bikker's "How to build a BVH" series walks through exactly this with code and timings.
 
 ### Worked comparison
 
@@ -563,12 +715,12 @@ GPUs do not like pointers. Store nodes in one array in depth-first order: the le
 
 ```
 struct Node {            // 32 bytes
-    min: vec3<f32>, left_or_first: u32,   // child index, or first triangle
+    min: vec3<f32>, right_or_first: u32,  // right child index, or first triangle
     max: vec3<f32>, count: u32,           // 0 for an internal node
 }
 ```
 
-Fixed-size, aligned records load with few memory transactions, the same coalescing lesson as March. Reorder the triangle array so each leaf's triangles are contiguous.
+For an internal node (count = 0), `right_or_first` holds the right child's index and the left child is implicitly the next node; for a leaf, it holds the index of the first triangle. Fixed-size, aligned records load with few memory transactions, the same coalescing lesson as March. Reorder the triangle array so each leaf's triangles are contiguous.
 
 WGSL has alignment rules for structs in storage buffers (a `vec3<f32>` is aligned to 16 bytes). Lay out the Rust side to match exactly, for example with `#[repr(C)]` and explicit padding, and test that a node written on the CPU reads back identically on the GPU.
 
@@ -578,6 +730,7 @@ WGSL has alignment rules for structs in storage buffers (a `vec3<f32>` is aligne
 2. Why is surface area a good proxy for the probability of a ray hitting a box?
 3. When should a node become a leaf under SAH?
 4. Why visit the nearer child first?
+5. In Möller–Trumbore, what does det = 0 mean geometrically, and why does the code test u before computing v?
 
 ---
 
@@ -595,7 +748,7 @@ Path tracing diverges in three ways:
 - **Path length.** Russian roulette kills some paths at bounce 3 while others continue to bounce 10. Finished threads sit idle.
 - **Memory.** Camera rays through neighbouring pixels are *coherent*: they visit similar nodes, so their loads hit the cache. After one diffuse bounce, rays fly in random directions and touch unrelated nodes. These *incoherent* rays are bound by memory latency, not arithmetic.
 
-So measure primary and secondary rays separately. Expect secondary rays to be much slower per ray, and treat that gap, not the primary-ray number, as the real performance problem.
+So measure primary and secondary rays separately; the secondary-ray number is the real performance problem.
 
 ### Stack-based traversal
 
@@ -616,17 +769,17 @@ Aila and Laine's "Understanding the Efficiency of Ray Traversal on GPUs" (2009) 
 
 The simplest design puts the whole path loop in one compute shader: a *megakernel*. It is easy to write and debug, and it is what you should build first. Its weakness is that a big shader with many material branches uses many registers, which lowers occupancy (March, again), and divergence across materials wastes lanes.
 
-The alternative, from Laine, Karras and Aila's "Megakernels Considered Harmful: Wavefront Path Tracing on GPUs" (2013), splits the work into stages (generate, intersect, shade each material, shadow rays) with queues of rays in buffers between them. Each stage is small and coherent. The cost is memory traffic for the queues and more complex code. A senior choice here is to build the megakernel, profile it, and only split if the profile shows register pressure or material divergence as the limit. Write that decision down.
+The alternative, from Laine, Karras and Aila's "Megakernels Considered Harmful: Wavefront Path Tracing on GPUs" (2013), splits the work into small, coherent stages (generate, intersect, shade each material, shadow rays) with ray queues in buffers between them, at the cost of queue traffic and more code. Build the megakernel, profile it, and split only if the profile shows register pressure or material divergence as the limit.
 
 ### Hardware ray tracing
 
-Since NVIDIA's Turing generation (2018), and later on AMD, Intel and Apple GPUs, many GPUs include fixed-function units that do BVH traversal and ray-triangle tests in hardware. In Vulkan these are exposed through the `VK_KHR_acceleration_structure`, `VK_KHR_ray_tracing_pipeline` and `VK_KHR_ray_query` extensions. You hand the driver your triangles; it builds an opaque acceleration structure (bottom-level per mesh, top-level for instances) in a vendor-specific format, and the hardware traverses it.
+Since NVIDIA's Turing generation (2018), and later on AMD, Intel and Apple GPUs, many GPUs have fixed-function units for BVH traversal and ray-triangle tests. Vulkan exposes them through `VK_KHR_acceleration_structure`, `VK_KHR_ray_tracing_pipeline` and `VK_KHR_ray_query`: you hand the driver triangles, it builds an opaque, vendor-specific acceleration structure, and the hardware traverses it.
 
-That is why this project writes its own BVH first. Hardware ray tracing hides exactly the part that teaches you why tracing is expensive. Once yours works, the stretch milestone adds a Vulkan ray-query backend (through the `ash` crate, or wgpu's own ray-query support, which is experimental and feature-gated at the time of writing; check the current release notes) and compares rays per second on the same scenes. The NVIDIA Vulkan ray tracing tutorial and `vk_mini_path_tracer` are good guides for that backend.
+That hides exactly the part that teaches you why tracing is expensive, so this project writes its own BVH first. The stretch milestone then adds a ray-query backend (through the `ash` crate, or wgpu's ray-query support, which is experimental and feature-gated at the time of writing) and compares rays per second on the same scenes. The NVIDIA Vulkan ray tracing tutorial and `vk_mini_path_tracer` guide that backend.
 
 ### Why wgpu for the main path
 
-wgpu runs on Vulkan, Metal, DirectX 12 and (with limits) in the browser, from one Rust codebase, and compute shaders written in WGSL. It gives you storage buffers, workgroups and timestamp queries, which is all a compute path tracer needs. It works on a laptop with integrated graphics. The cost: fewer low-level controls than raw Vulkan or CUDA, and profiling tools that depend on the backend underneath.
+wgpu runs on Vulkan, Metal, DirectX 12 and (with limits) the browser from one Rust codebase, with WGSL compute shaders, storage buffers, workgroups and timestamp queries: all a compute path tracer needs, even on a laptop. The cost is fewer low-level controls than raw Vulkan or CUDA, and profiling tools that depend on the backend underneath.
 
 ### Measuring
 
@@ -663,25 +816,33 @@ Two practical tricks:
 1. **Demodulate albedo.** Divide the noisy colour by the albedo before filtering and multiply after. Texture detail lives in the albedo, which is clean, so it is not blurred away.
 2. **Filter the running average, not the newest sample.** As more frames accumulate, noise falls and the filter should do less. SVGF (Schied et al., 2017) makes this precise by estimating variance per pixel and adding temporal reprojection for moving cameras; read it once the basic filter works.
 
-Intel Open Image Denoise (OIDN) is a neural denoiser that takes the same inputs (colour, albedo, normal). Run it on the CPU on your saved images as a quality baseline: it tells you how much better a learned filter does than your hand-written one, and at what cost.
+Intel Open Image Denoise (OIDN), a neural denoiser with the same inputs (colour, albedo, normal), run on your saved images, is the quality baseline for your hand-written filter.
 
 ### A denoiser is biased on purpose
 
 Blurring trades variance for bias: the result is smoother but systematically wrong near fine detail. That is fine for display. It is not fine for validation. Always compare the *undenoised* converged image with Mitsuba. Then report the denoiser separately: relMSE against the reference before and after denoising at, for example, 1, 4 and 16 samples per pixel, plus milliseconds per frame.
 
-This is your first meeting with an idea that will return in September. A diffusion model is trained to remove noise from images; your denoiser removes Monte Carlo noise using hand-designed weights. Learned denoisers like OIDN sit in between.
+The idea returns in September: a diffusion model learns to remove noise from images, while your denoiser uses hand-designed weights; OIDN sits in between.
 
 ### Proving correctness: three layers of tests
 
 **Layer 1: the white furnace test.** Put an object inside a uniform environment of radiance 1, with a material that absorbs nothing. Every pixel must be exactly 1, because whatever bounces happen, no energy is lost or gained. A Lambertian sphere with albedo 1 must render to 1.0 everywhere, within noise. A pixel at 1.08 is an energy bug.
 
-For GGX, single-scattering microfacets lose energy at high roughness (Chapter 6), so the full furnace test is not expected to return 1. Use the *weak* white furnace test instead: replace G with G1(wo) and set F = 1. Heitz showed in "Understanding the Masking-Shadowing Function in Microfacet-Based BRDFs" (2014) that this integral must equal exactly 1 for a correct D and G1. It tests the distribution and masking function together.
+For GGX, single-scattering microfacets lose energy at high roughness (Chapter 6), so the full furnace test is not expected to return 1. Use the *weak* white furnace test instead: set F = 1, replace G with G1(wo), and integrate over the **whole sphere** of directions wi, not just the upper hemisphere:
 
-**Layer 2: the chi-square test.** Does `sample()` actually produce directions distributed as `pdf()` says? Draw, say, a million samples, bin them over the sphere (in θ and φ), and compare the histogram with the integral of `pdf()` over each bin. A chi-square statistic says whether the difference is larger than chance allows. pbrt and Mitsuba both test their samplers this way, and Mitsuba 3's Python package includes a chi-square helper you can read for ideas. A pdf off by a constant factor of 2 passes visual inspection and fails this test immediately.
+```
+∫ over the sphere of  D(h) · G1(wo) / (4 · |cos θo|)  dωi  = 1,     h = normalise(wo + wi)
+```
+
+(This is f · |cos θi| with the weak G; the cos θi cancels against the BRDF's denominator.) Heitz showed in "Understanding the Masking-Shadowing Function in Microfacet-Based BRDFs" (2014) that this must equal exactly 1 for a correct D and G1, for every wo and every roughness. It tests the distribution and masking function together.
+
+Why the whole sphere? The facets visible from wo, weighted by D and G1, exactly cover the surface's projected area, and on a rough surface some of them mirror wo *below* the horizon. A single-scattering renderer drops that light, but it is part of the identity. Integrate only the upper hemisphere and the result falls well below 1 at high roughness, even head-on, and you would chase a bug that is not there. Two practical points: D(h) must be zero when h points below the surface (the GGX formula above is symmetric and will not do it for you), and this test is a numerical integral in a unit test, not a rendered image. Estimate it with a few million uniform sphere directions (pdf 1/(4π)) at several values of α and θo.
+
+**Layer 2: the chi-square test.** Does `sample()` produce directions distributed as `pdf()` says? Draw a million samples, bin them over the sphere in θ and φ, and compare the histogram with the integral of `pdf()` over each bin; a chi-square statistic says whether the difference exceeds chance. Mitsuba 3's Python package includes a chi-square helper worth reading. A pdf off by a factor of 2 passes inspection and fails this test at once.
 
 **Layer 3: the reference renderer.** Write each test scene for both your renderer and Mitsuba 3. Render Mitsuba at high sample count (thousands of samples per pixel) and save linear EXR. Compute relMSE and a difference image (your image minus reference, false-coloured red for too bright and blue for too dark). Patterns in the difference image point at bugs: a bright ring around lights suggests MIS double-counting; a uniformly dark glossy object suggests a roughness convention mismatch.
 
-Match everything: camera position, field of view (horizontal or vertical? Mitsuba's `fov_axis` decides), image size, light radiance, material parameters, maximum depth, and no tone mapping. Spend an hour on the Cornell box until it matches before you add anything else.
+Match everything: camera, `fov_axis`, pixel filter, image size, light radiance, material parameters and distribution, `max_depth`, and no tone mapping. Make the Cornell box match before you add anything else.
 
 ### Check your understanding
 
@@ -696,7 +857,7 @@ Match everything: camera position, field of view (horizontal or vertical? Mitsub
 
 **The question.** Given 130 hours, what would an experienced engineer do differently from someone who starts by writing shaders?
 
-**Write a one-page design doc first.** State the goal (match Mitsuba to relMSE below 0.01 on three scenes), the non-goals (volumes, spectral, animation), the architecture, and the test plan. Name the risks: struct layout between Rust and WGSL, the roughness convention, MIS double-counting. An hour here saves days.
+**Write a one-page design doc first.** State the goal (relMSE below 0.01 against Mitsuba on three scenes), the non-goals, the architecture and the test plan. Name the risks: Rust/WGSL struct layout, the roughness and distribution conventions, MIS double-counting. An hour here saves days.
 
 **Build the reference path before the fast path.** Milestone 1 is a slow CPU tracer and the comparison harness, not the GPU. The CPU tracer is easy to debug with prints and a debugger, and it becomes a second reference: when the GPU disagrees, you can compare one pixel's path step by step on both.
 
@@ -704,11 +865,9 @@ Match everything: camera position, field of view (horizontal or vertical? Mitsub
 
 **Baselines for every claim.** SAH against midpoint. MIS against BSDF-only and light-only. Your denoiser against OIDN. Your hardware numbers against the same scene on the same GPU. A number without a baseline cannot be judged.
 
-**Measure the right thing.** Rays per second split by primary and secondary, GPU timestamps, medians over many frames, hardware and driver written down. For quality: relMSE against samples on log-log axes, with the expected slope drawn in.
-
 **Know the failure modes.** Most path tracer bugs are not crashes; they are images that are slightly wrong. The usual list: a missing cosine, a pdf off by a constant, area-to-solid-angle conversion, double-counted lights, shadow acne, correlated random numbers, mismatched cameras, tone-mapped comparisons. Keep this list next to your difference images.
 
-**Make trade-offs explicit.** Megakernel or wavefront, own BVH or hardware, binned or full SAH, a-trous or SVGF: each has a cost. Record each choice with the measurement that justified it. That record is what you will discuss in an interview.
+**Make trade-offs explicit.** Megakernel or wavefront, own BVH or hardware, a-trous or SVGF: record each choice with the measurement that justified it.
 
 **Finish.** A working Cornell box that matches Mitsuba, with plots, is worth more than a half-finished caustics renderer. Cut stretch goals before cutting tests.
 
@@ -729,9 +888,9 @@ Match everything: camera position, field of view (horizontal or vertical? Mitsub
 | m4. Progressive rendering and denoiser | 26 | 7 (accumulation), 9, 10 | Running average with reset on camera move, G-buffer, a-trous denoiser in compute, and a before-and-after error table against OIDN. |
 | m5. Validation against Mitsuba and report | 18 | 3, 10, 11 | Three scenes under relMSE 0.01, error-versus-samples plots for three strategies, a performance profile and the written report. |
 
-The hours add up to 130. If you fall behind, take time from the denoiser's polish, never from the tests.
+The hours add up to 130. May is about 4.4 weeks, so that is about 30 hours a week: roughly m1 in the first week, m2 in the second, m3 in the third, m4 in the fourth, and m5 in the remaining days. If you fall behind, take time from the denoiser's polish, never from the tests.
 
-**Looking ahead to September.** In September you build a differentiable Gaussian-splatting renderer and a small generative model. You will meet the same ideas in new clothes: an image as an integral along rays (volume rendering in NeRF and splatting), estimating that integral efficiently, and removing noise (diffusion). Mitsuba 3 itself is a differentiable renderer; its tutorials on inverse rendering are a good bridge when you get there.
+**Looking ahead to September.** The Gaussian-splatting renderer and generative model reuse these ideas: an image as an integral along rays, estimating it efficiently, and removing noise. September's viewer is also built on this month's wgpu code. Mitsuba 3's inverse-rendering tutorials are a good bridge.
 
 ---
 
@@ -756,6 +915,7 @@ The hours add up to 130. If you fall behind, take time from the denoiser's polis
 
 - Heitz, "Understanding the Masking-Shadowing Function in Microfacet-Based BRDFs" (Journal of Computer Graphics Techniques, 2014).
 - Heitz, "Sampling the GGX Distribution of Visible Normals" (Journal of Computer Graphics Techniques, 2018).
+- Möller and Trumbore, "Fast, Minimum Storage Ray-Triangle Intersection" (Journal of Graphics Tools, 1997), and Woop, Benthin and Wald, "Watertight Ray/Triangle Intersection" (Journal of Computer Graphics Techniques, 2013).
 - Jarzynski and Olano, "Hash Functions for GPU Rendering" (Journal of Computer Graphics Techniques, 2020).
 - Aila and Laine, "Understanding the Efficiency of Ray Traversal on GPUs" (High Performance Graphics, 2009).
 - Laine, Karras and Aila, "Megakernels Considered Harmful: Wavefront Path Tracing on GPUs" (High Performance Graphics, 2013).

@@ -45,7 +45,7 @@ components:
   kind: core
 - id: post
   name: Post-training
-  role: SFT with a masked loss, then GRPO with group-relative advantages.
+  role: SFT with a masked loss, then GRPO with group-relative advantages and a clipped ratio.
   tech: PyTorch
   talksTo:
   - trainer
@@ -91,7 +91,7 @@ interface:
         def __init__(self, module: nn.Module, mesh: DeviceMesh, dp_dim: str = "dp"): ...
         def forward(self, *args):  # all-gather params, run, free
             ...
-    def grpo_advantages(rewards: Tensor, group_size: int) -> Tensor: ...  # (r - mean) / std per group
+    def grpo_advantages(rewards: Tensor, group_size: int, eps: float = 1e-6) -> Tensor: ...  # (r - mean) / (population std + eps) per group
 decisions:
 - choice: Write the sharding wrapper yourself, then compare with FSDP2 and TorchTitan
   instead: Call FSDP from the start
@@ -102,5 +102,5 @@ decisions:
 - choice: Fix the eval split, metric and seeds before the ablation runs
   instead: Decide after seeing results
   why: Choosing the comparison after the fact turns noise into findings.
-watchOut: A distributed trainer can be fast and silently wrong. Keep the single-GPU equivalence test in CI, and never trust
-  a gain smaller than the spread across seeds.
+watchOut: A distributed trainer can be fast and silently wrong. Keep the single-GPU equivalence test in CI, comparing
+  gradient norms as well as loss, and never trust a gain smaller than the spread across seeds.

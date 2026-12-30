@@ -56,7 +56,7 @@ components:
 - id: sandbox
   name: Sandbox broker
   role: Runs tools with no network by default, a read-only view and resource limits.
-  tech: bubblewrap · seccomp · Landlock
+  tech: bubblewrap · seccomp · Landlock launcher · cgroups
   talksTo: []
   kind: core
 - id: filter
@@ -74,7 +74,7 @@ components:
   kind: offline
 - id: engine
   name: July inference engine
-  role: Serves the planner and quarantined models.
+  role: Serves the planner and quarantined models, with July's tool calling, constrained JSON and prefix caching.
   tech: Rust · CUDA
   talksTo: []
   kind: external

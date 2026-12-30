@@ -1,7 +1,8 @@
 overview: An engine that runs open language models such as Llama and Qwen on one GPU and answers many chat requests at
   once. A scheduler changes the running batch at every step, the key-value cache is kept in small pages, and weights can
-  be stored in 4 or 8 bits. A small draft model guesses tokens that the large model checks in one pass, and the whole
-  thing speaks the OpenAI API and is measured against vLLM and llama.cpp.
+  be stored in 4 or 8 bits, and pages holding a shared prompt prefix are reused across requests. A small draft model
+  guesses tokens that the large model checks in one pass, and the whole thing speaks the OpenAI API, including tool
+  calls whose JSON is guaranteed to parse, and is measured against vLLM and llama.cpp.
 learn:
 - name: Bytes and FLOPs per token
   ref: kipply-inference-arithmetic
@@ -9,12 +10,12 @@ learn:
   ref: pagedattention
 - name: Continuous batching
   ref: article-anyscale-continuous-batching
-- name: Weight quantisation
-  ref: awq
+- name: Prefix caching
+  ref: docs-vllm-design-prefix-caching
+- name: Constrained decoding
+  ref: vllm-blog-structured-decoding-intro
 - name: Speculative sampling
   ref: speculative-decoding-leviathan
-- name: Tail latency
-  ref: paper-tail-at-scale
 stats:
 - value: '2'
   label: 'baselines: vLLM and llama.cpp, same GPU'
@@ -25,7 +26,7 @@ stats:
 components:
 - id: api
   name: OpenAI API
-  role: Streams chat completions over server-sent events.
+  role: Streams chat completions and tool calls over server-sent events.
   tech: Rust · axum · tokio
   talksTo:
   - sched
@@ -40,7 +41,7 @@ components:
   kind: core
 - id: blocks
   name: Block manager
-  role: Allocates fixed-size KV pages and keeps block tables.
+  role: Allocates KV pages, keeps block tables, reuses cached prefix pages by hash.
   tech: Rust
   talksTo: []
   kind: core
@@ -54,7 +55,7 @@ components:
   kind: core
 - id: sampler
   name: Sampler and verifier
-  role: Samples tokens and accepts or rejects draft tokens.
+  role: Samples under a JSON grammar mask; accepts or rejects draft tokens.
   tech: Rust · CUDA
   talksTo:
   - api
@@ -81,15 +82,15 @@ components:
   kind: external
 flow:
 - component: api
-  text: A request arrives at **/v1/chat/completions** and is tokenized.
+  text: A request arrives at **/v1/chat/completions**; its messages and tools are rendered by the chat template and tokenized.
 - component: sched
   text: It joins the waiting queue and enters the **running batch** at the next step.
 - component: blocks
-  text: The block manager hands out **KV pages** and records them in the sequence's block table.
+  text: The block manager reuses **cached pages** for the longest matching prefix and hands out new KV pages for the rest.
 - component: runner
   text: One batched step runs **prefill** for new prompts and **decode** for the rest.
 - component: sampler
-  text: Tokens are sampled, or draft tokens are **verified** with the rejection rule.
+  text: Tokens are sampled, masked by the **tool-call grammar** when needed, or draft tokens are **verified** with the rejection rule.
 - component: api
   text: New tokens stream back; finished sequences free their pages.
 interface:
@@ -107,6 +108,9 @@ decisions:
 - choice: Fixed-size KV pages with block tables
   instead: One contiguous buffer per sequence sized for the maximum length
   why: Paging wastes at most one partial page per sequence, so far more sequences fit.
+- choice: Grammar-constrained decoding for tool-call arguments
+  instead: Parse free text and retry when the JSON is invalid
+  why: A mask over the vocabulary makes every call parse on the first try, which small models need.
 - choice: Rejection-based speculative sampling
   instead: Accept draft tokens that match the target's greedy choice
   why: The rejection rule provably keeps the target model's distribution for any temperature.

@@ -2,13 +2,13 @@
 
 **The book for Project 6, June 2027.**
 
-**Who it is for.** You finished February's storage engine, so you can write Rust with traits, ownership and a little async, and you know what a write-ahead log and an fsync are for. You have never built a distributed system. By the end of this book you should be able to explain, on a whiteboard and without notes, why Raft is safe, what linearisable means, why a simulator finds bugs that a unit test never will, and what you give up when you pick consistency over availability.
+**Who it is for.** You finished February's storage engine, so you can write Rust with traits and ownership, and you know what a write-ahead log and an fsync are for. You have never built a distributed system, or async Rust; Chapter 9 teaches async Rust and Tokio from the start. By the end of this book you should be able to explain, on a whiteboard and without notes, why Raft is safe, what linearisable means, why a simulator finds bugs that a unit test never will, and what you give up when you pick consistency over availability.
 
 **What you build.** A key-value store on several machines that keeps every acknowledged write through crashes and network splits, moves shards between groups, and answers as if there were one copy of the data, proven with a deterministic simulator and chaos tests.
 
 ## How to read this book
 
-Read Chapters 1 to 3 before you write any code. They give you the vocabulary: failures, time, and what "agreement" means. Chapters 4 to 6 are Raft itself, in the order you will build it. Chapter 7 is about what clients are promised, and the trade-offs behind that promise. Chapter 8 is sharding. Chapters 9 and 10 are about testing, and they come late in the book only because they need the earlier ideas. In the project they come first: you build the simulator in week one.
+Read Chapters 1 to 3 before you write any code. They give you the vocabulary: failures, time, and what "agreement" means. Chapters 4 to 6 are Raft itself, in the order you will build it. Chapter 7 is about what clients are promised, and the trade-offs behind that promise. Chapter 8 is sharding. Chapters 9 and 10 are about testing, and they come late in the book only because they need the earlier ideas. In the project they come first: you build the simulator in week one. Chapter 9 also teaches async Rust and Tokio for Milestone 5's production runtime.
 
 Chapter 11 is about how a senior engineer would run this month. Chapter 12 maps each milestone to the chapters it needs, so if you are about to start a milestone, look there first.
 
@@ -63,10 +63,6 @@ And for the network:
 - **Partially synchronous.** The network behaves asynchronously for a while, then eventually behaves synchronously long enough for progress. This is the model most practical systems, Raft included, are designed for.
 
 Raft assumes crash-recovery nodes and an asynchronous network that sometimes behaves. It promises that nothing bad ever happens even if the network is terrible, and that good things happen once the network calms down. Keep that split in mind. It becomes the safety and liveness distinction in Chapter 3.
-
-### The fallacies
-
-The well-known "fallacies of distributed computing" (the network is reliable, latency is zero, and so on) are worth one read. Notice that every one of them, when false, shows up as one of the five cases above.
 
 ### Timeouts are guesses
 
@@ -127,7 +123,7 @@ A **Lamport clock** is a counter on each process that respects happened-before:
 // on receive(m):          clock = max(clock, m.clock) + 1
 ```
 
-If `a -> b` then `clock(a) < clock(b)`. The converse does not hold: a smaller number does not mean "happened before". Vector clocks fix that at the cost of one counter per process, and the Dynamo paper uses them to detect conflicting writes. Raft does not need them, because it avoids conflicts by having one leader decide the order.
+If `a -> b` then `clock(a) < clock(b)`. The converse does not hold: a smaller number does not mean "happened before". Raft avoids needing anything stronger by having one leader decide the order.
 
 ### Raft's logical clock: the term
 
@@ -143,7 +139,7 @@ So a leader that was cut off by a partition, and still believes it leads term 4,
 Two places in this project tempt you to rely on physical time again.
 
 - **Leader leases.** A leader could answer reads locally for a while after a heartbeat round, on the grounds that no new leader can be elected before the followers' election timeouts expire. That is only safe if clocks run at roughly the same rate, so the Raft dissertation treats it as an optimisation that depends on a bound on clock drift. Chapter 7 covers the safer ReadIndex alternative.
-- **Spanner.** Google's Spanner does use physical time for global ordering, but its TrueTime API returns an interval with an explicit uncertainty bound and waits that uncertainty out before committing. The lesson is not "clocks are fine". It is "clocks are fine if you know and pay for their error".
+- **Spanner.** Google's TrueTime returns an interval with an explicit uncertainty bound, and Spanner waits it out before committing: clocks are fine if you know and pay for their error.
 
 In your simulator (Chapter 9) the simulator owns time. Node code never reads a clock at all; it is told the current time. That one rule is what makes replay possible, and it also lets you test clock jumps and drift on purpose.
 
@@ -275,8 +271,6 @@ The up-to-date rule makes sure a new leader already has every committed entry. A
 
 If two followers time out at the same moment, both become candidates, each votes for itself, and the others split their votes. Nobody wins; both time out again. If timeouts were fixed, this could repeat forever. Raft draws each timeout at random from a range, so one candidate usually starts first and collects the votes before the other wakes up. This is the FLP escape from Chapter 3 in action: randomness and timing give liveness, and never touch safety.
 
-A worked example with a 150 to 300 ms range and a 5 ms round trip: if node A's timer fires at 170 ms and B's at 230 ms, A has 60 ms to collect votes, which is a dozen round trips. A split vote needs two timers within about one round trip of each other, which is rare.
-
 ### A practical extension: PreVote
 
 A node cut off by a partition keeps timing out and raising its term; when it reconnects, its high term forces a healthy leader to step down. The dissertation's **PreVote** fixes this: a candidate first asks whether a majority would vote for it, and only then raises its term. It is a stretch goal and a good simulator experiment.
@@ -377,6 +371,8 @@ The Raft paper gives the full proof, and there is a TLA+ specification of Raft i
 Three things must be on disk before a node replies to any message that depends on them: `current_term`, `voted_for`, and the log entries. Your February write-ahead log is exactly the right tool. Two design choices to measure:
 
 - **Group commit.** Batching many entries into one fsync raises throughput a lot. Measure fsyncs per second on your machine with a tight loop first; it is the ceiling for an unbatched design.
+- **Leader writes in parallel with replication.** The Raft dissertation (section 10.2.1) points out that the leader may send `AppendEntries` to followers while it is still writing the same entries to its own disk. It counts itself towards the majority only once its own fsync has finished. Measure write latency with and without this; on a slow disk it can remove most of one fsync from the critical path.
+
 The state machine's data can also live in the February engine, but it does not need its own fsync on every apply: after a crash, the node can rebuild it by replaying the committed log from the last snapshot.
 
 ### Check your understanding
@@ -433,7 +429,9 @@ The standard fix is **client sessions**:
 - The state machine keeps, per client, the highest applied `seq` and its reply.
 - When applying an entry whose `seq` is not higher than the stored one, it skips the command and returns the saved reply.
 
-Because the table is updated as part of applying the log, every replica makes the same decision. Sessions also need expiry, or the table grows forever; expiry must itself be decided through the log, for example by a timestamp the leader writes into entries, never by each replica's local clock.
+Because the table is updated as part of applying the log, every replica makes the same decision. This scheme assumes each client has at most one request outstanding at a time towards a given table, so "highest `seq`" is enough to recognise a duplicate.
+
+Once the store is sharded (Chapter 8), keep sessions **per shard**: key the table by `(shard, client_id)` and let the client number requests separately per shard. A single per-client counter breaks. A client talking to shards in parallel has `seq = 5` outstanding to shard X in group G1 (being retried) and `seq = 6` to shard Y in group G3, which applies it. Then X moves to G3. G3 already holds "highest `seq` = 6", so the retried `seq = 5` looks like a duplicate: it gets another request's saved reply and the write is never applied. A per-client entry also cannot be split when one shard leaves a group. Per-shard tables travel with their shard and always answer for the right counter. Sessions also need expiry, or the table grows forever; expiry must itself be decided through the log, for example by a timestamp the leader writes into entries, never by each replica's local clock.
 
 ### Finding the leader
 
@@ -472,9 +470,9 @@ client C:                                             |-- get(x) -> 0 --|   VIOL
 
 Once any client has seen 1, a later read cannot go back to 0. This is exactly what happens if C's read is served by a follower that has not caught up, or by an old leader that does not yet know it has been replaced.
 
-Linearisability is about real time: if you finish a write and then tell a friend by phone, the friend's read will see it. Weaker models (sequential, causal, eventual) drop parts of this promise; the Jepsen consistency-models page draws the full map.
+Weaker models (sequential, causal, eventual) drop parts of this real-time promise; the Jepsen consistency-models page draws the full map.
 
-It is not serialisability, which is about multi-object transactions. February's MVCC gave you snapshot isolation on one machine; this month gives linearisable single-key operations across machines. Both together is strict serialisability, as in Spanner or FoundationDB, and is out of scope.
+It is not serialisability, which is about multi-object transactions. February's MVCC gave you snapshot isolation on one machine; this month gives linearisable single-key operations across machines. The two together are not strict serialisability, which means every multi-key transaction appears to take effect at one instant between its call and return. Snapshot isolation is not even serialisable (it allows write skew), and linearisability says nothing about operations spanning several keys. Spanner and FoundationDB get strict serialisability from distributed transactions on top of replication; that is out of scope here.
 
 ### Making reads linearisable
 
@@ -555,14 +553,15 @@ The difficulty is the handoff. For a moment, G1 is giving up `[p,z)` and G3 is t
    When G1 applies it, G1 stops serving [p,z). Any later write to [p,z) gets "wrong group".
 3. G3 appends "enter config 8"; it knows it will own [p,z) but has no data yet,
    so it answers requests for [p,z) with "retry later".
-4. G3 pulls the shard data from G1, plus G1's client-session entries for those keys.
+4. G3 pulls the shard data from G1, plus the shard's own session table
+   (sessions are kept per shard, Chapter 6).
 5. G3 appends "install shard [p,z) at config 8" to its log. When applied, it serves [p,z).
 6. G3 tells G1, which appends "delete shard [p,z)" and frees the space.
 ```
 
 Because steps 2 and 5 are log entries, every replica of each group switches at the same point in the order of operations, so no replica can serve a stale shard. Copying the session table in step 4 keeps exactly-once semantics across the move: a client that retries a write after it moved must not have it applied a second time by G3. Groups must process configurations strictly one at a time and in order, or ranges can be lost between configurations.
 
-The window between steps 2 and 5 is when that range is unavailable for writes. Measure it under load; it is one of the numbers in your Done-when list. Shortening it, by copying most of the data in advance and only the tail during the switch, is a sensible stretch goal once the simple version is proven.
+The window between steps 2 and 5 is when that range is unavailable for writes. Measure it under load: record, from the client histories, the longest gap between the last write G1 acknowledged for the range and the first write G3 acknowledged. It is one of the numbers in your Done-when list. Shortening it, by copying most of the data in advance and only the tail during the switch, is a sensible stretch goal once the simple version is proven.
 
 ### Balancing
 
@@ -574,6 +573,7 @@ A simple balancer is enough: keep the number of ranges per group within one of e
 2. With `hash mod N`, what fraction of keys move when N goes from 4 to 5? With a consistent-hashing ring?
 3. What breaks if G1 stops serving a range by checking the configuration group directly instead of through its own log?
 4. Why must the client-session table move with the shard? Write the double-apply schedule that happens if it does not.
+5. Why are sessions kept per shard rather than per client? Write the schedule in which a single per-client counter loses a write.
 
 ## Chapter 9. Why does a deterministic simulator find bugs that tests miss?
 
@@ -607,23 +607,105 @@ The cleanest design is the one sketched in Chapter 4: **each node is a pure stat
 ```rust
 loop {
     let (time, event) = queue.pop_earliest();       // ties broken by a sequence number
+    if !alive[event.target] {
+        continue;                                    // a crashed node receives nothing:
+    }                                                // its messages and timers are dropped
     let outputs = nodes[event.target].step(time, event.input);
+    // 1. Make this step's writes durable first. Raft's rule is "persist, then reply",
+    //    so no message from this step may leave before its Persist has completed.
+    for o in &outputs {
+        match o {
+            PersistMeta { term, voted_for } => disk.save_meta_and_fsync(event.target, *term, *voted_for),
+            Persist(entries)                => disk.append_and_fsync(event.target, entries),
+            _ => {}
+        }
+    }
+    // 2. Only now release messages, timers and client replies.
     for o in outputs {
         match o {
             Send(to, msg) => if !net.drop(&mut rng) {
                 queue.push(time + net.delay(&mut rng), to, Input::Message(msg))
             },
-            Persist(e)    => disk.write(event.target, e),   // durable once acknowledged
             SetTimer(d)   => queue.push(time + d, event.target, Input::Tick),
             Reply(c, r)   => history.record_return(c, r, time),
+            Persist(_) | PersistMeta { .. } => {}       // already handled above
         }
     }
-    faults.maybe_inject(&mut rng, &mut nodes, &mut net, &mut disk);
+    faults.maybe_inject(&mut rng, &mut alive, &mut nodes, &mut net, &mut disk);
     invariants.check(&nodes)?;                       // after every single step
 }
 ```
 
-The production runtime is a thin loop that feeds the same `step` from Tokio sockets and timers. Keep it small enough to review by eye, because the simulator never runs it.
+Two details hide real bugs if you get them wrong:
+
+- **Persist before send.** If a `Send` were queued before its `Persist` was durable, a crash between them would let a vote escape that the node forgets on restart: the very "skipped vote persist" bug the simulator must catch, not commit. If you later model disk latency, hold the step's sends until the simulated fsync completes.
+- **Dead nodes receive nothing.** A crash marks the node dead and discards its memory and un-fsynced writes. Messages and timers for a dead node are dropped when due; on restart it is rebuilt from its disk with fresh timers.
+
+The production runtime is a thin loop that feeds the same `step` from Tokio sockets and timers. Keep it small enough to review by eye, because the simulator never runs it. You have not written async Rust before, so the next section teaches exactly as much as this runtime needs.
+
+### The production runtime: async Rust and Tokio from the start
+
+**The question.** A real node waits on many things at once: four peers, many clients and a timer. How do you write that without one thread per connection and a pile of locks?
+
+**Futures.** An `async fn` does not run when you call it. It returns a **future**, a value describing work that will finish later, and nothing happens until something polls it. Inside an async function, `.await` means "if this is not ready, pause me here and let other work run; resume me when it is". The pause points are explicit, so many futures can share one thread.
+
+**The runtime.** Something must poll the futures and notice when a socket has data or a timer expires. Tokio does this: a scheduler that runs **tasks** (futures handed to it with `tokio::spawn`) on a small thread pool, an I/O driver built on epoll on Linux, and timers. Tasks are cheap, so one per connection is fine.
+
+```rust
+#[tokio::main]
+async fn main() -> std::io::Result<()> {
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:7001").await?;
+    loop {
+        let (socket, addr) = listener.accept().await?;   // waits without blocking a thread
+        tokio::spawn(async move {                        // `move`: the task owns socket and addr
+            if let Err(e) = handle_connection(socket, addr).await {
+                eprintln!("{addr}: {e}");
+            }
+        });
+    }
+}
+```
+
+Three rules prevent most beginner mistakes:
+
+- **A spawned task must own what it uses.** `tokio::spawn` needs a `'static + Send` future, because the task may outlive its spawner and move between threads. Move owned values in, clone `Arc`s, or use channels.
+- **Never block inside a task.** `std::thread::sleep`, long computation or a blocking `fsync` stalls every task on that thread. Use `tokio::time::sleep`, and run fsync with `tokio::task::spawn_blocking` or on one dedicated disk thread.
+- **TCP is a byte stream.** One read can return half a message or two. Prefix each serde-encoded message with a `u32` length and read with `AsyncReadExt::read_exact`; `tokio-util`'s `LengthDelimitedCodec` does this once you understand it.
+
+**The shape of the runtime.** One task owns the `Node`, so there are no locks. Reader tasks decode messages from peers and clients into the node's inbox, a `tokio::sync::mpsc` channel; one writer task per peer drains an outgoing channel. The node task waits for a message or the timer with `tokio::select!`:
+
+```rust
+async fn run_node(mut node: RaftNode, mut inbox: mpsc::Receiver<Input>,
+                  peers: PeerSenders, mut disk: DiskHandle, clients: ClientReplies) {
+    let mut deadline = tokio::time::Instant::now() + node.initial_timeout();
+    loop {
+        let input = tokio::select! {
+            Some(input) = inbox.recv() => input,
+            _ = tokio::time::sleep_until(deadline) => Input::Tick,
+        };
+        let outputs = node.step(clock.now(), input);     // the same step the simulator calls
+        // Persist first, exactly as in the simulator: wait for the fsync to finish.
+        let (persists, rest): (Vec<_>, Vec<_>) = outputs.into_iter().partition(Output::is_persist);
+        if !persists.is_empty() {
+            disk.write_and_fsync(persists).await;          // runs on the disk thread
+        }
+        for o in rest {
+            match o {
+                Output::Send(to, msg) => peers.try_send(to, msg), // full queue: drop it; Raft retries
+                Output::SetTimer(d)   => deadline = tokio::time::Instant::now() + d,
+                Output::Reply(c, r)   => clients.reply(c, r),
+                _ => unreachable!(),
+            }
+        }
+    }
+}
+```
+
+`clock.now()` is monotonic time; the simulator passes simulated time in the same parameter. A real node keeps two deadlines (election and heartbeat) in the same `select!`.
+
+The runtime makes no Raft decisions; everything interesting is inside `step`, already tested by the simulator. `tokio::select!` picks randomly among ready branches and the scheduler's interleaving is not under your control, which is fine for code that is never replayed and is exactly why node logic must not live here.
+
+**Learning it.** Milestone 5 includes about 8 hours for this. Work through the official Tokio tutorial (spawning, shared state, channels, I/O, framing, `select!`) with *Asynchronous Programming in Rust* for the ideas behind futures, then build a two-node echo cluster with length-prefixed framing before connecting the real node.
 
 ### Invariants: what the simulator checks
 
@@ -632,7 +714,7 @@ A simulator that never asserts anything only finds crashes. Check Raft's propert
 - at most one leader per term (keep a global map from term to leader);
 - Log Matching between every pair of nodes;
 - a committed entry never changes or disappears from any node that has it;
-- every node's applied state is a prefix of every other's;
+- for any two nodes, one node's applied log is a prefix of the other's (they never apply different commands at the same index);
 - `commit_index` never decreases; `current_term` never decreases, even across a crash.
 
 And at the end of each run, a liveness check: once faults stop, a leader is elected and every submitted request completes within some simulated time.
@@ -647,6 +729,8 @@ And at the end of each run, a liveness check: once faults stop, a leader is elec
 2. Why check invariants after every step rather than at the end of a run?
 3. Why does the simulator need its own disk model, and what should happen to un-fsynced writes on a crash?
 4. What does the simulator not test, and which chapter covers it?
+5. In the simulator loop, why must a step's `Persist` outputs be completed before its `Send` outputs are queued? Describe the bug the simulator would hide if they were not.
+6. Why must the node task never call a blocking `fsync` directly, and what do you use instead?
 
 ## Chapter 10. How do you know the real cluster is correct?
 
@@ -657,11 +741,30 @@ And at the end of each run, a liveness check: once faults stop, a leader is elec
 Kyle Kingsbury's Jepsen project tests real databases by running them on real nodes, sending concurrent client operations, injecting faults (partitions, process kills, pauses, clock changes), recording every operation with its call and return times, and then checking the recorded **history** against a consistency model. It has found consistency bugs in many well-known databases. You will build a small version in Rust:
 
 - **Cluster:** 5 local processes (or containers), each with its own data directory.
-- **Faults:** `kill -9` and restart; partitions with `iptables` rules; delay and loss with `tc netem`; `SIGSTOP` and `SIGCONT` to simulate a long pause.
+- **Faults:** `kill -9` and restart; partitions with `iptables` rules; delay and loss with `tc netem`; `SIGSTOP` and `SIGCONT` to simulate a long pause; clock jumps and lost un-fsynced writes, as described below.
 - **Clients:** several concurrent clients doing random `get`, `put` and compare-and-set on a small set of keys, so operations collide.
 - **History:** every call logged as `invoke` and then `ok`, `fail`, or `info` (timed out, outcome unknown).
 
 That last outcome is Chapter 1 again. A timed-out write may or may not have happened, so the checker must allow either, by treating its return time as "never".
+
+### What `kill -9` does not test
+
+`kill -9` kills the process, but the operating system and its page cache survive, so every `write` reaches the disk eventually, fsync or not. It tests crash recovery, not your fsync discipline: a node that never fsyncs its vote passes every `kill -9` test. To lose un-fsynced writes you must take the page cache away too:
+
+- **The simulator's disk model** (Chapter 9) drops un-fsynced writes on every simulated crash. That is your main defence.
+- **LazyFS**, a FUSE file system built for this kind of test (Jepsen supports it), holds written data until `fsync` and can be told to discard what is unsynced. Put data directories on it and pair a `kill -9` with "drop unsynced data".
+- **A virtual machine hard reset**, which loses the guest's page cache like pulling the plug.
+
+Plant the skipped vote persist and confirm that your method catches it while plain `kill -9` does not.
+
+### How to make clocks jump
+
+Local processes share one kernel clock, so `date -s` moves every node at once, and it does not touch the monotonic clock (`CLOCK_MONOTONIC`, behind Rust's `Instant`) that timeouts use. You need a per-node clock:
+
+- **A clock seam in your runtime.** The node already gets `now` from `clock.now()`. In test builds, add a control command that offsets that clock or changes its rate ("jump 5 s forward", "run 1.5 times fast"), and let the chaos harness send it at random times.
+- **libfaketime**, loaded with `LD_PRELOAD`, intercepts the C library's time functions and shows one process a shifted or sped-up time. Rust's standard library reads time through them on Linux, so a stray `Instant::now()` outside the seam is exposed. Check its documentation for which clocks your version fakes.
+
+With ReadIndex, safety must not depend on clocks: the checker should still accept every history, and a fast clock only causes needless elections, seen as latency spikes. With lease reads (a stretch), a jump beyond the drift bound is the fault that breaks them, and the checker should catch it.
 
 ### Checking linearisability
 
@@ -685,12 +788,26 @@ Record throughput and p50 and p99 latency for 3 and 5 replicas, and state the ma
 1. Why must a timed-out write be allowed to take effect at any time after its call?
 2. Why is partitioning by key valid for a key-value store but not for a multi-key transaction?
 3. Your checker accepts 50 runs. What else must be true before you believe the system is correct?
+4. A node forgets to fsync its vote. Why does a `kill -9` test not find it, and what would?
+5. Why does `date -s` on your laptop not test clock jumps for a five-process local cluster?
 
 ## Chapter 11. How would a senior engineer run this month?
 
 **The question.** You understand the pieces. How do you sequence them so that June ends with a system you can defend?
 
 **Write the design doc first, one page.** State the failure model (crash-recovery, asynchronous network, no Byzantine faults), the guarantee (linearisable single-key operations, exactly-once writes), and the non-goals (transactions, geo-replication). Then list the invariants from Chapter 9. If you cannot write an invariant down, you do not yet understand the feature.
+
+**Plan the month to fit the month.** June has 30 days, about 4.3 weeks, and the project is 130 hours, so plan about 30 hours a week:
+
+| Week | Hours | Work | Milestones |
+|---|---|---|---|
+| 1 | 30 | Simulator with an echo node, seed replay, fault injection (20 h); leader election (10 h) | M1 complete, M2 started |
+| 2 | 30 | Replication, commit rules, persistence, invariants under faults (24 h); client sessions (6 h) | M2 complete, M3 started |
+| 3 | 30 | ReadIndex, snapshots, membership change (18 h); configuration group and range map (12 h) | M3 complete, M4 started |
+| 4 | 30 | Shard migration and its window (10 h); async Rust and Tokio, the production runtime, chaos faults (20 h) | M4 complete, M5 started |
+| Last 2 days | 10 | Checker runs, planted bugs, latency curves, write-up | M5 complete |
+
+That is 20, 34, 24, 22 and 30 hours for Milestones 1 to 5, 130 in all. If a week overruns, cut a stretch goal, never the checker or the planted bugs.
 
 **Build the harness before the feature.** Week one is the simulator, with a trivial "echo" node, plus replay from a seed and a test that runs the same seed twice and compares traces byte for byte. Every later feature arrives already under test.
 
@@ -702,7 +819,7 @@ Record throughput and p50 and p99 latency for 3 and 5 replicas, and state the ma
 
 **Failure modes to expect.** Liveness bugs (no leader for a long time) look like hangs, not errors; add a liveness check. Slow tests mean too few seeds; profile the simulator. Disagreement between simulator and real cluster means the thin runtime is doing something the simulator does not model.
 
-**Where this leads.** In July your inference engine will run several replicas behind a router: the router's view of which replica holds which cached prefix is a sharding and staleness problem. In August your distributed trainer runs collective operations in lockstep across GPUs, where one slow or failed rank stalls everyone; checkpointing and restart are the crash-recovery model from Chapter 1 on a larger scale. The habits of this month, invariants, seeds and histories, carry straight over.
+**Where this leads.** July's inference engine is a single server with no router or replicas; spreading it over replicas later would turn its prefix cache into the placement and staleness problem of Chapter 8, but that is beyond July. In August your distributed trainer runs collective operations in lockstep across GPUs, where one slow or failed rank stalls everyone; checkpointing and restart are the crash-recovery model from Chapter 1 on a larger scale. The habits of this month, invariants, seeds and histories, carry straight over.
 
 ### Check your understanding
 
@@ -713,11 +830,11 @@ Record throughput and p50 and p99 latency for 3 and 5 replicas, and state the ma
 
 | Milestone | Hours | Read first | Key outcome |
 |---|---|---|---|
-| Deterministic simulator | 22 | 1, 2, 9, 11 | Seeded runs replay exactly; faults injectable |
+| Deterministic simulator | 20 | 1, 2, 9, 11 | Seeded runs replay exactly; faults injectable; persist completes before send |
 | Raft core | 34 | 3, 4, 5 | Election and replication pass thousands of seeds with invariants on |
-| Linearisable KV and membership change | 26 | 6, 7 | Sessions, ReadIndex, snapshots, one-at-a-time membership change |
-| Sharding and rebalancing | 24 | 8 | Ranges move between groups with no lost or doubled writes |
-| Chaos testing and checker | 24 | 7, 10 | Checker passes clean runs, catches all planted bugs; latency curves published |
+| Linearisable KV and membership change | 24 | 6, 7 | Per-shard sessions, ReadIndex, snapshots, one-at-a-time membership change |
+| Sharding and rebalancing | 22 | 6, 8 | Ranges move between groups with no lost or doubled writes; unavailability window measured |
+| Tokio runtime, chaos testing and checker | 30 | 7, 9 (the Tokio section), 10 | Production runtime on Tokio; checker passes clean runs, catches all planted bugs; latency curves published |
 
 ## Further reading
 
@@ -734,9 +851,10 @@ From the Library:
 - *Testing Distributed Systems for Linearizability*, Athalye, and *Porcupine*.
 - *TigerBeetle: VOPR*, *Simulation and Testing (FoundationDB docs)* and *FoundationDB: A Distributed Unbundled Transactional Key Value Store*.
 - *turmoil: deterministic simulation testing for Rust*.
+- *Asynchronous Programming in Rust*, for futures, `async` and `.await`.
 - *CAP Twelve Years Later: How the "Rules" Have Changed*, Brewer.
 - *Dynamo: Amazon's Highly Available Key-value Store* and *Spanner: Google's Globally-Distributed Database*, for the AP and the clock-based alternatives.
 - *Designing Data-Intensive Applications* (2nd edition), chapters on replication, partitioning and consistency.
 - *6.5840 Lab 3: Raft*, MIT's Raft lab; the course's later sharded key-value lab has the same shape as Milestone 4.
 
-Official sources outside the Library: Abadi, *Consistency Tradeoffs in Modern Distributed Database System Design* (IEEE Computer, 2012), for PACELC; Gilbert and Lynch, *Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services* (2002), for the CAP proof.
+Official sources outside the Library: the Tokio tutorial on the Tokio project site, for the production runtime; the LazyFS and libfaketime project documentation, for the crash and clock faults in Chapter 10; Abadi, *Consistency Tradeoffs in Modern Distributed Database System Design* (IEEE Computer, 2012), for PACELC; Gilbert and Lynch, *Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services* (2002), for the CAP proof.

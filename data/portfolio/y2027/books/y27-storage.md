@@ -124,7 +124,7 @@ impl Drop for PageGuard<'_> {
 }
 ```
 
-This tiny pattern solves a classic buffer-pool bug. Whoever fetches a page gets a `PageGuard`. When the guard goes out of scope, for any reason, including an early `return` or an error, `drop` unpins the page. You cannot forget to unpin, and the `'a` makes it impossible to keep a guard after the pool is gone. This is called RAII (resource acquisition is initialisation), and you saw a version of it in C++ in January; Rust makes it the default.
+This tiny pattern solves a classic buffer-pool bug. Whoever fetches a page gets a `PageGuard`. When the guard goes out of scope, for any reason, including an early `return` or an error, `drop` unpins the page. Forgetting to unpin becomes very hard, though not impossible: safe Rust can still skip `drop` with `std::mem::forget(guard)`, or by storing guards in an `Rc` cycle, so the pool's tests should still check that every pin count returns to zero. The `'a` does make it impossible to keep a guard after the pool is gone. This is called RAII (resource acquisition is initialisation), and you saw a version of it in C++ in January; Rust makes it the default.
 
 ### Errors are values
 
@@ -160,7 +160,7 @@ In week one, do Rustlings and Rust book chapters 1 to 10, then 13, 15 and 16, an
 ### Check your understanding
 
 1. Why does moving a `Vec` into a function make the original variable unusable, and what problem does that prevent?
-2. Explain in one sentence why `PageGuard` with a `Drop` impl makes it impossible to leak a pin.
+2. Explain in one sentence why `PageGuard` with a `Drop` impl makes leaking a pin very hard, and name one way safe Rust can still leak it.
 3. When should a storage engine return `Err` and when should it `panic!`?
 4. Why is a page id better than a reference for linking B+tree nodes?
 
@@ -281,7 +281,7 @@ LRU (least recently used) is the obvious policy, but keeping a perfectly ordered
   [p7 r=1] -> [p2 r=0] -> [-- ] -> [p19 r=1] -> back to p7
 ```
 
-On each access, set the frame's reference bit to 1. To find a victim, move the hand: if the frame is pinned, skip it; if its bit is 1, clear it to 0 and move on (a "second chance"); if its bit is 0 and it is unpinned, evict it. A frame that was used recently survives one sweep. CMU 15-445 has you build exactly this; their notes on pin counts and policies are worth reading alongside.
+On each access, set the frame's reference bit to 1. To find a victim, move the hand: if the frame is pinned, skip it; if its bit is 1, clear it to 0 and move on (a "second chance"); if its bit is 0 and it is unpinned, evict it. A frame that was used recently survives one sweep. CMU 15-445's BusTub project also has you build a buffer pool, but its replacement policy changes between semesters (recent ones have used LRU-K rather than clock); its lectures compare clock, LRU and LRU-K and are worth reading alongside.
 
 ### Worked example: is the pool big enough?
 
@@ -289,7 +289,7 @@ Suppose 1 million keys in a B+tree with about 100 entries per leaf (Chapter 3). 
 
 ### Concurrency, kept simple
 
-The page table and the clock hand are shared, so guard them with a `Mutex`. Each frame's bytes get their own `RwLock`, so many readers or one writer can use a page. For this project, allow many concurrent readers but **one writing transaction at a time** at the B+tree level. Full concurrent B+tree latching (latch crabbing, or the Lehman-Yao B-link tree that PostgreSQL uses) is a fine stretch goal, but it is a month of work on its own.
+The page table and the clock hand are shared, so guard them with a `Mutex`. Each frame's bytes get their own `RwLock`, so many readers or one writer can use a page. For this project, put one read-write latch on the whole B+tree: many threads may hold it for reading, but only **one thread at a time holds the tree's write latch**, and only for the duration of a single insert or delete, never for a whole transaction. Many transactions are still open at once and interleave their writes, which is why write-write conflicts (Chapter 8) and group commit (Chapter 6) both matter. Full concurrent B+tree latching (latch crabbing, or the Lehman-Yao B-link tree that PostgreSQL uses) is a fine stretch goal, but it is a month of work on its own.
 
 ### Check your understanding
 
@@ -487,7 +487,19 @@ else:
 
 Note that redo replays **losers too**. That sounds wrong, but it is what makes the algorithm simple: after redo, every page is exactly as it was at the moment of the crash, including half-done work. Now the database is in a known state.
 
-The pageLSN check is what makes redo **idempotent**: if you crash during recovery and run it again, already-applied changes are skipped. Torn pages fail their checksum; for those, you need a full page image in the log (the first change to a page after each checkpoint logs the whole page; PostgreSQL calls this "full page writes"), so redo can rebuild the page from scratch.
+The pageLSN check is what makes redo **idempotent**: if you crash during recovery and run it again, already-applied changes are skipped.
+
+Torn pages fail their checksum, and a small change record cannot be applied to garbage. Redo for a page starts at its recLSN, so the record found there must be a **full page image** that rebuilds the page from scratch. When to log images depends on your checkpoint. PostgreSQL logs the whole page on its first change after each checkpoint ("full page writes"), which is safe there because a PostgreSQL checkpoint writes every dirty page before it completes. With the fuzzy checkpoint described below, which flushes nothing, that rule is unsafe:
+
+```
+LSN 20   first change to page 7 since the last checkpoint: full image logged
+(later)  page 7 written back; it is clean again
+LSN 90   page 7 changed (not the first change since that checkpoint): small record
+LSN 100  fuzzy checkpoint records page 7 with recLSN 90
+(later)  page 7 written back, torn by a crash
+```
+
+Redo for page 7 starts at LSN 90, a small record, applied to a torn page. Pick one fix and write it in your design doc: log a full image every time a page goes from **clean to dirty** (then the record at every recLSN is an image), or make each checkpoint flush all dirty pages before it completes and log an image on the first change after it. (MySQL's InnoDB solves the same problem differently, with a doublewrite buffer.)
 
 ### Pass 3: undo, for losers
 
@@ -520,7 +532,7 @@ Result: k=7 present, k=8 and k=42 absent. Exactly the committed state.
 Logical undo of B+tree changes after a split is hard (the key may have moved to another page). Two honest simplifications for this project:
 
 - Make structure changes (splits) **redo-only** system actions: once a split is logged and applied, it is never undone, even if the transaction aborts. ARIES calls these nested top actions; the tree stays valid, it just keeps the split.
-- Because MVCC (Chapter 8) never overwrites a committed version, undoing a loser can mean "mark its versions as aborted", which is much simpler than reversing byte edits.
+- Because MVCC (Chapter 8) never overwrites a committed version, undoing a loser can mean deleting the versions it wrote, or recording its version number in an aborted set that `is_visible` consults, which is much simpler than reversing byte edits.
 
 ### Check your understanding
 
@@ -550,49 +562,92 @@ The SQL standard defines isolation levels by which anomalies they forbid. Berens
 
 Every transaction reads from a **snapshot**: the database as of the moment it began. It sees all transactions that committed before it started and none that committed after. Writers do not overwrite data; they add new **versions**.
 
+Readers never block writers and writers never block readers. That is why PostgreSQL, CockroachDB, TiKV and many others use MVCC (multi-version concurrency control).
+
+### Which number tags a version?
+
+A tempting design tags each version with its writer's **commit** timestamp. It does not work in this engine. A transaction writes its versions into B+tree pages as it runs; those changes are logged, and the pages may even be evicted (steal, Chapter 6), long before the transaction commits. At write time the commit timestamp does not exist yet, so it cannot be part of the key.
+
+So do what toyDB does. Keep a global counter. At `begin`, a transaction takes the next number as its **version** `v`, and records the **active set** `A`: the versions of all transactions still running at that moment. (Log the begin with its active set, so recovery can rebuild it, and restart the counter above any version in the log.) Every version the transaction writes is tagged with `v`. Committing does not touch the data at all: it logs a commit record and removes `v` from the active set.
+
+A version written by transaction `w` is visible to transaction `T` (version `v`, active set `A`) if:
+
 ```
-key "A":   v(ts=5, 300)  ->  v(ts=9, 200)  ->  v(ts=12, uncommitted by T12)
-reader with snapshot ts=10 sees 200
-reader with snapshot ts=6  sees 300
-T12 itself sees its own write
+w == v                                  T's own write
+or  w < v  and  w not in A  and  w not aborted
 ```
 
-Readers never block writers and writers never block readers. That is why PostgreSQL, CockroachDB, TiKV and many others use MVCC (multi-version concurrency control).
+Write this rule as one function, `is_visible(version, txn)`, and test it exhaustively on small cases: most MVCC bugs are wrong visibility checks.
+
+```
+key "A":  v5 = 300 (committed)   v9 = 200 (committed)   v12 = 150 (T12, still running)
+
+T10 began while T9 was running, A = {9}:   v9 not visible, v12 > 10   -> sees 300
+T13 began after T9 committed,   A = {12}:  v12 not visible            -> sees 200
+T12 sees its own write                                                 -> sees 150
+```
 
 ### Encoding versions in a B+tree
 
-The simplest encoding, used by toyDB and many key-value MVCC designs, appends the version to the key:
+Store each version under one B+tree key:
 
 ```
-B+tree key = user_key || commit_ts (big-endian, inverted so newer sorts first)
+B+tree key = encode(user_key) || !version   (bitwise NOT, big-endian, so newer versions sort first)
 ```
 
-To read `user_key` at snapshot `s`, seek to `user_key || s` and take the first entry whose user key matches. One B+tree range seek, no separate version store. A deletion is written as a **tombstone** version.
+The `encode` step matters. Plain concatenation is wrong when keys have different lengths: the bytes of the version get compared against the next key's bytes. In a test, `"ab"` followed by version 1 sorted **after** `"abc"` followed by version 1, so one key's versions end up mixed with another key's, and a seek for `"ab"` can land in `"abc"`. The encoding must be **order-preserving** (if `a < b` then `encode(a) < encode(b)`) and **self-terminating** (you can tell where the user key ends). A standard trick, close to the one toyDB uses, escapes zero bytes and adds a terminator:
 
-### Timestamps and visibility
+```rust
+fn encode_versioned(user_key: &[u8], version: u64) -> Vec<u8> {
+    let mut out = Vec::with_capacity(user_key.len() + 10);
+    for &b in user_key {
+        if b == 0x00 { out.extend_from_slice(&[0x00, 0xFF]); } else { out.push(b); }
+    }
+    out.extend_from_slice(&[0x00, 0x00]);             // terminator sorts below any byte
+    out.extend_from_slice(&(!version).to_be_bytes()); // newest first
+    out
+}
+```
 
-Keep a global counter. At `begin`, a transaction takes a read timestamp `s` and records which transactions are still active. A version is visible to it if it was written by a transaction that committed with timestamp at most `s` and was not active at `begin`, or if the transaction wrote it itself. Write this rule as one function, `is_visible(version, txn)`, and test it exhaustively on small cases: most MVCC bugs are wrong visibility checks.
+Property-test it against the order you want: user key ascending, then version descending.
 
-### Write-write conflicts: first committer wins
+To read `user_key` in transaction `T`, seek to `encode(user_key) || !v`, which is the newest version at or below `v`. **Do not stop there.** That version may belong to a transaction in `A`, or to one that aborted. Walk forward through older versions of the same key until `is_visible` returns true, or the key changes (not found). A deletion is written as a **tombstone** version; if the first visible version is a tombstone, the key does not exist for `T`.
 
-Snapshot isolation forbids lost updates with one rule: if two concurrent transactions write the same key, only the first to commit succeeds; the other aborts with `Error::Conflict` and the caller retries. To check it at commit (or at write time), look for a version of the key newer than your snapshot written by someone else.
+### Write-write conflicts
 
-### The one anomaly SI allows: write skew
+Snapshot isolation forbids lost updates with one rule: two concurrent transactions may not both write the same key. Check it when `T` writes key `k`: look at the newest version of `k`. If it exists, is not `T`'s own, and is **not visible** to `T`, abort `T` with `Error::Conflict`; the caller retries.
 
-Two doctors are on call; the rule is that at least one must stay on call. Each transaction checks "is the other one on call?", sees yes in its snapshot, and takes itself off call. They write *different* keys, so no write-write conflict is detected, and both commit. Now nobody is on call.
+"Not visible" covers both kinds of concurrent writer. One kind began after `T`, so its version is greater than `v`. The other was **already running when `T` began**, so its version is smaller than `v` but in `A`, whether it has committed since or not. A check that only looks for "versions newer than my snapshot" misses that second kind and lets lost updates through. Checking at write time aborts as early as possible (toyDB does this); the textbook variant, first-committer-wins, checks at commit instead. Either is fine if you document which.
 
-Snapshot isolation is therefore **not serializable**. Serializable snapshot isolation (Cahill and colleagues, 2008; in PostgreSQL since version 9.1) adds tracking of read-write dependencies to catch this. For this project: build SI, write a test that demonstrates write skew on purpose, and document it. Showing that you know your engine's exact guarantee is worth more than claiming a stronger one.
+### What SI still allows: write skew and a read-only anomaly
+
+Two doctors are on call; the rule is that at least one must stay on call. Each transaction checks "is the other one on call?", sees yes in its snapshot, and takes itself off call. They write *different* keys, so no write-write conflict is detected, and both commit. Now nobody is on call. This is **write skew**.
+
+A subtler case, described by Fekete, O'Neil and O'Neil in 2004, involves a transaction that only reads. A customer has checking `x = 0` and savings `y = 0`; a withdrawal that would leave `x + y` negative is charged an extra 1 as a penalty.
+
+```
+T2 begins, reads x = 0, y = 0
+T1 begins, deposits 20: y = 20, commits
+T3 begins, reads x = 0, y = 20, commits          (read-only: shows the customer a balance of 20)
+T2 withdraws 10; its snapshot says x + y = 0, so x = 0 - 10 - 1 = -11, commits
+```
+
+Without T3 this is fine: it is the same as T2 then T1. But T3 saw T1's deposit and not T2's withdrawal, so T1 came before T3 and T3 before T2; and T2 did not see the deposit, so T2 came before T1. No serial order fits all three: the customer was shown a balance of 20 and then charged a penalty as if the deposit had not happened.
+
+Snapshot isolation is therefore **not serializable**. Serializable snapshot isolation (Cahill and colleagues, 2008; in PostgreSQL since version 9.1) adds tracking of read-write dependencies to catch both cases. For this project: build SI, write tests that demonstrate write skew and the read-only anomaly on purpose, and document them. Showing that you know your engine's exact guarantee is worth more than claiming a stronger one.
 
 ### Garbage collection
 
-Old versions pile up. A version can be removed when a newer committed version exists and no active transaction's snapshot is old enough to need it. Track the oldest active read timestamp (the **low watermark**) and periodically delete versions hidden below it. Measure the space before and after: that is part of your space amplification.
+Old versions pile up. A version can be removed when a newer committed version exists and no active transaction's snapshot is old enough to need it. Track a **low watermark**: the smallest version that is either a running transaction or in the active set of one. Every committed version below it is visible to every current and future transaction, so for each key only the newest committed version below the watermark is still needed; delete the older ones periodically. (The smallest running version alone is not enough: a transaction that began while T3 was running still cannot see T3's writes, even after T3 commits.) Measure the space before and after: that is part of your space amplification.
 
 ### Check your understanding
 
-1. Which anomalies does snapshot isolation prevent, and which does it allow?
-2. Why does inverting the timestamp in the key make "latest visible version" a single seek?
-3. Write the two-doctors example as a test against your engine. What should it observe?
-4. Why can a long-running read transaction make the database grow?
+1. Which anomalies does snapshot isolation prevent, and which two does it allow?
+2. Why can a reader not simply take the first version at or below its own version number? Give an example where it must keep walking.
+3. Why must the user key be encoded so that it is self-terminating? Show what goes wrong with plain concatenation.
+4. T5 began while T3 was running. T3 writes key k and commits; then T5 writes k. Which rule aborts T5, and what would happen with a check that only looks at versions newer than 5?
+5. Write the two-doctors example as a test against your engine. What should it observe?
+6. Why can a long-running read transaction make the database grow?
 
 ---
 
@@ -708,7 +763,7 @@ Run concurrent transactions, log every read and write with the values seen, and 
 
 ### Write a two-page design doc before code
 
-It should state the promise from Chapter 1, the failure model (process crash and power loss; not disk failure, not malicious corruption), the page format, the log record format, the isolation level and its known anomaly, and every simplification (no merges, single writer, redo-only splits). Listing what you will *not* do is as important as what you will. When you change a decision, update the doc and say why.
+It should state the promise from Chapter 1, the failure model (process crash and power loss; not disk failure, not malicious corruption), the page format, the log record format, the isolation level and its known anomalies, and every simplification (no merges, one tree-wide write latch, redo-only splits). Listing what you will *not* do is as important as what you will. When you change a decision, update the doc and say why.
 
 ### Decide the invariants and tests first
 
@@ -734,7 +789,7 @@ Crashes during a checkpoint or during recovery itself; pin leaks on error paths 
 
 ### Know your trade-offs and say them out loud
 
-Page size (fewer levels against more bytes per write), whole-page against physiological logging (simplicity against log volume), group-commit wait time (throughput against latency), SI against serializable (performance against write skew), B+tree against LSM (read latency against write amplification). In an interview, being able to explain one of these with your own measured numbers is worth more than the whole engine.
+Page size (fewer levels against more bytes per write), whole-page against physiological logging (simplicity against log volume), group-commit wait time (throughput against latency), SI against serializable (performance against write skew and the read-only anomaly), B+tree against LSM (read latency against write amplification). In an interview, being able to explain one of these with your own measured numbers is worth more than the whole engine.
 
 ### Keep June in mind
 
@@ -754,11 +809,24 @@ In June you will put this engine under Raft. The Raft log will decide the order 
 
 **M2. Buffer pool and B+tree (26 h).** Chapter 4 for frames, pins, dirty bits and clock. Chapter 5 for search, splits, range scans and `check_tree()`. Chapter 10, layer 1, for the BTreeMap model tests. Set up the SQLite and RocksDB baselines (Chapter 11).
 
-**M3. Write-ahead log and recovery (24 h).** Chapter 6 for log records, the WAL rule, pageLSN and group commit. Chapter 7 for analysis, redo, undo, CLRs and checkpoints. Chapter 10, layer 2, for the disk simulator and kill tests, which should start the day recovery does.
+**M3. Write-ahead log and recovery (24 h).** Chapter 6 for log records, the WAL rule, pageLSN and group commit. Chapter 7 for analysis, redo, undo, CLRs, checkpoints and full page images. Chapter 10, layer 2, for the disk simulator and kill tests, which should start the day recovery does.
 
-**M4. MVCC transactions and tiny SQL (24 h).** Chapter 8 for versions, visibility, first-committer-wins, write skew and garbage collection. Chapter 9 for the lexer, parser and executor. Chapter 10, layers 3 and 4, for parser fuzzing and history checks.
+**M4. MVCC transactions and tiny SQL (24 h).** Chapter 8 for begin versions and active sets, key encoding, visibility, write-write conflicts, write skew, the read-only anomaly and garbage collection. Chapter 9 for the lexer, parser and executor. Chapter 10, layers 3 and 4, for parser fuzzing and history checks.
 
 **M5. Crash, fuzz and baseline benchmarks (18 h).** Chapter 10 to run all four layers at full length. Chapter 11 for the benchmark protocol, measurement and the write-up.
+
+### Fitting the month
+
+February 2027 has 28 days, exactly 4 weeks, and the project is 110 hours, so plan on about 27 to 28 hours a week. One plan that fits:
+
+| Week | Hours | Work |
+|---|---|---|
+| 1 | 27 | Rust ramp-up and page file (18 h); start the buffer pool (9 h) |
+| 2 | 27 | Finish the buffer pool and B+tree (17 h); start the log (10 h) |
+| 3 | 28 | Finish the log and recovery (14 h); start MVCC (14 h) |
+| 4 | 28 | Finish MVCC and tiny SQL (10 h); crash, fuzz and benchmarks (18 h) |
+
+Long fuzz and crash runs need machine time, not your time: start them overnight from week 3 on, so the final hour-long runs are not squeezed into the last days. If Rust takes longer than week 1 allows, cut the SQL layer to INSERT and SELECT before you cut testing.
 
 ---
 

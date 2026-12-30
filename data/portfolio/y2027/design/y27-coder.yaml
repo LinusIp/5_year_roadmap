@@ -55,13 +55,13 @@ components:
 - id: clients
   name: Terminal and mobile clients
   role: Show the plan, diffs and test output; approve risky actions.
-  tech: Ratatui · React Native
+  tech: Ratatui · Kotlin or Swift · UniFFI
   talksTo:
   - daemon
   kind: core
 - id: engine
   name: Inference engine
-  role: Serves the base and adapted models over an OpenAI-compatible API.
+  role: Serves the base and merged LoRA models over an OpenAI-compatible API, with tool calling and prefix caching.
   tech: July engine
   talksTo: []
   kind: external
@@ -74,7 +74,7 @@ components:
   kind: offline
 - id: trainer
   name: Trainer
-  role: SFT on filtered trajectories or GRPO with test rewards.
+  role: SFT on filtered trajectories or GRPO with test rewards; merges LoRA weights into the base for serving.
   tech: August trainer
   talksTo:
   - engine
@@ -83,7 +83,7 @@ flow:
 - component: clients
   text: The user (or the **evaluation runner**) gives a task and a repository.
 - component: daemon
-  text: The daemon opens a session on a **copy-on-write workspace** and starts the loop.
+  text: The daemon opens a session on a **separate clone** of the repository and starts the loop.
 - component: index
   text: The index builds a **ranked repo map** and answers search and definition queries.
 - component: context
