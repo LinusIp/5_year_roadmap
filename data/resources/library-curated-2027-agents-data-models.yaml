@@ -1,0 +1,700 @@
+# Agents, databases for AI engineers, and new model ideas, for a year spent on AI (2027 shelf), added by the library
+# curator on 2026-12-29. The Library and data/papers.yaml were searched first by link, title and arXiv id: the canon
+# named in the brief (ReAct, Toolformer, Reflexion, Voyager, SWE-agent, Generative Agents, SWE-bench, tau-bench, GAIA,
+# MemGPT, MCP docs and SDKs, the Agent SDKs, CMU 15-445/721, DDIA, Database Internals, HNSW, PQ, DiskANN, FAISS,
+# pgvector, Mamba, RWKV, MoE, DiT, consistency models, rectified flow, latent diffusion, VAR, OLMo, Pythia, Llama 3,
+# and the classic essays on research) is already there, so these rows fill the gaps around it. Every link was opened
+# with curl on 2026-12-29 and matched on its title and authors.
+
+# ---- Agents: SDKs, orchestration and computer use (6)
+
+- id: "docs-claude-agent-sdk-subagents"
+  title: "Subagents in the SDK"
+  provider: "Anthropic (Claude Agent SDK docs)"
+  type: "tutorial"
+  url: "https://code.claude.com/docs/en/agent-sdk/subagents"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "How a coordinator agent defines and invokes subagents to isolate context, run tasks in parallel and give each worker its own instructions and tools."
+  quality: 4
+  tags: [agents]
+
+- id: "docs-claude-agent-sdk-sessions"
+  title: "Work with sessions"
+  provider: "Anthropic (Claude Agent SDK docs)"
+  type: "tutorial"
+  url: "https://code.claude.com/docs/en/agent-sdk/sessions"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "How the Agent SDK persists conversation history and when to continue, resume or fork a session, the basis for long-lived and scheduled assistants."
+  quality: 4
+  tags: [agents]
+
+- id: "article-building-agents-claude-agent-sdk"
+  title: "Building agents with the Claude Agent SDK"
+  provider: "Anthropic"
+  type: "article"
+  url: "https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "The agent loop behind the SDK (gather context, take action, verify the work) with practical advice on tools, subagents, compaction and evaluation."
+  quality: 4
+  tags: [agents]
+
+- id: "docs-claude-computer-use-tool"
+  title: "Computer use tool"
+  provider: "Anthropic (Claude Platform docs)"
+  type: "tutorial"
+  url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Reference for giving a model screenshot, mouse and keyboard control of a desktop: the agent loop, tool versions, sandboxed environments and safety guidance."
+  quality: 4
+  tags: [agents]
+
+- id: "article-anthropic-developing-computer-use"
+  title: "Developing a computer use model"
+  provider: "Anthropic"
+  type: "article"
+  url: "https://www.anthropic.com/news/developing-computer-use"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "How Anthropic trained Claude to use a computer from screenshots, why counting pixels mattered, its OSWorld results and the safety questions it raised."
+  quality: 4
+  tags: [agents]
+
+- id: "paper-agent-s"
+  title: "Agent S: An Open Agentic Framework that Uses Computers Like a Human"
+  short: "Agent S"
+  provider: "Agashe et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2410.08164"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "An open GUI agent with experience-augmented hierarchical planning and an agent-computer interface, evaluated on OSWorld and WindowsAgentArena."
+  quality: 4
+  tags: [agents]
+
+# ---- Agents: multi-agent systems, planning and memory (7)
+
+- id: "paper-llm-autonomous-agents-survey"
+  title: "A Survey on Large Language Model based Autonomous Agents"
+  short: "LLM agents survey"
+  provider: "Wang et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2308.11432"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 8
+  summary: "A unified framework for how LLM agents are built, then a review of their uses in social science, natural science and engineering and of how they are evaluated."
+  quality: 5
+  priority: 1
+  tags: [agents]
+
+- id: "paper-magentic-one"
+  title: "Magentic-One: A Generalist Multi-Agent System for Solving Complex Tasks"
+  short: "Magentic-One"
+  provider: "Fourney et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2411.04468"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "An Orchestrator agent that plans, tracks progress and delegates to web, file, coding and terminal workers; a worked coordinator-worker design with GAIA and WebArena results."
+  quality: 4
+  tags: [agents]
+
+- id: "paper-hugginggpt"
+  title: "HuggingGPT: Solving AI Tasks with ChatGPT and its Friends in Hugging Face"
+  short: "HuggingGPT"
+  provider: "Shen et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2303.17580"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "An LLM as controller that plans tasks, picks specialist models from Hugging Face, runs them and merges the results: the early template for tool-routing assistants."
+  quality: 4
+  tags: [agents]
+
+- id: "paper-language-agent-tree-search"
+  title: "Language Agent Tree Search Unifies Reasoning Acting and Planning in Language Models"
+  short: "LATS"
+  provider: "Zhou et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2310.04406"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Combines Monte Carlo tree search with LM value functions and self-reflection so an agent can search over actions instead of committing to one ReAct trajectory."
+  quality: 4
+  tags: [agents]
+
+- id: "paper-mem0"
+  title: "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory"
+  short: "Mem0"
+  provider: "Chhikara et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2504.19413"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "A memory layer that extracts, consolidates and retrieves facts across sessions, plus a graph-memory variant, compared with full-context and RAG baselines on LoCoMo."
+  quality: 4
+  tags: [agents]
+
+- id: "paper-agent-workflow-memory"
+  title: "Agent Workflow Memory"
+  provider: "Wang, Mao, Fried and Neubig"
+  type: "paper"
+  url: "https://arxiv.org/abs/2409.07429"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Agents induce reusable workflows from past trajectories and feed them back as memory, improving long-horizon web tasks on Mind2Web and WebArena."
+  quality: 4
+  tags: [agents]
+
+# ---- Agents: evaluation (3)
+
+- id: "paper-tau2-bench"
+  title: "τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment"
+  short: "tau2-bench"
+  provider: "Barres et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2506.07982"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "The successor to tau-bench, where the simulated user also acts on a shared world with tools (a telecom support domain), separating reasoning failures from coordination failures."
+  quality: 4
+  tags: [agents, evals]
+
+- id: "paper-agentbench"
+  title: "AgentBench: Evaluating LLMs as Agents"
+  short: "AgentBench"
+  provider: "Liu et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2308.03688"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Eight interactive environments (OS, database, knowledge graph, games, web) that score models as agents and show where long-horizon reasoning and instruction following break."
+  quality: 4
+  tags: [agents, evals]
+
+- id: "paper-theagentcompany"
+  title: "TheAgentCompany: Benchmarking LLM Agents on Consequential Real World Tasks"
+  short: "TheAgentCompany"
+  provider: "Xu et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2412.14161"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "A simulated software company where agents browse, code, run programs and message colleagues to finish workplace tasks, with partial-credit checkpoints."
+  quality: 4
+  tags: [agents, evals]
+
+# ---- Databases for AI engineers: vector search (6)
+
+- id: "paper-ivfadc-rerank-source-coding"
+  title: "Searching in one billion vectors: re-rank with source coding"
+  short: "IVFADC-R (billion vectors)"
+  provider: "Jégou, Tavenard, Douze and Amsaleg"
+  type: "paper"
+  url: "https://arxiv.org/abs/1102.3828"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "The IVF plus product-quantization index with a second quantizer to re-rank candidates, and the release of the one-billion-vector SIFT1B benchmark."
+  quality: 4
+  tags: [databases]
+
+- id: "paper-freshdiskann"
+  title: "FreshDiskANN: A Fast and Accurate Graph-Based ANN Index for Streaming Similarity Search"
+  short: "FreshDiskANN"
+  provider: "Singh et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2105.09613"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Extends DiskANN to real-time inserts and deletes on SSD-resident billion-point graphs, the problem every production vector store faces."
+  quality: 4
+  tags: [databases]
+
+- id: "paper-rabitq"
+  title: "RaBitQ: Quantizing High-Dimensional Vectors with a Theoretical Error Bound for Approximate Nearest Neighbor Search"
+  short: "RaBitQ"
+  provider: "Gao and Long"
+  type: "paper"
+  url: "https://arxiv.org/abs/2405.12497"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "A randomized binary quantization for vectors with a provable distance-error bound, shown to fix cases where product quantization fails on real datasets."
+  quality: 4
+  tags: [databases]
+
+- id: "paper-acorn-filtered-vector-search"
+  title: "ACORN: Performant and Predicate-Agnostic Search Over Vector Embeddings and Structured Data"
+  short: "ACORN"
+  provider: "Patel, Kraft, Guestrin and Zaharia"
+  type: "paper"
+  url: "https://arxiv.org/abs/2403.04871"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Hybrid search that combines vector similarity with arbitrary structured filters by modifying HNSW construction and search, a common need in RAG databases."
+  quality: 4
+  tags: [databases]
+
+- id: "paper-worst-case-ann-graph-indexes"
+  title: "Worst-case Performance of Popular Approximate Nearest Neighbor Search Implementations: Guarantees and Limitations"
+  short: "Worst-case graph ANN"
+  provider: "Indyk and Xu"
+  type: "paper"
+  url: "https://arxiv.org/abs/2310.19126"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Proves guarantees for slow-preprocessing DiskANN and builds inputs on which HNSW, NSG and fast DiskANN need linear time, explaining when graph indexes can fail."
+  quality: 4
+  tags: [databases]
+
+- id: "paper-big-ann-neurips23-results"
+  title: "Results of the Big ANN: NeurIPS'23 competition"
+  short: "Big ANN NeurIPS'23"
+  provider: "Simhadri et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2409.17424"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "What won on filtered, out-of-distribution, sparse and streaming ANN tracks, a quick survey of the practical vector-search techniques that work today."
+  quality: 4
+  tags: [databases]
+
+# ---- Databases for AI engineers: embeddings, retrieval and text-to-SQL (6)
+
+- id: "paper-nv-embed"
+  title: "NV-Embed: Improved Techniques for Training LLMs as Generalist Embedding Models"
+  short: "NV-Embed"
+  provider: "Lee et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2405.17428"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Turns a decoder-only LLM into an embedding model with a latent-attention pooling layer and two-stage contrastive instruction tuning, topping MTEB at release."
+  quality: 4
+
+- id: "paper-qwen3-embedding"
+  title: "Qwen3 Embedding: Advancing Text Embedding and Reranking Through Foundation Models"
+  short: "Qwen3 Embedding"
+  provider: "Zhang et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2506.05176"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The training pipeline for open multilingual embedding and reranker models built on Qwen3: synthetic pre-training pairs, supervised fine-tuning and model merging."
+  quality: 4
+
+- id: "paper-nomic-embed"
+  title: "Nomic Embed: Training a Reproducible Long Context Text Embedder"
+  short: "Nomic Embed"
+  provider: "Nussbaum, Morris, Duderstadt and Mulyar"
+  type: "paper"
+  url: "https://arxiv.org/abs/2402.01613"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "A fully reproducible 8192-token text embedder with open data and code: the clearest end-to-end recipe for training your own embedding model."
+  quality: 4
+
+- id: "paper-contextual-document-embeddings"
+  title: "Contextual Document Embeddings"
+  provider: "Morris and Rush"
+  type: "paper"
+  url: "https://arxiv.org/abs/2410.02525"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Makes document embeddings aware of neighbouring documents through a neighbour-aware contrastive loss and a contextual encoder, with the largest gains out of domain."
+  quality: 4
+
+- id: "paper-bird-text-to-sql"
+  title: "Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs"
+  short: "BIRD text-to-SQL"
+  provider: "Li et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2305.03111"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "BIRD: 12,751 text-to-SQL pairs over 95 large, dirty databases, measuring both correctness and query efficiency when LLMs talk to real data."
+  quality: 4
+  tags: [databases, evals]
+
+- id: "paper-spider-2"
+  title: "Spider 2.0: Evaluating Language Models on Real-World Enterprise Text-to-SQL Workflows"
+  short: "Spider 2.0"
+  provider: "Lei et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2411.07763"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "632 enterprise text-to-SQL workflows on BigQuery, Snowflake and local databases with 1,000-column schemas, showing how far data agents still are from real analytics work."
+  quality: 4
+  tags: [databases, evals, agents]
+
+# ---- Databases for AI engineers: data engineering for ML (2)
+
+- id: "paper-snorkel"
+  title: "Snorkel: Rapid Training Data Creation with Weak Supervision"
+  short: "Snorkel"
+  provider: "Ratner et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/1711.10160"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Labeling functions plus a generative label model that denoises them: the system that made programmatic, weakly supervised training data practical."
+  quality: 4
+
+- id: "paper-data-selection-survey"
+  title: "A Survey on Data Selection for Language Models"
+  short: "Data selection survey"
+  provider: "Albalak et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2402.16827"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "A taxonomy of filtering, deduplication, quality scoring and mixing methods across pre-training, instruction tuning and alignment data, with open problems."
+  quality: 4
+
+# ---- New model ideas: surveys and design-space studies (8)
+
+- id: "paper-survey-of-large-language-models"
+  title: "A Survey of Large Language Models"
+  short: "LLM survey (Zhao)"
+  provider: "Zhao et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2303.18223"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "A long, regularly updated survey of pre-training data, architectures, training, adaptation, utilisation and evaluation of LLMs; the standard reference map."
+  quality: 5
+  priority: 1
+  tags: [transformers]
+
+- id: "paper-diffusion-models-comprehensive-survey"
+  title: "Diffusion Models: A Comprehensive Survey of Methods and Applications"
+  short: "Diffusion survey (Yang)"
+  provider: "Yang et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2209.00796"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "Groups diffusion research into efficient sampling, better likelihood and structured data, then covers links to other generative models and applications."
+  quality: 4
+  tags: [diffusion]
+
+- id: "paper-moe-llm-survey"
+  title: "A Survey on Mixture of Experts in Large Language Models"
+  short: "MoE survey"
+  provider: "Cai et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2407.06204"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "A taxonomy of MoE design (gating, expert types, routing, load balancing), training and serving systems, and the open questions around them."
+  quality: 4
+  tags: [transformers]
+
+- id: "article-hf-mixture-of-experts-explained"
+  title: "Mixture of Experts Explained"
+  provider: "Hugging Face (Sanseviero, Tunstall, Schmid, Mangrulkar, Belkada, Cuenca)"
+  type: "article"
+  url: "https://huggingface.co/blog/moe"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Walks from the 1991 idea through GShard and Switch Transformers to Mixtral: sparse routing, load-balancing losses, capacity factors and fine-tuning issues."
+  quality: 4
+  tags: [transformers]
+
+- id: "paper-designing-network-design-spaces"
+  title: "Designing Network Design Spaces"
+  short: "RegNet design spaces"
+  provider: "Radosavovic, Kosaraju, Girshick, He and Dollár"
+  type: "paper"
+  url: "https://arxiv.org/abs/2003.13678"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Designs populations of networks instead of single models and narrows the space with error distributions, a reusable method for finding architecture principles."
+  quality: 5
+  priority: 1
+
+- id: "paper-do-transformer-modifications-transfer"
+  title: "Do Transformer Modifications Transfer Across Implementations and Applications?"
+  short: "Transformer modifications"
+  provider: "Narang et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2102.11972"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Re-tests dozens of published Transformer changes in one codebase and finds most do not help: a lesson in how to test a new architecture idea."
+  quality: 4
+  tags: [transformers]
+
+- id: "paper-primer"
+  title: "Primer: Searching for Efficient Transformers for Language Modeling"
+  short: "Primer"
+  provider: "So et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2109.08668"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Architecture search over TensorFlow primitives finds squared ReLU and depthwise convolutions after Q, K and V, cutting training cost for autoregressive LMs."
+  quality: 4
+  tags: [transformers]
+
+- id: "paper-mechanistic-design-hybrid-architectures"
+  title: "Mechanistic Design and Scaling of Hybrid Architectures"
+  short: "MAD hybrid architectures"
+  provider: "Poli et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2403.17844"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Small synthetic tasks such as recall and compression predict scaling results across 500 models (70M to 7B), and guide the design of hybrid and sparse architectures."
+  quality: 4
+  tags: [transformers]
+
+# ---- New model ideas: architectures beyond the standard Transformer (3)
+
+- id: "paper-retnet"
+  title: "Retentive Network: A Successor to Transformer for Large Language Models"
+  short: "RetNet"
+  provider: "Sun et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2307.08621"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "A retention mechanism with parallel, recurrent and chunkwise forms, giving parallel training and O(1) per-token decoding; a key step toward modern linear attention."
+  quality: 4
+  tags: [transformers]
+
+- id: "paper-differential-transformer"
+  title: "Differential Transformer"
+  provider: "Ye et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2410.05258"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Computes attention as the difference of two softmax maps to cancel noise, with gains in long context, retrieval and hallucination; a small idea tested carefully."
+  quality: 4
+  tags: [transformers]
+
+- id: "paper-samba-hybrid-ssm"
+  title: "Samba: Simple Hybrid State Space Models for Efficient Unlimited Context Language Modeling"
+  short: "Samba"
+  provider: "Ren et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2406.07522"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Interleaves Mamba layers with sliding-window attention, scaled to 3.8B parameters, to get linear-time decoding with precise recall of recent tokens."
+  quality: 4
+  tags: [transformers]
+
+# ---- New model ideas: diffusion design and scaling (3)
+
+- id: "paper-simple-diffusion"
+  title: "Simple diffusion: End-to-end diffusion for high resolution images"
+  short: "Simple diffusion"
+  provider: "Hoogeboom, Heek and Salimans"
+  type: "paper"
+  url: "https://arxiv.org/abs/2301.11093"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Pixel-space diffusion at high resolution without latents or cascades, by shifting the noise schedule and scaling the U-Net's low-resolution layers."
+  quality: 4
+  tags: [diffusion]
+
+- id: "paper-scaling-laws-diffusion-transformers"
+  title: "Scaling Laws For Diffusion Transformers"
+  short: "DiT scaling laws"
+  provider: "Liang et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2410.08184"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Fits power laws for diffusion transformer loss against compute from 1e17 to 6e18 FLOPs and uses them to predict optimal model and data size."
+  quality: 4
+  tags: [diffusion]
+
+- id: "paper-scalability-diffusion-text-to-image"
+  title: "On the Scalability of Diffusion-based Text-to-Image Generation"
+  short: "Scaling T2I diffusion"
+  provider: "Li et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2404.02883"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Controlled ablations of U-Net and transformer denoiser designs and of dataset size and quality, showing which choices actually scale for text-to-image models."
+  quality: 4
+  tags: [diffusion]

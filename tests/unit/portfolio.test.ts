@@ -36,6 +36,8 @@ const scienceLoaded = loadPortfolio({ seed, internships, aliases: aliases.aliase
 const science = scienceLoaded.portfolio!;
 const llmLoaded = loadPortfolio({ seed, internships, aliases: aliases.aliases }, PORTFOLIO_SETS[3]);
 const llm = llmLoaded.portfolio!;
+const y27Loaded = loadPortfolio({ seed, internships, aliases: aliases.aliases }, PORTFOLIO_SETS[4]);
+const y27 = y27Loaded.portfolio!;
 const state = (patch: Partial<PortfolioState> = {}): PortfolioState => ({ id: 'nanoserve', milestones: [], doneWhen: [], ship: [], ...patch });
 
 const dirs: string[] = [];
@@ -215,7 +217,7 @@ describe('the SWE 2027–28 catalogue', () => {
   it('keeps every id apart from the NVIDIA set’s, and a project id in both sets fails', () => {
     const both = loadPortfolios({ seed, internships, aliases: aliases.aliases });
     expect(both.errors).toEqual([]);
-    expect(both.sets.map((s) => s.key)).toEqual(['nvidia', 'swe', 'science', 'llm']);
+    expect(both.sets.map((s) => s.key)).toEqual(['nvidia', 'swe', 'science', 'llm', 'y2027']);
     const dir = mkdtempSync(join(tmpdir(), 'atlas-portfolio-'));
     dirs.push(dir);
     cpSync(join(DATA_DIR, 'portfolio'), join(dir, 'portfolio'), { recursive: true });
@@ -266,6 +268,22 @@ describe('the SWE 2027–28 catalogue', () => {
     // An elective is named only while it is being built.
     expect(planRowMeta(swe.projects, new Map([['kernel', state({ id: 'kernel', status: 'building' })]]), '2026-12-02')).toBe('40 projects · building kernel');
     expect(progressLine(swe.projects.filter((p) => p.core), new Map(), '2026-12-02', 'path milestones')).toBe('0 of 55 path milestones · 0 building');
+  });
+});
+
+describe('the 2027 Capstones set', () => {
+  it('loads with no errors: 12 projects, one per month of 2027, on the path, rising from 100 h to 180 h', () => {
+    expect(y27Loaded.errors).toEqual([]);
+    expect(y27Loaded.warnings).toEqual([]);
+    expect(y27.key).toBe('y2027');
+    expect(y27.title).toBe('2027 Capstones');
+    expect(y27.projects).toHaveLength(12);
+    expect(y27.projects.map((p) => p.schedule[0]!.from)).toEqual(Array.from({ length: 12 }, (_, i) => '2027-' + String(i + 1).padStart(2, '0')));
+    expect(y27.projects.every((p) => p.core && p.schedule.length === 1)).toBe(true);
+    expect(y27.projects[0]!.estHours).toBe(100);
+    expect(y27.projects[11]!.estHours).toBe(180);
+    expect(y27.projects.reduce((n, p) => n + p.estHours, 0)).toBe(1630);
+    expect(shortSetName(y27.title!)).toBe('2027');
   });
 });
 

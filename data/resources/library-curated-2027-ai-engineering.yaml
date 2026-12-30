@@ -1,0 +1,943 @@
+# AI engineering and LLM internals for a 2027 study year (2026-12-29), added by the library curator. The Library and
+# data/papers.yaml already hold the canonical papers (MQA, GQA, MLA, RoPE, YaRN, Mamba 1 and 2, Switch, Mixtral, CLIP,
+# LLaVA, DDPM to DiT, flow matching, LoRA, QLoRA, DPO, mixed precision, ZeRO), the Karpathy series, d2l, udl-book, the
+# Raschka, Huyen and Alammar books and blogs, Lilian Weng, Hamel Husain, Eugene Yan, Interconnects, Simon Willison and
+# the Anthropic agent posts; each candidate was searched by link, title and arXiv id first, and only gaps were kept.
+# Every link was opened with curl (YouTube videos through YouTube's oEmbed endpoint, GitHub repositories with a
+# shallow git clone of the README) on 2026-12-29 and matched on title and author. Many hosts were not reachable from
+# this environment (see the curator's report), so books and several expert blogs could not be added. None is on a plan.
+
+# ---- Transformer internals: attention, positions, MoE, state-space and multimodal models (14)
+
+- id: "article-hf-mixture-of-experts-explained"
+  title: "Mixture of Experts Explained"
+  short: "HF: MoE Explained"
+  provider: "Hugging Face blog"
+  type: "article"
+  url: "https://huggingface.co/blog/moe"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Sparse MoE layers from first principles: routing and sparsity, load-balancing losses, Switch Transformers, router z-loss, expert capacity, fine-tuning MoEs and when sparse beats dense."
+  quality: 5
+  priority: 1
+  tags: [transformers]
+
+- id: "doc-hf-optimizing-llms-speed-memory"
+  title: "Optimizing LLMs for Speed and Memory"
+  short: "HF: LLM speed and memory"
+  provider: "Hugging Face Transformers docs"
+  type: "tutorial"
+  url: "https://huggingface.co/docs/transformers/main/en/llm_tutorial_optimization"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Worked guide to lower precision, Flash Attention, better positional embeddings (RoPE, ALiBi) and the key-value cache, with the MQA and GQA arguments and memory arithmetic in code."
+  quality: 4
+  tags: [transformers, inference]
+
+- id: "article-hf-how-to-generate"
+  title: "How to generate text: using different decoding methods for language generation with Transformers"
+  short: "HF: decoding methods"
+  provider: "Hugging Face blog (Patrick von Platen)"
+  type: "article"
+  url: "https://huggingface.co/blog/how-to-generate"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "The standard explainer of decoding: greedy search, beam search, sampling with temperature, top-k and top-p, with runnable code and the failure modes of each."
+  quality: 5
+  priority: 1
+  tags: [transformers]
+
+- id: "article-hf-vision-language-models-explained"
+  title: "Vision Language Models Explained"
+  short: "HF: VLMs Explained"
+  provider: "Hugging Face blog"
+  type: "article"
+  url: "https://huggingface.co/blog/vlms"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "How open vision-language models are built (image encoder, projector, LLM), how to compare them on MMMU and MMBench, and how to run and fine-tune one with transformers and TRL."
+  quality: 4
+  tags: [transformers]
+
+- id: "paper-rope-what-makes-it-useful"
+  title: "Round and Round We Go! What makes Rotary Positional Encodings useful?"
+  short: "What makes RoPE useful"
+  provider: "Federico Barbero, Alex Vitvitskyi, Christos Perivolaropoulos, Razvan Pascanu et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2410.06205"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Questions the belief that RoPE helps by decaying attention with distance, showing in Gemma how models use its high and low frequencies, and proposes a truncated variant."
+  quality: 4
+  tags: [transformers]
+
+- id: "paper-differential-transformer"
+  title: "Differential Transformer"
+  provider: "Tianzhu Ye, Li Dong, Yuqing Xia, Yutao Sun et al. (Microsoft Research, arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2410.05258"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "An attention variant that subtracts two softmax maps to cancel attention noise, with gains in language modelling, long-context retrieval and hallucination over a matched Transformer."
+  quality: 4
+  tags: [transformers]
+
+- id: "paper-rwkv-7-goose"
+  title: "RWKV-7 \"Goose\" with Expressive Dynamic State Evolution"
+  short: "RWKV-7 Goose"
+  provider: "Bo Peng, Ruichong Zhang, Daniel Goldstein, Eric Alcaide et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2503.14456"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "A recurrent sequence model with constant memory and per-token time, built on a generalised delta rule with vector-valued gating; a current alternative to attention beside Mamba."
+  quality: 4
+  tags: [transformers]
+
+- id: "paper-minimax-m1-lightning-attention"
+  title: "MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention"
+  short: "MiniMax-M1"
+  provider: "MiniMax (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2506.13585"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Report on an open-weight 456B-parameter hybrid model that mixes linear (lightning) and softmax attention with MoE, natively serving a 1M-token context, plus its RL training."
+  quality: 4
+  tags: [transformers]
+
+- id: "paper-survey-mixture-of-experts-llms"
+  title: "A Survey on Mixture of Experts in Large Language Models"
+  short: "MoE in LLMs survey"
+  provider: "Weilin Cai, Juyong Jiang, Fan Wang, Jing Tang et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2407.06204"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "A taxonomy of MoE design for LLMs: gating functions, expert networks, routing and load balancing, system support for training and inference, and the open problems."
+  quality: 4
+  reference: true
+  tags: [transformers]
+
+- id: "paper-survey-multimodal-llms"
+  title: "A Survey on Multimodal Large Language Models"
+  short: "Multimodal LLM survey"
+  provider: "Shukang Yin, Chaoyou Fu, Sirui Zhao, Ke Li et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2306.13549"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Map of multimodal LLMs: architectures (encoder, connector, LLM), training stages and data, evaluation and extensions such as multimodal in-context learning and chain of thought."
+  quality: 4
+  reference: true
+  tags: [transformers]
+
+- id: "video-umar-jamil-coding-transformer"
+  title: "Coding a Transformer from scratch on PyTorch, with full explanation, training and inference."
+  short: "Umar: coding a Transformer"
+  provider: "Umar Jamil (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=ISNdQcPhsts"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "Builds the original encoder-decoder Transformer line by line in PyTorch, from embeddings and multi-head attention to a trained translation model and greedy inference."
+  quality: 4
+  tags: [transformers]
+
+- id: "video-umar-jamil-mamba-s4"
+  title: "Mamba and S4 Explained: Architecture, Parallel Scan, Kernel Fusion, Recurrent, Convolution, Math"
+  short: "Umar: Mamba and S4"
+  provider: "Umar Jamil (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=8Q_tqwpTpVU"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "State-space models from the continuous form to discretisation, the recurrent and convolutional views of S4, then Mamba's selective scan, parallel scan and kernel fusion."
+  quality: 4
+  tags: [transformers]
+
+- id: "video-umar-jamil-mistral-mixtral"
+  title: "Mistral / Mixtral Explained: Sliding Window Attention, Sparse Mixture of Experts, Rolling Buffer"
+  short: "Umar: Mistral and Mixtral"
+  provider: "Umar Jamil (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=UiX8K-xBUpE"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Walks through the Mistral and Mixtral code: sliding-window attention, the rolling-buffer KV cache, prefill chunking and the sparse MoE layer with top-2 routing."
+  quality: 4
+  tags: [transformers]
+
+- id: "video-umar-jamil-coding-vlm"
+  title: "Coding a Multimodal (Vision) Language Model from scratch in PyTorch with full explanation"
+  short: "Umar: coding a VLM"
+  provider: "Umar Jamil (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=vAmKB7iPkWw"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 10
+  summary: "Implements a PaliGemma-style vision-language model from scratch: the SigLIP vision encoder, the projector, the Gemma decoder with RoPE, GQA and KV cache, and inference."
+  quality: 4
+  tags: [transformers]
+
+# ---- Diffusion and flow models beyond DDPM and DiT (5)
+
+- id: "paper-noise-scheduling-diffusion"
+  title: "On the Importance of Noise Scheduling for Diffusion Models"
+  short: "Noise scheduling"
+  provider: "Ting Chen (Google, arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2301.10972"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Short empirical study showing the best noise schedule depends on image size and that scaling the input shifts it, with a simple recipe for high-resolution pixel diffusion."
+  quality: 4
+  tags: [diffusion]
+
+- id: "paper-simple-diffusion"
+  title: "Simple diffusion: End-to-end diffusion for high resolution images"
+  short: "Simple diffusion"
+  provider: "Emiel Hoogeboom, Jonathan Heek, Tim Salimans (Google, arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2301.11093"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Pixel-space diffusion at high resolution without latents or cascades: shifted noise schedules, scaling the U-Net at low resolution, dropout and multiscale loss."
+  quality: 4
+  tags: [diffusion]
+
+- id: "paper-flow-matching-general-geometries"
+  title: "Flow Matching on General Geometries"
+  short: "Riemannian flow matching"
+  provider: "Ricky T. Q. Chen, Yaron Lipman (Meta AI, arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2302.03660"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Riemannian flow matching: extends flow matching to manifolds with premetrics, simulation-free on simple geometries, as used for proteins, materials and other non-Euclidean data."
+  quality: 4
+  tags: [diffusion]
+
+- id: "paper-shortcut-models-one-step-diffusion"
+  title: "One Step Diffusion via Shortcut Models"
+  short: "Shortcut models"
+  provider: "Kevin Frans, Danijar Hafner, Sergey Levine, Pieter Abbeel (UC Berkeley, arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2410.12557"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "One network conditioned on the step size learns to jump along the flow, giving one- or few-step sampling in a single training run with no distillation or teacher."
+  quality: 4
+  tags: [diffusion]
+
+- id: "paper-inductive-moment-matching"
+  title: "Inductive Moment Matching"
+  short: "IMM"
+  provider: "Linqi Zhou, Stefano Ermon, Jiaming Song (Luma AI and Stanford, arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2503.07565"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "A single-stage, few-step generative model trained by matching distributions across time, with distribution-level convergence guarantees and more stability than consistency models."
+  quality: 4
+  tags: [diffusion]
+
+# ---- LLM applications: evals, RAG, agents and tool use, structured outputs, observability (22)
+
+- id: "article-anthropic-statistical-model-evals"
+  title: "A statistical approach to model evaluations"
+  short: "Error bars for evals"
+  provider: "Anthropic"
+  type: "article"
+  url: "https://www.anthropic.com/research/statistical-approach-to-model-evals"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Five practical recommendations for eval statistics: standard errors via the central limit theorem, clustered errors, variance reduction, paired differences and power analysis."
+  quality: 4
+  tags: [evals]
+
+- id: "doc-claude-define-success-criteria-evals"
+  title: "Define success criteria and build evaluations"
+  short: "Claude: build evaluations"
+  provider: "Anthropic (Claude Platform docs)"
+  type: "tutorial"
+  url: "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "How to turn a product goal into measurable criteria (task fidelity, consistency, tone, latency, price) and build code-graded, human-graded and LLM-graded test sets for them."
+  quality: 4
+  tags: [evals]
+
+- id: "paper-who-validates-the-validators"
+  title: "Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences"
+  short: "Who Validates the Validators"
+  provider: "Shreya Shankar, J. D. Zamfirescu-Pereira, Björn Hartmann, Aditya G. Parameswaran et al. (UC Berkeley, arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2404.12272"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The EvalGen study: LLM-generated evaluators must be aligned to human grading, and criteria drift as people grade outputs; the basis of much current eval practice."
+  quality: 4
+  tags: [evals]
+
+- id: "cookbook-hf-llm-as-a-judge"
+  title: "Using LLM-as-a-judge for an automated and versatile evaluation"
+  short: "HF cookbook: LLM judge"
+  provider: "Hugging Face Open-Source AI Cookbook"
+  type: "tutorial"
+  url: "https://huggingface.co/learn/cookbook/en/llm_judge"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Notebook that builds an LLM judge, measures its agreement with human ratings and improves it step by step with a scale, rubric and reasoning field."
+  quality: 4
+  tags: [evals]
+
+- id: "cookbook-hf-rag-evaluation"
+  title: "RAG Evaluation"
+  short: "HF cookbook: RAG evaluation"
+  provider: "Hugging Face Open-Source AI Cookbook"
+  type: "tutorial"
+  url: "https://huggingface.co/learn/cookbook/en/rag_evaluation"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Builds a synthetic QA evaluation set with generator and critique agents, then scores RAG variants (chunking, embeddings, reader model) with an LLM judge."
+  quality: 4
+  tags: [evals]
+
+- id: "cookbook-hf-advanced-rag"
+  title: "Advanced RAG on Hugging Face documentation using LangChain"
+  short: "HF cookbook: advanced RAG"
+  provider: "Hugging Face Open-Source AI Cookbook"
+  type: "tutorial"
+  url: "https://huggingface.co/learn/cookbook/en/advanced_rag"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "A full RAG pipeline with the decisions explained: chunk sizes against the embedding model's limit, vector index, reranking, reader prompt and where to improve each part."
+  quality: 4
+
+- id: "paper-rag-survey-gao"
+  title: "Retrieval-Augmented Generation for Large Language Models: A Survey"
+  short: "RAG survey"
+  provider: "Yunfan Gao, Yun Xiong, Xinyu Gao, Kangxiang Jia et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2312.10997"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Organises RAG into naive, advanced and modular designs and surveys retrieval, augmentation and generation techniques with the benchmarks and metrics used to evaluate them."
+  quality: 4
+  reference: true
+
+- id: "paper-ragas"
+  title: "Ragas: Automated Evaluation of Retrieval Augmented Generation"
+  short: "Ragas"
+  provider: "Shahul Es, Jithin James, Luis Espinosa-Anke, Steven Schockaert (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2309.15217"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Reference-free RAG metrics (faithfulness, answer relevance, context relevance) computed with an LLM, the basis of the Ragas library and many RAG dashboards."
+  quality: 4
+  tags: [evals]
+
+- id: "article-hf-train-sentence-transformers"
+  title: "Training and Finetuning Embedding Models with Sentence Transformers"
+  short: "HF: fine-tune embeddings"
+  provider: "Hugging Face blog (Tom Aarsen)"
+  type: "tutorial"
+  url: "https://huggingface.co/blog/train-sentence-transformers"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "How to fine-tune an embedding model for retrieval: dataset formats, the right contrastive loss, evaluators and the trainer, from the Sentence Transformers maintainer."
+  quality: 4
+
+- id: "article-hf-train-reranker"
+  title: "Training and Finetuning Reranker Models with Sentence Transformers"
+  short: "HF: fine-tune rerankers"
+  provider: "Hugging Face blog (Tom Aarsen)"
+  type: "tutorial"
+  url: "https://huggingface.co/blog/train-reranker"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Cross-encoder rerankers for the second stage of retrieval: hard-negative mining, losses, evaluation and training, with a domain-tuned reranker beating much larger general ones."
+  quality: 4
+  after: [article-hf-train-sentence-transformers]
+
+- id: "article-hf-embedding-quantization"
+  title: "Binary and Scalar Embedding Quantization for Significantly Faster & Cheaper Retrieval"
+  short: "HF: embedding quantization"
+  provider: "Hugging Face blog"
+  type: "article"
+  url: "https://huggingface.co/blog/embedding-quantization"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Binary and int8 quantization of embeddings with rescoring, measured on retrieval benchmarks: up to 32x less memory and large speed-ups for a small loss in quality."
+  quality: 4
+
+- id: "video-umar-jamil-rag-explained"
+  title: "Retrieval Augmented Generation (RAG) Explained: Embedding, Sentence BERT, Vector Database (HNSW)"
+  short: "Umar: RAG explained"
+  provider: "Umar Jamil (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=rhZgXNdhWDY"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "The pieces under a RAG system: sentence embeddings and how Sentence-BERT is trained, similarity search and the HNSW index used by vector databases."
+  quality: 4
+
+- id: "article-anthropic-think-tool"
+  title: "The \"think\" tool: Enabling Claude to stop and think in complex tool use situations"
+  short: "Anthropic: think tool"
+  provider: "Anthropic"
+  type: "article"
+  url: "https://www.anthropic.com/research/claude-think-tool"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "A no-op tool that gives an agent space to reason between tool calls, measured on tau-bench and SWE-bench, with when to use it and how to prompt it."
+  quality: 4
+  tags: [agents]
+
+- id: "article-anthropic-swe-bench-agent"
+  title: "Raising the bar on SWE-bench Verified with Claude 3.5 Sonnet"
+  short: "Anthropic: SWE-bench agent"
+  provider: "Anthropic"
+  type: "article"
+  url: "https://www.anthropic.com/research/swe-bench-sonnet"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "A minimal coding-agent scaffold (a prompt, a bash tool and an edit tool) with the full tool specs, the design choices behind them and the failure modes seen in runs."
+  quality: 4
+  tags: [agents]
+
+- id: "article-anthropic-introducing-mcp"
+  title: "Introducing the Model Context Protocol"
+  short: "Anthropic: MCP intro"
+  provider: "Anthropic"
+  type: "article"
+  url: "https://www.anthropic.com/news/model-context-protocol"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "The announcement that explains why MCP exists: one open protocol connecting models to tools and data sources instead of a custom integration for each pair."
+  quality: 4
+  tags: [agents]
+
+- id: "article-hf-smolagents"
+  title: "Introducing smolagents: simple agents that write actions in code."
+  short: "HF: smolagents"
+  provider: "Hugging Face blog"
+  type: "article"
+  url: "https://huggingface.co/blog/smolagents"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "What an agent is, when to use one and when not to, and the case for code agents that act by writing Python instead of JSON tool calls, with benchmarks of open models."
+  quality: 4
+  tags: [agents]
+
+- id: "repo-google-adk-python"
+  title: "Agent Development Kit (ADK)"
+  short: "Google ADK"
+  provider: "Google (GitHub)"
+  type: "repo"
+  url: "https://github.com/google/adk-python"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "Google's open-source, code-first Python framework for building, evaluating and deploying agents, with multi-agent composition, tools and a built-in evaluation harness."
+  quality: 4
+  tags: [agents]
+
+- id: "repo-gemini-api-cookbook"
+  title: "Gemini API Cookbook"
+  provider: "Google (GitHub)"
+  type: "repo"
+  url: "https://github.com/google-gemini/cookbook"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 10
+  summary: "Google's official notebooks for the Gemini API, from quickstarts to function calling, structured output, long context, multimodal input and agent examples."
+  quality: 4
+  tags: [agents]
+
+- id: "doc-claude-structured-outputs"
+  title: "Structured outputs"
+  short: "Claude: structured outputs"
+  provider: "Anthropic (Claude Platform docs)"
+  type: "tutorial"
+  url: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Schema-constrained JSON responses and strict tool inputs on the Claude API: when to use them, how constrained decoding works, streaming and the schema limits."
+  quality: 4
+
+- id: "repo-instructor"
+  title: "Instructor: Structured LLM outputs in Python"
+  short: "Instructor"
+  provider: "567 Labs (Jason Liu) (GitHub)"
+  type: "repo"
+  url: "https://github.com/567-labs/instructor"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "The widely used library for typed LLM output: define a Pydantic model, get validated fields back with automatic retries, across OpenAI, Anthropic, Gemini and local models."
+  quality: 4
+
+- id: "article-hf-structured-generation-evals"
+  title: "Improving Prompt Consistency with Structured Generations"
+  short: "HF: structured generation"
+  provider: "Hugging Face blog"
+  type: "article"
+  url: "https://huggingface.co/blog/evaluation-structured-outputs"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Experiments on GSM8K and GPQA showing benchmark scores swing with prompt format and shot order, and that constraining output with structured generation narrows the spread."
+  quality: 4
+  tags: [evals]
+
+- id: "doc-hf-tgi-guidance"
+  title: "Guidance (Text Generation Inference)"
+  short: "TGI: guidance"
+  provider: "Hugging Face Text Generation Inference docs"
+  type: "tutorial"
+  url: "https://huggingface.co/docs/text-generation-inference/conceptual/guidance"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "How a serving engine enforces JSON schemas, regexes and tool calls with finite-state machines over the vocabulary, and how to use grammar-constrained generation in practice."
+  quality: 4
+  tags: [inference]
+
+- id: "repo-arize-phoenix"
+  title: "Arize Phoenix"
+  provider: "Arize AI (GitHub)"
+  type: "repo"
+  url: "https://github.com/Arize-ai/phoenix"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Open-source LLM observability on OpenTelemetry: trace agent runs, score them with evaluators and human labels, turn failures into datasets and run experiments on changes."
+  quality: 4
+  tags: [observability, evals]
+
+# ---- Fine-tuning and post-training (8)
+
+- id: "doc-trl-sft-trainer"
+  title: "SFT Trainer (TRL documentation)"
+  short: "TRL: SFT Trainer"
+  provider: "Hugging Face TRL docs"
+  type: "tutorial"
+  url: "https://huggingface.co/docs/trl/sft_trainer"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Supervised fine-tuning with TRL: dataset formats, chat templates, label masking, training on completions or assistant turns only, packing and PEFT adapters."
+  quality: 4
+  tags: [post-training]
+
+- id: "doc-trl-dpo-trainer"
+  title: "DPO Trainer (TRL documentation)"
+  short: "TRL: DPO Trainer"
+  provider: "Hugging Face TRL docs"
+  type: "tutorial"
+  url: "https://huggingface.co/docs/trl/dpo_trainer"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Preference tuning with TRL's DPO trainer: preference dataset formats, how the loss is computed, the loss variants and the metrics to watch while training."
+  quality: 4
+  tags: [post-training]
+  after: [doc-trl-sft-trainer]
+
+- id: "article-hf-preference-tuning-dpo-methods"
+  title: "Preference Tuning LLMs with Direct Preference Optimization Methods"
+  short: "HF: DPO vs IPO vs KTO"
+  provider: "Hugging Face blog"
+  type: "article"
+  url: "https://huggingface.co/blog/pref-tuning"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Controlled comparison of DPO, IPO and KTO on two 7B models with a hyperparameter sweep over beta, showing how sensitive each method is in practice."
+  quality: 4
+  tags: [post-training]
+
+- id: "repo-unsloth-notebooks"
+  title: "Unsloth Notebooks"
+  provider: "Unsloth (GitHub)"
+  type: "repo"
+  url: "https://github.com/unslothai/notebooks"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 8
+  summary: "Ready-to-run Colab notebooks for fine-tuning current open models on one GPU: SFT, vision, GRPO reinforcement learning, data prep, evaluation and export to GGUF."
+  quality: 4
+  tags: [post-training]
+
+- id: "article-hf-packing-flash-attention-2"
+  title: "Improving Hugging Face Training Efficiency Through Packing with Flash Attention 2"
+  short: "HF: packing with FA2"
+  provider: "Hugging Face blog"
+  type: "article"
+  url: "https://huggingface.co/blog/packing-with-FA2"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Padding-free packing of fine-tuning examples using position ids and Flash Attention 2's variable-length kernels, for up to 2x throughput without cross-example attention."
+  quality: 4
+  tags: [post-training]
+
+- id: "video-umar-jamil-lora"
+  title: "LoRA: Low-Rank Adaptation of Large Language Models - Explained visually + PyTorch code from scratch"
+  short: "Umar: LoRA"
+  provider: "Umar Jamil (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=PXWYUTMt-AU"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Why low-rank updates work for fine-tuning, the LoRA parametrisation and its memory savings, then a from-scratch PyTorch implementation."
+  quality: 4
+  tags: [post-training]
+
+- id: "video-umar-jamil-rlhf"
+  title: "Reinforcement Learning from Human Feedback explained with math derivations and the PyTorch code."
+  short: "Umar: RLHF"
+  provider: "Umar Jamil (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=qGyFrqc34yc"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "RLHF derived step by step: reward models, policy gradients, advantage estimation, PPO's clipped objective and KL penalty, matched to the code of a PPO trainer."
+  quality: 4
+  tags: [post-training]
+
+- id: "video-umar-jamil-dpo"
+  title: "Direct Preference Optimization (DPO) explained: Bradley-Terry model, log probabilities, math"
+  short: "Umar: DPO"
+  provider: "Umar Jamil (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=hvGa5Mba4c8"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Derives the DPO loss from the Bradley-Terry preference model and the KL-constrained RLHF objective, then shows how log probabilities are computed in the training code."
+  quality: 4
+  tags: [post-training]
+  after: [video-umar-jamil-rlhf]
+
+# ---- Training efficiency: mixed precision, memory, activation checkpointing, parallelism (7)
+
+- id: "article-pytorch-mixed-precision-training"
+  title: "What Every User Should Know About Mixed Precision Training in PyTorch"
+  short: "PyTorch: mixed precision"
+  provider: "PyTorch blog"
+  type: "article"
+  url: "https://pytorch.org/blog/what-every-user-should-know-about-mixed-precision-training-in-pytorch/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Why mixed precision speeds training, how torch.amp autocast and gradient scaling work, choosing between float16 and bfloat16, and the best practices that avoid accuracy loss."
+  quality: 4
+  tags: [distributed-training]
+
+- id: "article-hf-visualize-gpu-memory"
+  title: "Visualize and understand GPU memory in PyTorch"
+  short: "HF: GPU memory in PyTorch"
+  provider: "Hugging Face blog"
+  type: "article"
+  url: "https://huggingface.co/blog/train_memory"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Uses PyTorch's memory snapshot visualiser to read a training step, then estimates memory for parameters, gradients, optimizer state and activations from first principles."
+  quality: 4
+  tags: [distributed-training]
+
+- id: "article-pytorch-maximizing-training-fsdp"
+  title: "Maximizing training throughput using PyTorch FSDP"
+  short: "PyTorch: max FSDP throughput"
+  provider: "PyTorch blog (IBM and Meta)"
+  type: "article"
+  url: "https://pytorch.org/blog/maximizing-training/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "A training log of reaching high MFU on a 7B model with FSDP: selective activation checkpointing, torch.compile, communication overlap and how to compute MFU and HFU."
+  quality: 4
+  tags: [distributed-training]
+
+- id: "article-pytorch-float8-fsdp2"
+  title: "Supercharging Training using float8 and FSDP2"
+  short: "PyTorch: float8 and FSDP2"
+  provider: "PyTorch blog (IBM and Meta)"
+  type: "article"
+  url: "https://pytorch.org/blog/training-using-float8-fsdp2/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Float8 training with FSDP2, DTensor and torch.compile on Llama models up to 405B, with the throughput gains measured and loss parity against bfloat16 checked."
+  quality: 4
+  tags: [distributed-training]
+
+- id: "doc-hf-parallelism-methods"
+  title: "Parallelism methods (Transformers documentation)"
+  short: "HF: parallelism methods"
+  provider: "Hugging Face Transformers docs"
+  type: "tutorial"
+  url: "https://huggingface.co/docs/transformers/main/en/perf_train_gpu_many"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Concise map of multi-GPU training: DDP, ZeRO data parallelism, pipeline and tensor parallelism and their 3D combinations, with when to choose each."
+  quality: 4
+  tags: [distributed-training]
+
+- id: "doc-hf-accelerate-fsdp-vs-deepspeed"
+  title: "FSDP vs DeepSpeed (Accelerate documentation)"
+  short: "Accelerate: FSDP vs DeepSpeed"
+  provider: "Hugging Face Accelerate docs"
+  type: "tutorial"
+  url: "https://huggingface.co/docs/accelerate/main/en/concept_guides/fsdp_and_deepspeed"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Side-by-side mapping of FSDP and DeepSpeed ZeRO options (sharding, offloading, prefetching, checkpointing) and how each handles data precision differently."
+  quality: 4
+  tags: [distributed-training]
+
+- id: "video-umar-jamil-ddp"
+  title: "Distributed Data Parallel (DDP) with PyTorch: complete tutorial with cloud infrastructure and code"
+  short: "Umar: DDP tutorial"
+  provider: "Umar Jamil (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=toUSzwR0EV8"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "How data-parallel training works (gradient all-reduce, buckets, overlap with backward) and a hands-on multi-node DDP run on cloud GPUs with the code explained."
+  quality: 4
+  tags: [distributed-training]
+
+# ---- JAX (1)
+
+- id: "repo-google-flax"
+  title: "Flax: A neural network library and ecosystem for JAX"
+  short: "Flax"
+  provider: "Google (GitHub)"
+  type: "repo"
+  url: "https://github.com/google/flax"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "The main neural network library for JAX, now built around the NNX API with Python-object modules, used for training models from MNIST to large transformers on TPUs and GPUs."
+  quality: 4

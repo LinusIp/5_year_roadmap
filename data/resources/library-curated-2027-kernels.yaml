@@ -1,0 +1,849 @@
+# GPU kernels and GPU programming for 2027 (2026-12-29), added by the library curator. For someone spending 2027
+# learning to write fast kernels for AI. The Library already holds the core shelf (the CUDA programming guide, PTX ISA,
+# Nsight docs, PMPP, siboehm's matmul worklog, GPU Puzzles, Triton tutorials and puzzles, CS149, 15-418, the GPU MODE
+# lectures, Colfax's CUTLASS tutorials, ThunderKittens, TileLang, FlashAttention 1-3, Marlin, SageAttention 1-2,
+# KernelBench), so this file adds only what was missing, checked against the whole Library with scripts/library-new.ts.
+# Every link was opened with curl on 2026-12-29 and matched on its title, author or owner; YouTube playlists were
+# checked for their owning channel. None is on a plan.
+
+# ---- CUDA basics, profiling and the Nsight tools (9)
+
+- id: "nvidia-blog-cuda-refresher-programming-model"
+  title: "CUDA Refresher: The CUDA Programming Model"
+  short: "CUDA Refresher: model"
+  provider: "NVIDIA Technical Blog (Pradeep Gupta)"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/cuda-refresher-cuda-programming-model/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Short official recap of kernels, the thread, block and grid hierarchy, memory spaces and compute capability, for readers starting CUDA."
+  quality: 4
+  tags: [inference, cuda]
+
+- id: "nvidia-blog-cuda-performance-metrics"
+  title: "How to Implement Performance Metrics in CUDA C/C++"
+  short: "CUDA performance metrics"
+  provider: "NVIDIA Technical Blog (Mark Harris)"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/how-implement-performance-metrics-cuda-cc/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Timing kernels with CUDA events and computing effective bandwidth and throughput, the measurements every later optimisation is judged by."
+  quality: 4
+  tags: [inference, cuda]
+
+- id: "nvidia-blog-occupancy-api"
+  title: "CUDA Pro Tip: Occupancy API Simplifies Launch Configuration"
+  short: "CUDA Occupancy API"
+  provider: "NVIDIA Technical Blog (Mark Harris)"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/cuda-pro-tip-occupancy-api-simplifies-launch-configuration/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "What occupancy is and how the runtime occupancy functions pick block sizes that keep the SMs full."
+  quality: 4
+  tags: [inference, cuda]
+
+- id: "nvidia-blog-understanding-ptx"
+  title: "Understanding PTX, the Assembly Language of CUDA GPU Computing"
+  short: "Understanding PTX"
+  provider: "NVIDIA Technical Blog"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/understanding-ptx-the-assembly-language-of-cuda-gpu-computing/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "How PTX sits between CUDA C++ and SASS as a virtual ISA, how it is compiled and JIT-ed, and why reading it helps when tuning kernels (2025)."
+  quality: 4
+  tags: [inference, cuda]
+
+- id: "nvidia-blog-nsight-compute-inspect-kernels"
+  title: "Using Nsight Compute to Inspect your Kernels"
+  short: "Nsight Compute walkthrough"
+  provider: "NVIDIA Technical Blog (Bob Crovella)"
+  type: "tutorial"
+  url: "https://developer.nvidia.com/blog/using-nsight-compute-to-inspect-your-kernels/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Worked profiling session in Nsight Compute: reading the speed-of-light, memory and scheduler sections and turning them into kernel changes."
+  quality: 4
+  tags: [inference, profiling]
+
+- id: "nvidia-blog-nsight-systems-overhead-latency"
+  title: "Understanding the Visualization of Overhead and Latency in NVIDIA Nsight Systems"
+  short: "Nsight Systems overhead"
+  provider: "NVIDIA Technical Blog"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/understanding-the-visualization-of-overhead-and-latency-in-nsight-systems/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Reads a PyTorch timeline in Nsight Systems to separate launch overhead, API latency and real kernel time."
+  quality: 4
+  tags: [inference, profiling]
+
+- id: "nvidia-blog-nsight-compute-roofline"
+  title: "Accelerating HPC Applications with NVIDIA Nsight Compute Roofline Analysis"
+  short: "Nsight roofline analysis"
+  provider: "NVIDIA Technical Blog (Jackson Marusarz)"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/accelerating-hpc-applications-with-nsight-compute-roofline-analysis/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Using the roofline chart in Nsight Compute to tell whether a kernel is memory- or compute-bound and how far it is from the hardware limit."
+  quality: 4
+  tags: [inference, profiling]
+
+- id: "video-nvidia-nsight-developer-tools"
+  title: "Boost CUDA Development with Nsight Developer Tools"
+  short: "Nsight tools videos"
+  provider: "NVIDIA Developer (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL5B692fm6--ukF8S7ul5NmceZhXLRv_lR"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Seven short official videos introducing Nsight Systems, Nsight Compute and the other CUDA developer tools, about an hour in all."
+  quality: 4
+  tags: [inference, profiling]
+
+- id: "book-cuda-by-example"
+  title: "CUDA by Example: An Introduction to General-Purpose GPU Programming"
+  short: "CUDA by Example"
+  provider: "Jason Sanders and Edward Kandrot (Addison-Wesley, NVIDIA)"
+  type: "book"
+  url: "https://developer.nvidia.com/cuda-example"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 25
+  summary: "Gentle example-driven first book on CUDA C by two NVIDIA engineers: threads, shared memory, atomics, streams; the example code is a free download."
+  quality: 4
+  tags: [inference, cuda]
+
+# ---- Warp-level techniques (2)
+
+- id: "nvidia-blog-register-cache"
+  title: "Register Cache: Caching for Warp-Centric CUDA Programs"
+  short: "Register Cache"
+  provider: "NVIDIA Technical Blog (Matan Hamilis)"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/register-cache-warp-cuda/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Replaces shared-memory caching with warp shuffles over registers, a technique that shows how far warp-level primitives can go."
+  quality: 4
+  tags: [inference, cuda]
+
+- id: "nvidia-blog-warp-aggregated-atomics"
+  title: "CUDA Pro Tip: Optimized Filtering with Warp-Aggregated Atomics"
+  short: "Warp-aggregated atomics"
+  provider: "NVIDIA Technical Blog (Andy Adinets)"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/cuda-pro-tip-optimized-filtering-warp-aggregated-atomics/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Cutting atomic contention by electing one lane per warp to update a shared counter, shown on stream compaction."
+  quality: 4
+  tags: [inference, cuda]
+
+# ---- GPU architecture and tensor cores (7)
+
+- id: "docs-nvidia-ampere-tuning-guide"
+  title: "NVIDIA Ampere GPU Architecture Tuning Guide"
+  short: "Ampere Tuning Guide"
+  provider: "NVIDIA"
+  type: "article"
+  url: "https://docs.nvidia.com/cuda/ampere-tuning-guide/index.html"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "NVIDIA's notes on what changed for compute capability 8.x (async copy, L2 residency control, shared memory, tensor cores) and how to tune kernels for it."
+  quality: 4
+  tags: [inference, gpu-architecture]
+
+- id: "nvidia-blog-inside-blackwell-ultra"
+  title: "Inside NVIDIA Blackwell Ultra: The Chip Powering the AI Factory Era"
+  short: "Inside Blackwell Ultra"
+  provider: "NVIDIA Technical Blog"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [hardware]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Architecture deep dive on Blackwell Ultra (2025): dual-die design, SM and fifth-generation tensor cores, NVFP4, attention-layer acceleration and HBM3e."
+  quality: 4
+  tags: [gpu-architecture]
+
+- id: "nvidia-blog-programming-tensor-cores-cuda9"
+  title: "Programming Tensor Cores in CUDA 9"
+  short: "Programming Tensor Cores"
+  provider: "NVIDIA Technical Blog (Jeremy Appleyard)"
+  type: "tutorial"
+  url: "https://developer.nvidia.com/blog/programming-tensor-cores-cuda-9/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The original introduction to tensor cores and the warp-level WMMA API, with a worked mixed-precision GEMM; the starting point before mma.sync and wgmma."
+  quality: 4
+  tags: [inference, tensor-cores]
+
+- id: "paper-markidis-tensor-core-programmability"
+  title: "NVIDIA Tensor Core Programmability, Performance & Precision"
+  short: "Tensor Core programmability"
+  provider: "Markidis, Der Chien, Laure, Peng and Vetter (KTH, ORNL)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1803.04014"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, hardware]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Measures Volta tensor cores through WMMA, CUTLASS and cuBLAS and studies the precision loss of FP16 inputs, with ways to recover accuracy."
+  quality: 4
+  tags: [inference, tensor-cores]
+
+- id: "paper-dissecting-turing-t4"
+  title: "Dissecting the NVidia Turing T4 GPU via Microbenchmarking"
+  short: "Dissecting Turing T4"
+  provider: "Jia, Maggioni, Smith and Scarpazza (Citadel)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1903.07486"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [hardware]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Microbenchmarks of Turing's instruction encoding, register banks, caches, latencies and tensor cores; the sequel to the team's Volta study."
+  quality: 4
+  tags: [gpu-architecture]
+
+- id: "paper-demystifying-ampere-microbenchmarking"
+  title: "Demystifying the Nvidia Ampere Architecture through Microbenchmarking and Instruction-level Analysis"
+  short: "Demystifying Ampere"
+  provider: "Abdelkhalik, Arafa, Santhi and Badawy"
+  type: "paper"
+  url: "https://arxiv.org/abs/2208.11174"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [hardware]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Measured latency of PTX and SASS instructions on the A100, including tensor-core mma, with the PTX-to-SASS mapping laid out."
+  quality: 4
+  tags: [gpu-architecture]
+
+- id: "nvidia-blog-block-sparse-tensor-cores"
+  title: "Accelerating Matrix Multiplication with Block Sparse Format and NVIDIA Tensor Cores"
+  short: "Block-sparse tensor cores"
+  provider: "NVIDIA Technical Blog (Takuma Yamaguchi)"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/accelerating-matrix-multiplication-with-block-sparse-format-and-nvidia-tensor-cores/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Blocked-ELL sparse-dense matmul on tensor cores through cuSPARSE, with when block sparsity beats a dense GEMM."
+  quality: 4
+  tags: [inference, tensor-cores]
+
+# ---- CUTLASS and CuTe (6)
+
+- id: "nvidia-blog-cutlass-linear-algebra"
+  title: "CUTLASS: Fast Linear Algebra in CUDA C++"
+  short: "CUTLASS intro (2017)"
+  provider: "NVIDIA Technical Blog (Andrew Kerr et al.)"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/cutlass-linear-algebra-cuda/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The founding CUTLASS post: GEMM as a hierarchy of thread-block, warp and thread tiles, with diagrams still used to teach tiled matmul."
+  quality: 4
+  tags: [inference, cutlass]
+
+- id: "docs-cutlass-efficient-gemm"
+  title: "Efficient GEMM in CUDA"
+  provider: "NVIDIA CUTLASS documentation"
+  type: "article"
+  url: "https://docs.nvidia.com/cutlass/latest/media/docs/cpp/efficient_gemm.html"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "How CUTLASS structures a fast GEMM: hierarchical tiling, software pipelining, warp specialisation, split-K and the epilogue."
+  quality: 4
+  tags: [inference, cutlass]
+
+- id: "docs-cutlass-3-design"
+  title: "CUTLASS 3.0 Design"
+  provider: "NVIDIA CUTLASS documentation"
+  type: "article"
+  url: "https://docs.nvidia.com/cutlass/latest/media/docs/cpp/cutlass_3x_design.html"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "The layered design of CUTLASS 3 on top of CuTe: atoms, collective mainloops and epilogues, kernel layer and device layer."
+  quality: 4
+  tags: [inference, cutlass]
+
+- id: "docs-cute-dense-gemm-tutorial"
+  title: "CuTe dense matrix-matrix multiply tutorial"
+  short: "CuTe GEMM tutorial"
+  provider: "NVIDIA CUTLASS documentation"
+  type: "tutorial"
+  url: "https://docs.nvidia.com/cutlass/latest/media/docs/cpp/cute/0x_gemm_tutorial.html"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Builds a GEMM in CuTe step by step (sgemm_1, sgemm_2, then SM70 and SM80 tensor-core versions), explaining tiling and partitioning with layouts."
+  quality: 4
+  tags: [inference, cutlass]
+
+- id: "docs-cute-mma-atoms"
+  title: "CuTe's support for Matrix Multiply-Accumulate instructions"
+  short: "CuTe MMA atoms"
+  provider: "NVIDIA CUTLASS documentation"
+  type: "article"
+  url: "https://docs.nvidia.com/cutlass/latest/media/docs/cpp/cute/0t_mma_atom.html"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "How CuTe wraps tensor-core instructions (Volta mma through Hopper wgmma) as MMA atoms and tiled MMAs, with the thread-value layouts of each."
+  quality: 4
+  tags: [inference, cutlass, tensor-cores]
+
+- id: "docs-cutlass-blackwell-sm100-gemms"
+  title: "Blackwell SM100 GEMMs"
+  provider: "NVIDIA CUTLASS documentation"
+  type: "article"
+  url: "https://docs.nvidia.com/cutlass/latest/media/docs/cpp/blackwell_functionality.html"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Reference for Blackwell GEMMs in CUTLASS: tcgen05.mma, 1- and 2-SM instructions, block-scaled FP8/FP6/FP4 types and the kernel schedules that use them."
+  quality: 4
+  reference: true
+  tags: [inference, cutlass, tensor-cores]
+
+# ---- Triton, Helion and tile-level kernels (9)
+
+- id: "docs-triton-documentation"
+  title: "Triton documentation"
+  short: "Triton docs"
+  provider: "OpenAI and the Triton project"
+  type: "article"
+  url: "https://triton-lang.org/main/index.html"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Official home of the Triton language: installation, getting-started tutorials, the Python API and programming-guide notes."
+  quality: 4
+  reference: true
+  tags: [inference, triton]
+
+- id: "docs-triton-language-api"
+  title: "triton.language"
+  short: "triton.language API"
+  provider: "OpenAI and the Triton project"
+  type: "article"
+  url: "https://triton-lang.org/main/python-api/triton.language.html"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "API reference for every tl.* operation: program ids, loads and stores, tl.dot, reductions, atomics and block pointers."
+  quality: 4
+  reference: true
+  tags: [inference, triton]
+
+- id: "pytorch-blog-triton-gptq-dequant"
+  title: "Accelerating Triton Dequantization Kernels for GPTQ"
+  short: "Triton GPTQ kernels"
+  provider: "PyTorch blog (Less Wright, Adnan Hoque, IBM)"
+  type: "article"
+  url: "https://pytorch.org/blog/accelerating-triton/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Worklog speeding up Triton GPTQ int4 dequant-GEMM kernels 3-6x, profiling each step and ending with a SplitK work decomposition."
+  quality: 4
+  blog: true
+  tags: [inference, triton, quantization]
+
+- id: "pytorch-blog-cuda-free-inference"
+  title: "CUDA-Free Inference for LLMs"
+  provider: "PyTorch blog (Adnan Hoque, Less Wright, Raghu Ganti, Mudhakar Srivatsa)"
+  type: "article"
+  url: "https://pytorch.org/blog/cuda-free-inference-for-llms/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Runs Llama3-8B and Granite-8B with every kernel in Triton and compares matmul and attention kernels against the CUDA ones, with trace analysis."
+  quality: 4
+  blog: true
+  tags: [inference, triton]
+
+- id: "pytorch-blog-triton-fp8-block-gemm"
+  title: "Accelerating 2D Dynamic Block Quantized Float8 GEMMs in Triton"
+  short: "Triton FP8 block GEMM"
+  provider: "PyTorch blog (Less Wright, Adnan Hoque)"
+  type: "article"
+  url: "https://pytorch.org/blog/accelerating-gemms-triton/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Writing block-scaled FP8 GEMMs in Triton, from quantisation kernels to grouped GEMMs, with the performance trade-offs measured."
+  quality: 4
+  blog: true
+  tags: [inference, triton, quantization]
+
+- id: "pytorch-blog-triton-fp8-llama3-tk-gemm"
+  title: "Accelerating Llama3 FP8 Inference with Triton Kernels"
+  short: "Triton FP8 TK-GEMM"
+  provider: "PyTorch blog (Adnan Hoque, Less Wright, Chih-Chieh Yang)"
+  type: "article"
+  url: "https://pytorch.org/blog/accelerating-llama3/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "An FP8 SplitK GEMM in Triton tuned for small-batch decoding on Hopper, explaining the SM90 features Triton exposes and how wave quantisation is avoided."
+  quality: 4
+  blog: true
+  tags: [inference, triton, quantization]
+
+- id: "pytorch-blog-triton-warp-specialization"
+  title: "Enabling advanced GPU features in PyTorch - Warp Specialization"
+  short: "Triton warp specialization"
+  provider: "PyTorch blog (Meta and NVIDIA)"
+  type: "article"
+  url: "https://pytorch.org/blog/warp-specialization/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "How warp specialisation (producer and consumer warp groups) was added to the Triton compiler for Hopper and what it buys on GEMM and attention."
+  quality: 4
+  blog: true
+  tags: [inference, triton]
+
+- id: "pytorch-blog-helion"
+  title: "Helion: A High-Level DSL for Performant and Portable ML Kernels"
+  short: "Helion"
+  provider: "PyTorch blog (PyTorch team at Meta)"
+  type: "article"
+  url: "https://pytorch.org/blog/helion/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Introduces Helion (2025), a PyTorch-style kernel DSL that compiles to Triton and autotunes indexing, tiling and memory choices across many configs."
+  quality: 4
+  tags: [inference, triton]
+
+- id: "pytorch-blog-flexattention-inference"
+  title: "FlexAttention Part II: FlexAttention for Inference"
+  short: "FlexAttention inference"
+  provider: "PyTorch blog (Joy Dong, Boyuan Feng, Driss Guessous, Joel Schlosser, Yanbo Liang, Horace He)"
+  type: "article"
+  url: "https://pytorch.org/blog/flexattention-for-inference/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "The FlexAttention decoding backend: flash-decoding style split-KV kernels generated from score and mask modifications, with paged attention."
+  quality: 4
+  blog: true
+  tags: [inference, attention]
+
+# ---- University lecture series and courses (5)
+
+- id: "video-stanford-cs149-2023"
+  title: "Stanford CS149 I Parallel Computing I 2023 I Kayvon Fatahalian and Kunle Olukotun"
+  short: "CS149 2023 lectures"
+  provider: "Stanford Online (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLoROMvodv4rMp7MTFr4hQsDEcX7Bx6Odp"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 25
+  summary: "Nineteen recorded lectures of Stanford's parallel computing course: multicore, SIMD, GPU architecture and CUDA, data-parallel thinking and accelerators."
+  quality: 5
+  priority: 1
+  tags: [inference, parallel-programming]
+
+- id: "video-uiuc-ece408-hwu-2018"
+  title: "UIUC ECE408/CS483 Spring 2018 Hwu"
+  short: "ECE 408 lectures (Hwu)"
+  provider: "Wen-mei Hwu (Programming Massively Parallel Processors, YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLRRuQYjFhpmvu5ODQoY2l7D0ADgWEcYAX"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 32
+  summary: "Twenty-five recorded lectures of Illinois' Applied Parallel Programming course taught by PMPP's co-author, on the book's official channel."
+  quality: 5
+  priority: 1
+  tags: [inference, cuda, parallel-programming]
+
+- id: "video-aub-gpu-el-hajj-2021"
+  title: "AUB Spring 2021 El Hajj"
+  short: "AUB GPU course (El Hajj)"
+  provider: "Izzat El Hajj (Programming Massively Parallel Processors, YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLRRuQYjFhpmubuwx-w8X964ofVkW1T8O4"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 28
+  summary: "Twenty-four GPU programming lectures from the American University of Beirut by a PMPP co-author, following the book from data parallelism and tiling onward."
+  quality: 4
+  tags: [inference, cuda, parallel-programming]
+
+- id: "video-uiuc-ece508-hwu-2019"
+  title: "UIUC ECE508/CS508 Spring 2019 Hwu"
+  short: "ECE 508 lectures (Hwu)"
+  provider: "Wen-mei Hwu (Programming Massively Parallel Processors, YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLRRuQYjFhpmspsME4LmLbuCG1VHbJmIcy"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 45
+  summary: "Forty-three lectures of Illinois' Manycore Parallel Algorithms course: parallel graph algorithms such as BFS, sparse methods and dynamic parallelism on GPUs."
+  quality: 4
+  after: [video-uiuc-ece408-hwu-2018]
+  tags: [inference, parallel-programming]
+
+- id: "nptel-gpu-architectures-programming"
+  title: "GPU Architectures and Programming (NPTEL, IIT Kharagpur)"
+  short: "NPTEL GPU Architectures"
+  provider: "Soumyajit Dey (IIT Kharagpur, NPTEL)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/106105220"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai, hardware]
+  level: "intermediate"
+  cost: "free"
+  estHours: 50
+  summary: "Twelve-week course from CPU and SIMD architecture to SIMT GPUs, CUDA programming, memory optimisation and GPU compiler topics."
+  quality: 4
+  tags: [gpu-architecture, cuda]
+
+# ---- Apple Metal compute and shipping kernels (3)
+
+- id: "docs-apple-metal-performing-calculations-gpu"
+  title: "Performing calculations on a GPU"
+  short: "Metal compute basics"
+  provider: "Apple Developer Documentation"
+  type: "tutorial"
+  url: "https://developer.apple.com/documentation/metal/performing-calculations-on-a-gpu"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Apple's official sample for Metal compute: finding a GPU, writing a compute kernel in MSL and dispatching it from a compute pipeline."
+  quality: 4
+  tags: [metal]
+
+- id: "video-wwdc22-scale-compute-apple-gpus"
+  title: "Scale compute workloads across Apple GPUs"
+  short: "WWDC22 Metal compute"
+  provider: "Apple (WWDC22)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2022/10159/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Apple GPU engineers on writing Metal compute work that scales across the M1 family: occupancy, threadgroup sizing and avoiding memory bottlenecks."
+  quality: 4
+  tags: [metal]
+
+- id: "hf-blog-kernel-builder"
+  title: "From Zero to GPU: A Guide to Building and Scaling Production-Ready CUDA Kernels"
+  short: "HF kernel-builder guide"
+  provider: "Hugging Face blog (David Holtz, Daniël de Kok)"
+  type: "tutorial"
+  url: "https://huggingface.co/blog/kernel-builder"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Packaging a custom CUDA kernel as a PyTorch op with kernel-builder and Nix, building it for many CUDA and PyTorch versions and sharing it on the Hub (2025)."
+  quality: 4
+  blog: true
+  tags: [inference, cuda]
+
+# ---- Papers: attention, decoding, quantised GEMM and MoE kernels (10)
+
+- id: "paper-cudnn"
+  title: "cuDNN: Efficient Primitives for Deep Learning"
+  short: "cuDNN"
+  provider: "Chetlur, Woolley, Vandermersch, Cohen et al. (NVIDIA)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1410.0759"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The 2014 cuDNN paper: convolution lowered to tiled matrix multiplication without materialising the full im2col matrix, the start of vendor DL kernel libraries."
+  quality: 4
+  tags: [inference]
+
+- id: "paper-flashdecoding-plus-plus"
+  title: "FlashDecoding++: Faster Large Language Model Inference on GPUs"
+  short: "FlashDecoding++"
+  provider: "Hong, Dai, Xu, Mao et al. (Tsinghua, Infinigence-AI)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2311.01282"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Decode-phase kernels: asynchronous softmax with a unified max, double-buffered flat GEMMs for small batches and heuristic dataflow choice per shape."
+  quality: 4
+  tags: [inference, attention]
+
+- id: "paper-sageattention3"
+  title: "SageAttention3: Microscaling FP4 Attention for Inference and An Exploration of 8-Bit Training"
+  short: "SageAttention3"
+  provider: "Zhang, Wei, Zhang, Xu et al. (Tsinghua)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2505.11594"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "FP4 microscaled attention on Blackwell tensor cores for inference, plus an 8-bit attention for training, with the accuracy tricks each needs."
+  quality: 4
+  tags: [inference, attention, quantization]
+
+- id: "paper-hydragen"
+  title: "Hydragen: High-Throughput LLM Inference with Shared Prefixes"
+  short: "Hydragen"
+  provider: "Juravsky, Brown, Ehrlich, Fu, Ré and Mirhoseini (Stanford)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2402.05099"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Splits attention over a shared prefix and unique suffixes so the prefix part becomes a batched matmul on tensor cores, combined with softmax rescaling."
+  quality: 4
+  tags: [inference, attention]
+
+- id: "paper-flashfftconv"
+  title: "FlashFFTConv: Efficient Convolutions for Long Sequences with Tensor Cores"
+  short: "FlashFFTConv"
+  provider: "Fu, Kumbong, Nguyen and Ré (Stanford)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2311.05908"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Rewrites the FFT as matrix multiplies so long convolutions run on tensor cores with fused kernels, an IO-aware design in the FlashAttention mould."
+  quality: 4
+  tags: [inference, tensor-cores]
+
+- id: "paper-flashattention-on-a-napkin"
+  title: "FlashAttention on a Napkin: A Diagrammatic Approach to Deep Learning IO-Awareness"
+  short: "FlashAttention on a Napkin"
+  provider: "Vincent Abbott and Gioele Zardini (MIT)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2412.03317"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Diagrams that derive IO-aware algorithms like FlashAttention and estimate their memory traffic per level of the GPU hierarchy, from Ampere to Hopper."
+  quality: 4
+  tags: [inference, attention]
+
+- id: "paper-flash-llm"
+  title: "Flash-LLM: Enabling Cost-Effective and Highly-Efficient Large Generative Model Inference with Unstructured Sparsity"
+  short: "Flash-LLM"
+  provider: "Xia, Zheng, Li, Zhuang et al. (Alibaba, University of Sydney)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2309.10285"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Load-as-sparse, compute-as-dense SpMM kernels that run unstructured-sparse weights on tensor cores for memory-bound LLM decoding."
+  quality: 4
+  tags: [inference, tensor-cores]
+
+- id: "paper-flute-lut-quantized-gemm"
+  title: "Fast Matrix Multiplications for Lookup Table-Quantized LLMs"
+  short: "FLUTE"
+  provider: "Guo, Brandon, Cholakov, Ragan-Kelley, Xing and Kim (MIT, CMU)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2407.10960"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "FLUTE, a mixed-input GEMM kernel for lookup-table quantised weights: offline weight restructuring, shared-memory LUTs and Stream-K style work splitting."
+  quality: 4
+  tags: [inference, quantization]
+
+- id: "paper-scattermoe"
+  title: "Scattered Mixture-of-Experts Implementation"
+  short: "ScatterMoE"
+  provider: "Tan, Shen, Panda and Courville (MIT-IBM, Mila)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2403.08245"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Triton MoE kernels that fuse the scatter, grouped matmul and gather, avoiding padding and copies; a compact case study in grouped GEMM."
+  quality: 4
+  tags: [inference, triton]
+
+- id: "paper-pod-attention"
+  title: "POD-Attention: Unlocking Full Prefill-Decode Overlap for Faster LLM Inference"
+  short: "POD-Attention"
+  provider: "Kamath, Prabhu, Mohan, Peter, Ramjee and Panwar (Microsoft Research India, UW)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2410.18038"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "One fused attention kernel that runs prefill and decode work together on each SM, using compute and memory bandwidth at once in hybrid batches."
+  quality: 4
+  tags: [inference, attention]

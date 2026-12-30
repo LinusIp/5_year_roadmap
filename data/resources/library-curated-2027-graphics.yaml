@@ -1,0 +1,682 @@
+# Computer graphics for a 2027 spent on graphics alongside AI: real-time and ray-traced rendering talks and tutorials
+# (SIGGRAPH Advances, Graphics Programming Conference, Rendering Engine Architecture, Vulkanised, DXR and Vulkan ray
+# tracing), GPU work in ray tracing shaders, and neural graphics (NeRF follow-ups, 3D Gaussian Splatting follow-ups,
+# neural rendering and differentiable rendering surveys, neural shading on RTX hardware), plus shader and math practice.
+# Fills gaps around the Library's existing graphics rows; most of the canon (LearnOpenGL, PBRT, Real-Time Rendering,
+# Ray Tracing Gems I and II, Foundations of Game Engine Development, Filament, the PBS course notes, CMU 15-462, CS248A,
+# Utah CS 6610, TU Wien Rendering, NeRF, 3DGS, Instant-NGP, Mitsuba 3, nvdiffrast, ReSTIR, NRD, the Vulkan RT tutorial,
+# Shadertoy, The Book of Shaders and the expert blogs) was already there.
+# Added by the library curator on 2026-12-29; every link opened with curl on that date (YouTube playlists and videos
+# matched on title and owner channel).
+
+# ---- Real-time rendering: conference courses and talks (8)
+- id: "youtube-advances-rtr-siggraph-2021"
+  title: "SIGGRAPH 2021 Advances in Real-Time Rendering course"
+  short: "Advances RTR 2021 (video)"
+  provider: "SIGGRAPH Advances in Real-Time Rendering (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLabw4gCouThkLIavA-dn4QDmJ_3tqH4LK"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "Video of the 2021 course: the Nanite deep dive, Lumen's radiance caching, surfel GI, Activision's large-scale GI, Ghost of Tsushima lighting, FSR upscaling and concurrent binary trees."
+  quality: 5
+  priority: 1
+  tags: [real-time-rendering, global-illumination, conference-talks]
+
+- id: "youtube-advances-rtr-siggraph-2020"
+  title: "SIGGRAPH 2020 Advances in Real-Time Rendering in Games"
+  short: "Advances RTR 2020 (video)"
+  provider: "SIGGRAPH Advances in Real-Time Rendering (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLabw4gCouThnQzSDfBLgiPEcGzDq9GmSF"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Video of the 2020 course: software variable-rate shading in Call of Duty: Modern Warfare, rendering Doom Eternal, and Pixar's talk on moving from ray to path tracing."
+  quality: 4
+  tags: [real-time-rendering, path-tracing, conference-talks]
+
+- id: "youtube-graphics-programming-conference-2024"
+  title: "Graphics Programming Conference 2024"
+  short: "GPC 2024 talks"
+  provider: "Graphics Programming Conference (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLLaly9x9rqjsXLW1tMFruyh_657sh8epk"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 18
+  summary: "21 talks from the first Breda conference: Ghost of Tsushima's PC port, GI and volumetric fog in Enshrouded, D3D12 memory management, shipping Vulkan, wave intrinsics and GPU occlusion."
+  quality: 4
+  tags: [real-time-rendering, conference-talks]
+
+- id: "youtube-graphics-programming-conference-2025"
+  title: "Graphics Programming Conference 2025"
+  short: "GPC 2025 talks"
+  provider: "Graphics Programming Conference (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLLaly9x9rqjukjdrNGwXgDboiMi9Ko_6e"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 16
+  summary: "18 talks from 2025: real-time path tracing, Blender Cycles' CPU/GPU architecture, voxel ray tracing in Teardown, TAA and frame generation, Battlefield 6 and mobile ray tracing."
+  quality: 4
+  tags: [real-time-rendering, ray-tracing, conference-talks]
+
+- id: "youtube-reac-siggraph-2021"
+  title: "SIGGRAPH 2021 Rendering Engine Architecture course"
+  short: "REAC 2021 (video)"
+  provider: "Rendering Engine Architecture Conference (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLAOytOz0HZbLaWhVrGEge5_6dNCAzGFYH"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics, gamedev]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "How production renderers are organised: Unity's rendering architecture, Activision's geometry pipeline and engine architecture, and Roblox's engine, from the course's own channel."
+  quality: 4
+  tags: [engine-architecture, renderer, conference-talks]
+
+- id: "youtube-vulkanised-2023-intro-tutorial"
+  title: "Vulkanised 2023 Tutorial: An Introduction to Vulkan"
+  short: "Vulkanised Vulkan intro"
+  provider: "Vulkan (Khronos Group, YouTube)"
+  type: "tutorial"
+  url: "https://www.youtube.com/watch?v=e14z9oOsPu0"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "The Vulkanised conference's tutorial session introducing the Vulkan API, published on Khronos's official Vulkan channel."
+  quality: 4
+  tags: [vulkan, graphics-api]
+
+- id: "youtube-vulkanised-2024-common-mistakes"
+  title: "Vulkanised 2024: Common Mistakes When Learning Vulkan - Charles Giessen"
+  short: "Vulkan common mistakes"
+  provider: "Vulkan (Khronos Group, YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=0OqJtPnkfC8"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "A LunarG engineer's Vulkanised talk on the mistakes newcomers to Vulkan make most often, on the official Vulkan channel."
+  quality: 4
+  tags: [vulkan, graphics-api, conference-talks]
+
+- id: "youtube-vulkanised-2024-quest-renderer"
+  title: "Vulkanised 2024: Writing an Efficient Vulkan Renderer for Quest Pro and Quest 3"
+  short: "Vulkan renderer for Quest"
+  provider: "Vulkan (Khronos Group, YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=TmoZao8Ew1U"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Meta engineers on structuring a Vulkan renderer for tile-based mobile VR GPUs, from Vulkanised 2024 on the official Vulkan channel."
+  quality: 4
+  tags: [vulkan, renderer, conference-talks]
+
+# ---- Ray tracing and path tracing (10)
+- id: "youtube-nvidia-ray-tracing-essentials"
+  title: "Ray Tracing Essentials"
+  short: "RT Essentials (Haines)"
+  provider: "NVIDIA Developer (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL5B692fm6--sgm8Uiava0IIvUojjFOCSR"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Seven short lectures: ray tracing basics, rasterization versus ray tracing, RT hardware, the ray tracing pipeline, effects, the rendering equation and denoising."
+  quality: 4
+  tags: [ray-tracing]
+
+- id: "nvidia-dxr-tutorial"
+  title: "DX12 Raytracing tutorial - Part 1"
+  short: "NVIDIA DXR tutorial"
+  provider: "NVIDIA Developer"
+  type: "tutorial"
+  url: "https://developer.nvidia.com/rtx/raytracing/dxr/dx12-raytracing-tutorial-part-1"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Two-part tutorial that adds DXR ray tracing to a D3D12 sample, sharing geometry buffers with the raster path: acceleration structures, the RT pipeline and shader binding table."
+  quality: 4
+  tags: [ray-tracing, hlsl]
+
+- id: "nvidia-blog-vulkan-raytracing-intro"
+  title: "Introduction to Real-Time Ray Tracing with Vulkan"
+  short: "Vulkan RT introduction"
+  provider: "NVIDIA Technical Blog (Nuno Subtil)"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/vulkan-raytracing/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Walks through ray tracing in Vulkan: acceleration structures and their memory, the shader stages (ray generation, intersection, hit, miss) and the shader binding table."
+  quality: 4
+  tags: [vulkan, ray-tracing]
+
+- id: "nvidia-blog-rtx-ray-tracing-best-practices"
+  title: "Best Practices for Using NVIDIA RTX Ray Tracing (Updated)"
+  short: "RTX ray tracing tips"
+  provider: "NVIDIA Technical Blog (Juha Sjöholm)"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/best-practices-for-using-nvidia-rtx-ray-tracing-updated/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Practical rules for DXR and Vulkan RT: BLAS organisation and build flags, dynamic and non-opaque geometry, particles, divergence in hit shading, any-hit cost and inline ray tracing."
+  quality: 4
+  tags: [ray-tracing]
+
+- id: "nvidia-blog-shader-execution-reordering"
+  title: "Improve Shader Performance and In-Game Frame Rates with Shader Execution Reordering"
+  short: "Shader Execution Reordering"
+  provider: "NVIDIA Technical Blog (Matthew Rusch)"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/improve-shader-performance-and-in-game-frame-rates-with-shader-execution-reordering/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "How SER reorders ray tracing threads for coherence, the API and shader changes, and measured gains in UE5's path tracer, Lumen GI work compaction and Lumen reflections."
+  quality: 4
+  tags: [ray-tracing, path-tracing]
+
+- id: "nvidia-blog-restir-millions-of-lights"
+  title: "Rendering Millions of Dynamic Lights in Real-Time"
+  short: "ReSTIR explained (NVIDIA)"
+  provider: "NVIDIA Technical Blog"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/rendering-millions-of-dynamics-lights-in-realtime/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Plain-language introduction to the SIGGRAPH 2020 ReSTIR paper: resampling light samples across neighbouring pixels and frames to render shadows from millions of dynamic lights."
+  quality: 4
+  tags: [ray-tracing, sampling]
+  after: [paper-restir]
+
+- id: "nvidia-blog-doom-dark-ages-path-tracing"
+  title: "How id Software Used Neural Rendering and Path Tracing in DOOM: The Dark Ages"
+  short: "DOOM: The Dark Ages PT"
+  provider: "NVIDIA Technical Blog"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/how-id-software-used-neural-rendering-and-path-tracing-in-doom-the-dark-ages/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "id Software's engineers on shipping path tracing in a 2025 game: why they added it, OMM and SER, implementation time, and DLSS 4 Ray Reconstruction as the denoiser."
+  quality: 4
+  tags: [path-tracing, real-time-rendering]
+
+- id: "nvidia-blog-capcom-re-engine-path-tracing"
+  title: "Q&A: How Capcom Brought Path Tracing to RE ENGINE Across PRAGMATA and Resident Evil Requiem"
+  short: "RE ENGINE path tracing"
+  provider: "NVIDIA Technical Blog"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/qa-how-capcom-brought-path-tracing-to-re-engine-across-pragmata-and-resident-evil-requiem/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Capcom's rendering engineers on adding path tracing to RE ENGINE, pairing a custom ReSTIR GI with DLSS Ray Reconstruction in place of hand-written denoisers."
+  quality: 4
+  tags: [path-tracing, global-illumination]
+
+- id: "youtube-sebastian-lague-ray-tracing"
+  title: "Ray Tracing (Coding Adventure)"
+  short: "Lague: Ray Tracing"
+  provider: "Sebastian Lague (YouTube)"
+  type: "tutorial"
+  url: "https://www.youtube.com/playlist?list=PLFt_AvWsXl0dlgwe4JQ0oZuleqOTjmox3"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Three Coding Adventure videos building a GPU ray tracer step by step: diffuse and specular materials, more ray tracing, and glass with refraction."
+  quality: 4
+  tags: [ray-tracing, shaders]
+  after: [rtiow]
+
+- id: "nvidia-nsight-graphics"
+  title: "NVIDIA Nsight Graphics"
+  short: "Nsight Graphics"
+  provider: "NVIDIA Developer"
+  type: "tool"
+  url: "https://developer.nvidia.com/nsight-graphics"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Frame debugger and GPU profiler for D3D12, Vulkan and OpenGL: GPU traces, shader and ray tracing profiling and debugging, with a tutorial video series."
+  quality: 4
+  reference: true
+  tags: [ray-tracing, shaders]
+
+# ---- Neural graphics: radiance fields (6)
+- id: "paper-mip-nerf"
+  title: "Mip-NeRF: A Multiscale Representation for Anti-Aliasing Neural Radiance Fields"
+  short: "mip-NeRF"
+  provider: "arXiv (Barron, Mildenhall, Tancik et al., Google)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2103.13415"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Brings mipmapping to NeRF: casts cones instead of rays and encodes conical frustums, removing aliasing and blur when views see the scene at different scales."
+  quality: 4
+  tags: [rendering]
+  after: [paper-nerf]
+
+- id: "paper-mip-nerf-360"
+  title: "Mip-NeRF 360: Unbounded Anti-Aliased Neural Radiance Fields"
+  short: "mip-NeRF 360"
+  provider: "arXiv (Barron, Mildenhall, Verbin et al., Google)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2111.12077"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Extends mip-NeRF to unbounded real scenes with a non-linear scene contraction, online distillation and a distortion regulariser; its dataset became the standard radiance-field benchmark."
+  quality: 5
+  priority: 1
+  tags: [rendering]
+  after: [paper-mip-nerf]
+
+- id: "paper-zip-nerf"
+  title: "Zip-NeRF: Anti-Aliased Grid-Based Neural Radiance Fields"
+  short: "Zip-NeRF"
+  provider: "arXiv (Barron, Mildenhall, Verbin et al., Google)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2304.06706"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Combines mip-NeRF 360's anti-aliasing with Instant-NGP's hash grids using rendering and signal-processing ideas, for fast training without jaggies or missing detail."
+  quality: 4
+  tags: [rendering]
+  after: [paper-mip-nerf-360]
+
+- id: "paper-plenoxels"
+  title: "Plenoxels: Radiance Fields without Neural Networks"
+  short: "Plenoxels"
+  provider: "arXiv (Yu, Fridovich-Keil, Tancik et al., UC Berkeley)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2112.05131"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Shows a sparse voxel grid of spherical harmonics, optimised by gradient descent with no network, matches NeRF quality while training two orders of magnitude faster."
+  quality: 4
+  tags: [rendering]
+
+- id: "paper-tensorf"
+  title: "TensoRF: Tensorial Radiance Fields"
+  short: "TensoRF"
+  provider: "arXiv (Chen, Xu, Geiger, Yu, Su)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2203.09517"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Models a radiance field as a 4D feature tensor factorised into compact low-rank (CP and vector-matrix) components, giving fast training and small models."
+  quality: 4
+  tags: [rendering]
+
+- id: "survey-neural-fields-visual-computing"
+  title: "Neural Fields in Visual Computing and Beyond"
+  short: "Neural fields survey"
+  provider: "arXiv (Xie, Takikawa, Saito et al.; Eurographics STAR)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2111.11426"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "Survey that formalises coordinate-based neural fields (encodings, architectures, forward maps) and maps their uses in shape, image, animation and 3D reconstruction."
+  quality: 4
+  reference: true
+  tags: [rendering]
+
+# ---- Neural graphics: 3D Gaussian Splatting follow-ups (8)
+- id: "survey-3d-gaussian-splatting"
+  title: "A Survey on 3D Gaussian Splatting"
+  short: "3DGS survey"
+  provider: "arXiv (Chen, Wang)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2401.03890"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "Systematic overview of 3D Gaussian Splatting: the underlying principles, then the follow-up work on efficiency, realism, dynamics, editing and applications."
+  quality: 4
+  reference: true
+  tags: [rendering]
+  after: [paper-3dgs]
+
+- id: "paper-3dgs-mcmc"
+  title: "3D Gaussian Splatting as Markov Chain Monte Carlo"
+  short: "3DGS as MCMC"
+  provider: "arXiv (Kheradmand, Rebain, Sharma et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2404.09591"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Recasts Gaussian placement as MCMC sampling, turning the update into Stochastic Gradient Langevin Dynamics and replacing hand-tuned cloning and splitting heuristics."
+  quality: 4
+  tags: [rendering, monte-carlo]
+  after: [paper-3dgs]
+
+- id: "paper-stopthepop"
+  title: "StopThePop: Sorted Gaussian Splatting for View-Consistent Real-time Rendering"
+  short: "StopThePop"
+  provider: "arXiv (Radl, Steiner, Parger et al., TU Graz)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2402.00525"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "A hierarchical rasterizer that approximates per-pixel depth sorting of splats, removing popping and blending artifacts under view rotation at near-original speed."
+  quality: 4
+  tags: [rendering, real-time-rendering]
+  after: [paper-3dgs]
+
+- id: "paper-taming-3dgs"
+  title: "Taming 3DGS: High-Quality Radiance Fields with Limited Resources"
+  short: "Taming 3DGS"
+  provider: "arXiv (Mallick, Goel, Kerbl et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2406.15643"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Controls the number of Gaussians with a score-guided densification budget and speeds up training kernels, so 3DGS trains on memory-limited GPUs."
+  quality: 4
+  tags: [rendering]
+  after: [paper-3dgs]
+
+- id: "paper-sugar"
+  title: "SuGaR: Surface-Aligned Gaussian Splatting for Efficient 3D Mesh Reconstruction and High-Quality Mesh Rendering"
+  short: "SuGaR"
+  provider: "arXiv (Guédon, Lepetit)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2311.12775"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Regularises Gaussians to lie on surfaces, extracts a mesh with Poisson reconstruction in minutes, and binds Gaussians to it for editable, mesh-based rendering."
+  quality: 4
+  tags: [rendering]
+  after: [paper-3dgs]
+
+- id: "paper-3d-gaussian-ray-tracing"
+  title: "3D Gaussian Ray Tracing: Fast Tracing of Particle Scenes"
+  short: "3DGRT"
+  provider: "arXiv (Moenne-Loccoz, Mirzaei, Perel et al., NVIDIA)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2407.07090"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Ray traces Gaussian particles with a BVH on RT hardware instead of rasterizing them, enabling secondary rays, distorted cameras and effects like reflections and shadows."
+  quality: 4
+  tags: [ray-tracing, rendering]
+  after: [paper-3dgs]
+
+- id: "paper-3dgut"
+  title: "3DGUT: Enabling Distorted Cameras and Secondary Rays in Gaussian Splatting"
+  short: "3DGUT"
+  provider: "arXiv (Wu, Martinez Esturo, Mirzaei et al., NVIDIA)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2412.12507"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Replaces EWA splatting with the Unscented Transform so rasterized Gaussians support fisheye and rolling-shutter cameras, and mixes in ray tracing for secondary rays."
+  quality: 4
+  tags: [rendering]
+  after: [paper-3d-gaussian-ray-tracing]
+
+- id: "survey-3dgs-compression"
+  title: "3DGS.zip: A survey on 3D Gaussian Splatting Compression Methods"
+  short: "3DGS compression survey"
+  provider: "arXiv (Bagdasarian, Knoll, Li et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2407.09510"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Surveys and benchmarks methods that shrink 3DGS scenes for mobile and headsets: pruning, quantisation, codebooks and structured representations, with a unified comparison."
+  quality: 4
+  reference: true
+  tags: [rendering]
+  after: [paper-3dgs]
+
+# ---- Neural graphics: surveys, differentiable rendering and neural shading (5)
+- id: "survey-state-of-the-art-neural-rendering"
+  title: "State of the Art on Neural Rendering"
+  short: "Neural rendering STAR 2020"
+  provider: "arXiv (Tewari, Fried, Thies et al.; Eurographics STAR)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2004.03805"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "The first state-of-the-art report on neural rendering: how deep generative models combine with graphics knowledge for controllable image synthesis, relighting and novel views."
+  quality: 4
+  reference: true
+  tags: [rendering]
+
+- id: "survey-advances-neural-rendering"
+  title: "Advances in Neural Rendering"
+  short: "Neural rendering STAR 2021"
+  provider: "arXiv (Tewari, Thies, Mildenhall et al.; Eurographics STAR)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2111.05849"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "Follow-up report centred on learned 3D scene representations after NeRF: volumetric rendering, fundamentals, generalisation, dynamic scenes, relighting and editing."
+  quality: 5
+  priority: 1
+  reference: true
+  tags: [rendering]
+  after: [survey-state-of-the-art-neural-rendering]
+
+- id: "survey-differentiable-rendering"
+  title: "Differentiable Rendering: A Survey"
+  short: "Differentiable rendering"
+  provider: "arXiv (Kato, Beker, Morariu et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2006.12057"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Reviews how gradients are taken through rasterizers and ray tracers for meshes, voxels, point clouds and implicit surfaces, with libraries and applications."
+  quality: 4
+  reference: true
+  tags: [rendering]
+
+- id: "nvidia-blog-optix-cooperative-vectors"
+  title: "Neural Rendering in NVIDIA OptiX Using Cooperative Vectors"
+  short: "OptiX cooperative vectors"
+  provider: "NVIDIA Technical Blog (James Bigler et al.)"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/neural-rendering-in-nvidia-optix-using-cooperative-vectors/"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "How OptiX 9's cooperative vectors run small MLPs on tensor cores inside ray tracing kernels, with an example implementation, performance notes and training."
+  quality: 4
+  tags: [ray-tracing, rendering]
+
+- id: "nvidia-rtx-kit"
+  title: "NVIDIA RTX Kit"
+  short: "RTX Kit"
+  provider: "NVIDIA Developer"
+  type: "tool"
+  url: "https://developer.nvidia.com/rtx-kit"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "Hub for NVIDIA's neural rendering SDKs: neural shaders, neural texture compression, neural materials, Mega Geometry, RTX Dynamic Illumination (ReSTIR) and RTX GI."
+  quality: 4
+  reference: true
+  tags: [rendering, path-tracing]
+
+# ---- Shaders and math practice (3)
+- id: "youtube-iq-painting-with-maths"
+  title: "Painting with Maths"
+  short: "IQ: Painting with Maths"
+  provider: "Inigo Quilez (YouTube)"
+  type: "tutorial"
+  url: "https://www.youtube.com/playlist?list=PL0EpikNmjs2CYUMePMGh3IjjP4tQlYqji"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "13 videos by the co-creator of Shadertoy: painting landscapes and characters with maths, smooth-max, and live-coded shaders including a real-time ray tracing shader."
+  quality: 4
+  tags: [shaders]
+  after: [iq-articles]
+
+- id: "youtube-freya-math-for-game-devs-2022"
+  title: "Math for Game Devs [2022]"
+  short: "Freya: Math for Game Devs"
+  provider: "Freya Holmér (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLImQaTpSAdsArRFFj8bIfqMk2X7Vlf3XF"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics, math]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "Ten long lectures with assignments and solutions: vectors and dot product, matrices and cross product, trigonometry and rotations, interpolation, derivatives, splines and quaternions."
+  quality: 4
+  tags: [math]
+
+- id: "youtube-gdc-homogeneous-coordinates"
+  title: "Math for Game Programmers: Understanding Homogeneous Coordinates"
+  short: "GDC: homogeneous coords"
+  provider: "GDC (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=o1n02xKP138"
+  urlVerified: true
+  lastVerified: 2026-12-29
+  tracks: [graphics, math]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "GDC 2015 tutorial by Squirrel Eiserloh on homogeneous coordinates and how they drive projection and the illusion of 3D, on GDC's official channel."
+  quality: 4
+  tags: [math]
