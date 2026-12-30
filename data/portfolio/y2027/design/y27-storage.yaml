@@ -1,0 +1,116 @@
+overview: A small database engine that never loses a committed write. Every change goes to a log on disk before it touches
+  the data pages, and after a crash the engine replays the log to rebuild a correct state. Data lives in a B+tree of
+  4 KiB pages cached in a buffer pool, transactions see consistent snapshots through MVCC, and a tiny SQL layer sits on top.
+learn:
+- name: Rust ownership and errors
+  ref: rust-book
+- name: Pages, buffer pools and B+trees
+  ref: cmu-15-445
+- name: Logging and recovery
+  ref: book-database-internals
+- name: How a real WAL behaves
+  ref: docs-sqlite-wal
+- name: What fsync really promises
+  ref: paper-all-file-systems-not-equal
+- name: Isolation anomalies
+  ref: paper-critique-ansi-sql-isolation
+stats:
+- value: '1,000'
+  label: kill-and-recover cycles, 0 failures
+- value: '2'
+  label: 'baselines: SQLite and RocksDB, same machine'
+components:
+- id: sql
+  name: SQL front end
+  role: Parses a tiny SQL subset and runs it as a plan.
+  tech: Rust · hand-written parser
+  talksTo:
+  - txn
+  kind: core
+- id: txn
+  name: Transaction manager
+  role: Snapshot isolation with versioned keys and conflict checks.
+  tech: Rust · MVCC
+  talksTo:
+  - btree
+  - wal
+  kind: core
+- id: btree
+  name: B+tree
+  role: Ordered keys with splits, lookups and range scans.
+  tech: Rust · slotted pages
+  talksTo:
+  - pool
+  - wal
+  kind: core
+- id: pool
+  name: Buffer pool
+  role: Caches pages with pins, dirty bits and clock eviction.
+  tech: Rust
+  talksTo:
+  - pager
+  - wal
+  kind: core
+- id: wal
+  name: Write-ahead log
+  role: Appends checksummed records; group commit; drives recovery.
+  tech: Rust · fsync
+  talksTo:
+  - pager
+  kind: core
+- id: pager
+  name: Pager
+  role: Reads and writes 4 KiB pages with checksums.
+  tech: Rust · std::fs
+  talksTo: []
+  kind: core
+- id: harness
+  name: Crash and fuzz harness
+  role: Kills, corrupts and replays the engine against a model.
+  tech: proptest · cargo-fuzz
+  talksTo:
+  - sql
+  kind: offline
+- id: baselines
+  name: SQLite and RocksDB
+  role: Baselines on the same machine and workload.
+  tech: rusqlite · rocksdb crate
+  talksTo: []
+  kind: external
+flow:
+- component: sql
+  text: '**INSERT** is parsed into a plan and runs inside a transaction.'
+- component: txn
+  text: The transaction writes a **new version** of the key, tagged with its id.
+- component: wal
+  text: A log record with an **LSN** is appended before any page changes.
+- component: btree
+  text: The B+tree inserts the version, **splitting** a full leaf if needed.
+- component: pool
+  text: The page is marked dirty and may be evicted only once the log is durable up to its **pageLSN**.
+- component: pager
+  text: Checkpoints write dirty pages back with **checksums**; on restart the log is replayed.
+interface:
+  lang: rust
+  code: |-
+    pub trait Engine {
+        fn begin(&self) -> Result<Txn, Error>;
+    }
+    impl Txn {
+        pub fn get(&self, key: &[u8]) -> Result<Option<Vec<u8>>, Error>;
+        pub fn put(&mut self, key: &[u8], value: &[u8]) -> Result<(), Error>;
+        pub fn scan(&self, range: Range<Vec<u8>>) -> Result<ScanIter<'_>, Error>;
+        pub fn commit(self) -> Result<(), Error>; // returns after fsync
+    }
+decisions:
+- choice: B+tree with a buffer pool
+  instead: LSM tree first
+  why: In-place pages make the WAL rule, pageLSNs and ARIES recovery concrete; an LSM backend can follow behind the same trait.
+- choice: Snapshot isolation
+  instead: Two-phase locking
+  why: Readers never block writers, it is what June's store needs, and its one anomaly (write skew) is worth learning to test.
+- choice: Model-based tests from day one
+  instead: Hand-written examples only
+  why: A BTreeMap model plus random operations finds the split and recovery bugs that examples miss.
+watchOut: A successful write() is not durability. Until you fsync the file, and the directory after creating or renaming
+  one, a crash can lose it, so test recovery with injected faults, not only clean shutdowns.

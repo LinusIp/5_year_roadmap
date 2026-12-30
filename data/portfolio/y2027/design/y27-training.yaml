@@ -1,0 +1,106 @@
+overview: A training system you write yourself, from raw text to a post-trained chat model. A data pipeline produces token
+  shards, a trainer shards the model's memory across GPUs and splits its large matrices, and the same trainer then runs
+  supervised fine-tuning and GRPO reinforcement learning against answer checkers. An evaluation harness and a multi-seed
+  ablation decide what actually helped.
+learn:
+- name: Training an LLM from scratch
+  ref: stanford-cs336
+- name: What is sharded and why
+  ref: ultra-scale-playbook
+- name: A small end-to-end reference
+  ref: nanochat
+- name: The production baseline
+  ref: repo-torchtitan
+- name: How many tokens for a model size
+  ref: paper-chinchilla
+- name: GRPO
+  ref: paper-deepseekmath-grpo
+stats:
+- value: '124M'
+  label: parameters, GPT-2 small scale
+- value: '2D'
+  label: device mesh (sharding x tensor)
+- value: '3+'
+  label: seeds per ablation arm
+components:
+- id: data
+  name: Data pipeline
+  role: Filters, deduplicates and tokenises text into fixed-length shards.
+  tech: Python · your BPE
+  talksTo:
+  - trainer
+  kind: core
+- id: trainer
+  name: Distributed trainer
+  role: Runs steps on a 2D mesh with sharded state and tensor-parallel layers.
+  tech: PyTorch · NCCL
+  talksTo:
+  - ckpt
+  kind: core
+- id: ckpt
+  name: Checkpoint manager
+  role: Saves and restores sharded model, optimizer and data-loader state.
+  tech: torch.distributed
+  talksTo: []
+  kind: core
+- id: post
+  name: Post-training
+  role: SFT with a masked loss, then GRPO with group-relative advantages.
+  tech: PyTorch
+  talksTo:
+  - trainer
+  - verify
+  kind: core
+- id: verify
+  name: Verifiers
+  role: Score math answers and run code against unit tests in a sandbox.
+  tech: Python · subprocess sandbox
+  talksTo: []
+  kind: core
+- id: evals
+  name: Eval harness
+  role: Scores checkpoints on a pinned suite with confidence intervals.
+  tech: Python
+  talksTo:
+  - ckpt
+  - verify
+  kind: offline
+- id: titan
+  name: TorchTitan and nanochat
+  role: Baselines for throughput and loss on the same hardware and tokens.
+  tech: PyTorch
+  talksTo: []
+  kind: external
+flow:
+- component: data
+  text: Web text is filtered, deduplicated and packed into **token shards**.
+- component: trainer
+  text: Each step gathers sharded weights just in time and runs **tensor-parallel** matrix multiplies.
+- component: ckpt
+  text: Sharded state is saved so any run **resumes exactly**.
+- component: post
+  text: SFT teaches the chat format; GRPO samples a **group of answers** per prompt.
+- component: verify
+  text: Verifiers score each answer, and answers above the group mean are reinforced.
+- component: evals
+  text: Every checkpoint is scored across **seeds**, with intervals, against the baselines.
+interface:
+  lang: python
+  code: |-
+    class ShardedModule(nn.Module):
+        def __init__(self, module: nn.Module, mesh: DeviceMesh, dp_dim: str = "dp"): ...
+        def forward(self, *args):  # all-gather params, run, free
+            ...
+    def grpo_advantages(rewards: Tensor, group_size: int) -> Tensor: ...  # (r - mean) / std per group
+decisions:
+- choice: Write the sharding wrapper yourself, then compare with FSDP2 and TorchTitan
+  instead: Call FSDP from the start
+  why: You only understand what is sharded and when it moves once you have written the all-gather and reduce-scatter.
+- choice: Rewards from programs that check answers
+  instead: A learned reward model
+  why: A checker cannot be flattered, so gains are real and reward hacking is easier to spot.
+- choice: Fix the eval split, metric and seeds before the ablation runs
+  instead: Decide after seeing results
+  why: Choosing the comparison after the fact turns noise into findings.
+watchOut: A distributed trainer can be fast and silently wrong. Keep the single-GPU equivalence test in CI, and never trust
+  a gain smaller than the spread across seeds.

@@ -1,0 +1,113 @@
+overview: A small compiler that turns a neural network written in a PyTorch-like style into fast code. It records the
+  model as a graph, cleans and optimises the graph with a series of passes, plans where every tensor lives in memory,
+  and writes C++ for the CPU and CUDA or Triton for the GPU that call the kernels from January and March. Every pass is
+  checked against a slow reference interpreter, and the result is benchmarked against torch.compile and TVM.
+learn:
+- name: The whole pipeline, in a course
+  ref: course-mlc-ai
+- name: Why memory traffic decides speed
+  ref: horace-he-brrr
+- name: Algorithm versus schedule
+  ref: paper-halide-pldi13
+- name: An end-to-end tensor compiler
+  ref: paper-tvm
+- name: The baseline you compare with
+  ref: paper-pytorch2-asplos24
+- name: Classic compiler foundations
+  ref: book-engineering-a-compiler-3e
+stats:
+- value: '6'
+  label: passes, each checked against the interpreter
+- value: '2'
+  label: 'targets: January CPU kernels, March GPU kernels'
+- value: '2'
+  label: 'baselines: torch.compile and TVM'
+components:
+- id: trace
+  name: Tracing front end
+  role: Runs the model on proxy tensors and records each op as an SSA node.
+  tech: Python
+  talksTo:
+  - ir
+  kind: core
+- id: ir
+  name: Graph IR
+  role: SSA values with shapes and dtypes; printer, verifier and shape inference.
+  tech: Python dataclasses
+  talksTo: []
+  kind: core
+- id: passes
+  name: Pass manager
+  role: Runs folding, cleanup, fusion and layout passes, verifying after each.
+  tech: Python
+  talksTo:
+  - ir
+  - interp
+  kind: core
+- id: memplan
+  name: Memory planner
+  role: Computes live ranges and packs buffers into one arena.
+  tech: Python
+  talksTo:
+  - ir
+  kind: core
+- id: codegen
+  name: Code generators
+  role: Emit C++ and CUDA or Triton that call library kernels and generated fused loops.
+  tech: C++17 · CUDA · Triton
+  talksTo:
+  - ir
+  - memplan
+  kind: core
+- id: interp
+  name: Reference interpreter
+  role: Executes any graph slowly and obviously correctly in NumPy.
+  tech: NumPy
+  talksTo:
+  - ir
+  kind: offline
+- id: bench
+  name: Benchmark harness
+  role: Times eager PyTorch, this compiler, torch.compile and TVM on the same machine.
+  tech: Python · CUDA events
+  talksTo:
+  - codegen
+  - base
+  kind: offline
+- id: base
+  name: torch.compile and TVM
+  role: Baselines compiled from the same model.
+  tech: PyTorch Inductor · Apache TVM
+  talksTo: []
+  kind: external
+flow:
+- component: trace
+  text: The model runs on **proxy tensors** and every op becomes a node in an SSA graph.
+- component: ir
+  text: Shape inference gives every value a **shape and dtype**; the verifier checks the graph is well formed.
+- component: passes
+  text: Constant folding, cleanup, **fusion** and **layout selection** rewrite the graph, each checked against the interpreter.
+- component: memplan
+  text: Live ranges decide which buffers can **share memory** in one arena.
+- component: codegen
+  text: The scheduled graph becomes C++ or CUDA source that calls the January and March kernels.
+interface:
+  lang: python
+  code: |-
+    class Pass:
+        name: str
+        def run(self, g: Graph) -> Graph: ...      # must return a graph that verifies
+
+    def compile(model, example_inputs, target: str = "cpu") -> CompiledModule: ...
+decisions:
+- choice: Trace on proxy tensors into your own SSA IR
+  instead: Parse Python source or reuse torch.fx directly
+  why: Tracing is simple and gives a clean graph; owning the IR is the point of the project.
+- choice: Call library kernels for matmul and convolution, generate only fused elementwise and reductions
+  instead: Generate every kernel from loops
+  why: Matmul speed comes from the tiling you already did in January and March; codegen pays off on the glue between them.
+- choice: Check every pass against a reference interpreter and random graphs
+  instead: Test only the final output of a few models
+  why: A wrong pass is found on the pass that broke it, not three passes later.
+watchOut: A compiler that is fast but silently wrong is worse than none. Keep the interpreter check on in every test, and
+  compare against baselines only with warm-up, device synchronisation and the same dtype.

@@ -1,0 +1,102 @@
+overview: A renderer that draws a scene as millions of soft, coloured 3D Gaussians and can be trained from photos because
+  every step of drawing has a gradient. A small generative model, trained on images from May's path tracer, imagines
+  how an object looks from a new angle. A real-time viewer built on May's codebase shows both.
+learn:
+- name: Gaussian splatting
+  ref: paper-3dgs
+- name: Radiance fields and volume rendering
+  ref: paper-nerf
+- name: A clean reference implementation
+  ref: repo-gsplat
+- name: Flow matching and diffusion
+  ref: course-mit-6s184-flow-matching-diffusion
+- name: Working in a latent space
+  ref: latent-diffusion
+- name: Guidance
+  ref: classifier-free-guidance
+stats:
+- value: '0.5 dB'
+  label: test PSNR gap allowed to gsplat
+- value: '30 fps'
+  label: minimum viewer rate at 1080p
+- value: '2'
+  label: 'baselines: gsplat and original 3DGS'
+components:
+- id: sfm
+  name: Camera solver
+  role: Recovers camera poses and sparse points from photos.
+  tech: COLMAP
+  talksTo: []
+  kind: offline
+- id: raster
+  name: Tile rasteriser
+  role: Projects, bins, sorts and blends Gaussians per 16x16 tile, forward and backward.
+  tech: CUDA · C++17
+  talksTo: []
+  kind: core
+- id: trainer
+  name: Splat trainer
+  role: Optimises Gaussians and densifies or prunes them.
+  tech: PyTorch extension
+  talksTo:
+  - sfm
+  - raster
+  kind: core
+- id: flow
+  name: Latent flow model
+  role: Generates a target view from an input view and a relative pose.
+  tech: PyTorch · frozen VAE · transformer
+  talksTo:
+  - pt
+  kind: core
+- id: viewer
+  name: Real-time viewer
+  role: Shows splats and generated views interactively.
+  tech: May's Vulkan or wgpu viewer · CUDA interop
+  talksTo:
+  - raster
+  - flow
+  kind: core
+- id: pt
+  name: May's path tracer
+  role: Renders the multi-view training set for the generator.
+  tech: Vulkan or wgpu
+  talksTo: []
+  kind: offline
+- id: base
+  name: gsplat and original 3DGS
+  role: Baselines on the same scenes and GPU.
+  tech: CUDA · PyTorch
+  talksTo: []
+  kind: external
+flow:
+- component: trainer
+  text: Gaussians are seeded from the **COLMAP points** and a training photo is picked.
+- component: raster
+  text: Gaussians are **projected, binned by tile and sorted by depth**, then blended front to back.
+- component: trainer
+  text: The image loss flows back through the **hand-written backward pass**, and Gaussians are densified or pruned.
+- component: flow
+  text: From one view and a pose, the model integrates a **learned velocity field** from noise to a target latent.
+- component: viewer
+  text: The viewer renders trained splats and generated views **every frame** as the camera moves.
+interface:
+  lang: cpp
+  code: |-
+    // Forward: returns colour image and saves per-tile lists for backward.
+    RenderOut rasterize_forward(const Gaussians& g, const Camera& cam, int tile = 16);
+    // Backward: gradients for means, scales, rotations, opacities and colours.
+    GaussianGrads rasterize_backward(const Gaussians& g, const Camera& cam,
+                                     const RenderOut& saved, const Tensor& dL_dimage);
+decisions:
+- choice: Write a slow PyTorch reference renderer first
+  instead: Go straight to CUDA
+  why: Autograd on the reference gives the ground truth every hand-written gradient is checked against.
+- choice: Flow matching in a frozen VAE's latent space
+  instead: Pixel-space diffusion with your own autoencoder
+  why: A pretrained VAE cuts the image to a small latent, so a small model trains within a month's compute.
+- choice: Train the generator on path-traced renders
+  instead: Download a multi-view dataset
+  why: Exact poses, clean held-out objects, and it ties the project to May's renderer.
+watchOut: Densification can hide a wrong gradient by growing Gaussians that paper over it, so run gradient checks on
+  tiny scenes before any long training run. Compare with baselines only at identical resolution, iterations and test split.

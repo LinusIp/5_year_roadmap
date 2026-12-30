@@ -1,0 +1,109 @@
+overview: A key-value store that keeps working when machines crash or the network splits. Each shard of keys is copied
+  to several nodes that agree on every change with Raft, and a configuration group moves shards between groups to balance
+  load. All node code runs inside a seeded simulator first, and the real cluster is then attacked while a checker
+  proves its answers were linearisable.
+learn:
+- name: Raft step by step
+  ref: paper-raft
+- name: Raft implementation traps
+  ref: students-guide-to-raft
+- name: Logical time
+  ref: paper-time-clocks
+- name: Consistency models
+  ref: docs-jepsen-consistency-models
+- name: Checking linearisability
+  ref: athalye-testing-linearizability
+- name: Deterministic simulation
+  ref: docs-tigerbeetle-vopr
+stats:
+- value: '10,000'
+  label: seeded simulation runs with zero violations
+- value: '0'
+  label: lost acknowledged writes during a shard move
+- value: '3 of 3'
+  label: planted bugs caught by the checker
+components:
+- id: client
+  name: Client library
+  role: Finds leaders, retries with session ids, records histories.
+  tech: Rust
+  talksTo:
+  - router
+  - raft
+  kind: core
+- id: router
+  name: Configuration group
+  role: Maps key ranges to Raft groups and orders shard moves.
+  tech: Rust · Raft
+  talksTo:
+  - raft
+  kind: core
+- id: raft
+  name: Raft node
+  role: Elects leaders and replicates the command log.
+  tech: Rust state machine
+  talksTo:
+  - kv
+  - store
+  kind: core
+- id: kv
+  name: KV state machine
+  role: Applies committed commands; deduplicates retries; snapshots.
+  tech: Rust
+  talksTo:
+  - store
+  kind: core
+- id: store
+  name: Storage engine
+  role: Persists term, vote, log and data with fsync.
+  tech: February engine · WAL
+  talksTo: []
+  kind: core
+- id: sim
+  name: Simulator
+  role: Drives all nodes from a seed; injects crashes, partitions and loss.
+  tech: Rust · seeded RNG
+  talksTo:
+  - raft
+  - client
+  kind: offline
+- id: chaos
+  name: Chaos harness and checker
+  role: Breaks the real cluster and checks histories for linearisability.
+  tech: Rust · tc · iptables
+  talksTo:
+  - client
+  kind: offline
+flow:
+- component: client
+  text: A client sends **put(k, v)** with its session id and sequence number.
+- component: router
+  text: The configuration group says which **Raft group** owns the key's range.
+- component: raft
+  text: The leader appends the command and replicates it; a **majority** acknowledgement commits it.
+- component: store
+  text: Every node has **fsynced** the entry before it acknowledged it.
+- component: kv
+  text: Committed commands apply in log order; a repeated sequence number returns the saved reply.
+- component: client
+  text: The reply returns and the call is recorded with its start and end times for the checker.
+interface:
+  lang: rust
+  code: |-
+    trait Node {
+        /// Pure step: no clock, no sockets, no randomness of its own.
+        fn step(&mut self, now: Instant, input: Input) -> Vec<Output>;
+    }
+    enum Output { Send(NodeId, Message), Persist(Vec<Entry>), SetTimer(Duration), Reply(ClientId, Response) }
+decisions:
+- choice: Nodes as pure state machines driven by a simulator
+  instead: Raft written directly against Tokio sockets and timers
+  why: The same code runs in simulation and production, and every bug found becomes a replayable seed.
+- choice: ReadIndex reads through the leader
+  instead: Leader leases or reads from any follower
+  why: ReadIndex stays linearisable without trusting clock bounds; leases are a measured stretch.
+- choice: Single-server membership change
+  instead: Joint consensus
+  why: Adding or removing one server at a time is simpler to get right and is what the Raft dissertation recommends.
+watchOut: Most Raft bugs live in the paths you rarely see, such as a leader stepping down mid-request or a vote that was
+  never fsynced. Check the invariants after every simulated step, not only at the end of a run.

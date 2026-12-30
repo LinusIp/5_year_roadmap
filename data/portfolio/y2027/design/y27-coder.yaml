@@ -1,0 +1,116 @@
+overview: A coding agent that reads a repository, plans a change, edits files and runs the tests until they pass, with
+  every command confined to a sandbox. A Rust daemon runs the loop; a terminal client and a phone client watch it and
+  approve risky actions. The same daemon then becomes the test bed for a research study that adapts a small open model
+  and measures it on SWE-bench with error bars.
+learn:
+- name: The benchmark and its harness
+  ref: paper-swe-bench
+- name: Tools designed for a model
+  ref: paper-swe-agent
+- name: The fixed-pipeline baseline
+  ref: paper-agentless
+- name: Context engineering
+  ref: article-anthropic-context-engineering
+- name: RL with verifiable rewards
+  ref: paper-deepseekmath-grpo
+- name: Error bars on evals
+  ref: paper-error-bars-evals
+stats:
+- value: '≥100'
+  label: frozen SWE-bench instances, 3+ seeds
+- value: '95%'
+  label: paired confidence intervals on every claim
+- value: '0'
+  label: sandbox escapes in the attack suite
+components:
+- id: daemon
+  name: Session daemon
+  role: Runs the agent loop, owns sessions and streams events to clients.
+  tech: Rust · Tokio
+  talksTo:
+  - context
+  - tools
+  - engine
+  kind: core
+- id: context
+  name: Context builder
+  role: Packs task, repo map and tool results into a token budget; compacts old turns.
+  tech: Rust · tokenizer
+  talksTo:
+  - index
+  kind: core
+- id: index
+  name: Repository index
+  role: Symbol index, ranked repo map, text search and an LSP bridge.
+  tech: tree-sitter · LSP
+  talksTo: []
+  kind: core
+- id: tools
+  name: Tool layer and sandbox
+  role: Checks each call against policy, runs it confined, truncates output.
+  tech: Landlock · seccomp · October guard
+  talksTo:
+  - index
+  kind: core
+- id: clients
+  name: Terminal and mobile clients
+  role: Show the plan, diffs and test output; approve risky actions.
+  tech: Ratatui · React Native
+  talksTo:
+  - daemon
+  kind: core
+- id: engine
+  name: Inference engine
+  role: Serves the base and adapted models over an OpenAI-compatible API.
+  tech: July engine
+  talksTo: []
+  kind: external
+- id: evalrun
+  name: Evaluation runner
+  role: Drives the daemon headlessly on a frozen subset and scores patches.
+  tech: Python · Docker · SWE-bench harness
+  talksTo:
+  - daemon
+  kind: offline
+- id: trainer
+  name: Trainer
+  role: SFT on filtered trajectories or GRPO with test rewards.
+  tech: August trainer
+  talksTo:
+  - engine
+  kind: offline
+flow:
+- component: clients
+  text: The user (or the **evaluation runner**) gives a task and a repository.
+- component: daemon
+  text: The daemon opens a session on a **copy-on-write workspace** and starts the loop.
+- component: index
+  text: The index builds a **ranked repo map** and answers search and definition queries.
+- component: context
+  text: The context builder packs the task, map and recent results into the **token budget**.
+- component: tools
+  text: Each tool call is **checked and sandboxed**; edits are applied and tests run.
+- component: daemon
+  text: Test output feeds the next turn until tests pass or the budget ends, then a **patch** is emitted.
+interface:
+  lang: rust
+  code: |-
+    #[async_trait]
+    pub trait Tool: Send + Sync {
+        fn name(&self) -> &'static str;
+        fn schema(&self) -> Value;        // JSON Schema shown to the model
+        fn risk(&self, args: &Value) -> Risk;          // Read, Write, Exec, Network
+        async fn call(&self, args: Value, sb: &Sandbox) -> ToolResult; // truncated, structured
+    }
+decisions:
+- choice: A few coarse tools with structured, truncated output
+  instead: Many fine-grained tools or raw shell only
+  why: Every tool costs context and a chance to misuse it; measure tool-error rates and prune.
+- choice: Frozen evaluation subset chosen before any tuning
+  instead: Iterating on the full benchmark
+  why: Tuning on the test set inflates scores; keep a separate dev split for prompt and training choices.
+- choice: Paired comparison on the same instances and seeds
+  instead: Comparing separate headline percentages
+  why: Pairing removes task difficulty from the noise, so smaller real effects become visible.
+watchOut: A higher resolve rate on one seed is usually noise. Fix the subset, the turn budget and the harness version
+  first, and report intervals before you believe any gain.
