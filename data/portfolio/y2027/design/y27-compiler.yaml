@@ -17,7 +17,7 @@ learn:
   ref: book-engineering-a-compiler-3e
 stats:
 - value: '6'
-  label: passes, each checked against the interpreter
+  label: passes, each followed by a verifier check
 - value: '2'
   label: 'targets: January CPU kernels, March GPU kernels'
 - value: '2'
@@ -38,7 +38,7 @@ components:
   kind: core
 - id: passes
   name: Pass manager
-  role: Runs folding, cleanup, fusion and layout passes, verifying after each.
+  role: Runs folding, cleanup, layout, folding again and fusion passes, verifying after each.
   tech: Python
   talksTo:
   - ir
@@ -46,7 +46,7 @@ components:
   kind: core
 - id: memplan
   name: Memory planner
-  role: Computes live ranges and packs buffers into one arena.
+  role: Computes live ranges, packs buffers into one arena and checks that no two live values share bytes.
   tech: Python
   talksTo:
   - ir
@@ -86,11 +86,11 @@ flow:
 - component: ir
   text: Shape inference gives every value a **shape and dtype**; the verifier checks the graph is well formed.
 - component: passes
-  text: Constant folding, cleanup, **fusion** and **layout selection** rewrite the graph, each checked against the interpreter.
+  text: Constant folding, cleanup, **layout selection**, folding again and **fusion** rewrite the graph, each checked against the interpreter.
 - component: memplan
-  text: Live ranges decide which buffers can **share memory** in one arena.
+  text: Live ranges decide which buffers can **share memory** in one arena, and a plan verifier rejects any overlap.
 - component: codegen
-  text: The scheduled graph becomes C++ or CUDA source that calls the January and March kernels.
+  text: The scheduled graph becomes C++ or CUDA source that calls the January and March kernels, built as **extern "C"** libraries.
 interface:
   lang: python
   code: |-

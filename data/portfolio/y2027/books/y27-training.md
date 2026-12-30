@@ -4,9 +4,10 @@
 
 **Project:** y27-training, month 8 of the 2027 capstone path (August 2027, about 150 hours).
 
-**Who this is for:** someone who has finished the first seven months. You can write a PyTorch training loop, you built
+**Who this is for:** someone who has finished the first seven months. You write confident Python, you built
 GPU kernels in March, you wrote a Raft cluster in June and an inference engine in July. You have never trained a language
-model from scratch, never sharded one across GPUs, and never run reinforcement learning on one. This book assumes high
+model from scratch, never sharded one across GPUs, and never run reinforcement learning on one. No earlier month taught
+PyTorch's training loop, so the ramp-up section before Chapter 1 does. This book assumes high
 school calculus (what a derivative is) and basic probability (mean, variance, logarithms), and reviews both where needed.
 
 **What you will build:** a GPT-style model of about 124 million parameters, pretrained from raw text on a trainer you
@@ -19,9 +20,8 @@ baselines: nanochat (or nanoGPT) for the model and TorchTitan for the trainer.
 
 ## How to read this book
 
-Each chapter starts from a concrete question, the kind you will actually ask yourself at 2 a.m. when a loss curve looks
-wrong. It then builds a mental model step by step, with small numbers you can check on paper, and ends with questions.
-If you cannot answer the questions, reread the chapter before writing the code it supports.
+Each chapter starts from a concrete question, builds a mental model with small numbers you can check on paper, and
+ends with questions. If you cannot answer them, reread the chapter before writing the code it supports.
 
 The chapters follow the life of a model:
 
@@ -31,7 +31,7 @@ The chapters follow the life of a model:
             report <-- ablation <-- evaluation <-- GRPO <-- SFT <-------+
 ```
 
-Chapters 1 to 6 are about a single training run: what is being minimised, how text becomes numbers, how the optimiser
+The ramp-up section teaches PyTorch's tensors, autograd and training loop. Chapters 1 to 6 are about a single training run: what is being minimised, how text becomes numbers, how the optimiser
 moves, how numbers are stored, how much data you need. Chapter 7 is about splitting the run across GPUs. Chapter 8 is
 about making that trainer trustworthy. Chapter 9 is post-training. Chapter 10 is evaluation and ablations. Chapter 11 is
 how a senior engineer would run the whole month, and Chapter 12 maps the milestones to the chapters.
@@ -41,8 +41,108 @@ Where that is true the book says so and shows how to measure, rather than quotin
 The field also moves fast. The ideas here (cross-entropy, Adam, sharding, policy gradients, confidence intervals) are
 stable; specific recipes and library APIs are not. When the book names an API, check the current documentation.
 
-Keep a notebook and plug your own model's numbers into every formula. By the end you should be able to predict, before
-launching, a run's memory, its duration and how big an effect your ablation can detect.
+Plug your own model's numbers into every formula; by the end you should predict a run's memory, duration and
+detectable effect size before launching it.
+
+## Ramp-up. How does PyTorch train anything?
+
+No earlier month taught PyTorch, so this section does, in the first part of Milestone 1 (about 8 of its 36 hours). If you
+already train models in PyTorch, skim the code and do the questions.
+
+### Tensors
+
+A **tensor** is an n-dimensional array with a shape, a dtype and a device. `torch.randn(4, 3)` is a 4 x 3 float32 tensor
+on the CPU; `.to("cuda")` copies it to the GPU. Arithmetic broadcasts like NumPy and `@` is matrix multiply. Most bugs
+are shape bugs, so write the shape next to every line, as the code in this book does.
+
+### Autograd
+
+Mark a tensor with `requires_grad=True` and PyTorch records every operation on it. Calling `.backward()` on a scalar walks
+that record backwards and stores each derivative in `.grad`:
+
+```python
+w = torch.tensor(2.0, requires_grad=True)
+y = (3 * w - 1) ** 2        # y = 25
+y.backward()
+print(w.grad)               # dy/dw = 2 * (3w - 1) * 3 = 30
+```
+
+Gradients **accumulate**: a second `backward()` adds to `.grad` instead of replacing it. That is why every loop zeroes
+gradients, and also why gradient accumulation (Chapter 3) is free: you simply skip the zeroing between micro-batches.
+
+### The five lines
+
+Fit a line `y = 2x + 1` from noisy points:
+
+```python
+import torch, torch.nn as nn, torch.nn.functional as F
+torch.manual_seed(0)
+x = torch.linspace(-1, 1, 100)[:, None]                 # (100, 1)
+y = 2 * x + 1 + 0.1 * torch.randn(100, 1)               # (100, 1)
+model = torch.nn.Linear(1, 1)                           # holds w and b as parameters
+opt = torch.optim.SGD(model.parameters(), lr=0.1)
+for step in range(300):
+    loss = F.mse_loss(model(x), y)    # 1. forward and loss
+    opt.zero_grad()                   # 2. clear old gradients
+    loss.backward()                   # 3. gradients of loss w.r.t. every parameter
+    opt.step()                        # 4. w <- w - lr * grad
+print(model.weight.item(), model.bias.item())           # close to 2 and 1
+```
+
+Every trainer this month is this loop with things inserted: sharding hooks into forward and backward, mixed precision
+wraps the forward pass, and clipping sits between `backward` and `step`. An `nn.Module` holds parameters (`model.parameters()`), computes `forward`, and gives you `state_dict()` for
+checkpoints. `model.train()` and `model.eval()` switch layers such as dropout; wrap evaluation in `torch.no_grad()` so no
+graph is recorded.
+
+### Your first language model
+
+A character bigram model predicts the next character from the current one. It is tiny, but its loop is the GPT loop:
+
+```python
+data = torch.tensor([stoi[c] for c in text])            # stoi maps each character to an id
+V = len(stoi)
+class Bigram(nn.Module):
+    def __init__(self, V):
+        super().__init__()
+        self.table = nn.Embedding(V, V)   # row i: logits for the character after character i
+    def forward(self, idx):               # idx: (B, T)
+        return self.table(idx)            # (B, T, V)
+
+def get_batch(B=32, T=64):
+    ix = torch.randint(len(data) - T - 1, (B,))
+    x = torch.stack([data[i:i + T] for i in ix])            # (B, T)
+    y = torch.stack([data[i + 1:i + T + 1] for i in ix])    # targets: shifted by one
+    return x, y
+
+model = Bigram(V)
+opt = torch.optim.AdamW(model.parameters(), lr=1e-2)
+for step in range(2000):
+    x, y = get_batch()
+    loss = F.cross_entropy(model(x).view(-1, V), y.view(-1))
+    opt.zero_grad(set_to_none=True)
+    loss.backward()
+    opt.step()
+```
+
+The first loss should be a little above ln(V), because `nn.Embedding` starts with random logits rather than uniform
+ones (Chapter 1 explains the check). Then swap the bigram table for the GPT of Chapter 3, move model and batches to the
+GPU with `.to("cuda")`, and you have Milestone 1's single-GPU baseline in outline.
+
+### What bites beginners
+
+- Forgetting `zero_grad`, so gradients pile up across steps.
+- Silent broadcasting: `(B,)` minus `(B, 1)` is a `(B, B)` tensor. Assert shapes.
+- `loss.item()` every step forces the CPU to wait for the GPU; log every N steps.
+- Evaluating without `torch.no_grad()` and `model.eval()`.
+
+The PyTorch tutorials ("Learn the Basics") and the micrograd and makemore parts of Karpathy's *Neural Networks: Zero
+to Hero* cover this more slowly and fit in the hours above.
+
+### Check your understanding
+
+1. Compute by hand the gradient of `(3w - 1) ** 2` at `w = 0`, then check it with autograd.
+2. What happens to training if you call `opt.zero_grad()` only every fourth step, and when is that what you want?
+3. Why must `y` be `x` shifted by one position, and what loss would a shift of zero produce?
 
 ## Chapter 1. What does the loss actually measure?
 
@@ -93,10 +193,8 @@ keep one tokenizer, so per-token loss is fine, but remember this when you compar
 
 ### Why minimising this loss teaches anything
 
-To predict the next token well across all of the web you must model spelling, grammar, facts, arithmetic, code syntax and
-the style of a conversation. The loss is a single number, but it can only go down by learning structure. That is the
-whole bet of pretraining, and the GPT-2 paper argued that a big enough next-token predictor picks up many tasks
-without task-specific training.
+To predict the next token well across the web you must model spelling, grammar, facts, arithmetic and code syntax. The
+loss can only go down by learning structure; that is the whole bet of pretraining.
 
 It also explains a limit you will meet in Chapter 9: the loss rewards predicting what people typically write, not
 what is true or helpful. A base model continues text; it does not answer questions. Post-training changes that.
@@ -188,11 +286,9 @@ and "dog!" and "dog?" as separate entries, wasting vocabulary.
 
 ### What you will actually build
 
-Write a byte-level BPE trainer and encoder yourself (minbpe is a clean reference to compare with), train it on a sample
-of your corpus, and check two properties with tests: `decode(encode(s)) == s` for random strings including emoji and
-invalid-looking Unicode, and your token counts match a reference tokenizer when you load its merges. Then, for speed,
-you may use a fast library implementation for the bulk encoding of billions of tokens. Writing it once is what teaches
-you; using the fast one is what finishes the month.
+Write a byte-level BPE trainer and encoder yourself (compare with minbpe), and test that `decode(encode(s)) == s` for
+random strings including emoji, and that token counts match a reference tokenizer when you load its merges. Then use a
+fast library for bulk encoding: writing it teaches you; the fast one finishes the month.
 
 Tokenise the corpus once, offline, into flat binary files of uint16 or uint32 token ids. Training then reads fixed
 windows from these shards with no text processing at all. This separation is the first instance of a habit you will
@@ -277,8 +373,9 @@ Adam second moment (fp32)     4 bytes
 ```
 
 For 124M parameters that is about 2 GB: it fits on any modern GPU, so you do not need sharding for this model. For a
-7B model it is 112 GB, which fits on no single GPU in common use today. That is the reason sharding exists, and the
-reason you will build it on a small model where you can check it against an unsharded run.
+7B model it is 112 GB. That fits on no consumer GPU, and even a data-centre GPU with more memory than that (an H200 has
+141 GB) would have little left for activations. That is the reason sharding exists, and the reason you will build it on
+a small model where you can check it against an unsharded run.
 
 ### Activations: the other half of memory
 
@@ -374,12 +471,11 @@ groups explicitly and print which tensors land in which group; this is an easy p
 
 ### Schedules: warmup, then decay
 
-At step 0 the second moment v is estimated from a single gradient, so Adam's step sizes are unreliable, and the
-randomly initialised network is in a region where big steps can blow up. A **warmup** raises the learning rate linearly
+At step 0 Adam's second moment comes from a single gradient and the random network is easy to blow up. A **warmup** raises the learning rate linearly
 from near zero over the first few hundred or thousand steps. Afterwards the learning rate **decays**, commonly with a
 cosine curve or a linear ramp down, sometimes holding a constant plateau first and decaying sharply at the end
-(warmup-stable-decay). Decay matters because a high learning rate keeps the weights bouncing around a valley; lowering
-it lets them settle, and the loss often drops noticeably during the decay phase.
+(warmup-stable-decay). Decay lets weights that were bouncing around a valley settle, and
+the loss often drops noticeably during it.
 
 ```
 lr
@@ -431,11 +527,10 @@ bf16 keeps fp32's exponent and throws away precision. fp16 keeps more precision 
 
 ### Why fp16 needed loss scaling and bf16 mostly does not
 
-Gradients in deep networks are often tiny. In fp16 many of them round to zero, and the model stops learning in those
-weights. The classic fix (Micikevicius et al., "Mixed Precision Training") is loss scaling: multiply the loss by a
-large constant before backward so the gradients move into fp16's range, then divide them back before the optimiser step,
-skipping steps where an overflow appears. bf16 has the same range as fp32, so underflow is rarely an issue and loss
-scaling is usually unnecessary. That is why bf16 became the default for training on hardware that supports it.
+Gradients are often tiny, and in fp16 many round to zero. The classic fix (Micikevicius et al., "Mixed Precision
+Training") is loss scaling: multiply the loss by a large constant before backward, divide the gradients back before the
+optimiser step, and skip steps that overflow. bf16 has fp32's range, so it rarely needs this, which is why it became the
+default where hardware supports it.
 
 ### Why some numbers stay in fp32
 
@@ -456,9 +551,8 @@ operations run in which precision; read them once so you know what is happening.
 
 ### What about 8-bit?
 
-FP8 training is real and used at scale, with careful per-tensor or per-block scaling factors. It adds a whole layer of
-numerical engineering. For a 124M model in a 150-hour month, bf16 is the right choice; treat FP8 as reading, not as a
-milestone.
+FP8 training is used at scale, with careful scaling factors; for a 124M model in one month, bf16 is right and FP8 is
+reading.
 
 ### How to tell if precision is hurting you
 
@@ -492,10 +586,9 @@ them. Treat "20 tokens per parameter" as a rule of thumb, not a constant of natu
 
 ### What compute-optimal does and does not mean
 
-Compute-optimal means "lowest loss for this training budget". It ignores what happens after training. If a model will
-serve billions of requests, a smaller model trained on far more tokens than 20 per parameter is cheaper to run, and many
-released models are trained well past the Chinchilla point for exactly that reason. You saw the inference side of this
-trade in July: a smaller model means less weight traffic per token.
+Compute-optimal means "lowest loss for this training budget" and ignores serving. A model that will serve billions of
+requests is cheaper to run if it is smaller and trained on far more than 20 tokens per parameter, which is why many
+released models go well past the Chinchilla point.
 
 ### Worked example for this project
 
@@ -557,11 +650,9 @@ GPU, or one GPU is too slow, how do you split the work, and what has to travel b
 
 ### Link back to June
 
-In June you replicated a log across machines with Raft and sharded a keyspace. Training uses the same two ideas,
-replication and sharding, but with a very different failure model. GPUs in a training job proceed in lockstep through
-**collective operations**, and if one dies the whole job stops and restarts from a checkpoint. There is no consensus
-protocol; there is a barrier. What you carry over from June is the discipline: write down the invariant (every replica
-holds identical weights after each step), and build a test that checks it.
+June's replication and sharding return with a different failure model: GPUs proceed in lockstep through **collective
+operations**, and if one dies the job restarts from a checkpoint. There is no consensus, only a barrier. Carry over
+June's discipline: write the invariant (every replica holds identical weights after each step) and test it.
 
 ### The collectives you need
 
@@ -665,9 +756,8 @@ often still runs and produces a plausible but wrong loss. Chapter 8 is about cat
 
 ### Pipeline parallelism, briefly
 
-A third axis splits the layers into stages on different GPUs and streams micro-batches through them. It reduces memory
-and communication, but idle "bubbles" appear at the start and end of each batch, and schedules to shrink them are
-intricate. It is listed as stretch for this project; read about it in the Ultra-Scale Playbook and the Megatron paper.
+A third axis splits the layers into stages and streams micro-batches through them, at the cost of idle "bubbles" and
+intricate schedules. It is a stretch goal; the Ultra-Scale Playbook and the Megatron paper cover it.
 
 ### Check your understanding
 
@@ -691,7 +781,13 @@ The single most valuable test in the project:
 2. Train it for 50 steps on one GPU (or on CPU) with a fixed seed, fixed data order and a global batch of B.
 3. Train the same model with the same seed, data and global batch of B on your sharded and tensor-parallel trainer, on
    2 or 4 processes.
-4. Compare the loss at every step and the final weights.
+4. Compare, at every step, the loss **and the global gradient norm** (before clipping), and at the end the weights.
+
+Why the gradient norm? Because Adam hides some bugs from the loss. Adam divides each step by the running size of the
+gradient (Chapter 4), so multiplying every gradient by a constant barely changes the update. A trainer that sums
+gradients across N ranks instead of averaging them produces gradients N times too large, yet with Adam or AdamW its loss
+curve is almost the same as the correct one: only eps and gradient clipping, which now fires far more often, tell
+them apart. The gradient norm is off by exactly a factor of N from step 1, so compare it directly.
 
 They will not be bit-identical, because sums happen in a different order on different GPUs and floating-point addition
 is not associative. But in fp32 the difference should be tiny, around the level of rounding noise, and should not grow
@@ -703,12 +799,16 @@ processes on a laptop. Put it in CI. Run it every time you touch the sharding co
 
 ### Common silent bugs to test for
 
-- Gradients **summed** instead of **averaged** across data-parallel ranks (learning rate effectively multiplied by N).
+- Gradients **summed** instead of **averaged** across data-parallel ranks. With plain SGD that multiplies the learning
+  rate by N; with Adam the loss barely shows it (see above), but the gradient norm is N times too large and clipping
+  fires when it should not.
 - Every data-parallel rank reading the **same** data (effective batch is 1/N of what you think).
 - Random state shared across tensor-parallel ranks where it should differ (dropout), or differing where it must be equal
   (weight initialisation of replicated tensors).
-- Weight decay or gradient clipping computed on a local shard instead of the global norm. Clipping needs the norm of the
-  whole gradient vector, so each rank computes the squared norm of its slice and you all-reduce the sum.
+- Gradient clipping computed on a local shard instead of the global norm. Clipping needs the norm of the whole gradient
+  vector, so each rank computes the squared norm of its slice and you all-reduce the sum. (Weight decay needs no such
+  care: AdamW's decay is applied to each element on its own, so each rank decays its own slice. The bug to look for
+  there is applying it to the wrong parameter group, or twice.)
 - Checkpoints that save each rank's shard but not the data loader or random state, so resume is not exact.
 
 ### Checkpointing and resume
@@ -745,15 +845,15 @@ If communication blocks sit in gaps where the compute stream is idle, you are no
 that is **exposed** (not hidden behind compute) as a share of step time. That one number tells you whether to work on
 overlap, on bigger micro-batches, or on kernels.
 
-Other common wins, roughly in order of effort: fused attention (your March kernel or the built-in one), `torch.compile`
-for small fused element-wise operations, a larger micro-batch if memory allows, and activation checkpointing only on the
-layers that need it.
+Other wins, cheapest first: fused attention, `torch.compile`, a larger micro-batch, and selective activation
+checkpointing.
 
 ### Check your understanding
 
 1. Why can your fp32 equivalence test not demand bit-identical results, and what pattern in the difference signals a
    bug?
-2. You forgot to divide the all-reduced gradients by N. What does the training run look like?
+2. You forgot to divide the all-reduced gradients by N, and you train with AdamW. Why might the loss curve look almost
+   normal, and which logged number exposes the bug at step 1?
 3. Compute MFU for 8 GPUs processing 400,000 tokens per second on a 124M model, ignoring attention FLOPs, if each GPU's
    dense bf16 peak is P. Leave the answer in terms of P.
 4. How do you clip gradients correctly when each rank holds only a slice of them?
@@ -783,16 +883,9 @@ post-training pipelines.
 ### Preference learning, briefly
 
 When "good" cannot be checked by a program, people compare pairs of answers. RLHF trains a reward model on these
-comparisons and then optimises the policy against it with PPO, keeping a KL penalty to the SFT model so it does not
-drift into text that fools the reward model. DPO (Rafailov et al.) shows the same objective can be optimised directly
-from the pairs, with a classification-style loss and no separate reward model or sampling loop:
-
-```
-loss = -log sigmoid( beta * [ (log pi(y_win|x) - log ref(y_win|x))
-                             - (log pi(y_lose|x) - log ref(y_lose|x)) ] )
-```
-
-This project does not collect human preferences, but you should be able to explain both methods and when each fits.
+comparisons and optimises the policy against it with PPO (below), with a KL penalty to the SFT model; DPO (Rafailov et
+al.) optimises the same objective directly from the pairs with a classification-style loss. This project collects no
+human preferences, but you should be able to explain both and when each fits.
 
 ### RL with verifiable rewards
 
@@ -803,23 +896,109 @@ unit tests. Such a reward cannot be flattered by confident prose. The loop is:
 2. Score each with the verifier (1 if correct, 0 if not, perhaps a small bonus for the right format).
 3. Increase the probability of the better answers, decrease the worse ones.
 
-That last step is the **policy gradient**: for each sampled answer, multiply the gradient of its log-probability by an
-**advantage**, how much better it was than expected. Positive advantage pushes it up, negative pushes it down.
+Step 3 is built below in three layers: the policy gradient, PPO's ratio and clip, and GRPO's group advantage.
 
-### GRPO
+### The policy gradient
 
-PPO estimates "expected" with a separate value network, which is another model to train. GRPO, introduced in the
-DeepSeekMath paper, removes it. For each prompt it samples a **group** of G answers and uses the group itself as the
-baseline:
+Call the model a **policy** pi. The probability of a whole answer y is the product of its token probabilities, so its
+log-probability is a sum you already know how to compute, the same per-token log-probabilities as the pretraining loss:
 
 ```
-rewards for G = 6 samples:   1  0  0  1  0  0     mean = 0.33, std ~ 0.47
+log pi(y | x) = sum over t of log pi(y_t | x, y_1 .. y_{t-1})
+```
+
+We want to maximise the expected reward J = E[R(x, y)] over answers y sampled from pi. Sampling is not differentiable,
+but a one-line identity, the **log-derivative trick**, gets around it. Since grad pi = pi * grad log pi:
+
+```
+grad J = grad sum_y pi(y) R(y) = sum_y pi(y) R(y) grad log pi(y) = E[ R(y) * grad log pi(y) ]
+```
+
+So: sample answers, multiply each one's log-probability by its reward, and take the gradient of that. In code the loss
+is `-(R * logp).mean()`. This is REINFORCE (Williams, 1992), the ancestor of everything below.
+
+**Baselines.** Subtracting any b that does not depend on the sampled answer leaves the expected gradient unchanged,
+because E[grad log pi] = sum_y grad pi(y) = grad 1 = 0, but it cuts the variance a lot. Without one, wrong answers with
+reward 0 are never pushed down directly. With b = expected reward, each answer gets an **advantage** A = R - b. A worked example: the model is right 30% of the time on a prompt,
+so b = 0.3; a correct sample gets A = +0.7 and is pushed up, a wrong one gets A = -0.3 and is pushed down.
+
+### PPO: the ratio and the clip
+
+Sampling is expensive, so you want several gradient steps per batch of samples, but after the first step the samples
+come from an older policy pi_old. PPO corrects with the per-token **probability ratio**:
+
+```
+ratio = pi(y_t | ...) / pi_old(y_t | ...) = exp(logp_new - logp_old)
+```
+
+and keeps each update small by **clipping** it, with eps_clip usually 0.2:
+
+```
+loss_t = -min( ratio * A,  clip(ratio, 1 - eps_clip, 1 + eps_clip) * A )
+```
+
+Work through three cases with eps_clip = 0.2:
+
+```
+A = +1, ratio = 1.5:  ratio*A = 1.5, clipped = 1.2, min = 1.2  -> clipped branch, gradient 0: already up enough
+A = -1, ratio = 0.5:  ratio*A = -0.5, clipped = -0.8, min = -0.8 -> clipped branch, gradient 0: already down enough
+A = -1, ratio = 1.5:  ratio*A = -1.5, clipped = -1.2, min = -1.5 -> unclipped, gradient pushes it back down
+```
+
+The `min` is pessimistic: the clip stops a token moving further the way its advantage wants once it has moved 20%,
+but never blocks a correction. On the first step after sampling the policies are equal, so ratio = 1 and the gradient is
+the plain policy gradient; with one step per batch the clip never engages. Classic PPO for RLHF also trains a **value
+network** to predict a per-token baseline, a second model as large as the policy.
+
+### GRPO: the group is the baseline
+
+GRPO, introduced in the DeepSeekMath paper, removes the value network. For each prompt it samples a **group** of G
+answers and gives every token of answer i the same advantage:
+
+```
+A_i = (r_i - mean(r_1..r_G)) / (std(r_1..r_G) + eps)
+```
+
+Two details matter. **std is the population standard deviation** (divide by G, not G - 1), and **eps** (say 1e-6)
+stops a division by zero when every answer in the group got the same reward; the numerator is then zero too, so those
+advantages are zero. Some libraries use the sample standard deviation instead; for a fixed G that only scales every
+advantage by the constant sqrt((G - 1) / G), which acts like a small learning-rate change. Pick one, write it down, and
+keep it identical across ablation arms.
+
+```
+rewards for G = 6 samples:   1  0  0  1  0  0     mean = 0.33, population std = 0.47
 advantages (r - mean)/std:  1.4 -0.7 -0.7 1.4 -0.7 -0.7
 ```
 
-The update then uses PPO's clipped probability ratio, so one step cannot move the policy too far, and a KL penalty
-towards a frozen reference model. Write `grpo_advantages` as a pure function and unit-test it on cases like the one
-above.
+The loss is PPO's clipped term with these advantages, plus a penalty that keeps the policy near a frozen **reference**
+model (the SFT checkpoint). DeepSeekMath writes the penalty per token with an estimator that is never negative,
+`pi_ref/pi - log(pi_ref/pi) - 1`, weighted by beta (0.04 in that paper). Per-token terms are averaged over each answer,
+then over the group:
+
+```python
+def grpo_advantages(rewards, group_size, eps=1e-6):
+    r = rewards.view(-1, group_size)                         # (prompts, G)
+    mean = r.mean(dim=1, keepdim=True)
+    std = r.std(dim=1, correction=0, keepdim=True)           # population std
+    return ((r - mean) / (std + eps)).view(-1)               # one advantage per answer
+
+def grpo_loss(logp, logp_old, logp_ref, adv, mask, clip=0.2, beta=0.04):
+    # logp*: (N, T) per-token log-probs of sampled answers; logp_old and logp_ref carry no gradient
+    ratio = torch.exp(logp - logp_old)
+    a = adv[:, None]
+    pg = -torch.min(ratio * a, torch.clamp(ratio, 1 - clip, 1 + clip) * a)
+    kl = torch.exp(logp_ref - logp) - (logp_ref - logp) - 1
+    per_token = (pg + beta * kl) * mask                       # mask: 1 on answer tokens only
+    return (per_token.sum(1) / mask.sum(1)).mean()
+```
+
+Unit-test both before any run: the advantages for the example above; a zero-spread group gives zeros, not NaN; with
+`logp == logp_old` the gradient equals the REINFORCE gradient weighted by the advantages; the KL term is zero when
+`logp == logp_ref`; and each clipped case in the table has zero gradient.
+
+The normalisations are choices, not laws. A 2025 analysis, *Understanding R1-Zero-Like Training* (the Dr. GRPO paper),
+argues that dividing by each answer's length lets long wrong answers off lightly, and that dividing by the group's std
+over-weights prompts that are almost always right or almost always wrong. If you have time, that is a good ablation.
 
 Two consequences matter more than any formula:
 
@@ -842,9 +1021,11 @@ update. Track reward, accuracy, KL to the reference, response length and the zer
 ### Check your understanding
 
 1. What does the SFT loss mask prevent, and how would you test it?
-2. Compute the GRPO advantages for rewards 1, 1, 1, 0.
+2. Compute the GRPO advantages for rewards 1, 1, 1, 0 with the population std. What changes with the sample std?
 3. Why does a group where every answer is wrong produce no learning signal?
 4. Give one way a model could hack a "last number in the answer" math verifier, and one fix.
+5. Show that subtracting a constant baseline does not change the expected policy gradient.
+6. For A = +2 and ratio = 0.7 with eps_clip = 0.2, which branch of the PPO `min` is active, and is the gradient zero?
 
 ## Chapter 10. How do you know an improvement is real?
 
@@ -854,8 +1035,19 @@ Should you?
 ### Two sources of noise
 
 **Evaluation noise.** A test set of n questions gives an accuracy p with standard error sqrt(p(1-p)/n). For GSM8K's
-test split of about 1,300 problems at p = 0.3, that is sqrt(0.21/1300), about 0.013, so a 95% interval is roughly plus
-or minus 2.5 points. A 3-point gain on one run is barely outside that.
+test split of 1,319 problems at p = 0.3, that is sqrt(0.21/1319), about 0.0126, so a 95% interval around one score is
+roughly plus or minus 2.5 points.
+
+But you are comparing **two** scores, each with its own noise, and the variances add. For 31% against 34%:
+
+```
+SE of the difference = sqrt(0.31*0.69/1319 + 0.34*0.66/1319) = sqrt(0.000332) = 0.0182
+95% interval         = 1.96 * 0.0182 = 0.036, so about plus or minus 3.6 points
+```
+
+A 3-point gain is inside that interval: on one run each, you cannot tell it from noise. (Both models answer the same
+questions, so a paired test, such as McNemar's on the questions where exactly one model is right, is usually tighter;
+compute it rather than assume it.)
 
 **Training noise.** Change only the seed (initialisation, data order, sampling) and the final score moves. RL is
 especially noisy. The only way to know how much is to run several seeds of each arm and look at the spread.
@@ -901,6 +1093,20 @@ Run the contamination check from Chapter 6 and report its result.
 memory estimate per GPU, the mesh shape, the exact baselines and hardware, the ablation question and the pass rule. A
 reviewer should be able to object before you spend money.
 
+**Fit the plan to the month.** August has 31 days, about 4.4 weeks, and the project is 150 hours, so plan about 34
+hours a week. Long GPU runs proceed in the background; these are your working hours.
+
+| Week | Hours | Work | Milestones |
+|---|---|---|---|
+| 1 | 34 | PyTorch ramp-up (8 h), tokenizer, data shards, GPT and nanoGPT baseline (26 h) | M1: 34 of 36 h |
+| 2 | 34 | Finish the baseline (2 h); sharded data parallel and equivalence test (30 h); mesh set-up (2 h) | M1 done, M2 done, M3 started |
+| 3 | 34 | Tensor parallelism, pretraining run, TorchTitan comparison (28 h); SFT and loss mask (6 h) | M3 done, M4 started |
+| 4 | 34 | Verifiers, policy gradient and GRPO loss with unit tests, rollouts, RL runs (28 h); eval suite (6 h) | M4 done, M5 started |
+| Last 3 days | 14 | Ablation seeds, intervals, write-up | M5 done |
+
+That is 36, 30, 30, 34 and 20 hours for Milestones 1 to 5, 150 in all. Start the ablation's seeds as soon as the GRPO
+loop passes its tests, so the GPUs work while you build the eval suite.
+
 **Baselines first.** Get nanoGPT or nanochat running on your data and hardware in week one, and TorchTitan on the same
 model config. Your numbers mean nothing without theirs from the same machine.
 
@@ -929,11 +1135,11 @@ the GRPO loop, the verifiers and above all the ablation discipline from this mon
 
 | Milestone | Hours | Chapters |
 |---|---|---|
-| Data, tokenizer and single-GPU baseline | 30 | 1, 2, 3, 4, 5, 6 |
-| Sharded data parallel | 32 | 3, 5, 7, 8 |
-| Tensor parallelism and the pretraining run | 32 | 4, 6, 7, 8 |
-| SFT and GRPO on verifiable tasks | 34 | 1, 9 |
-| Eval suite and multi-seed ablation | 22 | 6, 10, 11 |
+| PyTorch ramp-up, data, tokenizer and single-GPU baseline | 36 | Ramp-up, 1, 2, 3, 4, 5, 6 |
+| Sharded data parallel | 30 | 3, 5, 7, 8 |
+| Tensor parallelism and the pretraining run | 30 | 4, 6, 7, 8 |
+| SFT and GRPO on verifiable tasks | 34 | 1, 4, 9 |
+| Eval suite and multi-seed ablation | 20 | 6, 10, 11 |
 
 Read Chapter 11 before you start, and again before each rented run.
 
@@ -943,6 +1149,7 @@ Read Chapter 11 before you start, and again before each rented run.
 
 From the Library:
 
+- PyTorch Tutorials, and Andrej Karpathy: Neural Networks, Zero to Hero: for the ramp-up.
 - Stanford CS336 Language Modeling from Scratch: the closest course to this project.
 - The Ultra-Scale Playbook: sharding, tensor and pipeline parallelism with measurements.
 - nanochat and nanoGPT: small, readable end-to-end references and your model baselines.
@@ -955,7 +1162,8 @@ From the Library:
 - PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel; Efficient Large-Scale Language Model Training on GPU
   Clusters Using Megatron-LM.
 - Training language models to follow instructions with human feedback (InstructGPT); Direct Preference Optimization.
-- DeepSeekMath (GRPO); DeepSeek-R1; Tulu 3.
+- Proximal Policy Optimization Algorithms (PPO); Spinning Up in Deep RL, for policy gradients from first principles.
+- DeepSeekMath (GRPO); Understanding R1-Zero-Like Training (Dr. GRPO); DeepSeek-R1; Tulu 3.
 - Training Verifiers to Solve Math Word Problems (GSM8K); the Codex paper (HumanEval and pass@k).
 - Language Model Evaluation Harness; Deep Learning Tuning Playbook.
 

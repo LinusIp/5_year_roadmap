@@ -57,7 +57,7 @@ An NVIDIA GPU is a set of **streaming multiprocessors (SMs)**. An A100 has 108 o
 - several **warp schedulers**, each able to issue an instruction per cycle,
 - arithmetic units: FP32 and integer lanes, and **tensor cores** for small matrix multiplies.
 
-All SMs share an **L2 cache** and the off-chip **DRAM** (HBM on data-centre cards, GDDR on gaming cards).
+All SMs share an **L2 cache** and the off-chip **DRAM**. Training-class data-centre cards such as the A100 and H100 use stacked HBM; gaming cards and the inference cards you are most likely to rent cheaply, the T4 and L4, use GDDR6, with roughly a sixth of an A100's bandwidth (about 300 to 320 GB/s on their datasheets, against 1.6 to 2.0 TB/s). That difference moves every memory-bound result in this book, so always measure your own card.
 
 ### SIMT: threads that march together
 
@@ -176,7 +176,7 @@ registers     64K x 32-bit per SM             compiler            one thread
 shared mem    tens to ~200 KB per SM          YOU                 one block
 L1 cache      shares storage with shared mem  hardware            one SM
 L2 cache      a few MB to tens of MB          hardware            whole GPU
-DRAM (HBM)    16 to 80+ GB                    hardware            whole GPU
+DRAM          16 to 80+ GB                    hardware            whole GPU
 ```
 
 Each step down is larger and slower. Exact sizes depend on the generation: look them up in the CUDA Programming Guide's compute capability tables, or query `cudaGetDeviceProperties`.
@@ -514,16 +514,21 @@ Two levels of API exist:
 
 ```cuda
 using namespace nvcuda;
+// Shared-memory tiles, both stored row-major, as chapter 5 loaded them:
+//   __shared__ half As[BM][BK + PAD];   // A tile: rows are M, columns are K
+//   __shared__ half Bs[BK][BN + PAD];   // B tile: rows are K, columns are N
 wmma::fragment<wmma::matrix_a, 16, 16, 16, half, wmma::row_major> a;
-wmma::fragment<wmma::matrix_b, 16, 16, 16, half, wmma::col_major> b;
+wmma::fragment<wmma::matrix_b, 16, 16, 16, half, wmma::row_major> b;
 wmma::fragment<wmma::accumulator, 16, 16, 16, float> c;
 wmma::fill_fragment(c, 0.0f);
 for (int k = 0; k < BK; k += 16) {
-    wmma::load_matrix_sync(a, &As[warp_row][k], BK + PAD);
-    wmma::load_matrix_sync(b, &Bs[k][warp_col], BK + PAD);
+    wmma::load_matrix_sync(a, &As[warp_row][k], BK + PAD);   // ld = row length of As
+    wmma::load_matrix_sync(b, &Bs[k][warp_col], BN + PAD);   // ld = row length of Bs
     wmma::mma_sync(c, a, b, c);        // whole warp, one 16x16x16 product
 }
 ```
+
+Two details in this sketch cause most first-attempt bugs. The layout tag and the leading dimension must describe how the tile is really stored. `Bs` holds B row-major (one row per k), so its fragment is `row_major` and its leading dimension is the length of a `Bs` row, `BN + PAD`, not `BK + PAD`. Use `col_major` for B only if you stored the tile transposed, as `Bs[BN][BK + PAD]`. A wrong tag compiles and runs, silently using B transposed; only a reference test catches it. Second, WMMA requires the leading dimension to be a multiple of 8 elements for `half` (16 bytes) and the fragment pointer to be 32-byte aligned, so pick PAD = 8, not 1.
 
 Note the accumulator type: FP16 inputs, **FP32 accumulation**. Summing 4,096 products in FP16 would lose precision badly; FP32 accumulation is the standard choice and what your reference should use too.
 
@@ -654,6 +659,28 @@ Keep the search small and principled: twenty configs chosen from chapters 5 to 7
 
 For long sequences attention is often the most expensive operation in a transformer, and its standard implementation is slow because of memory traffic, not maths. Fixing that is the idea behind FlashAttention.
 
+### What attention is for
+
+You do not need to know how a transformer is trained to write this kernel, but you should know what it computes and why.
+
+A language model reads text as a sequence of **tokens** (word pieces), and each token is represented by a vector of numbers. A token's meaning depends on its context: "bank" means something different after "river" than after "loan". Attention is the step that lets each token gather information from the other tokens in the sequence, so that its vector can be updated with what the context says.
+
+It works like a soft lookup in a dictionary. Each token produces three vectors from its own:
+
+- a **query** q: "what am I looking for?"
+- a **key** k: "what do I contain?", which other tokens' queries are compared against
+- a **value** v: "what do I hand over if you pick me?"
+
+For one token, the model scores every other token by the dot product of its query with that token's key: a large score means "relevant to me". The softmax turns the row of scores into weights that are positive and sum to one. The token's output is the weighted average of all the value vectors. Nothing is picked outright; every token contributes in proportion to its weight.
+
+```
+query of "bank"  .  key of "river"  ->  high score  ->  weight 0.7
+query of "bank"  .  key of "the"    ->  low score   ->  weight 0.05
+output for "bank" = 0.7 x value("river") + 0.05 x value("the") + ...
+```
+
+Doing this for all N tokens at once is two matrix multiplies with a softmax in between: the formula below. A transformer repeats it in every layer and in several independent **heads**, each with its own query, key and value vectors of length d. In a decoder LLM, which generates text left to right, a token may only look at itself and earlier tokens: the **causal mask**. What matters for this chapter is that every token is compared with every other, so the score matrix has N x N entries.
+
 ### The computation
 
 For one head, with sequence length N and head dimension d (typically 64 or 128), and matrices Q, K and V each of size N x d:
@@ -676,7 +703,7 @@ Take N = 4096, d = 128, FP16, one head.
 
 The unfused version, three separate kernels, writes S to DRAM, reads it for the softmax, writes P, and reads P again for the second matmul. That is about 128 MiB of traffic for the intermediates against 4 MiB of real inputs and outputs. The softmax kernel in the middle does a few FLOPs per element it reads: firmly memory-bound, at the far left of the roofline. With 32 heads, S alone would need 1 GiB per sequence per layer, and memory, not compute, limits the sequence length you can handle.
 
-The matmuls themselves have plenty of arithmetic. **It is the N x N intermediate that makes attention IO-bound.** If S and P never left the chip, the traffic would drop to roughly the inputs and outputs.
+The matmuls themselves have plenty of arithmetic. **It is the N x N intermediate that makes attention IO-bound.** If S and P never left the chip, the 128 MiB of intermediate traffic would disappear. As the next sections show, the fused kernel pays a different price instead: it reads K and V many times.
 
 ### Why you cannot simply tile it
 
@@ -730,7 +757,21 @@ for each block of Br query rows (one program / CUDA block, in parallel):
     write O_blk = o / l   (and the row log-sum-exp, if you add a backward pass)
 ```
 
-The N x N matrix exists only one Br x Bc tile at a time, in registers. DRAM traffic falls to reading Q once and K and V once per query block, plus writing O. Extra memory is O(N) per head instead of O(N^2).
+The N x N matrix exists only one Br x Bc tile at a time, in registers. Extra memory is O(N) per head instead of O(N^2).
+
+Do not conclude that traffic falls to "the inputs and outputs". Each query block reads Q once and writes O once, but it must read **all of K and V** (up to the diagonal, if causal). With N / Br query blocks, K and V are requested N / Br times. Count it for the example above, with Br = 128 and no causal mask:
+
+```
+query blocks        = 4096 / 128         = 32
+K and V per block   = 2 x 1 MiB          = 2 MiB
+K and V requested   = 32 x 2 MiB         = 64 MiB
+Q read + O written  = 2 MiB
+total requested     = about 66 MiB, against about 132 MiB unfused
+```
+
+In general the K and V requests are `(N / Br) x 2 x N x d x 2` bytes against `4 x N x N x 2` for writing and reading S and P, a ratio of `d / (2 x Br)`. With d = 128 and Br = 128, the fused kernel requests half as many bytes, not thirty times fewer. With Br = 64 it would request about as many.
+
+So where does the large measured speed-up come from? Three places. First, K and V for one head (2 MiB here) fit comfortably in L2, and many query blocks of the same head run at the same time, so most of those repeated requests are served by L2 rather than DRAM. Actual DRAM traffic can approach the ideal of reading each input once, but that depends on L2 size and on the order in which blocks are scheduled, so measure it: Nsight Compute reports DRAM bytes and the L2 hit rate separately. Second, the unfused version launches three kernels and runs a memory-bound softmax; the fused kernel spends almost all its time in tensor-core matmuls. Third, O(N) memory instead of O(N^2) lets long sequences fit at all. The FlashAttention paper's analysis agrees: DRAM traffic shrinks as on-chip memory grows, because a bigger Br means fewer passes over K and V. That is why block sizes are worth autotuning.
 
 Two refinements from FlashAttention-2 matter for speed. Parallelise over query blocks (and over batch and heads), so that long sequences fill the GPU. And divide by `l` only once at the end, not every tile, since non-matmul FLOPs are expensive relative to tensor-core FLOPs.
 
@@ -750,7 +791,7 @@ In July's inference engine, decoding has one query row per sequence, too few blo
 
 1. For N = 8192, d = 64 and 16 heads in FP16, how big is S for one sequence and one layer?
 2. Run the online softmax by hand for the scores [4, 0] then [1, 2]. Check against the direct formula.
-3. Why does FlashAttention re-read K and V for every block of queries, and why is that still much cheaper than the unfused version?
+3. Why does FlashAttention read all of K and V for every block of queries? For N = 8192, d = 64 and Br = 64, how many bytes of K and V does one head request, and how does that compare with writing and reading S and P unfused? Which Nsight Compute numbers tell you how much of it actually came from DRAM rather than L2?
 4. Which key blocks can a causal kernel skip entirely for query block i, assuming Br = Bc?
 
 ---
@@ -869,6 +910,8 @@ Hand-written CUDA versus Triton (control versus productivity), big tiles versus 
 ## Chapter 12. Which chapters does each milestone need?
 
 Use this as your checklist. Do not start a milestone until you can answer the questions at the end of its chapters.
+
+**Pacing.** March gives you about 4.4 weeks, so 120 hours is about 27 hours a week. At that pace: M1 (20 h) takes most of week 1; M2 (34 h), the largest block, runs from the end of week 1 to the end of week 2; M3 (30 h) fills week 3; M4 (20 h) takes most of week 4; M5 (16 h) takes the end of week 4 and the last few days of the month. If the GEMM ladder overruns, cut rungs before you cut attention.
 
 **M1. CUDA foundations and harness (20 h).** Chapters 1, 2, 3 and 4. Build vector add, the bandwidth probe, a block reduction with warp shuffles and a row softmax. Wrap them as a PyTorch extension, write the pytest suite and the harness that reports GB/s and TFLOP/s against your measured roofline. Check that Nsight Compute can read counters on your machine.
 

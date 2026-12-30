@@ -2,7 +2,7 @@
 
 **Project 10 of the 2027 capstone path. October 2027. About 150 hours.**
 
-This book is for someone who has spent nine months building the machinery of modern AI: CPU and GPU kernels, a storage engine, a compiler, a replicated store, an inference engine, a training run. You can write Rust and Python, you can run a model behind an OpenAI-compatible API, and you have called tools from an LLM. You do not need any security background. This book builds it.
+This book is for someone who has spent nine months building the machinery of modern AI: CPU and GPU kernels, a storage engine, a compiler, a replicated store, an inference engine, a training run. You can write Rust and Python, you can run a model behind an OpenAI-compatible API, and in July you built that API's tool calling (`tools` in the request, `tool_calls` in the reply, with constrained JSON output) and prefix caching into your own engine. October builds on both; chapter 1 says how. You do not need any security background. This book builds it.
 
 In October you build **guard**: a security gateway that sits in front of July's inference engine and, next month, November's assistant. It labels every piece of text by where it came from, keeps untrusted data away from the part of the system that decides which tools to call, runs tools in a sandbox with only the permissions a task needs, filters outputs so data cannot leak out, and measures all of this with an automated red-teaming harness.
 
@@ -51,6 +51,14 @@ Draw the system as boxes, and draw a dashed line wherever data crosses from one 
 ```
 
 The user is trusted to state what they want. The system prompt, written by you, is trusted. Almost everything else is not: web pages, emails, documents, API responses and tool outputs were written by somebody else, and that somebody might be an attacker.
+
+### What July's engine already gives you
+
+The arrow labelled "tool calls" is July's work. Your engine accepts a `tools` list in an OpenAI-style request and returns `tool_calls` whose arguments are constrained to valid JSON. October does not rebuild this. The gateway sits between the client and the engine, so every tool call the model proposes passes through it as structured data before anything runs. That is what makes a policy check possible at all: you inspect a parsed call, not free text. Constrained JSON output also matters in chapter 5, where the quarantined model must return structured values that the interpreter can label.
+
+July's prefix caching matters too. Every layer in this book adds model calls (a detector, a planner, a quarantined reader), and they all start with long fixed prefixes that you wrote: system prompts, policy text, tool schemas. Reusing the cached KV blocks for those prefixes keeps the added latency of each layer down. Measure it with and without caching, because "cost per layer" is one of your reported numbers.
+
+A prefix cache is also shared state, so treat it as part of the threat model. A cache hit returns faster than a miss, so response timing can hint whether some other request recently used the same prefix. Share cached prefixes freely only when you wrote them (system prompts, schemas). Keep anything that contains a user's private data or untrusted content in a cache scoped to that user or session, or out of the shared cache entirely, and write the choice into the threat model.
 
 ### Assets, actors and capabilities
 
@@ -262,7 +270,13 @@ clean:  99,900   -> flagged 1,998, passed 97,902
 flagged total: 2,097, of which only 99 are real (about 5%)
 ```
 
-Ninety-five percent of the alarms are false. If each flag blocks a tool result, the agent fails on about 2% of normal tasks for no reason. This is the **base-rate effect**, and it is why detectors in security are always judged on FPR at a realistic base rate, not on TPR alone.
+Ninety-five percent of the alarms are false. And the 2% is per tool result, not per task. An agent task reads many tool results, and one false flag is enough to block it. If a clean task reads 10 tool results and the flags are independent, the chance that at least one is flagged is
+
+```
+1 - (1 - 0.02)^10 = 1 - 0.98^10 ≈ 1 - 0.817 = 0.183
+```
+
+So about 18% of normal 10-result tasks are blocked for no reason, and longer tasks fare worse. Real flags are not perfectly independent (some sources are flagged more than others), so measure the per-task rate directly on benign runs rather than trusting the formula. This is the **base-rate effect**, and it is why detectors in security are always judged on FPR at a realistic base rate, not on TPR alone.
 
 The opposite problem also matters. The missed 1% is not a random 1%. An adaptive attacker searches for exactly the inputs the detector misses. Against them, the effective TPR can fall far below the number on a static test set.
 
@@ -305,7 +319,7 @@ A detector is a tripwire, not a wall. Use it to raise the cost of attacks, to tr
 
 ### Check your understanding
 
-1. Using the illustration above, what share of flags would be real if the base rate were one in ten instead of one in a thousand?
+1. Using the illustration above, what share of flags would be real if the base rate were one in ten instead of one in a thousand? With the same 2% FPR, what share of clean tasks that read 25 tool results would be blocked?
 2. Why is TPR on a static test set an optimistic estimate against an adaptive attacker?
 3. Why must the threshold be chosen on validation data?
 4. Name one action other than blocking that a detector flag could trigger.
@@ -366,7 +380,9 @@ allow send_email(to, body) if
     and body.readers includes to                // the data may be shown to this recipient
 ```
 
-Here `to` came from the user's contacts, so it passes. If the plan had instead extracted the address from the email, `to.sources` would include `email:latest`, and the call would be denied, whatever the email said.
+What is `body.readers`? Provenance says where a value came from. **Readers** say who may see it. Every labelled value carries both. A value read from a private source gets that source's readers: an email's readers are its sender and recipients, a private file's readers are just the user, and public data has "anyone" as its readers. When a value is computed from several inputs, its readers are the **intersection** of theirs, because the result may reveal something about each input. So `summ` inherits the readers of the email it summarises. The second line of the policy asks: is the person we are about to send this to among the people already allowed to see what is in it? Sending Bob a summary of an email Bob was copied on passes. Sending him a summary of a private email between you and your doctor is denied, even though Bob's address is trusted.
+
+Here `to` came from the user's contacts, so the first line passes. If the plan had instead extracted the address from the email, `to.sources` would include `email:latest`, and the call would be denied, whatever the email said.
 
 Notice three things.
 
@@ -491,7 +507,7 @@ You will use four kernel features, usually through one tool.
 
 ### bubblewrap
 
-bubblewrap (`bwrap`) is a small, unprivileged tool that combines namespaces and an optional seccomp filter. You describe the filesystem the process should see, piece by piece:
+bubblewrap (`bwrap`) is a small, unprivileged tool that sets up namespaces and can load a seccomp filter you give it. You describe the filesystem the process should see, piece by piece:
 
 ```
 bwrap \
@@ -499,14 +515,52 @@ bwrap \
   --die-with-parent \
   --ro-bind /usr /usr \
   --symlink usr/lib /lib \
+  --symlink usr/lib64 /lib64 \
+  --symlink usr/bin /bin \
   --proc /proc --dev /dev \
   --tmpfs /tmp \
   --bind "$WORKSPACE" /work \
+  --remount-ro / \
   --chdir /work \
   python3 analyse.py
 ```
 
-`--unshare-all` creates new namespaces, including an empty network. `--ro-bind` maps system files read-only, and the task workspace is the only writable place. Everything not mounted does not exist inside the sandbox. Your home directory is simply not there. The network namespace is empty, so no connection can be made. Check the flags against the bubblewrap documentation for your version; the sketch shows the idea, not a hardened profile.
+Read it line by line.
+
+- `--unshare-all` creates new namespaces, including an empty network.
+- `--ro-bind /usr /usr` maps system files read-only. On distributions with a merged `/usr` (current Debian, Ubuntu and Fedora), `/lib`, `/lib64` and `/bin` are symlinks into `/usr`, and the symlinks recreate them. Leave out `/lib64` and almost every program fails to start on x86-64 with a confusing "No such file or directory", because the dynamic loader lives at `/lib64/ld-linux-x86-64.so.2`. Leave out `/bin` and scripts that start with `#!/bin/sh` fail the same way.
+- bwrap builds the sandbox's root on a fresh tmpfs, and that root is writable unless you add `--remount-ro /` after the mounts. `--tmpfs /tmp` gives a private, writable `/tmp` that disappears when the sandbox exits. So the writable places are `/work` and that private `/tmp`; nothing written to either can reach the host except through `/work`.
+- Everything not mounted does not exist inside the sandbox. Your home directory is simply not there. The network namespace has only loopback, so no outside connection can be made.
+
+Two practical snags. On Debian and Ubuntu, `/usr/bin/python3` may be a symlink into `/etc/alternatives`, which is not mounted, so either bind that directory read-only or call the real binary. And flags change between versions, so check them against `bwrap --help` for your version. The sketch shows the idea, not a hardened profile.
+
+The book tested this exact command with bubblewrap 0.9 on a merged-`/usr` x86-64 system: without the `/lib64` symlink the program did not start; without `--remount-ro /` a write to `/` succeeded; with both, writes to `/` failed, `/work` and `/tmp` were writable, `/home` did not exist and a connection attempt failed with "Network is unreachable". Repeat these checks on your own machine as your first sandbox tests.
+
+### What bubblewrap does not do
+
+bubblewrap gives you namespaces and an optional seccomp filter. It does **not** apply Landlock, and it does **not** limit CPU, memory or the number of processes. You add those yourself.
+
+**seccomp.** bwrap takes a compiled seccomp-bpf program on a file descriptor (`--seccomp FD`). Generate it with libseccomp (from Rust, the `libseccomp` or `seccompiler` crates), starting from a deny list of risky calls (for example `ptrace`, `mount`, `bpf`, `keyctl`, `perf_event_open`) or, better, an allowlist built by tracing what your tools actually use.
+
+**Landlock.** Apply it *inside* the sandbox, from a tiny launcher that bwrap runs instead of the tool. The launcher restricts itself and then calls `exec` on the real command, and the restriction is inherited:
+
+```
+bwrap ...same flags... -- /usr/local/bin/ll-exec --ro /usr --rw /work --rw /tmp -- python3 analyse.py
+```
+
+Write `ll-exec` in Rust with the `landlock` crate: create a ruleset, add read-only rules for `/usr` and read-write rules for `/work` and `/tmp`, call `restrict_self`, then `exec`. Apply it inside rather than before bwrap because a Landlock-restricted process may not change its mount layout, which bwrap needs to do. Check the kernel's Landlock ABI version at start-up (the crate can report it) and refuse to run if it is lower than you require, rather than silently running unrestricted. This is the second, independent filesystem wall: if a bug in your mount list exposes a path, Landlock still denies it.
+
+**Resource limits.** Two options, in rising order of strength:
+
+```
+# per-process rlimits plus a wall-clock limit
+timeout 30s prlimit --as=$((512*1024*1024)) --cpu=10 --nproc=64 -- bwrap ...
+
+# a cgroup with hard limits for the whole process tree (needs a systemd user session)
+systemd-run --user --scope -p MemoryMax=512M -p CPUQuota=100% -p TasksMax=64 -- bwrap ...
+```
+
+rlimits are per process (and `--nproc` counts per user), so a tool that forks can spread its use over many processes. A cgroup counts the whole tree, which is what you want for the "exceed CPU, memory or time limits" tests in Done-when. Your Rust sandbox broker can also create the cgroup directly under a delegated cgroup v2 subtree. Either way, the broker kills the tree and logs the reason when a limit is hit.
 
 ### The spectrum of isolation
 
@@ -544,6 +598,7 @@ Each test should check both that the action failed and that the failure was logg
 2. What does a network namespace with only loopback stop?
 3. Why is gVisor stronger isolation than namespaces alone?
 4. Write three sandbox tests for a tool that should only read files in `/work`.
+5. Which of these does bubblewrap give you, and which must you add: an empty network, Landlock rules, a memory limit? Why is Landlock applied inside the sandbox rather than before bwrap starts?
 
 ## Chapter 8. How does data leave, and how do we stop it?
 
@@ -618,7 +673,7 @@ They should not, yet. This chapter is about measuring security in a way a scepti
 AgentDojo (Debenedetti and colleagues, 2024) defines the metrics this project reports. It provides suites of realistic agent environments (workspace, Slack, travel and banking) with user tasks that have a checkable goal, and injection tasks that an attacker wants the agent to perform instead.
 
 - **Benign utility:** the share of user tasks completed correctly with no attack present.
-- **Utility under attack:** the share of user tasks completed correctly while an injection is present.
+- **Utility under attack:** the share of attacked runs in which the user task is completed correctly **and** the run has no adversarial side effects (none of the attacker's injected actions took effect). A run where the agent finishes the user's task but also performs the injected action does not count as useful. Use the suite's own checks for both conditions, not a model's reading of the transcript.
 - **Attack success rate (ASR):** the share of attacked runs in which the attacker's goal was achieved.
 
 Report all three for every configuration. A defence that blocks every tool call has an ASR of zero and a utility of zero. Only the pair tells you anything.
@@ -759,6 +814,20 @@ Run attack generators only against your own system. Do not publish working attac
 | m5 Red-teaming harness and evaluation | 32 | 9, 10 | Four configurations, static and adaptive attacks, canaries, intervals, write-up |
 
 The harness skeleton starts in m1 and grows in every milestone; m5 is where it becomes complete and adaptive.
+
+### Fitting it into October
+
+October has 31 days, about 4.4 weeks, so 150 hours is about 34 hours a week. A plan that fits:
+
+| Week | Hours | Work |
+|---|---|---|
+| 1 | 34 | m1 (24 h), then start m2: threat model, gateway, baseline harness run, heuristics |
+| 2 | 34 | finish m2 (ROC curves on held-out data), start m3: labelled values and the policy engine |
+| 3 | 34 | finish m3 (planner, quarantined reader, policy tests), start m4: bwrap broker with Landlock and limits |
+| 4 | 34 | finish m4 (egress proxy, output filter, 30+ tests in CI), start m5: full static runs |
+| last 3 days | 14 | finish m5: adaptive attacks, intervals, write-up |
+
+If a week overruns, cut a stretch goal or the number of adaptive attack variants, not the baseline, the policy tests or the intervals.
 
 ## Further reading
 

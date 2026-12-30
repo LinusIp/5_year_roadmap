@@ -4,15 +4,15 @@
 
 **Who this book is for.** You have finished the first half of the year. You wrote CPU kernels and a roofline model in January, a crash-safe storage engine in Rust in February, CUDA kernels for GEMM, fused attention and quantised GEMM in March, and a small deep-learning compiler in April. You know what a transformer block looks like on paper, even if you have never served one to real users. This book takes you from "I can run a model" to "I can explain why a serving engine is built the way it is, and prove it with numbers".
 
-You will build an engine in Rust that loads open Llama and Qwen checkpoints, runs them on your own CUDA kernels, keeps the KV cache in pages, batches requests continuously, runs int4 and FP8 weights, speeds up decoding with speculative sampling, and streams answers through an OpenAI-compatible API. Then you will benchmark it against vLLM and llama.cpp on the same GPU. In November, your Duet assistant will use this engine as one of its model backends, so build it as something you will want to run again.
+You will build an engine in Rust that loads open Llama and Qwen checkpoints, runs them on your own CUDA kernels, keeps the KV cache in pages and reuses pages for shared prompt prefixes, batches requests continuously, runs int4 and FP8 weights, speeds up decoding with speculative sampling, and streams answers and tool calls through an OpenAI-compatible API, with tool-call JSON that is guaranteed to parse. Then you will benchmark it against vLLM and llama.cpp on the same GPU. October's guard, November's Duet assistant and December's coding agent all rely on this engine's tool calling and prefix caching, so build it as something you will want to run again.
 
 ## How to read this book
 
 Each chapter starts from one concrete question, such as "why is decode memory-bound?", and builds the answer step by step. The numbers are small and worked by hand so you can check them. Where a number depends on your GPU, the book shows how to compute or measure it instead of quoting a figure that might be wrong for your card.
 
-Read Chapters 1 to 4 before you write any code. They give you the budget for everything else. Read Chapters 5 to 9 as you reach the matching milestone; Chapter 11 tells you which. Chapter 10 is about how a senior engineer runs a project like this, and it is worth reading twice: once at the start and once halfway through, when you are tempted to optimise something you have not measured.
+Read Chapters 1 to 4 before you write any code. They give you the budget for everything else. Read Chapters 5 to 10 as you reach the matching milestone; Chapter 12 tells you which. Chapter 11 is about how a senior engineer runs a project like this, and it is worth reading twice: once at the start and once halfway through, when you are tempted to optimise something you have not measured.
 
-Each chapter ends with "Check your understanding" questions. If you cannot answer one, reread the section before moving on. These questions are also a good rehearsal for interviews with inference teams, who ask exactly these things.
+Each chapter ends with "Check your understanding" questions; if you cannot answer one, reread the section. Inference teams ask exactly these things in interviews.
 
 Two conventions. "FP16" means 16-bit floating point (BF16 is also 16 bits, and everything about bytes applies to it too). "Token" means one entry from the model's vocabulary, roughly three quarters of an English word on average for these tokenizers, though that ratio varies.
 
@@ -53,6 +53,38 @@ Two kinds of work are hiding here.
 
 Everything else (normalisation, RoPE, the SiLU activation, residual adds) is cheap elementwise work. In April you learned to fuse such work into neighbouring kernels; here it matters, because each separate kernel launch reads and writes the whole hidden state again.
 
+### The small operations: RMSNorm, SwiGLU and RoPE
+
+Each is cheap, but a mistake in any of them leaves the output fluent and quietly worse.
+
+**RMSNorm** rescales one token's hidden vector x of length d before each sublayer:
+
+```
+rms(x) = sqrt( (x₁² + x₂² + ... + x_d²) / d  +  eps )
+y_i    = x_i / rms(x) × g_i          # g: a learned weight vector per norm
+```
+
+Unlike LayerNorm, it subtracts no mean and adds no bias. Example with d = 2: x = (3, −4) gives a mean square of 12.5, rms ≈ 3.54, and (before g) an output of about (0.85, −1.13), whose root mean square is 1 whatever the scale of x. Two traps: read `rms_norm_eps` from the config (both 1e-5 and 1e-6 occur), and accumulate the sum of squares in FP32 even when x is FP16, because squaring any value above 256 overflows FP16, whose maximum is 65,504.
+
+**SiLU and SwiGLU.** SiLU(z) = z × sigmoid(z) = z / (1 + e^(−z)) is a smooth activation, close to z for large positive z and to 0 for large negative z: SiLU(1) ≈ 0.73, SiLU(−1) ≈ −0.27. Llama and Qwen use it in a gated MLP called SwiGLU ("GLU Variants Improve Transformer"):
+
+```
+h   = SiLU(x · W_gate) ⊙ (x · W_up)    # ⊙: elementwise product, length intermediate_size
+out = h · W_down
+```
+
+The gate decides, entry by entry, how much of the up projection passes. That is three matrices with a wide middle (`intermediate_size`: 14,336 for Llama 3.1 8B), about four fifths of that model's per-layer weights. Run W_gate and W_up as one concatenated GEMM, then one fused SiLU-and-multiply kernel.
+
+**RoPE** (rotary position embedding, from the RoFormer paper) tells attention where each token is. Split each query and key head vector into pairs, and rotate pair i, as a point in a plane, by the angle m·θ_i, where m is the position and θ_i = base^(−2i / head_dim) with base = `rope_theta`:
+
+```
+pair (a, b), position m:   (a·cos(mθ_i) − b·sin(mθ_i),  a·sin(mθ_i) + b·cos(mθ_i))
+```
+
+Rotating two vectors by the same angle leaves their dot product unchanged, so the score of a query at m and a key at n depends only on (m − n): attention sees relative distance, though each vector is rotated by its own absolute position. Example with one pair, θ = 0.5, q = k = (1, 0): query at position 4 (2 radians), key at 2 (1 radian), dot product cos 1 ≈ 0.54; move both 10 positions later and it is still cos 1. Fast-turning pairs resolve nearby positions; slow ones carry long range.
+
+Traps: Hugging Face's Llama and Qwen code pairs dimension j with j + head_dim/2 (`rotate_half`), while other code pairs neighbours, so follow the reference for your checkpoint; read `rope_theta` (Llama 3.1 uses 500,000, not 10,000) and apply any `rope_scaling`; precompute cos and sin in FP32.
+
 ### Prefill and decode are two different workloads
 
 Look at the loop again. The first time through, `tokens` is the whole prompt, say 500 tokens. The model processes all 500 positions in one pass. This is **prefill**. Every weight matrix is multiplied by a 500-row matrix of hidden states: a real matrix-matrix multiply, the kind March's tiled GEMM is good at.
@@ -70,7 +102,7 @@ The user feels the two phases differently. Prefill decides the **time to first t
 
 ### A worked example
 
-A 500-token prompt and a 200-token answer means one prefill pass over 500 positions and then 199 decode passes over one position each (the first answer token comes out of the prefill pass). So decode runs about 200 times; prefill runs once. Even though each decode step does far less arithmetic, decode usually dominates the wall-clock time of a request. That is why most of the clever ideas in inference (batching, quantisation, speculative decoding) target decode.
+A 500-token prompt and a 200-token answer means one prefill pass and then 199 decode passes (the first answer token comes out of prefill). Though each decode step does far less arithmetic, decode usually dominates a request's wall-clock time, which is why batching, quantisation and speculative decoding all target it.
 
 ### Sampling
 
@@ -83,7 +115,6 @@ Sampling is cheap but it matters for two reasons. First, the vocabulary is large
 1. In your own words, why does prefill look like a GEMM and decode look like a GEMV?
 2. A request has a 2,000-token prompt and a 20-token answer. Which phase dominates its latency, and which metric will the user notice?
 3. Name the parts of a transformer layer that contain weights and the parts that do not.
-4. Why does generation have to be a loop at all? What would need to be true for a model to emit all 200 tokens in one pass?
 
 ## Chapter 2. Why remember keys and values, and how much memory does it cost?
 
@@ -91,7 +122,7 @@ Sampling is cheap but it matters for two reasons. First, the vocabulary is large
 
 ### Recomputing is wasteful
 
-Without a cache, decode step 200 would run the full model over all 700 tokens (500 prompt plus 200 generated) just to get the logits for the last one. Step 201 would do it again over 701. The total work grows with the square of the sequence length, and almost all of it recomputes things we already knew.
+Without a cache, decode step 200 would run the full model over all 700 tokens just to get the last one's logits, and step 201 would do it again over 701. Total work grows with the square of the length, almost all of it recomputation.
 
 What exactly is being recomputed? In a decoder-only model, position i can only attend to positions up to i (the causal mask). So the hidden state of an old token never changes when new tokens arrive. In particular its **key** and **value** vectors at every layer never change. Those are the only things later tokens need from it.
 
@@ -131,7 +162,7 @@ Notice that Llama 3.1 8B has 32 query heads but only 8 key-value heads. Each gro
 
 ### RoPE and the cache
 
-Llama and Qwen encode position with rotary embeddings (RoPE): Q and K are rotated by an angle that depends on the token's position. Because K is stored after rotation, each cached key already carries its position, and you never touch it again. The new token's position is simply its index in the sequence. Two practical traps: the rotation must use the absolute position, not the position within the current batch; and models differ in how they pair up dimensions for rotation and in the base frequency (`rope_theta`) and any scaling settings in the config. Read the reference implementation rather than guessing.
+Chapter 1 showed that RoPE rotates Q and K by an angle set by the token's position. Because K is stored after rotation, each cached key already carries its position, and you never touch it again. The new token's position is simply its index in the sequence. The practical trap is that the rotation must use the absolute position in the sequence, not the position within the current batch. This is also what makes Chapter 6's prefix caching possible: a cached key is valid for any later request whose identical prefix puts it at the same position.
 
 ### Attention cost in decode
 
@@ -186,9 +217,9 @@ For an 8B model in FP16 (about 16 GB of weights) on a card that really sustains 
 
 The bound suggests exactly three levers.
 
-1. **Use each weight byte more times.** Batch more sequences together. With B sequences, each weight read serves B tokens and intensity rises to about B. Throughput rises almost linearly with B until either the KV reads dominate or you reach the ridge. This is why Chapters 5 and 6 (batching and paging) exist: paging lets more sequences fit, and continuous batching keeps the batch full.
-2. **Move fewer bytes per weight.** Store weights in 8 or 4 bits. Int4 weights are a quarter of the bytes of FP16, so the bound on step time falls by nearly 4 for the weight part. This is Chapter 7.
-3. **Produce more than one token per weight read for a single user.** Batching helps throughput across users but not one user's latency. Speculative decoding verifies several guessed tokens in one pass, which is a small "batch" along the sequence. This is Chapter 8.
+1. **Use each weight byte more times.** With B sequences in a batch, each weight read serves B tokens, and throughput rises almost linearly with B until KV reads dominate or you reach the ridge. Paging (Chapter 6) lets more sequences fit, and continuous batching (Chapter 5) keeps the batch full.
+2. **Move fewer bytes per weight.** Int4 weights are a quarter of the bytes of FP16, so the weight part of the bound falls nearly fourfold (Chapter 7).
+3. **Produce several tokens per weight read for one user.** Speculative decoding verifies several guessed tokens in one pass, a small "batch" along the sequence (Chapter 8).
 
 ### Prefill is the opposite
 
@@ -208,7 +239,7 @@ tokens/s ▲                       ...... ridge (compute roof)
          └────────────────────────────► batch size
 ```
 
-Plot measured decode throughput against batch size, together with the bandwidth bound you computed. The gap between the two lines is your kernel inefficiency; the bend where the line flattens is where you hit compute or KV-read limits. When an interviewer asks "is your engine good?", this plot is the answer.
+Plot measured decode throughput against batch size beside the bandwidth bound. The gap is your kernel inefficiency; the bend is where compute or KV reads take over. When an interviewer asks "is your engine good?", this plot is the answer.
 
 ### Check your understanding
 
@@ -221,15 +252,17 @@ Plot measured decode throughput against batch size, together with the bandwidth 
 
 **The question:** your engine prints fluent English. Is it correct?
 
-Not necessarily. A transformer with a subtle bug often still writes fluent text. A wrong RoPE pairing, a GQA head mapped to the wrong group, an RMSNorm epsilon that differs from the config, or a softmax that ignores the last cached position: each of these can leave the output plausible and quietly worse. Reading samples will not find them. You need a reference and a number.
+Not necessarily. A wrong RoPE pairing, a GQA head mapped to the wrong group, a wrong RMSNorm epsilon or a softmax that skips the last cached position can each leave the output plausible and quietly worse. You need a reference and a number.
 
 ### Loading weights
 
-Open models on the Hugging Face Hub ship as `config.json`, one or more `.safetensors` files and a `tokenizer.json`. Safetensors is a simple format: a small JSON header that names each tensor with its dtype, shape and byte offsets, followed by raw bytes. You can memory-map the file and copy each tensor straight to the GPU. The `safetensors` crate reads it; the format is simple enough that writing your own parser is a good one-hour exercise.
+Open models ship as `config.json`, `.safetensors` files and a `tokenizer.json`. Safetensors is a small JSON header naming each tensor's dtype, shape and byte offsets, followed by raw bytes, so you can memory-map the file and copy each tensor straight to the GPU. The `safetensors` crate reads it.
 
 Tensor names differ between model families (Llama and Qwen are close but not identical; Qwen 2.5's attention projections have biases, for example, while Llama's do not). Write one small mapping table per family from checkpoint names to your engine's layer structure, and make the loader fail loudly on any tensor it does not expect or any expected tensor it does not find. Silent mis-loading is the worst bug in this project because everything downstream still runs.
 
-For the tokenizer, use the `tokenizers` crate, which reads `tokenizer.json` directly. Chat models also need a chat template: the exact text that wraps system, user and assistant turns. The template is in `tokenizer_config.json`. Getting it slightly wrong does not crash anything; it just makes the model worse, so compare your formatted prompt string with the reference library's output byte for byte.
+One case catches almost everyone: **tied embeddings**. The output projection (`lm_head`) has the same shape as the input embedding table, vocabulary × hidden size, and some checkpoints use one matrix for both, saving 128,256 × 2,048 ≈ 263 million parameters in a 1B model. Such checkpoints set `tie_word_embeddings` to true in `config.json`, and the files contain no `lm_head.weight`. Llama 3.2 1B and the smallest Qwen 2.5 models are tied; Llama 3.1 8B and Qwen 2.5 7B are not. So "expected tensors" depends on the config: if the flag is true, point the output projection at the embedding tensor (no copy); if it is false, require `lm_head.weight`; and fail if the flag and the files disagree.
+
+The `tokenizers` crate reads `tokenizer.json`. Chat models also need the chat template in `tokenizer_config.json`, the exact text that wraps system, user and assistant turns. A slightly wrong template crashes nothing and just makes the model worse, so compare your prompt string with the reference library's byte for byte (Chapter 10 adds tools).
 
 ### The reference harness
 
@@ -238,7 +271,7 @@ Before any optimisation, build this:
 1. A short Python script that loads the same checkpoint with Hugging Face Transformers in FP32, runs a fixed set of prompts, and saves the token ids and the logits at every position to files.
 2. A Rust test that runs your engine on the same token ids and compares.
 
-Compare in stages. First the embedding output. Then the output of layer 0. Then every layer. When a difference appears, it appears at a specific layer and usually a specific operation, and you can bisect inside the layer by dumping intermediate tensors. This is February's "test against a model" habit applied to numbers.
+Compare in stages: the embedding output, then layer 0, then every layer. A difference appears at a specific layer, and you bisect inside it by dumping intermediate tensors.
 
 ### What tolerance?
 
@@ -251,9 +284,9 @@ The done-when criterion for milestone 1 is built on these two tests. Keep them i
 
 ### Running on your March kernels
 
-March gave you a tiled GEMM, fused attention and a quantised GEMM. July needs a few more small kernels: embedding lookup, RMSNorm, RoPE, SiLU-and-multiply, residual add, and a sampling kernel. Write each one first in the simplest correct way, test it against a CPU version on random inputs, then fuse (RMSNorm into the following GEMM's input, SiLU-and-multiply into one kernel, RoPE into the QKV projection's epilogue). April's compiler taught you why fusion helps: each fused pair saves a full write and read of the hidden state.
+Beyond March's GEMM, fused attention and quantised GEMM, July needs embedding lookup, RMSNorm, RoPE, SiLU-and-multiply, residual add and sampling kernels. Write each simply, test it against a CPU version on random inputs, then fuse (RMSNorm into the next GEMM's input, RoPE into the QKV epilogue); each fused pair saves a write and read of the hidden state.
 
-Use the `cudarc` crate to load PTX or cubin modules compiled from your `.cu` files, allocate device memory and launch kernels from Rust. Keep the Rust side responsible for ownership of device buffers: a `DeviceBuffer` that frees on drop is February's ownership lesson applied to GPU memory.
+Use the `cudarc` crate to load PTX or cubin modules, allocate device memory and launch kernels from Rust; a device buffer that frees on drop is February's ownership lesson applied to GPU memory.
 
 ### Check your understanding
 
@@ -261,6 +294,7 @@ Use the `cudarc` crate to load PTX or cubin modules compiled from your `.cu` fil
 2. Your logits match at layer 0 but differ at layer 1 by 0.5. What would you dump next?
 3. Why does greedy agreement legitimately break down after a near-tie, and how does your test account for it?
 4. What should the loader do when the checkpoint contains a tensor it has no mapping for, and why?
+5. A checkpoint has no `lm_head.weight`. When is that correct, and what should the loader do?
 
 ## Chapter 5. How do you serve many users at once without making anyone wait?
 
@@ -278,11 +312,11 @@ req C  ████████████████████████�
 req D  ██████████                                   (done at 30, slot idle)
 ```
 
-After step 50, three of the four slots are empty, but nothing new can start until request C finishes at step 200. Meanwhile new users wait in the queue. Both throughput and latency suffer.
+After step 50, three slots are empty, but nothing new starts until C finishes at step 200, while new users wait.
 
 ### Continuous batching
 
-The fix is to decide the batch at every step, not every batch. This is called continuous batching, or iteration-level scheduling. After each forward pass, finished sequences leave and waiting sequences join. The batch stays full.
+The fix, continuous batching (or iteration-level scheduling), decides the batch at every step: after each forward pass, finished sequences leave and waiting ones join, so the batch stays full.
 
 ```
 loop {
@@ -293,26 +327,26 @@ loop {
 }
 ```
 
-This is possible only because each sequence's state lives in its own KV cache and each sequence keeps its own position. The forward pass must therefore handle sequences of different lengths in one batch. The usual way is to concatenate all tokens of all sequences into one flat list (no padding), with small index arrays that say where each sequence starts and which KV cache it uses. Weight GEMMs see a flat matrix of rows and do not care which sequence a row belongs to. Only attention needs the per-sequence boundaries.
+This works because each sequence's state lives in its own KV cache with its own positions. The forward pass handles sequences of different lengths by concatenating all their tokens into one flat list (no padding), with small index arrays saying where each sequence starts and which KV cache it uses. Weight GEMMs see a flat matrix of rows; only attention needs the boundaries.
 
 ### Mixing prefill and decode
 
-A new request needs a prefill. Running prefills as separate steps pauses every decoding sequence for the length of the prefill: a 4,000-token prompt can take many decode-steps' worth of time, and every other user sees a stall in their stream. That stall shows up directly in p99 inter-token latency.
+Running a new request's prefill as a separate step pauses every decoding sequence: a 4,000-token prompt can take many decode steps' worth of time, and the stall shows up directly in p99 inter-token latency.
 
 Two policies help:
 
 - **Mixed batches.** Put the new prompt's tokens and the running sequences' single decode tokens into the same flat batch. The weight GEMMs process them together, which also raises intensity.
-- **Chunked prefill.** Split a long prompt into chunks of, say, 512 tokens and process one chunk per step, alongside decodes. The scheduler sets a per-step token budget; decodes go in first (they are cheap and latency-sensitive), then prefill chunks fill the rest. This idea is described in the SARATHI paper and used by vLLM and SGLang. It is a stretch goal here, but design your batch structures so it fits later.
+- **Chunked prefill.** Split a long prompt into chunks of, say, 512 tokens and process one chunk per step, alongside decodes. A per-step token budget takes decodes first, then prefill chunks (the SARATHI paper's idea, used by vLLM and SGLang). It is a stretch goal, but design your batch structures so it fits later.
 
 ### Preemption when memory runs out
 
-Admission control decides whether a new sequence may start. But sequences grow by one token per step, and you do not know in advance how long an answer will be. With many sequences running, the KV cache can fill up mid-generation. Then the scheduler must **preempt**: pick a running sequence (vLLM's default picks the most recently admitted one), take it out of the batch and free its memory. Later it must be resumed, either by swapping its KV pages to CPU memory and back, or by recomputing its KV cache from its tokens with a prefill. Recompute is simpler and often fast enough because prefill is compute-efficient; start there.
+Sequences grow by one token per step and answer lengths are unknown, so the KV cache can fill up mid-generation. Then the scheduler must **preempt**: pick a running sequence (vLLM's default picks the most recently admitted one), take it out of the batch and free its memory. Later it must be resumed, either by swapping its KV pages to CPU memory and back, or by recomputing its KV cache from its tokens with a prefill. Recompute is simpler and often fast enough because prefill is compute-efficient; start there.
 
-Preemption is where scheduler bugs live. Write property tests (February again): run the scheduler against a fake model with random arrival times, random prompt lengths and random answer lengths, and check invariants after every step. Every sequence eventually finishes; no page is owned by two sequences; the number of free pages plus used pages is constant; a preempted sequence produces the same tokens it would have produced without preemption (with greedy decoding).
+Preemption is where scheduler bugs live. Write property tests (February again): run the scheduler against a fake model with random arrivals and lengths, and check invariants after every step. Every sequence eventually finishes; no page is owned by two sequences; the number of free pages plus used pages is constant; a preempted sequence produces the same tokens it would have produced without preemption (with greedy decoding).
 
 ### Policies are trade-offs, not answers
 
-First-come-first-served admission is fair but lets one huge prompt block many small ones. Prioritising short prompts lowers average TTFT but can starve long ones. Larger batches raise throughput but lengthen each step, so inter-token latency rises. There is no universally right setting. The senior move is to make the policy a parameter, expose the trade-off in your benchmark plots, and state which point you chose and why.
+First-come-first-served is fair but lets one huge prompt block many small ones; shortest-first lowers average TTFT but can starve long prompts; larger batches raise throughput and inter-token latency together. Make the policy a parameter, show the trade-off in your plots, and state the point you chose.
 
 ### Check your understanding
 
@@ -328,13 +362,11 @@ First-come-first-served admission is fair but lets one huge prompt block many sm
 
 ### Reserving for the worst case
 
-Without paging, each sequence needs one contiguous KV buffer. You do not know how long its answer will be, so you must reserve space for the maximum length, say 8,192 tokens. With Llama 3.1 8B that is 1 GiB per sequence, so 8 GB holds about 8 sequences. If the average conversation is 1,000 tokens, seven eighths of that memory is reserved but never used. This is **internal fragmentation**. And because buffers are big and of different sizes if you try to size them adaptively, free memory ends up in holes that no new buffer fits: **external fragmentation**.
-
-The PagedAttention paper measured how much KV memory earlier systems wasted this way and showed that most of it could be recovered.
+Without paging, each sequence needs one contiguous KV buffer reserved for the maximum length, say 8,192 tokens, because you do not know how long its answer will be. With Llama 3.1 8B that is 1 GiB per sequence, so 8 GB holds about 8 sequences, and if the average conversation is 1,000 tokens, seven eighths of it is never used: **internal fragmentation**. Sizing buffers adaptively instead leaves free memory in holes no new buffer fits: **external fragmentation**.
 
 ### The operating-system answer
 
-Operating systems solved the same problem decades ago with virtual memory. Split memory into fixed-size pages, give each process a page table that maps its virtual pages to physical pages anywhere in memory, and allocate a page only when it is first touched.
+Operating systems solved this with virtual memory: fixed-size pages, a page table per process mapping virtual to physical pages, and allocation on first touch.
 
 Apply that to the KV cache:
 
@@ -351,7 +383,7 @@ block table: [7, 2, 9]          ┌──┬──┬──┬──┬──┬
   logical 2 → phys 9 (5 of 16 used)  0  1  2  3  4  5  6  7  8  9
 ```
 
-Now waste is at most one partly filled block per sequence: on average half a block. With 16-token blocks that is around 8 tokens per sequence instead of thousands. The same 8 GB now holds as many sequences as their actual lengths allow, and Chapter 3's lever number one (bigger batches) becomes available.
+Waste is now at most one partly filled block per sequence, about 8 tokens on average with 16-token blocks instead of thousands, so the same 8 GB holds as many sequences as their real lengths allow.
 
 ### The paged attention kernel
 
@@ -366,13 +398,45 @@ for each logical block b of this sequence:
 write output
 ```
 
-This is March's FlashAttention-style online softmax with one extra indirection. The indirection is cheap because the block table is tiny and each block is a large contiguous read. Choose the block size so that a block's K for one head is a whole number of coalesced 128-byte transactions; measure two or three sizes rather than guessing.
+This is March's online softmax with one cheap extra indirection: the block table is tiny and each block is a contiguous read. Choose the block size so that a block's K for one head is a whole number of coalesced 128-byte transactions; measure two or three sizes rather than guessing.
 
-For long sequences at small batch sizes, one thread block per sequence and head leaves most of the GPU idle. The fix is to split a sequence's blocks across several thread blocks and combine their partial softmax results at the end, the same reduction trick as in FlashDecoding. Treat this as an optimisation you add after the profiler shows idle SMs.
+For long sequences at small batch sizes this leaves most of the GPU idle; split a sequence's blocks across several thread blocks and combine their partial softmax results (the FlashDecoding trick), once the profiler shows idle SMs.
 
-### Sharing pages
+### Sharing pages within a request
 
-Paging also makes sharing cheap. If two sequences start with the same system prompt, their first blocks contain identical K and V and can point at the same physical blocks. Keep a reference count per block. When a sequence wants to write into a shared block (only possible for the last, partly filled one), copy it first: **copy-on-write**, exactly as in an operating system after `fork`. Parallel sampling (several answers to one prompt) and prefix caching (reusing a long, popular system prompt across requests) both build on this. Prefix caching is a stretch goal, but reference counts cost little to add now.
+Paging also makes sharing cheap. If two sequences start with the same tokens, their first blocks hold identical K and V and can point at the same physical blocks. Keep a reference count per block. When a sequence wants to write into a shared block (only possible for the last, partly filled one), copy it first: **copy-on-write**, as in an operating system after `fork`. Parallel sampling (several answers to one prompt) is the simplest user of this.
+
+### Prefix caching: reusing blocks across requests
+
+Many requests start the same way: the same system prompt, the same tool definitions, the same earlier turns of a conversation that is now one message longer. An agent loop like November's resends the whole conversation at every step. With a 2,000-token shared prefix and a 50-token new message, about 98 percent of each prefill is repeated work.
+
+The causal mask makes reuse safe: K and V at position i depend only on tokens 0 to i, so requests whose first n tokens are identical have the same K and V there at every layer. So keep blocks after a request finishes, and let later requests find them.
+
+**Finding blocks by hash.** Cache only full blocks, and give each one a key for the whole prefix up to its end:
+
+```
+key(block 0) = H(start,          tokens[0..16])
+key(block j) = H(key(block j−1), tokens[16j .. 16j+16])
+```
+
+Chaining the parent's key means the same 16 tokens after different prefixes get different keys, as they must, because their K and V differ. Mix anything else that changes the cached values, such as the model and KV dtype, into the first key. The block manager keeps a map from key to physical block. On admission:
+
+```
+hit = 0
+for each full block j of the prompt:
+    if key(j) is in the map: share that block (ref_count += 1); hit += 16
+    else: break
+if hit == prompt_len: drop the last shared block   # you still need the last token's logits
+allocate fresh blocks for the rest; prefill only tokens[hit..]
+```
+
+That remaining prefill is attention with queries starting at position `hit` over keys already in the paged cache: the same kernel shape as Chapter 8's verification pass and chunked prefill, so build it once.
+
+**Eviction for free.** When a block's reference count reaches zero, do not wipe it: put it on an evictable list and leave it in the map. Allocation takes never-used blocks first, then evicts the least recently used cached block and removes its key. The cache thus uses only memory nobody else needs. Free a finished sequence's blocks from last to first, so tails are evicted before the prefixes they depend on, and let admission count only the blocks a request must newly allocate.
+
+**Two cautions.** A hash collision would silently hand a request another prompt's K and V, so use a strong hash such as SHA-256 or a 128-bit hash. And on a shared server, a fast first token reveals that someone recently sent the same prefix, a timing side channel October will care about. SGLang's RadixAttention keeps a radix tree of token sequences instead; a hash per full block, as in vLLM's automatic prefix caching, is simpler to start with.
+
+**Testing and measuring.** Report the hit rate (cached prompt tokens over all prompt tokens) and p50 time to first token with caching on and off on a shared-prefix workload. For correctness, run Chapter 4's greedy agreement test with caching on and off. Do not expect bit-identical logits: the cached prefix was computed in a different batch, so rounding can differ and the same near-tie rule applies.
 
 ### Check your understanding
 
@@ -380,6 +444,8 @@ Paging also makes sharing cheap. If two sequences start with the same system pro
 2. Why does paging help throughput even though the attention kernel does slightly more work?
 3. Draw the block tables for two sequences that share a 40-token system prompt with 16-token blocks. Which block needs copy-on-write when each starts generating?
 4. Why is a tiny block size (say, 1 token) a bad idea for the kernel?
+5. Two prompts share their first 40 tokens. With 16-token blocks, how many blocks can the second reuse, and how many of its prompt tokens must still be prefilled if it is 300 tokens long?
+6. Why does each block's key include its parent's key instead of hashing only its own tokens?
 
 ## Chapter 7. How can 4 bits per weight be enough, and what does it cost?
 
@@ -394,11 +460,11 @@ q = clamp(round(w / s), -8, 7)        # stored in 4 bits
 w_hat = q × s                         # what the kernel actually uses
 ```
 
-The rounding error for each weight is at most s/2. Choose s from the largest absolute weight in the group, for example `s = max|w| / 7`. Now a worked example. A group of weights {0.02, -0.11, 0.07, 0.35}: max is 0.35, so s = 0.05. The quantised values are round(0.4) = 0, round(-2.2) = -2, round(1.4) = 1, round(7) = 7, which dequantise to {0, -0.10, 0.05, 0.35}. The smallest weight vanished entirely and the others moved by up to 0.02.
+The rounding error is at most s/2. Choose s from the largest absolute weight in the group, for example `s = max|w| / 7`. A worked example: the group {0.02, -0.11, 0.07, 0.35}: max is 0.35, so s = 0.05. The quantised values are round(0.4) = 0, round(-2.2) = -2, round(1.4) = 1, round(7) = 7, which dequantise to {0, -0.10, 0.05, 0.35}. The smallest weight vanished entirely and the others moved by up to 0.02.
 
 ### Why groups
 
-The scale is set by the largest weight in the group. One large weight forces a large step, and every small weight in its group loses precision. If the whole matrix shared one scale, a single outlier would ruin it. So weights are quantised in small **groups**, commonly 128 consecutive weights along the input dimension, each with its own FP16 scale (and sometimes a zero point for asymmetric grids). The scale costs 16 bits per 128 weights, an eighth of a bit per weight, so the effective size is about 4.125 bits per weight rather than 4.
+One large weight forces a large step, and every small weight sharing its scale loses precision. So weights are quantised in small **groups**, commonly 128 consecutive weights along the input dimension, each with its own FP16 scale (and sometimes a zero point for asymmetric grids). The scale costs 16 bits per 128 weights, an eighth of a bit per weight, so the effective size is about 4.125 bits per weight rather than 4.
 
 ### Weights versus activations
 
@@ -411,12 +477,12 @@ Activations are harder to quantise than weights. The LLM.int8() work showed that
 
 ### Choosing which weights to protect
 
-Plain rounding to the nearest grid point (round-to-nearest, RTN) works acceptably at 8 bits and often loses noticeable quality at 4 bits. Two widely used methods do better, and both are worth understanding even if you load checkpoints that others have quantised.
+Plain round-to-nearest (RTN) works acceptably at 8 bits and often loses noticeable quality at 4 bits. Two widely used methods do better:
 
 - **AWQ** observes that a small fraction of weight channels matter much more than the rest, namely those that multiply large activations. It scales those channels up before quantising (and the matching activations down), so their rounding error shrinks. The scales are chosen using a small calibration set.
 - **GPTQ** quantises the weights of a layer one column at a time and, after each column, adjusts the not-yet-quantised columns to compensate for the error just introduced, using second-order information from calibration activations.
 
-For this project, the practical path is to load published AWQ or GPTQ int4 checkpoints for your Llama and Qwen models. Read the checkpoint's `quantization_config` to learn the bit width, group size, whether there are zero points, and how the 4-bit values are packed into 32-bit words. Packing order is the most common source of garbage output; test dequantisation of one group against the Python reference before writing the fused kernel.
+The practical path is to load published AWQ or GPTQ int4 checkpoints. Their `quantization_config` gives the bit width, group size, zero points and how 4-bit values are packed into 32-bit words. Packing order is the most common source of garbage output, so test dequantising one group against the Python reference before writing the fused kernel.
 
 ### FP8
 
@@ -426,7 +492,7 @@ FP8 has two common formats. E4M3 has 4 exponent bits and 3 mantissa bits, with a
 
 Quantisation always changes the model. Your job is to measure how much:
 
-- **Perplexity** on a fixed text set such as WikiText-2, with a fixed context length and stride. Perplexity is the exponential of the average negative log-likelihood per token, so lower is better and small changes matter. Compare your engine's FP16 perplexity with the reference library's first; they should agree closely before you trust any quantised number.
+- **Perplexity** on a fixed text set such as WikiText-2, with a fixed context length and stride. Perplexity is the exponential of the mean negative log-likelihood per token; lower is better. First check that your FP16 perplexity matches the reference library's.
 - **A downstream task** with a definite answer, such as a few hundred grade-school maths questions graded by exact match, because perplexity can hide failures on reasoning.
 - **Speed**, as decode tokens per second against batch size, plotted beside Chapter 3's new bandwidth bound.
 
@@ -438,7 +504,6 @@ Report all three in one table: precision, bits per weight, perplexity, task accu
 2. Why is weight-only int4 a big win for decode but not for prefill?
 3. What does the 0.125 in "4.125 bits per weight" come from?
 4. Why are activation outliers a problem for activation quantisation but not for weight-only quantisation?
-5. Your int4 model outputs nonsense, but each kernel passes its unit test on random data. What would you check first?
 
 ## Chapter 8. How can guessing make decoding faster without changing the answer?
 
@@ -446,13 +511,15 @@ Report all three in one table: precision, bits per weight, perplexity, task accu
 
 ### The idea
 
-Checking is cheaper than generating. If someone hands the large model (the **target**) a guess of k future tokens, the target can score all k positions in one forward pass, just as prefill scores many positions at once. That pass costs about the same as one decode step, because decode is memory-bound and k extra rows barely change the bytes read.
+Checking is cheaper than generating. Given a guess of k future tokens, the large model (the **target**) scores all k positions in one forward pass, as prefill does, and that pass costs about one decode step, because k extra rows barely change the bytes read.
 
-Where do guesses come from? From a much smaller **draft** model with the same tokenizer: for example, a 0.5B Qwen drafting for a 7B Qwen, or a 1B Llama drafting for an 8B Llama. The draft runs k cheap decode steps; the target verifies all k in one step. If most guesses are right, you get several tokens for the price of about one target step plus k draft steps.
+The guesses come from a much smaller **draft** model with the same tokenizer, such as a 0.5B Qwen for a 7B Qwen, or a 1B Llama for an 8B Llama. The draft runs k cheap decode steps; the target verifies all k in one step. If most guesses are right, you get several tokens for the price of about one target step plus k draft steps.
+
+The same tokenizer does not mean the same logits shape. Qwen 2.5 0.5B's config gives a `vocab_size` of 151,936 and Qwen 2.5 7B's gives 152,064: both embedding tables are padded past the tokenizer's last real token, by different amounts. The padded ids never stand for text. Before computing p and q, cut both logit vectors to the shared vocabulary (the tokenizer's real size, or at least the smaller of the two sizes), so that both distributions are over the same tokens; otherwise the acceptance ratio and the residual compare misaligned entries. Check `vocab_size` for every draft and target pair you use.
 
 ### Greedy verification is easy
 
-With greedy decoding, verification is simple: accept draft tokens as long as each equals the target's argmax at that position; at the first mismatch, take the target's argmax instead and stop. The output is identical to running the target alone. But real chat uses sampling with a temperature, and "the draft picked the same token as the target would have" no longer makes sense when both are random.
+With greedy decoding, accept draft tokens while each equals the target's argmax; at the first mismatch, take the target's argmax and stop. The output is identical to the target alone. With sampling, "the same token the target would have picked" no longer makes sense, because both are random.
 
 ### The rejection rule
 
@@ -484,9 +551,9 @@ If each draft token is accepted independently with probability α, the expected 
 E[tokens] = (1 − α^(k+1)) / (1 − α)
 ```
 
-as derived in the Leviathan et al. paper. With α = 0.8 and k = 4 this is (1 − 0.8⁵)/0.2 ≈ 3.4 tokens per target step. The real speed-up is smaller, because the draft's k steps also cost time, and acceptance varies a lot by prompt: code and repetitive text accept well; creative writing at high temperature accepts poorly. Measure α on your own prompt set, plot speed-up against k, and pick k from the curve.
+as derived in the Leviathan et al. paper. With α = 0.8 and k = 4 this is (1 − 0.8⁵)/0.2 ≈ 3.4 tokens per target step. The real speed-up is smaller, because the draft's steps cost time, and acceptance varies by prompt (code accepts well, high-temperature prose poorly). Measure α on your prompts, plot speed-up against k, and pick k from the curve.
 
-Speculative decoding helps most at small batch sizes, where the GPU is most memory-bound and has idle compute to spend on verification. At large batch sizes the GPU is already busy, verification is no longer free, and the speed-up can vanish or reverse. Report it at batch sizes 1, 4 and 16 so you can see where it stops paying.
+It helps most at small batch sizes, where the GPU has idle compute to spend on verification; at large batches verification is no longer free and the speed-up can vanish or reverse. Report it at batch sizes 1, 4 and 16.
 
 ### Engineering details
 
@@ -496,7 +563,7 @@ Speculative decoding helps most at small batch sizes, where the GPU is most memo
 
 ### Testing that the distribution is unchanged
 
-This is the most important test in the milestone, because a fast but subtly wrong sampler is worse than none. Pick a prompt, fix a position, and sample the next token many thousands of times with and without speculation (or compare the speculative sampler's empirical distribution with the target's softmax). Then run a chi-squared goodness-of-fit test over the tokens with enough expected counts, merging the rest into one bin. Do this at temperature 1 and at a lower temperature, and with top-p on. A correct implementation will fail the test at your chosen significance level occasionally by chance (5 percent of the time at the 0.05 level), so rerun with a fresh seed before panicking; a wrong one fails consistently. Also test with a deliberately terrible draft (a uniform distribution): the output must still match, just slowly.
+This is the milestone's most important test, because a fast but subtly wrong sampler is worse than none. Fix a prompt and position, sample the next token many thousands of times through the speculative sampler, and compare the counts with the target's softmax using a chi-squared goodness-of-fit test, merging rare tokens into one bin. Do it at temperature 1, at a lower temperature, and with top-p on. A correct sampler still fails 5 percent of the time at the 0.05 level, so rerun with a fresh seed; a wrong one fails consistently. Also test with a uniform draft: the output must still match, just slowly.
 
 ### Check your understanding
 
@@ -504,7 +571,6 @@ This is the most important test in the milestone, because a fast but subtly wron
 2. Why does the verification pass cost about the same as a single decode step at batch size 1 but not at batch size 64?
 3. What happens to correctness and to speed if the draft is a uniform random model?
 4. With α = 0.6, compute expected tokens per target pass for k = 2 and k = 6. What does that suggest about choosing k?
-5. Name one way an implementation could pass the greedy test but fail the sampling test.
 
 ## Chapter 9. What does "fast" mean to a user, and how do you measure it fairly?
 
@@ -512,9 +578,9 @@ This is the most important test in the milestone, because a fast but subtly wron
 
 ### The API
 
-An OpenAI-compatible server accepts `POST /v1/chat/completions` with a JSON body holding `model`, `messages`, and sampling fields such as `temperature`, `top_p` and `max_tokens`. With `"stream": true` it answers with server-sent events: a series of `data: {...}` lines, each a chunk whose `choices[0].delta` carries the next piece of text, ending with `data: [DONE]`. Because both vLLM and llama.cpp's server speak this API, one load generator can drive all three engines, which is what makes a fair comparison possible. The official OpenAI Python client pointed at your server's base URL is a good conformance test.
+An OpenAI-compatible server accepts `POST /v1/chat/completions` with `model`, `messages` and sampling fields such as `temperature`, `top_p` and `max_tokens` (and `tools`, Chapter 10). With `"stream": true` it answers with server-sent events: `data: {...}` lines whose `choices[0].delta` carries the next piece of text, ending with `data: [DONE]`. Because vLLM and llama.cpp's server speak this API too, one load generator can drive all three engines. The official OpenAI Python client pointed at your server is a good conformance test.
 
-In Rust, `axum` on `tokio` serves the HTTP side. Keep the GPU loop on its own thread and connect it to request handlers with channels: each request gets a sender for its tokens, and the engine loop never awaits network I/O. Detokenise incrementally and carefully: one token can be part of a multi-byte UTF-8 character, so only emit text once the bytes decode cleanly. Handle client disconnects by aborting the sequence and freeing its pages, or a crowd of abandoned requests will hold your memory.
+In Rust, `axum` on `tokio` (June's async runtime) serves HTTP. Keep the GPU loop on its own thread, connected to request handlers by channels, so it never awaits network I/O. Detokenise carefully: a token can be part of a multi-byte UTF-8 character, so emit text only once the bytes decode. On client disconnect, abort the sequence and free its pages.
 
 ### The metrics
 
@@ -523,11 +589,11 @@ In Rust, `axum` on `tokio` serves the HTTP side. Keep the GPU loop on its own th
 - **Output throughput:** total generated tokens per second across all users.
 - **End-to-end latency:** arrival to last token.
 
-Report percentiles, not averages. The Tail at Scale explains why: when a user's experience depends on many events, or many users share a system, the rare slow event is what people meet. A mean ITL of 30 ms with a p99 of 800 ms means a visible freeze in many conversations.
+Report percentiles, not averages: as The Tail at Scale explains, the rare slow event is what many users meet. A mean ITL of 30 ms with a p99 of 800 ms means a visible freeze in many conversations.
 
 ### Load the way users do
 
-Users do not arrive in lockstep. Generate arrivals as a Poisson process: exponentially distributed gaps with a chosen mean rate. Draw prompt and answer lengths from a realistic dataset rather than one fixed length; fix `max_tokens` from the dataset and, for the benchmark, ask all engines to ignore the end-of-sequence token so every engine generates the same number of tokens.
+Users do not arrive in lockstep, so generate Poisson arrivals (exponential gaps at a chosen mean rate). Draw prompt and answer lengths from a realistic dataset, and have every engine ignore the end-of-sequence token so all generate the same number of tokens. Add a shared-prefix workload, such as many requests behind one 2,000-token system prompt, to measure prefix caching.
 
 Measure from the scheduled send time, not from when your client got around to sending. If your load generator falls behind and only records the requests it managed to send, it hides exactly the slow periods; this is called coordinated omission.
 
@@ -543,7 +609,7 @@ A benchmark against vLLM and llama.cpp is only meaningful if everything except t
 - the same load generator, prompts and arrival seed;
 - warm-up runs discarded, and each point repeated enough times to show the spread.
 
-Record every version and flag in the repository so anyone can rerun it. Expect vLLM to beat you on most points; it is built by a large team. The value of the comparison is understanding where and why. A result like "within 20 percent at low rate, 2.5 times worse throughput at saturation because our attention kernel stops scaling past batch 32, shown in this Nsight trace" is far more impressive than a cherry-picked win.
+Record every version and flag so anyone can rerun it. Expect vLLM to beat you on most points; the value is understanding where and why. A result like "within 20 percent at low rate, 2.5 times worse throughput at saturation because our attention kernel stops scaling past batch 32, shown in this Nsight trace" is far more impressive than a cherry-picked win.
 
 ### Check your understanding
 
@@ -552,23 +618,94 @@ Record every version and flag in the repository so anyone can rerun it. Expect v
 3. Your throughput curve flattens at 8 requests per second while p99 TTFT shoots up. What does Little's law say is happening?
 4. List four settings that must match before you compare your int4 numbers with llama.cpp's.
 
-## Chapter 10. How does a senior engineer approach this project?
+## Chapter 10. How does a model call a tool, and how do you make sure the call parses?
+
+**The question:** November's assistant sends your engine a list of tools and expects back a structured request to call one. The model only produces tokens. How do tokens become a function call a program can run, every time?
+
+### What the API promises
+
+A request adds a `tools` array; each tool has a name, a description and a JSON Schema for its arguments:
+
+```json
+"tools": [{ "type": "function",
+            "function": { "name": "get_weather",
+                          "description": "Current weather for a city",
+                          "parameters": { "type": "object",
+                                          "properties": { "city": { "type": "string" } },
+                                          "required": ["city"] } } }],
+"tool_choice": "auto"
+```
+
+`tool_choice` is `"auto"`, `"none"`, `"required"` or an object naming one function. A reply that calls tools carries `tool_calls`, each with an `id`, `"type": "function"`, and a `function` holding `name` and `arguments`, where `arguments` is a string of JSON, not an object; `finish_reason` is `"tool_calls"`. The client runs the tool and replies with a message of role `tool` and the matching `tool_call_id`. When streaming, calls arrive as `delta.tool_calls` fragments with an `index`, the arguments string split across chunks. The official OpenAI client is again your conformance test.
+
+### The chat template renders the tools
+
+The model was fine-tuned on one text format for tools and one for calls, and both live in the chat template, a Jinja program in `tokenizer_config.json`. Qwen 2.5's template, for example, lists tool signatures inside `<tools></tools>` tags in the system message, wraps tool results in `<tool_response>` tags, and the model answers with:
+
+```
+<tool_call>
+{"name": "get_weather", "arguments": {"city": "Tashkent"}}
+</tool_call>
+```
+
+Llama 3.1 and 3.2 use a different format, so read each template. Do not hand-port templates: render them with a Jinja engine such as the `minijinja` crate and compare the result byte for byte with the reference library's `apply_chat_template` given the same messages and tools. A wrong template raises no error; the model just calls tools rarely or badly.
+
+On the way out, the server streams ordinary text as `content` until the start marker appears, then collects tokens to the end marker, parses the JSON, checks the name against the offered tools, and emits a tool call with a fresh id and the arguments as a string.
+
+### Why parsing is not enough
+
+A 1B model at temperature 0.7 will sometimes write a missing brace, a trailing comma, an argument the schema lacks, or a number where a string belongs. Each is an error for the client, and a retry costs a whole generation that may fail again. Small local models, which November will run, fail this way more often than large hosted ones. The fix is to make invalid output impossible.
+
+### Constrained decoding: masking the vocabulary
+
+At each step, if you know which tokens may legally come next under a grammar, set every other logit to −∞ before the softmax. The model then chooses only among legal continuations, with its own preferences among them.
+
+```
+generated so far:  {"city": "Tash
+grammar state:     inside a string value
+allowed:           tokens of string characters, or ones that close the string
+everything else:   logit = −∞
+```
+
+The grammar comes from the tool's schema (these keys, these types, these required keys, a name from the offered list). The hard part is that tokens and characters do not line up: a token may be `{"`, `":` or ` Tash`, and is allowed only if all its characters are accepted from the current state. Checking about 150,000 tokens character by character every step is far too slow. Outlines ("Efficient Guided Generation for Large Language Models") compiles a regular expression into a finite-state machine and precomputes the allowed tokens for each state. Nested JSON needs a stack, so not every state can be precomputed; XGrammar decides most tokens ahead of time and checks the few that depend on the stack at run time. The llguidance library, written in Rust, is the most direct one to call from your engine. Use one of them, or write a matcher for a JSON subset yourself, and time it per step either way.
+
+With `tool_choice` set to `"required"` or a named function, constrain from the first token. With `"auto"`, let the model write freely and switch the grammar on when it emits the start marker.
+
+### Where it fits in the engine
+
+- **Per sequence.** Each sequence has its own grammar state, or none. Store the mask as a bitset (about 19 KB for 150,000 tokens) and apply it in the sampling kernel, before temperature and top-p.
+- **Overlap.** Compute the next masks on the CPU while the GPU runs the forward pass; if a mask takes longer than a decode step, it is your bottleneck.
+- **State.** Advance the grammar with each chosen token, and keep or rebuild it when a sequence is preempted.
+- **Speculation.** Draft and target must both apply the masks, and a rejection must roll the grammar back too. At first, turn speculation off for constrained sequences and say so.
+
+### What constraints do not fix
+
+A grammar guarantees syntax, not sense: a valid call with the wrong city is still wrong. A grammar that fights the format the model was trained on pushes it off its distribution, so match the grammar to the template. If `max_tokens` cuts a call in half, return `finish_reason: "length"`, not a broken call. For the done-when test, check every returned call with an independent JSON Schema validator, and report separately how often the model chose the right tool: that is model quality, which November measures end to end.
+
+### Check your understanding
+
+1. Why is `function.arguments` a string, and what must a streaming client do with its fragments?
+2. Your engine never returns tool calls for a Qwen model known to use tools well. What do you compare first?
+3. Why can masks for a regular expression be precomputed, while nested JSON needs work at run time?
+4. A constrained sequence is preempted and recomputed. What state besides the KV cache must survive?
+
+## Chapter 11. How does a senior engineer approach this project?
 
 **The question:** you have 140 hours and a list of features that real teams spend years on. Where do you start, and how do you avoid ending the month with a fast engine nobody can trust?
 
-**Write the design doc first, with numbers.** One or two pages: goals and non-goals, the models and GPU, the bytes per token for weights and KV cache (Chapter 2), the decode bandwidth bound (Chapter 3), the KV budget and the resulting maximum batch, the scheduler policy, and the latency targets you will benchmark against. Writing down the bound before measuring stops you from celebrating a number that is still half of what the hardware allows.
+**Write the design doc first, with numbers.** One or two pages: goals and non-goals, the models and GPU, the bytes per token for weights and KV cache (Chapter 2), the decode bandwidth bound (Chapter 3), the KV budget and the resulting maximum batch, the scheduler policy, and the latency targets you will benchmark against. The bound stops you celebrating a number that is half of what the hardware allows.
 
-**Get correct, then fast.** The reference harness of Chapter 4 comes before every optimisation and runs after every change. Each feature has its own correctness test: logits for the forward pass, invariants for the scheduler and allocator, perplexity for quantisation, the chi-squared test for speculative sampling.
+**Get correct, then fast.** The reference harness of Chapter 4 comes before every optimisation and runs after every change. Each feature has its own correctness test: logits for the forward pass, invariants for the scheduler and allocator, on-and-off agreement for prefix caching, perplexity for quantisation, the chi-squared test for speculative sampling, and schema validation for tool calls.
 
-**Baseline early.** Install vLLM and llama.cpp in the first week and run the load generator against them. You learn their numbers, you debug the load generator on engines known to work, and you can then measure your own progress in percent of the baseline, every week.
+**Baseline early.** Run the load generator against vLLM and llama.cpp in the first week: you learn their numbers, debug the generator on engines known to work, and can track your progress as a percentage of the baseline.
 
-**Measure, then explain.** Every claim in the write-up is a plot or a table, and every gap is explained with a profile. Use Nsight Systems for the timeline (kernel gaps, CPU launch overhead, synchronisation) and Nsight Compute for individual kernels against the roofline, as you did in March. If the timeline shows the GPU idle between kernels at small batches, the fix is fewer launches (fusion, or CUDA graphs for the decode step), not a faster kernel.
+**Measure, then explain.** Every claim is a plot or a table, and every gap is explained with a profile: Nsight Systems for the timeline, Nsight Compute for single kernels against the roofline. If the timeline shows the GPU idle between kernels at small batches, the fix is fewer launches (fusion, or CUDA graphs for the decode step), not a faster kernel.
 
-**Expect these failure modes.** Mis-loaded tensors that still produce fluent text. Off-by-one positions in RoPE or block tables that only appear past one block or on long prompts. Memory leaks when a client disconnects or a sequence is preempted. A scheduler that starves long prompts. Timing GPU work without synchronising, so you measure the launch, not the kernel. A benchmark with mismatched settings. Write a test or a check for each before it bites.
+**Expect these failure modes.** Mis-loaded tensors that still produce fluent text; off-by-one positions in RoPE or block tables past the first block; pages leaked on disconnect or preemption; a scheduler that starves long prompts; GPU work timed without synchronising; a benchmark with mismatched settings. Write a test or check for each before it bites.
 
-**Name the trade-offs.** Larger batches trade inter-token latency for throughput. Smaller KV blocks trade kernel efficiency for less waste. Int4 trades accuracy for speed. Longer speculation trades draft cost against acceptance. A senior engineer does not claim one right answer; they show the curve and pick a point for a stated workload.
+**Name the trade-offs.** Larger batches trade inter-token latency for throughput. Smaller KV blocks trade kernel efficiency for less waste. Int4 trades accuracy for speed. Longer speculation trades draft cost against acceptance. A bigger prefix cache trades memory that could hold more running sequences for faster first tokens, which is why it lives only in otherwise free blocks. A senior engineer does not claim one right answer; they show the curve and pick a point for a stated workload.
 
-**Keep the scope honest.** Prefix caching, chunked prefill, CUDA graphs and multi-GPU are stretch goals. Cut them before cutting tests or the benchmark. A smaller engine with trustworthy numbers is the stronger portfolio piece, and it is what November's Duet needs: a backend that is correct and predictable under load.
+**Keep the scope honest.** Chunked prefill, CUDA graphs and multi-GPU are stretch goals. Cut them before cutting tests or the benchmark. Prefix caching and tool calling are not stretch goals: October's guard, November's Duet and December's coding agent are built on them. A smaller engine with trustworthy numbers is the stronger portfolio piece.
 
 ### Check your understanding
 
@@ -576,18 +713,30 @@ Record every version and flag in the repository so anyone can rerun it. Expect v
 2. Nsight Systems shows 40 percent idle GPU time during batch-1 decode. What is the likely cause and fix?
 3. Which stretch goal would you cut first if milestone 2 runs a week late, and why?
 
-## Chapter 11. Which chapters does each milestone need?
+## Chapter 12. Which chapters does each milestone need?
 
 | Milestone | Hours | Read first | What to prove |
 |---|---|---|---|
-| 1. Model loading and a correct forward pass | 30 | 1, 2, 3, 4 | Logits and greedy tokens match the reference for Llama and Qwen; decode bandwidth bound computed and measured against. |
-| 2. Paged KV cache and continuous batching | 32 | 5, 6, and 3 again | Scheduler and allocator invariants hold under random property tests; throughput rises with batch size. |
-| 3. Int4 and FP8 quantisation | 26 | 7, and 3 again | Perplexity, task accuracy and speed table across FP16, FP8 and int4. |
-| 4. Speculative decoding | 22 | 8 | Chi-squared test passes; acceptance rate and speed-up against k and batch size. |
-| 5. OpenAI API and benchmarks | 30 | 9, 10 | Streaming works with the OpenAI client; latency and throughput curves against vLLM and llama.cpp. |
+| 1. Model loading and a correct forward pass | 26 | 1, 2, 3, 4 | Logits and greedy tokens match the reference for Llama and Qwen, tied embeddings included; decode bandwidth bound computed and measured against. |
+| 2. Paged KV cache, continuous batching and prefix caching | 34 | 5, 6, and 3 again | Scheduler and allocator invariants hold under random property tests; throughput rises with batch size; prefix-cache hit rate and time to first token measured, with outputs unchanged. |
+| 3. Int4 and FP8 quantisation and speculative decoding | 34 | 7, 8, and 3 again | Perplexity, task accuracy and speed table across FP16, FP8 and int4; chi-squared test passes; acceptance rate and speed-up against k and batch size. |
+| 4. OpenAI API with tool calling and constrained decoding | 24 | 9, 10 | Streaming and tool calls work with the OpenAI client; every returned tool call validates against its schema. |
+| 5. Benchmarks against vLLM and llama.cpp | 22 | 9, 11 | Latency and throughput curves against both baselines, plus a shared-prefix workload. |
 | Total | 140 | | |
 
-Milestone 1 is the foundation and usually takes longer than planned, mainly in weight mapping and chat templates; protect its hours. Milestones 2 and 5 are where the engine becomes a server, and their benchmark plots are what you will show in interviews. Before November, also make sure the API handles cancellation and concurrent long conversations cleanly, because Duet's background workers will keep several conversations open at once.
+### The month, week by week
+
+July is about 4.4 weeks, so 140 hours is about 32 hours a week. One plan that fits:
+
+| Week | Hours | Work |
+|---|---|---|
+| 1 | 32 | Milestone 1 (26 h); run the load generator against vLLM and llama.cpp (6 h of milestone 5). |
+| 2 | 32 | Milestone 2: allocator, paged attention, scheduler, then prefix caching. |
+| 3 | 32 | Finish milestone 2 (2 h); quantisation and most of speculative decoding (30 h of milestone 3). |
+| 4 | 32 | Finish milestone 3 (4 h); milestone 4 (24 h); first benchmark runs (4 h). |
+| Last 3 days | 12 | Finish milestone 5: the full sweep and the write-up. |
+
+Milestone 1 usually overruns, mainly in weight mapping and chat templates; if it slips, take the time from tuning speculative decoding, not from the tests. Before November, make sure the API handles cancellation and many concurrent long conversations cleanly: Duet's workers keep several open at once, each a growing prefix that prefix caching should serve cheaply.
 
 ## Further reading
 
@@ -595,14 +744,17 @@ From the Library:
 
 - *Transformer Inference Arithmetic* (kipply): the byte and FLOP counting of Chapters 2 and 3.
 - *Making Deep Learning Go Brrrr From First Principles* (Horace He): compute-bound, memory-bound and overhead-bound work.
+- *Root Mean Square Layer Normalization*, *GLU Variants Improve Transformer* and *RoFormer: Enhanced Transformer with Rotary Position Embedding*: Chapter 1's small operations.
 - *Efficient Memory Management for Large Language Model Serving with PagedAttention (vLLM)*: the paging design of Chapter 6.
+- *Automatic Prefix Caching (vLLM design doc)* and *Fast and Expressive LLM Inference with RadixAttention and SGLang*: the two designs for prefix caching in Chapter 6.
 - *How continuous batching enables 23x throughput in LLM inference while reducing p50 latency* (Anyscale): Chapter 5.
 - *AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration* and *GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers*: Chapter 7.
 - *LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale*, *SmoothQuant* and *FP8 versus INT8 for efficient deep learning inference*: activation outliers and 8-bit formats.
 - *Fast Inference from Transformers via Speculative Decoding* and *Accelerating Large Language Model Decoding with Speculative Sampling*: the two papers behind Chapter 8.
 - *SARATHI: Efficient LLM Inference by Piggybacking Decodes with Chunked Prefills*: chunked prefill.
+- *Structured Decoding in vLLM: a gentle introduction*, *Efficient Guided Generation for Large Language Models*, *XGrammar: fast, flexible structured generation* and *llguidance: super-fast structured outputs for LLMs*: Chapter 10.
 - *The Tail at Scale* (Dean and Barroso): why percentiles matter.
 - *LLM Inference Performance Engineering: Best Practices* (Databricks): metrics and benchmarking practice.
 - *vLLM documentation and source*, *Nano-vLLM*, *llama.cpp* and *Candle*: engines to read after you have designed your own.
 
-Official sources: the model cards and `config.json` files of the Llama and Qwen checkpoints you use; the safetensors format description on the Hugging Face documentation site; the OpenAI API reference for chat completions and streaming; the CUDA C++ Programming Guide and the Nsight Systems and Nsight Compute documentation; and your GPU's datasheet for peak bandwidth and FLOP figures, which you should always check against your own measurements.
+Official sources: the model cards and `config.json` files of the Llama and Qwen checkpoints you use; the safetensors format description on the Hugging Face documentation site; the OpenAI API reference for chat completions, streaming and function calling; the `chat_template` in each model's `tokenizer_config.json`; the CUDA C++ Programming Guide and the Nsight Systems and Nsight Compute documentation; and your GPU's datasheet for peak bandwidth and FLOP figures, which you should always check against your own measurements.

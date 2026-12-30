@@ -51,6 +51,58 @@ A few things are new if you come from Python:
 - **`const std::vector<float>&` is a reference.** It means "use the caller's vector, do not copy it, and do not change it". Passing by value would copy four megabytes on every call.
 - **`-O2` asks the compiler to optimise.** Without it, the compiler produces slow, literal code. In this project you will usually use `-O3 -march=native`, which also lets the compiler use every instruction your processor supports.
 
+### Registers: where the arithmetic actually happens
+
+The processor cannot add two numbers that sit in memory. It first copies them into **registers**: a few dozen named storage slots inside each core, each holding one value. Arithmetic instructions read registers and write registers. A **load** copies a value from memory into a register, and a **store** copies it back.
+
+On x86-64 there are 16 general-purpose registers for integers and addresses (`rax`, `rbx` and so on) and 16 vector registers, each holding several floats side by side: `xmm0` to `xmm15` are 128 bits (4 floats), and with AVX the same registers widen to 256 bits as `ymm0` to `ymm15` (8 floats). AVX-512 has 32 `zmm` registers of 512 bits; Arm's NEON has 32 registers of 128 bits.
+
+In C++ the compiler decides which variable lives in which register (**register allocation**). When there are more live values than registers, it **spills** some to memory and reloads them later, which costs time. Reading a register is essentially free; reading memory is not. The GEMM microkernel in Chapter 8 is designed around that fact.
+
+### What a float looks like inside
+
+A `float` is 32 bits, split into three fields:
+
+```
+ bit 31   bits 30..23        bits 22..0
++------+----------------+-----------------------+
+| sign | exponent (8)   | fraction (23)         |
++------+----------------+-----------------------+
+value = (-1)^sign  x  1.fraction (in binary)  x  2^(exponent - 127)
+```
+
+The exponent is stored with a **bias** of 127, so a stored 127 means 2^0. Three examples you can check yourself:
+
+```
+ 1.0f  = 0x3F800000   sign 0, exponent 127 (2^0), fraction 0
+ 2.0f  = 0x40000000   sign 0, exponent 128 (2^1), fraction 0
+-0.5f  = 0xBF000000   sign 1, exponent 126 (2^-1), fraction 0
+```
+
+To see the bits of a float in C++20, write `std::bit_cast<std::uint32_t>(x)` (from `<bit>`), or copy the four bytes with `std::memcpy`. Do not cast a `float*` to an `int*`; that is undefined behaviour.
+
+Four consequences matter. The 24 significant bits (23 stored plus an implicit leading 1) give about 7 decimal digits. The largest float is about 3.4 x 10^38. An all-ones exponent means infinity or NaN, and all zeros means zero or a tiny "subnormal", so there is a +0 and a -0. And every operation rounds to the nearest float, so the order of additions changes the answer:
+
+```
+(1e8f + -1e8f) + 1.0f  =  1
+ 1e8f + (-1e8f + 1.0f) =  0     (-1e8 + 1 rounds back to -1e8: near 1e8, floats are 8 apart)
+```
+
+Chapter 4 depends on this, and Chapter 5 builds powers of two directly in the exponent field.
+
+### Lambdas: small functions you can pass around
+
+Python has `lambda x: x * x`. C++ has **lambdas** too, written `[capture](parameters) { body }`:
+
+```cpp
+auto square = [](float v) { return v * v; };            // captures nothing
+float scale = 2.0f;
+auto times_scale = [scale](float v) { return v * scale; };  // copies scale
+std::printf("%f %f\n", square(3.0f), times_scale(3.0f));     // 9.0 6.0
+```
+
+The brackets say which surrounding variables the lambda may use: `[scale]` copies `scale`; `[&]` uses every surrounding variable **by reference**, reading and writing the originals. That is only safe while the originals exist, so never run a `[&]` lambda after the function that made it has returned. In Chapter 6 the thread pool calls your lambda once per thread with the thread's index.
+
 ### Pointers, spans and memory you own
 
 A pointer is an address in memory. `float* p` holds the address of a float; `p[i]` reads the float `i` positions later. Kernels in this project take pointers or `std::span<float>` (a pointer plus a length, added in C++20), because they work on raw blocks of memory.
@@ -69,10 +121,12 @@ struct Buffer {
     ~Buffer() { std::free(data); }
     Buffer(const Buffer&) = delete;            // no accidental copies
     Buffer& operator=(const Buffer&) = delete;
+    std::span<float> span() { return {data, n}; }
+    std::span<const float> span() const { return {data, n}; }
 };
 ```
 
-`std::aligned_alloc` returns memory whose address is a multiple of 64, which matters for vector loads (Chapter 4) and cache lines (Chapter 2). Note that it requires the size to be a multiple of the alignment, which is why the code rounds up. Deleting the copy operations stops two `Buffer` objects from freeing the same memory twice.
+It needs `<cstdlib>` (for `std::aligned_alloc` and `std::free`), `<new>` (for `std::bad_alloc`) and `<span>`. `std::aligned_alloc` returns memory whose address is a multiple of 64, which matters for vector loads (Chapter 4) and cache lines (Chapter 2). Note that it requires the size to be a multiple of the alignment, which is why the code rounds up. Deleting the copy operations stops two `Buffer` objects from freeing the same memory twice. The two `span()` functions hand out a view of the memory to kernels and benchmarks without giving away ownership; a `std::span<float>` converts automatically to the `std::span<const float>` that read-only kernels take.
 
 ### Undefined behaviour and your safety net
 
@@ -94,17 +148,29 @@ Real projects have many files, libraries and build options. CMake describes them
 cmake_minimum_required(VERSION 3.20)
 project(simd CXX)
 set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+include(FetchContent)                       # download GoogleTest at configure time
+FetchContent_Declare(googletest
+  URL https://github.com/google/googletest/archive/refs/tags/v1.15.2.tar.gz)
+FetchContent_MakeAvailable(googletest)      # defines GTest::gtest_main
+
 add_library(simd src/buffer.cpp src/reduce.cpp src/gemm.cpp)
+target_include_directories(simd PUBLIC include)
 target_compile_options(simd PRIVATE -O3 -march=native)
+
+enable_testing()
 add_executable(tests tests/test_main.cpp)
-target_link_libraries(tests simd GTest::gtest_main)
+target_link_libraries(tests PRIVATE simd GTest::gtest_main)
+include(GoogleTest)
+gtest_discover_tests(tests)                 # so `ctest` runs every TEST
 ```
 
-You will add GoogleTest for tests, Google Benchmark for timing, and OpenBLAS and oneDNN as baselines. Spend a day getting this skeleton building cleanly before writing any kernel. It pays back every day after.
+Build and test with `cmake -S . -B build && cmake --build build && ctest --test-dir build`. The target `GTest::gtest_main` must be defined before you link to it: here `FetchContent` downloads and builds GoogleTest, and if it is already installed you can use `find_package(GTest REQUIRED)` instead. With neither, CMake stops with "target GTest::gtest_main was not found". Add Google Benchmark the same way (target `benchmark::benchmark_main`), and find OpenBLAS and oneDNN with `find_package` once installed. Spend a day getting this skeleton building cleanly before writing any kernel. It pays back every day after.
 
 ### Looking at what the compiler made
 
-The most useful habit in performance work is reading the compiler's output. Compiler Explorer (godbolt.org) shows the assembly for a snippet as you type, or you can run `g++ -O3 -march=native -S sum.cpp` and read `sum.s`. You do not need to write assembly. You do need to recognise a loop, a load, a multiply and whether the registers are named `xmm`, `ymm` or `zmm` (16, 32 or 64 bytes wide on x86). You will do this often.
+The most useful habit in performance work is reading the compiler's output. Compiler Explorer (godbolt.org) shows the assembly for a snippet as you type, or you can run `g++ -O3 -march=native -S sum.cpp` and read `sum.s`. You do not need to write assembly. You do need to recognise a loop, a load, a multiply and whether the registers it uses are named `xmm`, `ymm` or `zmm` (16, 32 or 64 bytes wide on x86, as described above). Instructions ending in `ps` ("packed single") work on a whole vector of floats; those ending in `ss` ("scalar single") work on one. You will do this often.
 
 ### Check your understanding
 
@@ -112,6 +178,8 @@ The most useful habit in performance work is reading the compiler's output. Comp
 2. What goes wrong if you remove the line `Buffer(const Buffer&) = delete;` and then pass a `Buffer` by value?
 3. A test passes in the optimised build but fails under AddressSanitizer. Which build is telling the truth, and why?
 4. What does `-march=native` change, and why would you not ship a binary built with it to other people?
+5. Write the bits of 4.0f and -1.0f in hexadecimal, and check your answer with `std::bit_cast`.
+6. A lambda captures a local vector with `[&]` and is stored in a global variable. What goes wrong when it runs after the function returns?
 
 ## Chapter 2. Why is walking down a column of a matrix so much slower than walking along a row?
 
@@ -205,7 +273,7 @@ for (long i = 0; i < iters; ++i) {
 }
 ```
 
-Ten chains, not one, for a reason you will meet in Chapter 4. Divide the operations done by the time taken. That is your measured single-core peak. Run it on every core at once for the all-core peak.
+`__m256` is the C++ type for one 256-bit `ymm` register holding 8 floats, and `_mm256_fmadd_ps(a, b, c)` computes `a * b + c` on all 8 lanes with one FMA instruction; Chapter 4 introduces these **intrinsics** properly. Ten chains, not one, for a reason you will meet in Chapter 4. Divide the operations done by the time taken. That is your measured single-core peak. Run it on every core at once for the all-core peak.
 
 Measure bandwidth the same way: a STREAM-style loop that reads one large array (many times bigger than L3) and, separately, one that reads and writes. Run it with one thread and with all threads. A single core usually cannot saturate DRAM on its own, so the two numbers differ; record both.
 
@@ -278,7 +346,7 @@ Three details are worth naming. `_mm256_loadu_ps` loads 8 floats from any addres
 
 ### Why one accumulator is not enough
 
-Run that code on data already in L1 and it is faster than scalar code, but nowhere near 8 additions per cycle per lane. The reason is **latency versus throughput**.
+Run that code on data already in L1 and it is faster than scalar code, but nowhere near what the core can do: with two vector adders it could finish two vector adds, 16 float additions, every cycle. With one accumulator it manages one vector add (8 additions) every 3 or 4 cycles. The reason is **latency versus throughput**.
 
 A vector add on recent x86 cores takes about 3 to 4 cycles to produce its result (its latency), but the core can start one or two new adds every cycle (its throughput). In the loop above, every add needs the previous value of `acc`. So each add waits for the one before:
 
@@ -298,7 +366,7 @@ How many? Roughly latency times throughput. With a 4-cycle latency and 2 adds pe
 
 ### Why the compiler did not do it for you
 
-Compilers can **auto-vectorise** simple loops. But floating-point addition is not associative: `(a + b) + c` can differ from `a + (b + c)` in the last bits. Splitting a sum into 8 or 64 partial sums changes the order of additions, so the compiler will not do it unless you allow it with `-ffast-math` or the narrower `-fassociative-math`. Those flags also permit other changes you may not want. Writing the intrinsics yourself makes the reordering explicit and local.
+Compilers can **auto-vectorise** simple loops. But floating-point addition is not associative: `(a + b) + c` can differ from `a + (b + c)` in the last bits. (Chapter 1 showed an example where the order changes the answer from 1 to 0.) Splitting a sum into 8 or 64 partial sums changes the order of additions, so the compiler will not do it unless you allow it. With GCC 13 and no extra flags, a plain sum loop is "vectorised" only in name: it loads 8 floats at a time, then adds them one by one in the original order with scalar `vaddss`. `-ffast-math` allows the reordering but also assumes there are no NaNs or infinities, among other things. The narrower `-fassociative-math` alone is ignored, with the warning "'-fassociative-math' disabled; other options take precedence", unless you also pass `-fno-signed-zeros -fno-trapping-math`; with all three, GCC uses packed `vaddps`. Check the assembly or `-fopt-info-vec` rather than trusting a flag; Clang has its own rules. Writing the intrinsics yourself makes the reordering explicit and local.
 
 This also means your vectorised sum will not match a scalar sum bit for bit. That is expected. Your tests compare against a reference computed in `double` and allow a relative tolerance. For a sum of `n` floats, error can grow with `n`, so pick a tolerance with a reason and write the reason in the test.
 
@@ -361,7 +429,7 @@ let t = x * log2(e);  n = round(t);  f = t - n,  so f is in [-0.5, 0.5]
 exp(x) = 2^n * 2^f
 ```
 
-`2^n` is built directly by putting `n + 127` into the exponent bits of a float (an integer shift). `2^f` on that small interval is well approximated by a short polynomial, evaluated with FMAs. Clamp very negative inputs so that `n` does not underflow the exponent field. Then test it: compare against `std::exp` in double precision across a dense sweep of inputs, and record the maximum relative error. Your softmax tolerance follows from that number.
+`2^n` is built directly from the float layout of Chapter 1: compute the integer `n + 127`, shift it left by 23 bits so it lands in the exponent field (bits 30 to 23), leave the fraction zero, and reinterpret those 32 bits as a float (`_mm256_slli_epi32` then `_mm256_castsi256_ps` in AVX2). `2^f` on that small interval is well approximated by a short polynomial, evaluated with FMAs. Clamp very negative inputs so that `n` does not underflow the exponent field. Then test it: compare against `std::exp` in double precision across a dense sweep of inputs, and record the maximum relative error. Your softmax tolerance follows from that number.
 
 ### Counting passes over memory
 
@@ -403,7 +471,68 @@ float parallel_sum(std::span<const float> x, ThreadPool& pool) {
 }
 ```
 
-The **thread pool** creates its threads once and reuses them. Creating an operating-system thread costs on the order of microseconds, so a kernel that spawns threads on every call will be slow for small inputs. `pool.run` hands the same function to every worker with its index and waits until all are done. Build it with `std::thread` (or `std::jthread`), a `std::mutex`, a `std::condition_variable` and a counter. Write it once, test it under ThreadSanitizer, and reuse it for every kernel.
+The argument to `pool.run` is a lambda (Chapter 1). `[&]` lets it use `x`, `T` and `partial` from the surrounding function by reference, which is safe here because `run` does not return until every thread has finished with them. Each thread calls the lambda with its own index `t`, computes its range `lo` to `hi`, and writes only `partial[t]`.
+
+### Building the thread pool
+
+The **thread pool** creates its threads once and reuses them. Creating an operating-system thread costs on the order of microseconds, so a kernel that spawns threads on every call will be slow for small inputs. `pool.run` hands the same function to every worker with its index and waits until all are done.
+
+The workers spend most of their time asleep, waiting for a job. Two tools make that possible:
+
+- A **mutex** (`std::mutex`, "mutual exclusion") is a lock. Only one thread can hold it at a time; others that try to lock it wait. Every variable the threads share (the job, the counters) is read and written only while holding it.
+- A **condition variable** (`std::condition_variable`) lets a thread sleep until another thread tells it something has changed. `cv.wait(lock, condition)` checks the condition; if it is false, it releases the mutex and sleeps, and when woken it takes the mutex back and checks again. `cv.notify_all()` wakes the sleepers. The condition is checked in a loop because threads can wake up without a notify (a "spurious wake-up"), and because another thread may have changed things first.
+
+Here is a small pool built from those pieces. It compiles as shown (with `<condition_variable>`, `<functional>`, `<mutex>`, `<thread>` and `<vector>`) and runs clean under ThreadSanitizer:
+
+```cpp
+class ThreadPool {
+public:
+    explicit ThreadPool(int n) {
+        for (int t = 0; t < n; ++t)
+            workers_.emplace_back([this, t] { worker_loop(t); });
+    }
+    ~ThreadPool() {
+        { std::lock_guard lock(m_); stop_ = true; }
+        wake_.notify_all();
+        for (auto& w : workers_) w.join();     // wait for each thread to exit
+    }
+    int size() const { return static_cast<int>(workers_.size()); }
+
+    void run(std::function<void(int)> job) {   // call job(t) on every worker
+        std::unique_lock lock(m_);
+        job_ = std::move(job);
+        remaining_ = size();
+        ++generation_;                         // "there is a new job"
+        wake_.notify_all();
+        done_.wait(lock, [this] { return remaining_ == 0; });
+    }
+
+private:
+    void worker_loop(int t) {
+        long seen = 0;
+        for (;;) {
+            std::unique_lock lock(m_);
+            wake_.wait(lock, [&] { return stop_ || generation_ != seen; });
+            if (stop_) return;
+            seen = generation_;
+            auto job = job_;                   // copy while holding the lock
+            lock.unlock();
+            job(t);                            // do the work without the lock
+            lock.lock();
+            if (--remaining_ == 0) done_.notify_one();
+        }
+    }
+    std::vector<std::thread> workers_;
+    std::mutex m_;
+    std::condition_variable wake_, done_;
+    std::function<void(int)> job_;
+    long generation_ = 0;
+    int remaining_ = 0;
+    bool stop_ = false;
+};
+```
+
+Every shared variable is touched only with `m_` held. A worker sleeps until the generation number changes, runs the job without the lock (so workers really run in parallel), then decrements `remaining_`; the last one wakes the caller. `std::function<void(int)>` can hold any callable taking an `int`, including your lambda. The pool is simple rather than fast: wake-ups cost microseconds, one reason small inputs need the threshold below.
 
 ### Amdahl's law
 
@@ -427,7 +556,45 @@ The fixes: accumulate in a local variable and write once at the end (as the code
 
 ### Data races and how to find them
 
-If two threads write the same memory, or one writes while another reads, without synchronisation, the result is a **data race**, which is undefined behaviour in C++. The kernels here avoid races by design: each thread writes only its own output range. Make that a rule and check it with ThreadSanitizer in your test build. You will meet the full story, atomics and memory ordering, again in February's storage engine and June's consensus project.
+If two threads access the same memory, at least one of them writes, and nothing orders the accesses, the result is a **data race**, which is undefined behaviour in C++. The kernels here avoid races by design: each thread writes only its own output range, and the pool's mutex orders everything else. Make that a rule and check it with ThreadSanitizer in your test build.
+
+### Atomics and memory ordering
+
+Sometimes threads share one variable without a mutex: a counter, or a "data is ready" flag. A plain variable cannot do this:
+
+```cpp
+bool ready = false;                 // plain bool, shared by two threads
+void wait_for_data() { while (!ready) {} }   // spin until another thread sets it
+```
+
+Since a plain `bool` cannot change under a thread without a race, the compiler may assume it never changes in the loop. GCC 13 at `-O2` compiles `wait_for_data` to a bare `ret`. ThreadSanitizer would report the race.
+
+The fix is `std::atomic<T>` (from `<atomic>`). An atomic operation is **indivisible**: no thread sees half a write, and two `fetch_add`s never lose an update. Each operation also takes a **memory order**, saying what other memory it makes visible. This matters because the compiler and processor reorder ordinary loads and stores whenever a single thread cannot tell; another thread can. The three orders you need:
+
+- **`memory_order_relaxed`**: atomicity only, no ordering of other memory. Right for counters you only read at the end: `hits.fetch_add(1, std::memory_order_relaxed)`.
+- **release and acquire**, used as a pair to publish data. Everything a thread wrote before a **release** store becomes visible to a thread whose **acquire** load reads that stored value.
+- **`memory_order_seq_cst`**, the default when you write `ready.store(true)` or `counter++`. All seq_cst operations appear in one global order that every thread agrees on. It is the easiest to reason about and can cost more: on x86, GCC compiles a seq_cst store to an `xchg` instruction but a release store to a plain `mov`. When unsure, use the default and measure before weakening it.
+
+Here is release and acquire publishing data from one thread to another:
+
+```cpp
+int payload = 0;                    // ordinary data
+std::atomic<bool> ready{false};
+
+// producer thread
+payload = 42;
+ready.store(true, std::memory_order_release);   // publish
+
+// consumer thread
+while (!ready.load(std::memory_order_acquire)) {}  // wait for the publish
+std::printf("%d\n", payload);                      // guaranteed to print 42
+```
+
+Without release and acquire, the consumer could see `ready == true` and still read the old `payload`, because nothing forbade the two writes from becoming visible in the other order.
+
+x86 keeps most loads and stores in order (only a later load may pass an earlier store), so a missing acquire or release often goes unnoticed there and breaks on Arm, which reorders far more. Trust ThreadSanitizer and the memory model, not "it worked on my laptop". A mutex is built from the same pieces: locking is an acquire and unlocking a release, which is why the pool can hand `partial[t]` back safely.
+
+Two uses this month: a **dynamic schedule**, where threads take the next chunk with `next.fetch_add(chunk)` on a shared `std::atomic<std::size_t>`, and **statistics counters**. Remember false sharing: count locally and add to the atomic once at the end, not on every iteration. Keep to these simple patterns; lock-free data structures are hard to get right and not needed here. *C++ Concurrency in Action* covers the memory model in depth.
 
 ### Pinning and where threads run
 
@@ -439,6 +606,8 @@ By default the operating system may move threads between cores, and on hybrid ch
 2. Your parallel sum over 2 GiB runs 3 times faster on 2 threads than on 1, which is better than linear. What might the single-thread version have been missing?
 3. Explain false sharing to someone who has never heard of cache lines.
 4. Why should a thread pool be created once rather than per call, and how would you choose the single-thread threshold?
+5. Why does `cv.wait` take a condition and check it in a loop, instead of just sleeping until notified?
+6. In the release and acquire example, what could the consumer print if both operations were `memory_order_relaxed`, and why might you not see the bug on x86?
 
 ## Chapter 7. Why is the textbook triple loop for matrix multiplication so slow?
 
@@ -688,6 +857,20 @@ The difference between a tutorial and engineering is not the code. It is the dis
 | Roofline and write-up | 18 | 10, 3, 11 |
 
 Read Chapters 1 to 3 before writing any kernel. Re-read Chapter 10 halfway through GEMM, when you first wonder how much speed is left.
+
+### Fitting the month
+
+January has 31 days, about 4.4 weeks, and the project is 100 hours, so plan on about 23 hours a week. One plan that fits:
+
+| Week | Hours | Work |
+|---|---|---|
+| 1 | 23 | C++ foundations and harness (18 h), then start reductions (5 h) |
+| 2 | 23 | Finish reductions and softmax (13 h), start GEMM (10 h) |
+| 3 | 22 | GEMM: blocking, packing, microkernel, threads |
+| 4 | 23 | Convolution (14 h), start the roofline and write-up (9 h) |
+| last 3 days | 9 | Finish the roofline, perf evidence and report |
+
+If C++ itself takes longer than week 1 allows, take the hours from the convolution's direct kernel, not from correctness tests or measurement.
 
 ## Further reading
 

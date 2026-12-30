@@ -48,7 +48,7 @@ components:
   kind: core
 - id: kv
   name: KV state machine
-  role: Applies committed commands; deduplicates retries; snapshots.
+  role: Applies committed commands; deduplicates retries with per-shard sessions; snapshots.
   tech: Rust
   talksTo:
   - store
@@ -82,7 +82,7 @@ flow:
 - component: raft
   text: The leader appends the command and replicates it; a **majority** acknowledgement commits it.
 - component: store
-  text: Every node has **fsynced** the entry before it acknowledged it.
+  text: Every node has **fsynced** the entry before it sent its acknowledgement.
 - component: kv
   text: Committed commands apply in log order; a repeated sequence number returns the saved reply.
 - component: client

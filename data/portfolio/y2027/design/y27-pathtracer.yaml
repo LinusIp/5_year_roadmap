@@ -102,4 +102,4 @@ decisions:
 - choice: Statistical tests for every sampler
   instead: Testing only whole images
   why: A chi-square and a furnace test locate a bug in one function instead of one image.
-watchOut: Compare linear images with identical cameras and light units, and never reuse random sequences across pixels or frames, or the error will look like bias you cannot explain.
+watchOut: Compare linear images with identical cameras, pixel filters, depth limits, light units and microfacet distribution (Mitsuba defaults to Beckmann), and never reuse random sequences across pixels or frames, or the error will look like bias you cannot explain.

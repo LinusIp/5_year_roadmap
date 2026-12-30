@@ -108,7 +108,7 @@ decisions:
   why: In-place pages make the WAL rule, pageLSNs and ARIES recovery concrete; an LSM backend can follow behind the same trait.
 - choice: Snapshot isolation
   instead: Two-phase locking
-  why: Readers never block writers, it is what June's store needs, and its one anomaly (write skew) is worth learning to test.
+  why: Readers never block writers, it is what June's store needs, and its anomalies (write skew and a read-only anomaly) are worth learning to test.
 - choice: Model-based tests from day one
   instead: Hand-written examples only
   why: A BTreeMap model plus random operations finds the split and recovery bugs that examples miss.
