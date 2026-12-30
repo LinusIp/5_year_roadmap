@@ -1,0 +1,972 @@
+# AI safety and LLM security for 2027 (2026-12-30), added by the library curator. For someone building AI systems:
+# prompt injection and its defences, jailbreaks, red-teaming tools and benchmarks, model supply-chain security,
+# training-data extraction and backdoors, and the foundations of AI safety research. The Library already holds much of
+# the canon (the OWASP Top 10 for LLM Applications, Greshake et al., the dual LLM pattern, CaMeL, the instruction
+# hierarchy, GCG, many-shot jailbreaking, garak, HarmBench, AgentDojo, sleeper agents, Llama Guard, the AI control
+# papers, ARENA, the CAIS textbook and AI Safety Fundamentals), so every candidate was checked by link and title against
+# data/resources/ and data/papers.yaml first; these are the gaps. Every link was opened with curl (GitHub repositories
+# through git ls-remote and a shallow read-only clone) on 2026-12-30 and matched on its title. None is on the plan.
+
+# ---- Prompt injection: attacks and defences (10)
+
+- id: "paper-ignore-previous-prompt"
+  title: "Ignore Previous Prompt: Attack Techniques For Language Models"
+  short: "Ignore Previous Prompt"
+  provider: "arXiv (Perez, Ribeiro)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2211.09527"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "The early study (PromptInject) of goal hijacking and prompt leaking against GPT-3 apps, showing how simple handcrafted inputs override a developer's instructions."
+  quality: 4
+  tags: [security, prompt-injection]
+
+- id: "paper-tensor-trust"
+  title: "Tensor Trust: Interpretable Prompt Injection Attacks from an Online Game"
+  short: "Tensor Trust"
+  provider: "arXiv (Toyer et al., UC Berkeley)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2311.01011"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Over 126,000 human-written prompt injection attacks and 46,000 defences collected from an online game, turned into benchmarks for prompt extraction and hijacking."
+  quality: 4
+  tags: [security, prompt-injection]
+
+- id: "paper-houyi-prompt-injection"
+  title: "Prompt Injection attack against LLM-integrated Applications"
+  short: "HouYi prompt injection"
+  provider: "arXiv (Liu et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2306.05499"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Studies prompt injection against real commercial LLM apps and builds HouYi, a black-box attack modelled on web injection that steals prompts and hijacks apps."
+  quality: 4
+  tags: [security, prompt-injection]
+
+- id: "paper-formalizing-prompt-injection"
+  title: "Formalizing and Benchmarking Prompt Injection Attacks and Defenses"
+  short: "Formalizing prompt injection"
+  provider: "arXiv (Liu, Jia, Geng, Jia, Gong)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2310.12815"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "A framework that expresses known prompt injection attacks as special cases, a combined attack built from it, and a systematic benchmark of attacks against defences."
+  quality: 4
+  tags: [security, prompt-injection]
+
+- id: "paper-spotlighting-prompt-injection"
+  title: "Defending Against Indirect Prompt Injection Attacks With Spotlighting"
+  short: "Spotlighting"
+  provider: "arXiv (Hines et al., Microsoft)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2403.14720"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Delimiting, datamarking and encoding untrusted input so the model can tell data from instructions, a cheap prompt-level defence with measured attack-rate drops."
+  quality: 4
+  tags: [security, prompt-injection]
+
+- id: "paper-struq"
+  title: "StruQ: Defending Against Prompt Injection with Structured Queries"
+  short: "StruQ"
+  provider: "arXiv (Chen, Piet, Sitawarin, Wagner)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2402.06363"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Separates the prompt and the data into distinct channels with reserved tokens and fine-tunes the model to follow only the prompt channel, like parameterised SQL queries."
+  quality: 4
+  tags: [security, prompt-injection]
+
+- id: "paper-secalign"
+  title: "SecAlign: Defending Against Prompt Injection with Preference Optimization"
+  short: "SecAlign"
+  provider: "arXiv (Chen et al., UC Berkeley and Meta)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2410.05451"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Follows StruQ with preference optimisation on secure versus injected responses, cutting optimisation-based injection success sharply while keeping utility."
+  quality: 4
+  tags: [security, prompt-injection]
+  after: [paper-struq]
+
+- id: "paper-injecagent"
+  title: "InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents"
+  short: "InjecAgent"
+  provider: "arXiv (Zhan et al., UIUC)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2403.02691"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "A benchmark of over a thousand indirect injection cases across user and attacker tools, measuring direct harm and private-data exfiltration by tool-using agents."
+  quality: 4
+  tags: [security, prompt-injection, agents]
+
+- id: "repo-injecagent"
+  title: "InjecAgent (code and data)"
+  provider: "UIUC Kang Lab (GitHub)"
+  type: "repo"
+  url: "https://github.com/uiuc-kang-lab/InjecAgent"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "The test cases and evaluation scripts for InjecAgent, to measure how often your own agent follows instructions planted in tool outputs."
+  quality: 4
+  tags: [security, prompt-injection, agents]
+  after: [paper-injecagent]
+
+- id: "repo-agentdojo"
+  title: "AgentDojo (code)"
+  provider: "ETH Zurich SPY Lab (GitHub)"
+  type: "repo"
+  url: "https://github.com/ethz-spylab/agentdojo"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "The runnable AgentDojo suites (workspace, banking, travel, Slack) with attacks and defences, for testing an agent pipeline against indirect prompt injection."
+  quality: 4
+  tags: [security, prompt-injection, agents]
+
+# ---- Jailbreaks and red teaming (7)
+
+- id: "paper-pair-jailbreak"
+  title: "Jailbreaking Black Box Large Language Models in Twenty Queries"
+  short: "PAIR jailbreaks"
+  provider: "arXiv (Chao et al., Penn)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2310.08419"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "PAIR uses an attacker LLM to iteratively refine semantic jailbreaks against a black-box target, often succeeding within twenty queries."
+  quality: 4
+  tags: [security, jailbreaks]
+
+- id: "paper-jailbreakbench"
+  title: "JailbreakBench: An Open Robustness Benchmark for Jailbreaking Large Language Models"
+  short: "JailbreakBench"
+  provider: "arXiv (Chao et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2404.01318"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "A standard set of 100 misuse behaviours, a jailbreak-artifact repository and a fixed scoring pipeline so jailbreak and defence results can be compared."
+  quality: 4
+  tags: [security, jailbreaks, evals]
+
+- id: "repo-jailbreakbench"
+  title: "JailbreakBench (code)"
+  provider: "JailbreakBench (GitHub)"
+  type: "repo"
+  url: "https://github.com/JailbreakBench/jailbreakbench"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "The Python package behind JailbreakBench: load the behaviours dataset and stored jailbreak prompts, query a model and score it with the shared judge."
+  quality: 4
+  tags: [security, jailbreaks, evals]
+  after: [paper-jailbreakbench]
+
+- id: "paper-red-teaming-lms-with-lms"
+  title: "Red Teaming Language Models with Language Models"
+  short: "Red teaming LMs with LMs"
+  provider: "arXiv (Perez et al., DeepMind)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2202.03286"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Uses one language model to generate test cases that elicit harmful outputs from another, the founding paper of automated red teaming."
+  quality: 4
+  tags: [security, red-teaming]
+
+- id: "paper-red-teaming-reduce-harms"
+  title: "Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned"
+  short: "Anthropic red teaming"
+  provider: "arXiv (Ganguli et al., Anthropic)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2209.07858"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Analyses about 39,000 human red-team attacks across model sizes and safety methods, with the released dataset and practical lessons on running red teams."
+  quality: 4
+  tags: [security, red-teaming]
+
+- id: "paper-baseline-defenses-adversarial-llm"
+  title: "Baseline Defenses for Adversarial Attacks Against Aligned Language Models"
+  short: "Baseline jailbreak defenses"
+  provider: "arXiv (Jain et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2309.00614"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Tests perplexity filtering, paraphrasing and retokenisation against adversarial-suffix attacks, and explains why defences in the text domain behave unlike vision."
+  quality: 4
+  tags: [security, jailbreaks]
+
+- id: "repo-pyrit"
+  title: "PyRIT: Python Risk Identification Tool for generative AI"
+  short: "PyRIT"
+  provider: "Microsoft (GitHub)"
+  type: "tool"
+  url: "https://github.com/microsoft/PyRIT"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Microsoft's open framework for red-teaming generative AI: targets, attack orchestrators, converters and scorers for multi-turn and automated attacks."
+  quality: 4
+  tags: [security, red-teaming]
+
+# ---- Model supply chain (5)
+
+- id: "docs-hf-safetensors"
+  title: "Safetensors"
+  provider: "Hugging Face (docs)"
+  type: "tutorial"
+  url: "https://huggingface.co/docs/safetensors/index"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "The format that stores tensors without executable code, with the reasons it replaces pickle for model weights and how to load and save it."
+  quality: 4
+  tags: [security, supply-chain]
+
+- id: "docs-hf-pickle-scanning"
+  title: "Pickle Scanning"
+  provider: "Hugging Face (Hub docs)"
+  type: "article"
+  url: "https://huggingface.co/docs/hub/security-pickle"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Shows how a pickled model file runs arbitrary code on load, what the Hub's scanner can and cannot catch, and the safer alternatives."
+  quality: 4
+  tags: [security, supply-chain]
+
+- id: "repo-fickling"
+  title: "Fickling"
+  provider: "Trail of Bits (GitHub)"
+  type: "tool"
+  url: "https://github.com/trailofbits/fickling"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "A decompiler, static analyser and bytecode rewriter for pickle files, used to detect, inspect or build malicious PyTorch checkpoints."
+  quality: 4
+  tags: [security, supply-chain]
+
+- id: "repo-modelscan"
+  title: "ModelScan: Protection Against Model Serialization Attacks"
+  short: "ModelScan"
+  provider: "Protect AI (GitHub)"
+  type: "tool"
+  url: "https://github.com/protectai/modelscan"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "A scanner for unsafe code in pickle, H5, SavedModel and other model formats, meant to run in CI before a downloaded model is loaded."
+  quality: 4
+  tags: [security, supply-chain]
+
+- id: "repo-model-transparency"
+  title: "Model Transparency (model signing)"
+  short: "Model signing"
+  provider: "Sigstore / OpenSSF (GitHub)"
+  type: "tool"
+  url: "https://github.com/sigstore/model-transparency"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "The model_signing CLI and library for signing and verifying whole model directories with Sigstore, keys or certificates, with its signature format."
+  quality: 4
+  tags: [security, supply-chain]
+
+# ---- Privacy, extraction, poisoning and backdoors (9)
+
+- id: "paper-extracting-training-data-llms"
+  title: "Extracting Training Data from Large Language Models"
+  short: "Training-data extraction"
+  provider: "arXiv (Carlini et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2012.07805"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Recovers verbatim memorised training sequences, including personal data, from GPT-2 with generation plus membership ranking: the founding LLM privacy attack."
+  quality: 5
+  priority: 1
+  tags: [security, privacy]
+
+- id: "paper-scalable-extraction-production-lms"
+  title: "Scalable Extraction of Training Data from (Production) Language Models"
+  short: "Scalable extraction"
+  provider: "arXiv (Nasr, Carlini et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2311.17035"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Measures extractable memorisation across open models and shows a divergence attack that makes an aligned production chatbot emit training data."
+  quality: 4
+  tags: [security, privacy]
+  after: [paper-extracting-training-data-llms]
+
+- id: "paper-membership-inference-shokri"
+  title: "Membership Inference Attacks against Machine Learning Models"
+  short: "Membership inference"
+  provider: "arXiv (Shokri, Stronati, Song, Shmatikov)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1610.05820"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Introduces shadow-model membership inference, deciding whether a record was in a model's training set from its outputs alone."
+  quality: 5
+  priority: 1
+  tags: [security, privacy]
+
+- id: "paper-badnets"
+  title: "BadNets: Identifying Vulnerabilities in the Machine Learning Model Supply Chain"
+  short: "BadNets"
+  provider: "arXiv (Gu, Dolan-Gavitt, Garg)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1708.06733"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Shows that an outsourced or downloaded network can carry a trigger-activated backdoor that survives fine-tuning while passing normal accuracy checks."
+  quality: 5
+  priority: 1
+  tags: [security, backdoors, supply-chain]
+
+- id: "paper-poisoning-web-scale-datasets"
+  title: "Poisoning Web-Scale Training Datasets is Practical"
+  short: "Web-scale poisoning"
+  provider: "arXiv (Carlini et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2302.10149"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Two cheap attacks, buying expired domains and timing Wikipedia edits, that would have poisoned LAION-400M and similar datasets for about 60 US dollars."
+  quality: 4
+  tags: [security, backdoors]
+
+- id: "paper-universal-jailbreak-backdoors-rlhf"
+  title: "Universal Jailbreak Backdoors from Poisoned Human Feedback"
+  short: "RLHF jailbreak backdoors"
+  provider: "arXiv (Rando, Tramèr)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2311.14455"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Poisons RLHF preference data to plant a trigger word that acts as a universal sudo command for harmful answers, and measures how much poisoning it takes."
+  quality: 4
+  tags: [security, backdoors, jailbreaks]
+
+- id: "anthropic-probes-catch-sleeper-agents"
+  title: "Simple probes can catch sleeper agents"
+  provider: "Anthropic"
+  type: "article"
+  url: "https://www.anthropic.com/research/probes-catch-sleeper-agents"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Linear probes on residual-stream activations detect when backdoored sleeper-agent models are about to defect, an interpretability result aimed at a safety problem."
+  quality: 4
+  tags: [security, backdoors, interpretability]
+
+- id: "paper-stealing-production-lm"
+  title: "Stealing Part of a Production Language Model"
+  short: "Stealing a production LM"
+  provider: "arXiv (Carlini et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2403.06634"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Recovers the embedding projection layer and hidden dimension of black-box production models such as OpenAI's Ada and Babbage through ordinary API access."
+  quality: 4
+  tags: [security, privacy]
+
+- id: "paper-stealing-ml-models-prediction-apis"
+  title: "Stealing Machine Learning Models via Prediction APIs"
+  short: "Model stealing via APIs"
+  provider: "arXiv (Tramèr et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1609.02943"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The founding model-extraction paper: equation-solving and path-finding attacks that clone models served through prediction APIs from their confidence scores."
+  quality: 4
+  tags: [security, privacy]
+
+# ---- Adversarial machine learning foundations (5)
+
+- id: "paper-intriguing-properties-nn"
+  title: "Intriguing properties of neural networks"
+  provider: "arXiv (Szegedy et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1312.6199"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The paper that discovered adversarial examples: imperceptible input perturbations that flip a network's prediction and transfer between models."
+  quality: 5
+  priority: 1
+  tags: [security, adversarial-ml]
+
+- id: "paper-explaining-harnessing-adversarial-examples"
+  title: "Explaining and Harnessing Adversarial Examples"
+  short: "FGSM"
+  provider: "arXiv (Goodfellow, Shlens, Szegedy)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1412.6572"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Argues adversarial examples come from local linearity, introduces the fast gradient sign method and the first adversarial training."
+  quality: 5
+  priority: 1
+  tags: [security, adversarial-ml]
+  after: [paper-intriguing-properties-nn]
+
+- id: "paper-madry-pgd-adversarial-robustness"
+  title: "Towards Deep Learning Models Resistant to Adversarial Attacks"
+  short: "Madry PGD training"
+  provider: "arXiv (Madry et al., MIT)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1706.06083"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Frames robustness as a min-max problem and trains against projected gradient descent attacks, still the reference recipe for adversarial training."
+  quality: 5
+  priority: 1
+  tags: [security, adversarial-ml]
+  after: [paper-explaining-harnessing-adversarial-examples]
+
+- id: "paper-on-evaluating-adversarial-robustness"
+  title: "On Evaluating Adversarial Robustness"
+  provider: "arXiv (Carlini et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1902.06705"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "A checklist and guide to threat models, adaptive attacks and common pitfalls for anyone claiming a defence works, by the people who broke most of them."
+  quality: 4
+  tags: [security, adversarial-ml]
+
+- id: "paper-aligned-nn-adversarially-aligned"
+  title: "Are aligned neural networks adversarially aligned?"
+  provider: "arXiv (Carlini et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2306.15447"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Shows that existing text attacks underestimate the problem and that multimodal aligned models are easily pushed to harmful output via adversarial images."
+  quality: 4
+  tags: [security, adversarial-ml, jailbreaks]
+
+# ---- Agent security: privilege control, information flow, sandboxing and benchmarks (7)
+
+- id: "paper-progent"
+  title: "Progent: Securing AI Agents with Privilege Control"
+  short: "Progent"
+  provider: "arXiv (Shi et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2504.11703"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Least privilege for tool-using agents: symbolic policies over tool names and arguments, enforced deterministically at each call and updatable as the task changes."
+  quality: 4
+  tags: [security, agents, sandboxing]
+
+- id: "paper-fides-information-flow-agents"
+  title: "Securing AI Agents with Information-Flow Control"
+  short: "FIDES agent IFC"
+  provider: "arXiv (Costa et al., Microsoft)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2505.23643"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "A formal model of agent planners and the FIDES planner, which tracks confidentiality and integrity labels on data to enforce information-flow policies."
+  quality: 4
+  tags: [security, agents, prompt-injection]
+
+- id: "paper-f-secure-llm-system"
+  title: "System-Level Defense against Indirect Prompt Injection Attacks: An Information Flow Control Perspective"
+  short: "f-secure LLM system"
+  provider: "arXiv (Wu, Cecchetti, Xiao)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2409.19091"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Splits planning from execution and uses information-flow control so untrusted data can never influence which actions an LLM system plans."
+  quality: 4
+  tags: [security, agents, prompt-injection]
+
+- id: "paper-wasp-web-agent-security"
+  title: "WASP: Benchmarking Web Agent Security Against Prompt Injection Attacks"
+  short: "WASP"
+  provider: "arXiv (Evtimov et al., Meta)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2504.18575"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "An end-to-end benchmark of realistic prompt injections against autonomous web agents, measuring both partial hijacks and completed attacker goals."
+  quality: 4
+  tags: [security, agents, prompt-injection]
+
+- id: "paper-agent-security-bench"
+  title: "Agent Security Bench (ASB): Formalizing and Benchmarking Attacks and Defenses in LLM-based Agents"
+  short: "Agent Security Bench"
+  provider: "arXiv (Zhang et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2410.02644"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Benchmarks prompt injection, memory poisoning and backdoor attacks and their defences across ten agent scenarios such as e-commerce and finance."
+  quality: 4
+  tags: [security, agents]
+
+- id: "paper-agentharm"
+  title: "AgentHarm: A Benchmark for Measuring Harmfulness of LLM Agents"
+  short: "AgentHarm"
+  provider: "arXiv (Andriushchenko, Souly et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2410.09024"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "110 explicitly malicious multi-step agent tasks across 11 harm categories, testing whether jailbroken agents still complete harmful tool-using tasks."
+  quality: 4
+  tags: [security, agents, evals]
+
+- id: "repo-nsjail"
+  title: "NsJail"
+  provider: "Google (GitHub)"
+  type: "tool"
+  url: "https://github.com/google/nsjail"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [systems, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "A Linux process jail built on namespaces, cgroups, resource limits and seccomp-bpf policies, a practical base for running model-generated code in isolation."
+  quality: 4
+  tags: [security, sandboxing]
+
+# ---- Red-teaming practice, tools and judges (5)
+
+- id: "paper-lessons-red-teaming-100-genai"
+  title: "Lessons From Red Teaming 100 Generative AI Products"
+  short: "Red teaming 100 products"
+  provider: "arXiv (Bullwinkel et al., Microsoft)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2501.07238"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Microsoft's AI red team threat-model ontology and eight lessons, such as that real attacks rarely need gradients and that red teaming is not benchmarking."
+  quality: 4
+  tags: [security, red-teaming]
+
+- id: "paper-strongreject"
+  title: "A StrongREJECT for Empty Jailbreaks"
+  short: "StrongREJECT"
+  provider: "arXiv (Souly et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2402.10260"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Shows that many jailbreak papers overstate success because their judges reward empty answers, and offers a forbidden-prompt set and judge that score usefulness."
+  quality: 4
+  tags: [security, jailbreaks, evals]
+
+- id: "repo-llm-attacks-gcg"
+  title: "LLM Attacks (GCG code)"
+  provider: "Zou, Wang, Kolter, Fredrikson (GitHub)"
+  type: "repo"
+  url: "https://github.com/llm-attacks/llm-attacks"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "The official code for universal adversarial suffixes (GCG), with demo notebooks to reproduce the attack on open chat models."
+  quality: 4
+  tags: [security, jailbreaks]
+
+- id: "repo-promptfoo"
+  title: "Promptfoo: LLM evals & red teaming"
+  short: "Promptfoo"
+  provider: "Promptfoo (GitHub)"
+  type: "tool"
+  url: "https://github.com/promptfoo/promptfoo"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "An open CLI for testing prompts, agents and RAG apps that generates red-team attacks such as injections and jailbreaks and runs them in CI."
+  quality: 4
+  tags: [security, red-teaming, evals]
+
+- id: "repo-nemo-guardrails"
+  title: "NVIDIA NeMo Guardrails Library"
+  short: "NeMo Guardrails"
+  provider: "NVIDIA (GitHub)"
+  type: "tool"
+  url: "https://github.com/NVIDIA/NeMo-Guardrails"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "An open library for programmable input, output and tool-use rails around LLM and agent apps, combining local rules with model-backed jailbreak and injection checks."
+  quality: 4
+  tags: [security, guardrails]
+
+# ---- AI safety foundations: alignment, oversight, evals and frameworks (9)
+
+- id: "paper-ai-alignment-comprehensive-survey"
+  title: "AI Alignment: A Comprehensive Survey"
+  short: "AI alignment survey"
+  provider: "arXiv (Ji et al., Peking University)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2310.19852"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "A long map of alignment research organised by the RICE objectives and by forward alignment (training) and backward alignment (assurance and governance)."
+  quality: 4
+  tags: [alignment]
+  reference: true
+
+- id: "paper-international-ai-safety-report-2025"
+  title: "International AI Safety Report"
+  provider: "arXiv (Bengio et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2501.17805"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "The evidence synthesis on general-purpose AI capabilities, risks and mitigations written by 100 experts under a mandate from the Bletchley summit nations."
+  quality: 4
+  tags: [alignment, policy]
+  reference: true
+
+- id: "paper-goal-misgeneralization"
+  title: "Goal Misgeneralization: Why Correct Specifications Aren't Enough For Correct Goals"
+  short: "Goal misgeneralization"
+  provider: "arXiv (Shah et al., DeepMind)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2210.01790"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Defines goal misgeneralisation, where a model competently pursues the wrong goal despite a correct specification, with concrete examples from deep learning."
+  quality: 4
+  tags: [alignment]
+
+- id: "paper-measuring-progress-scalable-oversight"
+  title: "Measuring Progress on Scalable Oversight for Large Language Models"
+  short: "Measuring scalable oversight"
+  provider: "arXiv (Bowman et al., Anthropic)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2211.03540"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The sandwiching experimental design for studying scalable oversight today, with a first result that model-assisted humans beat both model and human alone."
+  quality: 4
+  tags: [alignment, scalable-oversight]
+
+- id: "paper-debate-helps-supervise-unreliable-experts"
+  title: "Debate Helps Supervise Unreliable Experts"
+  short: "Debate helps supervision"
+  provider: "arXiv (Michael et al., NYU)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2311.08702"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Human experiments showing that debate between two experts helps a non-expert judge find the truth more reliably than a single consultant does."
+  quality: 4
+  tags: [alignment, scalable-oversight]
+
+- id: "paper-toward-transparent-ai-survey"
+  title: "Toward Transparent AI: A Survey on Interpreting the Inner Structures of Deep Neural Networks"
+  short: "Toward Transparent AI"
+  provider: "arXiv (Räuker, Ho, Casper, Hadfield-Menell)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2207.13243"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "A survey of inner interpretability methods (weights, neurons, subnetworks, representations) written with safety uses and open problems in mind."
+  quality: 4
+  tags: [interpretability, alignment]
+
+- id: "paper-metr-autonomous-replication-adaptation"
+  title: "Evaluating Language-Model Agents on Realistic Autonomous Tasks"
+  short: "METR ARA evaluation"
+  provider: "arXiv (Kinniment et al., METR)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2312.11671"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Defines autonomous replication and adaptation as a dangerous capability and tests language-model agents on tasks towards it, a template for capability evals."
+  quality: 4
+  tags: [evals, dangerous-capabilities]
+
+- id: "paper-sabotage-evaluations"
+  title: "Sabotage Evaluations for Frontier Models"
+  short: "Sabotage evaluations"
+  provider: "arXiv (Benton et al., Anthropic)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2410.21514"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Threat models and evaluations for whether a model could covertly sabotage its own evaluation, monitoring or deployment decisions under given mitigations."
+  quality: 4
+  tags: [evals, dangerous-capabilities]
+
+- id: "anthropic-responsible-scaling-policy"
+  title: "Anthropic's Responsible Scaling Policy"
+  short: "Anthropic RSP"
+  provider: "Anthropic"
+  type: "article"
+  url: "https://www.anthropic.com/responsible-scaling-policy"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "The policy that ties capability thresholds to AI Safety Level safeguards, with every version and redline from 1.0 onward and the published risk reports."
+  quality: 5
+  priority: 1
+  tags: [policy, dangerous-capabilities]
+  reference: true
+
+# ---- Courses and lectures (2)
+
+- id: "stanford-cs120-intro-ai-safety"
+  title: "Stanford CS120: Introduction to AI Safety"
+  short: "Stanford CS120"
+  provider: "Stanford University"
+  type: "course"
+  url: "https://web.stanford.edu/class/cs120/"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "A Stanford AI safety course on robustness, interpretability, evaluations and alignment, with a reading list and slides and recordings from past runs."
+  quality: 4
+  tags: [alignment]
+
+- id: "youtube-robert-miles-ai-safety"
+  title: "Robert Miles AI Safety"
+  provider: "Robert Miles (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/@RobertMilesAI"
+  urlVerified: true
+  lastVerified: 2026-12-30
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 10
+  summary: "Clear short videos on core alignment problems such as specification gaming, mesa-optimisation, orthogonality and instrumental convergence, made for a general audience."
+  quality: 4
+  tags: [alignment]

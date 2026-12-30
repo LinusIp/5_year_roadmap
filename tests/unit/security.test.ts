@@ -54,7 +54,9 @@ describe('Security & defence', () => {
     // the quality pass (ATLAS-QUALITY-AUDIT, 16,448 rows) dropped 74 more it graded 1 or 2, and the "four stars and up"
     // pass (7,640 rows) 390 more whose topic a stronger row covers. The STEM-wide curators added 10 (MIT 6.857 and 6.858,
     // CS50 Cybersecurity, Docker and Kubernetes security, the AWS security pillar and IAM guide, MDN CORS).
-    expect(tagged.length).toBe(102);
+    // The 2027 AI-security curator added 50 (prompt injection, jailbreaks, supply chain, privacy and backdoors,
+    // adversarial ML, agent security, red-teaming tools, safety foundations).
+    expect(tagged.length).toBe(152);
     expect(hits.length).toBeGreaterThan(150);
     const tracks = new Set<string>(hits.map((r) => r.tracks[0]!));
     for (const t of ['systems', 'devops', 'architecture', 'ai']) expect(tracks.has(t)).toBe(true);

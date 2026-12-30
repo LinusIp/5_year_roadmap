@@ -1487,3 +1487,13 @@ Registered in `PORTFOLIO_SETS` as `llm` (#/portfolio/llm); tests in `tests/unit/
 scratchapixel.com's homepage carried a hidden link to a dark-web market (2026-12-14), so its two Library rows
 (`scratchapixel`, `tutorial-scratchapixel-rasterization`) are gone. The 14 project designs and 3 tech docs that cited
 it now point to tinyrenderer, the PBR book or CMU 15-462 for the same topic. No other dark-web links are in `data/`.
+
+## The 2027 AI batch: 424 curated rows
+
+Eight library curators, for the user's 2027 plan (AI, inference, graphics, kernels, research and low-level systems),
+every link opened and matched on 2026-12-29 or 2026-12-30, duplicates checked across all files and the reading queue:
+`library-curated-2027-kernels.yaml` (53), `-inference.yaml` (59), `-ai-research.yaml` (42), `-ai-engineering.yaml`
+(67, with 2025–26 model reports), `-agents-data-models.yaml` (42), `-graphics.yaml` (47, with GPU optimisation and C++
+UI libraries; BamboUI is the one three-star row, new and unproven, added because the user asked for it),
+`-cs-core.yaml` (55) and `-ai-security.yaml` (59). Resources: 8,425 to 8,849. Many publisher, blog and course hosts
+were blocked by this environment's network, so books and written guides on them are missing.
