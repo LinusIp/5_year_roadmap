@@ -47,7 +47,7 @@ test('skips a block and moves another to tomorrow, for this day only', async ({ 
   await sheet.getByRole('button', { name: 'Skip today' }).click();
   await expect(sheet.getByText('Skipped today')).toBeVisible();
 
-  await sheet.getByRole('button', { name: /^ML Zoomcamp Block C/ }).click();
+  await sheet.getByRole('button', { name: /^LLMs from scratch Block C/ }).click();
   await sheet.getByRole('button', { name: 'Move to Tuesday' }).click();
   await expect(sheet.getByText('Moved to Tuesday')).toBeVisible();
   await page.screenshot({ path: 'test-results/flex-change-today-sheet.png' });
@@ -55,9 +55,9 @@ test('skips a block and moves another to tomorrow, for this day only', async ({ 
 
   await expect(page.getByText('0 m of 6 h today · no streak yet')).toBeVisible();
   await expect(laterRow(page, /^Math and physics/)).toHaveCount(0);
-  await expect(laterRow(page, /^ML Zoomcamp/)).toHaveCount(0);
+  await expect(laterRow(page, /^LLMs from scratch/)).toHaveCount(0);
 
-  // Tomorrow carries ML Zoomcamp twice over.
+  // Tomorrow carries LLMs from scratch twice over.
   await writesSettled(page);
   await page.goto('./#/?date=2026-09-22');
   await expect(page.getByText(/of 12 h today/)).toBeVisible();
@@ -219,11 +219,11 @@ test('pauses a lane, giving its time to another, and resumes it', async ({ page 
   await pace.getByRole('button', { name: /^Its time goes to/ }).click();
   await page.getByRole('dialog', { name: 'Its time goes to' }).getByRole('button', { name: /^Block C/ }).click();
   await pace.getByRole('button', { name: 'Pause GameDevHQ' }).click();
-  await expect(pace.getByText(/^Paused since .* until you resume it\. Its time goes to ML Zoomcamp\./)).toBeVisible();
+  await expect(pace.getByText(/^Paused since .* until you resume it\. Its time goes to LLMs from scratch\./)).toBeVisible();
 
   await open(page, './');
-  // ML Zoomcamp takes GameDevHQ's two hours and its window, so at 09:00 it is Now, 06:00 to 10:00.
-  await expect(page.locator('#now-title')).toHaveText('ML Zoomcamp');
+  // LLMs from scratch takes GameDevHQ's two hours and its window, so at 09:00 it is Now, 06:00 to 10:00.
+  await expect(page.locator('#now-title')).toHaveText('LLMs from scratch');
   await expect(nowCard(page).getByText('Now · 06:00–10:00')).toBeVisible();
   await expect(nowCard(page).getByText(/^0 m of 4 h · /)).toBeVisible();
   await expect(page.getByText('0 of 4 done')).toBeVisible();
@@ -234,7 +234,7 @@ test('pauses a lane, giving its time to another, and resumes it', async ({ page 
   await page.getByRole('dialog', { name: 'Pace · GameDevHQ' }).getByRole('button', { name: 'Resume' }).click();
   await open(page, './');
   await expect(page.locator('#now-title')).toHaveText('GameDevHQ');
-  await expect(laterRow(page, /^ML Zoomcamp .* 06:00–08:00$/)).toBeVisible();
+  await expect(laterRow(page, /^LLMs from scratch .* 06:00–08:00$/)).toBeVisible();
 });
 
 test('compact Today, other tabs, and a reset to the default layout', async ({ page }) => {

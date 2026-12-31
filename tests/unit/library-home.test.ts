@@ -17,7 +17,7 @@ describe('the paths', () => {
     expect(paths.map((p) => p.id).slice(0, 5)).toEqual(['ai', 'inference', 'languages', 'graphics', 'simulation']);
     expect(paths.every((p) => p.steps.every((s) => s.kind === 'resource'))).toBe(true);
     const ai = paths.find((p) => p.id === 'ai')!;
-    expect(ai.steps[0]!.refId).toBe('ml-zoomcamp');
+    expect(ai.steps[0]!.refId).toBe('karpathy-zero-to-hero');
     // An item planned twice (LearnOpenGL over two phases) is one step.
     const graphics = paths.find((p) => p.id === 'graphics')!;
     expect(graphics.steps.filter((s) => s.refId === 'learnopengl')).toHaveLength(1);
@@ -25,11 +25,11 @@ describe('the paths', () => {
   });
 
   it('leave dropped items out, and count done ones', () => {
-    const paths = buildPaths(seed, new Map([state('ml-zoomcamp', 'done'), state('hf-llm-course', 'dropped')]));
+    const paths = buildPaths(seed, new Map([state('karpathy-zero-to-hero', 'done'), state('hf-llm-course', 'dropped')]));
     const ai = paths.find((p) => p.id === 'ai')!;
     expect(ai.done).toBe(1);
     expect(ai.steps.some((s) => s.refId === 'hf-llm-course')).toBe(false);
-    expect(ai.steps[ai.current]!.refId).not.toBe('ml-zoomcamp');
+    expect(ai.steps[ai.current]!.refId).not.toBe('karpathy-zero-to-hero');
   });
 
   it('fold the ones that start more than a year away', () => {

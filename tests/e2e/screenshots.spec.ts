@@ -143,16 +143,18 @@ for (const theme of ['light', 'dark'] as const) {
 }
 
 for (const theme of ['light', 'dark'] as const) {
-  test('the ML Zoomcamp lesson checklist on Today and the full list match the committed screenshots, ' + theme + ' theme', async ({ page }) => {
+  test('the lesson checklist on Today and a full list by module match the committed screenshots, ' + theme + ' theme', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await importDemo(page, theme);
     await page.clock.setFixedTime(new Date(DEMO_TIME.slice(0, 11) + '06:10:00+05:00'));
     await open(page, './');
+    // Block C is "LLMs from scratch" since ML Zoomcamp was dropped: Today's checklist is on Zero to Hero.
     const card = page.locator('section[aria-labelledby="now-title"]');
-    await expect(card).toContainText('Module 1 · 6 of 97 videos done');
+    await expect(card).toContainText('Zero to Hero');
     await expect(page).toHaveScreenshot('today-checklist-' + theme + '.png', { animations: 'disabled', maxDiffPixelRatio: 0.002 });
-    await card.getByRole('button', { name: 'Show all modules' }).click();
-    await expect(page.getByRole('dialog', { name: 'ML Zoomcamp' })).toContainText('6 of 97 videos');
+    // ML Zoomcamp keeps its lessons and the 6 already done, grouped by module, from the Library.
+    await open(page, './#/library/ml-zoomcamp');
+    await expect(page.getByRole('dialog', { name: /Machine Learning Zoomcamp/ })).toContainText('6 of 97 videos');
     await expect(page).toHaveScreenshot('checklist-all-' + theme + '.png', { animations: 'disabled', maxDiffPixelRatio: 0.002 });
   });
 }

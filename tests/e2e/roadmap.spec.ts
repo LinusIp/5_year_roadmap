@@ -20,7 +20,7 @@ test('the current phase shows its five lanes, and the other phases open in place
   await expect(page.getByText(/^Ends 31 Jan · \d+ days left$/)).toBeVisible();
   // The fixed day: five 2-hour blocks at their times. Projects is not one of them.
   const day = [
-    ['ML Zoomcamp', '06:00–08:00'],
+    ['LLMs from scratch', '06:00–08:00'],
     ['GameDevHQ', '08:00–10:00'],
     ['Hugging Face', '10:00–12:00'],
     ['Coding lessons', '18:00–20:00'],
@@ -117,7 +117,7 @@ test('reorders a lane with the arrows and keeps the order', async ({ page }) => 
 
 test('an item of your own added to a lane reaches Today', async ({ page }) => {
   await open(page, './#/plan?lane=y1-p0.C');
-  const laneSheet = page.getByRole('dialog', { name: /^Block C · ML Zoomcamp/ });
+  const laneSheet = page.getByRole('dialog', { name: /^Block C · LLMs from scratch/ });
   await laneSheet.getByRole('button', { name: 'Add to this lane' }).click();
 
   const add = page.getByRole('dialog', { name: /^Add to Block C/ });
@@ -128,10 +128,11 @@ test('an item of your own added to a lane reaches Today', async ({ page }) => {
   await expect(add).toBeHidden();
   await expect(laneSheet.getByRole('button', { name: /^Distributed systems reading group/ })).toBeVisible();
 
-  // Finish what is ahead of it in lane C (ML Zoomcamp alone, now that Hugging Face has lane H), and Today's block C is on the new item.
-  await pickStatus(page, laneSheet.getByRole('button', { name: /^Status of .*Machine Learning Zoomcamp/ }), 'Done');
+  // Finish what is ahead of it in lane C (Zero to Hero and Stanford CS336), and Today's block C is on the new item.
+  await pickStatus(page, laneSheet.getByRole('button', { name: /^Status of .*Zero to Hero/ }), 'Done');
+  await pickStatus(page, laneSheet.getByRole('button', { name: /^Status of .*CS336/ }), 'Done');
   await open(page, './');
-  await expect(laterRow(page, /^ML Zoomcamp .*Distributed systems reading group/)).toBeVisible();
+  await expect(laterRow(page, /^LLMs from scratch .*Distributed systems reading group/)).toBeVisible();
 });
 
 test('taking an item off the plan keeps it in the library', async ({ page }) => {

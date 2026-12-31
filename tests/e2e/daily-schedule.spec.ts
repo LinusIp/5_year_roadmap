@@ -7,7 +7,7 @@ import { serveGithub } from './github-route.ts';
 import { nowCard, open, pickStatus, reload, writesSettled } from './helpers.ts';
 
 /**
- * The fixed daily schedule (DAILY-SCHEDULE): 06–08 ML Zoomcamp, 08–10 GameDevHQ, 10–12 Hugging Face, a break,
+ * The fixed daily schedule (DAILY-SCHEDULE): 06–08 LLMs from scratch, 08–10 GameDevHQ, 10–12 Hugging Face, a break,
  * 18–20 Coding lessons, 20–22 Math and physics. Now follows the clock; the break and the end of the day have cards
  * of their own; a running block whose time is up offers to move on. Settings from the build before it switch once,
  * keep their own day changes, and the template travels with Sync.
@@ -19,12 +19,12 @@ const at = (time: string, date = '2026-09-21'): Date => new Date(date + 'T' + ti
 const nowLabel = (page: Page): Locator => nowCard(page).getByText(/^Now · /);
 const event = (page: Page, name: string): Locator => page.getByRole('button', { name: new RegExp('^' + name + ' ?, \\d') });
 
-test('at 06:10 ML Zoomcamp is Now, and the day is 10 hours', async ({ page }) => {
+test('at 06:10 LLMs from scratch is Now, and the day is 10 hours', async ({ page }) => {
   await page.clock.install({ time: at('06:10') });
   await open(page, './');
   await expect(nowLabel(page)).toHaveText('Now · 06:00–08:00');
-  await expect(page.locator('#now-title')).toHaveText('ML Zoomcamp');
-  await expect(nowCard(page)).toContainText('0 m of 2 h · Module 1 · 6 of 97 videos done');
+  await expect(page.locator('#now-title')).toHaveText('LLMs from scratch');
+  await expect(nowCard(page)).toContainText('0 m of 2 h · Zero to Hero · video 1');
   await expect(page.getByText('0 m of 10 h today · no streak yet')).toBeVisible();
   // Later today in the order of the day, with the break between the sessions.
   const later = page.locator('section:has(h2:text-is("Later today")) li');
@@ -57,7 +57,7 @@ test('at 08:40 GameDevHQ is Now with its course; at 13:00 it is the break, with 
 test('a running block whose time is up offers to move on: Switch starts the next, Keep going stays quiet', async ({ page }) => {
   await page.clock.install({ time: at('07:50') });
   await open(page, './');
-  await expect(page.locator('#now-title')).toHaveText('ML Zoomcamp');
+  await expect(page.locator('#now-title')).toHaveText('LLMs from scratch');
   await nowCard(page).getByRole('button', { name: 'Start', exact: true }).click();
   await writesSettled(page);
   const prompt = page.getByRole('region', { name: 'Move on' });
@@ -80,16 +80,16 @@ test('a running block whose time is up offers to move on: Switch starts the next
   await writesSettled(page);
   await expect(page.locator('#now-title')).toHaveText('GameDevHQ');
   await expect(nowCard(page).getByRole('button', { name: /^Stop/ })).toBeVisible();
-  // ML Zoomcamp kept its 12 minutes; its window is over, so it waits under Earlier · not finished.
-  await expect(page.locator('section:has(h2:text-is("Earlier · not finished"))').getByRole('button', { name: /^ML Zoomcamp/ })).toContainText('12 m of 2 h');
+  // LLMs from scratch kept its 12 minutes; its window is over, so it waits under Earlier · not finished.
+  await expect(page.locator('section:has(h2:text-is("Earlier · not finished"))').getByRole('button', { name: /^LLMs from scratch/ })).toContainText('12 m of 2 h');
 });
 
-test('finishing ML Zoomcamp moves lane C on to its next course', async ({ page }) => {
+test('finishing LLMs from scratch moves lane C on to its next course', async ({ page }) => {
   await page.clock.install({ time: at('06:10') });
   await open(page, './#/library/ml-zoomcamp');
   await pickStatus(page, page.getByRole('button', { name: /^Status of / }).first(), 'Done');
   await open(page, './');
-  await expect(page.locator('#now-title')).toHaveText('ML Zoomcamp');
+  await expect(page.locator('#now-title')).toHaveText('LLMs from scratch');
   await expect(nowCard(page)).not.toContainText('module 1');
   await expect(nowCard(page).getByText(/^0 m of 2 h · /)).toBeVisible();
 });

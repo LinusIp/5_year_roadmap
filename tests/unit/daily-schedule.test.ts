@@ -45,7 +45,7 @@ describe('settings from the build live before it', () => {
   it('switch to it once: H joins, the old names and minutes give way, Projects leaves the day', () => {
     const settings = currentSettings(liveSettings(), defaults, TODAY);
     const names = Object.fromEntries(settings.core.blocks.map((b) => [b.id, b.name]));
-    expect(names).toMatchObject({ C: 'ML Zoomcamp', A: 'GameDevHQ', H: 'Hugging Face', B: 'Coding lessons', E: 'Math and physics' });
+    expect(names).toMatchObject({ C: 'LLMs from scratch', A: 'GameDevHQ', H: 'Hugging Face', B: 'Coding lessons', E: 'Math and physics' });
     expect(settings.core.blocks.filter((b) => b.id !== 'D').every((b) => b.minutes === 120)).toBe(true);
     expect(dailyTargetMinutes(settings, TODAY)).toBe(600);
     expect(dayLayout(TODAY, settings).map((b) => b.id)).toEqual(['C', 'A', 'H', 'B', 'E']);
@@ -86,19 +86,21 @@ describe('the pinned courses and their lanes', () => {
   const ctx = (done: string[] = []) => ({ seed: app, states: new Map(done.map((refId) => [refId, { refId, status: 'done' as const, unitsDone: [] }])), units: split.units });
   const titleIn = (block: string, done: string[] = []) => planForDay({ date: '2026-10-19', settings, ctx: ctx(done) }).blocks.find((b) => b.id === block)!.item!.title;
 
-  it('start each block on its course: GameDevHQ, ML Zoomcamp, the Hugging Face LLM course', () => {
+  it('start each block on its course: GameDevHQ, Zero to Hero, the Hugging Face LLM course', () => {
     expect(titleIn('A')).toMatch(/GameDevHQ/);
-    expect(titleIn('C')).toMatch(/Machine Learning Zoomcamp/);
+    // ML Zoomcamp was dropped on 2026-12-31: block C is "LLMs from scratch" and starts on Karpathy's Zero to Hero.
+    expect(titleIn('C')).toMatch(/Zero to Hero/);
     expect(titleIn('H')).toMatch(/Hugging Face LLM Course/);
   });
 
   it('move a lane on to its next item once its course is done', () => {
     expect(titleIn('A', ['gamedevhq'])).toMatch(/One finished small game/);
     expect(titleIn('H', ['hf-llm-course'])).toMatch(/Agents/i);
-    // ML Zoomcamp is the only item of this phase's lane C: the lane reaches into the next phase.
-    const next = planForDay({ date: '2026-10-19', settings, ctx: ctx(['ml-zoomcamp']) }).blocks.find((b) => b.id === 'C')!;
+    expect(titleIn('C', ['karpathy-zero-to-hero'])).toMatch(/CS336/);
+    // With Zero to Hero and CS336 done, this phase's lane C is used up: it reaches into the next phase.
+    const next = planForDay({ date: '2026-10-19', settings, ctx: ctx(['karpathy-zero-to-hero', 'stanford-cs336']) }).blocks.find((b) => b.id === 'C')!;
     expect(next.kind).toBe('item');
-    expect(next.item!.title).not.toMatch(/Machine Learning Zoomcamp/);
+    expect(next.item!.title).toMatch(/Deep Learning Systems/);
     expect(next.item!.note).toMatch(/Pulled forward/);
   });
 });

@@ -38,11 +38,11 @@ test('a path opens grouped by phase, and its step opens the resource', async ({ 
   await page.getByRole('button', { name: /^AI engineering/ }).click();
   await expect(page).toHaveURL(/path=ai/);
   await expect(page.getByRole('heading', { level: 1, name: 'AI engineering' })).toBeVisible();
-  const step = page.getByRole('button', { name: /^ML Zoomcamp/ });
+  const step = page.getByRole('button', { name: /^Zero to Hero/ });
   await expect(step).toContainText('now');
   await expect(page.getByRole('button', { name: /^Optional for this path/ })).toHaveAttribute('aria-expanded', 'false');
   await step.click();
-  await expect(page.getByRole('dialog', { name: /Machine Learning Zoomcamp|ML Zoomcamp/ })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: /Zero to Hero/ })).toBeVisible();
   await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click();
   await page.getByRole('link', { name: 'Back to the Library' }).click();
   await expect(page.getByRole('heading', { name: 'Your paths' })).toBeVisible();
@@ -112,10 +112,10 @@ test('marking done in the Library survives a reload and reaches a second device'
   };
 
   const a = await device(browser);
-  await start(a, 'ml-zoomcamp');
+  await start(a, 'karpathy-zero-to-hero');
   await open(a, './#/library');
-  await a.getByRole('button', { name: 'More for ML Zoomcamp' }).click();
-  await a.getByRole('dialog', { name: 'ML Zoomcamp' }).getByRole('button', { name: 'Mark done' }).click();
+  await a.getByRole('button', { name: 'More for Zero to Hero' }).click();
+  await a.getByRole('dialog', { name: 'Zero to Hero' }).getByRole('button', { name: 'Mark done' }).click();
   await reload(a);
   await expect(a.getByRole('button', { name: /^AI engineering/ })).toContainText('1 done');
   await syncNow(a);
@@ -123,5 +123,5 @@ test('marking done in the Library survives a reload and reaches a second device'
   const b = await device(browser);
   await open(b, './#/library?path=ai');
   await expect(b.getByText(/ · 1 done$/)).toBeVisible();
-  await expect(b.getByRole('button', { name: /^ML Zoomcamp/ })).toContainText('Done');
+  await expect(b.getByRole('button', { name: /^Zero to Hero/ })).toContainText('Done');
 });

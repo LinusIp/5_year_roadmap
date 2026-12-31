@@ -32,9 +32,9 @@ test('the block of the hour is Now, and the other four wait in Later today by th
   await expect(laterRow(page, /^Math and physics 18\.06 Linear Algebra · lecture 1, the geometry of linear equations 20:00–22:00$/)).toBeVisible();
   await expect(rows).toHaveText([/^Hugging Face/, 'Break · 12:00–18:00', 'Session 2 · 18:00–22:00', /^Coding lessons/, /^Math and physics/]);
   await expect(page.getByText('0 of 5 done')).toBeAttached();
-  // ML Zoomcamp's window, 06:00–08:00, is over: it waits under Earlier · not finished, with the time it got.
+  // LLMs from scratch's window, 06:00–08:00, is over: it waits under Earlier · not finished, with the time it got.
   const earlier = page.locator('section:has(h2:text-is("Earlier · not finished"))');
-  await expect(earlier.getByRole('button', { name: /^ML Zoomcamp 0 m of 2 h · ML Zoomcamp · Module 1 · 6 of 97 06:00–08:00$/ })).toBeVisible();
+  await expect(earlier.getByRole('button', { name: /^LLMs from scratch 0 m of 2 h · Zero to Hero · video 1, the spelled-out intro to neural networks and backpropagation: building micrograd 06:00–08:00$/ })).toBeVisible();
   // Projects (D) is not in the day any more, so there is no weekly build row.
   await expect(laterRow(page, /Weekly build/)).toHaveCount(0);
 
@@ -132,14 +132,14 @@ test('in my order, marking the block done brings the next one up, and folds the 
   await writesSettled(page);
 
   await open(page, './');
-  await expect(page.locator('#now-title')).toHaveText('ML Zoomcamp');
+  await expect(page.locator('#now-title')).toHaveText('LLMs from scratch');
   await nowCard(page).getByRole('button', { name: 'Mark done' }).click();
   await expect(page.locator('#now-title')).toHaveText('GameDevHQ');
   await expect(page.getByText('1 of 5 done')).toBeVisible();
   // Folded into Done today, at the end.
-  await expect(laterRow(page, /^ML Zoomcamp/)).toHaveCount(0);
+  await expect(laterRow(page, /^LLMs from scratch/)).toHaveCount(0);
   await page.getByText('Done today (1)').click();
-  await expect(laterRow(page, /^ML Zoomcamp 0 m of 2 h · /)).toBeVisible();
+  await expect(laterRow(page, /^LLMs from scratch 0 m of 2 h · /)).toBeVisible();
 });
 
 test('by the clock, a block marked done stays Now until its window ends', async ({ page }) => {
@@ -165,7 +165,7 @@ test('Sunday plans the same five courses, and the weekly review is not a Today b
   await expect(page.getByRole('heading', { level: 1, name: 'Sunday 27 September' })).toBeVisible();
   await expect(page.getByText('0 m of 10 h today · no streak yet')).toBeVisible();
   await expect(page.locator('#now-title')).toHaveText('GameDevHQ');
-  await expect(laterRow(page, /^ML Zoomcamp/)).toBeVisible();
+  await expect(laterRow(page, /^LLMs from scratch/)).toBeVisible();
   await expect(laterRow(page, /^Hugging Face/)).toBeVisible();
   await expect(laterRow(page, /^Coding lessons/)).toBeVisible();
   await expect(laterRow(page, /^Math and physics 18\.06 Linear Algebra/)).toBeVisible();

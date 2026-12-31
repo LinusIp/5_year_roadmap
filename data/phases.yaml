@@ -8,23 +8,23 @@
   stage: 1
   title: Foundations I — in flight
   theme: Year 1 · Foundations
-  topics: Python, ML Zoomcamp, linear algebra, LearnOpenGL
+  topics: Python, LLMs from scratch, linear algebra, LearnOpenGL
   start: 2026-09-21
   end: 2027-01-31
-  goal: Finish what is already running (ML Zoomcamp, 30 Days of Python, the Hugging Face courses, linear algebra, DSA), close the game loop with one finished game, and start graphics and AI engineering.
+  goal: Finish what is already running (30 Days of Python, the Hugging Face courses, linear algebra, DSA), close the game loop with one finished game, start LLMs from scratch (Zero to Hero, then Stanford CS336), and start graphics and AI engineering.
   focus:
     A: "Finish one small game (close the GameDevHQ loop), then LearnOpenGL part 1 (Getting started, Lighting), then game maths: vectors, matrices, transforms, quaternions"
     B: "Python: 30 Days of Python, then Automate the Boring Stuff projects, then start C with CS50x weeks 1-5"
-    C: "ML Zoomcamp (+ HF LLM Course, HF Agents Course); AI Engineer roadmap basics: OpenAI/Anthropic APIs, embeddings, vector search, RAG, Ollama and open models, prompt engineering, safety"
+    C: "LLMs from scratch: Karpathy's Zero to Hero, then Stanford CS336 part 1 (+ HF LLM Course, HF Agents Course); AI Engineer roadmap basics: OpenAI/Anthropic APIs, embeddings, vector search, RAG, Ollama and open models, prompt engineering, safety"
     D: "Weekly mini-builds. Monthly: Zoomcamp midterm deployed, a CLI habit tracker on PyPI, a RAG chatbot with an eval set, Zoomcamp capstone + a tool-using agent, one finished small game"
     E: MIT 18.06 Linear Algebra; the current DSA course; 3Blue1Brown linear algebra and calculus
   map:
     A: Finish one small game → LearnOpenGL part 1 → game maths (vectors, matrices, quaternions)
     B: Python (30 Days, Automate) → start C (CS50x)
-    C: "ML Zoomcamp · HF LLM + Agents · AI Engineer basics: APIs, embeddings, RAG, Ollama"
+    C: "Zero to Hero → CS336 · HF LLM + Agents · AI Engineer basics: APIs, embeddings, RAG, Ollama"
     E: 18.06 linear algebra · DSA · 3Blue1Brown
     ships: Zoomcamp capstone · RAG over your notes with evals · CLI tool on PyPI · one finished game
-    credentials: ML Zoomcamp, HF certificates, PCEP
+    credentials: HF certificates, PCEP
 
 - id: y1-p1
   year: 1
@@ -38,13 +38,13 @@
   focus:
     A: "LearnOpenGL complete (model loading, advanced lighting, PBR), then Ray Tracing in One Weekend, then tinyrenderer (software rasterizer)"
     B: "C (Beej's Guide, K&R, Modern C), then C++ (learncpp.com, A Tour of C++), then PyTorch fluency (d2l.ai selected)"
-    C: "Missing Semester, MIT 6.006 Algorithms (complete), Karpathy Zero to Hero, fast.ai, CS231n (CNNs, backprop, optimisation), Mathematics for ML, the AI Agents roadmap in full (agent loop, tool calling, MCP, memory, evals, observability, guardrails), begin CS:APP (chapters 1-3)"
+    C: "Stanford CS336 part 2, then CMU Deep Learning Systems (your own small PyTorch); Missing Semester, MIT 6.006 Algorithms (complete), fast.ai, CS231n (CNNs, backprop, optimisation), Mathematics for ML, the AI Agents roadmap in full (agent loop, tool calling, MCP, memory, evals, observability, guardrails), begin CS:APP (chapters 1-3)"
     D: "micrograd + MNIST from scratch, Pong/Breakout in C, a shell in C, Git in Python, an image classifier on HF Spaces, nanoGPT, a multi-tool agent with MCP and evals, a lit OpenGL scene, a software rasterizer"
     E: MIT 18.01 / 18.02 Calculus, then MIT 8.01 Classical Mechanics
   map:
     A: LearnOpenGL complete → Ray Tracing in One Weekend → tinyrenderer
     B: C (K&R, Beej) → C++ (learncpp) → PyTorch
-    C: "Missing Semester · 6.006 complete · Karpathy · fast.ai · CS231n core · Math for ML · AI Agents roadmap in full · CS:APP ch. 1–3"
+    C: "CS336 part 2 · CMU DL Systems · Missing Semester · 6.006 complete · fast.ai · CS231n core · Math for ML · AI Agents roadmap in full · CS:APP ch. 1–3"
     E: 18.01/18.02 calculus → 8.01 mechanics
     ships: micrograd + MNIST · shell in C · own Git · nanoGPT · agent with MCP + evals · lit OpenGL scene · software rasterizer
     credentials: PCAP, freeCodeCamp ML, HF Agents
