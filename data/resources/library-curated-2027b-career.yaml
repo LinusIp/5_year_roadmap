@@ -1,0 +1,665 @@
+# Career and engineering craft for a student aiming at AI, systems and graphics internships and new-grad jobs:
+# coding, system-design and ML-system-design interview practice; job lists, offers, resumes and portfolios;
+# contributing to open-source AI, systems and graphics projects; code review; design docs, RFCs and proposal
+# processes; technical writing; and senior/staff engineering essays.
+# Fills gaps around the Library's existing career rows (Tech Interview Handbook, Coding Interview University, CtCI,
+# EPI, the ML Interviews Book, Deep Learning Interviews, Hello Interview, System Design Primer, ByteByteGo, Jake's
+# Resume, patio11 on negotiation, Google's eng-practices code-review guides, Design Docs at Google, opensource.guide,
+# GSoC, Outreachy, LFX, Good First Issue, Google Technical Writing One and Two, Diataxis, Staff Engineer, The Staff
+# Engineer's Path, The Software Engineer's Guidebook, A Philosophy of Software Design and MIT's How to Speak).
+# Added by the library curator on 2026-12-31. Web pages were opened with curl on that date; GitHub repositories
+# (github.com does not answer curl here) were checked by cloning them and reading the README or the linked file.
+
+# ---- Coding and system-design interviews (8)
+- id: "stanford-cs9-technical-interview"
+  title: "CS 9: Problem-Solving for the CS Technical Interview"
+  short: "Stanford CS 9"
+  provider: "Stanford University"
+  type: "course"
+  url: "https://web.stanford.edu/class/cs9/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "One-unit Stanford course by two former Google engineers and interviewers: slides on resumes, behavioral and technical interviews, plus weekly interview problem-solving sessions."
+  quality: 4
+  tags: [coding-interview, resume, behavioral-interview]
+
+- id: "repo-seanprashad-leetcode-patterns"
+  title: "Leetcode Patterns"
+  provider: "Sean Prashad (GitHub)"
+  type: "practice"
+  url: "https://github.com/seanprashad/leetcode-patterns"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 80
+  summary: "LeetCode questions grouped by pattern (sliding window, two pointers, BFS/DFS, heaps, DP) so you practise recognising a technique rather than memorising problems."
+  quality: 4
+  tags: [coding-interview, algorithms]
+
+- id: "repo-interactive-coding-challenges"
+  title: "interactive-coding-challenges"
+  provider: "Donne Martin (GitHub)"
+  type: "problems"
+  url: "https://github.com/donnemartin/interactive-coding-challenges"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "120+ Jupyter-notebook coding-interview challenges with constraints, test cases, unit-tested reference solutions, Big-O analysis and Anki flashcards."
+  quality: 4
+  tags: [coding-interview, algorithms, data-structures]
+
+- id: "repo-karanpratapsingh-system-design"
+  title: "System Design (open course)"
+  short: "System Design course"
+  provider: "Karan Pratap Singh (GitHub)"
+  type: "book"
+  url: "https://github.com/karanpratapsingh/system-design"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 25
+  summary: "Free text course from networking basics (IP, TCP, DNS, load balancing) through databases, caching, queues and consensus to worked designs such as URL shorteners, chat and video streaming."
+  quality: 4
+  tags: [system-design-interview, distributed-systems]
+  alternatives: [system-design-primer]
+
+- id: "repo-bytebytego-system-design-101"
+  title: "System Design 101"
+  provider: "ByteByteGo (GitHub)"
+  type: "repo"
+  url: "https://github.com/ByteByteGoHq/system-design-101"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career, systems]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "Free diagram-first explainers of APIs, caching, databases, queues, CI/CD and real company architectures; a quick visual refresher before system-design interviews."
+  quality: 4
+  reference: true
+  tags: [system-design-interview]
+
+- id: "repo-anthropic-original-performance-takehome"
+  title: "Anthropic's Original Performance Take-Home"
+  short: "Anthropic perf take-home"
+  provider: "Anthropic (GitHub)"
+  type: "practice"
+  url: "https://github.com/anthropics/original_performance_takehome"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 12
+  summary: "Anthropic's released performance-engineering take-home: optimise a kernel on a simulated machine, measured in clock cycles, with tests, a trace viewer and published human and model benchmarks."
+  quality: 4
+  tags: [performance-engineering, take-home, ml-systems-interview]
+
+- id: "article-anthropic-ai-resistant-evaluations"
+  title: "Designing AI-resistant technical evaluations"
+  provider: "Anthropic Engineering"
+  type: "article"
+  url: "https://www.anthropic.com/engineering/AI-resistant-technical-evaluations"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "How an AI lab redesigned its performance-engineering take-home three times as models caught up, and what that says about what technical interviews now try to measure."
+  quality: 4
+  after: [repo-anthropic-original-performance-takehome]
+  tags: [interviews, take-home]
+
+- id: "article-anthropic-candidate-ai-guidance"
+  title: "Guidance on Candidates' AI Usage"
+  provider: "Anthropic"
+  type: "article"
+  url: "https://www.anthropic.com/candidate-ai-guidance"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "An employer's stage-by-stage rules for when candidates may use AI tools: drafting the resume and application, take-homes, and live interviews."
+  quality: 4
+  tags: [interviews, resume]
+
+# ---- ML and ML-systems interviews (3)
+- id: "repo-alirezadir-ml-interviews"
+  title: "AI / Machine Learning Interviews"
+  short: "AI/ML Interviews guide"
+  provider: "Alireza Dirafzoon (GitHub)"
+  type: "repo"
+  url: "https://github.com/alirezadir/Machine-Learning-Interviews"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "Free module-by-module guide to AI/ML interview loops: ML coding (attention, KV cache, LoRA), fundamentals, a 9-step ML and GenAI system-design method, project deep dives and behavioral."
+  quality: 4
+  note: "The README advertises the author's paid coaching; the guide itself is free"
+  tags: [ml-interview, ml-system-design]
+
+- id: "repo-chiphuyen-ml-systems-design-booklet"
+  title: "Machine Learning Systems Design (booklet)"
+  short: "Huyen MLSD booklet"
+  provider: "Chip Huyen (GitHub)"
+  type: "book"
+  url: "https://github.com/chiphuyen/machine-learning-systems-design"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Chip Huyen's 2019 booklet on project setup, data pipelines, modelling and serving, ending with 27 open-ended ML system design interview questions; a short precursor to her book."
+  quality: 4
+  tags: [ml-system-design, ml-interview]
+
+- id: "repo-eugeneyan-ml-design-docs"
+  title: "ml-design-docs: a template for ML system design docs"
+  short: "ML design doc template"
+  provider: "Eugene Yan (GitHub)"
+  type: "tool"
+  url: "https://github.com/eugeneyan/ml-design-docs"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "A section-by-section design-doc template for ML systems: motivation, success metrics, requirements, data, offline and A/B validation, high-level design, infra, risks and rollout."
+  quality: 4
+  tags: [design-docs, ml-system-design]
+
+# ---- Job search, offers, resumes and portfolios (8)
+- id: "repo-simplify-summer-internships"
+  title: "Summer 2027 Tech Internships by Pitt CSC & Simplify"
+  short: "Summer internships list"
+  provider: "Pitt CSC and Simplify (GitHub)"
+  type: "repo"
+  url: "https://github.com/SimplifyJobs/Summer2027-Internships"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "Community-maintained, daily-updated list of open tech internships, split into software, AI/ML and data, hardware and quant, with locations and application links."
+  quality: 4
+  reference: true
+  tags: [internships, job-search]
+
+- id: "repo-simplify-new-grad-positions"
+  title: "New Grad Positions by Coder Quad and Simplify"
+  short: "New-grad jobs list"
+  provider: "Coder Quad and Simplify (GitHub)"
+  type: "repo"
+  url: "https://github.com/SimplifyJobs/New-Grad-Positions"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "Daily-updated list of entry-level software, AI/ML, hardware and quant roles for new graduates, with links to apply."
+  quality: 4
+  reference: true
+  tags: [new-grad, job-search]
+
+- id: "repo-og-equity-compensation"
+  title: "The Open Guide to Equity Compensation"
+  provider: "jlevy and contributors (GitHub)"
+  type: "book"
+  url: "https://github.com/jlevy/og-equity-compensation"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Long-form guide to stock options, RSUs and restricted stock: vesting, strike prices, taxes and the questions to ask before accepting an offer."
+  quality: 4
+  tags: [offers, compensation, negotiation]
+
+- id: "repo-hiring-without-whiteboards"
+  title: "Hiring Without Whiteboards"
+  provider: "poteto and contributors (GitHub)"
+  type: "repo"
+  url: "https://github.com/poteto/hiring-without-whiteboards"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "List of companies whose interviews use work-like tasks (pairing, take-homes, real-problem discussion) rather than puzzle questions, with notes on each process."
+  quality: 4
+  reference: true
+  tags: [job-search, interviews]
+
+- id: "repo-awesome-cv"
+  title: "Awesome CV"
+  provider: "posquit0 (GitHub)"
+  type: "tool"
+  url: "https://github.com/posquit0/Awesome-CV"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "LaTeX templates for a resume, a longer CV and a cover letter, with example PDFs to start from."
+  quality: 4
+  alternatives: [repo-jakes-resume]
+  tags: [resume]
+
+- id: "repo-rendercv"
+  title: "RenderCV"
+  provider: "RenderCV (GitHub)"
+  type: "tool"
+  url: "https://github.com/rendercv/rendercv"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Write a CV or resume as YAML and render it to a typeset PDF, so it can live in git and be edited as text."
+  quality: 4
+  tags: [resume, tool]
+
+- id: "mit-ocw-res-16-9960-technical-communication"
+  title: "The Engineering Student's Guide to Effective Technical Communication"
+  short: "MIT tech communication"
+  provider: "MIT OpenCourseWare (AeroAstro Communication Lab)"
+  type: "lectures"
+  url: "https://ocw.mit.edu/courses/res-16-9960-the-engineering-students-guide-to-effective-technical-communication-spring-2026/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career]
+  level: "intro"
+  cost: "free"
+  estHours: 8
+  summary: "Short MIT workshop videos with activities on resumes and CVs, websites and portfolios, presentations, figure design, organising a paper, fellowships and graduate applications."
+  quality: 4
+  tags: [resume, portfolio, presentations, technical-writing]
+
+- id: "article-harchol-balter-applying-phd"
+  title: "Applying to Ph.D. Programs in Computer Science"
+  provider: "Mor Harchol-Balter (Carnegie Mellon University)"
+  type: "article"
+  url: "https://www.cs.cmu.edu/~harchol/gradschooltalk.pdf"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "A CMU professor's guide to how CS PhD admissions work: what committees weigh, why undergraduate research and letters matter most, and how to write the statement."
+  quality: 4
+  tags: [graduate-school, research-career]
+
+# ---- Contributing to open source (6)
+- id: "repo-first-contributions"
+  title: "First Contributions"
+  provider: "firstcontributions (GitHub)"
+  type: "practice"
+  url: "https://github.com/firstcontributions/first-contributions"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "A practice repository that walks you through fork, clone, branch, commit, push and pull request, ending with a real merged PR."
+  quality: 4
+  tags: [open-source, git]
+
+- id: "docs-hf-transformers-contributing"
+  title: "Contribute to Transformers"
+  provider: "Hugging Face"
+  type: "tutorial"
+  url: "https://huggingface.co/docs/transformers/contributing"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Contribution rules for Transformers: avoiding low-quality PRs, opening issues, adding a new model and its timeline, setting up the environment and passing the checks."
+  quality: 4
+  tags: [open-source, ml-libraries]
+
+- id: "docs-llvm-contributing"
+  title: "Contributing to LLVM"
+  provider: "LLVM Project (GitHub)"
+  type: "tutorial"
+  url: "https://github.com/llvm/llvm-project/blob/main/llvm/docs/Contributing.md"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "LLVM's entry page for new contributors: bug reports, good-first-issue fixes, how to format and submit a patch, find reviewers and get it committed."
+  quality: 4
+  tags: [open-source, compilers]
+
+- id: "docs-linux-submitting-patches"
+  title: "Submitting patches: the essential guide to getting your code into the kernel"
+  short: "Kernel: submitting patches"
+  provider: "Linux kernel documentation (GitHub mirror)"
+  type: "article"
+  url: "https://github.com/torvalds/linux/blob/master/Documentation/process/submitting-patches.rst"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The canonical rules for a reviewable change: one logical change per patch, describing the problem and why, commit-message form, sign-offs and responding to review."
+  quality: 5
+  priority: 1
+  after: [docs-kernel-howto]
+  tags: [open-source, code-review, commit-messages]
+
+- id: "docs-godot-pr-workflow"
+  title: "Pull request workflow (Godot contributing docs)"
+  short: "Godot PR workflow"
+  provider: "Godot Engine (GitHub)"
+  type: "tutorial"
+  url: "https://github.com/godotengine/godot-contributing-docs/blob/master/development/workflows/pr_workflow.rst"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career, gamedev]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Godot's step-by-step fork, branch, rebase and pull-request workflow, the way into contributing to an open-source game engine and renderer."
+  quality: 4
+  tags: [open-source, game-engines, git]
+
+- id: "repo-cncf-mentoring"
+  title: "CNCF Mentoring Initiatives"
+  provider: "Cloud Native Computing Foundation (GitHub)"
+  type: "repo"
+  url: "https://github.com/cncf/mentoring"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career, devops]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Guides for mentees and mentors and the current project lists for CNCF's mentoring programs (LFX, GSoC and others) across Kubernetes and other cloud-native projects."
+  quality: 4
+  tags: [open-source, mentorship, internships]
+
+# ---- Code review and team conventions (4)
+- id: "docs-llvm-code-review-policy"
+  title: "LLVM Code-Review Policy and Practices"
+  short: "LLVM code-review policy"
+  provider: "LLVM Project (GitHub)"
+  type: "article"
+  url: "https://github.com/llvm/llvm-project/blob/main/llvm/docs/CodeReview.md"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "How a large compiler project reviews code: what must be reviewed, who may approve, post-commit review, pinging reviewers and the expected tone."
+  quality: 4
+  tags: [code-review, open-source]
+
+- id: "docs-godot-review-guidelines"
+  title: "Reviewing pull requests (Godot contributing docs)"
+  short: "Godot PR review guide"
+  provider: "Godot Engine (GitHub)"
+  type: "article"
+  url: "https://github.com/godotengine/godot-contributing-docs/blob/master/development/workflows/review_guidelines.rst"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career, gamedev]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Godot's checklist for reviewing a PR as a non-maintainer: testing the change, checking code style and design, and writing comments that move it toward merge."
+  quality: 4
+  tags: [code-review, open-source]
+
+- id: "repo-thoughtbot-code-review-guide"
+  title: "Code Review (thoughtbot guides)"
+  short: "thoughtbot code review"
+  provider: "thoughtbot (GitHub)"
+  type: "article"
+  url: "https://github.com/thoughtbot/guides/tree/main/code-review"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "Short rules for both sides of a review: ask questions rather than make demands, avoid judgment words, explain reasons, and how to respond to feedback on your own code."
+  quality: 4
+  tags: [code-review]
+
+- id: "repo-google-styleguide"
+  title: "Google Style Guides"
+  provider: "Google (GitHub)"
+  type: "article"
+  url: "https://github.com/google/styleguide"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career, languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Google's style guides for C++, Python, Java, Shell, TypeScript and more, each with the reasoning behind its rules; the conventions many reviewers quote."
+  quality: 5
+  priority: 1
+  reference: true
+  tags: [code-style, code-review]
+
+# ---- Design docs, RFCs and proposal processes (7)
+- id: "repo-rust-rfcs-process"
+  title: "Rust RFCs: the RFC process"
+  short: "Rust RFC process"
+  provider: "Rust project (GitHub)"
+  type: "article"
+  url: "https://github.com/rust-lang/rfcs"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career, architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "How Rust decides on substantial changes: when an RFC is needed, the template, review by sub-teams, final comment period and what happens after acceptance."
+  quality: 4
+  tags: [rfcs, design-docs, open-source]
+
+- id: "pep-0001-purpose-and-guidelines"
+  title: "PEP 1: PEP Purpose and Guidelines"
+  short: "PEP 1"
+  provider: "Python Software Foundation (GitHub)"
+  type: "article"
+  url: "https://github.com/python/peps/blob/main/peps/pep-0001.rst"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career, architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The process document behind Python Enhancement Proposals: types of PEP, the workflow from idea to final, what a good PEP contains and the role of the steering council."
+  quality: 5
+  priority: 1
+  tags: [rfcs, design-docs, open-source]
+
+- id: "repo-kubernetes-kep-process"
+  title: "Kubernetes Enhancement Proposals (KEPs)"
+  short: "Kubernetes KEPs"
+  provider: "Kubernetes SIG Architecture (GitHub)"
+  type: "article"
+  url: "https://github.com/kubernetes/enhancements/tree/master/keps"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career, architecture]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "The KEP quick start and template: motivation, goals and non-goals, design details, test plan, graduation criteria, production readiness and alternatives, with hundreds of real KEPs."
+  quality: 4
+  tags: [rfcs, design-docs, open-source]
+
+- id: "repo-golang-proposal-process"
+  title: "Proposing Changes to Go"
+  provider: "Go project (GitHub)"
+  type: "article"
+  url: "https://github.com/golang/proposal"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career, architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Go's design-driven change process: filing a proposal issue, when a design doc is required, the review meetings and the archive of design docs that resulted."
+  quality: 4
+  tags: [rfcs, design-docs, open-source]
+
+- id: "repo-pytorch-rfcs"
+  title: "PyTorch RFCs"
+  provider: "PyTorch (GitHub)"
+  type: "repo"
+  url: "https://github.com/pytorch/rfcs"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "How to propose a feature to PyTorch with an RFC, the template, and accepted design proposals such as forward-mode AD and InferenceMode to read as models."
+  quality: 4
+  tags: [rfcs, design-docs, ml-libraries]
+
+- id: "repo-architecture-decision-record"
+  title: "Architecture Decision Record (ADR)"
+  provider: "Joel Parker Henderson (GitHub)"
+  type: "tool"
+  url: "https://github.com/joelparkerhenderson/architecture-decision-record"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career, architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "What architecture decision records are and how to keep them, with several templates (Nygard, MADR and others) and worked examples."
+  quality: 4
+  tags: [design-docs, adr]
+
+- id: "article-ousterhout-open-decision-making"
+  title: "Open Decision-Making"
+  provider: "John Ousterhout (Stanford University)"
+  type: "article"
+  url: "https://web.stanford.edu/~ouster/cgi-bin/decisions.php"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career, architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Ousterhout, from two startups, on deciding in the open: capture a group's collective judgement, invite controversy early, and still decide quickly with buy-in from those who implement."
+  quality: 4
+  tags: [teamwork, decision-making]
+
+# ---- Technical and research writing (2)
+- id: "article-shewchuk-three-sins"
+  title: "Three Sins of Authors in Computer Science and Math"
+  provider: "Jonathan Richard Shewchuk"
+  type: "article"
+  url: "https://www.cs.cmu.edu/~jrs/sins.html"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Short essay on three habits that make CS papers hard to read, starting with the 'roadmap' paragraph, and how to write introductions that say what the paper found."
+  quality: 4
+  tags: [technical-writing, research-writing]
+
+- id: "paper-shaw-writing-good-se-research-papers"
+  title: "Writing Good Software Engineering Research Papers"
+  provider: "Mary Shaw (ICSE 2003)"
+  type: "paper"
+  url: "https://www.cs.cmu.edu/~Compose/shaw-icse03.pdf"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.5
+  summary: "Minitutorial built from ICSE reviews: what research questions, results and validation a software-engineering paper must show, and why most submissions fail."
+  quality: 4
+  tags: [research-writing]
+
+# ---- Senior and staff engineering (3)
+- id: "article-ousterhout-favorite-sayings"
+  title: "My Favorite Sayings"
+  provider: "John Ousterhout (Stanford University)"
+  type: "article"
+  url: "https://web.stanford.edu/~ouster/cgi-bin/sayings.php"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Ousterhout's short essays on engineering judgement: working before fast, facts before concepts, if it has not been used it does not work, and why coherent systems drift."
+  quality: 4
+  tags: [engineering-judgement, senior-engineer]
+
+- id: "repo-engineering-ladders"
+  title: "Engineering Ladders"
+  provider: "Jorge Fioranelli (GitHub)"
+  type: "tool"
+  url: "https://github.com/jorgef/engineeringladders"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "An open career framework with radar charts for developer, tech lead, engineering manager and TPM levels: what technology, system, people, process and influence look like at each."
+  quality: 4
+  tags: [career-ladder, senior-engineer, staff-engineer]
+
+- id: "repo-charlax-professional-programming"
+  title: "Professional Programming"
+  provider: "Charles-Axel Dein (GitHub)"
+  type: "repo"
+  url: "https://github.com/charlax/professional-programming"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "A curated, annotated reading list of essays and books on the craft: design, code review, debugging, incidents, career growth and senior and staff engineering."
+  quality: 4
+  reference: true
+  tags: [reading-list, senior-engineer]

@@ -1,0 +1,664 @@
+# How to do research, and the math for ML research (2026-12-31), added by the library curator. The Library already
+# holds the core of this shelf (Hamming, Schulman, Karpathy, Nielsen, Steinhardt, Olah, Nanda's research-process and
+# paper-writing posts, Keshav's How to Read a Paper, SPJ's paper and talk guides, Lipton & Steinhardt, Bouthillier,
+# Henderson, Agarwal, Dror, Demsar, Miller's error bars, the NeurIPS checklist and reviewer guidelines, Strang 18.06,
+# 18.065 and 18.S096, 3Blue1Brown's linear algebra and calculus, Boyd's books and EE364A, MacKay, Cover & Thomas, Murphy,
+# Bishop, Deisenroth's MML), so this file adds only what was missing, checked against the whole Library with
+# scripts/library-new.ts. Every link was opened with curl on 2026-12-31 and matched on its title and authors. Many
+# hosts were blocked by this environment's network, so the shelf leans on arXiv, MIT OCW and Stanford/Berkeley pages.
+# None is on a plan.
+
+# ---- Choosing problems and expert advice (3)
+
+- id: "wagstaff-machine-learning-that-matters"
+  title: "Machine Learning that Matters"
+  short: "ML that Matters"
+  provider: "Kiri Wagstaff (NASA JPL), ICML 2012"
+  type: "paper"
+  url: "https://arxiv.org/abs/1206.4656"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Argues that ML research lost touch with real problems through its datasets, metrics and failure to report back to domains, and sets six Impact Challenges."
+  quality: 4
+  tags: [research-methods, choosing-problems]
+
+- id: "patterson-how-to-have-a-bad-career"
+  title: "How to Have a Bad Career in Research/Academia"
+  short: "Patterson: Bad Career"
+  provider: "David Patterson (UC Berkeley)"
+  type: "article"
+  url: "https://people.eecs.berkeley.edu/~pattrsn/talks/BadCareer.pdf"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career, ai]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Patterson's tongue-in-cheek talk slides on graduate school and post-PhD careers, including how to select a problem, work in teams and communicate results."
+  quality: 4
+  tags: [research-methods, choosing-problems]
+
+- id: "mit-18-821-project-laboratory-mathematics"
+  title: "Project Laboratory in Mathematics (MIT 18.821, Spring 2013)"
+  short: "MIT 18.821 Project Lab"
+  provider: "MIT OpenCourseWare (Haynes Miller, Susan Ruff et al.)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/18-821-project-laboratory-in-mathematics-spring-2013/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [math, career]
+  level: "intermediate"
+  cost: "free"
+  estHours: 90
+  summary: "A first taste of mathematical research: teams explore open-ended problems, find patterns, prove them and report in professional-style papers and talks, with instructor insights on teaching it."
+  quality: 4
+  tags: [research-methods, writing]
+
+# ---- Running experiments, tuning and ablations (11)
+
+- id: "bengio-practical-recommendations-gradient-training"
+  title: "Practical recommendations for gradient-based training of deep architectures"
+  short: "Bengio: practical recs"
+  provider: "Yoshua Bengio (Université de Montréal)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1206.5533"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "The classic guide to the hyperparameters of neural network training (learning rate, minibatch size, early stopping, initialisation) and how to search and debug them."
+  quality: 5
+  priority: 1
+  tags: [experiments, hyperparameters]
+
+- id: "smith-disciplined-approach-hyperparameters"
+  title: "A disciplined approach to neural network hyper-parameters: Part 1 -- learning rate, batch size, momentum, and weight decay"
+  short: "Smith: disciplined hparams"
+  provider: "Leslie N. Smith (US Naval Research Laboratory)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1803.09820"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Reads training and validation curves to set learning rate, batch size, momentum and weight decay together, introducing the one-cycle schedule and the LR range test."
+  quality: 4
+  tags: [experiments, hyperparameters]
+
+- id: "oliver-realistic-evaluation-semi-supervised"
+  title: "Realistic Evaluation of Deep Semi-Supervised Learning Algorithms"
+  short: "Realistic SSL evaluation"
+  provider: "Oliver, Odena, Raffel, Cubuk, Goodfellow (Google Brain)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1804.09170"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Reimplements semi-supervised methods in one codebase with shared baselines and tuning budgets, showing how much reported gains shrink under a fair protocol."
+  quality: 4
+  tags: [experiments, evaluation]
+
+- id: "engstrom-implementation-matters-ppo-trpo"
+  title: "Implementation Matters in Deep Policy Gradients: A Case Study on PPO and TRPO"
+  short: "Implementation Matters"
+  provider: "Engstrom, Ilyas, Santurkar et al. (MIT)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2005.12729"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Ablates PPO's code-level optimisations and finds they, not the clipped objective, explain much of its edge over TRPO: a model ablation study."
+  quality: 4
+  tags: [experiments, ablations]
+
+- id: "andrychowicz-what-matters-on-policy-rl"
+  title: "What Matters In On-Policy Reinforcement Learning? A Large-Scale Empirical Study"
+  short: "What Matters in On-Policy RL"
+  provider: "Andrychowicz et al. (Google Brain)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2006.05990"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Trains over 250,000 agents to measure the effect of more than 50 design choices in on-policy RL, a template for large, systematic ablations."
+  quality: 4
+  tags: [experiments, ablations]
+
+- id: "musgrave-metric-learning-reality-check"
+  title: "A Metric Learning Reality Check"
+  provider: "Musgrave, Belongie, Lim (Cornell Tech, Facebook AI)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2003.08505"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Re-runs a decade of metric-learning losses under fair conditions and finds most claimed gains vanish, listing the experimental flaws that produced them."
+  quality: 4
+  tags: [experiments, evaluation]
+
+- id: "shchur-pitfalls-gnn-evaluation"
+  title: "Pitfalls of Graph Neural Network Evaluation"
+  short: "Pitfalls of GNN Evaluation"
+  provider: "Shchur, Mumme, Bojchevski, Günnemann (TU Munich)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1811.05868"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Shows that single fixed train/test splits reorder GNN rankings, and that with random splits and equal tuning simple baselines often win."
+  quality: 4
+  tags: [experiments, evaluation]
+
+- id: "recht-imagenet-classifiers-generalize"
+  title: "Do ImageNet Classifiers Generalize to ImageNet?"
+  short: "ImageNetV2"
+  provider: "Recht, Roelofs, Schmidt, Shankar (UC Berkeley)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1902.10811"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Rebuilds the ImageNet and CIFAR-10 test sets and measures how accuracy drops on fresh data, a careful study of test-set reuse and distribution shift."
+  quality: 4
+  tags: [experiments, evaluation]
+
+- id: "dehghani-benchmark-lottery"
+  title: "The Benchmark Lottery"
+  provider: "Dehghani, Tay, Gritsenko et al. (Google Research)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2107.07002"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "How the choice of benchmark, task subset and aggregation decides which method looks best, with recommendations for more robust benchmarking."
+  quality: 4
+  tags: [experiments, evaluation]
+
+- id: "pineau-improving-reproducibility-ml-research"
+  title: "Improving Reproducibility in Machine Learning Research (A Report from the NeurIPS 2019 Reproducibility Program)"
+  short: "Pineau: reproducibility"
+  provider: "Pineau, Vincent-Lamarre, Sinha et al. (McGill, Mila, Facebook AI)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2003.12206"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Reports on the NeurIPS 2019 reproducibility program (code policy, reproducibility challenge and ML Reproducibility Checklist) and what it changed in submissions."
+  quality: 4
+  tags: [experiments, reproducibility]
+
+- id: "dodge-show-your-work-reporting"
+  title: "Show Your Work: Improved Reporting of Experimental Results"
+  short: "Show Your Work (reporting)"
+  provider: "Dodge, Gururangan, Card, Schwartz, Smith (AI2, UW)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1909.03004"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Introduces expected validation performance as a function of tuning budget, so comparisons account for how many hyperparameter trials each method got."
+  quality: 4
+  tags: [experiments, hyperparameters, reproducibility]
+
+# ---- Statistics for ML experiments (11)
+
+- id: "raschka-model-evaluation-selection"
+  title: "Model Evaluation, Model Selection, and Algorithm Selection in Machine Learning"
+  short: "Raschka: model evaluation"
+  provider: "Sebastian Raschka (University of Wisconsin-Madison)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1811.12808"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai, math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Long tutorial on holdout, bootstrap and cross-validation estimates, confidence intervals, and statistical tests such as McNemar's and 5x2cv for comparing models."
+  quality: 4
+  tags: [statistics, evaluation]
+
+- id: "colas-how-many-random-seeds"
+  title: "How Many Random Seeds? Statistical Power Analysis in Deep Reinforcement Learning Experiments"
+  short: "How Many Random Seeds?"
+  provider: "Colas, Sigaud, Oudeyer (Inria, Sorbonne)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1806.08295"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "A hands-on guide to Welch's t-test, bootstrap confidence intervals and power analysis for choosing how many seeds an RL comparison needs."
+  quality: 4
+  tags: [statistics, seeds]
+
+- id: "colas-hitchhikers-guide-statistical-comparisons-rl"
+  title: "A Hitchhiker's Guide to Statistical Comparisons of Reinforcement Learning Algorithms"
+  short: "Hitchhiker's guide: RL stats"
+  provider: "Colas, Sigaud, Oudeyer (Inria, Sorbonne)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1904.06979"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Compares the false-positive rates of common statistical tests on RL performance data and recommends which to use for a given number of seeds."
+  quality: 4
+  tags: [statistics, seeds]
+  after: ["colas-how-many-random-seeds"]
+
+- id: "card-little-power-great-responsibility"
+  title: "With Little Power Comes Great Responsibility"
+  short: "Little Power, Great Resp."
+  provider: "Card, Henderson, Khandelwal, Jia, Mahowald, Jurafsky (Stanford)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2010.06595"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Shows that many NLP comparisons are underpowered to detect the gains they claim, and gives simulation-based power analysis for test sets and human evaluations."
+  quality: 4
+  tags: [statistics, evaluation]
+
+- id: "bethard-random-seeds"
+  title: "We need to talk about random seeds"
+  short: "Talk about random seeds"
+  provider: "Steven Bethard (University of Arizona)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2210.13393"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Short opinion piece separating safe uses of random seeds (search, ensembles, sensitivity) from risky ones such as a fixed seed for replicability."
+  quality: 4
+  tags: [statistics, seeds]
+
+- id: "madaan-quantifying-variance-evaluation-benchmarks"
+  title: "Quantifying Variance in Evaluation Benchmarks"
+  short: "Variance in Eval Benchmarks"
+  provider: "Madaan, Singh, Schaeffer et al. (Meta)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2406.10229"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Measures seed variance, monotonicity and other statistics across LLM benchmarks to show when a score difference between training choices is meaningful."
+  quality: 4
+  tags: [statistics, evals]
+
+- id: "benavoli-bayesian-comparison-classifiers"
+  title: "Time for a change: a tutorial for comparing multiple classifiers through Bayesian analysis"
+  short: "Bayesian model comparison"
+  provider: "Benavoli, Corani, Demšar, Zaffalon (IDSIA, Ljubljana)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1606.04316"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai, math]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Explains the problems of null-hypothesis tests for comparing classifiers and replaces them with Bayesian correlated t-tests and signed-rank tests with a region of practical equivalence."
+  quality: 4
+  tags: [statistics, evaluation]
+
+- id: "ulmer-deep-significance"
+  title: "deep-significance - Easy and Meaningful Statistical Significance Testing in the Age of Neural Networks"
+  short: "deep-significance"
+  provider: "Ulmer, Hardmeier, Frellsen (ITU Copenhagen, Oslo)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2204.06815"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Describes a Python package for comparing neural models over seeds with almost stochastic order, bootstrap and permutation tests and multiple-comparison correction."
+  quality: 4
+  tags: [statistics, seeds]
+
+- id: "varoquaux-cross-validation-failure"
+  title: "Cross-validation failure: small sample sizes lead to large error bars"
+  short: "CV failure: error bars"
+  provider: "Gaël Varoquaux (Inria)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1706.07581"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai, math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Simple experiments showing that cross-validated accuracy on around 100 samples carries error bars of roughly ±10%, and that fold-wise standard errors underestimate them."
+  quality: 4
+  tags: [statistics, evaluation]
+
+- id: "bates-hastie-tibshirani-cross-validation"
+  title: "Cross-validation: what does it estimate and how well does it do it?"
+  short: "What does CV estimate?"
+  provider: "Bates, Hastie, Tibshirani (Stanford)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2104.00673"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [math, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Proves that cross-validation estimates average rather than model-specific error, shows naive CV confidence intervals undercover, and gives nested CV for valid intervals."
+  quality: 4
+  tags: [statistics, evaluation]
+
+- id: "hesterberg-bootstrap-teachers"
+  title: "What Teachers Should Know about the Bootstrap: Resampling in the Undergraduate Statistics Curriculum"
+  short: "Hesterberg: the bootstrap"
+  provider: "Tim Hesterberg (Google)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1411.5279"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [math, ai]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "Teaches bootstrap and permutation tests for standard errors, confidence intervals and p-values, why they work, and where they fail, compared with t intervals."
+  quality: 4
+  tags: [statistics, bootstrap]
+
+# ---- Talks and reviewing (4)
+
+- id: "patterson-how-to-give-a-bad-talk"
+  title: "How to Give a Bad Talk"
+  provider: "David Patterson (UC Berkeley), annotated by Mark D. Hill"
+  type: "article"
+  url: "https://people.eecs.berkeley.edu/~pattrsn/talks/BadTalk.pdf"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [career, ai]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Ten ironic commandments for research talks (cluttered slides, running over time, ignoring the audience), read as a checklist of what to avoid."
+  quality: 4
+  tags: [talks]
+
+- id: "rogers-augenstein-improve-peer-review-nlp"
+  title: "What Can We Do to Improve Peer Review in NLP?"
+  short: "Improve Peer Review in NLP"
+  provider: "Anna Rogers, Isabelle Augenstein (University of Copenhagen)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2010.03863"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai, career]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Argues that peer review fails partly because reviewers face a poorly defined task with apples-to-oranges comparisons, and weighs fixes, useful before a first review."
+  quality: 4
+  tags: [reviewing]
+
+- id: "cortes-lawrence-neurips-2014-experiment"
+  title: "Inconsistency in Conference Peer Review: Revisiting the 2014 NeurIPS Experiment"
+  short: "NeurIPS 2014 review exp."
+  provider: "Corinna Cortes (Google), Neil D. Lawrence (Cambridge)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2109.09774"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai, career]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Revisits the NeurIPS 2014 duplicate-review experiment: half the variation in scores was subjective, and scores of accepted papers did not predict their later citations."
+  quality: 4
+  tags: [reviewing]
+
+- id: "beygelzimer-neurips-2021-consistency-experiment"
+  title: "Has the Machine Learning Review Process Become More Arbitrary as the Field Has Grown? The NeurIPS 2021 Consistency Experiment"
+  short: "NeurIPS 2021 review exp."
+  provider: "Beygelzimer, Dauphin, Liang, Wortman Vaughan"
+  type: "paper"
+  url: "https://arxiv.org/abs/2306.03262"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai, career]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Repeats the duplicate-review experiment at NeurIPS 2021 scale and quantifies how arbitrary accept decisions are, with lessons for authors and reviewers."
+  quality: 4
+  tags: [reviewing]
+  after: ["cortes-lawrence-neurips-2014-experiment"]
+
+# ---- Linear algebra and matrix calculus (4)
+
+- id: "strang-2020-vision-linear-algebra"
+  title: "A 2020 Vision of Linear Algebra (MIT RES.18-010, Spring 2020)"
+  short: "Strang: 2020 Vision of LA"
+  provider: "MIT OpenCourseWare (Gilbert Strang)"
+  type: "lectures"
+  url: "https://ocw.mit.edu/courses/res-18-010-a-2020-vision-of-linear-algebra-spring-2020/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [math]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Six short videos with Strang's updated way to teach linear algebra: the column space, the big picture of the four subspaces, orthogonality, eigenvalues and singular values."
+  quality: 4
+  tags: [linear-algebra]
+
+- id: "shlens-tutorial-pca"
+  title: "A Tutorial on Principal Component Analysis"
+  short: "Shlens: PCA tutorial"
+  provider: "Jonathon Shlens (Google Research)"
+  type: "tutorial"
+  url: "https://arxiv.org/abs/1404.1100"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [math, ai]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Derives PCA from covariance and change of basis to its link with the SVD, with the assumptions behind it, in a widely assigned short tutorial."
+  quality: 4
+  tags: [linear-algebra, svd]
+
+- id: "cs224n-computing-neural-network-gradients"
+  title: "Computing Neural Network Gradients"
+  short: "CS224n: NN gradients"
+  provider: "Stanford CS224n (Kevin Clark)"
+  type: "tutorial"
+  url: "https://web.stanford.edu/class/cs224n/readings/gradient-notes.pdf"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [math, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Short notes on computing gradients in fully vectorised form: Jacobians, the chain rule over matrices and a worked one-layer network, as done for backprop."
+  quality: 4
+  tags: [matrix-calculus, backprop]
+
+- id: "cs224n-review-differential-calculus"
+  title: "Review of differential calculus theory"
+  short: "CS224n: calculus review"
+  provider: "Stanford CS224n (Guillaume Genthial)"
+  type: "tutorial"
+  url: "https://web.stanford.edu/class/cs224n/readings/review-differential-calculus.pdf"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [math, ai]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Defines derivatives, gradients and Jacobians as linear maps and builds up to the multivariate chain rule, the groundwork for matrix calculus in backprop."
+  quality: 4
+  tags: [matrix-calculus, backprop]
+  alternatives: ["cs224n-computing-neural-network-gradients"]
+
+
+# ---- Probability, information and optimization (5)
+
+- id: "mit-6-436j-fundamentals-of-probability"
+  title: "Fundamentals of Probability (MIT 6.436J, Fall 2018)"
+  short: "MIT 6.436J Probability"
+  provider: "MIT OpenCourseWare (Yury Polyanskiy)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/6-436j-fundamentals-of-probability-fall-2018/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [math]
+  level: "advanced"
+  cost: "free"
+  estHours: 140
+  summary: "Graduate probability with measure-theory foundations: random variables, expectations, transforms, Poisson processes, Markov chains and limit theorems, with notes, problem sets and exams."
+  quality: 4
+  tags: [probability]
+
+- id: "3blue1brown-bayes-theorem"
+  title: "Bayes theorem, the geometry of changing beliefs"
+  short: "3Blue1Brown: Bayes"
+  provider: "3Blue1Brown (Grant Sanderson)"
+  type: "tutorial"
+  url: "https://www.3blue1brown.com/lessons/bayes-theorem"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [math]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Illustrated lesson that makes Bayes' theorem a statement about proportions of a population, with the diagram that makes priors and updates intuitive."
+  quality: 4
+  tags: [probability, visual]
+
+- id: "shlens-notes-kl-divergence-likelihood"
+  title: "Notes on Kullback-Leibler Divergence and Likelihood"
+  short: "Shlens: KL and likelihood"
+  provider: "Jonathon Shlens (Google Research)"
+  type: "tutorial"
+  url: "https://arxiv.org/abs/1404.2000"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [math, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Short notes deriving KL divergence from the likelihood of observed data, which explains why minimising cross-entropy is maximum likelihood."
+  quality: 4
+  tags: [information-theory]
+
+- id: "mit-6-253-convex-analysis-optimization"
+  title: "Convex Analysis and Optimization (MIT 6.253, Spring 2012)"
+  short: "MIT 6.253 Convex Analysis"
+  provider: "MIT OpenCourseWare (Dimitri Bertsekas)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/6-253-convex-analysis-and-optimization-spring-2012/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [math]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "Bertsekas's graduate course on convexity, duality, saddle points and convex optimization algorithms, with lecture notes, problem sets and exams."
+  quality: 4
+  tags: [optimization, convex-optimization]
+
+- id: "hazan-lecture-notes-optimization-ml"
+  title: "Lecture Notes: Optimization for Machine Learning"
+  short: "Hazan: Optimization for ML"
+  provider: "Elad Hazan (Princeton)"
+  type: "book"
+  url: "https://arxiv.org/abs/1909.03550"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [math, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 25
+  summary: "Notes from a Princeton course and MLSS tutorials: convex analysis, gradient descent and its stochastic, regularised, adaptive and accelerated variants, now with Lean 4 proofs."
+  quality: 4
+  tags: [optimization]
+
+# ---- Mathematics of deep learning (2)
+
+- id: "vidal-mathematics-of-deep-learning"
+  title: "Mathematics of Deep Learning"
+  provider: "Vidal, Bruna, Giryes, Soatto"
+  type: "paper"
+  url: "https://arxiv.org/abs/1712.04741"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [math, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Short survey of the mathematical questions about deep networks: global optimality in training, geometric stability and invariance, and the structure of learned representations."
+  quality: 4
+  tags: [deep-learning-theory]
+
+- id: "mit-18-409-algorithmic-aspects-ml"
+  title: "Algorithmic Aspects of Machine Learning (MIT 18.409, Spring 2015)"
+  short: "MIT 18.409 Algorithmic ML"
+  provider: "MIT OpenCourseWare (Ankur Moitra)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/18-409-algorithmic-aspects-of-machine-learning-spring-2015/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [math, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 80
+  summary: "Provable algorithms for ML problems such as nonnegative matrix factorization, tensor decompositions, sparse coding and mixture learning, with lecture notes and problem sets."
+  quality: 4
+  tags: [learning-theory, linear-algebra]

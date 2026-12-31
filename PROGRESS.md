@@ -1508,3 +1508,14 @@ model, an LLM security platform with a red-team harness, a personal assistant wi
 coding system with a research paper. Each has a tech doc, a design, and a book (`books/y27-<code>.md`, 8,500 to 9,500
 words, 11 or 12 chapters with questions) that explains the intuition behind it. Every reference is a Library id.
 Screenshots were redrawn on CI for the five-set switcher and the larger Library.
+
+## The second 2027 batch: 285 rows where the Library was thin
+
+Six curators on the areas the 2027 plan needs and the Library had least of, every link opened on 2026-12-31 and
+duplicates checked: `library-curated-2027b-rust.yaml` (51: async Rust and Tokio, unsafe and atomics, Rust FFI and
+Rust on mobile), `-mobile.yaml` (59: Kotlin and Compose, Swift and SwiftUI, on-device ML), `-webgpu-vulkan.yaml`
+(54: WebGPU and wgpu, Vulkan 1.3, synchronization, GPU debugging), `-os-embedded-arch.yaml` (40: OS courses,
+embedded and RTOS, computer architecture), `-research-math.yaml` (40: experiments, statistics for ML, talks and
+reviewing, math for research) and `-career.yaml` (41: interviews, internships, resumes, open source, design docs).
+Resources: 8,849 to 9,134. Most documentation, book and blog hosts are blocked by this environment's network, so
+these shelves lean on talks, papers, official repos and university courses.

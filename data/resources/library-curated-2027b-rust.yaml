@@ -1,0 +1,842 @@
+# Async and systems Rust, and Rust across language boundaries (2026-12-31), added by the library curator.
+# Tokio and async internals (futures, wakers, executors, cancellation, io_uring), atomics and lock-free code, unsafe Rust,
+# performance and profiling, and FFI: C and C++, PyO3, and Rust on Android and iOS. The Library already holds the core
+# shelf (the async book, the Tokio guide, Rust Atomics and Locks, the Rustonomicon, the Rust Performance Book, Crust of
+# Rust, the PyO3 and maturin guides, crossbeam, loom, glommio, mini-redis), so this file adds only what was missing,
+# checked with scripts/library-new.ts. This environment blocked most Rust hosts (tokio.rs, doc.rust-lang.org, github.com,
+# *.github.io, docs.rs, cxx.rs, without.boats ...), so the rows are the talks and papers that could be opened: YouTube
+# talks were matched on title and owning channel through YouTube's oEmbed endpoint, arXiv papers on their abstract page,
+# all on 2026-12-31. None is on a plan.
+
+# ---- Futures, executors and the design of async Rust (7)
+
+- id: "talk-boats-zero-cost-async-io"
+  title: "RustLatam 2019 - Without Boats: Zero-Cost Async IO"
+  short: "Boats: Zero-Cost Async IO"
+  provider: "Rust Programming Language (RustLatam 2019)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=skos4B5x7qE"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The designer of Pin and async/await explains why Rust futures are poll-based state machines and how that makes async IO zero-cost."
+  quality: 5
+  priority: 1
+  tags: [async, futures]
+
+- id: "talk-gjengset-futures-async-await"
+  title: "The What and How of Futures and async/await in Rust"
+  short: "Gjengset: futures and async"
+  provider: "Jon Gjengset (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=9_3krAQtD2k"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Long-form walk through futures, polling, wakers, executors and what async/await desugars to, built up from first principles."
+  quality: 5
+  priority: 1
+  tags: [async, futures]
+
+- id: "talk-klabnik-journey-async-await"
+  title: "Rust's Journey to Async/Await"
+  short: "Klabnik: Journey to async"
+  provider: "InfoQ (QCon, Steve Klabnik)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=lJ3NC-R3gSI"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "History of async in Rust from green threads to futures 0.1 and async/await, and the technical reasons each design was chosen or dropped."
+  quality: 4
+  tags: [async]
+
+- id: "talk-klabnik-async-good-bad-ugly"
+  title: "Async Rust: the good, the bad, and the ugly - Steve Klabnik"
+  short: "Klabnik: async good/bad/ugly"
+  provider: "All Things Open"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=1zOd52_tUWg"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "A Rust core-team alumnus weighs where async Rust works well and where it still hurts, for readers deciding whether to use it."
+  quality: 4
+  tags: [async]
+
+- id: "talk-borsos-async-fn-editor-to-executable"
+  title: "async fn from Editor to Executable - Arpad Borsos - EuroRust 2023"
+  short: "async fn to executable"
+  provider: "EuroRust"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=id38OaSPioA"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Follows one async fn through the compiler, from AST to HIR to MIR, to show the generator state machine rustc actually emits."
+  quality: 4
+  tags: [async, compilers]
+
+- id: "interview-matsakis-async-lerche"
+  title: "Async Interview #3: Carl Lerche"
+  short: "Async Interview: Lerche"
+  provider: "Niko Matsakis (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=xpk0y8tfszE"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Rust language lead Niko Matsakis and Tokio's creator discuss the state of async Rust and what Tokio needs from the language and std."
+  quality: 4
+  tags: [async, tokio]
+
+- id: "paper-responsiveness-verification-async-runtimes"
+  title: "Modular Responsiveness Verification of Rust Async Runtimes"
+  short: "Verifying async runtimes"
+  provider: "arXiv (Li, Beschastnikh, Summers; ESOP 2027)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2610.09198"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "A modular proof technique for the liveness of async runtimes, showing that submitted tasks eventually make progress in optimised executors."
+  quality: 4
+  tags: [async, verification]
+
+# ---- Tokio in practice: runtime internals, cancellation, io_uring (10)
+
+- id: "talk-gjengset-decrusting-tokio"
+  title: "Decrusting the tokio crate"
+  provider: "Jon Gjengset (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=o2ob8zkeq2s"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Tour of Tokio's runtime, scheduler, IO driver, timers, sync primitives and spawn_blocking, read from the crate's own docs and source."
+  quality: 4
+  tags: [async, tokio]
+
+- id: "talk-rain-cancelling-async-rust"
+  title: "Rain: \"Cancelling Async Rust\" | RustConf 2025"
+  short: "Rain: Cancelling async Rust"
+  provider: "Rust Foundation (RustConf 2025)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=zrv5Cy1R7r4"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Oxide engineer on how dropping a future cancels it, the bugs this causes in select! loops, and patterns that keep cancellation correct."
+  quality: 4
+  tags: [async, tokio, cancellation]
+
+- id: "talk-lerche-high-performance-async-io-2015"
+  title: "RustCamp 2015 - Writing High Performance Async IO Apps by Carl Lerche"
+  short: "Lerche: async IO (2015)"
+  provider: "Confreaks (RustCamp 2015)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=CjQjEMw-snk"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Tokio's author introduces mio and readiness-based event loops over epoll and kqueue, the layer every Rust async runtime still sits on."
+  quality: 4
+  tags: [async, networking]
+
+- id: "talk-lamb-tokio-cpu-bound"
+  title: "TokioConf 2026 - Using Tokio for CPU-Bound Tasks (Works Really Well) by Andrew Lamb"
+  short: "Tokio for CPU-bound work"
+  provider: "Confreaks (TokioConf 2026)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=mMa1-87xy5Q"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "An Apache DataFusion maintainer on running CPU-heavy query work on a separate Tokio runtime, and why that beats a thread pool for analytics engines."
+  quality: 4
+  tags: [async, tokio, performance]
+
+- id: "talk-kimura-tokio-io-uring-file-io"
+  title: "TokioConf 2026 - Tokio's New io_uring-Based File I/O by Motoyuki Kimura"
+  short: "Tokio io_uring file IO"
+  provider: "Confreaks (TokioConf 2026)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=SUXA0QZ0Uu4"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.5
+  summary: "Short talk on Tokio's experimental io_uring backend for tokio::fs and what changes for file IO compared with the blocking thread pool."
+  quality: 4
+  tags: [async, tokio, io-uring]
+
+- id: "talk-gwo-bridging-epoll-io-uring"
+  title: "P99 CONF 2025 | Bridging epoll and io_uring in Async Rust by Tzu Gwo"
+  short: "epoll vs io_uring in Rust"
+  provider: "ScyllaDB (P99 CONF 2025)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=KGUliLTT_YI"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.5
+  summary: "Why Tokio's readiness-based epoll model fits io_uring's completion model poorly, and a design that bridges the two in one runtime."
+  quality: 4
+  tags: [async, io-uring]
+
+- id: "talk-wenger-io-uring-ktls-http"
+  title: "P99 CONF 2024 | Rust + io_uring + ktls: How Fast Can We Make HTTP? by Amos Wenger"
+  short: "io_uring + kTLS HTTP"
+  provider: "ScyllaDB (P99 CONF 2024)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=rIB8wNdSy_s"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.5
+  summary: "fasterthanli.me's author builds an HTTP/1 and HTTP/2 server on io_uring and kernel TLS and reports what the completion model costs and buys."
+  quality: 4
+  tags: [async, io-uring, networking]
+
+- id: "article-datadog-introducing-glommio"
+  title: "Introducing Glommio, a thread-per-core crate for Rust and Linux"
+  short: "Introducing Glommio"
+  provider: "Datadog Engineering Blog (Glauber Costa)"
+  type: "article"
+  url: "https://www.datadoghq.com/blog/engineering/introducing-glommio/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Design of a thread-per-core, io_uring-based Rust executor with no cross-thread work stealing, and when that beats a work-stealing runtime."
+  quality: 4
+  tags: [async, io-uring]
+
+- id: "talk-ho-lade-async-rust-meets-async-python"
+  title: "TokioConf 2026 - Async Rust Meets Async Python: How Daft runs... by Colin Ho, Srinivas Lade"
+  short: "Async Rust meets asyncio"
+  provider: "Confreaks (TokioConf 2026)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=vk4ym4ITG8Q"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.5
+  summary: "How the Daft query engine runs user-defined Python coroutines from a Tokio runtime, joining async Rust and asyncio across the FFI boundary."
+  quality: 4
+  tags: [async, tokio, ffi, pyo3]
+
+- id: "talk-embedded-async-all-the-way"
+  title: "Rust: Embedded, Async, All the Way"
+  short: "Embedded async Rust"
+  provider: "Eclipse Foundation (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=NeMYLJHxESg"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages, embedded]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Talk on using async Rust on microcontrollers from the hardware layer up to application code, as an alternative to an RTOS."
+  quality: 4
+  tags: [async, embedded]
+
+# ---- Atomics, lock-free code and concurrency (7)
+
+- id: "talk-gjengset-lock-free-to-wait-free"
+  title: "Lock-Free to Wait-Free Simulation in Rust"
+  short: "Lock-free to wait-free"
+  provider: "Jon Gjengset (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=Bw8-vvtA-E8"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Live-coded implementation in Rust of the paper 'A Practical Wait-Free Simulation for Lock-Free Data Structures' (first of two streams)."
+  quality: 4
+  tags: [concurrency, lock-free, atomics]
+
+- id: "talk-gjengset-cost-of-concurrency-coordination"
+  title: "The Cost of Concurrency Coordination with Jon Gjengset"
+  short: "Cost of concurrency"
+  provider: "Jane Street (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=tND-wBBZ8RY"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [systems, languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "What coordination between threads really costs, from Amdahl's law down to CPU cache lines, and how to design concurrent code that needs less of it."
+  quality: 4
+  tags: [concurrency, performance]
+
+- id: "talk-gjengset-rust-at-speed-concurrent-db"
+  title: "Rust at speed — building a fast concurrent database"
+  short: "Rust at speed (Noria)"
+  provider: "Jon Gjengset (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=s19G6n0UjsM"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Guest lecture on the Noria database and its evmap, a read-optimised concurrent map that keeps readers lock-free with two copies swapped by writers."
+  quality: 4
+  tags: [concurrency, lock-free, databases]
+
+- id: "paper-practical-analysis-rust-concurrency"
+  title: "A Practical Analysis of Rust's Concurrency Story"
+  short: "Rust's concurrency story"
+  provider: "arXiv (Saligrama, Shen, Gjengset)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1904.12210"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Builds a concurrent hash map in Rust and measures how the type system and Send/Sync catch data races without serialising the program."
+  quality: 4
+  tags: [concurrency]
+
+- id: "paper-fearless-concurrency-real-world-rust"
+  title: "Fearless Concurrency? Understanding Concurrent Programming Safety in Real-World Rust Software"
+  short: "Fearless concurrency? study"
+  provider: "arXiv (Yu, Song, Zhang)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1902.01906"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Study of how real Rust projects use threads, locks and channels and which concurrency bugs, such as deadlocks, the compiler still lets through."
+  quality: 4
+  tags: [concurrency]
+
+- id: "paper-verifying-rust-arc-c20"
+  title: "An approach for modularly verifying the core of Rust's atomic reference counting algorithm against the (Y)C20 memory consistency model"
+  short: "Verifying Arc under C20"
+  provider: "arXiv (Jacobs, Fasse)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2505.00449"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Verifies the relaxed-atomics core of std's Arc against the C20 memory model, a worked case of reasoning about Acquire, Release and fences."
+  quality: 4
+  tags: [atomics, memory-model, verification]
+
+- id: "paper-rustmc-concurrent-rust"
+  title: "RustMC: Automated Verification of Real-World Concurrent Rust"
+  short: "RustMC model checker"
+  provider: "arXiv (Pearce, Lange, O'Keeffe)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2502.06293"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "A stateless model checker built on GenMC that explores thread interleavings and weak-memory behaviours of unmodified Rust programs and their C dependencies."
+  quality: 4
+  tags: [concurrency, atomics, verification]
+
+# ---- Unsafe Rust and undefined behaviour (8)
+
+- id: "talk-jung-whats-the-deal-unsafe-rust"
+  title: "Ralf Jung: What's the deal with unsafe Rust? [Scala Days 2025 Keynote]"
+  short: "Jung: unsafe Rust keynote"
+  provider: "Scala Days Conferences (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=YwABQ9eYQv4"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The RustBelt and Miri lead explains how safe abstractions are built on unsafe code and what makes such an abstraction sound."
+  quality: 4
+  tags: [unsafe]
+
+- id: "talk-cacm-safe-systems-programming-rust"
+  title: "April 2021 CACM: Safe Systems Programming in Rust"
+  short: "CACM: Safe systems in Rust"
+  provider: "Association for Computing Machinery (ACM)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=6207KuNEx3s"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "Short video for the CACM article by Jung, Jourdan, Krebbers and Dreyer on ownership, safe APIs over unsafe code, and proving them sound."
+  quality: 4
+  tags: [unsafe]
+
+- id: "talk-poveda-miri-ub-foreign-functions"
+  title: "Christian Poveda - Miri, Undefined Behavior and Foreign Functions — RustFest Global 2020"
+  short: "Miri, UB and FFI"
+  provider: "Rust Programming Language (RustFest Global 2020)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=ltayS6B8kGM"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "How to check unsafe code for undefined behaviour with Miri, and how Miri handles programs that call foreign functions."
+  quality: 4
+  tags: [unsafe, miri, ffi]
+
+- id: "talk-deckers-ffi-in-miri"
+  title: "FFI in Miri at 8000 segfaults per second (Nia Deckers at RustWeek)"
+  short: "FFI in Miri"
+  provider: "RustNL (RustWeek)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=9X-ngiKo_Y0"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.5
+  summary: "Extending Miri so it can run real native code behind FFI calls and still track the Rust side's undefined behaviour."
+  quality: 4
+  tags: [unsafe, miri, ffi]
+
+- id: "talk-boxy-non-binary-rust"
+  title: "Non-binary Rust: Between Safe and Unsafe - Boxy Uwu | EuroRust 2024"
+  short: "Between safe and unsafe"
+  provider: "EuroRust"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=KGLsKpMHJdw"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.5
+  summary: "Refactoring unsafe code in Bevy's ECS to win back as many borrow-checker and type-system guarantees as possible."
+  quality: 4
+  tags: [unsafe]
+
+- id: "paper-safety-requirements-unsafe-rust"
+  title: "Is unsafe an Achilles' Heel? A Comprehensive Study of Safety Requirements in Unsafe Rust Programming"
+  short: "Unsafe safety requirements"
+  provider: "arXiv (Cui, Sun, Xu, Zhou)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2308.04785"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Catalogues the safety requirements of std's unsafe APIs and shows how inconsistent their documentation is, with a taxonomy to follow."
+  quality: 4
+  tags: [unsafe]
+
+- id: "paper-unsafe-code-encapsulation"
+  title: "Characterizing Unsafe Code Encapsulation In Real-world Rust Systems"
+  short: "Unsafe encapsulation study"
+  provider: "arXiv (Rao, Yang, Xu)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2406.07936"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "How real Rust systems wrap unsafe code in safe functions ('interior unsafe'), and the patterns that make that encapsulation sound or unsound."
+  quality: 4
+  tags: [unsafe]
+
+- id: "talk-hafiz-wrangling-memory-leaks"
+  title: "Wrangling memory leaks where you thought they could never happen - Ayaz Hafiz - EuroRust 2023"
+  short: "Memory leaks in safe Rust"
+  provider: "EuroRust"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=bapCBzy4yBw"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Case study of a Rust application whose memory kept climbing after launch, and how the leaks were tracked down."
+  quality: 4
+  tags: [performance, memory]
+
+# ---- Rust performance and profiling (3)
+
+- id: "talk-jenson-rust-profiling-benchmarking"
+  title: "RustConf 2017 - Improving Rust Performance Through Profiling and Benchmarking by Steve Jenson"
+  short: "Profiling and benchmarking"
+  provider: "Rust Programming Language (RustConf 2017)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=hTHp0gjWMLQ"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Compares the profilers and benchmark harnesses available for Rust and how to read their output to find real hot spots."
+  quality: 4
+  tags: [performance, profiling]
+
+- id: "talk-pastel-memory-allocators-performance"
+  title: "The Impact of Memory Allocators on Performance: A Deep Dive - Arthur Pastel | EuroRust 2024"
+  short: "Memory allocators deep dive"
+  provider: "EuroRust"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=pJ-FRRB5E84"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "How memory allocation and the choice of global allocator affect the speed and memory use of Rust programs."
+  quality: 4
+  tags: [performance, memory]
+
+- id: "talk-influxdb-performance-profiling-rust"
+  title: "InfluxDB IOx Tech Talks: Performance Profiling in Rust"
+  short: "IOx: profiling in Rust"
+  provider: "InfluxData (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=_ZNcg-nAVTM"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "How the InfluxDB IOx team finds performance problems in a large Rust database, from an internal tech-talk series."
+  quality: 4
+  tags: [performance, profiling]
+
+# ---- Rust and C, C++ across the FFI boundary (8)
+
+- id: "talk-oconnor-rust-to-c-and-back"
+  title: "From Rust to C and Back Again: an introduction to \"foreign functions\""
+  short: "Rust to C and back"
+  provider: "Jack O'Connor (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=LLAUzghhNHg"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Introduction to calling C from Rust and Rust from C: extern \"C\", the C ABI, linking, and what unsafe means at the boundary."
+  quality: 4
+  tags: [ffi]
+
+- id: "talk-wolverson-rust-c-cpp-interop"
+  title: "\"Rust, C and C++ Interoperability\" by Herbert Wolverson"
+  short: "Rust, C and C++ interop"
+  provider: "Rust Nation UK"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=YJPCMLI5Bl4"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Talk on making Rust work with existing C and C++ code, the usual situation when Rust is added to an established codebase."
+  quality: 4
+  tags: [ffi, cpp]
+
+- id: "talk-mandry-cramer-fine-grained-cpp-interop"
+  title: "Tyler Mandry & Taylor Cramer: \"Fine-Grained C++ Interop\" | RustConf 2025"
+  short: "Fine-grained C++ interop"
+  provider: "Rust Foundation (RustConf 2025)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=Z5M4NIWoMJQ"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.5
+  summary: "Google engineers on adopting Rust inside very large C++ codebases with fine-grained, generated bindings rather than a narrow C API."
+  quality: 4
+  tags: [ffi, cpp]
+
+- id: "talk-sankel-rust-cpp-interop"
+  title: "David Sankel – Rust and C++ Interop"
+  short: "Sankel: Rust and C++ interop"
+  provider: "timClicks (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=xihX4RzStYk"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Adobe engineer and C++ committee member on what blocks smooth Rust and C++ interop and the work under way to fix it."
+  quality: 4
+  tags: [ffi, cpp]
+
+- id: "talk-hunger-rust-and-cpp-eurorust"
+  title: "Rust and C++ - Tobias Hunger - EuroRust 2022"
+  short: "Rust and C++ (EuroRust)"
+  provider: "EuroRust"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=WQAMJDS1tv4"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Talk on using Rust and C++ together in one codebase and the tools for bridging the two languages."
+  quality: 4
+  tags: [ffi, cpp]
+
+- id: "paper-ub-across-ffi-boundaries"
+  title: "A Study of Undefined Behavior Across Foreign Function Boundaries in Rust Libraries"
+  short: "UB across FFI boundaries"
+  provider: "arXiv (McCormack, Sunshine, Aldrich)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2404.11671"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Runs Miri together with an LLVM interpreter on Rust libraries that call C, finding real undefined behaviour and aliasing violations across the boundary."
+  quality: 4
+  tags: [ffi, unsafe, miri]
+
+- id: "paper-unsafe-rust-interoperation-mixed-methods"
+  title: "A Mixed-Methods Study on the Implications of Unsafe Rust for Interoperation, Encapsulation, and Tooling"
+  short: "Unsafe Rust and interop"
+  provider: "arXiv (McCormack, Dougan, Estep, Hibshi et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2404.02230"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Interviews and a survey of Rust developers on how they reason about foreign calls and unsafe code, and where today's tools fall short."
+  quality: 4
+  tags: [ffi, unsafe]
+
+- id: "paper-safeffi-sanitization"
+  title: "SafeFFI: Efficient Sanitization at the Boundary Between Safe and Unsafe Code in Rust and Mixed-Language Applications"
+  short: "SafeFFI"
+  provider: "arXiv (Braunsdorf, Lange, Hohentanner, Horsch)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2510.20688"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Moves sanitizer checks to the boundary between unsafe and safe code, cutting the cost of memory-safety instrumentation in mixed Rust and C binaries."
+  quality: 4
+  tags: [ffi, unsafe]
+
+# ---- Rust and Python: PyO3 and maturin (4)
+
+- id: "talk-ganssle-python-extensions-rust"
+  title: "Paul Ganssle - Build your Python Extensions with Rust!"
+  short: "Python extensions in Rust"
+  provider: "EuroPython Conference"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=FolV-xUD3Ko"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "A CPython core developer on writing Python extension modules in Rust instead of C, and why the safety trade is worth it."
+  quality: 4
+  tags: [ffi, pyo3, python]
+
+- id: "talk-pyo3-101-pycon-de"
+  title: "PyO3 101 - Writing Python modules in Rust [PyCon DE & PyData Berlin 2024]"
+  short: "PyO3 101 workshop"
+  provider: "PyCon DE"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=FWkCPYl_58M"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 1.5
+  summary: "Introductory session on writing Python modules in Rust with PyO3, for Python developers new to Rust."
+  quality: 4
+  tags: [ffi, pyo3, python]
+
+- id: "talk-colvin-pydantic-v2-rust"
+  title: "Talks - Samuel Colvin: How Pydantic V2 leverages Rust's Superpowers"
+  short: "Pydantic V2 and Rust"
+  provider: "PyCon US"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=pWZw7hYoRVU"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "How Pydantic moved its validation core to Rust with PyO3 and what that did for speed, a widely used production PyO3 case."
+  quality: 4
+  tags: [ffi, pyo3, python]
+
+- id: "paper-rust-vs-c-python-bindings"
+  title: "Rust vs. C for Python Libraries: Evaluating Rust-Compatible Bindings Toolchains"
+  short: "PyO3 vs ctypes vs cffi"
+  provider: "arXiv (Amaral, Ferreira, Goldman)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2507.00264"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Benchmarks PyO3 against ctypes and cffi for calling native code from Python, on both speed and ease of use."
+  quality: 4
+  tags: [ffi, pyo3, python]
+
+# ---- Rust on Android and iOS (4)
+
+- id: "talk-pace-interop-android-ios-wasm"
+  title: "RustLatam 2019 - Otavio Pace: Interop with Android, IOS and WASM in the same project"
+  short: "Rust for Android, iOS, WASM"
+  provider: "Rust Programming Language (RustLatam 2019)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=W-HUyTwV4LA"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "One Rust library shipped to Android, iOS and the web (WebAssembly) from the same project, and the interop needed for each target."
+  quality: 4
+  tags: [ffi, mobile]
+
+- id: "talk-rust-meets-mobile-lyft"
+  title: "Rust meets mobile"
+  short: "Rust meets mobile (Lyft)"
+  provider: "The Linux Foundation (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=Q7q-rUcLy0I"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Lyft engineers on building Rust for iOS and Android with Bazel so both apps share one foundational core."
+  quality: 4
+  tags: [ffi, mobile]
+
+- id: "talk-harris-single-rust-core-crux"
+  title: "iOS, Android and Web applications that share a single Rust core - Stuart Harris"
+  short: "One Rust core for mobile"
+  provider: "Rust Nation UK"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=cWCZms92-1g"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Writing an app's logic once in a shared Rust core and putting native iOS, Android and web front ends on top of it."
+  quality: 4
+  tags: [ffi, mobile]
+
+- id: "talk-eshaq-kotlin-and-rust"
+  title: "Crossing The Barrier Between Kotlin and Rust (and back)!"
+  short: "Kotlin and Rust interop"
+  provider: "Kotlin by JetBrains (Tarik Eshaq)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=cUKcrfdFRqk"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "A Mozilla engineer on how Firefox's Android app calls shared Rust components from Kotlin and back, and the bindings that make it work."
+  quality: 4
+  tags: [ffi, mobile, uniffi]

@@ -1,0 +1,876 @@
+# WebGPU, wgpu and WGSL, and modern Vulkan: WebGPU talks and native implementations (webgpu.h, wgpu-native, gpu.cpp),
+# compute shaders and GPU-driven work on WebGPU, Vulkan 1.3 features (dynamic rendering, synchronization2, descriptor
+# indexing, descriptor buffers, buffer device address, shader objects, bindless), Vulkan synchronization, ray queries and
+# GPU-driven rendering in Vulkan, and GPU debugging and profiling tools (RenderDoc, PIX, Nsight Graphics, Aftermath, RGP,
+# RGD, GFXReconstruct, WebGPU Inspector).
+# Fills gaps around the Library's existing rows: WebGPU Fundamentals, Learn WebGPU for C++, Learn Wgpu, the WebGPU and
+# WGSL specs, WebGPU Best Practices, WebGPU Samples, wgpu, the Vulkan Tutorial, vkguide, the Khronos Vulkan Guide and its
+# synchronization chapters, the 1.3 spec, the Khronos and Sascha Willems sample repos, the Vulkan ray tracing tutorials,
+# the classic synchronization explainers, RenderDoc's docs and Nsight Graphics were already there.
+# Added by the library curator on 2026-12-31. NVIDIA pages were opened with curl; YouTube videos were matched on title
+# and owner channel through YouTube's oEmbed endpoint; GitHub repos and sample folders were checked by cloning them and
+# reading their READMEs and docs.
+
+
+# ---- WebGPU and WGSL: talks and lectures (4)
+- id: "youtube-introducing-webgpu-google-io-2023"
+  title: "Introducing WebGPU: Unlocking modern GPU access for JavaScript"
+  short: "Introducing WebGPU (I/O 23)"
+  provider: "Chrome for Developers (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=m6T-Mq1BPXg"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Corentin Wallez and Brandon Jones on why WebGPU replaces WebGL, what the API looks like, compute on the web and what came after the Chrome 113 launch."
+  quality: 4
+  tags: [webgpu, conference-talks]
+
+- id: "youtube-cis565-introduction-to-webgpu-2023"
+  title: "Introduction to WebGPU - CIS 565 GPU Programming Fall 2023"
+  short: "CIS 565: Intro to WebGPU"
+  provider: "Brandon Jones for UPenn CIS 565 (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=41pC1MLMVdA"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "A guest lecture in Penn's CIS 565 GPU programming course by Brandon Jones, a WebGPU spec editor, introducing the API and WGSL."
+  quality: 4
+  tags: [webgpu, wgsl]
+
+- id: "youtube-vulkanised-2024-webgpu-vulkan-backend-android"
+  title: "Vulkanised 2024: Preparing WebGPU's Vulkan Backend for Android - Brandon Jones"
+  short: "WebGPU on Android Vulkan"
+  provider: "Khronos Vulkan (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=qoIODegjaIE"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "A WebGPU spec editor on the work of shipping Chrome's WebGPU on Android over Vulkan: what the backend needs from mobile Vulkan drivers."
+  quality: 4
+  tags: [webgpu, vulkan, conference-talks]
+
+- id: "youtube-vulkanised-2024-vulkan-sync-for-webgpu"
+  title: "Vulkanised 2024: Vulkan Synchronization for WebGPU - Albin Bernhardsson"
+  short: "Vulkan sync for WebGPU"
+  provider: "Khronos Vulkan (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=SH0N4QmioUw"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "An Arm engineer on the Vulkan synchronization a WebGPU implementation has to insert for you, a view of what WebGPU's implicit model hides."
+  quality: 4
+  tags: [webgpu, vulkan-synchronization, conference-talks]
+
+
+# ---- WebGPU and wgpu: native implementations and examples (5)
+- id: "github-webgpu-native-webgpu-headers"
+  title: "WebGPU Headers (webgpu.h)"
+  provider: "webgpu-native (Dawn and wgpu teams)"
+  type: "repo"
+  url: "https://github.com/webgpu-native/webgpu-headers"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "The stable C header shared by Dawn and wgpu-native, with docs on where the native C API differs from the JavaScript WebGPU API."
+  quality: 4
+  reference: true
+  tags: [webgpu, reference]
+
+- id: "github-gfx-rs-wgpu-native"
+  title: "wgpu-native"
+  provider: "gfx-rs"
+  type: "repo"
+  url: "https://github.com/gfx-rs/wgpu-native"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "wgpu exposed through the standard webgpu.h C API, with the list of bindings for C, C++, Python, Go, Zig, Java and other languages."
+  quality: 4
+  reference: true
+  tags: [wgpu, webgpu]
+
+- id: "github-gfx-rs-wgpu-examples"
+  title: "wgpu examples"
+  provider: "gfx-rs"
+  type: "repo"
+  url: "https://github.com/gfx-rs/wgpu/tree/trunk/examples"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "The official wgpu sample set: hello-workgroups and hello-synchronization for compute, boids, shadows, MSAA, timestamp queries, mesh shaders and ray-query scenes."
+  quality: 4
+  tags: [wgpu, compute-shaders, ray-queries]
+
+- id: "youtube-optimizing-wgpu-data-driven-design"
+  title: "Optimizing wgpu with Data Driven Design"
+  short: "wgpu data-driven design"
+  provider: "Connor Fitzgerald, Rust Graphics Meetup #2 (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=DDG4bcGs7zM"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "A wgpu maintainer on the data-driven design work behind the performance gains in wgpu 0.13; a rare look at wgpu's internals."
+  quality: 4
+  tags: [wgpu, conference-talks]
+
+- id: "github-answerdotai-gpu-cpp"
+  title: "gpu.cpp"
+  provider: "Answer.AI"
+  type: "repo"
+  url: "https://github.com/AnswerDotAI/gpu.cpp"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "A small header-only C++20 layer over Dawn for portable GPU compute: WGSL kernels on Metal, Vulkan and the browser without descriptor boilerplate."
+  quality: 4
+  tags: [webgpu, compute-shaders]
+
+
+# ---- Compute shaders and GPU-driven work on WebGPU (3)
+- id: "youtube-compute-shader-101-raph-levien"
+  title: "Compute shader 101"
+  provider: "Raph Levien (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=DZRn_jNZjbw"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Raph Levien's introduction to portable compute shaders as an alternative to CUDA: the execution model and how to start, with runnable wgpu samples."
+  quality: 4
+  tags: [compute-shaders, webgpu]
+
+- id: "github-googlefonts-compute-shader-101"
+  title: "Sample code for Compute Shader 101"
+  short: "Compute Shader 101 code"
+  provider: "Raph Levien (Google Fonts)"
+  type: "repo"
+  url: "https://github.com/googlefonts/compute-shader-101"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "The talk's runnable wgpu code: a hello-world compute app and a compute shader toy, with suggested exercises such as porting a prefix sum."
+  quality: 4
+  tags: [compute-shaders, wgpu]
+
+- id: "github-toji-webgpu-clustered-shading"
+  title: "WebGPU Clustered Forward Shading"
+  short: "WebGPU clustered shading"
+  provider: "Brandon Jones (toji)"
+  type: "repo"
+  url: "https://github.com/toji/webgpu-clustered-shading"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "A clustered forward renderer where compute passes build the light clusters each frame, with a naive WebGL 2 path to compare against."
+  quality: 4
+  tags: [webgpu, compute-shaders, gpu-driven-rendering]
+
+
+# ---- Vulkan 1.3: dynamic rendering, descriptors, bindless and modern setup (14)
+- id: "github-saschawillems-howtovulkan"
+  title: "How to Vulkan in 2026"
+  short: "How to Vulkan in 2026"
+  provider: "Sascha Willems"
+  type: "repo"
+  url: "https://github.com/SaschaWillems/HowToVulkan"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "A short modern Vulkan tutorial, text and C++ source, built on dynamic rendering, synchronization2, buffer device address and descriptor indexing from day one."
+  quality: 5
+  priority: 1
+  tags: [vulkan-1-3, dynamic-rendering, bindless]
+
+- id: "youtube-vulkanised-2025-vulkan-renderer-in-2025"
+  title: "Vulkanised 2025: So You Want to Write a Vulkan Renderer in 2025 - Charles Giessen"
+  short: "Vulkan renderer in 2025"
+  provider: "Khronos Vulkan (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=7CtjMfDdTdg"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "A LunarG engineer's map of which Vulkan features to use in a new renderer today (dynamic rendering, sync2, BDA, descriptor indexing) and which legacy paths to skip."
+  quality: 5
+  priority: 1
+  tags: [vulkan-1-3, conference-talks]
+
+- id: "youtube-modern-vulkan-scene-rendering-2-5-hours"
+  title: "Modern Vulkan Scene Rendering in 2.5 Hours (Bindless, Multi-Draw, Buffer Device Address)"
+  short: "Modern Vulkan scene render"
+  provider: "constref (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=G5EECLl0CSE"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "A 2.5-hour walkthrough of a modern Vulkan scene renderer built on bindless descriptors, multi-draw indirect and buffer device address."
+  quality: 4
+  tags: [bindless, gpu-driven-rendering, vulkan-1-3]
+
+- id: "youtube-vulkanised-2023-bindless-rendering-pipeline"
+  title: "Vulkanised 2023: Setting up a bindless rendering pipeline"
+  short: "Vulkanised: bindless setup"
+  provider: "Khronos Vulkan (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=nC-MvEaVs4g"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "A Vulkanised 2023 talk on setting up a bindless rendering pipeline in Vulkan with descriptor indexing."
+  quality: 4
+  tags: [bindless, descriptor-indexing, conference-talks]
+
+- id: "github-vulkan-samples-dynamic-rendering"
+  title: "Dynamic Rendering (Vulkan Samples)"
+  provider: "Khronos Group"
+  type: "repo"
+  url: "https://github.com/KhronosGroup/Vulkan-Samples/tree/main/samples/extensions/dynamic_rendering"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Khronos sample and write-up for VK_KHR_dynamic_rendering, core in 1.3: rendering attachments without render pass or framebuffer objects."
+  quality: 4
+  tags: [dynamic-rendering, vulkan-1-3]
+
+- id: "github-vulkan-samples-descriptor-indexing"
+  title: "Descriptor indexing (Vulkan Samples)"
+  provider: "Khronos Group"
+  type: "repo"
+  url: "https://github.com/KhronosGroup/Vulkan-Samples/tree/main/samples/extensions/descriptor_indexing"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Long explained sample of descriptor indexing: update-after-bind, partially bound and variable-count arrays, and non-uniform indexing for bindless textures."
+  quality: 4
+  tags: [descriptor-indexing, bindless]
+
+- id: "github-vulkan-samples-descriptor-buffer-basic"
+  title: "Descriptor buffers (Vulkan Samples)"
+  provider: "Khronos Group"
+  type: "repo"
+  url: "https://github.com/KhronosGroup/Vulkan-Samples/tree/main/samples/extensions/descriptor_buffer_basic"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "VK_EXT_descriptor_buffer explained with code: descriptors written straight into buffer memory instead of pools and sets."
+  quality: 4
+  tags: [descriptor-buffer, bindless]
+
+- id: "github-vulkan-samples-buffer-device-address"
+  title: "Buffer device address (Vulkan Samples)"
+  provider: "Khronos Group"
+  type: "repo"
+  url: "https://github.com/KhronosGroup/Vulkan-Samples/tree/main/samples/extensions/buffer_device_address"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Sample and walkthrough of buffer device address: raw GPU pointers in shaders, the building block of pointer-based bindless designs."
+  quality: 4
+  tags: [buffer-device-address, bindless]
+
+- id: "github-vulkan-samples-shader-object"
+  title: "Shader Object (Vulkan Samples)"
+  provider: "Khronos Group"
+  type: "repo"
+  url: "https://github.com/KhronosGroup/Vulkan-Samples/tree/main/samples/extensions/shader_object"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "VK_EXT_shader_object with a detailed write-up: binding shader stages and fully dynamic state with no pipeline objects."
+  quality: 4
+  tags: [shader-object, vulkan-1-3]
+
+- id: "nvidia-blog-vulkan-dos-donts"
+  title: "Tips and Tricks: Vulkan Dos and Don'ts"
+  provider: "NVIDIA Technical Blog"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/vulkan-dos-donts/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "NVIDIA's checklist for Vulkan engines: command buffers, pipelines, memory, descriptors, barriers and queues, each as a short do or don't."
+  quality: 4
+  tags: [vulkan-performance]
+
+- id: "nvidia-blog-advanced-api-performance-descriptors"
+  title: "Advanced API Performance: Descriptors"
+  provider: "NVIDIA Technical Blog"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/advanced-api-performance-descriptors/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.5
+  summary: "Short recommendations on descriptor sets, tables and bindless heaps for DX12 and Vulkan on NVIDIA GPUs, including the descriptor limits to stay under."
+  quality: 4
+  tags: [bindless, vulkan-performance]
+
+- id: "github-charles-lunarg-vk-bootstrap"
+  title: "vk-bootstrap"
+  provider: "Charles Giessen"
+  type: "repo"
+  url: "https://github.com/charles-lunarg/vk-bootstrap"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "A small library that does instance creation, device selection, queue lookup and swapchain setup so a Vulkan project starts at the interesting part."
+  quality: 4
+  reference: true
+  tags: [vulkan-tools]
+
+- id: "github-zeux-volk"
+  title: "volk"
+  provider: "Arseny Kapoulkine"
+  type: "repo"
+  url: "https://github.com/zeux/volk"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "A meta-loader that loads Vulkan entry points directly from the driver, skipping loader dispatch and picking up extension functions automatically."
+  quality: 4
+  reference: true
+  tags: [vulkan-tools]
+
+- id: "github-nvidia-rtx-nvrhi"
+  title: "NVRHI (NVIDIA Rendering Hardware Interface)"
+  short: "NVRHI"
+  provider: "NVIDIA"
+  type: "repo"
+  url: "https://github.com/NVIDIA-RTX/NVRHI"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "A thin abstraction over D3D12 and Vulkan 1.3 with automatic barrier placement and resource lifetime tracking; a readable model of how engines wrap the APIs."
+  quality: 4
+  reference: true
+  tags: [vulkan-1-3, rhi]
+
+
+# ---- Vulkan synchronization (8)
+- id: "github-vulkan-samples-synchronization-2"
+  title: "Synchronization2 (Vulkan Samples)"
+  provider: "Khronos Group"
+  type: "repo"
+  url: "https://github.com/KhronosGroup/Vulkan-Samples/tree/main/samples/extensions/synchronization_2"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The compute N-body sample ported to VK_KHR_synchronization2, core in 1.3, showing the new barrier, stage and access structures side by side with the old ones."
+  quality: 4
+  tags: [vulkan-synchronization, vulkan-1-3]
+
+- id: "github-vulkan-samples-timeline-semaphore"
+  title: "Timeline semaphore (Vulkan Samples)"
+  provider: "Khronos Group"
+  type: "repo"
+  url: "https://github.com/KhronosGroup/Vulkan-Samples/tree/main/samples/extensions/timeline_semaphore"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Timeline semaphores explained with a multi-threaded sample: host and device waits and signals on one counter, replacing many binary semaphores and fences."
+  quality: 4
+  tags: [vulkan-synchronization]
+
+- id: "youtube-vulkanised-2024-vulkan-sync-made-easy"
+  title: "Vulkanised 2024: Vulkan Synchronization Made Easy - Grigory Dzhavadyan"
+  short: "Vulkan sync made easy"
+  provider: "Khronos Vulkan (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=d15RXWp1Rqo"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "A Vulkanised 2024 talk that sets out a simpler way to think about Vulkan barriers, semaphores and fences."
+  quality: 4
+  tags: [vulkan-synchronization, conference-talks]
+
+- id: "youtube-vulkanised-2024-sync-validation-effectively"
+  title: "Vulkanised 2024: Using Vulkan Synchronization Validation Effectively - John Zulauf"
+  short: "Sync validation, in depth"
+  provider: "Khronos Vulkan (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=ahU8-fB3J6k"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "LunarG's synchronization validation developer on using SyncVal to find missing or wrong barriers, and how to read the hazards it reports."
+  quality: 4
+  tags: [vulkan-synchronization, debugging, conference-talks]
+
+- id: "github-vulkan-validationlayers-syncval-usage"
+  title: "Synchronization Validation (Vulkan Validation Layers docs)"
+  short: "SyncVal usage guide"
+  provider: "Khronos Group and LunarG"
+  type: "tutorial"
+  url: "https://github.com/KhronosGroup/Vulkan-ValidationLayers/blob/main/docs/syncval_usage.md"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "How to turn on SyncVal, what each hazard type means, and how to read its messages to find a missing or wrong barrier."
+  quality: 4
+  tags: [vulkan-synchronization, debugging]
+
+- id: "github-tobski-simple-vulkan-synchronization"
+  title: "Simplified Vulkan Synchronization"
+  short: "Simple Vulkan sync"
+  provider: "Tobias Hector"
+  type: "repo"
+  url: "https://github.com/Tobski/simple_vulkan_synchronization"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "A single-header library from a Vulkan spec editor that collapses stage and access flags into about 40 usage types; its tables teach which combinations are valid."
+  quality: 4
+  tags: [vulkan-synchronization]
+
+- id: "nvidia-blog-advanced-api-performance-barriers"
+  title: "Advanced API Performance: Barriers"
+  provider: "NVIDIA Technical Blog"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/advanced-api-performance-barriers/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.5
+  summary: "What barriers cost on NVIDIA GPUs and how to batch and narrow them in DX12 and Vulkan without losing correctness."
+  quality: 4
+  tags: [vulkan-synchronization, vulkan-performance]
+
+- id: "nvidia-blog-advanced-api-performance-synchronization"
+  title: "Advanced API Performance: Synchronization"
+  provider: "NVIDIA Technical Blog"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/advanced-api-performance-synchronization/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.5
+  summary: "Fences, semaphores and queue waits on NVIDIA hardware: why not to use them in place of barriers and how to keep the GPU free of bubbles."
+  quality: 4
+  tags: [vulkan-synchronization, vulkan-performance]
+
+
+# ---- Ray queries and GPU-driven rendering in Vulkan (6)
+- id: "github-vulkan-samples-ray-queries"
+  title: "Basic ray queries (Vulkan Samples)"
+  provider: "Khronos Group"
+  type: "repo"
+  url: "https://github.com/KhronosGroup/Vulkan-Samples/tree/main/samples/extensions/ray_queries"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "VK_KHR_ray_query in a fragment shader: Sponza with shadows cast by inline rays against an acceleration structure, no ray tracing pipeline needed."
+  quality: 4
+  tags: [ray-queries, ray-tracing]
+
+- id: "github-saschawillems-vulkan-rayquery-example"
+  title: "Ray queries for ray traced shadows (Vulkan example)"
+  short: "Sascha Willems ray query"
+  provider: "Sascha Willems"
+  type: "repo"
+  url: "https://github.com/SaschaWillems/Vulkan/tree/master/examples/rayquery"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "A compact, readable ray-query example: building the acceleration structures and tracing shadow rays inline from a fragment shader."
+  quality: 4
+  tags: [ray-queries, ray-tracing]
+
+- id: "nvidia-blog-bringing-hlsl-ray-tracing-to-vulkan"
+  title: "Bringing HLSL Ray Tracing to Vulkan"
+  provider: "NVIDIA Technical Blog"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/bringing-hlsl-ray-tracing-to-vulkan/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "How DXC compiles DXR-style HLSL to SPIR-V for Vulkan ray tracing, and the binding and shader-stage mappings between the two APIs."
+  quality: 4
+  tags: [ray-tracing, hlsl]
+
+- id: "youtube-vulkanised-2026-gpu-driven-rendering-quest"
+  title: "Vulkanised 2026: GPU-Driven Rendering in the Quest 2 and 3"
+  short: "GPU-driven on Quest"
+  provider: "Khronos Vulkan (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=H39hUNiweYg"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "A Vulkanised 2026 talk on GPU-driven rendering on Meta's Quest 2 and 3 mobile VR hardware."
+  quality: 4
+  tags: [gpu-driven-rendering, conference-talks]
+
+- id: "youtube-vulkanised-2023-mesh-shading-best-practices"
+  title: "Vulkanised 2023: Mesh shading best practices"
+  short: "Mesh shading practices"
+  provider: "Khronos Vulkan (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=g9FoZcEQlbA"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "A Vulkanised 2023 talk on best practices for mesh and task shaders in Vulkan, the stages behind meshlet-based GPU culling."
+  quality: 4
+  tags: [mesh-shaders, gpu-driven-rendering, conference-talks]
+
+- id: "nvidia-blog-new-vulkan-device-generated-commands"
+  title: "New: Vulkan Device Generated Commands"
+  short: "Device generated commands"
+  provider: "NVIDIA Technical Blog"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/new-vulkan-device-generated-commands/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "The extension that lets the GPU write its own draw and state-change commands, with how it compares to multi-draw indirect for GPU-driven renderers."
+  quality: 4
+  tags: [gpu-driven-rendering]
+
+
+# ---- GPU debugging and profiling: RenderDoc, PIX, Nsight Graphics and vendor tools (14)
+- id: "nvidia-nsight-graphics-documentation"
+  title: "Nsight Graphics Documentation"
+  short: "Nsight Graphics docs"
+  provider: "NVIDIA"
+  type: "tool"
+  url: "https://docs.nvidia.com/nsight-graphics/index.html"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "The user guide for Nsight Graphics: frame debugger, GPU Trace, shader profiler and ray tracing inspector for Vulkan, D3D12 and OpenGL."
+  quality: 4
+  reference: true
+  tags: [nsight-graphics, gpu-profiling]
+
+- id: "nvidia-blog-gpu-trace-advanced-mode-metrics"
+  title: "Optimizing VK/VKR and DX12/DXR Applications Using Nsight Graphics: GPU Trace Advanced Mode Metrics"
+  short: "GPU Trace metrics (NVIDIA)"
+  provider: "NVIDIA Technical Blog"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/optimizing-vk-vkr-and-dx12-dxr-applications-using-nsight-graphics-gpu-trace-advanced-mode-metrics/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Louis Bavoil walks GPU Trace metrics through real Vulkan ray tracing frames, finding the limiting unit and fixing it step by step."
+  quality: 5
+  priority: 1
+  tags: [nsight-graphics, gpu-profiling, ray-tracing]
+
+- id: "youtube-nsight-feature-spotlight-gpu-trace"
+  title: "NVIDIA Nsight Feature Spotlight: GPU Trace"
+  short: "Nsight GPU Trace intro"
+  provider: "NVIDIA Developer (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=g-VarJU6yJ8"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "NVIDIA's short introduction to GPU Trace, Nsight Graphics' frame-level profiler for finding a frame's GPU bottlenecks."
+  quality: 4
+  tags: [nsight-graphics, gpu-profiling]
+
+- id: "youtube-nsight-graphics-shader-debugger"
+  title: "Debugging Challenging Shader Issues using Nsight Graphics Shader Debugger"
+  short: "Nsight shader debugger"
+  provider: "NVIDIA Game Developer (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=uVePNgaY7r8"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "A 13-minute NVIDIA video on stepping through shaders with the Nsight Graphics shader debugger to track down hard shader bugs."
+  quality: 4
+  tags: [nsight-graphics, shader-debugging]
+
+- id: "nvidia-nsight-aftermath-sdk"
+  title: "Nsight Aftermath SDK"
+  provider: "NVIDIA"
+  type: "tool"
+  url: "https://developer.nvidia.com/nsight-aftermath"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "NVIDIA's library for GPU crash dumps in Vulkan and D3D12 apps: on a device lost, it records which shader and draw faulted for analysis in Nsight Graphics."
+  quality: 4
+  reference: true
+  tags: [gpu-crash-debugging]
+
+- id: "nvidia-blog-advanced-api-performance-debugging"
+  title: "Advanced API Performance: Debugging"
+  provider: "NVIDIA Technical Blog"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/advanced-api-performance-debugging/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Which tool to reach for when a frame is wrong or the GPU hangs: validation layers, Nsight Graphics, Aftermath, and debug-only barriers to rule out races."
+  quality: 4
+  tags: [debugging, gpu-crash-debugging]
+
+- id: "youtube-vulkanised-2018-renderdoc"
+  title: "Vulkanised 2018 - RenderDoc"
+  short: "RenderDoc (Vulkanised 18)"
+  provider: "The Khronos Group (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=2jO_4G1gQJw"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Baldur Karlsson, RenderDoc's author, presenting RenderDoc's Vulkan support at Vulkanised 2018: capturing and inspecting Vulkan frames."
+  quality: 4
+  tags: [renderdoc, debugging, conference-talks]
+
+- id: "youtube-renderdoc-debugging-vertex-pixel-shaders"
+  title: "RenderDoc - Debugging vertex and pixel shaders"
+  short: "RenderDoc shader debugging"
+  provider: "Baldur Karlsson (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=kkySSu2MPKQ"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "intro"
+  cost: "free"
+  estHours: 0.25
+  summary: "A short official walkthrough of launching RenderDoc's shader debugger on a vertex or pixel and stepping through it."
+  quality: 4
+  tags: [renderdoc, shader-debugging]
+
+- id: "youtube-renderdoc-cross-vendor-mesh-shading-debugging"
+  title: "Cross-Vendor Mesh Shading and Shader Debugging in Renderdoc"
+  short: "RenderDoc mesh + debugging"
+  provider: "Khronos Vulkan (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=OfqpkyoARFc"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "A Khronos Vulkan webinar on RenderDoc's cross-vendor mesh shading support and its Vulkan shader debugger."
+  quality: 4
+  tags: [renderdoc, mesh-shaders, shader-debugging]
+
+- id: "youtube-pix-on-windows-playlist"
+  title: "PIX on Windows"
+  provider: "Microsoft DirectX 12 and Graphics Education (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLeHvwXyqearWuPPxh6T03iwX-McPG5LkB"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Microsoft's video series on PIX for D3D12: GPU captures and the newer timing captures, the sampling profiler, the metrics view and finding memory leaks."
+  quality: 4
+  tags: [pix, gpu-profiling]
+
+- id: "youtube-gpc-profiling-with-pix"
+  title: "Profiling with PIX"
+  provider: "Graphics Programming Conference (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=L3VeOAPyNbk"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "A 43-minute GPC talk on optimising a DirectX 12 renderer with PIX: profiling method, GPU architecture and reading high-frequency counters."
+  quality: 4
+  tags: [pix, gpu-profiling, conference-talks]
+
+- id: "github-gpuopen-radeon-gpu-profiler"
+  title: "Radeon GPU Profiler (RGP)"
+  short: "Radeon GPU Profiler"
+  provider: "AMD GPUOpen"
+  type: "tool"
+  url: "https://github.com/GPUOpen-Tools/radeon_gpu_profiler"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "AMD's low-level profiler for Vulkan and D3D12 using hardware thread tracing: wavefront occupancy, barriers, cache counters and per-instruction timing on Radeon."
+  quality: 4
+  reference: true
+  tags: [gpu-profiling, amd]
+
+- id: "github-lunarg-gfxreconstruct"
+  title: "GFXReconstruct"
+  provider: "LunarG"
+  type: "tool"
+  url: "https://github.com/LunarG/gfxreconstruct"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "Capture and replay of whole Vulkan and D3D12 API streams, for reproducing bugs across machines and building regression and performance tests."
+  quality: 4
+  reference: true
+  tags: [debugging, vulkan-tools]
+
+- id: "github-brendan-duncan-webgpu-inspector"
+  title: "WebGPU Inspector"
+  provider: "Brendan Duncan"
+  type: "tool"
+  url: "https://github.com/brendan-duncan/webgpu_inspector"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "A browser devtools extension for WebGPU: live object inspection, frame capture, command recording, a WGSL shader debugger and shader flame graphs."
+  quality: 4
+  tags: [webgpu, debugging, shader-debugging]

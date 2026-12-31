@@ -1,0 +1,669 @@
+# Operating systems, embedded systems and computer architecture (2026-12-31), added by the library curator.
+# The Library already held the core shelf (OSTEP, xv6 and 6.1810, CS:APP, CS162, 15-410, the Linux Kernel Module
+# Programming Guide, Bootlin trainings, BPF Performance Tools, the io_uring paper and Lord of the io_uring, the Embedded
+# Rust book, Discovery, Embassy, RTIC, FreeRTOS, Zephyr, Shape the World, Hennessy and Patterson, Harris and Harris,
+# 18-447 and 18-740 course pages, Agner Fog), so this file adds what was missing, checked with scripts/library-new.ts.
+# Every link was opened with curl on 2026-12-31 and matched on its title, author or owner; YouTube playlists and videos
+# were checked for their owning channel. Only hosts reachable from this environment were used. None is on a plan.
+
+# ---- Operating systems and the Linux kernel (13)
+
+- id: "nptel-operating-systems-sorav-bansal"
+  title: "Operating System"
+  short: "NPTEL OS (Sorav Bansal)"
+  provider: "NPTEL (IIT Delhi, Sorav Bansal)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/106102132"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "Twelve-week, 39-lecture IIT Delhi course on processes, memory, scheduling, locking and file systems, built around the xv6 teaching kernel."
+  quality: 4
+  tags: [operating-systems, xv6]
+
+- id: "nptel-introduction-to-operating-systems-rebeiro"
+  title: "Introduction To Operating Systems"
+  short: "NPTEL Intro to OS (Rebeiro)"
+  provider: "NPTEL (IIT Madras, Chester Rebeiro)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/106106144"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [systems]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "Eight-week IIT Madras course on OS fundamentals (processes, paging, scheduling, synchronisation, file systems) illustrated with xv6."
+  quality: 4
+  tags: [operating-systems, xv6]
+
+- id: "wisc-cs537-intro-os-spring2018"
+  title: "CS-537: Introduction to Operating Systems (Spring 2018)"
+  short: "Wisconsin CS-537 (Remzi)"
+  provider: "University of Wisconsin-Madison (Remzi Arpaci-Dusseau)"
+  type: "course"
+  url: "https://pages.cs.wisc.edu/~remzi/Classes/537/Spring2018/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [systems]
+  level: "intro"
+  cost: "free"
+  estHours: 90
+  summary: "Remzi Arpaci-Dusseau's own course built on OSTEP: a lecture schedule keyed to the book's chapters, plus videos, homeworks and programming projects."
+  quality: 4
+  tags: [operating-systems, ostep]
+  after: [ostep]
+
+- id: "ostep-homework-simulators"
+  title: "OSTEP Homework (simulators and exercises)"
+  short: "OSTEP homework"
+  provider: "Remzi and Andrea Arpaci-Dusseau (University of Wisconsin-Madison)"
+  type: "problems"
+  url: "https://pages.cs.wisc.edu/~remzi/OSTEP/Homework/homework.html"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [systems]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "Per-chapter simulators for scheduling, paging, TLBs, locks, disks and file systems that generate endless problems and print answers with the -c flag."
+  quality: 4
+  tags: [operating-systems, ostep]
+  after: [ostep]
+
+- id: "princeton-cos318-operating-systems-fall2020"
+  title: "COS 318: Operating Systems (Fall 2020)"
+  short: "Princeton COS 318"
+  provider: "Princeton University (Jaswinder P. Singh, Mohammad Shahrad)"
+  type: "course"
+  url: "https://www.cs.princeton.edu/courses/archive/fall20/cos318/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 120
+  summary: "Princeton's OS course: lecture notes on processes, synchronisation, virtual memory, I/O and file systems, plus six projects that build a small real kernel."
+  quality: 4
+  tags: [operating-systems]
+
+- id: "stanford-cs240-advanced-topics-os"
+  title: "CS 240: Advanced Topics in Operating Systems"
+  short: "Stanford CS240"
+  provider: "Stanford University (Mendel Rosenblum)"
+  type: "course"
+  url: "https://web.stanford.edu/class/cs240/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 60
+  summary: "Graduate paper course with public readings, reading questions and slides, from Mesa monitors and Eraser to events versus threads and modern OS designs."
+  quality: 4
+  tags: [operating-systems, papers]
+
+- id: "wisc-cs736-advanced-os-fall2010"
+  title: "CS-736: Advanced Operating Systems (Fall 2010)"
+  short: "Wisconsin CS-736"
+  provider: "University of Wisconsin-Madison (Remzi Arpaci-Dusseau)"
+  type: "course"
+  url: "https://pages.cs.wisc.edu/~remzi/Classes/736/Fall2010/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 60
+  summary: "A reading list of the classic OS papers (THE, Unix, VMS, FFS, Mach, Disco, Exokernel, LFS, ZFS, RAID) in the order a graduate seminar covers them."
+  quality: 4
+  tags: [operating-systems, papers]
+
+- id: "cmu-15712-advanced-distributed-os"
+  title: "15-712 Advanced and Distributed Operating Systems"
+  short: "CMU 15-712"
+  provider: "Carnegie Mellon University (David Andersen)"
+  type: "course"
+  url: "https://www.cs.cmu.edu/~15712/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 80
+  summary: "CMU's PhD systems course: a dated schedule of SIGOPS Hall of Fame and recent best papers on concurrency, RPC, races, storage and distributed systems."
+  quality: 4
+  tags: [operating-systems, papers]
+
+- id: "stallings-operating-systems-internals-design-principles"
+  title: "Operating Systems: Internals and Design Principles (9th ed.)"
+  short: "Stallings, Operating Systems"
+  provider: "Pearson (William Stallings)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/operating-systems-internals-and-design-principles/P200000003349"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [systems]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 100
+  summary: "Widely assigned OS textbook covering processes, concurrency, memory, scheduling, I/O and security with Linux, Windows and Android case studies."
+  quality: 4
+  tags: [operating-systems]
+  alternatives: [ostep]
+
+- id: "fosdem-write-submit-first-linux-kernel-patch"
+  title: "Write and Submit your first Linux kernel Patch"
+  short: "First kernel patch (GKH)"
+  provider: "FOSDEM"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=LLBrBBImJt4"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "FOSDEM talk that walks the whole path from getting and building the kernel source to making a small fix and mailing the patch to its maintainers."
+  quality: 4
+  tags: [linux-kernel]
+
+- id: "liz-rice-getting-started-with-ebpf-tutorial"
+  title: "Tutorial: Getting Started with eBPF"
+  short: "Getting started with eBPF"
+  provider: "The Linux Foundation (Liz Rice, Isovalent)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=TJgxjVTZtfw"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Eighty-minute hands-on tutorial on writing eBPF programs, using maps and loading programs past the verifier into the kernel, by the author of Learning eBPF."
+  quality: 4
+  tags: [ebpf, linux-kernel]
+
+- id: "axboe-design-and-evolution-of-io-uring"
+  title: "The Design and Evolution of io_uring"
+  short: "io_uring design (Axboe)"
+  provider: "TigerBeetle (Jens Axboe)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=y4cb39pBp0I"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "io_uring's author explains why it was built, how its shared submission and completion rings work, and how the interface grew over the years."
+  quality: 4
+  tags: [io-uring, linux-kernel]
+
+- id: "arxiv-high-performance-dbms-io-uring"
+  title: "High-Performance DBMSs with io_uring: When and How to use it"
+  short: "DBMSs with io_uring"
+  provider: "arXiv (Jasny, El-Hindi, Ziegler, Leis, Binnig)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2512.04859"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Evaluates io_uring in a storage-bound buffer manager and in network-bound data shuffling, and shows when registered buffers and passthrough I/O pay off."
+  quality: 4
+  tags: [io-uring, databases]
+
+# ---- Embedded systems, RTOS and firmware (13)
+
+- id: "edx-utaustin-real-time-bluetooth-networks"
+  title: "Real-Time Bluetooth Networks - Shape the World"
+  short: "Real-Time Bluetooth Networks"
+  provider: "edX (UTAustinX, Jonathan Valvano and Ramesh Yerraballi)"
+  type: "course"
+  url: "https://www.edx.org/learn/computer-programming/the-university-of-texas-at-austin-real-time-bluetooth-networks-shape-the-world"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [embedded]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 65
+  summary: "Seven-week lab course in which you build your own RTOS on a microcontroller kit: thread management, synchronisation and scheduling, a flash file system and a Bluetooth network."
+  quality: 4
+  tags: [rtos]
+  after: [ut-embedded-shape-the-world]
+
+- id: "coursera-real-time-embedded-systems-specialization"
+  title: "Real-Time Embedded Systems Specialization"
+  short: "Real-Time Embedded Systems"
+  provider: "Coursera (University of Colorado Boulder)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/real-time-embedded-systems"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [embedded]
+  level: "advanced"
+  cost: "audit-free"
+  estHours: 200
+  summary: "Four courses on real-time services, rate-monotonic theory and analysis, mission-critical design and a Raspberry Pi project under Linux real-time scheduling."
+  quality: 4
+  tags: [rtos, real-time]
+
+- id: "coursera-intro-embedded-systems-software-dev-environments"
+  title: "Introduction to Embedded Systems Software and Development Environments"
+  short: "Embedded software and tools"
+  provider: "Coursera (University of Colorado Boulder)"
+  type: "course"
+  url: "https://www.coursera.org/learn/introduction-embedded-systems"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [embedded]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 25
+  summary: "First course of CU Boulder's embedded track: GCC cross-compilation, make, linking, memory layout and version control for firmware projects."
+  quality: 4
+  tags: [firmware, toolchain]
+
+- id: "coursera-embedded-software-hardware-architecture"
+  title: "Embedded Software and Hardware Architecture"
+  short: "Embedded SW/HW architecture"
+  provider: "Coursera (University of Colorado Boulder)"
+  type: "course"
+  url: "https://www.coursera.org/learn/embedded-software-hardware"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [embedded]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 25
+  summary: "Second CU Boulder course: ARM Cortex-M architecture on an MSP432, memory maps, register access from C and interrupts at the hardware-software boundary."
+  quality: 4
+  tags: [cortex-m, interrupts]
+  after: [coursera-intro-embedded-systems-software-dev-environments]
+
+- id: "nptel-real-time-systems-rajib-mall"
+  title: "Real-Time Systems"
+  short: "NPTEL Real-Time Systems"
+  provider: "NPTEL (IIT Kharagpur, Rajib Mall and Durga Prasad Mohapatra)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/106105229"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [embedded]
+  level: "advanced"
+  cost: "free"
+  estHours: 60
+  summary: "Twelve weeks, 61 lectures on real-time task scheduling (RMA, EDF), resource-sharing protocols, multiprocessor scheduling, POSIX-RT and commercial RTOSes."
+  quality: 4
+  tags: [rtos, real-time]
+
+- id: "nptel-embedded-systems-design-anupam-basu"
+  title: "Embedded Systems Design"
+  short: "NPTEL Embedded Sys. Design"
+  provider: "NPTEL (IIT Kharagpur, Anupam Basu)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/106105159"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [embedded]
+  level: "intermediate"
+  cost: "free"
+  estHours: 55
+  summary: "Twelve-week course on embedded requirements, sensors and actuators, hardware design, real-time scheduling, RTOS concepts and hardware/software partitioning."
+  quality: 4
+  tags: [embedded-design, rtos]
+
+- id: "nptel-embedded-system-design-with-arm"
+  title: "Embedded System Design with ARM"
+  short: "NPTEL Embedded with ARM"
+  provider: "NPTEL (IIT Kharagpur, Indranil Sengupta and Kamalika Datta)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/106105193"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [embedded]
+  level: "intro"
+  cost: "free"
+  estHours: 35
+  summary: "Eight-week course on embedded system design with ARM microcontrollers, with hands-on demonstrations of interrupts and interfacing sensors."
+  quality: 4
+  tags: [cortex-m, microcontrollers]
+
+- id: "digikey-introduction-to-rtos-playlist"
+  title: "Introduction to RTOS"
+  short: "DigiKey Intro to RTOS"
+  provider: "DigiKey (Shawn Hymel)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLEBQazB0HUyQ4hAPU1cJED6t3DU0h34bz"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [embedded]
+  level: "intro"
+  cost: "free"
+  estHours: 12
+  summary: "Twelve short videos with challenges on FreeRTOS on an ESP32: tasks, scheduling, memory, queues, mutexes, semaphores, timers, interrupts, deadlock and priority inversion."
+  quality: 4
+  tags: [rtos, freertos]
+
+- id: "digikey-introduction-to-zephyr-playlist"
+  title: "Introduction to Zephyr"
+  short: "DigiKey Intro to Zephyr"
+  provider: "DigiKey (Shawn Hymel)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLEBQazB0HUyTmK2zdwhaf8bLwuEaDH-52"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [embedded]
+  level: "intermediate"
+  cost: "free"
+  estHours: 14
+  summary: "Twelve-part Zephyr course: CMake, Kconfig, devicetree and bindings, writing a driver, OpenOCD and GDB, threads, interrupts and timers, LVGL and custom boards."
+  quality: 4
+  tags: [rtos, zephyr]
+  after: [digikey-introduction-to-rtos-playlist]
+
+- id: "digikey-introduction-to-embedded-linux-playlist"
+  title: "Introduction to Embedded Linux"
+  short: "DigiKey Embedded Linux"
+  provider: "DigiKey (Shawn Hymel)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLEBQazB0HUyTpoJoZecRK6PpDG31Y7RPB"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [embedded]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Seven-part series building custom images with Buildroot and Yocto: the boot process, custom layers, patching the device tree for I2C, adding an app and WiFi."
+  quality: 4
+  tags: [embedded-linux]
+
+- id: "rustnl-async-rust-embedded-embassy-talk"
+  title: "Async Rust in Embedded Systems with Embassy"
+  short: "Embassy talk (Nieuwenhuis)"
+  provider: "RustNL (Dario Nieuwenhuis)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=H7NtzyP9q8E"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [embedded, languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Embassy's author shows how async/await lets one stack run many concurrent tasks on a microcontroller without a traditional RTOS."
+  quality: 4
+  tags: [embedded-rust, embassy]
+  after: [docs-embassy-rs]
+
+- id: "bootlin-embedded-linux-from-scratch-risc-v"
+  title: "Embedded Linux from Scratch in 45 minutes, on RISC-V"
+  short: "Embedded Linux from scratch"
+  provider: "Bootlin"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=cIkTh3Xp3dA"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [embedded]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Bootlin builds a minimal embedded Linux system for RISC-V live in 45 minutes: toolchain, bootloader, kernel and a small root file system."
+  quality: 4
+  tags: [embedded-linux, risc-v]
+
+- id: "bootlin-device-tree-for-everybody"
+  title: "Device Tree: hardware description for everybody!"
+  short: "Device Tree for everybody"
+  provider: "Bootlin"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=Nz6aBffv-Ek"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [embedded]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Bootlin talk on Device Tree: what it describes, its syntax and bindings, and how Linux uses it to find and configure the drivers for a board."
+  quality: 4
+  tags: [embedded-linux, device-tree]
+
+# ---- Computer architecture (14)
+
+- id: "mutlu-eth-computer-architecture-fall2025"
+  title: "Computer Architecture (ETH Zürich, Fall 2025)"
+  short: "Mutlu Comp Arch, Fall 2025"
+  provider: "Onur Mutlu Lectures (ETH Zürich)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL5Q2soXY2Zi8tTLVb-9CUHcfKXLWESjOD"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [hardware]
+  level: "advanced"
+  cost: "free"
+  estHours: 100
+  summary: "Onur Mutlu's graduate course recorded live: DRAM latency and robustness, flash and SSDs, prefetching, memory ordering, virtual memory, interconnects, GPUs and speculation."
+  quality: 5
+  priority: 1
+  tags: [computer-architecture, memory-systems]
+  after: [mutlu-eth-ddca-spring2026]
+
+- id: "mutlu-eth-ddca-spring2026"
+  title: "Digital Design and Computer Architecture (ETH Zürich, Spring 2026)"
+  short: "Mutlu DDCA, Spring 2026"
+  provider: "Onur Mutlu Lectures (ETH Zürich)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL5Q2soXY2Zi-yo9kK-BKrq11ykNKkVEpd"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [hardware]
+  level: "intro"
+  cost: "free"
+  estHours: 90
+  summary: "First-year course from transistors and Verilog to ISAs, pipelined and out-of-order processors, branch prediction, GPUs and caches, with problem-solving sessions."
+  quality: 5
+  priority: 1
+  tags: [computer-architecture, digital-design]
+  alternatives: [video-onur-mutlu-lectures]
+
+- id: "mutlu-eth-fundamentals-computer-architecture-spring2025"
+  title: "Fundamentals of Computer Architecture (ETH Zürich, Spring 2025)"
+  short: "Mutlu Fundamentals Comp Arch"
+  provider: "Onur Mutlu Lectures (ETH Zürich)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL5Q2soXY2Zi_ZMtqz1r-GHm-zzuE1QfIg"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [hardware]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "Mutlu's middle course: pipelined and out-of-order microprocessors, branch prediction, prefetching, SIMD and GPUs, virtual memory, memory ordering and on-chip networks."
+  quality: 4
+  tags: [computer-architecture]
+
+- id: "cmu-18447-spring2015-lecture-videos"
+  title: "Spring 2015 -- Computer Architecture Lectures -- Carnegie Mellon"
+  short: "CMU 18-447 S15 videos"
+  provider: "Carnegie Mellon Computer Architecture"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL5PHm2jkkXmi5CxxI7b3JCL1TWybTDtKq"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [hardware]
+  level: "intermediate"
+  cost: "free"
+  estHours: 70
+  summary: "The 39 recorded lectures of CMU's 18-447 undergraduate architecture course of Spring 2015, the videos that go with the course page's slides and labs."
+  quality: 4
+  tags: [computer-architecture]
+  alternatives: [course-cmu-18447-spring2015]
+
+- id: "cmu-15740-computer-architecture-fall2018"
+  title: "15-740: Computer Architecture (Fall 2018)"
+  short: "CMU 15-740 (Beckmann)"
+  provider: "Carnegie Mellon University (Nathan Beckmann)"
+  type: "course"
+  url: "https://www.cs.cmu.edu/afs/cs/academic/class/15740-f18/www/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [hardware]
+  level: "advanced"
+  cost: "free"
+  estHours: 100
+  summary: "Graduate architecture course with slides, a paper reading list per lecture, simulator assignments and six past exams with solutions."
+  quality: 4
+  tags: [computer-architecture, papers]
+
+- id: "udacity-high-performance-computer-architecture"
+  title: "High Performance Computer Architecture: Part 1"
+  short: "Udacity HPCA (Georgia Tech)"
+  provider: "Udacity (Georgia Tech)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLAwxTw4SYaPmqpjgrmf4-DGlaeV0om4iP"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [hardware]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "First of four Georgia Tech HPCA playlists of short videos and quizzes: technology trends, power, fabrication cost, performance metrics and benchmarks."
+  quality: 4
+  tags: [computer-architecture]
+
+- id: "edx-lfd111x-building-a-risc-v-cpu-core"
+  title: "Building a RISC-V CPU Core"
+  short: "Building a RISC-V CPU Core"
+  provider: "edX (LinuxFoundationX, Steve Hoover)"
+  type: "course"
+  url: "https://www.edx.org/learn/design/the-linux-foundation-building-a-risc-v-cpu-core"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [hardware]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 15
+  summary: "Seven-week browser-based lab in the Makerchip IDE that goes from logic gates to a simple but complete RISC-V CPU core."
+  quality: 4
+  tags: [risc-v, cpu-design]
+
+- id: "patt-patel-introduction-to-computing-systems"
+  title: "Introduction to Computing Systems: From Bits & Gates to C/C++ & Beyond (3rd ed.)"
+  short: "Patt and Patel"
+  provider: "McGraw Hill (Yale N. Patt, Sanjay J. Patel)"
+  type: "book"
+  url: "https://www.mheducation.com/highered/product/introduction-to-computing-systems-from-bits-and-gates-to-c-c++-and-beyond-patt.html"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [hardware, swe]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 120
+  summary: "Bottom-up first course from transistors and logic through the LC-3 von Neumann machine, assembly, traps and interrupts, then C and C++ built on that model."
+  quality: 5
+  priority: 1
+  tags: [computer-architecture, lc-3]
+
+- id: "tanenbaum-structured-computer-organization"
+  title: "Structured Computer Organization (6th ed.)"
+  short: "Tanenbaum, SCO"
+  provider: "Pearson (Andrew S. Tanenbaum, Todd Austin)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/structured-computer-organization/P200000003183/9780137618446"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [hardware]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 100
+  summary: "Layer-by-layer introduction to computer organization, from digital logic and microarchitecture through ISA, operating system and assembly levels, with x86, ARM and AVR examples."
+  quality: 4
+  tags: [computer-architecture]
+
+- id: "nptel-computer-architecture-organization-sengupta"
+  title: "Computer Architecture and Organization"
+  short: "NPTEL Comp Arch and Org"
+  provider: "NPTEL (IIT Kharagpur, Indranil Sengupta and Kamalika Datta)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/106105163"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [hardware]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "Twelve weeks, 64 lectures on instruction sets, datapath and control, computer arithmetic, memory and caches, I/O and pipelining, with MIPS examples."
+  quality: 4
+  tags: [computer-architecture]
+
+- id: "nptel-computer-architecture-madhu-mutyam"
+  title: "Computer Architecture"
+  short: "NPTEL Comp Arch (Mutyam)"
+  provider: "NPTEL (IIT Madras, Madhu Mutyam)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/106106134"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [hardware]
+  level: "intermediate"
+  cost: "free"
+  estHours: 35
+  summary: "Eight-week course on instruction set architecture, microarchitecture and its efficient implementation: pipelining, branch prediction and cache design."
+  quality: 4
+  tags: [computer-architecture]
+
+- id: "nptel-multi-core-computer-architecture-john-jose"
+  title: "Multi-Core Computer Architecture - Storage and Interconnects"
+  short: "NPTEL Multi-Core Comp Arch"
+  provider: "NPTEL (IIT Guwahati, John Jose)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/106103183"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [hardware]
+  level: "advanced"
+  cost: "free"
+  estHours: 35
+  summary: "Eight weeks on the storage and interconnect side of multi-core chips: memory hierarchies, DRAM, on-chip interconnects and networks-on-chip."
+  quality: 4
+  tags: [computer-architecture, interconnects]
+
+- id: "arxiv-rowhammer-a-retrospective"
+  title: "RowHammer: A Retrospective"
+  short: "RowHammer retrospective"
+  provider: "arXiv (Onur Mutlu, Jeremie S. Kim)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1904.09724"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [hardware]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "How DRAM disturbance errors were found, why they break isolation, the attacks they enabled and the mitigations proposed, by the group that discovered them."
+  quality: 4
+  tags: [memory-systems, dram, security]
+
+- id: "arxiv-survey-hardware-data-prefetching"
+  title: "A Survey on Recent Hardware Data Prefetching Approaches with An Emphasis on Servers"
+  short: "Hardware prefetching survey"
+  provider: "arXiv (Mohammad Bakhshalipour et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2009.00715"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [hardware]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Introduces the concepts of hardware data prefetching and surveys state-of-the-art prefetcher designs, with an emphasis on server processors."
+  quality: 4
+  tags: [caches, prefetching]
