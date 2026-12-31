@@ -61,17 +61,17 @@ test('the outline lists the blocks with time and what was ticked, and Copy outli
   await page.clock.install({ time: at('06:05') });
   await open(page, './');
   await logTime(page, '50');
-  // A lesson of ML Zoomcamp ticked today.
-  await open(page, './#/library/ml-zoomcamp');
-  await page.getByRole('dialog').getByRole('checkbox', { name: '1.7 Introduction to NumPy' }).check();
+  // A lesson of Zero to Hero ticked today.
+  await open(page, './#/library/karpathy-zero-to-hero');
+  await page.getByRole('dialog').getByRole('checkbox', { name: /^Video 1: / }).check();
   await writesSettled(page);
 
   await open(page, './#/blog');
   await page.getByText('The post as Markdown').click();
   const outline = page.getByLabel('The post, in Markdown');
   await expect(outline).toContainText('# Sun 18 Oct · day 28');
-  await expect(outline).toContainText('## ML Zoomcamp · 50 m');
-  await expect(outline).toContainText('- 1.7 Introduction to NumPy');
+  await expect(outline).toContainText('## LLMs from scratch · 50 m');
+  await expect(outline).toContainText('- Video 1: The spelled-out intro to neural networks and backpropagation');
   await expect(outline).toContainText('What I learned:');
   await expect(outline).toContainText('Stuck on:');
   // Only blocks with time logged.

@@ -15,7 +15,7 @@ test('with eight weeks of history no lane is more than four weeks behind', async
   await expect(page.getByText(/Restored \d+ records/)).toBeVisible();
 
   await open(page, './#/plan');
-  const lanes = page.getByRole('button', { name: /^(ML Zoomcamp|GameDevHQ|Hugging Face|Coding lessons|Math and physics) / });
+  const lanes = page.getByRole('button', { name: /^(LLMs from scratch|GameDevHQ|Hugging Face|Coding lessons|Math and physics) / });
   await expect(lanes).toHaveCount(5);
   const texts = await lanes.allTextContents();
   for (const text of texts) {

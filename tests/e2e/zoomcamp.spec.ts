@@ -28,10 +28,31 @@ async function mockOpen(page: Page): Promise<void> {
 }
 const opened = (page: Page) => page.evaluate(() => (window as unknown as { opened: string[] }).opened);
 
+/**
+ * ML Zoomcamp left the plan on 2026-12-31 (block C is now "LLMs from scratch"). The checklist is still the app's
+ * richest one, so each test puts Zoomcamp back at the head of lane C the way a person would: Add to this lane, from
+ * the Library, then move it up past Zero to Hero and CS336.
+ */
+async function zoomcampFirstInLaneC(page: Page): Promise<void> {
+  await open(page, './#/plan?lane=y1-p0.C');
+  const laneSheet = page.getByRole('dialog', { name: /^Block C · LLMs from scratch/ });
+  await laneSheet.getByRole('button', { name: 'Add to this lane' }).click();
+  const add = page.getByRole('dialog', { name: /^Add to Block C/ });
+  await add.getByRole('searchbox', { name: 'Search' }).fill('Machine Learning Zoomcamp');
+  await add.getByRole('button', { name: /^DataTalksClub Machine Learning Zoomcamp/ }).click();
+  await add.getByRole('button', { name: 'Add to the lane' }).click();
+  await expect(add).toBeHidden();
+  await laneSheet.getByRole('button', { name: 'Edit' }).click();
+  for (let i = 0; i < 2; i++) await laneSheet.getByRole('button', { name: /^Move .*Machine Learning Zoomcamp.* up$/ }).click();
+  await expect(laneSheet.getByRole('listitem').first()).toContainText(/^ML Zoomcamp/);
+  await writesSettled(page);
+}
+
 test('the Now card shows module 1 with 1.1 to 1.6 done and 1.7 now, and ticking moves Now on, with Undo', async ({ page }) => {
   await page.clock.install({ time: MORNING });
+  await zoomcampFirstInLaneC(page);
   await open(page, './');
-  await expect(page.locator('#now-title')).toHaveText('ML Zoomcamp');
+  await expect(page.locator('#now-title')).toHaveText('LLMs from scratch');
   await expect(nowCard(page)).toContainText('Module 1 · 6 of 97 videos done');
   await expect(nowCard(page).getByText('Module 1 · Introduction to Machine Learning')).toBeVisible();
   await expect(lesson(page, '1.6 Setting up the Environment').getByRole('checkbox')).toHaveAttribute('aria-checked', 'true');
@@ -59,6 +80,7 @@ test('the Now card shows module 1 with 1.1 to 1.6 done and 1.7 now, and ticking 
 test('the play knobs open the lesson inside the playlist', async ({ page }) => {
   await mockOpen(page);
   await page.clock.install({ time: MORNING });
+  await zoomcampFirstInLaneC(page);
   await open(page, './');
   await lesson(page, '1.9 Introduction to Pandas').getByRole('button', { name: 'Play 1.9 Introduction to Pandas' }).click();
   await nowCard(page).getByRole('button', { name: 'Play 1.7', exact: true }).click();
@@ -69,6 +91,7 @@ test('the play knobs open the lesson inside the playlist', async ({ page }) => {
 
 test('Show all modules lists every module, with the optional ones folded away, and the Library sheet has the same', async ({ page }) => {
   await page.clock.install({ time: MORNING });
+  await zoomcampFirstInLaneC(page);
   await open(page, './');
   await nowCard(page).getByRole('button', { name: 'Show all modules' }).click();
   const sheet = page.getByRole('dialog', { name: 'ML Zoomcamp' });
@@ -93,6 +116,7 @@ test('Show all modules lists every module, with the optional ones folded away, a
 for (const theme of ['light', 'dark'] as const) {
   test('the checklist on Today and the full list pass the accessibility audit, ' + theme + ' theme', async ({ page }) => {
     await page.clock.install({ time: MORNING });
+    await zoomcampFirstInLaneC(page);
     if (theme === 'dark') {
       await open(page, './#/settings');
       await page.getByRole('radio', { name: 'Dark' }).click();
@@ -113,6 +137,7 @@ for (const theme of ['light', 'dark'] as const) {
 
 test('a tick survives a reload', async ({ page }) => {
   await page.clock.install({ time: MORNING });
+  await zoomcampFirstInLaneC(page);
   await open(page, './');
   await lesson(page, '1.7 Introduction to NumPy').getByRole('checkbox').click();
   await expect(nowCard(page)).toContainText('7 of 97 videos done');
@@ -149,6 +174,7 @@ test('ticks reach a second device, over the progress that device seeded itself',
   const fake = new FakeGithub({ owner: 'octo-learner', repo: 'atlas-data', token: TOKEN, userId: 4242, name: 'Octo Learner' });
   const a = await device(browser, fake);
   await syncNow(a, true);
+  await zoomcampFirstInLaneC(a);
   await open(a, './');
   await lesson(a, '1.7 Introduction to NumPy').getByRole('checkbox').click();
   await lesson(a, '1.8 Linear Algebra Refresher').getByRole('checkbox').click();
@@ -156,10 +182,11 @@ test('ticks reach a second device, over the progress that device seeded itself',
   await syncNow(a);
 
   const b = await device(browser, fake);
-  await open(b, './');
-  // Before it syncs, the new device starts where the checklist file does.
-  await expect(nowCard(b)).toContainText('6 of 97 videos done');
+  // Before it syncs, the new device starts where the checklist file does (Zoomcamp is not in its plan yet: the Library).
+  await open(b, './#/library/ml-zoomcamp');
+  await expect(b.getByRole('dialog', { name: /Machine Learning Zoomcamp/ })).toContainText('6 of 97 videos done');
   await syncNow(b, true);
+  // The sync brings device A's ticks and its plan edit, so Zoomcamp heads lane C here too.
   await open(b, './');
   await expect(nowCard(b)).toContainText('Module 1 · 8 of 97 videos done');
   await expect(lesson(b, '1.9 Introduction to Pandas')).toContainText('Now');

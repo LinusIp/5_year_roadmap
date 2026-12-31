@@ -6,7 +6,7 @@ import { FIRST_DAY, laterRow, nowCard, open, reload, writesSettled } from './hel
 
 /**
  * Calendar: the month, a date's day view, and changing it like a calendar app. The clock is the plan's first day
- * (Monday 21 September 2026, 09:00 in Tashkent), the daily schedule: ML Zoomcamp 06:00, GameDevHQ 08:00, Hugging Face
+ * (Monday 21 September 2026, 09:00 in Tashkent), the daily schedule: LLMs from scratch 06:00, GameDevHQ 08:00, Hugging Face
  * 10:00, a break from 12:00, Coding lessons 18:00 and Math and physics 20:00, two hours each.
  */
 test.use({ timezoneId: 'Asia/Tashkent', viewport: { width: 390, height: 844 } });
@@ -44,7 +44,7 @@ test('a phone opens on the day; the month shows today; a date opens its day, wit
 
   await month.getByRole('button', { name: /^Wednesday 23 September/ }).click();
   await expect(page.getByText('Wed 23 Sep', { exact: true })).toBeVisible();
-  await expect(event(page, 'ML Zoomcamp')).toHaveAccessibleName(/^ML Zoomcamp ?, 06:00 to 08:00/);
+  await expect(event(page, 'LLMs from scratch')).toHaveAccessibleName(/^LLMs from scratch ?, 06:00 to 08:00/);
   await expect(event(page, 'GameDevHQ')).toHaveAccessibleName(/^GameDevHQ ?, 08:00 to 10:00/);
   await expect(event(page, 'Hugging Face')).toHaveAccessibleName(/^Hugging Face ?, 10:00 to 12:00/);
   await expect(event(page, 'Coding lessons')).toHaveAccessibleName(/^Coding lessons ?, 18:00 to 20:00/);
@@ -108,8 +108,8 @@ test('a weekly busy event on Tuesdays moves the blocks out of its way', async ({
   await add.getByRole('button', { name: 'Add busy time' }).click();
 
   await expect(page.getByRole('button', { name: /^Lectures · 09:00 ?, busy, 09:00 to 13:00/ })).toBeVisible();
-  // ML Zoomcamp is done before it; GameDevHQ and Hugging Face, which overlap it, go after it.
-  await expect(event(page, 'ML Zoomcamp')).toHaveAccessibleName(/^ML Zoomcamp ?, 06:00 to 08:00/);
+  // LLMs from scratch is done before it; GameDevHQ and Hugging Face, which overlap it, go after it.
+  await expect(event(page, 'LLMs from scratch')).toHaveAccessibleName(/^LLMs from scratch ?, 06:00 to 08:00/);
   await expect(event(page, 'GameDevHQ')).toHaveAccessibleName(/^GameDevHQ ?, 13:15 to 15:15/);
   await expect(event(page, 'Hugging Face')).toHaveAccessibleName(/^Hugging Face ?, 15:30 to 17:30/);
   // The next Tuesday too, and not the Wednesday.

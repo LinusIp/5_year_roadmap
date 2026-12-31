@@ -4,11 +4,11 @@ blocks:
   # The fixed daily schedule (DAILY-SCHEDULE): four two-hour courses in session 1 (06-12) and session 2 (18-22),
   # 10 hours a day, every day. The ids stay, so past days, the heatmap and the lanes keep their meaning.
   - id: C
-    name: ML Zoomcamp
+    name: LLMs from scratch
     minutes: 120
     days: [0, 1, 2, 3, 4, 5, 6]
-    summary: 06:00-08:00. ML Zoomcamp, then the next item of the core lane.
-    formerNames: [Core track]
+    summary: "06:00-08:00. Karpathy's Zero to Hero, then Stanford CS336, then CMU Deep Learning Systems, then the next item of the core lane."
+    formerNames: [Core track, ML Zoomcamp]
   - id: A
     name: GameDevHQ
     minutes: 120

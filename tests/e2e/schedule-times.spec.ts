@@ -29,11 +29,11 @@ test('at 09:00 the Now label and every row show their window, in two sessions ar
     /^Coding lessons.*18:00–20:00$/,
     /^Math and physics.*20:00–22:00$/,
   ]);
-  // ML Zoomcamp's window is over: it waits apart, and a tap still makes it Now to start it.
+  // LLMs from scratch's window is over: it waits apart, and a tap still makes it Now to start it.
   const earlier = section(page, 'Earlier · not finished');
-  await expect(earlier.getByRole('button')).toHaveText([/^ML Zoomcamp0 m of 2 h · .*06:00–08:00$/]);
-  await earlier.getByRole('button', { name: /^ML Zoomcamp/ }).click();
-  await expect(page.locator('#now-title')).toHaveText('ML Zoomcamp');
+  await expect(earlier.getByRole('button')).toHaveText([/^LLMs from scratch0 m of 2 h · .*06:00–08:00$/]);
+  await earlier.getByRole('button', { name: /^LLMs from scratch/ }).click();
+  await expect(page.locator('#now-title')).toHaveText('LLMs from scratch');
   await expect(nowCard(page).getByRole('button', { name: 'Start', exact: true })).toBeVisible();
 });
 
@@ -51,7 +51,7 @@ test('the daily challenge goes by its short title, says what it is in its meta, 
 });
 
 test('at 22:04 the unfinished blocks are Earlier · not finished, the done ones folded away, and no card is empty', async ({ page }) => {
-  // GameDevHQ done at 09:00, ML Zoomcamp 1 h 22 m at 06:00, Coding lessons and Math and physics done in the evening.
+  // GameDevHQ done at 09:00, LLMs from scratch 1 h 22 m at 06:00, Coding lessons and Math and physics done in the evening.
   await page.clock.install({ time: at('06:00') });
   await open(page, './');
   await logTime(page, '1h 22');
@@ -67,9 +67,9 @@ test('at 22:04 the unfinished blocks are Earlier · not finished, the done ones 
   await expect(page.getByText('That was the day.')).toBeVisible();
 
   const earlier = section(page, 'Earlier · not finished');
-  await expect(earlier.getByRole('button')).toHaveText([/^ML Zoomcamp1 h 22 m of 2 h · .*06:00–08:00$/, /^Hugging Face0 m of 2 h · .*10:00–12:00$/]);
+  await expect(earlier.getByRole('button')).toHaveText([/^LLMs from scratch1 h 22 m of 2 h · .*06:00–08:00$/, /^Hugging Face0 m of 2 h · .*10:00–12:00$/]);
   await expect(section(page, 'Later today').locator('h2 + span')).toHaveText('3 of 5 done');
-  await expect(laterRow(page, /^ML Zoomcamp/)).toHaveCount(1);
+  await expect(laterRow(page, /^LLMs from scratch/)).toHaveCount(1);
 
   // Done today: collapsed, three blocks inside.
   const doneGroup = page.locator('details').filter({ hasText: 'Done today (3)' });

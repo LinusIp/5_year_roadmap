@@ -1519,3 +1519,10 @@ embedded and RTOS, computer architecture), `-research-math.yaml` (40: experiment
 reviewing, math for research) and `-career.yaml` (41: interviews, internships, resumes, open source, design docs).
 Resources: 8,849 to 9,134. Most documentation, book and blog hosts are blocked by this environment's network, so
 these shelves lean on talks, papers, official repos and university courses.
+
+## ML Zoomcamp dropped: block C is LLMs from scratch
+
+On 2026-12-31 the person left ML Zoomcamp. Block C (06:00-08:00) is renamed LLMs from scratch and carries Karpathy's
+Zero to Hero and Stanford CS336 part 1 in y1-p0, then CS336 part 2 and CMU Deep Learning Systems at the head of lane C
+in y1-p1. Zoomcamp stays in the Library with its lessons and logged hours, and in Certificates; the old block name is
+in formerNames so saved settings follow. The Zoomcamp midterm and capstone projects (m01, m04) are unchanged for now.

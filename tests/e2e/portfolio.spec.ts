@@ -165,10 +165,10 @@ test('30 minutes logged to a portfolio project add to today’s hours and leave 
 
   const lanes = async (): Promise<string[]> => {
     await open(page, './#/plan');
-    const buttons = page.getByRole('button', { name: /^(ML Zoomcamp|GameDevHQ|Hugging Face|Coding lessons|Math and physics) / });
+    const buttons = page.getByRole('button', { name: /^(LLMs from scratch|GameDevHQ|Hugging Face|Coding lessons|Math and physics) / });
     await expect(buttons).toHaveCount(5);
     const texts = await buttons.allTextContents();
-    await page.getByRole('button', { name: /^ML Zoomcamp / }).click();
+    await page.getByRole('button', { name: /^LLMs from scratch / }).click();
     texts.push(await page.getByTestId('lane-forecast').innerText());
     return texts;
   };
