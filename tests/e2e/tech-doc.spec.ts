@@ -141,7 +141,7 @@ test.describe('with the clock on the plan’s first day', () => {
     // The game project is GameDevHQ's item; another block is made Now so GameDevHQ waits in Later today.
     await finishGameDevHqCourse(page);
     await open(page, './');
-    await makeNow(page, /^ML Zoomcamp/);
+    await makeNow(page, /^LLMs from scratch/);
     await laterRow(page, /^GameDevHQ One finished small game/).click();
     const doc = page.getByRole('dialog', { name: GAME });
     const milestone = doc.getByRole('checkbox', { name: /^1\. One-page design/ });

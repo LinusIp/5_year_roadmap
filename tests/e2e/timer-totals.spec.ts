@@ -5,7 +5,7 @@ import { FIRST_DAY, laterRow, makeNow, nowCard, open, reload, writesSettled } fr
 /**
  * FIXES-TIMER-LAYOUT: the timer counts the block's total for today, never only the current run. Stop then Start
  * continues from the total; switching blocks saves the one running first; nothing is rounded away or counted twice.
- * At 09:00 on the plan's first day the clock makes GameDevHQ (A) Now; ML Zoomcamp (C), Hugging Face (H), Coding
+ * At 09:00 on the plan's first day the clock makes GameDevHQ (A) Now; LLMs from scratch (C), Hugging Face (H), Coding
  * lessons (B) and Math and physics (E) wait in Later today.
  */
 test.use({ timezoneId: 'Asia/Tashkent', serviceWorkers: 'block' });
@@ -62,7 +62,7 @@ test('switching A → B → C → A keeps each block’s own total, and the day 
   await makeNow(page, /^Coding lessons/); // B
   await start(page);
   await page.clock.fastForward('20:00');
-  await makeNow(page, /^ML Zoomcamp/); // C
+  await makeNow(page, /^LLMs from scratch/); // C
   await start(page);
   await page.clock.fastForward('05:00');
   await makeNow(page, /^GameDevHQ/); // A again
@@ -71,7 +71,7 @@ test('switching A → B → C → A keeps each block’s own total, and the day 
   await page.clock.fastForward('01:00');
   await expect(counter(page)).toHaveText(/^16:0\d$/);
   await expect(laterRow(page, /^Coding lessons/)).toContainText('20 m today');
-  await expect(laterRow(page, /^ML Zoomcamp/)).toContainText('5 m of 2 h');
+  await expect(laterRow(page, /^LLMs from scratch/)).toContainText('5 m of 2 h');
 
   await nowCard(page).getByRole('button', { name: /^Stop/ }).click();
   await writesSettled(page);
@@ -79,7 +79,7 @@ test('switching A → B → C → A keeps each block’s own total, and the day 
   await reload(page);
   await expect(header(page)).toContainText('41 m');
   await expect(laterRow(page, /^Coding lessons/)).toContainText('20 m today');
-  await expect(laterRow(page, /^ML Zoomcamp/)).toContainText('5 m of 2 h');
+  await expect(laterRow(page, /^LLMs from scratch/)).toContainText('5 m of 2 h');
   await expect(nowCard(page)).toContainText('16 m of 2 h');
 });
 

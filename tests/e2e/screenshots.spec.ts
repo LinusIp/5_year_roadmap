@@ -130,7 +130,7 @@ for (const theme of ['light', 'dark'] as const) {
       await expect(page.getByText(/daily challenge/).first()).toBeVisible();
       await expect(page).toHaveScreenshot(name + '-' + theme + '.png', { animations: 'disabled', maxDiffPixelRatio: 0.002 });
     }
-    // ML Zoomcamp started at 06:00; at 06:24 its counter runs.
+    // LLMs from scratch started at 06:00; at 06:24 its counter runs.
     await page.clock.setFixedTime(at('06:00'));
     await open(page, './');
     await page.locator('section[aria-labelledby="now-title"]').getByRole('button', { name: 'Start', exact: true }).click();
@@ -392,8 +392,8 @@ test('a calendar event sheet matches the committed screenshot', async ({ page })
   await page.setViewportSize({ width: 390, height: 844 });
   await importDemo(page, 'light');
   await open(page, './#/calendar?view=day');
-  await page.getByRole('button', { name: /^ML Zoomcamp ?, \d/ }).click();
-  const sheet = page.getByRole('dialog', { name: 'ML Zoomcamp' });
+  await page.getByRole('button', { name: /^LLMs from scratch ?, \d/ }).click();
+  const sheet = page.getByRole('dialog', { name: 'LLMs from scratch' });
   await expect(sheet).toBeVisible();
   await expect(sheet).toHaveScreenshot('calendar-event-sheet-light.png', { animations: 'disabled', maxDiffPixelRatio: 0.002 });
 });
