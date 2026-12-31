@@ -1,0 +1,960 @@
+# Native mobile development and on-device ML: Kotlin and coroutines, Android and Jetpack Compose, Swift and SwiftUI,
+# Swift concurrency, mobile architecture and local data, background work and notifications, mobile performance on
+# Android and iOS, and on-device inference (Core ML, MLX, Foundation Models, LiteRT, MediaPipe, ExecuTorch, llama.cpp).
+# Fills the Library's thin Kotlin/Android and Swift/iOS shelves; the offline-first guide, local-first software, the CRDT
+# rows, MLX, MLX LM, ExecuTorch, llama.cpp, MLC LLM, ONNX Runtime, MobileNetV2, MobileLLM, LLM in a flash and Deploying
+# Transformers on the Apple Neural Engine were already there.
+# Added by the library curator on 2026-12-31; every web page opened with curl on that date (Apple documentation pages
+# matched on their DocC data, YouTube playlists and videos on title and owner channel); GitHub rows checked by cloning the
+# repositories and reading their READMEs and the linked files.
+
+# ---- Kotlin and coroutines (5)
+- id: "kotlin-tour"
+  title: "Welcome to our tour of Kotlin!"
+  short: "Kotlin tour"
+  provider: "JetBrains (kotlinlang.org)"
+  type: "tutorial"
+  url: "https://kotlinlang.org/docs/kotlin-tour-welcome.html"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "The official guided tour of Kotlin: variables, collections, control flow, functions, classes and null safety, each chapter ending in short exercises."
+  quality: 4
+  tags: [kotlin]
+
+- id: "kotlin-coroutines-guide"
+  title: "Coroutines guide"
+  short: "Kotlin coroutines guide"
+  provider: "JetBrains (kotlinlang.org)"
+  type: "tutorial"
+  url: "https://kotlinlang.org/docs/coroutines-guide.html"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "The kotlinx.coroutines guide: suspending functions, structured concurrency, cancellation and timeouts, context and dispatchers, flows, channels and exception handling."
+  quality: 5
+  priority: 1
+  tags: [kotlin, coroutines, concurrency]
+
+- id: "youtube-kotlinconf-2018-coroutines-in-practice"
+  title: "KotlinConf 2018 - Kotlin Coroutines in Practice by Roman Elizarov"
+  short: "Coroutines in Practice talk"
+  provider: "JetBrains (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=a3agLJQ6vt8"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The coroutines lead designer works through a real concurrent problem with structured concurrency, channels and actors, showing why scopes replace bare threads."
+  quality: 4
+  tags: [kotlin, coroutines, talks]
+
+- id: "youtube-kotlinconf-2019-kotlin-flow"
+  title: "KotlinConf 2019: Asynchronous Data Streams with Kotlin Flow by Roman Elizarov"
+  short: "Kotlin Flow (talk)"
+  provider: "JetBrains (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=tYcqn48SMT8"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Why Kotlin Flow is cold, sequential and built on suspending functions, and how it compares with channels and reactive streams, by its designer."
+  quality: 4
+  tags: [kotlin, coroutines, flow, talks]
+
+- id: "kotlin-keep-0164-coroutines"
+  title: "Kotlin Coroutines (KEEP design proposal)"
+  short: "KEEP: Kotlin coroutines"
+  provider: "Kotlin Evolution and Enhancement Process (GitHub)"
+  type: "paper"
+  url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0164-coroutines.md"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "Breslav and Elizarov's design document for Kotlin coroutines: suspending functions, continuations, the state-machine transformation and the intrinsics underneath."
+  quality: 4
+  tags: [kotlin, coroutines, language-design]
+
+# ---- Android and Jetpack Compose (5)
+- id: "android-basics-with-compose"
+  title: "Android Basics with Compose"
+  provider: "Android Developers (Google)"
+  type: "course"
+  url: "https://developer.android.com/courses/android-basics-compose/course"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe, languages]
+  level: "intro"
+  cost: "free"
+  estHours: 100
+  summary: "Google's free course for beginners in eight units: Kotlin, Compose layouts, lists, navigation and architecture, networking, Room, WorkManager and Views interop."
+  quality: 5
+  priority: 1
+  tags: [android, kotlin, jetpack-compose]
+
+- id: "jetpack-compose-for-android-developers"
+  title: "Jetpack Compose for Android Developers"
+  short: "Compose for Android devs"
+  provider: "Android Developers (Google)"
+  type: "course"
+  url: "https://developer.android.com/courses/jetpack-compose/course"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "Four codelab pathways for developers who already know Android: Compose essentials, layouts and animation, architecture and state, accessibility, testing and performance."
+  quality: 5
+  priority: 1
+  tags: [android, jetpack-compose]
+  after: [android-basics-with-compose]
+
+- id: "android-thinking-in-compose"
+  title: "Thinking in Compose"
+  provider: "Android Developers (Google)"
+  type: "article"
+  url: "https://developer.android.com/develop/ui/compose/mental-model"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The mental model behind Compose: declarative UI, composable functions as data-to-UI transforms, and why recomposition is optimistic, skippable and may run in parallel."
+  quality: 4
+  tags: [android, jetpack-compose]
+
+- id: "android-compose-state"
+  title: "State and Jetpack Compose"
+  provider: "Android Developers (Google)"
+  type: "article"
+  url: "https://developer.android.com/develop/ui/compose/state"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "How state drives recomposition: remember and mutableStateOf, state hoisting, rememberSaveable across configuration changes, and stateful versus stateless composables."
+  quality: 4
+  tags: [android, jetpack-compose, state]
+
+- id: "youtube-mad-skills-compose-layouts-modifiers"
+  title: "Compose Layouts and Modifiers - MAD Skills"
+  short: "MAD Skills: Compose layouts"
+  provider: "Android Developers (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLWz5rJ2EKKc94tpHND8pW8Qt8ZfT1a4cq"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Ten videos from the Android team on how Compose measures and places: constraints, modifier order, custom layouts, lazy layouts and advanced layout concepts."
+  quality: 4
+  tags: [android, jetpack-compose, layout]
+
+# ---- Swift and SwiftUI (6)
+- id: "youtube-stanford-cs193p-2025"
+  title: "Stanford CS193p: iOS Development with SwiftUI (2025)"
+  short: "Stanford CS193p (2025)"
+  provider: "Stanford Online (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLoROMvodv4rPHblRXKsJCQs8TLGpiCTrG"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe, languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 50
+  summary: "Stanford's iOS course in 16 lectures: Xcode, Swift, SwiftUI layout and data flow, protocols, animation and iPad and Mac apps, built around a code-breaker game."
+  quality: 5
+  priority: 1
+  tags: [ios, swift, swiftui]
+
+- id: "apple-develop-in-swift-tutorials"
+  title: "Develop in Swift Tutorials"
+  short: "Develop in Swift"
+  provider: "Apple Developer"
+  type: "tutorial"
+  url: "https://developer.apple.com/tutorials/develop-in-swift"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe, languages]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "Apple's current beginner path for Swift and SwiftUI in Xcode: views, custom types, SwiftData persistence, Swift Testing, design iteration and shipping a beta."
+  quality: 4
+  tags: [ios, swift, swiftui]
+
+- id: "apple-app-dev-training"
+  title: "Develop apps for Apple platforms"
+  short: "Apple app dev training"
+  provider: "Apple Developer"
+  type: "tutorial"
+  url: "https://developer.apple.com/tutorials/app-dev-training"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 25
+  summary: "Apple's longer tutorial series that builds the Scrumdinger and Today apps in SwiftUI and UIKit, covering data flow, persistence, concurrency and accessibility."
+  quality: 4
+  tags: [ios, swiftui, uikit]
+  after: [apple-develop-in-swift-tutorials]
+
+- id: "wwdc21-demystify-swiftui"
+  title: "Demystify SwiftUI"
+  provider: "Apple Developer (WWDC)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2021/10022/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The SwiftUI team explains identity, lifetime and dependencies: structural versus explicit identity, why AnyView and unstable ids hurt, and how views update."
+  quality: 5
+  priority: 1
+  tags: [ios, swiftui, wwdc]
+
+- id: "wwdc23-discover-observation-swiftui"
+  title: "Discover Observation in SwiftUI"
+  provider: "Apple Developer (WWDC)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2023/10149/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "How the @Observable macro tracks only the properties a view reads, and how it replaces ObservableObject, @Published and most uses of @StateObject."
+  quality: 4
+  tags: [ios, swiftui, state, wwdc]
+
+- id: "apple-human-interface-guidelines"
+  title: "Human Interface Guidelines"
+  short: "Apple HIG"
+  provider: "Apple Developer"
+  type: "book"
+  url: "https://developer.apple.com/design/human-interface-guidelines"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "Apple's design reference for every platform: layout, navigation, typography, color, accessibility, gestures and each standard component, with platform-specific notes."
+  quality: 5
+  priority: 1
+  tags: [ios, design, accessibility]
+  reference: true
+
+# ---- Swift concurrency (7)
+- id: "wwdc21-meet-async-await-swift"
+  title: "Meet async/await in Swift"
+  provider: "Apple Developer (WWDC)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2021/10132/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe, languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The introduction to async functions in Swift: suspension points, async properties and sequences, and bridging completion handlers with continuations."
+  quality: 4
+  tags: [swift, concurrency, wwdc]
+
+- id: "wwdc21-protect-mutable-state-swift-actors"
+  title: "Protect mutable state with Swift actors"
+  short: "Swift actors (WWDC21)"
+  provider: "Apple Developer (WWDC)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2021/10133/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe, languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "How actors isolate mutable state to prevent data races, what actor reentrancy means for your invariants, Sendable, and the main actor."
+  quality: 4
+  tags: [swift, concurrency, actors, wwdc]
+  after: [wwdc21-meet-async-await-swift]
+
+- id: "wwdc21-swift-concurrency-behind-the-scenes"
+  title: "Swift concurrency: Behind the scenes"
+  short: "Swift concurrency internals"
+  provider: "Apple Developer (WWDC)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2021/10254/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "How the runtime avoids thread explosion: the cooperative thread pool, async frames and continuations, actor hopping, and why blocking primitives break forward progress."
+  quality: 5
+  priority: 1
+  tags: [swift, concurrency, runtime, wwdc]
+
+- id: "wwdc22-eliminate-data-races-swift-concurrency"
+  title: "Eliminate data races using Swift Concurrency"
+  short: "Eliminate data races"
+  provider: "Apple Developer (WWDC)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2022/110351/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe, languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Isolation explained as islands and boats: tasks, actors, Sendable values, the main actor and how the compiler proves code free of data races."
+  quality: 4
+  tags: [swift, concurrency, sendable, wwdc]
+
+- id: "wwdc24-migrate-your-app-to-swift-6"
+  title: "Migrate your app to Swift 6"
+  provider: "Apple Developer (WWDC)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2024/10169/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "A worked migration of a sample app to the Swift 6 language mode, module by module, fixing Sendable and isolation errors as the compiler reports them."
+  quality: 4
+  tags: [swift, concurrency, swift-6, wwdc]
+
+- id: "swift-6-migration-guide"
+  title: "Migrating to Swift 6"
+  short: "Swift 6 migration guide"
+  provider: "Swift.org"
+  type: "book"
+  url: "https://www.swift.org/migration/documentation/migrationguide/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe, languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "The Swift project's guide to data-race safety: isolation domains, Sendable, common compiler errors and their fixes, incremental adoption and library evolution."
+  quality: 4
+  tags: [swift, concurrency, swift-6]
+
+- id: "swift-evolution-se-0414-region-based-isolation"
+  title: "Region based Isolation (SE-0414)"
+  short: "SE-0414 region isolation"
+  provider: "Swift Evolution (GitHub)"
+  type: "paper"
+  url: "https://github.com/swiftlang/swift-evolution/blob/main/proposals/0414-region-based-isolation.md"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "The Swift 6 proposal that lets non-Sendable values cross isolation domains when the compiler can prove no other reference remains, with its formal region rules."
+  quality: 4
+  tags: [swift, concurrency, language-design]
+
+# ---- Mobile architecture, data and testing (7)
+- id: "android-guide-to-app-architecture"
+  title: "Guide to app architecture"
+  short: "Android app architecture"
+  provider: "Android Developers (Google)"
+  type: "article"
+  url: "https://developer.android.com/topic/architecture"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe, architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Google's architecture guide: separation of concerns, unidirectional data flow, UI and data layers with an optional domain layer, and single sources of truth."
+  quality: 5
+  priority: 1
+  tags: [android, architecture]
+
+- id: "android-modularization-guide"
+  title: "Guide to Android app modularization"
+  short: "Android modularization"
+  provider: "Android Developers (Google)"
+  type: "article"
+  url: "https://developer.android.com/topic/modularization"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe, architecture]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "How to split an Android codebase into feature, data and core modules, the coupling and cohesion trade-offs, and the build-time benefits and costs."
+  quality: 4
+  tags: [android, architecture, build]
+
+- id: "github-android-nowinandroid"
+  title: "Now in Android App"
+  short: "Now in Android"
+  provider: "Android (GitHub)"
+  type: "repo"
+  url: "https://github.com/android/nowinandroid"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe, architecture]
+  level: "advanced"
+  cost: "free"
+  estHours: 20
+  summary: "Google's reference app in Kotlin and Compose, with architecture and modularization learning journeys, offline-first sync, baseline profiles and tests."
+  quality: 5
+  priority: 1
+  tags: [android, architecture, offline-first, jetpack-compose]
+
+- id: "github-pointfree-swift-composable-architecture"
+  title: "The Composable Architecture"
+  short: "TCA"
+  provider: "Point-Free (GitHub)"
+  type: "repo"
+  url: "https://github.com/pointfreeco/swift-composable-architecture"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe, architecture]
+  level: "advanced"
+  cost: "free"
+  estHours: 15
+  summary: "A Swift library for state, actions, reducers and effects that composes features and makes them testable, with case studies and full example apps."
+  quality: 4
+  tags: [ios, swift, architecture, testing]
+
+- id: "android-room-local-database"
+  title: "Save data in a local database using Room"
+  short: "Room"
+  provider: "Android Developers (Google)"
+  type: "article"
+  url: "https://developer.android.com/training/data-storage/room"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "The Room persistence library over SQLite: entities, DAOs, the database class, compile-time-checked queries and migrations, the usual base for offline-first apps."
+  quality: 4
+  tags: [android, persistence, offline-first]
+
+- id: "wwdc23-meet-swiftdata"
+  title: "Meet SwiftData"
+  provider: "Apple Developer (WWDC)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2023/10187/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The Swift-native persistence framework: @Model classes, the model container and context, queries in SwiftUI, and how it relates to Core Data."
+  quality: 4
+  tags: [ios, swift, persistence]
+
+- id: "android-testing-fundamentals"
+  title: "Fundamentals of testing Android apps"
+  short: "Android testing fundamentals"
+  provider: "Android Developers (Google)"
+  type: "article"
+  url: "https://developer.android.com/training/testing/fundamentals"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "What to test in an Android app and where: local versus instrumented tests, test scope from unit to end-to-end, and designing a testable architecture."
+  quality: 4
+  tags: [android, testing]
+
+# ---- Background work and notifications (6)
+- id: "android-task-scheduling-workmanager"
+  title: "Task scheduling (WorkManager)"
+  short: "Android task scheduling"
+  provider: "Android Developers (Google)"
+  type: "article"
+  url: "https://developer.android.com/develop/background-work/background-tasks/persistent"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Persistent background work with WorkManager: immediate, long-running and deferrable work, constraints, chaining, retries and work that survives restarts."
+  quality: 4
+  tags: [android, background-work]
+
+- id: "android-doze-app-standby"
+  title: "Optimize for Doze and App Standby"
+  short: "Doze and App Standby"
+  provider: "Android Developers (Google)"
+  type: "article"
+  url: "https://developer.android.com/training/monitoring-device-state/doze-standby"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "How Android's power-saving modes defer jobs, alarms and network access, what high-priority messages and exemptions allow, and how to test an app under them."
+  quality: 4
+  tags: [android, background-work, battery]
+
+- id: "android-notifications-overview"
+  title: "About notifications"
+  short: "Android notifications"
+  provider: "Android Developers (Google)"
+  type: "article"
+  url: "https://developer.android.com/develop/ui/views/notifications"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Android notification anatomy and behaviour: channels and importance, the runtime permission, groups, actions, and how notifications appear across surfaces."
+  quality: 4
+  tags: [android, notifications]
+
+- id: "apple-choosing-background-strategies"
+  title: "Choosing Background Strategies for Your App"
+  short: "iOS background strategies"
+  provider: "Apple Developer"
+  type: "article"
+  url: "https://developer.apple.com/documentation/backgroundtasks/choosing-background-strategies-for-your-app"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Apple's map of iOS background execution: finishing foreground work, background app refresh and processing tasks, background pushes and URL sessions."
+  quality: 4
+  tags: [ios, background-work]
+
+- id: "apple-user-notifications"
+  title: "User Notifications"
+  provider: "Apple Developer"
+  type: "article"
+  url: "https://developer.apple.com/documentation/usernotifications"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "The UserNotifications framework: asking permission, scheduling local notifications, handling remote ones, categories and actions, and service extensions."
+  quality: 4
+  tags: [ios, notifications]
+
+- id: "apple-remote-notification-server"
+  title: "Setting up a remote notification server"
+  short: "APNs server setup"
+  provider: "Apple Developer"
+  type: "article"
+  url: "https://developer.apple.com/documentation/usernotifications/setting-up-a-remote-notification-server"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "How a provider server talks to APNs: device tokens, token- or certificate-based authentication, request headers and payloads, priorities and error handling."
+  quality: 4
+  tags: [ios, notifications, push]
+
+# ---- Mobile performance (7)
+- id: "android-compose-performance"
+  title: "Jetpack Compose Performance"
+  short: "Compose performance"
+  provider: "Android Developers (Google)"
+  type: "article"
+  url: "https://developer.android.com/develop/ui/compose/performance"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Compose phases, stability and skipping, deferring state reads, lazy-list keys, and setting up release builds with R8 and Baseline Profiles before measuring."
+  quality: 4
+  tags: [android, jetpack-compose, performance]
+
+- id: "android-baseline-profiles"
+  title: "Baseline Profiles overview"
+  provider: "Android Developers (Google)"
+  type: "article"
+  url: "https://developer.android.com/topic/performance/baselineprofiles/overview"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "How shipping a profile of hot code lets ART compile it ahead of time, cutting startup and jank, and how to generate, test and measure profiles."
+  quality: 4
+  tags: [android, performance, startup]
+
+- id: "android-macrobenchmark"
+  title: "Write a Macrobenchmark"
+  provider: "Android Developers (Google)"
+  type: "article"
+  url: "https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Measuring startup, scrolling and animations on a real device with Jetpack Macrobenchmark: setup, metrics, compilation modes and reading the traces."
+  quality: 4
+  tags: [android, performance, benchmarking]
+
+- id: "youtube-mad-skills-performance-debugging"
+  title: "Performance Debugging - MAD Skills"
+  short: "MAD Skills: perf debugging"
+  provider: "Android Developers (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLWz5rJ2EKKc-xjSI-rWn9SViXivBhQUnp"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Seven videos from the Android team on finding jank and slow startup in a real app with Perfetto traces, Macrobenchmark and Baseline Profiles."
+  quality: 4
+  tags: [android, performance, tracing]
+
+- id: "wwdc21-ultimate-application-performance-survival-guide"
+  title: "Ultimate application performance survival guide"
+  short: "Perf survival guide (WWDC21)"
+  provider: "Apple Developer (WWDC)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2021/10181/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "A tour of the five metrics that matter on iOS (battery, launch, hangs, memory, disk writes) and the Instruments, MetricKit and Organizer tools for each."
+  quality: 4
+  tags: [ios, performance, wwdc]
+
+- id: "wwdc23-analyze-hangs-instruments"
+  title: "Analyze hangs with Instruments"
+  provider: "Apple Developer (WWDC)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2023/10248/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "What a hang is in terms of the main run loop, and how to find busy and blocked main threads with Instruments and fix them, including with Swift concurrency."
+  quality: 4
+  tags: [ios, performance, wwdc]
+
+- id: "wwdc23-demystify-swiftui-performance"
+  title: "Demystify SwiftUI performance"
+  provider: "Apple Developer (WWDC)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2023/10160/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "A mental model for SwiftUI performance: dependencies and update cost, slow body evaluation, identity in lists and tables, and how each shows up as hitches."
+  quality: 4
+  tags: [ios, swiftui, performance, wwdc]
+  after: [wwdc21-demystify-swiftui]
+
+# ---- On-device ML: Apple platforms (7)
+- id: "wwdc24-deploy-ml-models-on-device-core-ml"
+  title: "Deploy machine learning and AI models on-device with Core ML"
+  short: "Core ML on-device (WWDC24)"
+  provider: "Apple Developer (WWDC)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2024/10161/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Running converted models efficiently with Core ML: MLTensor, stateful key-value caches for LLMs, multifunction models for adapters, and performance reports."
+  quality: 4
+  tags: [on-device-ml, core-ml, wwdc]
+
+- id: "github-apple-coremltools"
+  title: "Core ML Tools"
+  short: "coremltools"
+  provider: "Apple (GitHub)"
+  type: "repo"
+  url: "https://github.com/apple/coremltools"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 10
+  summary: "Apple's Python package that converts PyTorch and TensorFlow models to Core ML, compresses their weights and verifies predictions before shipping them in an app."
+  quality: 5
+  priority: 1
+  tags: [on-device-ml, core-ml, model-conversion]
+
+- id: "wwdc25-meet-foundation-models-framework"
+  title: "Meet the Foundation Models framework"
+  provider: "Apple Developer (WWDC)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2025/286/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Using the on-device language model behind Apple Intelligence from Swift: sessions, guided generation with @Generable, streaming, tool calling and safety."
+  quality: 4
+  tags: [on-device-ml, llm, ios, wwdc]
+
+- id: "wwdc25-explore-llms-apple-silicon-mlx"
+  title: "Explore large language models on Apple silicon with MLX"
+  short: "LLMs with MLX (WWDC25)"
+  provider: "Apple Developer (WWDC)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2025/298/"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Running, quantizing and fine-tuning LLMs on a Mac with MLX LM, and calling the same models from Swift with MLX Swift."
+  quality: 4
+  tags: [on-device-ml, mlx, llm, wwdc]
+
+- id: "github-ml-explore-mlx-swift"
+  title: "MLX Swift"
+  provider: "ml-explore (Apple, GitHub)"
+  type: "repo"
+  url: "https://github.com/ml-explore/mlx-swift"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai, languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "The Swift API for Apple's MLX array framework, for running and training models on Apple silicon from macOS and iOS apps; LLMs live in mlx-swift-lm."
+  quality: 4
+  tags: [on-device-ml, mlx, swift]
+
+- id: "github-argmaxinc-whisperkit"
+  title: "Argmax Open-Source SDK (WhisperKit)"
+  short: "WhisperKit"
+  provider: "Argmax (GitHub)"
+  type: "repo"
+  url: "https://github.com/argmaxinc/WhisperKit"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "Swift packages for on-device speech: WhisperKit runs Whisper speech-to-text on Apple devices, with SpeakerKit for diarization and TTSKit for text-to-speech."
+  quality: 4
+  tags: [on-device-ml, core-ml, speech]
+
+- id: "huggingface-blog-mistral-coreml"
+  title: "WWDC 24: Running Mistral 7B with Core ML"
+  short: "Mistral 7B on Core ML"
+  provider: "Hugging Face blog"
+  type: "article"
+  url: "https://huggingface.co/blog/mistral-coreml"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "A step-by-step conversion of Mistral 7B to Core ML using stateful key-value caches and 4-bit block-wise quantization, then running it from Swift."
+  quality: 4
+  tags: [on-device-ml, core-ml, llm, quantization]
+
+# ---- On-device ML: Android and cross-platform runtimes (9)
+- id: "github-google-ai-edge-litert"
+  title: "LiteRT"
+  provider: "Google AI Edge (GitHub)"
+  type: "repo"
+  url: "https://github.com/google-ai-edge/LiteRT"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 10
+  summary: "Google's on-device runtime that succeeds TensorFlow Lite, with a compiled-model API, GPU and NPU acceleration across vendors, and Android, iOS and web targets."
+  quality: 5
+  priority: 1
+  tags: [on-device-ml, litert, tflite]
+
+- id: "github-google-ai-edge-litert-lm"
+  title: "LiteRT-LM"
+  provider: "Google AI Edge (GitHub)"
+  type: "repo"
+  url: "https://github.com/google-ai-edge/LiteRT-LM"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "Google's production layer for running LLMs on LiteRT, with CPU, GPU and NPU back ends, tool calling and builds for Android, iOS, web, desktop and IoT."
+  quality: 4
+  tags: [on-device-ml, litert, llm]
+
+- id: "github-google-ai-edge-mediapipe"
+  title: "MediaPipe"
+  provider: "Google AI Edge (GitHub)"
+  type: "repo"
+  url: "https://github.com/google-ai-edge/mediapipe"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "Google's on-device ML pipelines and ready-made tasks for vision, text, audio and LLM inference on Android, iOS, web and desktop."
+  quality: 4
+  tags: [on-device-ml, mediapipe]
+
+- id: "github-google-ai-edge-gallery"
+  title: "Google AI Edge Gallery"
+  short: "AI Edge Gallery"
+  provider: "Google AI Edge (GitHub)"
+  type: "repo"
+  url: "https://github.com/google-ai-edge/gallery"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "An open-source Android and iOS app that runs open LLMs entirely on the phone, with chat, image questions, audio transcription, tool use and benchmarks."
+  quality: 4
+  tags: [on-device-ml, llm, android]
+
+- id: "android-gemini-nano"
+  title: "Gemini Nano"
+  provider: "Android Developers (Google)"
+  type: "article"
+  url: "https://developer.android.com/ai/gemini-nano"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Android's on-device model through AICore and the ML Kit GenAI APIs: summarization, proofreading, rewriting and image description without a server."
+  quality: 4
+  tags: [on-device-ml, llm, android]
+
+- id: "github-executorch-llama-example"
+  title: "Run Llama models on mobile via ExecuTorch"
+  short: "ExecuTorch Llama example"
+  provider: "PyTorch (GitHub)"
+  type: "repo"
+  url: "https://github.com/pytorch/executorch/tree/main/examples/models/llama"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "The ExecuTorch recipe for exporting Llama 3.x to phones with XNNPACK and 4-bit groupwise quantization, with steps for Android and iOS demo apps."
+  quality: 4
+  tags: [on-device-ml, executorch, llm, quantization]
+
+- id: "github-llama-cpp-llama-swiftui"
+  title: "llama.cpp/examples/llama.swiftui"
+  short: "llama.cpp on iPhone"
+  provider: "ggml-org (GitHub)"
+  type: "repo"
+  url: "https://github.com/ggml-org/llama.cpp/tree/master/examples/llama.swiftui"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "A minimal SwiftUI app that runs llama.cpp locally on an iPhone through an XCFramework build, a starting point for GGUF models on iOS."
+  quality: 4
+  tags: [on-device-ml, llama-cpp, ios]
+
+- id: "github-llama-cpp-llama-android"
+  title: "llama.cpp/examples/llama.android"
+  short: "llama.cpp on Android"
+  provider: "ggml-org (GitHub)"
+  type: "repo"
+  url: "https://github.com/ggml-org/llama.cpp/tree/master/examples/llama.android"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "The Android sample in the llama.cpp repository: a Kotlin app and native library that run GGUF models on the phone's CPU."
+  quality: 4
+  tags: [on-device-ml, llama-cpp, android]
+
+- id: "arxiv-mobilenets"
+  title: "MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications"
+  short: "MobileNets"
+  provider: "arXiv (Google)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1704.04861"
+  urlVerified: true
+  lastVerified: 2026-12-31
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Depthwise separable convolutions plus width and resolution multipliers that trade accuracy for latency, the starting point for mobile vision models."
+  quality: 5
+  priority: 1
+  tags: [on-device-ml, efficient-models]

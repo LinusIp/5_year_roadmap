@@ -56,7 +56,8 @@ describe('Security & defence', () => {
     // CS50 Cybersecurity, Docker and Kubernetes security, the AWS security pillar and IAM guide, MDN CORS).
     // The 2027 AI-security curator added 50 (prompt injection, jailbreaks, supply chain, privacy and backdoors,
     // adversarial ML, agent security, red-teaming tools, safety foundations).
-    expect(tagged.length).toBe(152);
+    // +1 from the 2027b batch: RowHammer: A Retrospective (memory-system security), in the architecture file.
+    expect(tagged.length).toBe(153);
     expect(hits.length).toBeGreaterThan(150);
     const tracks = new Set<string>(hits.map((r) => r.tracks[0]!));
     for (const t of ['systems', 'devops', 'architecture', 'ai']) expect(tracks.has(t)).toBe(true);
