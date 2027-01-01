@@ -345,7 +345,7 @@
   tags: [vacuum, tritium]
 
 
-# ---- Pulsed power, high voltage and power electronics (8)
+# ---- Pulsed power, high voltage and power electronics (7)
 
 - id: "proceedings-cas-power-converters-2014"
   title: "Proceedings of the CAS - CERN Accelerator School: Power Converters, Baden, Switzerland, 7-14 May 2014"
@@ -457,23 +457,6 @@
   summary: "Eleven long lectures on electric field control, high-voltage generation and measurement, destructive and non-destructive testing, outdoor insulation and overvoltages."
   quality: 4
   tags: [high-voltage]
-
-- id: "talk-veliadis-sic-power-devices"
-  title: "SiC Power Devices Victor Veliadis"
-  short: "SiC Power Devices"
-  provider: "PowerAmerica (Victor Veliadis; YouTube)"
-  type: "lectures"
-  url: "https://www.youtube.com/watch?v=jTEUkzSsLNg"
-  urlVerified: true
-  lastVerified: 2027-01-01
-  tracks: [ee]
-  level: "intermediate"
-  cost: "free"
-  estHours: 1
-  summary: "An hour-long summer-institute lecture on silicon carbide power devices by a specialist in making them; recorded in 2016, so check newer datasheets for ratings."
-  quality: 4
-  tags: [power-electronics, sic-gan]
-
 
 # ---- Neutrons, materials and plasma-facing components (7)
 
@@ -762,12 +745,12 @@
   level: "intermediate"
   cost: "free"
   estHours: 3
-  summary: "An hour-long demonstration by an OpenMC developer of taking a CAD model through meshing into a running Monte Carlo simulation."
+  summary: "A demonstration by an OpenMC developer of taking CAD models of a pin cell and a tokamak through meshing into a Monte Carlo run. The meshing uses Coreform Cubit, commercial software with a free trial and a student version."
   quality: 4
   tags: [neutronics, simulation-tools]
 
 
-# ---- Plant design, systems codes, cost, safety and regulation (15)
+# ---- Plant design, systems codes, cost, safety and regulation (13)
 
 - id: "repo-process-systems-code"
   title: "PROCESS: the reactor systems code (source and examples)"
@@ -860,7 +843,7 @@
   level: "intermediate"
   cost: "free"
   estHours: 1
-  summary: "Livermore staff on the systems engineering approach used to build and run the National Ignition Facility, part of a seminar series for future fusion plant builders."
+  summary: "Mary Spaeth, lead systems engineer for the NIF laser during its construction, looks back on how systems engineering, partly by plan and partly by luck, got the National Ignition Facility built: a 56-minute seminar."
   quality: 4
   tags: [nif, inertial-fusion, systems-engineering]
 
@@ -892,41 +875,9 @@
   level: "advanced"
   cost: "free"
   estHours: 1
-  summary: "How the laser that reached ignition is modelled and its performance predicted, from the same Livermore seminar series."
+  summary: "Jean-Michel Di Nicola on the advances in laser performance, optics, diagnostics and system integration behind NIF's 2022 ignition shot (2.05 MJ of ultraviolet light): a 55-minute seminar from the same Livermore series."
   quality: 4
   tags: [nif, inertial-fusion]
-
-- id: "talk-merriman-engineering-simulation-tokamak"
-  title: "Designing a tokamak; the role of engineering simulation in creating fusion energy"
-  short: "Engineering Simulation"
-  provider: "UKAEA (Samuel Merriman; YouTube)"
-  type: "lectures"
-  url: "https://www.youtube.com/watch?v=d3kP-dZyrSg"
-  urlVerified: true
-  lastVerified: 2027-01-01
-  tracks: [engineering, simulation]
-  level: "intro"
-  cost: "free"
-  estHours: 1
-  summary: "A UKAEA engineer introduces how engineering simulation is used to design a tokamak, with audience questions."
-  quality: 4
-  tags: [plant-design, structural-design]
-
-- id: "talk-ukaea-step-designing"
-  title: "STEP: designing the future of sustainable fusion power"
-  short: "Designing STEP"
-  provider: "UKAEA (Tristram Denton; YouTube)"
-  type: "lectures"
-  url: "https://www.youtube.com/watch?v=-sOqc9DYAvc"
-  urlVerified: true
-  lastVerified: 2027-01-01
-  tracks: [engineering]
-  level: "intro"
-  cost: "free"
-  estHours: 1
-  summary: "A webinar from the UK's Spherical Tokamak for Energy Production programme on designing a prototype power plant; recorded early in the programme."
-  quality: 4
-  tags: [step, plant-design]
 
 - id: "paper-loving-demo-remote-maintenance"
   title: "Pre-conceptual Design Assessment of DEMO Remote Maintenance"
@@ -1004,7 +955,7 @@
   level: "intermediate"
   cost: "free"
   estHours: 2
-  summary: "An 86-minute technical session from the NRC's 2024 Regulatory Information Conference on designing a regulatory framework for fusion technologies."
+  summary: "An 86-minute session from the NRC's 2024 Regulatory Information Conference on regulating fusion machines under the byproduct material rules (10 CFR Part 30). Recorded before the draft rule went to the Commission, so check the current rule."
   quality: 4
   tags: [regulation]
 

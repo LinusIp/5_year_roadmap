@@ -103,7 +103,7 @@
   quality: 4
   tags: [plasma-physics, laboratory, diagnostics]
 
-# ---- High-voltage safety, capacitor discharge and power electronics (5)
+# ---- High-voltage safety, capacitor discharge and power electronics (4)
 - id: "umn-industry-insights-electrical-safety"
   title: "Industry Insights & Safety"
   short: "Electrical Safety (Coursera)"
@@ -120,22 +120,6 @@
   quality: 4
   tags: [electrical-safety, high-voltage]
 
-- id: "jove-electrical-safety-basic-equipment"
-  title: "Electrical Safety Precautions and Basic Equipment"
-  short: "JoVE: Electrical Lab Safety"
-  provider: "JoVE (Journal of Visualized Experiments), YouTube"
-  type: "lectures"
-  url: "https://www.youtube.com/watch?v=WtymNvcBdIU"
-  urlVerified: true
-  lastVerified: 2027-01-01
-  tracks: [ee]
-  level: "intro"
-  cost: "free"
-  estHours: 1
-  summary: "A ten-minute filmed introduction to safe practice with the common equipment of an electrical laboratory, made to open a series on transformers, converters and inverters."
-  quality: 4
-  tags: [electrical-safety, laboratory]
-
 - id: "eevblog-how-not-to-blow-up-your-oscilloscope"
   title: "EEVblog #279 - How NOT To Blow Up Your Oscilloscope!"
   short: "EEVblog: Scope Safety"
@@ -151,7 +135,6 @@
   summary: "Why a scope's ground clip can short a mains-referenced circuit through earth, and how to avoid it: 24 minutes to watch before probing any power converter."
   quality: 4
   tags: [electrical-safety, oscilloscope]
-  after: ["jove-electrical-safety-basic-equipment"]
 
 - id: "phd-engineer-rlc-circuit-response"
   title: "Circuits I: RLC Circuit Response"
@@ -165,7 +148,7 @@
   level: "intro"
   cost: "free"
   estHours: 2
-  summary: "A 37-minute lecture on the natural and step response of series and parallel RLC circuits; a capacitor bank firing into a coil is this same second-order problem."
+  summary: "A 37-minute lecture on series and parallel RLC circuits as second-order differential equations, mainly the natural response with a short look at the step response; a capacitor bank firing into a coil is this same problem."
   quality: 4
   tags: [circuits, pulsed-power]
 
@@ -214,7 +197,7 @@
   level: "intro"
   cost: "free"
   estHours: 40
-  summary: "About 50 short demonstrations for a first-time welder: safety, striking an arc, stick, MIG and TIG basics, machine settings, distortion and fixing common faults."
+  summary: "49 short demonstrations for a first-time welder: striking an arc, stick, MIG and TIG basics, machine settings, distortion and common faults. Watch video 32, How to Be Safe While Welding, before any other; skip the last two, which are off topic."
   quality: 4
   tags: [welding, workshop]
 
@@ -236,7 +219,7 @@
   after: ["timwelds-learn-welding"]
 
 - id: "blondihacks-lathe-skills"
-  title: "Lathe Skills (Blondihacks)"
+  title: "Lathe Skills"
   short: "Blondihacks: Lathe Skills"
   provider: "Quinn Dunki (Blondihacks), YouTube"
   type: "tutorial"
@@ -247,7 +230,7 @@
   level: "intro"
   cost: "free"
   estHours: 30
-  summary: "31 lessons in order, from lathe theory and facing to drilling, threading, boring and measuring, with two complete beginner projects along the way."
+  summary: "31 lessons in order, from lathe theory and facing to drilling, threading, boring and measuring, with two beginner projects. No lesson is devoted to safety, so get a workshop safety induction before you switch a lathe on."
   quality: 4
   tags: [machining, workshop]
 

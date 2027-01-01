@@ -1526,3 +1526,12 @@ On 2026-12-31 the person left ML Zoomcamp. Block C (06:00-08:00) is renamed LLMs
 Zero to Hero and Stanford CS336 part 1 in y1-p0, then CS336 part 2 and CMU Deep Learning Systems at the head of lane C
 in y1-p1. Zoomcamp stays in the Library with its lessons and logged hours, and in Certificates; the old block name is
 in formerNames so saved settings follow. The Zoomcamp midterm and capstone projects (m01, m04) are unchanged for now.
+
+## Fusion, AI for science and engineering: 277 rows, independently rechecked
+
+Five `library-curated-2027c-*.yaml` files: fusion-plasma (62), fusion-engineering (59), ai-science (66), engineering (68) and
+intro (22, the on-ramp for a first-year student). Four curators proposed 270 rows; separate reviewers then reopened the links
+and compared every claim with the page, which removed 17 rows (thin course pages, missing data, company advocacy, an
+AI-translated book, a paper citing chatbots as authors) and corrected about 50 fields, among them two Coursera courses marked
+free that are not. Resources: 9,134 to 9,411. Still missing because their hosts are blocked here: the classic paid plasma
+textbooks, the landmark journal papers, USPAS pulsed power, and NASA's technical archive.
