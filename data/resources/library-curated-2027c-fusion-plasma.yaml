@@ -36,7 +36,7 @@
   tracks: [physics]
   level: "intro"
   cost: "free"
-  estHours: 10
+  estHours: 5
   summary: "18 compact senior-undergraduate lectures: single-particle drifts and mirrors, the fluid model, electron, ion and electromagnetic waves, diffusion and breakdown."
   quality: 4
   tags: [plasma-physics]
@@ -69,7 +69,7 @@
   level: "advanced"
   cost: "free"
   estHours: 40
-  summary: "Graduate school that opens with Matthew Kunz on MHD and kinetics, then Quataert on plasma astrophysics, Jim Stone on numerical MHD and Spitkovsky on PIC."
+  summary: "31 lectures from a summer school on computational plasma astrophysics: Kunz on MHD and kinetics, Quataert on plasma astrophysics, Stone on numerical MHD, Spitkovsky on PIC, plus numerical relativity, visualization and software engineering."
   quality: 4
   tags: [plasma-physics, mhd, kinetic-theory]
 
@@ -168,7 +168,7 @@
   level: "advanced"
   cost: "free"
   estHours: 12
-  summary: "Lecture notes on what is proved about Landau damping for the Vlasov-Poisson equations, with a nonlinear proof on the torus and problems at the end."
+  summary: "Lecture notes on what is proved about Landau damping for the Vlasov-Poisson equations, with a nonlinear proof on the torus and a list of open research problems at the end."
   quality: 4
   tags: [landau-damping, kinetic-theory]
 
@@ -237,8 +237,8 @@
   level: "advanced"
   cost: "free"
   estHours: 110
-  summary: "Graduate course on Fokker-Planck collisions, Spitzer conductivity, Braginskii and neoclassical transport, with notes, problem sets and exams with solutions."
-  quality: 4
+  summary: "Graduate course on Fokker-Planck collisions, Spitzer conductivity, classical and neoclassical transport: a detailed lecture outline, two sets of notes, six problem sets with solutions and a final exam."
+  quality: 3
   tags: [transport, kinetic-theory]
 
 - id: "parisi-intro-stability-turbulent-transport"
@@ -253,7 +253,7 @@
   level: "intermediate"
   cost: "free"
   estHours: 20
-  summary: "A 93-page tutorial for newcomers on what limits confinement: MHD stability, gyrokinetic instabilities and transport, and what they mean for a reactor."
+  summary: "A 93-page tutorial, about 56 of them text, for newcomers on what limits confinement: transport mechanisms, gyrokinetic instabilities such as ITG and TEM, turbulence, H-mode and burning plasmas."
   quality: 4
   tags: [transport, turbulence, stability]
 
@@ -338,7 +338,7 @@
   quality: 4
   tags: [turbulence, magnetic-confinement]
 
-# ---- Magnetic confinement: overviews and tokamaks (14)
+# ---- Magnetic confinement: overviews and tokamaks (12)
 
 - id: "derplasma-fusion-research-lecture"
   title: "Fusion research lecture (University of Stuttgart)"
@@ -399,43 +399,10 @@
   tracks: [physics, engineering]
   level: "intermediate"
   cost: "free"
-  estHours: 3
+  estHours: 1.5
   summary: "A gyrokinetics theorist explains magnetic confinement fusion to physicists from outside the field; the second part is in the PiTP 2016 playlist."
   quality: 4
   tags: [magnetic-confinement, tokamak]
-
-- id: "dini-overview-toroidal-confinement"
-  title: "An Overview of Plasma Confinement in Toroidal Systems"
-  short: "Toroidal Confinement"
-  provider: "Fatemeh Dini et al."
-  type: "tutorial"
-  url: "https://arxiv.org/abs/0909.0660"
-  urlVerified: true
-  lastVerified: 2027-01-01
-  tracks: [physics]
-  level: "advanced"
-  cost: "free"
-  estHours: 40
-  summary: "A 105-page tutorial on tokamak theory in three parts: equilibrium with flux coordinates and Grad-Shafranov solutions, stability, and transport."
-  quality: 4
-  tags: [magnetic-confinement, tokamak, mhd]
-
-- id: "xie-introduction-fusion-ignition-principles"
-  title: "Introduction to Fusion Ignition Principles: Zeroth Order Factors of Fusion Energy Research"
-  short: "Xie Fusion Ignition"
-  provider: "Huasheng Xie (USTC Press)"
-  type: "book"
-  url: "https://arxiv.org/abs/2410.18054"
-  urlVerified: true
-  lastVerified: 2027-01-01
-  tracks: [physics, engineering]
-  level: "intermediate"
-  cost: "free"
-  note: "English text is a machine translation of the Chinese book"
-  estHours: 30
-  summary: "A 183-page book on the limits that ignition sets on fuel, temperature, density and confinement, and on how present approaches measure up to them."
-  quality: 4
-  tags: [lawson-criterion, advanced-fuels]
 
 - id: "wurzel-hsu-continuing-progress-lawson"
   title: "Continuing progress toward fusion energy breakeven and gain as measured against the Lawson criteria"
@@ -545,7 +512,7 @@
   level: "intermediate"
   cost: "free"
   estHours: 3
-  summary: "Five short talks on why tokamak plasmas disrupt, how disruptions are anticipated, where the energy goes and how to stop a runaway beam."
+  summary: "Four 40-minute seminars and a 4-minute explainer on why tokamak plasmas disrupt, how disruptions are anticipated, where the energy goes and how to stop a runaway beam."
   quality: 4
   tags: [disruptions, tokamak]
 
@@ -565,7 +532,7 @@
   quality: 4
   tags: [disruptions, runaway-electrons]
 
-# ---- Stellarators, spherical tokamaks, mirrors, pinches and other concepts (8)
+# ---- Stellarators, spherical tokamaks, mirrors, pinches and other concepts (7)
 
 - id: "boozer-stellarators-fast-path"
   title: "Stellarators as a Fast Path to Fusion"
@@ -594,7 +561,7 @@
   tracks: [physics]
   level: "advanced"
   cost: "free"
-  estHours: 8
+  estHours: 4
   summary: "Talks on current stellarator theory: quasi-isodynamic fields, near-axis expansions, coil optimisation, divertors and the Columbia experiment."
   quality: 4
   tags: [stellarator, optimization]
@@ -618,7 +585,7 @@
 - id: "frank-hammir-tandem-mirror"
   title: "Confinement performance predictions for a high field axisymmetric tandem mirror"
   short: "Hammir Tandem Mirror"
-  provider: "S. J. Frank et al. (Journal of Plasma Physics 2025)"
+  provider: "S. J. Frank et al. (Realta Fusion; Journal of Plasma Physics 2025)"
   type: "paper"
   url: "https://arxiv.org/abs/2411.06644"
   urlVerified: true
@@ -647,26 +614,10 @@
   quality: 4
   tags: [magnetic-mirror]
 
-- id: "cappello-toroidal-pinches-modeling"
-  title: "Modeling of basic physics issues in toroidal pinches and tools for performance control"
-  short: "Reversed-Field Pinch Models"
-  provider: "S. Cappello et al. (Consorzio RFX)"
-  type: "paper"
-  url: "https://arxiv.org/abs/2611.22435"
-  urlVerified: true
-  lastVerified: 2027-01-01
-  tracks: [physics]
-  level: "advanced"
-  cost: "free"
-  estHours: 4
-  summary: "Summarises nonlinear modelling of helical self-organisation, transport barriers and relaxation events in reversed-field pinches, with tokamak parallels."
-  quality: 4
-  tags: [reversed-field-pinch, mhd]
-
 - id: "llnl-equilibrium-z-pinch-seminar"
   title: "Thermonuclear Fusion in an Equilibrium Z Pinch"
   short: "Equilibrium Z-Pinch Seminar"
-  provider: "Inside Livermore Lab (LLNL HEDS seminar)"
+  provider: "Uri Shumlak (LLNL HEDS seminar, 2021)"
   type: "lectures"
   url: "https://www.youtube.com/watch?v=ctJI95Mom-c"
   urlVerified: true
@@ -790,7 +741,7 @@
   level: "advanced"
   cost: "free"
   estHours: 7
-  summary: "Results of the first 11 shots in which a lithium liner compressed a spherical tokamak plasma: diagnostics, liner motion, heating and neutrons."
+  summary: "General Fusion's own report on the first 11 shots in which a lithium liner compressed a spherical tokamak plasma: diagnostics, liner motion, heating and neutrons. A preprint."
   quality: 4
   tags: [magneto-inertial, spherical-tokamak]
 
@@ -1069,6 +1020,6 @@
   level: "intermediate"
   cost: "free"
   estHours: 8
-  summary: "23 talks by the developers of VMEC++, DESC, WarpX, the OpenFUSIONToolkit, FreeGSNKE and FESTIM on what each code does."
+  summary: "20 talks, plus a panel, on open fusion software: VMEC++, DESC, WarpX, the Open FUSION Toolkit, FreeGSNKE, FESTIM and TORAX, with some on open data and education."
   quality: 4
   tags: [fusion-software]

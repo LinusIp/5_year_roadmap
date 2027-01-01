@@ -20,9 +20,8 @@
   level: "advanced"
   cost: "free"
   estHours: 80
-  summary: "Graduate lecture notes and a textbook homework list on field and stress analysis, cable-in-conduit and HTS conductors, stability, AC losses, cryogenics and quench protection."
-  quality: 5
-  priority: 1
+  summary: "Graduate lecture notes on forces and stress, cable-in-conduit and HTS conductors, stability, AC losses and quench protection, with homework numbers from Iwasa's textbook; no notes are posted for the solenoid-field and cryogenics sessions."
+  quality: 4
   tags: [superconducting-magnets, quench-protection]
 
 - id: "snu-sc-magnet-lecture-ch2-electromagnetics"
@@ -286,16 +285,16 @@
 - id: "nptel-vacuum-technology-process-applications"
   title: "Vacuum Technology & Process Application (NPTEL)"
   short: "NPTEL Vacuum Technology"
-  provider: "NPTEL (IIT Madras channel, YouTube)"
-  type: "lectures"
-  url: "https://www.youtube.com/playlist?list=PLhWyf911na-VDWWwbuiWdq-sSA4kdKdCY"
+  provider: "NPTEL (IIT Kharagpur, V. Vasudeva Rao)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/127105231"
   urlVerified: true
   lastVerified: 2027-01-01
   tracks: [engineering, mech]
   level: "intro"
   cost: "free"
-  estHours: 20
-  summary: "Twenty-four lectures on vacuum hardware: gauges, mechanical, scroll and cryogenic pumps, seals and flanges, leak detection, residual gas analysis and chamber design."
+  estHours: 45
+  summary: "Sixty lectures on vacuum, from kinetic theory and pumping speed to pumps, gauges, seals and flanges, leak detection, residual gas analysis and chamber design."
   quality: 4
   tags: [vacuum]
 
@@ -341,12 +340,12 @@
   level: "advanced"
   cost: "free"
   estHours: 2
-  summary: "A worked design for pumping tokamak exhaust that catches helium on a 4.5 K surface and hydrogen isotopes at 15-22 K, so the ash leaves already separated."
+  summary: "A simulated design for pumping tokamak exhaust: about 90% of the deuterium and tritium is caught at 15-22 K and helium on a 4.5 K surface, so the ash leaves partly separated."
   quality: 4
   tags: [vacuum, tritium]
 
 
-# ---- Pulsed power, high voltage and power electronics (9)
+# ---- Pulsed power, high voltage and power electronics (8)
 
 - id: "proceedings-cas-power-converters-2014"
   title: "Proceedings of the CAS - CERN Accelerator School: Power Converters, Baden, Switzerland, 7-14 May 2014"
@@ -407,7 +406,7 @@
   level: "intermediate"
   cost: "free"
   estHours: 2
-  summary: "How film capacitors fail and how to predict remaining life from voltage, temperature and humidity with Weibull statistics: the arithmetic behind any capacitor bank's rating."
+  summary: "How metallized film capacitors fail and how to predict remaining life from voltage, temperature and humidity with Weibull statistics, with a worked 1800 V DC bank."
   quality: 4
   tags: [pulsed-power, capacitors]
 
@@ -442,22 +441,6 @@
   summary: "Jane Lehr, who works on pulsed power at the University of New Mexico, on what makes a Marx generator succeed in practice: a 36-minute research seminar."
   quality: 4
   tags: [pulsed-power, high-voltage]
-
-- id: "paper-pacific-fusion-amps-pulser-ife"
-  title: "Affordable, manageable, practical, and scalable (AMPS) high-yield and high-gain inertial fusion"
-  short: "AMPS Pulser Fusion"
-  provider: "Pacific Fusion (Andrew Alexander et al.)"
-  type: "paper"
-  url: "https://arxiv.org/abs/2504.10680"
-  urlVerified: true
-  lastVerified: 2027-01-01
-  tracks: [engineering, physics]
-  level: "advanced"
-  cost: "free"
-  estHours: 5
-  summary: "Pacific Fusion's own case for pulser-driven fusion: magnetised liner physics, a driver above 60 MA storing about 80 MJ, and what repetitive operation would demand."
-  quality: 4
-  tags: [pulsed-power, inertial-fusion]
 
 - id: "course-el-hag-high-voltage-engineering"
   title: "Course: High Voltage Engineering Applications"
@@ -506,7 +489,7 @@
   level: "intermediate"
   cost: "free"
   estHours: 12
-  summary: "Six lectures, over nine hours in all, by fusion materials researcher Michael Rieth on the materials and technologies a fusion reactor needs."
+  summary: "Six lectures, over nine hours in all, from the Universidad Politécnica de Madrid on the materials and technologies a fusion reactor needs."
   quality: 4
   tags: [fusion-materials]
 
@@ -621,7 +604,7 @@
   level: "advanced"
   cost: "free"
   estHours: 4
-  summary: "Builds a tritium fuel cycle model three ways in one open-source tool, from residence times for an ARC-class plant to a detailed bubble-column extractor."
+  summary: "Models the tritium fuel cycle at three levels of detail in the open-source PathSim: residence times for an ARC-class plant, a 1D bubble-column extractor, and FESTIM finite-element models coupled in."
   quality: 4
   tags: [tritium, simulation-tools]
 
@@ -685,7 +668,7 @@
   level: "advanced"
   cost: "free"
   estHours: 1
-  summary: "A 78-minute masterclass on deuterium and tritium fuel that stays in the walls of a fusion device and how it recycles."
+  summary: "A 78-minute seminar talk on deuterium and tritium fuel that stays in the walls of a fusion device and how it recycles."
   quality: 4
   tags: [tritium, fusion-materials]
 
@@ -701,7 +684,7 @@
   level: "intermediate"
   cost: "free"
   estHours: 3
-  summary: "Counts the 50-100 tonnes of enriched lithium a plant must hold and what that does to capital cost: a supply problem most reactor designs pass over."
+  summary: "Counts the 50-100 tonnes of enriched lithium a plant must hold and what that does to capital cost, then weighs enrichment methods, mercury use and proliferation limits."
   quality: 4
   tags: [tritium, blankets, fusion-economics]
 
@@ -763,7 +746,7 @@
   level: "advanced"
   cost: "free"
   estHours: 10
-  summary: "The library that lets MCNP, OpenMC, Geant4 and FLUKA track particles straight through CAD geometry, used when a machine is too complex to describe by hand."
+  summary: "The library that lets MCNP, OpenMC, Geant4 and FLUKA track particles straight through CAD geometry. The code is free; its README relies on the commercial Cubit software to prepare models."
   quality: 4
   tags: [neutronics, simulation-tools]
 
@@ -784,7 +767,7 @@
   tags: [neutronics, simulation-tools]
 
 
-# ---- Plant design, systems codes, cost, safety and regulation (17)
+# ---- Plant design, systems codes, cost, safety and regulation (15)
 
 - id: "repo-process-systems-code"
   title: "PROCESS: the reactor systems code (source and examples)"
@@ -993,22 +976,6 @@
   quality: 4
   tags: [fusion-economics]
 
-- id: "paper-woodruff-costing-framework"
-  title: "A costing framework for fusion power plants"
-  short: "Fusion Costing Framework"
-  provider: "Simon Woodruff"
-  type: "paper"
-  url: "https://arxiv.org/abs/2601.21724"
-  urlVerified: true
-  lastVerified: 2027-01-01
-  tracks: [engineering]
-  level: "intermediate"
-  cost: "free"
-  estHours: 4
-  summary: "How ARPA-E's fusion cost estimates were built from 2017 to 2024, from ARIES scaling relations checked with Bechtel to bottom-up models in the open-source pyFECONs code."
-  quality: 4
-  tags: [fusion-economics]
-
 - id: "paper-taylor-iter-safety-licensing"
   title: "Lessons learnt from ITER safety & licensing for DEMO and future nuclear fusion facilities"
   short: "ITER Safety and Licensing"
@@ -1041,18 +1008,3 @@
   quality: 4
   tags: [regulation]
 
-- id: "talk-white-fusion-licensing"
-  title: "Rethinking licensing and regulation for commercial fusion reactors"
-  short: "Fusion Licensing (White)"
-  provider: "FusionEPtalks (Patrick White, MIT; YouTube)"
-  type: "lectures"
-  url: "https://www.youtube.com/watch?v=E9U-wl5rBWc"
-  urlVerified: true
-  lastVerified: 2027-01-01
-  tracks: [engineering]
-  level: "intro"
-  cost: "free"
-  estHours: 1
-  summary: "An MIT doctoral researcher on how the licensing and regulation of commercial fusion reactors could be rethought; recorded before the current US and UK decisions."
-  quality: 4
-  tags: [regulation, fusion-safety]

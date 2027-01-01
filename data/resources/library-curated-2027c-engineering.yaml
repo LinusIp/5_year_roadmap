@@ -16,7 +16,7 @@
   level: "intro"
   cost: "free"
   estHours: 60
-  summary: "45 whiteboard lectures from doping and the PN junction through diode circuits and bipolar biasing to single-stage amplifiers, with the intuition worked out step by step."
+  summary: "45 lectures from doping and the PN junction through diode circuits, bipolar and MOS transistors, biasing and single-stage amplifiers to op-amp circuits, with the intuition worked out step by step."
   quality: 5
   priority: 1
   tags: [analog, transistors]
@@ -63,7 +63,7 @@
   tracks: [ee]
   level: "advanced"
   cost: "free"
-  estHours: 60
+  estHours: 125
   summary: "Designs negative-feedback amplifiers by a fixed method, settling transfer, noise, distortion, bandwidth and biasing one at a time instead of tweaking known circuits."
   quality: 4
   tags: [analog, feedback-amplifiers]
@@ -163,8 +163,8 @@
   tracks: [ee]
   level: "intro"
   cost: "free"
-  estHours: 9
-  summary: "37 bench videos on using an oscilloscope properly: probe compensation and ground leads, coupling, triggering, bandwidth limits, and measuring frequency and differential signals."
+  estHours: 15
+  summary: "34 different bench videos and club talks on using an oscilloscope properly: probe compensation and ground leads, coupling, triggering, bandwidth limits, and measuring frequency and differential signals."
   quality: 4
   tags: [oscilloscope, measurement]
 
@@ -263,7 +263,7 @@
   level: "intermediate"
   cost: "audit-free"
   estHours: 40
-  summary: "Chooses and drives AC, DC and stepper motors for embedded products, covering how each works, sizing and the control circuits behind it; about four weeks."
+  summary: "Chooses and drives AC, DC and stepper motors for embedded products: how each works, sizing and control circuits. About four weeks; the labs need a PSoC kit, parts and an oscilloscope you buy yourself."
   quality: 4
   tags: [motors, motor-control]
 
@@ -379,7 +379,7 @@
   level: "advanced"
   cost: "free"
   estHours: 110
-  summary: "Judges whether a reactor component is strong enough against pressure, high temperature, brittle fracture, neutron damage and earthquakes, with solved problem sets and exams."
+  summary: "Judges whether a reactor component is strong enough against pressure, high temperature, brittle fracture, neutron damage and earthquakes, with nine solved problem sets and one solved quiz."
   quality: 4
   tags: [pressure-vessels, nuclear]
 
@@ -411,7 +411,7 @@
   level: "advanced"
   cost: "free"
   estHours: 90
-  summary: "Graduate course on friction, wear and lubrication by the author of the delamination theory of wear, from surface characterization to rolling and electrical contacts."
+  summary: "Graduate course on friction and wear by the author of the delamination theory of wear, with notes on surfaces, wear mechanisms, polymers, erosion and seal design; the lubrication lectures have no posted notes."
   quality: 4
   tags: [tribology, wear]
 
@@ -486,23 +486,7 @@
   tags: [cryogenics]
 
 
-# ---- Manufacturing, tolerancing and metrology (10)
-- id: "mit-337-welding-joining-processes"
-  title: "Welding and Joining Processes (MIT 3.37, Fall 2002)"
-  short: "MIT 3.37 Welding"
-  provider: "MIT OpenCourseWare (Thomas Eagar)"
-  type: "course"
-  url: "https://ocw.mit.edu/courses/3-37-welding-and-joining-processes-fall-2002/"
-  urlVerified: true
-  lastVerified: 2027-01-01
-  tracks: [mech]
-  level: "advanced"
-  cost: "free"
-  estHours: 80
-  summary: "The physics of joining from a leading welding researcher: cold and diffusion bonding, brazing, arcs, electron beams and lasers, solidification and cracking."
-  quality: 4
-  tags: [welding, joining]
-
+# ---- Manufacturing, tolerancing and metrology (8)
 - id: "cas-vacuum-brazing-mathot"
   title: "Vacuum Brazing"
   short: "CERN: Vacuum Brazing"
@@ -582,22 +566,6 @@
   summary: "Explains the main additive process families, from stereolithography to powder-based metal printing, in 33 lectures on how each one builds a part."
   quality: 4
   tags: [additive-manufacturing]
-
-- id: "gdandt-basics-videos"
-  title: "GD&T (GD&T Basics video lessons)"
-  short: "GD&T Basics lessons"
-  provider: "GD&T Basics, YouTube"
-  type: "tutorial"
-  url: "https://www.youtube.com/playlist?list=PLId-CG-Zsc_ZlRAoM5BNbFWfQOhnrTHXD"
-  urlVerified: true
-  lastVerified: 2027-01-01
-  tracks: [mech]
-  level: "intro"
-  cost: "free"
-  estHours: 8
-  summary: "75 short lessons on geometric tolerancing to ASME Y14.5: datums, position, profile, runout, MMC and tolerance stacks, and how each callout is inspected."
-  quality: 4
-  tags: [gdt, tolerancing]
 
 - id: "mit-2875-mechanical-assembly"
   title: "Mechanical Assembly and Its Role in Product Development (MIT 2.875, Fall 2004)"
@@ -755,11 +723,12 @@
   lastVerified: 2027-01-01
   tracks: [controls]
   level: "intermediate"
-  cost: "audit-free"
+  cost: "paid"
   estHours: 80
   summary: "Four courses that derive and code linear, extended and sigma-point Kalman filters and particle filters for tracking, navigation and parameter estimation."
   quality: 4
   tags: [kalman-filter, state-estimation]
+  note: "Paid"
 
 - id: "mit-6231-dynamic-programming-stochastic-control"
   title: "Dynamic Programming and Stochastic Control (MIT 6.231, Fall 2015)"
@@ -804,7 +773,7 @@
   tracks: [controls, mech]
   level: "advanced"
   cost: "free"
-  estHours: 60
+  estHours: 112
   summary: "High-precision motion systems, with recorded lectures on electromagnetic actuators, motion control by feedforward, feedback and PID tuning, and a magnetic-bearing example."
   quality: 4
   tags: [mechatronics, motion-control]
@@ -877,7 +846,7 @@
   tags: [cfd, finite-volume]
 
 - id: "mit-how-to-cad-almost-anything"
-  title: "How to CAD Almost Anything (MIT RES.16-002, IAP 2024)"
+  title: "How to CAD Almost Anything (MIT RES.16-002, Summer 2026)"
   short: "MIT: How to CAD"
   provider: "MIT OpenCourseWare (Andy Eskenazi)"
   type: "course"
@@ -1004,7 +973,7 @@
   level: "advanced"
   cost: "free"
   estHours: 80
-  summary: "Reliability, probabilistic risk assessment and decision analysis from an authority on nuclear PRA, with notes and problem sets on reactors and space systems."
+  summary: "Reliability and probabilistic risk assessment, decision analysis and cost-benefit analysis for large engineering projects, in lecture notes from George Apostolakis; the problems come from textbooks you need to find separately."
   quality: 4
   tags: [risk, reliability]
 
@@ -1073,8 +1042,7 @@
   cost: "free"
   estHours: 70
   summary: "Nine tools for estimating before calculating: divide and conquer, proportional reasoning, dimensions, easy cases and springs, with problems. Free from MIT."
-  quality: 5
-  priority: 1
+  quality: 4
   tags: [estimation, judgement]
 
 - id: "levy-why-buildings-fall-down"
@@ -1105,7 +1073,7 @@
   tracks: [engineering]
   level: "intro"
   cost: "free"
-  estHours: 10
+  estHours: 12
   summary: "39 videos on engineering failures and crises, including Arecibo, Taum Sauk, Oroville, Tacoma Narrows and the 2003 blackout, explained with models."
   quality: 4
   tags: [failure-analysis]

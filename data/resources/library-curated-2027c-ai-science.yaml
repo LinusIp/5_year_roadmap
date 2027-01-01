@@ -4,7 +4,7 @@
 # NVIDIA, Coursera and YouTube playlist pages were opened with curl; GitHub rows were checked by cloning the repository
 # and reading its README, since github.com pages are not served here. Many hosts were blocked, so the shelf leans on arXiv.
 
-# ---- AI for fusion: datasets, benchmarks and tools (9)
+# ---- AI for fusion: datasets, benchmarks and tools (7)
 
 - id: "tokamark-mast-benchmark"
   title: "TokaMark: A Comprehensive Benchmark for MAST Tokamak Plasma Models"
@@ -53,22 +53,6 @@
   quality: 4
   tags: [fusion, stellarator, datasets]
 
-- id: "hf-constellaration-fusion-challenge"
-  title: "Bringing Fusion Down to Earth: ML for Stellarator Optimization"
-  provider: "Hugging Face Blog"
-  type: "article"
-  url: "https://huggingface.co/blog/cgeorgiaw/constellaration-fusion-challenge"
-  urlVerified: true
-  lastVerified: 2027-01-01
-  tracks: [physics, ai]
-  level: "intro"
-  cost: "free"
-  estHours: 1
-  summary: "Explains for ML readers what a stellarator is, why its design pipeline is slow, and how the ConStellaration dataset and challenge turn that into a learning problem."
-  quality: 4
-  blog: true
-  tags: [fusion, stellarator]
-
 - id: "disruption-py"
   title: "DisruptionPy"
   provider: "MIT Plasma Science and Fusion Center"
@@ -100,22 +84,6 @@
   summary: "Python solver for static and time-evolving free-boundary tokamak equilibria, with example notebooks that build a machine and run MAST-U cases."
   quality: 4
   tags: [fusion, equilibrium-reconstruction]
-
-- id: "ai4fusion-summer-school-notebooks"
-  title: "AI/ML for Fusion Summer School: course notebooks"
-  short: "AI4Fusion Summer School"
-  provider: "AI4Fusion Summer School, William & Mary"
-  type: "course"
-  url: "https://github.com/ai4fusion-wmschool/summer2026/tree/webpage-src"
-  urlVerified: true
-  lastVerified: 2027-01-01
-  tracks: [physics, ai]
-  level: "intermediate"
-  cost: "free"
-  estHours: 40
-  summary: "Notebooks of a two-week undergraduate school: regression, trees, PyTorch, CNNs, vision transformers, Bayesian networks and Gaussian processes, with fusion-data exercises."
-  quality: 4
-  tags: [fusion]
 
 - id: "awesome-ml-plasma-physics"
   title: "Awesome Machine Learning in Plasma Physics"
@@ -399,8 +367,7 @@
   cost: "free"
   estHours: 60
   summary: "Full master's course of 26 lectures: PINNs and their theory, neural operators, hybrid solvers, neural differential equations, symbolic regression, and chemistry and biology."
-  quality: 5
-  priority: 1
+  quality: 4
   tags: [pinns, neural-operators]
 
 - id: "eth-ai-sciences-engineering-2025"
@@ -773,7 +740,7 @@
   after: [iitm-surrogates-engineering-design]
   tags: [surrogate-models, design-optimization]
 
-# ---- AI for engineering: design, CFD and FEA, digital twins (15)
+# ---- AI for engineering: design, CFD and FEA, digital twins (13)
 
 - id: "enhancing-cfd-with-ml"
   title: "Enhancing Computational Fluid Dynamics with Machine Learning"
@@ -855,22 +822,6 @@
   quality: 4
   tags: [cfd, datasets]
 
-- id: "carcrashnet"
-  title: "CarCrashNet: A Large-Scale Dataset and Hierarchical Neural Solver for Data-Driven Structural Crash Simulation"
-  short: "CarCrashNet"
-  provider: "Mohamed Elrefaie, Dule Shu, Matthew Klenk, et al."
-  type: "paper"
-  url: "https://arxiv.org/abs/2605.07098"
-  urlVerified: true
-  lastVerified: 2027-01-01
-  tracks: [mech, ai]
-  level: "advanced"
-  cost: "free"
-  estHours: 4
-  summary: "Open benchmark for crash simulation surrogates: more than 14,000 bumper-beam impacts and 825 full-vehicle finite-element runs, with a hierarchical neural solver."
-  quality: 4
-  tags: [fea, datasets]
-
 - id: "jax-fem"
   title: "JAX-FEM"
   provider: "DeepModeling community"
@@ -901,23 +852,6 @@
   quality: 4
   after: [repo-physicsnemo]
   tags: [surrogate-models, cfd]
-
-- id: "nvidia-nuclear-pin-cell-surrogate"
-  title: "Accelerate Clean, Modular, Nuclear Reactor Design with AI Physics"
-  short: "Reactor design surrogate"
-  provider: "NVIDIA Technical Blog"
-  type: "article"
-  url: "https://developer.nvidia.com/blog/accelerate-clean-modular-nuclear-reactor-design-with-ai-physics/"
-  urlVerified: true
-  lastVerified: 2027-01-01
-  tracks: [physics, ai]
-  level: "intermediate"
-  cost: "free"
-  estHours: 2
-  summary: "Walks through training a Fourier neural operator on reactor fuel pin cells to predict fields and homogenised cross-sections, with a notebook to reproduce it."
-  quality: 4
-  blog: true
-  tags: [nuclear, surrogate-models, neural-operators]
 
 - id: "deep-generative-models-engineering-design"
   title: "Deep Generative Models in Engineering Design: A Review"
