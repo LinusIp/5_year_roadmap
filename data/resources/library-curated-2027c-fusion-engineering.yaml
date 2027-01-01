@@ -1,0 +1,961 @@
+# Fusion engineering (building the machine): superconducting and HTS magnets, quench protection, cryogenics and vacuum,
+# pulsed power, high voltage and power electronics, plasma-facing and structural materials, neutronics, tritium and
+# blankets, remote maintenance, systems codes, cost, safety and regulation.
+# Added by the library curator on 2027-01-01. arXiv and MIT OpenCourseWare pages were opened with curl; YouTube videos
+# were matched on title, channel and length through YouTube's oEmbed endpoint and its public listings (not watched);
+# GitHub repos were checked by cloning them and reading their READMEs.
+
+
+# ---- Superconducting magnets: courses, design and quench protection (10)
+
+- id: "mit-22-68j-superconducting-magnets"
+  title: "Superconducting Magnets (MIT 22.68J, Spring 2003)"
+  short: "MIT 22.68J SC Magnets"
+  provider: "MIT OpenCourseWare (Joseph Minervini and Yukikazu Iwasa)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/22-68j-superconducting-magnets-spring-2003/"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 80
+  summary: "Graduate lecture notes on forces and stress, cable-in-conduit and HTS conductors, stability, AC losses and quench protection, with homework numbers from Iwasa's textbook; no notes are posted for the solenoid-field and cryogenics sessions."
+  quality: 4
+  tags: [superconducting-magnets, quench-protection]
+
+- id: "snu-sc-magnet-lecture-ch2-electromagnetics"
+  title: "[Superconducting Magnet Lecture] Chapter 2. Electromagnetics"
+  short: "SNU Magnets Ch. 2: EM"
+  provider: "ASC at Seoul National University (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLcqNPaTjcxkVF7qK7XgbFxKZ_203cDKSc"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Thirteen short lectures on coil dimensions, inductance, current densities, conductor usage, field harmonics and how a no-insulation HTS coil charges."
+  quality: 4
+  tags: [superconducting-magnets, hts]
+
+- id: "snu-sc-magnet-lecture-ch3-solid-mechanics"
+  title: "[Superconducting Magnet Lecture] Chapter 3. Solid Mechanics"
+  short: "SNU Magnets Ch. 3: Mechanics"
+  provider: "ASC at Seoul National University (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLcqNPaTjcxkUY3D0nA3jUhK9Rw0j1fqfr"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Fourteen short lectures on what stresses a coil: magnetic, thermal, winding and bending strain, then bobbins, overband, preload and support structure."
+  quality: 4
+  tags: [superconducting-magnets, structural-design]
+
+- id: "snu-sc-magnet-lecture-ch4-cryogenics"
+  title: "[Superconducting Magnet Lecture] Chapter 4. Cryogenics"
+  short: "SNU Magnets Ch. 4: Cryo"
+  provider: "ASC at Seoul National University (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLcqNPaTjcxkWVJY3_Tfmhg08Ym88vIuyg"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Fifteen short lectures on a magnet's heat budget: wet or dry cooling, cryogen and cryocooler choice, cooldown, heat leaks, joints, current leads and AC losses."
+  quality: 4
+  tags: [superconducting-magnets, cryogenics]
+
+- id: "snu-sc-magnet-lecture-ch5-stability-protection"
+  title: "[Superconducting Magnet Lecture] Chapter 5. Stability & Protection"
+  short: "SNU Magnets Ch. 5: Quench"
+  provider: "ASC at Seoul National University (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLcqNPaTjcxkV87SfNlHK6kW6vAxADP9yu"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Twenty short lectures on temperature and current margins, minimum propagation zone, quench detection, hot-spot temperature, overstrain, voltage breakdown and protection circuits."
+  quality: 4
+  tags: [superconducting-magnets, quench-protection]
+
+- id: "paper-bottura-magnet-quench-101"
+  title: "Magnet Quench 101"
+  provider: "CERN (L. Bottura, WAMSDO 2013)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1401.3927"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Nine pages on the physics that decides what happens when a superconducting magnet quenches: a compact first read before any protection design."
+  quality: 4
+  tags: [superconducting-magnets, quench-protection]
+
+- id: "proceedings-wamsdo-2013-quench-protection"
+  title: "Proceedings of the WAMSDO 2013 Workshop on Accelerator Magnet, Superconductor, Design and Optimization"
+  short: "WAMSDO 2013: Quench"
+  provider: "CERN (E. Todesco, ed.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1401.4858"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "Twelve papers focused on quench protection of high-field magnets: heater modelling, allowable hot-spot temperature in Nb3Sn, and protecting an HTS insert inside an Nb3Sn dipole."
+  quality: 4
+  tags: [superconducting-magnets, quench-protection]
+
+- id: "talk-ravaioli-evolution-quench-protection"
+  title: "Evolution of Quench Protection Methods for Superconducting Magnets"
+  short: "Quench Protection (Ravaioli)"
+  provider: "Berkeley Lab (Emmanuele Ravaioli, CERN; YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=FzY4SMn6bFU"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "A CERN protection specialist's instrumentation colloquium on how quench protection techniques for superconducting magnets have developed."
+  quality: 4
+  tags: [superconducting-magnets, quench-protection]
+
+- id: "paper-ballarino-current-leads"
+  title: "Current Leads, Links and Buses"
+  provider: "CERN Accelerator School, Erice 2013 (A. Ballarino, CERN)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1501.07166"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, ee]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "How to carry kiloamps from a room-temperature supply into a cold magnet: optimising conventional and HTS current leads, links and buses."
+  quality: 4
+  tags: [superconducting-magnets, cryogenics]
+
+- id: "paper-sanfilippo-sc-accelerator-magnets"
+  title: "Superconducting Accelerator Magnets"
+  provider: "CERN Accelerator School, Mechanical & Materials Engineering (S. Sanfilippo, PSI)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2602.19830"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "A recent 35-page course from Nb-Ti, Nb3Sn and ReBCO wire through fabrication, quench behaviour and force containment to power tests, with magnets built at PSI and CERN."
+  quality: 4
+  tags: [superconducting-magnets]
+
+
+# ---- HTS and fusion magnets (5)
+
+- id: "talk-psfc-long-road-to-20-tesla-tfmc"
+  title: "The long road to 20 tesla on the SPARC Toroidal Field Model Coil: A magnet origin story"
+  short: "Long Road to 20 T (SPARC)"
+  provider: "MIT Plasma Science and Fusion Center (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=UlMdJavK78w"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The MIT team's account of how the SPARC Toroidal Field Model Coil came to reach 20 tesla in September 2021: a companion to the published test papers."
+  quality: 4
+  tags: [superconducting-magnets, hts, sparc]
+
+- id: "talk-sorbom-sc-magnets-path-to-fusion"
+  title: "SuperConducting Magnets and the Path to Fusion Energy, Brandon Sorbom"
+  short: "Magnets and Fusion (Sorbom)"
+  provider: "UC Berkeley Nuclear Engineering (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=eMVdBQMb0PU"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "A 70-minute Berkeley colloquium by a co-founder of Commonwealth Fusion Systems on superconducting magnets as the route to fusion energy, given in November 2021."
+  quality: 4
+  tags: [superconducting-magnets, hts, sparc]
+
+- id: "paper-bottura-hts-potential-needs"
+  title: "HTS Potential and Needs for Future Accelerator Magnets"
+  short: "HTS for Magnets (Bottura)"
+  provider: "CERN (L. Bottura and B. Bordini)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2503.23048"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Where REBCO conductors stand on current, mechanics, quench management and cost, why non-insulated windings changed the picture, and what the conductor still needs."
+  quality: 4
+  tags: [superconducting-magnets, hts]
+
+- id: "paper-fiqus-pancake3d-no-insulation"
+  title: "An Open-Source 3D FE Quench Simulation Tool for No-Insulation HTS Pancake Coils"
+  short: "FiQuS/Pancake3D"
+  provider: "CERN (Atalay, Schnaubelt, Wozniak et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2311.09177"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "The FiQuS/Pancake3D module: coupled magneto-thermal finite elements that resolve each turn of a no-insulation HTS coil, with the formulation set out."
+  quality: 4
+  tags: [superconducting-magnets, hts, quench-protection, simulation-tools]
+
+- id: "paper-swanson-tf-coil-stress-model"
+  title: "Validation and results of an approximate model for the stress of a Tokamak toroidal field coil at the inboard midplane"
+  short: "TF Coil Stress Model"
+  provider: "Princeton Plasma Physics Laboratory (C. P. S. Swanson et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2206.14699"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "A fast many-layer plane-strain model of toroidal field coil stress, derived, validated and built into the PROCESS systems code: structural design you can code yourself."
+  quality: 4
+  tags: [superconducting-magnets, structural-design]
+
+
+# ---- Cryogenics and vacuum (6)
+
+- id: "paper-parma-cryostat-design"
+  title: "Cryostat Design"
+  provider: "CERN Accelerator School, Erice 2013 (V. Parma, CERN)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1501.07154"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "A 47-page introduction for non-specialist engineers with simple design and calculation rules for a first cryostat, worked around the LHC magnet cryostats."
+  quality: 4
+  tags: [cryogenics]
+
+- id: "paper-baudouy-heat-transfer-low-temperature"
+  title: "Heat Transfer and Cooling Techniques at Low Temperature"
+  short: "Low-Temp Heat Transfer"
+  provider: "CERN Accelerator School, Erice 2013 (B. Baudouy, CEA Saclay)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1501.07153"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Conduction, convection and radiation with the data cryogenic design needs (contact resistance, emissivity, boiling), then cooling methods from baths to cryocoolers."
+  quality: 4
+  tags: [cryogenics]
+
+- id: "nptel-vacuum-technology-process-applications"
+  title: "Vacuum Technology & Process Application (NPTEL)"
+  short: "NPTEL Vacuum Technology"
+  provider: "NPTEL (IIT Kharagpur, V. Vasudeva Rao)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/127105231"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, mech]
+  level: "intro"
+  cost: "free"
+  estHours: 45
+  summary: "Sixty lectures on vacuum, from kinetic theory and pumping speed to pumps, gauges, seals and flanges, leak detection, residual gas analysis and chamber design."
+  quality: 4
+  tags: [vacuum]
+
+- id: "paper-chiggiato-outgassing"
+  title: "Outgassing properties of vacuum materials for particle accelerators"
+  short: "Outgassing (Chiggiato)"
+  provider: "CERN (Paolo Chiggiato)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2006.07124"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "The background to understand, predict and measure gas release from materials in vacuum, and to choose materials and treatments: 47 pages with references for further study."
+  quality: 4
+  tags: [vacuum]
+
+- id: "paper-baglin-cryopumping"
+  title: "Cryopumping and Vacuum Systems"
+  provider: "CERN Accelerator School, Glumslöv 2017 (Vincent Baglin, CERN)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2006.01574"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Sticking probability, adsorption isotherms and thermal transpiration, then the LHC beam screen and its cryosorbers as the worked case."
+  quality: 4
+  tags: [vacuum, cryogenics]
+
+- id: "paper-kovari-compound-cryopump"
+  title: "Compound cryopump for fusion reactors"
+  provider: "Culham Centre for Fusion Energy (M. Kovari et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1311.4689"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "A simulated design for pumping tokamak exhaust: about 90% of the deuterium and tritium is caught at 15-22 K and helium on a 4.5 K surface, so the ash leaves partly separated."
+  quality: 4
+  tags: [vacuum, tritium]
+
+
+# ---- Pulsed power, high voltage and power electronics (7)
+
+- id: "proceedings-cas-power-converters-2014"
+  title: "Proceedings of the CAS - CERN Accelerator School: Power Converters, Baden, Switzerland, 7-14 May 2014"
+  short: "CAS Power Converters 2014"
+  provider: "CERN Accelerator School, Baden 2014 (R. Bailey, ed.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1607.02868"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ee, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 35
+  summary: "Twenty-two lectures, 460 pages, on the converters that drive magnets and RF: topologies, capacitors, power quality, regulation, thermal design and machine protection."
+  quality: 4
+  tags: [power-electronics, pulsed-power]
+
+- id: "paper-eckoldt-long-pulse-modulators"
+  title: "Long Pulse Modulators"
+  provider: "CERN Accelerator School, Baden 2014 (H.-J. Eckoldt, DESY)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1607.01572"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ee, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "How high-voltage, high-power pulses lasting from hundreds of microseconds to milliseconds are made, comparing modulator topologies and how their energy stores are charged."
+  quality: 4
+  tags: [pulsed-power, high-voltage]
+
+- id: "paper-barnes-kicker-magnets"
+  title: "Injection and extraction magnets: kicker magnets"
+  short: "Kicker Magnets (Barnes)"
+  provider: "CERN Accelerator School, Bruges 2009 (M. J. Barnes et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1103.1583"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ee, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Fast pulsed-magnet hardware end to end: pulse-forming lines and networks, switches, matched or short-circuit terminations, and how they set the field's rise time."
+  quality: 4
+  tags: [pulsed-power, high-voltage]
+
+- id: "paper-gallay-film-capacitor-lifetime"
+  title: "Metallized Film Capacitor Lifetime Evaluation and Failure Mode Analysis"
+  short: "Film Capacitor Lifetime"
+  provider: "CERN Accelerator School, Baden 2014 (R. Gallay)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1607.01540"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ee]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "How metallized film capacitors fail and how to predict remaining life from voltage, temperature and humidity with Weibull statistics, with a worked 1800 V DC bank."
+  quality: 4
+  tags: [pulsed-power, capacitors]
+
+- id: "paper-kunzi-thermal-design-power-electronics"
+  title: "Thermal Design of Power Electronic Circuits"
+  short: "Thermal Design of PE"
+  provider: "CERN Accelerator School, Baden 2014 (R. Künzi, PSI)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1607.01578"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ee]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Estimating conduction and switching losses from a datasheet, then following the heat from chip to ambient, so a converter runs near its thermal limit without passing it."
+  quality: 4
+  tags: [power-electronics]
+
+- id: "talk-lehr-marx-generators"
+  title: "Prof. Jane Lehr, University of New Mexico, Marx Generators – Engineering for Success"
+  short: "Marx Generators (Lehr)"
+  provider: "Directed Energy Research Seminar (ATRC, YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=4A64rCwtB4E"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ee, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Jane Lehr, who works on pulsed power at the University of New Mexico, on what makes a Marx generator succeed in practice: a 36-minute research seminar."
+  quality: 4
+  tags: [pulsed-power, high-voltage]
+
+- id: "course-el-hag-high-voltage-engineering"
+  title: "Course: High Voltage Engineering Applications"
+  short: "High Voltage Engineering"
+  provider: "Ayman El-Hag (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLDkq31epwdjxHfjhS2j4y9z__lJP2ueRB"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ee]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "Eleven long lectures on electric field control, high-voltage generation and measurement, destructive and non-destructive testing, outdoor insulation and overvoltages."
+  quality: 4
+  tags: [high-voltage]
+
+# ---- Neutrons, materials and plasma-facing components (7)
+
+- id: "upm-short-course-fusion-materials-rieth"
+  title: "Short course on Materials, Technologies and Applications in Nuclear Fusion"
+  short: "Fusion Materials (UPM)"
+  provider: "Universidad Politécnica de Madrid (Michael Rieth; YouTube)"
+  type: "course"
+  url: "https://www.youtube.com/playlist?list=PL8bSwVy8_IcNBf8tVxkUG1Wvz-8TQryuy"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "Six lectures, over nine hours in all, from the Universidad Politécnica de Madrid on the materials and technologies a fusion reactor needs."
+  quality: 4
+  tags: [fusion-materials]
+
+- id: "paper-cohen-tanugi-fusion-materials-strategies"
+  title: "Long-Term Research & Design Strategies for Fusion Energy Materials"
+  short: "Fusion Materials Strategy"
+  provider: "MIT (Cohen-Tanugi, Short, Whyte, Hartwig et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2311.12187"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Outlines the main materials challenges of a fusion plant for readers from outside the field, and argues how long-term research and qualification should be organised."
+  quality: 4
+  tags: [fusion-materials]
+
+- id: "paper-fedrigucci-pfm-screening"
+  title: "A comprehensive screening of plasma-facing materials for nuclear fusion"
+  short: "Plasma-Facing Screening"
+  provider: "EPFL (Fedrigucci, Marzari and Ricci)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2407.00858"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Sets out tungsten's weaknesses as a divertor material, then ranks known inorganic crystals by heat balance and computed defect energies to find candidates to replace it."
+  quality: 4
+  tags: [fusion-materials, divertor]
+
+- id: "paper-gilbert-pka-spectra"
+  title: "Energy spectra of primary knock-on atoms under neutron irradiation"
+  short: "PKA Spectra (Gilbert)"
+  provider: "Gilbert, Marian and Sublet (UKAEA and UCLA)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1506.08554"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Why displacements per atom is not enough, and how to compute the recoil spectrum that really drives damage for any measured or simulated neutron field."
+  quality: 4
+  tags: [fusion-materials, neutronics]
+
+- id: "paper-gilbert-demo-material-response"
+  title: "Scoping of material response under DEMO neutron irradiation: comparison with fission and influence of nuclear library selection"
+  short: "DEMO Material Response"
+  provider: "UKAEA (M. R. Gilbert and J.-Ch. Sublet)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1604.08496"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Activation, transmutation and damage for every naturally occurring element from hydrogen to bismuth in a DEMO spectrum, compared with what a fission reactor does."
+  quality: 4
+  tags: [fusion-materials, neutronics, activation]
+
+- id: "paper-ifmif-eveda-engineering-design"
+  title: "The accomplishment of the Engineering Design Activities of IFMIF/EVEDA: The European Japanese project towards a Li(d,xn) fusion relevant neutron source"
+  short: "IFMIF Engineering Design"
+  provider: "IFMIF/EVEDA (J. Knaster et al., Nuclear Fusion)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2112.14211"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "The design of the machine meant to test fusion materials: a deuteron accelerator firing into flowing liquid lithium to make fusion-like neutrons."
+  quality: 4
+  tags: [fusion-materials, neutron-sources]
+
+- id: "talk-nobs-neutrons-in-fusion"
+  title: "Neutrons in fusion; powerful but troublesome"
+  short: "Neutrons in Fusion"
+  provider: "UKAEA (Chantal Nobs; YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=rEstHMOTKLA"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, physics]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "A 51-minute UKAEA webinar on the complex role neutrons play in a fusion machine: a short way in before the neutronics tools."
+  quality: 4
+  tags: [neutronics]
+
+
+# ---- Tritium, blankets and neutronics tools (11)
+
+- id: "paper-pathsim-tritium-fuel-cycle-workflow"
+  title: "Physics-informed tritium fuel cycle modelling workflow for fusion reactors"
+  short: "Tritium Fuel Cycle Workflow"
+  provider: "MIT (Rémi Delaporte-Mathurin et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2603.25751"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Models the tritium fuel cycle at three levels of detail in the open-source PathSim: residence times for an ARC-class plant, a 1D bubble-column extractor, and FESTIM finite-element models coupled in."
+  quality: 4
+  tags: [tritium, simulation-tools]
+
+- id: "paper-dark-arc-blanket-festim"
+  title: "Multiphysics tritium transport modelling of the ARC breeding blanket with FESTIM"
+  short: "ARC Blanket in FESTIM"
+  provider: "James Dark et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2608.05398"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Couples OpenMC, OpenFOAM and FESTIM to follow tritium through ARC's molten-salt blanket: a full open-source multiphysics chain at component scale."
+  quality: 4
+  tags: [tritium, blankets, neutronics]
+
+- id: "paper-baby-1l-tritium-breeding"
+  title: "BABY 1L: First Tritium Breeding Campaign Results"
+  short: "BABY 1L Tritium Breeding"
+  provider: "MIT LIBRA project (Delaporte-Mathurin et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2509.26174"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "A litre of molten salt, DT neutron generators and water bubblers: measured tritium breeding and release, with the experiment's diagnostics explained."
+  quality: 4
+  tags: [tritium, blankets]
+
+- id: "talk-zhou-hcpb-breeding-blanket"
+  title: "Helium cooled pebble bed breeding blanket for the European DEMO"
+  short: "HCPB Blanket (Zhou)"
+  provider: "FusionEPtalks (Guangming Zhou, KIT; YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=ZGmc8yGXeL0"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "A mechanical design engineer at Karlsruhe walks through the helium-cooled pebble bed blanket he designs for the European DEMO."
+  quality: 4
+  tags: [blankets, tritium]
+
+- id: "talk-tanabe-dt-fuel-retention"
+  title: "Retention and recycling of DT fuels"
+  short: "DT Retention (Tanabe)"
+  provider: "FusionEPtalks (Tetsuo Tanabe; YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=HEzjOOqvGmw"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "A 78-minute seminar talk on deuterium and tritium fuel that stays in the walls of a fusion device and how it recycles."
+  quality: 4
+  tags: [tritium, fusion-materials]
+
+- id: "paper-ward-lithium-enrichment"
+  title: "Lithium enrichment threatens to curb fusion deployment"
+  short: "Lithium Enrichment"
+  provider: "Ward, Pearson, Scott and Lopes Cardozo"
+  type: "paper"
+  url: "https://arxiv.org/abs/2605.04707"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Counts the 50-100 tonnes of enriched lithium a plant must hold and what that does to capital cost, then weighs enrichment methods, mercury use and proliferation limits."
+  quality: 4
+  tags: [tritium, blankets, fusion-economics]
+
+- id: "repo-festim-workshop"
+  title: "FESTIM-workshop"
+  provider: "FESTIM developers (GitHub)"
+  type: "tutorial"
+  url: "https://github.com/festim-dev/FESTIM-workshop"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "A hands-on Jupyter book for simulating hydrogen and tritium diffusion and trapping in materials, from getting started to applications, runnable in the browser."
+  quality: 4
+  tags: [tritium, simulation-tools]
+
+- id: "repo-tmap8"
+  title: "TMAP8: Tritium Migration Analysis Program"
+  short: "TMAP8"
+  provider: "Idaho National Laboratory (GitHub)"
+  type: "repo"
+  url: "https://github.com/idaholab/TMAP8"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 15
+  summary: "Idaho National Laboratory's MOOSE-based tritium transport and fuel cycle code, with a getting-started guide and verification and validation cases to study."
+  quality: 4
+  tags: [tritium, simulation-tools]
+
+- id: "repo-paramak"
+  title: "Paramak"
+  provider: "fusion-energy (GitHub)"
+  type: "repo"
+  url: "https://github.com/fusion-energy/paramak"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Python scripts that build parametric 3D CAD of tokamaks, divertors and coils and hand the geometry to neutronics codes; the examples folder is the tutorial."
+  quality: 4
+  tags: [neutronics, simulation-tools]
+
+- id: "repo-dagmc"
+  title: "DAGMC: Direct Accelerated Geometry Monte Carlo"
+  short: "DAGMC"
+  provider: "DAGMC developers, CNERG (GitHub)"
+  type: "repo"
+  url: "https://github.com/svalinn/DAGMC"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 10
+  summary: "The library that lets MCNP, OpenMC, Geant4 and FLUKA track particles straight through CAD geometry. The code is free; its README relies on the commercial Cubit software to prepare models."
+  quality: 4
+  tags: [neutronics, simulation-tools]
+
+- id: "talk-shriwise-openmc-dagmc-cad"
+  title: "OpenMC neutronics simulations of CAD-based geometry using DAGMC and Coreform Cubit"
+  short: "OpenMC on CAD (DAGMC)"
+  provider: "Coreform (Patrick Shriwise; YouTube)"
+  type: "tutorial"
+  url: "https://www.youtube.com/watch?v=2TzgTQidfwk"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "A demonstration by an OpenMC developer of taking CAD models of a pin cell and a tokamak through meshing into a Monte Carlo run. The meshing uses Coreform Cubit, commercial software with a free trial and a student version."
+  quality: 4
+  tags: [neutronics, simulation-tools]
+
+
+# ---- Plant design, systems codes, cost, safety and regulation (13)
+
+- id: "repo-process-systems-code"
+  title: "PROCESS: the reactor systems code (source and examples)"
+  short: "PROCESS (source)"
+  provider: "UK Atomic Energy Authority (GitHub)"
+  type: "repo"
+  url: "https://github.com/ukaea/PROCESS"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 20
+  summary: "UKAEA's power plant systems code, now in Python, with worked examples for evaluating, optimising and scanning a whole tokamak plant design."
+  quality: 4
+  tags: [systems-codes, simulation-tools]
+
+- id: "paper-kovari-process-engineering"
+  title: "\"PROCESS\": a systems code for fusion power plants - Part 2:Engineering"
+  short: "PROCESS Part 2: Engineering"
+  provider: "Culham Centre for Fusion Energy (M. Kovari et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1601.06147"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "The engineering models behind the code: toroidal field coil stress and quench limits, thermal efficiency from coolant temperature, and capacity factor, with a worked pulsed power plant."
+  quality: 4
+  tags: [systems-codes]
+
+- id: "repo-bluemira"
+  title: "Bluemira"
+  provider: "Bluemira developers (GitHub)"
+  type: "repo"
+  url: "https://github.com/Fusion-Power-Plant-Framework/bluemira"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 15
+  summary: "A Python framework for conceptual reactor design, with in-depth examples built around an EU-DEMO-like tokamak and a double-null spherical tokamak."
+  quality: 4
+  tags: [systems-codes, simulation-tools]
+
+- id: "paper-kovari-converting-fusion-energy"
+  title: "Converting energy from fusion into useful forms"
+  short: "Converting Fusion Energy"
+  provider: "Culham Centre for Fusion Energy (M. Kovari et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1401.4232"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Compares coolants and Rankine, Brayton and thermochemical routes for a fusion plant, and how neutron damage limits the temperatures each one can use."
+  quality: 4
+  tags: [power-conversion]
+
+- id: "paper-manta-fusion-pilot-plant"
+  title: "MANTA: A Negative-Triangularity NASEM-Compliant Fusion Pilot Plant"
+  short: "MANTA Pilot Plant"
+  provider: "MANTA Collaboration (MIT, Columbia and others)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2405.20243"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "A 450 MW pilot plant designed end to end: plasma, REBCO magnets, neutron shielding, a blanket with a breeding ratio of 1.15, balance of plant and a cost of 3.4 billion dollars."
+  quality: 4
+  tags: [plant-design]
+
+- id: "lectures-nif-works-2-systems-engineering"
+  title: "How NIF Works, Part 2: Systems Engineering Philosophy and Implementation"
+  short: "How NIF Works 2: Systems"
+  provider: "Lawrence Livermore National Laboratory (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=SoH2s_VWVZ0"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Mary Spaeth, lead systems engineer for the NIF laser during its construction, looks back on how systems engineering, partly by plan and partly by luck, got the National Ignition Facility built: a 56-minute seminar."
+  quality: 4
+  tags: [nif, inertial-fusion, systems-engineering]
+
+- id: "lectures-nif-works-3-control-system"
+  title: "How NIF Works, Part 3: NIF Control System and Software Architecture"
+  short: "How NIF Works 3: Controls"
+  provider: "Lawrence Livermore National Laboratory (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=h3LoKoCpq0s"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, controls]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "An hour on the control system and software architecture that run the National Ignition Facility."
+  quality: 4
+  tags: [nif, inertial-fusion, controls]
+
+- id: "lectures-nif-works-6-laser-modeling"
+  title: "How NIF Works, Part 6: Laser Modeling & System Performance"
+  short: "How NIF Works 6: Laser"
+  provider: "Lawrence Livermore National Laboratory (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=IsVQUeXaUHU"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Jean-Michel Di Nicola on the advances in laser performance, optics, diagnostics and system integration behind NIF's 2022 ignition shot (2.05 MJ of ultraviolet light): a 55-minute seminar from the same Livermore series."
+  quality: 4
+  tags: [nif, inertial-fusion]
+
+- id: "paper-loving-demo-remote-maintenance"
+  title: "Pre-conceptual Design Assessment of DEMO Remote Maintenance"
+  short: "DEMO Remote Maintenance"
+  provider: "Culham Centre for Fusion Energy (A. Loving et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1309.7194"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, robotics]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Why expected radiation rules out complex in-vessel work on a power plant, and how blanket and divertor replacement was planned and timed in simulation: a full blanket change in six months."
+  quality: 4
+  tags: [remote-handling]
+
+- id: "talk-race-iter-robotics-test-facility"
+  title: "Introducing the ITER Robotics Test Facility at RACE"
+  short: "ITER Robotics at RACE"
+  provider: "UKAEA and ITER (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=ryOChSdvmpg"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, robotics]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "UKAEA's robotics centre and ITER introduce the facility that tests the robots needed to maintain the machine."
+  quality: 4
+  tags: [remote-handling, iter]
+
+- id: "paper-whyte-economic-viability-criteria"
+  title: "Criteria for the economic viability of fusion power plants"
+  short: "Economic Criteria (Whyte)"
+  provider: "D. G. Whyte et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2604.07367"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "A Lawson criterion for money: ten normalised parameters that tell whether any fusion concept can pay for itself, whatever its size or confinement method."
+  quality: 4
+  tags: [fusion-economics]
+
+- id: "paper-taylor-iter-safety-licensing"
+  title: "Lessons learnt from ITER safety & licensing for DEMO and future nuclear fusion facilities"
+  short: "ITER Safety and Licensing"
+  provider: "ITER Organization (Neill Taylor and Pierre Cortes)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1309.6179"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "What licensing ITER in France taught: accident scenarios, releases, worker exposure and radioactive waste, and why safety objectives must come before the design options."
+  quality: 4
+  tags: [fusion-safety, regulation, iter]
+
+- id: "talk-nrc-ric-2024-fusion-framework"
+  title: "TH24 - Navigating the Future of Fusion: Designing a Regulatory Framework for Fusion Technologies"
+  short: "NRC Fusion Framework"
+  provider: "US Nuclear Regulatory Commission (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=HvwrN575GJ4"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "An 86-minute session from the NRC's 2024 Regulatory Information Conference on regulating fusion machines under the byproduct material rules (10 CFR Part 30). Recorded before the draft rule went to the Commission, so check the current rule."
+  quality: 4
+  tags: [regulation]
+

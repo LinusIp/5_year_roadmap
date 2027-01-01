@@ -1,0 +1,369 @@
+# The on-ramp to the 2027c fusion and engineering shelves, for a first- or second-year student: a first look at fusion and the
+# physics under it, high-voltage safety and power electronics, first courses in heat transfer, welding and machining, and first
+# simulation and scientific machine learning runs. Added by the library curator on 2027-01-01 (24 rows). arXiv, MIT
+# OpenCourseWare and Coursera pages were opened with curl; YouTube rows were matched on title, channel, length and lesson list
+# (not watched); the WarpX tutorials were checked by cloning the repository.
+
+# ---- Fusion and plasma: first look, and the physics it stands on (6)
+- id: "chapman-sun-in-a-magnetic-bottle"
+  title: "Fusion: How to Put the Sun in a Magnetic Bottle - with Ian Chapman"
+  short: "Chapman: Magnetic Bottle"
+  provider: "The Royal Institution, YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=zn1SJOPgewo"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "A 35-minute public lecture by a tokamak physicist on why fusion is hard and what ITER is meant to show; a first look that needs no plasma physics."
+  quality: 4
+  tags: [fusion, tokamak]
+
+- id: "whyte-breakthrough-in-nuclear-fusion"
+  title: "Breakthrough in Nuclear Fusion? - Prof. Dennis Whyte"
+  short: "Whyte: Fusion Breakthrough?"
+  provider: "MIT Club of Northern California, YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=KkpqA8yG9T4"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "A 99-minute talk on how stronger high-temperature superconducting magnets shrink a tokamak, using MIT's ARC design. About ten years old, so treat its dates as history."
+  quality: 4
+  tags: [fusion, tokamak, superconducting-magnets]
+  after: ["chapman-sun-in-a-magnetic-bottle"]
+
+- id: "3b1b-divergence-and-curl"
+  title: "Divergence and curl: The language of Maxwell's equations, fluid flow, and more"
+  short: "3Blue1Brown: Div and Curl"
+  provider: "3Blue1Brown (Grant Sanderson), YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=rB83DpBJQsE"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [math, physics]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Sixteen animated minutes on what divergence and curl measure, tied to Maxwell's equations: the two operators every plasma and fluid equation is written in."
+  quality: 4
+  tags: [vector-calculus, electromagnetism]
+
+- id: "khutoryansky-maxwells-laws"
+  title: "Electromagnetism - Maxwell's Laws"
+  short: "Khutoryansky: Maxwell's Laws"
+  provider: "Physics Videos by Eugene Khutoryansky, YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=9Tm2c6NJH4Y"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "A 48-minute 3D animation of all of Maxwell's equations, with induction motors, magnetic materials and electromagnetic waves, for a picture of the fields before the algebra."
+  quality: 4
+  tags: [electromagnetism]
+  after: ["3b1b-divergence-and-curl"]
+
+- id: "ozturk-trapped-particle-trajectories"
+  title: "Trajectories of charged particles trapped in Earth's magnetic field"
+  short: "Charged Particle Orbits"
+  provider: "M. Kaan Öztürk"
+  type: "tutorial"
+  url: "https://arxiv.org/abs/1112.3487"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "Ten pages for undergraduates on gyration, drift and mirroring in a dipole field, with twelve computational exercises and Python code; the same orbits matter in fusion devices."
+  quality: 4
+  tags: [plasma-physics, particle-orbits, python]
+
+- id: "dc-discharge-undergraduate-lab"
+  title: "A DC discharge plasma experiment for undergraduate laboratories"
+  short: "DC Discharge Student Lab"
+  provider: "You-Hsuan Chen, Ting-An Wang, Pisin Chen"
+  type: "paper"
+  url: "https://arxiv.org/abs/2512.10259"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Two undergraduates build a glow-discharge tube and measure Paschen breakdown, Langmuir-probe temperature and density, and magnetic focusing: how plasma quantities are really measured."
+  quality: 4
+  tags: [plasma-physics, laboratory, diagnostics]
+
+# ---- High-voltage safety, capacitor discharge and power electronics (4)
+- id: "umn-industry-insights-electrical-safety"
+  title: "Industry Insights & Safety"
+  short: "Electrical Safety (Coursera)"
+  provider: "University of Minnesota (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/industry-insights-safety"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ee, engineering]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 8
+  summary: "Take the first module before touching high voltage: 142 minutes on shock and arc-flash risk, energy lockout, protective gear and approach distances. The rest is on electric vehicles."
+  quality: 4
+  tags: [electrical-safety, high-voltage]
+
+- id: "eevblog-how-not-to-blow-up-your-oscilloscope"
+  title: "EEVblog #279 - How NOT To Blow Up Your Oscilloscope!"
+  short: "EEVblog: Scope Safety"
+  provider: "EEVblog (Dave Jones), YouTube"
+  type: "tutorial"
+  url: "https://www.youtube.com/watch?v=xaELqAo4kkQ"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ee]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Why a scope's ground clip can short a mains-referenced circuit through earth, and how to avoid it: 24 minutes to watch before probing any power converter."
+  quality: 4
+  tags: [electrical-safety, oscilloscope]
+
+- id: "phd-engineer-rlc-circuit-response"
+  title: "Circuits I: RLC Circuit Response"
+  short: "RLC Circuit Response"
+  provider: "The PhD Engineer, YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=61t8Z6ba1vM"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ee]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "A 37-minute lecture on series and parallel RLC circuits as second-order differential equations, mainly the natural response with a short look at the step response; a capacitor bank firing into a coil is this same problem."
+  quality: 4
+  tags: [circuits, pulsed-power]
+
+- id: "kim-introduction-to-power-electronics"
+  title: "Introduction to Power Electronics (2026)"
+  short: "Kim: Power Electronics"
+  provider: "Engineering with Prof. Kim (National Taiwan University), YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLmK1EnKxphinxBub5hL0ZoJXWoqjkGE19"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ee]
+  level: "intro"
+  cost: "free"
+  estHours: 25
+  summary: "64 short videos, most under ten minutes: RMS and power factor, rectifiers, then buck, boost, buck-boost and flyback converters derived one step at a time."
+  quality: 4
+  tags: [power-electronics]
+
+# ---- Heat transfer, welding and machining (5)
+- id: "biddle-heat-transfer-lectures"
+  title: "Heat Transfer (2020) - Prof. John Biddle's Lecture Series"
+  short: "Biddle: Heat Transfer"
+  provider: "CPPMechEngTutorials (Cal Poly Pomona), YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLZOZfX_TaWAHZOgn8CRjpqRElp5Dd-GaY"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 70
+  summary: "A full first course in 37 whiteboard lectures: conduction, fins, finite differences, transients, radiation networks and convection, with worked examples in almost every session."
+  quality: 4
+  tags: [heat-transfer]
+
+- id: "timwelds-learn-welding"
+  title: "Learn Welding"
+  short: "TimWelds: Learn Welding"
+  provider: "TimWelds, YouTube"
+  type: "tutorial"
+  url: "https://www.youtube.com/playlist?list=PLxRkiVaEMl-8bAS7CGYIDNJIM91wTowXL"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "49 short demonstrations for a first-time welder: striking an arc, stick, MIG and TIG basics, machine settings, distortion and common faults. Watch video 32, How to Be Safe While Welding, before any other; skip the last two, which are off topic."
+  quality: 4
+  tags: [welding, workshop]
+
+- id: "nptel-welding-processes-iitm"
+  title: "Welding Processes"
+  short: "NPTEL Welding Processes"
+  provider: "NPTEL (IIT Madras, Murugaiyan Amirthalingam), YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLyqSpQzTE6M-KwjFQByBvRx464XpCgOEC"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 45
+  summary: "59 lectures on why the arc behaves as it does: arc physics, shielding gases, power sources, then TIG, MIG, flux-cored, submerged, resistance and laser welding."
+  quality: 4
+  tags: [welding, manufacturing]
+  after: ["timwelds-learn-welding"]
+
+- id: "blondihacks-lathe-skills"
+  title: "Lathe Skills"
+  short: "Blondihacks: Lathe Skills"
+  provider: "Quinn Dunki (Blondihacks), YouTube"
+  type: "tutorial"
+  url: "https://www.youtube.com/playlist?list=PLY67-4BrEae9Ad91LPRIhcLJM9fO-HJyN"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "31 lessons in order, from lathe theory and facing to drilling, threading, boring and measuring, with two beginner projects. No lesson is devoted to safety, so get a workshop safety induction before you switch a lathe on."
+  quality: 4
+  tags: [machining, workshop]
+
+- id: "lazymachinist-free-machine-shop-lessons"
+  title: "Free Machine Shop Lessons (THATLAZYMACHINIST)"
+  short: "Machine Shop Lessons"
+  provider: "Marc L'Ecuyer (THATLAZYMACHINIST), YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLudDtFHckFPiWdQbI-BmDcpIQtR_x0xxZ"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 70
+  summary: "A novice machinist's course in 87 videos that starts where a trade school does: four lessons on shop safety, then measuring tools, blueprint reading, fits and materials."
+  quality: 4
+  tags: [machining, metrology, safety]
+
+# ---- First simulations and first scientific machine learning (7)
+- id: "mangojelly-freecad-fem-15-minutes"
+  title: "FreeCAD FEM Workbench | Basics In 15 Minutes | Beginners Tutorial"
+  short: "FreeCAD FEM in 15 Minutes"
+  provider: "MangoJelly Solutions, YouTube"
+  type: "tutorial"
+  url: "https://www.youtube.com/watch?v=YJd78HWdK1M"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, simulation]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "A first stress analysis in free software: set a material, load and constraints on a simple part, read the result, then change the model and run it again."
+  quality: 4
+  tags: [fea, freecad]
+  after: ["mangojelly-freecad-v1-course"]
+
+- id: "feanalyst-prepomax-tutorials"
+  title: "PrePoMax tutorials (FEAnalyst)"
+  short: "FEAnalyst: PrePoMax"
+  provider: "FEAnalyst, YouTube"
+  type: "practice"
+  url: "https://www.youtube.com/playlist?list=PL5dFBY-h1xHet7xBY1yCeIBzPSfbQEK6W"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, simulation]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "60 short, self-contained FEA runs in free Windows software, from bending a beam to pressure vessels, heat sinks, thermal stress and bolted joints."
+  quality: 4
+  tags: [fea, calculix]
+  after: ["mangojelly-freecad-fem-15-minutes"]
+
+- id: "warpx-tutorials"
+  title: "WarpX tutorials"
+  provider: "WarpX team (BLAST-WarpX, GitHub)"
+  type: "tutorial"
+  url: "https://github.com/blast-warpx/warpx-tutorials"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "Lessons that install a production particle-in-cell code with one conda command, then run a two-stream instability and protons in a magnetic mirror and plot them in Python."
+  quality: 4
+  tags: [plasma-physics, particle-in-cell]
+  after: ["repo-pic-python"]
+
+- id: "edupic-introductory-pic-code"
+  title: "eduPIC: an introductory particle based code for radio-frequency plasma simulation"
+  short: "eduPIC"
+  provider: "Zoltan Donko, Aranka Derzsi, Mate Vass, et al."
+  type: "tutorial"
+  url: "https://arxiv.org/abs/2103.09642"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "A 28-page tutorial on particle-in-cell with collisions, plus a deliberately readable 1D code in C, C++ and Rust: a second PIC code after a collisionless two-stream demo."
+  quality: 4
+  tags: [plasma-physics, particle-in-cell]
+  after: ["repo-pic-python"]
+
+- id: "mehta-ml-for-physicists"
+  title: "A high-bias, low-variance introduction to Machine Learning for physicists"
+  short: "ML for Physicists"
+  provider: "Pankaj Mehta, Marin Bukov, Ching-Hao Wang, et al."
+  type: "tutorial"
+  url: "https://arxiv.org/abs/1803.08823"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ai, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 50
+  summary: "A 122-page review with 20 Python notebooks that teaches overfitting, gradient descent, neural networks and clustering on physics data such as the Ising model."
+  quality: 4
+  tags: [machine-learning, physics]
+
+- id: "baty-pinn-ode-tutorial"
+  title: "Solving differential equations using physics informed deep learning: a hand-on tutorial with benchmark tests"
+  short: "Baty: First PINN (ODEs)"
+  provider: "Hubert Baty, Leo Baty"
+  type: "tutorial"
+  url: "https://arxiv.org/abs/2302.12260"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ai, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Builds a PINN for one simple first-order equation, tests it on harder ones, and shows where it fails against an ordinary integrator. PyTorch notebooks are on GitHub."
+  quality: 4
+  tags: [pinns, differential-equations]
+  after: ["moseley-pinn-oscillator-workshop"]
+
+- id: "baty-pinn-pde-plasma-introduction"
+  title: "A hands-on introduction to Physics-Informed Neural Networks for solving partial differential equations with benchmark tests taken from astrophysics and plasma physics"
+  short: "Baty: PINNs for Plasma PDEs"
+  provider: "Hubert Baty"
+  type: "tutorial"
+  url: "https://arxiv.org/abs/2403.00599"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ai, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "The step from a toy PINN to fusion: 37 pages with public code on Poisson and Grad-Shafranov equilibrium problems, comparing soft and hard boundary conditions."
+  quality: 4
+  tags: [pinns, fusion, grad-shafranov]
+  after: ["baty-pinn-ode-tutorial"]

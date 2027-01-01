@@ -1,0 +1,1096 @@
+# AI for science and engineering, with a focus on fusion: fusion control, disruption prediction, surrogates and datasets;
+# scientific machine learning (PINNs, neural operators, uncertainty, inverse problems); AI for CFD, FEA and design;
+# materials; and foundation models for science. Added by the library curator on 2027-01-01 (70 rows). arXiv, Hugging Face,
+# NVIDIA, Coursera and YouTube playlist pages were opened with curl; GitHub rows were checked by cloning the repository
+# and reading its README, since github.com pages are not served here. Many hosts were blocked, so the shelf leans on arXiv.
+
+# ---- AI for fusion: datasets, benchmarks and tools (7)
+
+- id: "tokamark-mast-benchmark"
+  title: "TokaMark: A Comprehensive Benchmark for MAST Tokamak Plasma Models"
+  short: "TokaMark benchmark"
+  provider: "Cécile Rousseau, Samuel Jackson, Rodrigo H. Ordonez-Hurtado, et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2602.10132"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "An open benchmark of 14 tasks on real MAST tokamak diagnostics, from equilibrium reconstruction to disruption forecasting, with shared data, splits and baselines."
+  quality: 4
+  tags: [fusion, datasets]
+
+- id: "fusion-equilibrium-challenge"
+  title: "Fusion Equilibrium Challenge"
+  provider: "Sophelio (Hugging Face)"
+  type: "practice"
+  url: "https://huggingface.co/datasets/Sophelio/fusion-equilibrium-challenge"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 25
+  summary: "A competition dataset from DIII-D and MAST: predict the 2D magnetic flux map from coil currents and diagnostics, without using the magnetic sensors."
+  quality: 4
+  tags: [fusion, equilibrium-reconstruction, datasets]
+
+- id: "constellaration-stellarator-dataset"
+  title: "ConStellaration: A dataset of QI-like stellarator plasma boundaries and optimization benchmarks"
+  short: "ConStellaration"
+  provider: "Santiago A. Cadena, Andrea Merlo, Emanuel Laude, et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2506.19583"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "An open dataset of quasi-isodynamic-like stellarator boundaries paired with ideal-MHD equilibria and metrics, plus optimization problems with reference baselines."
+  quality: 4
+  tags: [fusion, stellarator, datasets]
+
+- id: "disruption-py"
+  title: "DisruptionPy"
+  provider: "MIT Plasma Science and Fusion Center"
+  type: "repo"
+  url: "https://github.com/MIT-PSFC/disruption-py"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Python package that pulls experimental tokamak data from MDSplus or Xarray stores and prepares it for machine-learning disruption studies."
+  quality: 4
+  reference: true
+  tags: [fusion, disruption-prediction]
+
+- id: "freegsnke"
+  title: "FreeGSNKE: Free-boundary Grad-Shafranov Newton-Krylov Evolve"
+  short: "FreeGSNKE"
+  provider: "Fusion Computing Lab"
+  type: "repo"
+  url: "https://github.com/FusionComputingLab/freegsnke"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 20
+  summary: "Python solver for static and time-evolving free-boundary tokamak equilibria, with example notebooks that build a machine and run MAST-U cases."
+  quality: 4
+  tags: [fusion, equilibrium-reconstruction]
+
+- id: "awesome-ml-plasma-physics"
+  title: "Awesome Machine Learning in Plasma Physics"
+  short: "Awesome ML in Plasma Physics"
+  provider: "Ivan Kharitonov and contributors"
+  type: "repo"
+  url: "https://github.com/kharitonov-ivan/awesome-ML-in-plasma-physics"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Maintained index of equilibrium, transport and diagnostics codes, open datasets, and machine-learning papers for tokamaks and stellarators, flagging papers with code."
+  quality: 4
+  reference: true
+  tags: [fusion]
+
+- id: "review-data-driven-plasma-science"
+  title: "2022 Review of Data-Driven Plasma Science"
+  short: "Data-Driven Plasma Review"
+  provider: "Rushil Anirudh, Rick Archibald, M. Salman Asif, et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2205.15832"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "Broad multi-author review of data science in plasma physics, from fusion energy to plasma processing of materials and space and astrophysical plasmas."
+  quality: 4
+  tags: [fusion, survey]
+
+# ---- AI for fusion: plasma control and dynamics (4)
+
+- id: "gym-torax"
+  title: "Gym-TORAX: Open-source software for integrating reinforcement learning with plasma control simulators in tokamak research"
+  short: "Gym-TORAX"
+  provider: "Antoine Mouchamps, Arthur Malherbe, Adrien Bolland, et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2510.11283"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Wraps the TORAX transport simulator as a Gymnasium environment, with an ITER ramp-up scenario, so standard reinforcement-learning libraries can train plasma controllers."
+  quality: 4
+  after: [repo-torax]
+  tags: [fusion, plasma-control, reinforcement-learning]
+
+- id: "rl4f-offline-rl-plasma-control"
+  title: "Offline Reinforcement Learning for Plasma Control in Nuclear Fusion: Codebase and Benchmark"
+  short: "RL4F benchmark"
+  provider: "Yang Fu, Haomin Bao, Rohit Sonker, et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2606.07550"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Benchmark of imitation and offline reinforcement learning on rotation, density, temperature and pressure tracking, with dynamics learned from DIII-D discharges."
+  quality: 4
+  tags: [fusion, plasma-control, reinforcement-learning]
+
+- id: "tcv-rampdown-neural-state-space"
+  title: "Learning Plasma Dynamics and Robust Rampdown Trajectories with Predict-First Experiments at TCV"
+  short: "TCV rampdown learning"
+  provider: "Allen M. Wang, Alessandro Pau, Cristina Rea, et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2502.12327"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Learns a neural state-space model from 311 TCV pulses, designs rampdown trajectories with reinforcement learning, and tests them in experiments on the machine."
+  quality: 4
+  tags: [fusion, plasma-control]
+
+- id: "tokamind-foundation-model"
+  title: "TokaMind: A Multi-Modal Transformer Foundation Model for Tokamak Plasma Dynamics"
+  short: "TokaMind"
+  provider: "Tobia Boschi, Andrea Loreti, Nicola C. Amorisco, et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2602.15084"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "A multi-modal transformer pretrained on MAST time series, profiles and video, then fine-tuned on the 14 TokaMark reconstruction and forecasting tasks."
+  quality: 4
+  after: [tokamark-mast-benchmark]
+  tags: [fusion, foundation-models]
+
+# ---- AI for fusion: disruptions, equilibrium and diagnostics (4)
+
+- id: "hybrid-deep-learning-disruption-prediction"
+  title: "Hybrid deep learning architecture for general disruption prediction across tokamaks"
+  short: "Hybrid disruption predictor"
+  provider: "J. X. Zhu, C. Rea, K. Montes, et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2007.01401"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Sequence-based disruption predictor tested on C-Mod, DIII-D and EAST, with experiments on how little data from a new machine is needed."
+  quality: 4
+  tags: [fusion, disruption-prediction]
+
+- id: "cross-tokamak-disruption-transfer"
+  title: "Transferable Cross-Tokamak Disruption Prediction with Deep Hybrid Neural Network Feature Extractor"
+  short: "Cross-tokamak transfer"
+  provider: "Wei Zheng, Fengming Xue, Ming Zhang, et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2208.09594"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Transfers a disruption predictor from one tokamak to another by sharing a feature extractor built around known disruption precursors."
+  quality: 4
+  after: [hybrid-deep-learning-disruption-prediction]
+  tags: [fusion, disruption-prediction]
+
+- id: "efitnn-realtime-equilibrium"
+  title: "Real-time equilibrium reconstruction by neural network based on HL-3 tokamak"
+  short: "EFITNN on HL-3"
+  provider: "Guohui Zheng, Songfen Liu, Zongyu Yang, et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2405.11221"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "A multi-task network that reconstructs HL-3 plasma parameters, current density and flux maps from 68 magnetic signals, compared against offline EFIT."
+  quality: 4
+  tags: [fusion, equilibrium-reconstruction]
+
+- id: "grad-shafranov-pinns"
+  title: "Grad-Shafranov equilibria via data-free physics informed neural networks"
+  short: "Grad-Shafranov PINNs"
+  provider: "Byoungchan Jang, Alan A. Kaptanoglu, Rahul Gaur, et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2311.13491"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Solves the Grad-Shafranov equilibrium equation with physics-informed networks, mapping how model size, learning rate and boundary conditions trade error against speed."
+  quality: 4
+  tags: [fusion, pinns, equilibrium-reconstruction]
+
+# ---- AI for fusion: surrogates for turbulence, transport and design (6)
+
+- id: "gyroswin-gyrokinetic-surrogate"
+  title: "GyroSwin: 5D Surrogates for Gyrokinetic Plasma Turbulence Simulations"
+  short: "GyroSwin"
+  provider: "Fabian Paischer, Gianluca Galletti, William Hornsby, et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2510.07314"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Extends hierarchical vision transformers to five dimensions to emulate nonlinear gyrokinetic turbulence and estimate heat transport."
+  quality: 4
+  tags: [fusion, surrogate-models, turbulence]
+
+- id: "fno-plasma-surrogates"
+  title: "Plasma Surrogate Modelling using Fourier Neural Operators"
+  short: "FNO plasma surrogates"
+  provider: "Vignesh Gopakumar, Stanislas Pamela, Lorenzo Zanisi, et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2311.05967"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Applies Fourier neural operators to magnetohydrodynamic plasma simulations and to experimental tokamak data, reporting accuracy and speed against the solver."
+  quality: 4
+  after: [fourier-neural-operator]
+  tags: [fusion, surrogate-models, neural-operators]
+
+- id: "portals-surrogate-transport"
+  title: "Enhancing predictive capabilities in fusion burning plasmas through surrogate-based optimization in core transport solvers"
+  short: "PORTALS"
+  provider: "P. Rodriguez-Fernandez, N. T. Howard, A. Saltzman, et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2312.12610"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "The PORTALS framework: surrogate-based optimization that predicts core profiles with nonlinear gyrokinetic runs at far lower cost, shown on a DIII-D plasma."
+  quality: 4
+  tags: [fusion, surrogate-models, turbulence]
+
+- id: "divcontrolnn-divertor-surrogate"
+  title: "Latent Space Mapping: Revolutionizing Predictive Models for Divertor Plasma Detachment Control"
+  short: "DivControlNN"
+  provider: "Ben Zhu, Menglong Zhao, Xue-Qiao Xu, et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2502.19654"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "A latent-space surrogate trained on over 70,000 UEDGE simulations predicts KSTAR divertor conditions in about 0.2 ms, fast enough for detachment control."
+  quality: 4
+  tags: [fusion, surrogate-models, plasma-control]
+
+- id: "fuse-fusion-synthesis-engine"
+  title: "FUSE (Fusion Synthesis Engine): A Next Generation Framework for Integrated Design of Fusion Pilot Plants"
+  short: "FUSE"
+  provider: "O. Meneghini, T. Slendebroek, B. C. Lyons, et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2409.05894"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "Open-source Julia framework that joins first-principles, machine-learned and reduced models to design and optimize whole fusion pilot plants."
+  quality: 4
+  tags: [fusion, design-optimization]
+
+- id: "icf-surrogates-manifold-cycle"
+  title: "Improved Surrogates in Inertial Confinement Fusion with Manifold and Cycle Consistencies"
+  short: "ICF surrogates (MaCC)"
+  provider: "Rushil Anirudh, Jayaraman J. Thiagarajan, Peer-Timo Bremer, et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/1912.08113"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Builds surrogates of an inertial-confinement fusion simulator that stay on the physical manifold and agree with a learned inverse model; code and data included."
+  quality: 4
+  tags: [fusion, surrogate-models, inverse-problems]
+
+# ---- Scientific machine learning: courses and tutorials (6)
+
+- id: "eth-ai-sciences-engineering-2024"
+  title: "ETH Zürich: AI in the Sciences and Engineering 2024"
+  short: "ETH AI in Sciences 2024"
+  provider: "CAMLab, ETH Zürich (Siddhartha Mishra, Ben Moseley)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLJkYEExhe7rYFkBIB2U5pf_RWzYnFLj7r"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ai, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 60
+  summary: "Full master's course of 26 lectures: PINNs and their theory, neural operators, hybrid solvers, neural differential equations, symbolic regression, and chemistry and biology."
+  quality: 4
+  tags: [pinns, neural-operators]
+
+- id: "eth-ai-sciences-engineering-2025"
+  title: "ETH Zürich: AI in the Sciences and Engineering 2025 Lecture Series"
+  short: "ETH AI in Sciences 2025"
+  provider: "CAMLab, ETH Zürich"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLJkYEExhe7rYBo2KBwsirSF-B0R3Q0nt7"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ai, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 35
+  summary: "The 14-lecture 2025 edition, with new material on graph-based operators, generative models for PDEs and the Poseidon foundation model."
+  quality: 4
+  alternatives: [eth-ai-sciences-engineering-2024]
+  tags: [neural-operators, foundation-models]
+
+- id: "eth-ai-sciences-engineering-tutorials"
+  title: "AI in the Sciences and Engineering: course tutorials"
+  short: "ETH AI4S tutorials"
+  provider: "CAMLab, ETH Zürich"
+  type: "practice"
+  url: "https://github.com/camlab-ethz/AI_Science_Engineering"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ai, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 25
+  summary: "Jupyter tutorials for the ETH course: training PINNs, inverse problems, Fourier and convolutional neural operators, vision transformers for PDEs, autodiff and JAX."
+  quality: 4
+  tags: [pinns, neural-operators]
+
+- id: "brunton-physics-informed-ml"
+  title: "Physics Informed Machine Learning"
+  short: "Brunton: Physics Informed ML"
+  provider: "Steve Brunton (University of Washington)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLMrJAkhIeNNQ0BaKuBKY43k4xMo6NSbBa"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ai, simulation]
+  level: "intro"
+  cost: "free"
+  estHours: 18
+  summary: "24 short lectures on where physics enters each stage of machine learning, then SINDy, Hamiltonian and Lagrangian networks, neural ODEs, FNO, DeepONet and PINNs."
+  quality: 5
+  priority: 1
+  tags: [pinns, neural-operators, model-discovery]
+
+- id: "moseley-pinn-oscillator-workshop"
+  title: "Physics-informed neural networks (PINNs): an introductory crash-course"
+  short: "PINN crash course (Moseley)"
+  provider: "Ben Moseley"
+  type: "practice"
+  url: "https://github.com/benmoseley/harmonic-oscillator-pinn-workshop"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ai, simulation]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "A student notebook with a solved version: fit a damped oscillator with a PINN, recover its friction coefficient from noisy data, then see where the method fails to scale."
+  quality: 4
+  tags: [pinns, inverse-problems]
+
+- id: "ml-and-simulation-koehler"
+  title: "Mathematics for Machine Learning and Simulation"
+  short: "ML & Simulation (Koehler)"
+  provider: "Felix Koehler (Machine Learning & Simulation)"
+  type: "tutorial"
+  url: "https://github.com/Ceyron/machine-learning-and-simulation"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ai, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "Notes and code behind a video channel: adjoints and automatic differentiation, spectral solvers, JAX, probabilistic machine learning and neural operators."
+  quality: 4
+  tags: [differentiable-simulation, jax]
+
+# ---- Scientific machine learning: PINNs (4)
+
+- id: "sciml-through-pinns-review"
+  title: "Scientific Machine Learning through Physics-Informed Neural Networks: Where we are and What's next"
+  short: "PINNs: where we are"
+  provider: "Salvatore Cuomo, Vincenzo Schiano di Cola, Fabio Giampaolo, et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2201.05624"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ai, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Survey of physics-informed network variants, what they have been applied to, and the open questions in their theory and training."
+  quality: 4
+  after: [paper-pinn]
+  tags: [pinns, survey]
+
+- id: "experts-guide-training-pinns"
+  title: "An Expert's Guide to Training Physics-informed Neural Networks"
+  short: "Expert's Guide to PINNs"
+  provider: "Sifan Wang, Shyam Sankaran, Hanwen Wang, et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2308.08468"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ai, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Turns the known training failures of PINNs into a tested recipe of scaling, architecture, weighting and sampling choices, with ablations on hard benchmark problems."
+  quality: 4
+  after: [paper-pinn]
+  tags: [pinns]
+
+- id: "pinns-neural-tangent-kernel"
+  title: "When and why PINNs fail to train: A neural tangent kernel perspective"
+  short: "When and why PINNs fail"
+  provider: "Sifan Wang, Xinling Yu, Paris Perdikaris"
+  type: "paper"
+  url: "https://arxiv.org/abs/2007.14527"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ai, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Derives the neural tangent kernel of PINNs to explain why the loss terms converge at different rates, and uses it to reweight them during training."
+  quality: 4
+  after: [paper-pinn]
+  tags: [pinns]
+
+- id: "hidden-fluid-mechanics"
+  title: "Hidden Fluid Mechanics: A Navier-Stokes Informed Deep Learning Framework for Assimilating Flow Visualization Data"
+  short: "Hidden Fluid Mechanics"
+  provider: "Maziar Raissi, Alireza Yazdani, George Em Karniadakis"
+  type: "paper"
+  url: "https://arxiv.org/abs/1808.04327"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ai, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Recovers velocity and pressure fields from images of a dye or smoke carried by the flow, by training networks constrained by the Navier-Stokes equations."
+  quality: 4
+  after: [paper-pinn]
+  tags: [pinns, inverse-problems, cfd]
+
+# ---- Scientific machine learning: neural operators and learned solvers (6)
+
+- id: "mathematical-guide-operator-learning"
+  title: "A Mathematical Guide to Operator Learning"
+  short: "Guide to Operator Learning"
+  provider: "Nicolas Boullé, Alex Townsend"
+  type: "paper"
+  url: "https://arxiv.org/abs/2312.14688"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [math, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "A step-by-step guide to learning PDE solution operators: choosing problems, generating training data, and the architectures read as numerical linear algebra."
+  quality: 4
+  tags: [neural-operators]
+
+- id: "physics-informed-neural-operator"
+  title: "Physics-Informed Neural Operator for Learning Partial Differential Equations"
+  short: "PINO"
+  provider: "Zongyi Li, Hongkai Zheng, Nikola Kovachki, et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2111.03794"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ai, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "PINO trains a Fourier neural operator on coarse data plus PDE constraints at higher resolution, combining operator learning with physics-informed losses."
+  quality: 4
+  after: [fourier-neural-operator]
+  tags: [neural-operators, pinns]
+
+- id: "geo-fno"
+  title: "Fourier Neural Operator with Learned Deformations for PDEs on General Geometries"
+  short: "Geo-FNO"
+  provider: "Zongyi Li, Daniel Zhengyu Huang, Burigede Liu, et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2207.05209"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ai, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Learns to deform irregular domains onto a uniform grid, so Fourier neural operators can handle meshes, point clouds and design parameters."
+  quality: 4
+  after: [fourier-neural-operator]
+  tags: [neural-operators]
+
+- id: "transolver"
+  title: "Transolver: A Fast Transformer Solver for PDEs on General Geometries"
+  short: "Transolver"
+  provider: "Haixu Wu, Huakun Luo, Haowen Wang, et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2402.02366"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ai, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "A transformer that attends over learned slices of a mesh that share a physical state, which makes attention practical on complex engineering geometries."
+  quality: 4
+  tags: [learned-solvers]
+
+- id: "weak-baselines-ml-pdes"
+  title: "Weak baselines and reporting biases lead to overoptimism in machine learning for fluid-related partial differential equations"
+  short: "Weak Baselines in ML4PDE"
+  provider: "Nick McGreivy, Ammar Hakim"
+  type: "paper"
+  url: "https://arxiv.org/abs/2407.07218"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ai, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Systematic review finding that 79% of papers claiming to beat a standard solver on fluid PDEs compared against a weak baseline; read it before trusting speedups."
+  quality: 4
+  tags: [learned-solvers, evaluation]
+
+- id: "the-well-physics-datasets"
+  title: "The Well: 15TB of Physics Simulations"
+  short: "The Well"
+  provider: "Polymathic AI"
+  type: "repo"
+  url: "https://github.com/PolymathicAI/the_well"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ai, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "16 simulation datasets, from fluids and acoustics to supernova explosions, behind one PyTorch interface for training and testing surrogate models."
+  quality: 4
+  tags: [datasets, surrogate-models]
+
+# ---- Scientific machine learning: uncertainty, inverse problems and surrogates (7)
+
+- id: "frontier-simulation-based-inference"
+  title: "The frontier of simulation-based inference"
+  short: "Simulation-Based Inference"
+  provider: "Kyle Cranmer, Johann Brehmer, Gilles Louppe"
+  type: "paper"
+  url: "https://arxiv.org/abs/1911.01429"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ai, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Review of how to infer parameters when a simulator has no usable likelihood, from approximate Bayesian computation to neural density estimation."
+  quality: 5
+  priority: 1
+  tags: [inverse-problems, uncertainty]
+
+- id: "sbi-toolkit"
+  title: "sbi: Simulation-Based Inference"
+  short: "sbi toolkit"
+  provider: "sbi developers"
+  type: "repo"
+  url: "https://github.com/sbi-dev/sbi"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ai, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "Python package that estimates the full posterior over a simulator's parameters from observed data, with a simple interface and finer control when needed."
+  quality: 4
+  after: [frontier-simulation-based-inference]
+  tags: [inverse-problems, uncertainty]
+
+- id: "inverse-problems-data-assimilation-stuart"
+  title: "Inverse Problems and Data Assimilation"
+  short: "Inverse Problems & DA notes"
+  provider: "Daniel Sanz-Alonso, Andrew M. Stuart, Armeen Taeb"
+  type: "book"
+  url: "https://arxiv.org/abs/1810.06191"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [math, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 60
+  summary: "Lecture notes on the Bayesian view of inverse problems and data assimilation: MAP estimation, MCMC, 3DVAR, 4DVAR, and ensemble Kalman and particle filters."
+  quality: 4
+  tags: [inverse-problems, uncertainty]
+
+- id: "uq-scientific-machine-learning"
+  title: "Uncertainty Quantification in Scientific Machine Learning: Methods, Metrics, and Comparisons"
+  short: "UQ in SciML"
+  provider: "Apostolos F Psaros, Xuhui Meng, Zongren Zou, et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2201.07766"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ai, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 10
+  summary: "Organizes the sources of uncertainty in neural solvers and operators, then compares methods and metrics for quantifying them."
+  quality: 4
+  tags: [uncertainty, pinns]
+
+- id: "jhu-introduction-uncertainty-quantification"
+  title: "Introduction to Uncertainty Quantification"
+  short: "JHU Intro to UQ"
+  provider: "Johns Hopkins University (Coursera, Michael Shields)"
+  type: "course"
+  url: "https://www.coursera.org/learn/introduction-to-uncertainty-quantification"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [math, simulation]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 30
+  summary: "Four modules on aleatory and epistemic uncertainty, propagation through models, surrogate modelling, reliability analysis, random fields and Bayesian inverse methods."
+  quality: 4
+  tags: [uncertainty, surrogate-models]
+
+- id: "iitm-surrogates-engineering-design"
+  title: "Surrogates and Approximations in Engineering Design"
+  short: "IITM: Surrogates in Design"
+  provider: "NPTEL (IIT Madras)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLyqSpQzTE6M_SdldkvC2Mrb22exZyXZf3"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, math]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "19 lectures on design of experiments, polynomial, radial-basis and kriging surrogates, sampling for exploration, and ensembles, with an automotive structures case."
+  quality: 4
+  tags: [surrogate-models, design-optimization]
+
+- id: "smt-surrogate-modeling-toolbox"
+  title: "Surrogate Modeling Toolbox (SMT)"
+  short: "Surrogate Modeling Toolbox"
+  provider: "SMTorg"
+  type: "repo"
+  url: "https://github.com/SMTorg/smt"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "Python collection of surrogate models, sampling methods and test functions, with an emphasis on derivatives for gradient-enhanced kriging and optimization."
+  quality: 4
+  after: [iitm-surrogates-engineering-design]
+  tags: [surrogate-models, design-optimization]
+
+# ---- AI for engineering: design, CFD and FEA, digital twins (13)
+
+- id: "enhancing-cfd-with-ml"
+  title: "Enhancing Computational Fluid Dynamics with Machine Learning"
+  short: "Enhancing CFD with ML"
+  provider: "Ricardo Vinuesa, Steven L. Brunton"
+  type: "paper"
+  url: "https://arxiv.org/abs/2110.02085"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Perspective on where machine learning helps fluid simulation most: faster direct simulation, turbulence closures and reduced-order models, with its limits stated."
+  quality: 4
+  tags: [cfd]
+
+- id: "ml-aerodynamic-shape-optimization-review"
+  title: "Machine Learning in Aerodynamic Shape Optimization"
+  short: "ML for Aero Shape Opt"
+  provider: "Jichao Li, Xiaosong Du, Joaquim R. R. A. Martins"
+  type: "paper"
+  url: "https://arxiv.org/abs/2202.07141"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Review of machine learning in aerodynamic shape optimization: compact design spaces, fast aerodynamic prediction and efficient optimizers, judged for practicality."
+  quality: 4
+  tags: [design-optimization, cfd, survey]
+
+- id: "neuralfoil"
+  title: "NeuralFoil: An Airfoil Aerodynamics Analysis Tool Using Physics-Informed Machine Learning"
+  short: "NeuralFoil"
+  provider: "Peter Sharpe, R. John Hansman"
+  type: "paper"
+  url: "https://arxiv.org/abs/2503.16323"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Physics-informed airfoil analysis tool that matches XFoil closely, runs faster at equal accuracy, and is smooth and differentiable for design optimization."
+  quality: 4
+  tags: [cfd, design-optimization]
+
+- id: "airfrans-dataset"
+  title: "AirfRANS: High Fidelity Computational Fluid Dynamics Dataset for Approximating Reynolds-Averaged Navier-Stokes Solutions"
+  short: "AirfRANS"
+  provider: "Florent Bonnet, Ahmed Jocelyn Mazari, Paola Cinnella, et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2212.07564"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Dataset of steady RANS solutions over airfoils with force and boundary-layer metrics, so surrogates are judged on quantities an aerodynamicist cares about."
+  quality: 4
+  tags: [cfd, datasets]
+
+- id: "drivaernet-plus-plus"
+  title: "DrivAerNet++: A Large-Scale Multimodal Car Dataset with Computational Fluid Dynamics Simulations and Deep Learning Benchmarks"
+  short: "DrivAerNet++"
+  provider: "Mohamed Elrefaie, Florin Morar, Angela Dai, et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2406.09624"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Large open dataset of car shapes with meshes, parametric models, flow fields and drag coefficients, for surrogate modelling and generative vehicle design."
+  quality: 4
+  tags: [cfd, datasets]
+
+- id: "jax-fem"
+  title: "JAX-FEM"
+  provider: "DeepModeling community"
+  type: "repo"
+  url: "https://github.com/deepmodeling/jax-fem"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 20
+  summary: "Differentiable finite elements in JAX, covering hyperelasticity, plasticity and multiphysics, so topology optimization and inverse design need no hand-derived sensitivities."
+  quality: 4
+  tags: [fea, differentiable-simulation, jax]
+
+- id: "physicsnemo-examples-catalog"
+  title: "PhysicsNeMo Examples Catalog"
+  provider: "NVIDIA"
+  type: "practice"
+  url: "https://docs.nvidia.com/physicsnemo/latest/examples_catalog.html"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "Worked training recipes, starting with Darcy flow and lid-driven cavity problems and moving on to larger physics-AI models for engineering and weather."
+  quality: 4
+  after: [repo-physicsnemo]
+  tags: [surrogate-models, cfd]
+
+- id: "deep-generative-models-engineering-design"
+  title: "Deep Generative Models in Engineering Design: A Review"
+  short: "Generative Design Review"
+  provider: "Lyle Regenwetter, Amin Heyrani Nobari, Faez Ahmed"
+  type: "paper"
+  url: "https://arxiv.org/abs/2110.10863"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Review of GANs, VAEs and reinforcement learning in engineering design, covering structures, materials and shapes, and the gap between realistic and good designs."
+  quality: 4
+  tags: [generative-design, survey]
+
+- id: "neural-reparameterization-structural-optimization"
+  title: "Neural reparameterization improves structural optimization"
+  short: "Neural Reparameterization"
+  provider: "Stephan Hoyer, Jascha Sohl-Dickstein, Sam Greydanus"
+  type: "paper"
+  url: "https://arxiv.org/abs/1909.04240"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Optimizes the weights of a network that outputs material density instead of the density itself, tested against standard methods on 116 structural problems."
+  quality: 4
+  tags: [topology-optimization]
+
+- id: "topodiff-topology-optimization"
+  title: "Diffusion Models Beat GANs on Topology Optimization"
+  short: "TopoDiff"
+  provider: "François Mazé, Faez Ahmed"
+  type: "paper"
+  url: "https://arxiv.org/abs/2208.09591"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "A conditional diffusion model generates optimized structures, guided by surrogates for compliance and manufacturability, and is compared with a GAN."
+  quality: 4
+  after: [neural-reparameterization-structural-optimization]
+  tags: [topology-optimization, generative-design]
+
+- id: "geometric-deep-learning-cad-survey"
+  title: "Geometric Deep Learning for Computer-Aided Design: A Survey"
+  short: "Deep Learning for CAD"
+  provider: "Negar Heidari, Alexandros Iosifidis"
+  type: "paper"
+  url: "https://arxiv.org/abs/2402.17695"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Survey of learning on CAD data: shape retrieval, 2D and 3D model synthesis, and generation, with the datasets and benchmarks in use."
+  quality: 4
+  tags: [cad, generative-design, survey]
+
+- id: "engibench"
+  title: "EngiBench"
+  provider: "IDEAL Lab"
+  type: "repo"
+  url: "https://github.com/IDEALLab/EngiBench"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "One API over engineering design problems, datasets and simulators, from aeronautics to heat conduction and photonics, with a tutorial notebook."
+  quality: 4
+  tags: [generative-design, datasets]
+
+- id: "predictive-digital-twins-graphical-model"
+  title: "A Probabilistic Graphical Model Foundation for Enabling Predictive Digital Twins at Scale"
+  short: "Predictive Digital Twins"
+  provider: "Michael G. Kapteyn, Jacob V. R. Pretorius, Karen E. Willcox"
+  type: "paper"
+  url: "https://arxiv.org/abs/2012.05841"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Defines a digital twin and its physical asset as coupled dynamical systems in one probabilistic graphical model, tying data, control and uncertainty together."
+  quality: 4
+  tags: [digital-twins, uncertainty]
+
+# ---- AI for materials and chemistry (3)
+
+- id: "introduction-ml-potentials"
+  title: "Introduction to machine learning potentials for atomistic simulations"
+  short: "Intro to ML Potentials"
+  provider: "Fabian L. Thiemann, Niamh O'Neill, Venkat Kapil, et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2410.00626"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [chem, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Introduction to machine-learned potentials: descriptors, regression models, data generation and validation, from early neural and Gaussian potentials onward."
+  quality: 4
+  tags: [interatomic-potentials, materials]
+
+- id: "practical-guide-ml-interatomic-potentials"
+  title: "A practical guide to machine learning interatomic potentials -- Status and future"
+  short: "Practical Guide to MLIPs"
+  provider: "Ryan Jacobs, Dane Morgan, Siamak Attarian, et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2503.09814"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [chem, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Guide for researchers new to the field: how the model families differ, when to use a pretrained universal potential, and what speed and accuracy to expect."
+  quality: 4
+  tags: [interatomic-potentials, materials, survey]
+
+- id: "mace-tutorials"
+  title: "MACE tutorials"
+  provider: "ACEsuit (MACE developers)"
+  type: "practice"
+  url: "https://github.com/ACEsuit/mace-tutorials"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [chem, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "Notebooks from the developers of the MACE potential: two practical sessions, one on the theory, and separate user and developer walkthroughs."
+  quality: 4
+  tags: [interatomic-potentials]
+
+# ---- Foundation models for science and AI-driven discovery (6)
+
+- id: "poseidon-pde-foundation-model"
+  title: "Poseidon: Efficient Foundation Models for PDEs"
+  short: "Poseidon"
+  provider: "Maximilian Herde, Bogdan Raonić, Tobias Rohner, et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2405.19101"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ai, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Pretrains a multiscale operator transformer on fluid dynamics and tests how well it transfers to new PDE tasks from few examples."
+  quality: 4
+  tags: [foundation-models, neural-operators]
+
+- id: "aifs-ecmwf-forecasting"
+  title: "AIFS -- ECMWF's data-driven forecasting system"
+  short: "AIFS (ECMWF)"
+  provider: "Simon Lang, Mihai Alexe, Matthew Chantry, et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2406.01465"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ai, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "How the European weather centre built and runs its data-driven forecast model, and how its skill is checked against analyses and direct observations."
+  quality: 4
+  tags: [weather]
+
+- id: "earth2studio"
+  title: "Earth2Studio"
+  provider: "NVIDIA"
+  type: "repo"
+  url: "https://github.com/NVIDIA/earth2studio"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ai, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "Python package that puts published AI weather and climate models, data sources and inference workflows behind one interface, with worked examples."
+  quality: 4
+  tags: [weather]
+
+- id: "ai4science-quantum-atomistic-continuum"
+  title: "Artificial Intelligence for Science in Quantum, Atomistic, and Continuum Systems"
+  short: "AI for Science survey"
+  provider: "Xuan Zhang, Limei Wang, Jacob Helwig, et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2307.08423"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ai, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 50
+  summary: "Book-length technical survey of AI for quantum, atomistic and continuum systems, built around symmetry, equivariance and the shared methods across scales."
+  quality: 4
+  tags: [survey, materials]
+
+- id: "ai-feynman"
+  title: "AI Feynman: a Physics-Inspired Method for Symbolic Regression"
+  short: "AI Feynman"
+  provider: "Silviu-Marian Udrescu, Max Tegmark"
+  type: "paper"
+  url: "https://arxiv.org/abs/1905.11481"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Symbolic regression that uses symmetry and separability to rediscover 100 equations from the Feynman Lectures from data."
+  quality: 4
+  tags: [model-discovery]
+
+- id: "benchmarking-self-driving-labs"
+  title: "Benchmarking Self-Driving Labs"
+  short: "Benchmarking SDLs"
+  provider: "Adedire D. Adesiji, Jiashuo Wang, Cheng-Shu Kuo, et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2508.06642"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [chem, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Reviews how much self-driving labs really speed up experiments, explaining the acceleration and enhancement metrics and the range found in the literature."
+  quality: 4
+  tags: [autonomous-labs, materials]

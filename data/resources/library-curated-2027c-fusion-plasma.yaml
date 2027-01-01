@@ -1,0 +1,1025 @@
+# Plasma physics and fusion science (2027-01-01), added by the library curator. The Library already holds much of this shelf
+# (Freidberg's Plasma Physics and Fusion Energy, MIT 22.611J, Fitzpatrick's and Schekochihin's notes, Imbert-Gerard's
+# Introduction to Stellarators, Birdsall and Langdon, the PPPL schools, Wurzel and Hsu 2022, the ARC and SPARC papers, the FRC
+# and direct-drive reviews, and the FreeGS, DESC, TORAX, WarpX, BOUT++, EPOCH and PlasmaPy pages), so this file adds only what
+# was missing, checked with scripts/library-new.ts. arXiv, MIT OCW, edX, NPTEL and YouTube playlist pages were opened with curl
+# on 2027-01-01; single YouTube videos were matched through YouTube's search page and its oEmbed record, because the watch pages
+# were rate-limited; GitHub repositories were read over git. Most publishers and laboratories were blocked by this
+# environment's network, so the classic paid textbooks and the landmark journal papers are still missing. None is on a plan.
+
+# ---- Plasma physics: courses and lecture series (4)
+
+- id: "nptel-plasma-physics-tripathi"
+  title: "Plasma Physics: Fundamentals and Applications"
+  short: "NPTEL Plasma Physics"
+  provider: "V. K. Tripathi, Vijayshri (IIT Delhi, NPTEL)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/115102020"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "42 lectures from fluid response and RF conductivity through plasma waves, two-stream instability and Landau damping to mirror machines and tokamaks."
+  quality: 4
+  tags: [plasma-physics, waves-instabilities]
+
+- id: "usyd-khachan-plasma-physics"
+  title: "Introduction to Plasma Physics (University of Sydney)"
+  short: "Sydney Plasma Physics"
+  provider: "Joe Khachan (University of Sydney)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLogdluxJPZEqNAICx2zBrmoYNr_F_jhM3"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 5
+  summary: "18 compact senior-undergraduate lectures: single-particle drifts and mirrors, the fluid model, electron, ion and electromagnetic waves, diffusion and breakdown."
+  quality: 4
+  tags: [plasma-physics]
+
+- id: "epfl-plasma-physics-applications"
+  title: "Plasma Physics: Applications"
+  short: "EPFLx Plasma Applications"
+  provider: "EPFL (edX)"
+  type: "course"
+  url: "https://www.edx.org/learn/astrophysics/ecole-polytechnique-federale-de-lausanne-plasma-physics-applications"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 55
+  summary: "Second half of the EPFL plasma MOOC: astrophysical and industrial plasmas, then magnetic fusion, with problems solved in MATLAB, over 10 weeks."
+  quality: 4
+  tags: [plasma-physics, magnetic-confinement]
+
+- id: "pitp-2016-computational-plasma-astrophysics"
+  title: "PiTP 2016"
+  short: "PiTP 2016 Plasma Lectures"
+  provider: "Institute for Advanced Study"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLdDZb3TwJPZ6soQKGynY2hyhx3cr_AYUN"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [simulation, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "31 lectures from a summer school on computational plasma astrophysics: Kunz on MHD and kinetics, Quataert on plasma astrophysics, Stone on numerical MHD, Spitkovsky on PIC, plus numerical relativity, visualization and software engineering."
+  quality: 4
+  tags: [plasma-physics, mhd, kinetic-theory]
+
+# ---- Plasma physics: notes, kinetic theory and waves (6)
+
+- id: "kaufman-theoretical-plasma-physics"
+  title: "Theoretical Plasma Physics"
+  short: "Kaufman Plasma Theory"
+  provider: "Allan N. Kaufman, Bruce I. Cohen (UC Berkeley)"
+  type: "book"
+  url: "https://arxiv.org/abs/1904.08520"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "Allan Kaufman's Berkeley graduate lectures as a 264-page book: Vlasov waves and instabilities, WKB wave propagation and nonlinear kinetic theory."
+  quality: 4
+  tags: [plasma-theory, kinetic-theory, waves-instabilities]
+
+- id: "gibbon-introduction-plasma-physics"
+  title: "Introduction to Plasma Physics"
+  short: "Gibbon Plasma Primer"
+  provider: "Paul Gibbon (CERN Accelerator School)"
+  type: "tutorial"
+  url: "https://arxiv.org/abs/2007.04783"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "A 19-page primer on the definitions, basic properties and typical processes of plasmas that assumes only electrodynamics and fluid mechanics."
+  quality: 4
+  tags: [plasma-physics]
+
+- id: "wiesemann-short-introduction-plasma-physics"
+  title: "A Short Introduction to Plasma Physics"
+  short: "Wiesemann Plasma Intro"
+  provider: "K. Wiesemann (CERN Accelerator School)"
+  type: "tutorial"
+  url: "https://arxiv.org/abs/1404.0509"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "Short chapter on quasi-neutrality, shielding, transport and sheaths, then drifts, plasma fluid dynamics and waves in cold homogeneous plasma."
+  quality: 4
+  tags: [plasma-physics, sheaths]
+
+- id: "hunana-fluid-models-part-1"
+  title: "An introductory guide to fluid models with anisotropic temperatures Part 1 -- CGL description and collisionless fluid hierarchy"
+  short: "Hunana Fluid Models Part 1"
+  provider: "P. Hunana et al. (JPP Lecture Notes)"
+  type: "tutorial"
+  url: "https://arxiv.org/abs/1901.09354"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "Derives the CGL equations and the collisionless fluid hierarchy step by step, showing where fluid closures work and where they must fail."
+  quality: 4
+  tags: [fluid-closures, mhd]
+
+- id: "hunana-fluid-models-part-2"
+  title: "An introductory guide to fluid models with anisotropic temperatures Part 2 -- Kinetic theory, Padé approximants and Landau fluid closures"
+  short: "Hunana Fluid Models Part 2"
+  provider: "P. Hunana et al. (JPP Lecture Notes)"
+  type: "tutorial"
+  url: "https://arxiv.org/abs/1901.09360"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "Works from kinetic theory and the plasma response function to Hammett-Perkins closures, which carry Landau damping into fluid models."
+  quality: 4
+  after: [hunana-fluid-models-part-1]
+  tags: [kinetic-theory, landau-damping, fluid-closures]
+
+- id: "bedrossian-mathematics-landau-damping"
+  title: "A brief introduction to the mathematics of Landau damping"
+  short: "Landau Damping: the Maths"
+  provider: "Jacob Bedrossian"
+  type: "tutorial"
+  url: "https://arxiv.org/abs/2211.13707"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, math]
+  level: "advanced"
+  cost: "free"
+  estHours: 12
+  summary: "Lecture notes on what is proved about Landau damping for the Vlasov-Poisson equations, with a nonlinear proof on the torus and a list of open research problems at the end."
+  quality: 4
+  tags: [landau-damping, kinetic-theory]
+
+# ---- Magnetohydrodynamics (3)
+
+- id: "mit-22-615-mhd-fusion-systems"
+  title: "MHD Theory of Fusion Systems (MIT 22.615, Spring 2007)"
+  short: "MIT 22.615 MHD"
+  provider: "Jeffrey Freidberg (MIT OpenCourseWare)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/22-615-mhd-theory-of-fusion-systems-spring-2007/"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 130
+  summary: "Freidberg's own graduate MHD course: Grad-Shafranov equilibria, the Energy Principle, kink and ballooning limits, with notes, problem sets and exams."
+  quality: 5
+  priority: 1
+  tags: [mhd, magnetic-confinement, stability]
+
+- id: "dudson-plasma-fluid-theory-mhd"
+  title: "Plasma fluid theory (MHD)"
+  short: "Dudson MHD Lectures"
+  provider: "Ben Dudson (University of York)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLJnw7q_gjMgmuGctIqL6crS7cmmALTZLe"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "92 short videos by the lead author of BOUT++: MHD waves, pinches, Grad-Shafranov solvers, the energy principle, ballooning modes and ITG."
+  quality: 4
+  tags: [mhd, stability]
+
+- id: "schekochihin-mhd-turbulence-biased-review"
+  title: "MHD Turbulence: A Biased Review"
+  short: "MHD Turbulence Review"
+  provider: "Alexander Schekochihin (Oxford)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2010.00699"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "200 pages that follow MHD turbulence theory from Kolmogorov to dynamic alignment and reconnection, then survey what is still open."
+  quality: 4
+  tags: [mhd, turbulence]
+
+# ---- Transport, turbulence and gyrokinetics (7)
+
+- id: "mit-22-616-plasma-transport-theory"
+  title: "Plasma Transport Theory (MIT 22.616, Fall 2003)"
+  short: "MIT 22.616 Transport"
+  provider: "Kim Molvig (MIT OpenCourseWare)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/22-616-plasma-transport-theory-fall-2003/"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 110
+  summary: "Graduate course on Fokker-Planck collisions, Spitzer conductivity, classical and neoclassical transport: a detailed lecture outline, two sets of notes, six problem sets with solutions and a final exam."
+  quality: 3
+  tags: [transport, kinetic-theory]
+
+- id: "parisi-intro-stability-turbulent-transport"
+  title: "Introduction to Stability and Turbulent Transport in Magnetic Confinement Fusion Plasmas"
+  short: "Parisi Transport Tutorial"
+  provider: "Jason Parisi"
+  type: "tutorial"
+  url: "https://arxiv.org/abs/2507.13144"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "A 93-page tutorial, about 56 of them text, for newcomers on what limits confinement: transport mechanisms, gyrokinetic instabilities such as ITG and TEM, turbulence, H-mode and burning plasmas."
+  quality: 4
+  tags: [transport, turbulence, stability]
+
+- id: "stephens-quasilinear-gyrokinetic-qualikiz"
+  title: "Quasilinear gyrokinetic theory: A derivation of QuaLiKiz"
+  short: "Deriving QuaLiKiz"
+  provider: "Cole Stephens et al. (Journal of Plasma Physics)"
+  type: "tutorial"
+  url: "https://arxiv.org/abs/2103.10569"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [simulation, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 25
+  summary: "A self-contained first-principles derivation of the QuaLiKiz transport model that doubles as a lesson in building any quasilinear gyrokinetic code."
+  quality: 4
+  tags: [gyrokinetics, transport]
+
+- id: "howes-astrophysical-gyrokinetics"
+  title: "Astrophysical Gyrokinetics: Basic Equations and Linear Theory"
+  short: "Howes Gyrokinetics"
+  provider: "Gregory Howes et al. (ApJ 2006)"
+  type: "paper"
+  url: "https://arxiv.org/abs/astro-ph/0511812"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 15
+  summary: "Derives the gyrokinetic equations in straight-field geometry and tests their linear theory: an entry to gyrokinetics without tokamak geometry."
+  quality: 4
+  tags: [gyrokinetics, kinetic-theory]
+
+- id: "schekochihin-astrophysical-gyrokinetics-cascades"
+  title: "Astrophysical gyrokinetics: kinetic and fluid turbulent cascades in magnetized weakly collisional plasmas"
+  short: "Gyrokinetic Cascades"
+  provider: "A. A. Schekochihin et al. (ApJS 2009)"
+  type: "paper"
+  url: "https://arxiv.org/abs/0704.0044"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 35
+  summary: "Reduces gyrokinetics scale by scale to reduced MHD, electron and kinetic-Alfven-wave equations, and follows the energy until collisions turn it to heat."
+  quality: 4
+  after: [howes-astrophysical-gyrokinetics]
+  tags: [gyrokinetics, turbulence]
+
+- id: "ini-gyrokinetics-programme-2010"
+  title: "Gyrokinetics in laboratory and astrophysical plasmas (Isaac Newton Institute)"
+  short: "INI Gyrokinetics Talks"
+  provider: "Isaac Newton Institute, Cambridge"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL9-ncTy2ag0E2QsDPPaa5N0Sz8CWF4a0H"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "Recorded talks by the people who built the field, among them Dorland, Jenko, Hammett, Brizard and Helander, from a month-long 2010 programme."
+  quality: 4
+  tags: [gyrokinetics, turbulence]
+
+- id: "icts-plasma-turbulence-magnetic-confinement"
+  title: "Plasma Turbulence: New Challenges from Magnetic Confinement"
+  short: "ICTS Plasma Turbulence"
+  provider: "International Centre for Theoretical Sciences (ICTS)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLDSlJwq37-Sc"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 26
+  summary: "26 talks from a 2026 programme on zonal flows, energetic particles, edge-core coupling, disruptions, spherical tokamaks and stellarator confinement."
+  quality: 4
+  tags: [turbulence, magnetic-confinement]
+
+# ---- Magnetic confinement: overviews and tokamaks (12)
+
+- id: "derplasma-fusion-research-lecture"
+  title: "Fusion research lecture (University of Stuttgart)"
+  short: "Stuttgart Fusion Lectures"
+  provider: "DerPlasma (University of Stuttgart)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL9F2aQG5CnOdw9MXqS309tojBUvChQ9jm"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 35
+  summary: "37 lectures of a German university fusion course: Lawson criterion, flux surfaces, tokamaks and stellarators, instabilities, turbulence and the H-mode."
+  quality: 4
+  tags: [magnetic-confinement, tokamak, stellarator]
+
+- id: "cowley-fusion-energy-messel-school"
+  title: "Fusion Energy (Part I)"
+  short: "Cowley: Fusion Energy"
+  provider: "Steven Cowley, Harry Messel International Science School"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=SMxOvuSMAug"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "A 75-minute lecture on fusion energy given to a science school for secondary students by a theorist who has run both Culham and PPPL."
+  quality: 4
+  tags: [magnetic-confinement]
+
+- id: "improbable-matter-fusion"
+  title: "Fusion (Improbable Matter)"
+  short: "Improbable Matter: Fusion"
+  provider: "Improbable Matter"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLbhKQRV6Toq4ocE3C1EwVbeY4ofwrPLn_"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "A former fusion scientist explains confinement schemes, plasma gain and Thomson scattering, and gives a sceptical account of what a reactor still needs."
+  quality: 4
+  tags: [fusion-concepts]
+
+- id: "barnes-magnetic-confinement-180-minutes"
+  title: "#MCF: The physics of magnetic confinement in 180 minutes I"
+  short: "Barnes: MCF in 180 Minutes"
+  provider: "Michael Barnes (Institute for Advanced Study)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=DYy6l6LImH4"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "A gyrokinetics theorist explains magnetic confinement fusion to physicists from outside the field; the second part is in the PiTP 2016 playlist."
+  quality: 4
+  tags: [magnetic-confinement, tokamak]
+
+- id: "wurzel-hsu-continuing-progress-lawson"
+  title: "Continuing progress toward fusion energy breakeven and gain as measured against the Lawson criteria"
+  short: "Lawson Progress Update"
+  provider: "Samuel Wurzel, Scott Hsu (Physics of Plasmas 2025)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2505.03834"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "2025 update of the triple-product charts with newly published results, a correction and a new plot of scientific gain against date."
+  quality: 4
+  tags: [lawson-criterion, fusion-gain]
+
+- id: "iter-talks"
+  title: "ITER Talks"
+  short: "ITER Talks"
+  provider: "ITER Organization"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLgfqoaB5_JWSCm2bO37NcTfALPrBA5CC0"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 11
+  summary: "ITER's own staff explain tokamak physics, the plan to reach Q=10, and the blanket, magnets, vacuum, cooling and control systems."
+  quality: 4
+  tags: [iter, tokamak]
+
+- id: "nelson-h-mode-pedestal-introduction"
+  title: "A practical introduction to the H-mode pedestal: ELM and ELM-free regimes"
+  short: "H-Mode Pedestal Intro"
+  provider: "Andrew Nelson (FusionEPtalks)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=S9QQEA3jhlE"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "A seminar that introduces the H-mode edge pedestal, why it produces ELMs and which operating regimes avoid them."
+  quality: 4
+  tags: [h-mode, edge-physics]
+
+- id: "thome-negative-triangularity-path"
+  title: "The Negative Triangularity Tokamak Path for Fusion Pilot Plants: Experimental Progress and Future Prospects"
+  short: "Negative Triangularity"
+  provider: "K. E. Thome et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2606.26513"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Reviews experiments on reversed-D tokamak plasmas that reach H-mode-level confinement without ELMs, and the questions left for a pilot plant."
+  quality: 4
+  tags: [tokamak, edge-physics]
+
+- id: "giacomin-first-principles-density-limit"
+  title: "First-principles density limit scaling in tokamaks based on edge turbulent transport and implications for ITER"
+  short: "Tokamak Density Limit"
+  provider: "M. Giacomin et al. (PRL 2022)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2204.02911"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Explains the tokamak density limit through edge turbulence and finds a power-dependent law that gives ITER more margin than Greenwald's."
+  quality: 4
+  tags: [tokamak, edge-physics, iter]
+
+- id: "fusenet-divertor-physics-introduction"
+  title: "Introduction to Divertor Physics and Plasma-Surface Interaction in Fusion"
+  short: "Intro to Divertor Physics"
+  provider: "University of Tuscia, FuseNet Association"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=n-CgfoxkydQ"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "A 95-minute university lecture on how the divertor handles exhaust and how the plasma interacts with the surfaces it touches."
+  quality: 4
+  tags: [divertor, edge-physics]
+
+- id: "fusionep-plasma-disruptions"
+  title: "Plasma disruptions (FusionEPtalks)"
+  short: "Disruptions Talks"
+  provider: "FusionEPtalks"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLHcR1pUSdxsZYI42hgPf85kvhwrSjqKbU"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Four 40-minute seminars and a 4-minute explainer on why tokamak plasmas disrupt, how disruptions are anticipated, where the energy goes and how to stop a runaway beam."
+  quality: 4
+  tags: [disruptions, tokamak]
+
+- id: "ratynskaia-runaway-electron-damage-roadmap"
+  title: "Runaway electron-induced plasma facing component damage in tokamaks"
+  short: "Runaway Electron Roadmap"
+  provider: "S. Ratynskaia et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2506.10411"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 10
+  summary: "Community roadmap on runaway electrons: the evidence of damage, the diagnostics, the modelling of beam and wall, and the open challenges in each."
+  quality: 4
+  tags: [disruptions, runaway-electrons]
+
+# ---- Stellarators, spherical tokamaks, mirrors, pinches and other concepts (7)
+
+- id: "boozer-stellarators-fast-path"
+  title: "Stellarators as a Fast Path to Fusion"
+  short: "Boozer: Stellarator Path"
+  provider: "Allen H. Boozer (Columbia)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2104.04621"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "A leading stellarator theorist argues that computed stellarator designs avoid the obstacles that tokamak power plants face."
+  quality: 4
+  tags: [stellarator, fusion-strategy]
+
+- id: "hidden-symmetries-annual-meeting-2025"
+  title: "Simons Collaboration on Hidden Symmetries and Fusion Energy Annual Meeting (2025)"
+  short: "Hidden Symmetries 2025"
+  provider: "Simons Foundation"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLWAzLum_3a18aLKqMFzkAmdPgY47o-EMl"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Talks on current stellarator theory: quasi-isodynamic fields, near-axis expansions, coil optimisation, divertors and the Columbia experiment."
+  quality: 4
+  tags: [stellarator, optimization]
+
+- id: "fusenet-physics-engineering-spherical-tokamaks"
+  title: "Physics and Engineering of Spherical Tokamaks"
+  short: "Spherical Tokamaks Lecture"
+  provider: "University of Tuscia, FuseNet Association"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=MmtoWY4pg7g"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "A two-hour university lecture that treats the physics and the engineering of low-aspect-ratio tokamaks together."
+  quality: 4
+  tags: [spherical-tokamak]
+
+- id: "frank-hammir-tandem-mirror"
+  title: "Confinement performance predictions for a high field axisymmetric tandem mirror"
+  short: "Hammir Tandem Mirror"
+  provider: "S. J. Frank et al. (Realta Fusion; Journal of Plasma Physics 2025)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2411.06644"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "Models a tandem mirror with superconducting end plugs and finds pilot-plant points above Q of 5, provided that MHD and trapped-particle modes are stabilised."
+  quality: 4
+  tags: [magnetic-mirror]
+
+- id: "schwartz-mctrans-centrifugal-mirrors"
+  title: "MCTrans++: A 0-D Model for Centrifugal Mirrors"
+  short: "Centrifugal Mirror Model"
+  provider: "Nick Schwartz et al. (University of Maryland)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2304.01496"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [simulation, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "Explains how supersonic rotation plugs a magnetic mirror, and builds the zero-dimensional model used to plan the CMFX experiment."
+  quality: 4
+  tags: [magnetic-mirror]
+
+- id: "llnl-equilibrium-z-pinch-seminar"
+  title: "Thermonuclear Fusion in an Equilibrium Z Pinch"
+  short: "Equilibrium Z-Pinch Seminar"
+  provider: "Uri Shumlak (LLNL HEDS seminar, 2021)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=ctJI95Mom-c"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "An hour-long seminar in Livermore's high-energy-density series on producing thermonuclear fusion in a Z pinch held in equilibrium."
+  quality: 4
+  tags: [z-pinch]
+
+- id: "moynihan-fusion-master-class"
+  title: "Fusion Master Class"
+  short: "Fusion Master Class"
+  provider: "Matthew Moynihan"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLoJqJKb6_5MciEo_QnqEGeLWy8X2NXAz_"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 7
+  summary: "A tour of fusion concepts one video at a time: pinches, mirrors, cusps, tokamaks, plasmoids, electrostatic confinement, lasers and plasma jets."
+  quality: 4
+  tags: [fusion-concepts]
+
+# ---- Inertial and magneto-inertial fusion (6)
+
+- id: "hurricane-ignition-target-gain-stanford"
+  title: "How Ignition and Target Gain 1 was achieved in inertial fusion"
+  short: "Hurricane: NIF Ignition"
+  provider: "Omar Hurricane (LLNL), Stanford Physics"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=Cd8nTulIVQk"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Colloquium by the chief scientist of Livermore's ICF programme on the physics steps that took NIF to ignition and target gain above one."
+  quality: 4
+  tags: [inertial-confinement, nif, ignition]
+
+- id: "ross-burning-plasma-regime-nif"
+  title: "Experiments conducted in the burning plasma regime with inertial fusion implosions"
+  short: "NIF Burning Plasma Shots"
+  provider: "J. S. Ross et al. (LLNL)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2111.04640"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "How NIF implosions passed 100 kJ and entered the burning-plasma regime, with the data on drive, symmetry and degradation behind the claim."
+  quality: 4
+  tags: [inertial-confinement, nif]
+
+- id: "macchi-basics-laser-plasma-interaction"
+  title: "Basics of Laser-Plasma Interaction: a Selection of Topics"
+  short: "Laser-Plasma Basics"
+  provider: "Andrea Macchi"
+  type: "tutorial"
+  url: "https://arxiv.org/abs/1806.06014"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Short tutorial on ultra-intense laser-plasma physics: the ponderomotive force, relativistic transparency, moving mirrors and laser absorption."
+  quality: 4
+  tags: [laser-plasma]
+
+- id: "kemp-laser-plasma-fast-ignition"
+  title: "Laser-plasma interactions for fast ignition"
+  short: "LPI for Fast Ignition"
+  provider: "A. J. Kemp et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/1308.2628"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 10
+  summary: "Reviews how petawatt pulses make the MeV electrons that fast ignition needs, and how far PIC simulation and experiment can test it."
+  quality: 4
+  after: [macchi-basics-laser-plasma-interaction]
+  tags: [laser-plasma, fast-ignition]
+
+- id: "mcbride-exploring-maglif-semi-analytic"
+  title: "Exploring magnetized liner inertial fusion with a semi-analytic model"
+  short: "MagLIF Semi-Analytic Model"
+  provider: "R. D. McBride et al. (Physics of Plasmas 2016)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1511.08269"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "Uses a fast model to show how preheat, fuel density, field and drive current set MagLIF performance, and explains recent Z experiments."
+  quality: 4
+  tags: [magneto-inertial, maglif]
+
+- id: "howard-lm26-compressional-heating"
+  title: "The science of compressional heating on the LM26 magnetized target fusion experiment"
+  short: "LM26 Compression Results"
+  provider: "S. J. Howard et al. (General Fusion)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2606.23974"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 7
+  summary: "General Fusion's own report on the first 11 shots in which a lithium liner compressed a spherical tokamak plasma: diagnostics, liner motion, heating and neutrons. A preprint."
+  quality: 4
+  tags: [magneto-inertial, spherical-tokamak]
+
+# ---- Diagnostics, heating and current drive (4)
+
+- id: "mit-22-67j-plasma-diagnostics"
+  title: "Principles of Plasma Diagnostics (MIT 22.67J, Fall 2023)"
+  short: "MIT 22.67J Diagnostics"
+  provider: "Jack Hare (MIT OpenCourseWare)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/22-67j-principles-of-plasma-diagnostics-fall-2023/"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 90
+  summary: "Lecture videos and problem sets on magnetics, Langmuir probes, interferometry, Faraday rotation, cyclotron emission, spectroscopy and Thomson scattering."
+  quality: 4
+  tags: [plasma-diagnostics]
+
+- id: "fischer-integrated-data-analysis-validation"
+  title: "Integrated Data Analysis and Validation"
+  short: "Integrated Data Analysis"
+  provider: "R. Fischer et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2411.09270"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "Explains how fusion experiments combine many diagnostics in one Bayesian analysis to get consistent profiles with stated uncertainties."
+  quality: 4
+  tags: [plasma-diagnostics, bayesian-inference]
+
+- id: "karney-fisch-current-wave-driven-plasmas"
+  title: "Current in Wave Driven Plasmas"
+  short: "Wave-Driven Current"
+  provider: "Charles Karney, Nathaniel Fisch (PPPL)"
+  type: "paper"
+  url: "https://arxiv.org/abs/physics/0501059"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "The theory of driving toroidal current with radio-frequency waves against an electric field, with equations ready for ray-tracing and transport codes."
+  quality: 4
+  tags: [current-drive, heating]
+
+- id: "segal-steady-state-versus-pulsed-tokamaks"
+  title: "Steady State versus Pulsed Tokamak Reactors"
+  short: "Steady vs Pulsed Tokamaks"
+  provider: "Daniel Segal, Antoine Cerfon, Jeffrey Freidberg"
+  type: "paper"
+  url: "https://arxiv.org/abs/2008.10485"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 15
+  summary: "Builds a reactor model to ask whether current drive is worth its power, and finds that high-field pulsed tokamaks may compete with steady state."
+  quality: 4
+  tags: [current-drive, tokamak, reactor-design]
+
+# ---- Simulation: particle-in-cell methods (4)
+
+- id: "spitkovsky-pic-lecture"
+  title: "Kinetic Plasma Simulations with the Particle-in-Cell Method I"
+  short: "Spitkovsky PIC Lecture"
+  provider: "Anatoly Spitkovsky (Institute for Advanced Study)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=I09QeVDoEZY"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [simulation, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "A 90-minute lecture on how the particle-in-cell method simulates kinetic plasmas; part II and applications are in the PiTP 2016 playlist."
+  quality: 4
+  tags: [particle-in-cell]
+
+- id: "zpic-educational-pic-suite"
+  title: "ZPIC: the educational Particle-in-Cell code suite"
+  short: "ZPIC"
+  provider: "ZPIC team (developers of OSIRIS)"
+  type: "practice"
+  url: "https://github.com/zpic-plasma/zpic"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [simulation, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 25
+  summary: "Small 1D and 2D PIC codes with classroom notebooks on Debye shielding, drifts, two-stream, Weibel and R, L, O and X waves, which run on a laptop."
+  quality: 4
+  tags: [particle-in-cell, simulation-practice]
+
+- id: "smilei-pic-tutorials"
+  title: "Tutorials for the PIC code Smilei"
+  short: "Smilei Tutorials"
+  provider: "Smilei development team"
+  type: "tutorial"
+  url: "https://github.com/SmileiPIC/tutorials"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [simulation, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "Step-by-step exercises with a production PIC code: thermal plasma, Weibel and two-stream growth rates, collisions, ionization and wakefields."
+  quality: 4
+  tags: [particle-in-cell, simulation-practice]
+
+- id: "xiao-structure-preserving-pic"
+  title: "Structure-Preserving Geometric Particle-in-Cell Methods for Vlasov-Maxwell Systems"
+  short: "Structure-Preserving PIC"
+  provider: "Jianyuan Xiao, Hong Qin, Jian Liu"
+  type: "paper"
+  url: "https://arxiv.org/abs/1804.08823"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [simulation, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 12
+  summary: "Review of PIC algorithms that keep the symplectic structure, charge conservation and gauge symmetry, so that errors stay bounded over long runs."
+  quality: 4
+  tags: [particle-in-cell, numerical-methods]
+
+# ---- Simulation: equilibrium, turbulence, edge and integrated modelling (9)
+
+- id: "mit-cps-fr-2021-computational-physics-school"
+  title: "Computational Physics School for Fusion Research 2021"
+  short: "CPS-FR 2021"
+  provider: "MIT Plasma Science and Fusion Center"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLz-fwVclkGwypD0Rv9woGNiJIcRXUri_n"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [simulation, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 18
+  summary: "14 recorded classes for fusion students on HPC code patterns, OpenMP, implicit kinetic algorithms, surrogates, uncertainty and machine learning."
+  quality: 4
+  tags: [computational-plasma, hpc]
+
+- id: "simsopt-stellarator-optimization"
+  title: "simsopt: stellarator optimization framework"
+  short: "simsopt"
+  provider: "Hidden Symmetries collaboration"
+  type: "repo"
+  url: "https://github.com/hiddenSymmetries/simsopt"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [simulation, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 25
+  summary: "Python framework for optimising stellarator shapes and coils, with examples graded from simple curves to quasisymmetry and single-stage design."
+  quality: 4
+  tags: [stellarator, optimization]
+
+- id: "stella-gyrokinetic-code"
+  title: "stella: flux-tube gyrokinetic code"
+  short: "stella"
+  provider: "stella team (Oxford and partners)"
+  type: "repo"
+  url: "https://github.com/stellaGK/stella"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [simulation, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 25
+  summary: "Gyrokinetic code for turbulence in tokamaks and stellarators, with input guides, tests and worked comparisons of the magnetic geometry."
+  quality: 4
+  tags: [gyrokinetics, stellarator]
+
+- id: "gacode-cgyro-tglf-neo"
+  title: "GACODE: CGYRO, TGLF, NEO and TGYRO"
+  short: "GACODE"
+  provider: "General Atomics"
+  type: "repo"
+  url: "https://github.com/gafusion/gacode"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [simulation, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "Source of a widely used transport suite: CGYRO for gyrokinetic turbulence, NEO for neoclassical transport, TGLF as the reduced model and TGYRO for profiles."
+  quality: 4
+  reference: true
+  tags: [gyrokinetics, transport]
+
+- id: "hermes-3-edge-plasma-model"
+  title: "Hermes-3: multifluid edge plasma simulation"
+  short: "Hermes-3"
+  provider: "BOUT++ team"
+  type: "repo"
+  url: "https://github.com/boutproject/hermes-3"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [simulation, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 20
+  summary: "Edge transport and turbulence model built on BOUT++ from reusable components, with example cases in 1D, 2D and 3D tokamak geometry."
+  quality: 4
+  tags: [edge-physics, bout-plus-plus]
+
+- id: "hw2d-hasegawa-wakatani"
+  title: "HW2D: The Hasegawa-Wakatani model of plasma turbulence"
+  short: "HW2D"
+  provider: "Robin Greif (Max Planck Institute for Plasma Physics)"
+  type: "repo"
+  url: "https://github.com/the-rccg/hw2d"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [simulation, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "A readable Python reference for the simplest useful model of drift-wave turbulence, with verified parameters and statistics to compare your own code with."
+  quality: 4
+  tags: [turbulence, simulation-practice]
+
+- id: "cfspopcon-plasma-operating-contours"
+  title: "cfspopcon: 0D Plasma Calculations and Plasma OPerating CONtours"
+  short: "cfspopcon"
+  provider: "Commonwealth Fusion Systems"
+  type: "tool"
+  url: "https://github.com/cfs-energy/cfspopcon"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [simulation, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Python tool that draws the operating space of a tokamak from 0D scaling laws, with notebooks that start from a worked case."
+  quality: 4
+  tags: [tokamak, reactor-design]
+
+- id: "hoppe-dream-runaway-framework"
+  title: "DREAM: a fluid-kinetic framework for tokamak disruption runaway electron simulations"
+  short: "DREAM"
+  provider: "M. Hoppe, O. Embreus, T. Fülöp (Chalmers)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2103.16457"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [simulation, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "The equations and numerics behind the open DREAM code, which follows plasma cooling and runaway electrons through a disruption."
+  quality: 4
+  tags: [disruptions, runaway-electrons]
+
+- id: "ossfe-2025-open-source-fusion-software"
+  title: "Open Source Software for Fusion Energy conference (OSSFE 2025)"
+  short: "OSSFE 2025 Talks"
+  provider: "OSSFE"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLJ8a1YJxx2xaWwbuqoHIHUeI_xCITB6Ql"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [simulation, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "20 talks, plus a panel, on open fusion software: VMEC++, DESC, WarpX, the Open FUSION Toolkit, FreeGSNKE, FESTIM and TORAX, with some on open data and education."
+  quality: 4
+  tags: [fusion-software]
