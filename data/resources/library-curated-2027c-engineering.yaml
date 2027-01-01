@@ -1,0 +1,1159 @@
+# Core engineering for building hard machines (fusion devices, robots, rockets, power systems): circuits, power
+# electronics and grids; machine design, fluids and cryogenics; manufacturing, tolerancing and metrology; control and
+# estimation; simulation and CAD; systems engineering, risk, failures and engineering judgement.
+# Added by the library curator on 2027-01-01; every link opened with curl on that date.
+
+# ---- Electrical: circuits, fields and interference (11)
+- id: "razavi-electronics-1-lectures"
+  title: "Behzad Razavi: Electronics 1 Lectures"
+  short: "Razavi Electronics 1"
+  provider: "Behzad Razavi (UCLA), YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLacwBqL-3HkwbaTZWbxgnb-ZKfaG16lXL"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ee]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "45 whiteboard lectures from doping and the PN junction through diode circuits and bipolar biasing to single-stage amplifiers, with the intuition worked out step by step."
+  quality: 5
+  priority: 1
+  tags: [analog, transistors]
+
+- id: "hajimiri-circuits-and-systems-ee44"
+  title: "Circuits and Systems (Caltech EE44, Ali Hajimiri)"
+  short: "Hajimiri: Circuits & Systems"
+  provider: "Caltech (Ali Hajimiri), YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLc7Gz02Znph_HU1I9STgC4Nv0aG_jdb8Z"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ee]
+  level: "intro"
+  cost: "free"
+  estHours: 55
+  summary: "Caltech's first circuits course in 41 recorded lessons: nodal and mesh analysis, network theorems, op-amps, impulse response and convolution, taught with more rigour than usual."
+  quality: 4
+  tags: [circuits, linear-systems]
+
+- id: "hajimiri-new-analog-circuit-design"
+  title: "New Analog Circuit Design (Caltech EE114, Ali Hajimiri)"
+  short: "Hajimiri: Analog Design"
+  provider: "Caltech (Ali Hajimiri), YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLc7Gz02Znph-c2-ssFpRrzYwbzplXfXUT"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ee]
+  level: "advanced"
+  cost: "free"
+  estHours: 110
+  summary: "91 lessons from device physics to differential pairs, bandgap references, op-amp design and transfer-constant frequency analysis, treating MOS and bipolar stages side by side."
+  quality: 4
+  tags: [analog, integrated-circuits]
+
+- id: "tudelft-structured-electronic-design"
+  title: "Structured Electronic Design"
+  provider: "TU Delft OpenCourseWare"
+  type: "course"
+  url: "https://ocw.tudelft.nl/courses/structured-electronic-design/"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ee]
+  level: "advanced"
+  cost: "free"
+  estHours: 60
+  summary: "Designs negative-feedback amplifiers by a fixed method, settling transfer, noise, distortion, bandwidth and biasing one at a time instead of tweaking known circuits."
+  quality: 4
+  tags: [analog, feedback-amplifiers]
+
+- id: "hayt-engineering-electromagnetics"
+  title: "Engineering Electromagnetics, 9th Edition (Hayt and Buck)"
+  short: "Hayt: Electromagnetics"
+  provider: "McGraw Hill"
+  type: "book"
+  url: "https://www.mheducation.com/highered/product/engineering-electromagnetics-hayt.html"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ee, physics]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 110
+  summary: "Standard undergraduate fields text: Gauss, conductors, steady and time-varying magnetics, transmission lines, plane waves, guides and antennas, with answers to odd problems."
+  quality: 4
+  tags: [electromagnetics]
+
+- id: "zahn-electromagnetic-field-theory"
+  title: "Electromagnetic Field Theory: A Problem Solving Approach (RES.6-002)"
+  short: "Zahn: EM Field Theory"
+  provider: "MIT OpenCourseWare (Markus Zahn)"
+  type: "book"
+  url: "https://ocw.mit.edu/courses/res-6-002-electromagnetic-field-theory-a-problem-solving-approach-spring-2008/"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ee, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 120
+  summary: "Free junior-level textbook that solves the same field problem by several methods to show the limits of each, with worked samples and large problem sets in every chapter."
+  quality: 4
+  tags: [electromagnetics, problem-solving]
+
+- id: "woodson-melcher-electromechanical-dynamics"
+  title: "Electromechanical Dynamics (Woodson and Melcher, RES.6-003)"
+  short: "Woodson & Melcher"
+  provider: "MIT OpenCourseWare (Woodson and Melcher)"
+  type: "book"
+  url: "https://ocw.mit.edu/courses/res-6-003-electromechanical-dynamics-spring-2009/"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ee, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 180
+  summary: "The classic on forces between fields and moving media, free with its solutions manual: rotating machines, magnetoelasticity and plasma dynamics from one energy-based framework."
+  quality: 5
+  priority: 1
+  tags: [electromechanics, electric-machines]
+
+- id: "bogatin-signal-and-power-integrity"
+  title: "Signal and Power Integrity - Simplified, 3rd edition (Bogatin)"
+  short: "Bogatin: Signal Integrity"
+  provider: "Pearson"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/Bogatin-Signal-and-Power-Integrity-Simplified-3rd-Edition/P200000000140"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ee]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 90
+  summary: "The book board designers learn signal integrity from: impedance, reflections, lossy lines, crosstalk, differential pairs and power delivery, explained by intuition before algebra."
+  quality: 5
+  priority: 1
+  tags: [signal-integrity, pcb]
+
+- id: "nptel-emi-emc-signal-integrity"
+  title: "EMI/EMC and Signal Integrity: Principles, Techniques and Applications"
+  short: "NPTEL EMI/EMC & SI"
+  provider: "NPTEL (IIT Kharagpur, Amitabha Bhattacharya)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/108105375"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ee]
+  level: "advanced"
+  cost: "free"
+  estHours: 50
+  summary: "59 lectures on modelling an interference source, the path and the susceptible circuit, then shielding and grounding; useful anywhere switching power sits next to sensitive electronics."
+  quality: 4
+  tags: [emc, signal-integrity]
+
+- id: "w2aew-oscilloscope-tutorials"
+  title: "Basics and Tutorials on Scopes (w2aew)"
+  short: "w2aew: Oscilloscope basics"
+  provider: "Alan Wolke (w2aew), YouTube"
+  type: "tutorial"
+  url: "https://www.youtube.com/playlist?list=PL746BF38BC2E068E0"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ee]
+  level: "intro"
+  cost: "free"
+  estHours: 9
+  summary: "37 bench videos on using an oscilloscope properly: probe compensation and ground leads, coupling, triggering, bandwidth limits, and measuring frequency and differential signals."
+  quality: 4
+  tags: [oscilloscope, measurement]
+
+- id: "nptel-enclosure-design-electronics"
+  title: "Enclosure Design of Electronics Equipment"
+  short: "NPTEL Enclosure Design"
+  provider: "NPTEL (N.V. Chalapathi Rao)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/117108140"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ee, mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 45
+  summary: "The mechanical half of an electronics product in 61 lectures: turning a need into specifications, detailing the enclosure, prototyping it and making it manufacturable."
+  quality: 4
+  tags: [enclosures, product-design]
+
+
+# ---- Electrical: power electronics, machines and grids (7)
+- id: "ti-dixon-magnetics-design-switching"
+  title: "Magnetics Design for Switching Power Supplies, Section 1 (Lloyd Dixon)"
+  short: "Dixon: Magnetics Design"
+  provider: "Texas Instruments (Unitrode seminar)"
+  type: "article"
+  url: "https://www.ti.com/lit/ml/slup123/slup123.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ee]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Opening section of Lloyd Dixon's magnetics handbook: how energy is stored in a core, leakage inductance, losses and winding behaviour, which decide whether a converter works."
+  quality: 4
+  tags: [magnetics, power-electronics]
+
+- id: "ti-engineers-guide-low-emi-dcdc"
+  title: "An Engineer's Guide to Low EMI in DC/DC Regulators"
+  short: "TI: Low EMI guide"
+  provider: "Texas Instruments"
+  type: "book"
+  url: "https://www.ti.com/lit/eb/slyy208/slyy208.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ee]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "71-page guide to converter noise: the standards and how they are measured, where the emissions start, and fixing them with layout, input filters and device choice."
+  quality: 4
+  tags: [emc, power-electronics]
+
+- id: "sam-ben-yaakov-youtube"
+  title: "Sam Ben-Yaakov: analog and power electronics tutorials"
+  short: "Sam Ben-Yaakov videos"
+  provider: "Sam Ben-Yaakov, YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/@sambenyaakov"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ee]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "A power electronics professor's short tutorials, each settling one real question: inductor behaviour, MOSFET losses, flyback design, LLC control and dead time."
+  quality: 4
+  tags: [power-electronics]
+  reference: true
+
+- id: "nptel-wide-band-gap-power-electronics"
+  title: "Power Electronics with Wide Band Gap Devices"
+  short: "NPTEL: GaN and SiC"
+  provider: "NPTEL (Moumita Das)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/108106480"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ee]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "Designing with GaN and SiC in 36 lectures: device properties, gate-driver boards, PCB layout and thermal design for fast-switching, high-efficiency converters."
+  quality: 4
+  tags: [gan, sic, power-electronics]
+
+- id: "coursera-motors-motor-control-circuits"
+  title: "Motors and Motor Control Circuits"
+  short: "CU Boulder: Motor Control"
+  provider: "University of Colorado Boulder (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/motors-circuits-design"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ee, robotics]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 40
+  summary: "Chooses and drives AC, DC and stepper motors for embedded products, covering how each works, sizing and the control circuits behind it; about four weeks."
+  quality: 4
+  tags: [motors, motor-control]
+
+- id: "glover-power-system-analysis-design"
+  title: "Power System Analysis and Design, 7th Edition (Glover, Sarma, Overbye, Birchfield)"
+  short: "Glover: Power Systems"
+  provider: "Cengage"
+  type: "book"
+  url: "https://www.cengage.com/c/power-system-analysis-and-design-7e-glover-sarma-overbye-birchfield/9780357676189"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ee]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 150
+  summary: "Widely assigned grid textbook: transformers, line models, power flow, faults, protection, transient stability and control, with exercises in the PowerWorld simulator."
+  quality: 5
+  priority: 1
+  tags: [power-systems]
+
+- id: "nptel-power-system-protection-pradhan"
+  title: "Power System Protection"
+  short: "NPTEL Power Protection"
+  provider: "NPTEL (IIT Kharagpur, Ashok Kumar Pradhan)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/108105167"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [ee]
+  level: "advanced"
+  cost: "free"
+  estHours: 50
+  summary: "59 lectures on finding and clearing faults: overcurrent, distance and differential relaying, digital protection algorithms and phasor measurement for real grids."
+  quality: 4
+  tags: [protection, power-systems]
+
+
+# ---- Mechanical: design, mechanics and materials (8)
+- id: "coursera-gatech-machine-design-1"
+  title: "Machine Design Part I"
+  short: "Georgia Tech Machine Design"
+  provider: "Georgia Institute of Technology (Coursera, Kathryn Wingate)"
+  type: "course"
+  url: "https://www.coursera.org/learn/machine-design1"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 30
+  summary: "Applies strength of materials to parts that must last: material properties, static failure theories and fatigue, in five modules with graded assignments."
+  quality: 4
+  tags: [machine-design, fatigue]
+
+- id: "cas-mechanical-design-accelerators-timmins"
+  title: "Introduction to the Mechanical Design of Accelerators"
+  short: "CERN: Mechanical Design"
+  provider: "CERN Accelerator School 2024 (Marc Timmins)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2601.11302"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Eight pages from a CERN designer on turning functional requirements into drawings: robust design, functional dimensioning, tolerance chains and ISO GPS versus GD&T."
+  quality: 4
+  tags: [tolerancing, machine-design]
+
+- id: "cas-mechanics-and-structures-scapin"
+  title: "Introduction to Mechanics and Structures"
+  short: "CERN: Mechanics & Structures"
+  provider: "CERN Accelerator School 2024 (Martina Scapin)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2604.05810"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Compact bridge from textbook to code: elasticity, yield and hardening, then pressure vessels, thin shells and buckling as treated in design standards."
+  quality: 4
+  tags: [pressure-vessels, solid-mechanics]
+
+- id: "mit-2081j-plates-and-shells"
+  title: "Plates and Shells (MIT 2.081J, Spring 2007)"
+  short: "MIT 2.081J Plates & Shells"
+  provider: "MIT OpenCourseWare (Tomasz Wierzbicki)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/2-081j-plates-and-shells-spring-2007/"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 70
+  summary: "Graduate half-term on thin structures: plate bending, large deflection, buckling of stiffened panels and cylindrical shells, and ultimate and crushing strength."
+  quality: 4
+  tags: [shells, buckling]
+
+- id: "mit-22314j-structural-mechanics-nuclear"
+  title: "Structural Mechanics in Nuclear Power Technology (MIT 22.314J, Fall 2006)"
+  short: "MIT 22.314J"
+  provider: "MIT OpenCourseWare (Kazimi and Buyukozturk)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/22-314j-structural-mechanics-in-nuclear-power-technology-fall-2006/"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 110
+  summary: "Judges whether a reactor component is strong enough against pressure, high temperature, brittle fracture, neutron damage and earthquakes, with solved problem sets and exams."
+  quality: 4
+  tags: [pressure-vessels, nuclear]
+
+- id: "cas-steels-stainless-steels-sgobba"
+  title: "Steels and Stainless Steels"
+  short: "CERN: Stainless Steels"
+  provider: "CERN Accelerator School 2024 (Stefano Sgobba)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2509.03097"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "A CERN metallurgist on specifying steel for accelerators and fusion magnets: grades, microstructure, and magnetic, vacuum and cryogenic behaviour, with real examples."
+  quality: 4
+  tags: [steel, cryogenic-materials]
+
+- id: "mit-2800-tribology"
+  title: "Tribology (MIT 2.800, Fall 2004)"
+  short: "MIT 2.800 Tribology"
+  provider: "MIT OpenCourseWare (Nam Suh and Nannaji Saka)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/2-800-tribology-fall-2004/"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 90
+  summary: "Graduate course on friction, wear and lubrication by the author of the delamination theory of wear, from surface characterization to rolling and electrical contacts."
+  quality: 4
+  tags: [tribology, wear]
+
+- id: "the-efficient-engineer-youtube"
+  title: "The Efficient Engineer"
+  provider: "The Efficient Engineer, YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/@TheEfficientEngineer"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "Animated explanations of stress, buckling, fatigue, pressure vessels, welding and steel heat treatment, each one good preparation for the matching textbook chapter."
+  quality: 4
+  tags: [solid-mechanics, materials]
+  reference: true
+
+
+# ---- Mechanical: fluids, heat and cryogenics (3)
+- id: "white-viscous-fluid-flow"
+  title: "Viscous Fluid Flow, 4th Edition (White and Majdalani)"
+  short: "White: Viscous Fluid Flow"
+  provider: "McGraw Hill"
+  type: "book"
+  url: "https://www.mheducation.com/highered/product/viscous-fluid-flow-white.html"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 150
+  summary: "The graduate text on viscous flow: exact Navier-Stokes solutions, laminar boundary layers, stability and transition, turbulent mean flow and compressible layers."
+  quality: 5
+  priority: 1
+  tags: [fluid-mechanics, boundary-layers]
+
+- id: "anderson-fundamentals-aerodynamics"
+  title: "Fundamentals of Aerodynamics, 7th Edition (Anderson)"
+  short: "Anderson: Aerodynamics"
+  provider: "McGraw Hill"
+  type: "book"
+  url: "https://www.mheducation.com/highered/product/fundamentals-of-aerodynamics-anderson.html"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, engineering]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 160
+  summary: "The aerodynamics course text worldwide: potential flow, airfoils and wings, shocks and expansions, nozzles, and an introduction to hypersonic and viscous flow."
+  quality: 5
+  priority: 1
+  tags: [aerodynamics, compressible-flow]
+
+- id: "nptel-cryogenic-engineering-atrey"
+  title: "Cryogenic Engineering"
+  short: "NPTEL Cryogenics"
+  provider: "NPTEL (IIT Bombay, M.D. Atrey)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/112101004"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 55
+  summary: "A rare full course on working near absolute zero, in 42 lectures covering gas liquefaction, cryocoolers, insulation and vacuum; directly useful for superconducting magnets and propellant systems."
+  quality: 4
+  tags: [cryogenics]
+
+
+# ---- Manufacturing, tolerancing and metrology (10)
+- id: "mit-337-welding-joining-processes"
+  title: "Welding and Joining Processes (MIT 3.37, Fall 2002)"
+  short: "MIT 3.37 Welding"
+  provider: "MIT OpenCourseWare (Thomas Eagar)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/3-37-welding-and-joining-processes-fall-2002/"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 80
+  summary: "The physics of joining from a leading welding researcher: cold and diffusion bonding, brazing, arcs, electron beams and lasers, solidification and cracking."
+  quality: 4
+  tags: [welding, joining]
+
+- id: "cas-vacuum-brazing-mathot"
+  title: "Vacuum Brazing"
+  short: "CERN: Vacuum Brazing"
+  provider: "CERN Accelerator School 2024 (Serge Mathot)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2602.05782"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "How CERN joins copper cavities to micrometre accuracy: why vacuum helps braze wet the metal, a full procedure for a large assembly, and brazing ceramics to metals."
+  quality: 4
+  tags: [brazing, joining]
+
+- id: "cas-non-destructive-testing-izquierdo"
+  title: "Non Destructive Testing"
+  short: "CERN: NDT"
+  provider: "CERN Accelerator School 2024 (Gonzalo Arnau Izquierdo)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2601.05880"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Which inspection finds which flaw: visual, penetrant, magnetic particle, eddy current, radiography and ultrasound, with the limits of each shown on CERN parts."
+  quality: 4
+  tags: [ndt, inspection]
+
+- id: "nptel-mechanics-of-machining-dixit"
+  title: "Mechanics of Machining"
+  short: "NPTEL Machining"
+  provider: "NPTEL (IIT Guwahati, Uday S. Dixit)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/112103248"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 25
+  summary: "Twenty lectures on the analysis behind a cut: cutting forces, temperature and tool life, so speeds and feeds stop being table look-ups."
+  quality: 4
+  tags: [machining]
+
+- id: "blondihacks-mill-skills"
+  title: "Mill Skills (Blondihacks)"
+  short: "Blondihacks: Mill Skills"
+  provider: "Quinn Dunki (Blondihacks), YouTube"
+  type: "tutorial"
+  url: "https://www.youtube.com/playlist?list=PLY67-4BrEae9m8v20LNARIRl9Pd9bdFRZ"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 8
+  summary: "A beginner's milling course to watch in order: setting up the machine, squaring stock, layout, locating features, work holding, and a first real part."
+  quality: 4
+  tags: [machining, milling]
+
+- id: "nptel-additive-manufacturing-fundamentals"
+  title: "Fundamentals of Additive Manufacturing Technologies"
+  short: "NPTEL Additive"
+  provider: "NPTEL (IIT Guwahati, Sajan Kapil)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/112103306"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Explains the main additive process families, from stereolithography to powder-based metal printing, in 33 lectures on how each one builds a part."
+  quality: 4
+  tags: [additive-manufacturing]
+
+- id: "gdandt-basics-videos"
+  title: "GD&T (GD&T Basics video lessons)"
+  short: "GD&T Basics lessons"
+  provider: "GD&T Basics, YouTube"
+  type: "tutorial"
+  url: "https://www.youtube.com/playlist?list=PLId-CG-Zsc_ZlRAoM5BNbFWfQOhnrTHXD"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 8
+  summary: "75 short lessons on geometric tolerancing to ASME Y14.5: datums, position, profile, runout, MMC and tolerance stacks, and how each callout is inspected."
+  quality: 4
+  tags: [gdt, tolerancing]
+
+- id: "mit-2875-mechanical-assembly"
+  title: "Mechanical Assembly and Its Role in Product Development (MIT 2.875, Fall 2004)"
+  short: "MIT 2.875 Assembly"
+  provider: "MIT OpenCourseWare (Daniel Whitney)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/2-875-mechanical-assembly-and-its-role-in-product-development-fall-2004/"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 90
+  summary: "How parts locate each other: constraint analysis, tolerance flow through an assembly, part mating, assembly sequence and design for assembly, ending with a 767 wing case."
+  quality: 4
+  tags: [assembly, tolerancing]
+
+- id: "nptel-design-of-precision-machines"
+  title: "Design of Precision Machines"
+  short: "NPTEL Precision Machines"
+  provider: "NPTEL (IIT Delhi, Jitendra P. Khatait)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/112102773"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "Conceptual design for accuracy and reliability: exact constraint, avoiding over-constraint and comparing mechanism options, drawing on Soemers, Blanding and Slocum."
+  quality: 4
+  tags: [precision-design, exact-constraint]
+
+- id: "cas-measurement-uncertainty-piano"
+  title: "An Introduction to Measurement Uncertainty"
+  short: "CERN: Uncertainty"
+  provider: "CERN Accelerator School 2024 (Samanta Piano)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2606.09385"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Error versus uncertainty, the GUM method, uncertainty budgets and Monte Carlo evaluation, worked through with manufacturing measurements."
+  quality: 4
+  tags: [metrology, uncertainty]
+
+
+# ---- Control, estimation and mechatronics (10)
+- id: "khalil-nonlinear-systems"
+  title: "Nonlinear Systems, 3rd edition (Khalil)"
+  provider: "Pearson"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/nonlinear-systems/P200000003306/9780130673893"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [controls]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 180
+  summary: "The standard graduate reference on nonlinear control: Lyapunov stability, passivity, feedback linearization, sliding mode, backstepping and high-gain observers."
+  quality: 5
+  priority: 1
+  tags: [nonlinear-control]
+
+- id: "pettersen-nonlinear-control-systems"
+  title: "Nonlinear Control Systems (Kristin Y. Pettersen, NTNU)"
+  short: "NTNU Nonlinear Control"
+  provider: "NTNU Cybernetics (Kristin Y. Pettersen), YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLc2vvxBHfBcoqxoZXx9wS_3elT-_U0B-r"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [controls]
+  level: "advanced"
+  cost: "free"
+  estHours: 15
+  summary: "27 short university lectures on phase portraits, Lyapunov stability and exponential stability, a clear way into the first chapters of Khalil."
+  quality: 4
+  tags: [nonlinear-control]
+
+- id: "lum-ae511-classical-control"
+  title: "AE511: Classical Control Theory (Christopher Lum)"
+  short: "Lum: Classical Control"
+  provider: "University of Washington (Christopher Lum), YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLxdnSsBqCrrFIx6Kv6jol4UMGUGj94DXd"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [controls]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "A full classical control course in 66 videos: modelling, state space, Bode plots and time-domain specifications, with each idea repeated in MATLAB and Simulink."
+  quality: 4
+  tags: [classical-control, simulink]
+
+- id: "iqbal-introduction-control-systems"
+  title: "Introduction to Control Systems (Iqbal)"
+  provider: "LibreTexts (Kamran Iqbal)"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Introduction_to_Control_Systems_(Iqbal)"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [controls]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "Short open text covering classical and modern design in ten chapters: root locus, frequency-response compensators, sampled data and state-variable controllers."
+  quality: 4
+  tags: [classical-control, digital-control]
+
+- id: "boyd-linear-controller-design"
+  title: "Linear Controller Design: Limits of Performance (Boyd and Barratt)"
+  short: "Boyd: Controller Design"
+  provider: "Stephen Boyd and Craig Barratt (Stanford)"
+  type: "book"
+  url: "https://web.stanford.edu/~boyd/lcdbook/"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [controls]
+  level: "advanced"
+  cost: "free"
+  estHours: 90
+  summary: "Free book that asks the useful question first, what performance any linear controller could reach, and answers it by posing design as convex optimization."
+  quality: 4
+  tags: [convex-optimization, robust-control]
+
+- id: "fink-linear-mpc-implementation"
+  title: "Implementation of Linear Model Predictive Control - Tutorial"
+  short: "Fink: Linear MPC tutorial"
+  provider: "arXiv (Michael Fink)"
+  type: "tutorial"
+  url: "https://arxiv.org/abs/2109.11986"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [controls]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Builds a linear MPC step by step with state and input constraints, stability and recursive feasibility, with MATLAB code for every example."
+  quality: 4
+  tags: [mpc]
+
+- id: "coursera-plett-applied-kalman-filtering"
+  title: "Applied Kalman Filtering Specialization"
+  short: "Plett: Kalman Filtering"
+  provider: "University of Colorado (Coursera, Gregory Plett)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/kalman-filtering-applied"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [controls]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 80
+  summary: "Four courses that derive and code linear, extended and sigma-point Kalman filters and particle filters for tracking, navigation and parameter estimation."
+  quality: 4
+  tags: [kalman-filter, state-estimation]
+
+- id: "mit-6231-dynamic-programming-stochastic-control"
+  title: "Dynamic Programming and Stochastic Control (MIT 6.231, Fall 2015)"
+  short: "MIT 6.231 Bertsekas"
+  provider: "MIT OpenCourseWare (Dimitri Bertsekas)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [controls, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 110
+  summary: "Bertsekas teaches his own theory of sequential decisions, finite and infinite horizon, with the approximations that connect optimal control to reinforcement learning."
+  quality: 4
+  tags: [dynamic-programming, optimal-control]
+
+- id: "mit-2141-modeling-simulation-dynamic-systems"
+  title: "Modeling and Simulation of Dynamic Systems (MIT 2.141, Fall 2006)"
+  short: "MIT 2.141 Modeling"
+  provider: "MIT OpenCourseWare (Neville Hogan)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/2-141-modeling-and-simulation-of-dynamic-systems-fall-2006/"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [controls, mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 110
+  summary: "One energy-based language for machines that mix electrical, mechanical, fluid and thermal parts, leading to state equations you can simulate and control."
+  quality: 4
+  tags: [modeling, bond-graphs]
+
+- id: "tudelft-mechatronic-system-design"
+  title: "Mechatronic System Design"
+  short: "TU Delft Mechatronics"
+  provider: "TU Delft OpenCourseWare"
+  type: "course"
+  url: "https://ocw.tudelft.nl/courses/mechatronic-system-design/"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [controls, mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 60
+  summary: "High-precision motion systems, with recorded lectures on electromagnetic actuators, motion control by feedforward, feedback and PID tuning, and a magnetic-bearing example."
+  quality: 4
+  tags: [mechatronics, motion-control]
+
+
+# ---- Simulation and CAD in practice (7)
+- id: "logan-first-course-finite-element-method"
+  title: "A First Course in the Finite Element Method, 6th Edition (Logan)"
+  short: "Logan: First Course in FEM"
+  provider: "Cengage"
+  type: "book"
+  url: "https://www.cengage.com/c/a-first-course-in-the-finite-element-method-6e-logan/9781305635111"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [simulation, mech]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 120
+  summary: "The gentlest standard FEA textbook: springs, trusses, beams and plane stress by hand, then heat transfer and modelling practice, for readers without structural analysis."
+  quality: 4
+  tags: [fea]
+
+- id: "fluid-mechanics-101-youtube"
+  title: "Fluid Mechanics 101"
+  provider: "Aidan Wimshurst, YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/@fluidmechanics101/playlists"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [simulation, mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "What a CFD code does between the buttons: finite volumes, Rhie-Chow, SIMPLE and PISO, wall functions, RANS, LES and residuals, one clear lecture each."
+  quality: 4
+  tags: [cfd, turbulence-modeling]
+  reference: true
+
+- id: "nagy-openfoam-cfd-basics"
+  title: "CFD Basics with OpenFOAM (József Nagy)"
+  short: "Nagy: OpenFOAM basics"
+  provider: "József Nagy, YouTube"
+  type: "tutorial"
+  url: "https://www.youtube.com/playlist?list=PLcOe4WUSsMkH6DLHpsYyveaqjKxnEnQqB"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [simulation]
+  level: "intro"
+  cost: "free"
+  estHours: 10
+  summary: "Twelve lessons from what CFD is to running your own first OpenFOAM case: blockMesh grids, transport equations, discretization and grid convergence."
+  quality: 4
+  tags: [openfoam, cfd]
+
+- id: "nptel-cfd-finite-volume-anupindi"
+  title: "Computational Fluid Dynamics using Finite Volume Method"
+  short: "NPTEL Finite Volume CFD"
+  provider: "NPTEL (Kameswararao Anupindi)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/112106294"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [simulation, mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 60
+  summary: "Write your own solver: diffusion, convection-diffusion and incompressible flow discretized by finite volumes on structured and unstructured meshes, in 42 lectures."
+  quality: 4
+  tags: [cfd, finite-volume]
+
+- id: "mit-how-to-cad-almost-anything"
+  title: "How to CAD Almost Anything (MIT RES.16-002, IAP 2024)"
+  short: "MIT: How to CAD"
+  provider: "MIT OpenCourseWare (Andy Eskenazi)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/res-16-002-how-to-cad-almost-anything-january-iap-2024/"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 25
+  summary: "Teaches CAD as reverse engineering, from a mug to a jet-engine blade and a Saturn V, and shows the workflow in Fusion, Onshape, SolidWorks, NX, Creo and Inventor."
+  quality: 4
+  tags: [cad]
+
+- id: "mangojelly-freecad-v1-course"
+  title: "Basic Beginners FreeCAD v1 Course (MangoJelly Solutions)"
+  short: "MangoJelly: FreeCAD v1"
+  provider: "MangoJelly Solutions, YouTube"
+  type: "tutorial"
+  url: "https://www.youtube.com/playlist?list=PLWuyJLVUNtc3UYXXfSglVpfWdX31F-e5S"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 25
+  summary: "57 lessons by a teacher that take a beginner from installing free CAD software to modelling measured real-world objects with the Part Design workflow."
+  quality: 4
+  tags: [cad, freecad]
+
+- id: "mit-ids338j-multidisciplinary-design-optimization"
+  title: "Multidisciplinary System Design Optimization (MIT IDS.338J, Spring 2010)"
+  short: "MIT IDS.338J MDO"
+  provider: "MIT OpenCourseWare (de Weck and Willcox)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/ids-338j-multidisciplinary-system-design-optimization-spring-2010/"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [simulation, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 110
+  summary: "Optimizes a whole system rather than a part: linking discipline models, gradient and heuristic search, multi-objective trade-offs, and design for life-cycle value."
+  quality: 4
+  tags: [design-optimization, trade-studies]
+
+
+# ---- Systems engineering, risk and projects (8)
+- id: "blanchard-systems-engineering-analysis"
+  title: "Systems Engineering and Analysis, 5th edition (Blanchard and Fabrycky)"
+  short: "Blanchard & Fabrycky"
+  provider: "Pearson"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/systems-engineering-and-analysis/P200000003367/9780137980888"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 130
+  summary: "The long-standing systems engineering textbook, covering the whole life cycle from need and requirements to reliability, maintainability and cost."
+  quality: 5
+  priority: 1
+  tags: [systems-engineering, reliability]
+
+- id: "mit-esd33-systems-engineering"
+  title: "Systems Engineering (MIT ESD.33, Summer 2010)"
+  short: "MIT ESD.33"
+  provider: "MIT OpenCourseWare (Hommes, Hale and Erickson)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/esd-33-systems-engineering-summer-2010/"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 70
+  summary: "Customer needs and required functions first, then synthesis and validation, tied to decision theory, statistics and optimization for working engineers."
+  quality: 4
+  tags: [systems-engineering, requirements]
+
+- id: "mit-esd34-system-architecture-crawley"
+  title: "System Architecture (MIT ESD.34, IAP 2007)"
+  short: "MIT ESD.34 Crawley"
+  provider: "MIT OpenCourseWare (Edward Crawley)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/esd-34-system-architecture-january-iap-2007/"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 50
+  summary: "Crawley's method for the earliest decisions of a machine: resolving unclear goals, mapping function to form, and managing complexity by decomposition."
+  quality: 4
+  tags: [system-architecture]
+
+- id: "mit-esd36-system-project-management"
+  title: "System Project Management (MIT ESD.36, Fall 2012)"
+  short: "MIT ESD.36"
+  provider: "MIT OpenCourseWare (de Weck, Lyneis and Braha)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/esd-36-system-project-management-fall-2012/"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 90
+  summary: "Why hardware projects run late and what helps: critical path and PERT, design structure matrices, probabilistic simulation and system dynamics, on industrial cases."
+  quality: 4
+  tags: [project-management]
+
+- id: "mit-esd72-engineering-risk-benefit-analysis"
+  title: "Engineering Risk Benefit Analysis (MIT ESD.72, Spring 2007)"
+  short: "MIT ESD.72 Risk"
+  provider: "MIT OpenCourseWare (George Apostolakis)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/esd-72-engineering-risk-benefit-analysis-spring-2007/"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 80
+  summary: "Reliability, probabilistic risk assessment and decision analysis from an authority on nuclear PRA, with notes and problem sets on reactors and space systems."
+  quality: 4
+  tags: [risk, reliability]
+
+- id: "ulrich-product-design-development"
+  title: "Product Design and Development, 8th Edition (Ulrich, Eppinger and Yang)"
+  short: "Ulrich & Eppinger"
+  provider: "McGraw Hill"
+  type: "book"
+  url: "https://www.mheducation.com/highered/product/product-design-and-development-ulrich.html"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, mech]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 70
+  summary: "The product development textbook most design courses use: customer needs, specifications, concept selection, architecture, prototyping and design for manufacturing."
+  quality: 5
+  priority: 1
+  tags: [product-design]
+
+- id: "cas-standards-and-safety-dassa"
+  title: "Standards and Safety: an Overview"
+  short: "CERN: Standards & Safety"
+  provider: "CERN Accelerator School 2024 (Luca Dassa)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2602.17173"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "How a one-off machine is made legal and safe: risk analysis, European directives, and the codes for pressure and cryogenic equipment, seen from CERN."
+  quality: 4
+  tags: [safety, standards]
+
+- id: "flyvbjerg-megaprojects-overview"
+  title: "What You Should Know About Megaprojects, and Why: An Overview"
+  short: "Flyvbjerg: Megaprojects"
+  provider: "arXiv (Bent Flyvbjerg)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1409.0003"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "The overview behind the phrase \"over budget, over time, over and over again\": how large they have become, the break-fix pattern, and why the worst projects get built."
+  quality: 4
+  tags: [megaprojects, project-management]
+
+
+# ---- Failures, lessons and engineering judgement (6)
+- id: "mahajan-art-of-insight"
+  title: "The Art of Insight in Science and Engineering: Mastering Complexity (Mahajan, RES.6-011)"
+  short: "Mahajan: Art of Insight"
+  provider: "MIT OpenCourseWare (Sanjoy Mahajan)"
+  type: "book"
+  url: "https://ocw.mit.edu/courses/res-6-011-the-art-of-insight-in-science-and-engineering-mastering-complexity-fall-2014/"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 70
+  summary: "Nine tools for estimating before calculating: divide and conquer, proportional reasoning, dimensions, easy cases and springs, with problems. Free from MIT."
+  quality: 5
+  priority: 1
+  tags: [estimation, judgement]
+
+- id: "levy-why-buildings-fall-down"
+  title: "Why Buildings Fall Down: Why Structures Fail (Levy and Salvadori)"
+  short: "Why Buildings Fall Down"
+  provider: "W. W. Norton"
+  type: "book"
+  url: "https://wwnorton.com/books/9780393311525"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, mech]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 12
+  summary: "Structural failures from ancient domes to the Hartford Civic Arena, each traced to the load, joint or assumption that let it down; no mathematics needed."
+  quality: 4
+  tags: [failure-analysis, structures]
+
+- id: "practical-engineering-what-really-happened"
+  title: "What Really Happened? (Practical Engineering)"
+  short: "What Really Happened?"
+  provider: "Practical Engineering (Grady Hillhouse), YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLTZM4MrZKfW_kLNg2HZxzCBEF-2AuR_vP"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 10
+  summary: "39 videos on engineering failures and crises, including Arecibo, Taum Sauk, Oroville, Tacoma Narrows and the 2003 blackout, explained with models."
+  quality: 4
+  tags: [failure-analysis]
+
+- id: "nptel-failure-analysis-prevention"
+  title: "Failure Analysis and Prevention"
+  short: "NPTEL Failure Analysis"
+  provider: "NPTEL (IIT Roorkee, D.K. Dwivedi)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/112107241"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 50
+  summary: "Sixty lectures on finding out why a part broke: where failures start, collecting and preserving samples, then testing, macroscopy, microscopy and prevention."
+  quality: 4
+  tags: [failure-analysis]
+
+- id: "mitchell-iter-magnet-structures-lessons"
+  title: "Large Magnet Structures for Fusion Technology: Lessons from ITER"
+  short: "ITER Magnet Lessons"
+  provider: "CERN Accelerator School 2024 (Neil Mitchell)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2608.27230"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Forty years of ITER coil experience: 50-tonne steel forgings, welds 0.3 m deep, why lab materials do not scale, and how design codes meet what can be made."
+  quality: 4
+  tags: [fusion, magnets, lessons-learned]
+
+- id: "schmidt-machine-protection-cas"
+  title: "Machine Protection"
+  short: "CERN: Machine Protection"
+  provider: "CERN Accelerator School (Rüdiger Schmidt)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1601.05207"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "How to keep a machine from destroying itself: failure scenarios, monitoring, interlocks and safe shutdown, learned on magnets and beams with huge stored energy."
+  quality: 4
+  tags: [machine-protection, interlocks]
