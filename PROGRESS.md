@@ -1535,3 +1535,12 @@ and compared every claim with the page, which removed 17 rows (thin course pages
 AI-translated book, a paper citing chatbots as authors) and corrected about 50 fields, among them two Coursera courses marked
 free that are not. Resources: 9,134 to 9,411. Still missing because their hosts are blocked here: the classic paid plasma
 textbooks, the landmark journal papers, USPAS pulsed power, and NASA's technical archive.
+
+## The fusion canon: textbooks, national-lab reports and landmark papers, 92 rows
+
+After the owner allowed Cambridge, OSTI, Springer and USPAS: `library-curated-2027d-cambridge.yaml` (22: 13 paid books, 9 open
+papers), `-osti.yaml` (35 free Department of Energy reports, mostly pulsed power, NIF and the Z machine), `-landmarks.yaml`
+(20 open papers, three of them critical of fusion's economics) and `-canon.yaml` (15 classics such as Chen and Wesson).
+Springer and USPAS show automated visitors a human check, which was not bypassed, so the 15 canon rows carry no link: title
+and address were matched in search results, and the address is in a comment above each row. A second reviewer checked every
+row; 29 fields were corrected. Resources: 9,411 to 9,503.

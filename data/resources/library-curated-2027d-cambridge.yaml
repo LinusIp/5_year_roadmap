@@ -1,0 +1,386 @@
+# Cambridge University Press books on plasma physics, fusion and the engineering around it, and open-access papers from the
+# Journal of Plasma Physics (2027-01-01), added by the library curator. Every page was opened on www.cambridge.org with curl on
+# 2027-01-01; the papers show their full text there without a login. The Library already holds Freidberg's Plasma Physics and
+# Fusion Energy, the SPARC overview and core-performance papers, Schekochihin's MHD turbulence review and the two anisotropic
+# fluid-model guides, so they are not repeated. Helander and Sigmar is missing because its Cambridge page could not be opened.
+# None is on a plan.
+
+# ---- Before plasma: fields and hands-on engineering (4)
+
+- id: "fleisch-students-guide-maxwell"
+  title: "A Student's Guide to Maxwell's Equations"
+  short: "Student's Guide to Maxwell"
+  provider: "Daniel Fleisch (Cambridge University Press)"
+  type: "book"
+  url: "https://www.cambridge.org/highereducation/books/a-students-guide-to-maxwells-equations/CB8D80B70E695AB8553D1F1117085AE3"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "intro"
+  cost: "paid"
+  estHours: 15
+  summary: "For reading Maxwell's equations with confidence before plasma physics: each symbol in plain words, 39 exercises, all solved online. Needs first-year calculus."
+  quality: 4
+  tags: [electromagnetism, maxwell-equations]
+  note: "Paid"
+
+- id: "moore-building-scientific-apparatus"
+  title: "Building Scientific Apparatus (4th edition)"
+  short: "Scientific Apparatus"
+  provider: "John H. Moore, Christopher C. Davis, Michael A. Coplan, Sandra C. Greer (Cambridge University Press)"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/building-scientific-apparatus/52BB9BC3EDF3A8F604EF95D83901AA00"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, physics]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 0
+  summary: "For designing and building lab hardware: mechanical, optical and electronic parts, detectors, low-temperature measurement and high pressure. Look things up as you build."
+  quality: 4
+  reference: true
+  tags: [experimental-methods, lab-hardware]
+  note: "Paid"
+
+- id: "meyers-chawla-mechanical-behavior-3e"
+  title: "Mechanical Behavior of Materials (3rd edition, Meyers and Chawla)"
+  short: "Meyers and Chawla"
+  provider: "Marc A. Meyers, Krishan K. Chawla (Cambridge University Press)"
+  type: "book"
+  url: "https://www.cambridge.org/highereducation/books/mechanical-behavior-of-materials/EA6CF6DF0943798EB77E4DF9D63D2159"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, engineering]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 120
+  summary: "For judging why a structure bends, cracks or creeps: links microstructure to strength across metals, ceramics, polymers and composites. Take statics and intro materials first."
+  quality: 4
+  tags: [materials, mechanical-behavior]
+  note: "Paid"
+
+- id: "suresh-fatigue-of-materials"
+  title: "Fatigue of Materials (2nd edition)"
+  short: "Suresh: Fatigue of Materials"
+  provider: "S. Suresh (Cambridge University Press)"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/fatigue-of-materials/B7BD8E7DA7C79464073973BA7DD36B1E"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [mech, engineering]
+  level: "advanced"
+  cost: "paid"
+  estHours: 90
+  summary: "For parts loaded over and over, as pulsed machines are: how cracks start and grow, total-life and damage-tolerant design, with problems. Needs mechanics of materials."
+  quality: 4
+  tags: [fatigue, fracture]
+  note: "Paid"
+
+# ---- Plasma physics textbooks (3)
+
+- id: "inan-golkowski-plasma-engineers"
+  title: "Principles of Plasma Physics for Engineers and Scientists"
+  short: "Inan and Golkowski: Plasma"
+  provider: "Umran S. Inan, Marek Gołkowski (Cambridge University Press)"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/principles-of-plasma-physics-for-engineers-and-scientists/CED0992334C6F34F72EFB13EC6ADCFBA"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 80
+  summary: "A one-semester first plasma book for engineers: particle motion, kinetic theory, then waves, with worked examples and 90 problems. Needs electromagnetism and ODEs."
+  quality: 4
+  tags: [plasma-physics]
+  note: "Paid"
+
+- id: "gurnett-bhattacharjee-plasma-2e"
+  title: "Introduction to Plasma Physics: With Space, Laboratory and Astrophysical Applications (2nd edition)"
+  short: "Gurnett and Bhattacharjee"
+  provider: "Donald A. Gurnett, Amitava Bhattacharjee (Cambridge University Press)"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/introduction-to-plasma-physics/8AEBEABFE6F0E5759FE0D92820ED6DF5"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 130
+  summary: "A full plasma course for senior undergraduates and graduate students, with step-by-step derivations: orbits, kinetic theory, MHD, hot and cold waves, shocks. Needs electromagnetism and vector calculus."
+  quality: 4
+  tags: [plasma-physics, space-plasma]
+  note: "Paid"
+
+- id: "bellan-fundamentals-plasma-physics"
+  title: "Fundamentals of Plasma Physics"
+  short: "Bellan: Plasma Physics"
+  provider: "Paul M. Bellan (Cambridge University Press)"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/fundamentals-of-plasma-physics/4E88EC98AA7339A290AD0734641A7970"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "paid"
+  estHours: 150
+  summary: "A rigorous graduate plasma text built from first principles: adiabatic invariants, Landau damping, magnetic helicity, reconnection and Fokker-Planck collisions. Needs senior-level physics and maths; easier after a first plasma course."
+  quality: 4
+  tags: [plasma-physics, magnetic-helicity]
+  note: "Paid"
+
+# ---- Magnetohydrodynamics (3)
+
+- id: "davidson-introduction-mhd-2e"
+  title: "Introduction to Magnetohydrodynamics (2nd edition)"
+  short: "Davidson: Intro to MHD"
+  provider: "P. A. Davidson (Cambridge University Press)"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/introduction-to-magnetohydrodynamics/45D3577CF0FF4E21AECA55131BC1A4CB"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 100
+  summary: "The gentlest way into MHD here: teaches its own fluids and electromagnetism, then liquid metals, dynamos and fusion plasmas. Asks only for vector calculus."
+  quality: 4
+  tags: [mhd, fluid-dynamics]
+  note: "Paid"
+
+- id: "freidberg-ideal-mhd"
+  title: "Ideal MHD"
+  short: "Freidberg: Ideal MHD"
+  provider: "Jeffrey P. Freidberg (Cambridge University Press)"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/ideal-mhd/EB82D616B5CBE1748E8D85C9F2ED2ACD"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "paid"
+  estHours: 150
+  summary: "The standard text on why a fusion plasma holds together or kinks: equilibrium and stability of tokamaks, stellarators and pinches, fully derived. Take a plasma course first."
+  quality: 5
+  priority: 1
+  tags: [mhd, tokamak, stellarator]
+  note: "Paid"
+
+- id: "goedbloed-keppens-poedts-mhd"
+  title: "Magnetohydrodynamics of Laboratory and Astrophysical Plasmas"
+  short: "Goedbloed: MHD of Plasmas"
+  provider: "Hans Goedbloed, Rony Keppens, Stefaan Poedts (Cambridge University Press)"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/magnetohydrodynamics-of-laboratory-and-astrophysical-plasmas/8E0AEB8F1298B97204D5B254DE8877F0"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, simulation]
+  level: "advanced"
+  cost: "paid"
+  estHours: 180
+  summary: "A 992-page reference on MHD waves, instabilities, equilibrium and turbulence in fusion and astrophysical plasmas, with two chapters on the numerical methods behind MHD codes. Needs a first plasma course and PDEs."
+  quality: 4
+  tags: [mhd, computational-plasma]
+  note: "Paid"
+
+# ---- Fusion machines: measuring, heating and exhaust (4)
+
+- id: "hutchinson-principles-plasma-diagnostics"
+  title: "Principles of Plasma Diagnostics (2nd edition)"
+  short: "Hutchinson: Diagnostics"
+  provider: "I. H. Hutchinson (Cambridge University Press)"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/principles-of-plasma-diagnostics/93578947341481B0F9169D598D535E76"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "advanced"
+  cost: "paid"
+  estHours: 110
+  summary: "The standard text on measuring a plasma: the physics behind probes, neutral beams and fusion-product detectors, from first principles. Needs strong electromagnetism."
+  quality: 5
+  priority: 1
+  tags: [plasma-diagnostics, experimental-methods]
+  note: "Paid"
+
+- id: "chabert-braithwaite-rf-plasmas"
+  title: "Physics of Radio-Frequency Plasmas"
+  short: "Chabert: RF Plasmas"
+  provider: "Pascal Chabert, Nicholas Braithwaite (Cambridge University Press)"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/physics-of-radiofrequency-plasmas/07AF7D2152B32335BFD5F96ADDC7CE83"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, ee]
+  level: "advanced"
+  cost: "paid"
+  estHours: 80
+  summary: "For the cool plasmas in chip etchers and thrusters: how RF power makes and sustains them, with worked examples and over 100 in-text questions. Needs AC circuits and fields."
+  quality: 4
+  tags: [low-temperature-plasma, radio-frequency]
+  note: "Paid"
+
+- id: "fundamenski-power-exhaust"
+  title: "Power Exhaust in Fusion Plasmas"
+  short: "Fundamenski: Power Exhaust"
+  provider: "Wojciech Fundamenski (Cambridge University Press)"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/power-exhaust-in-fusion-plasmas/30F12085D397CFBE7AA113138441DB8E"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "advanced"
+  cost: "paid"
+  estHours: 110
+  summary: "For one of fusion's hardest problems, getting heat out without melting the wall: edge turbulence, ELMs and collisional transport in tokamaks. A graduate text from 2009."
+  quality: 4
+  tags: [divertor, edge-plasma, tokamak]
+  note: "Paid"
+
+- id: "myra-rf-sheath-tutorial"
+  title: "A tutorial on radio frequency sheath physics for magnetically confined fusion devices"
+  short: "RF sheath tutorial"
+  provider: "J. R. Myra (Journal of Plasma Physics, 2021)"
+  type: "tutorial"
+  url: "https://www.cambridge.org/core/journals/journal-of-plasma-physics/article/tutorial-on-radio-frequency-sheath-physics-for-magnetically-confined-fusion-devices/37BDBCF6273303327AD6EC2DD4E80533"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 12
+  summary: "Written for early-career researchers: what happens where radio heating waves meet the plasma edge and the wall, and how to model it. Needs a first plasma course."
+  quality: 4
+  tags: [rf-heating, plasma-sheath]
+
+# ---- Open papers: how real machines are designed (6)
+
+- id: "sparc-mhd-stability-disruptions"
+  title: "MHD stability and disruptions in the SPARC tokamak"
+  short: "SPARC disruptions"
+  provider: "R. Sweeney et al. (Journal of Plasma Physics, 2020)"
+  type: "paper"
+  url: "https://www.cambridge.org/core/journals/journal-of-plasma-physics/article/mhd-stability-and-disruptions-in-the-sparc-tokamak/908C6788C0D625C5DDF335DBD9A17476"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "How SPARC's designers plan for a tokamak losing its plasma: stability margins, predicted halo current forces up to 50 MN, runaway electrons and data-driven prediction. Part-funded by Commonwealth Fusion Systems. Needs basic MHD."
+  quality: 4
+  tags: [tokamak, disruptions]
+
+- id: "sparc-divertor-heat-flux"
+  title: "Divertor heat flux challenge and mitigation in SPARC"
+  short: "SPARC divertor heat flux"
+  provider: "A. Q. Kuang et al. (Journal of Plasma Physics, 2020)"
+  type: "paper"
+  url: "https://www.cambridge.org/core/journals/journal-of-plasma-physics/article/divertor-heat-flux-challenge-and-mitigation-in-sparc/A25A8CFADBBA33AD9AAC18F24E40A18E"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 7
+  summary: "A heat-exhaust case: parallel heat flux projected above 10 GW per square metre, and why SPARC's short pulses let it sweep the strike point instead of actively cooling the tiles. Funded by Commonwealth Fusion Systems. Needs tokamak basics."
+  quality: 4
+  tags: [divertor, tokamak]
+
+- id: "arc-physics-basis-overview"
+  title: "Overview of the physics basis for the ARC fusion power plant"
+  short: "ARC physics basis"
+  provider: "Jon C. Hillesheim et al. (Journal of Plasma Physics, 2026)"
+  type: "paper"
+  url: "https://www.cambridge.org/core/journals/journal-of-plasma-physics/article/overview-of-the-physics-basis-for-the-arc-fusion-power-plant/B472B3A64EF71DA1899B9EFB65D7C390"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 10
+  summary: "The company's own case for a tokamak power plant of about 1.1 GW fusion and 400 MW net electric, and which risks SPARC must retire first. Needs tokamak basics."
+  quality: 4
+  tags: [tokamak, fusion-power-plant]
+
+- id: "infinity-two-stellarator-baseline"
+  title: "The Infinity Two fusion pilot plant baseline plasma physics design"
+  short: "Infinity Two stellarator"
+  provider: "C. C. Hegna et al. (Journal of Plasma Physics, 2025)"
+  type: "paper"
+  url: "https://www.cambridge.org/core/journals/journal-of-plasma-physics/article/infinity-two-fusion-pilot-plant-baseline-plasma-physics-design/EFAA8FF6D37C95272E9F53AEFFE087A7"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 10
+  summary: "Type One Energy's own case for a stellarator pilot plant predicted to make 800 MW of fusion power, showing how simulation codes set its shape, confinement and output. Read an introduction to stellarators first."
+  quality: 4
+  tags: [stellarator, fusion-power-plant]
+
+- id: "infinity-two-blanket-tritium"
+  title: "Breeder blanket and tritium fuel cycle feasibility of the Infinity Two fusion pilot plant"
+  short: "Infinity Two blanket"
+  provider: "D. W. S. Clark et al. (Journal of Plasma Physics, 2025)"
+  type: "paper"
+  url: "https://www.cambridge.org/core/journals/journal-of-plasma-physics/article/breeder-blanket-and-tritium-fuel-cycle-feasibility-of-the-infinity-two-fusion-pilot-plant/248C49CCA0B7ABEA2F7BF7031290EDC4"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "Type One Energy's own study of how its stellarator would breed fuel: blanket concepts compared on neutronics and heat, a tritium cycle model, and why a helium-cooled pebble bed is the baseline over lithium-lead. Needs basic nuclear physics."
+  quality: 4
+  tags: [breeding-blanket, tritium, neutronics]
+
+- id: "wham-mirror-physics-basis"
+  title: "Physics basis for the Wisconsin HTS Axisymmetric Mirror (WHAM)"
+  short: "WHAM magnetic mirror"
+  provider: "D. Endrizzi et al. (Journal of Plasma Physics, 2023)"
+  type: "paper"
+  url: "https://www.cambridge.org/core/journals/journal-of-plasma-physics/article/physics-basis-for-the-wisconsin-hts-axisymmetric-mirror-wham/35CCAE07989A73709B38C15F38A5CDBE"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "A tour of a university-scale mirror experiment: superconducting magnets, microwave and beam heating, and the codes that predict its fast ions and equilibrium. Three authors co-founded Realta Fusion. Learn mirror trapping first."
+  quality: 4
+  tags: [magnetic-mirror, superconducting-magnets]
+
+# ---- Open papers: theory and computation (2)
+
+- id: "rincon-dynamo-theories"
+  title: "Dynamo theories"
+  short: "Rincon: Dynamo theories"
+  provider: "François Rincon (Journal of Plasma Physics, Lecture Notes, 2019)"
+  type: "tutorial"
+  url: "https://www.cambridge.org/core/journals/journal-of-plasma-physics/article/dynamo-theories/DEEA156E0E7DADE00DE61479D2DC2EED"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 50
+  summary: "Book-length Les Houches lecture notes on how moving conducting fluids make magnetic fields in planets, stars and galaxies. Graduate level; needs fluids and basic MHD."
+  quality: 4
+  tags: [mhd, dynamo, astrophysical-plasma]
+
+- id: "desc-part-1-equilibria"
+  title: "The DESC stellarator code suite. Part 1. Quick and accurate equilibria computations"
+  short: "DESC paper, part 1"
+  provider: "D. Panici, R. Conlin, D. W. Dudt, K. Unalmis, E. Kolemen (Journal of Plasma Physics, 2023)"
+  type: "paper"
+  url: "https://www.cambridge.org/core/journals/journal-of-plasma-physics/article/desc-stellarator-code-suite-part-1-quick-and-accurate-equilibria-computations/69611B218B412BC279BDF2A080135718"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 7
+  summary: "The paper to read beside the DESC code: how it solves 3D plasma equilibrium and how its speed and error compare with VMEC. Needs numerical methods and MHD equilibrium."
+  quality: 4
+  tags: [stellarator, computational-plasma]

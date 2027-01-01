@@ -1,0 +1,340 @@
+# Landmark and review papers a fusion student should know (2027-01-01), added by the library curator. Every paper is a free full text
+# on OSTI.gov (the US Department of Energy's repository) or arXiv. On 2027-01-01 each record page was opened, its title matched,
+# and the PDF behind it downloaded. An OSTI link opens the record; its full-text button gives the paper, often as the laboratory
+# or accepted version. The last group is the critical side, so the reader hears the case against as well. None is on a plan.
+
+# ---- Burning plasmas and ITER (4)
+
+- id: "hawryluk-zohm-burning-plasmas"
+  title: "The challenge and promise of studying burning plasmas"
+  short: "Studying Burning Plasmas"
+  provider: "Richard Hawryluk, Hartmut Zohm (Physics Today 2019)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/1668415"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "Nine pages on what a burning plasma is, what JET and TFTR reached, and which open questions ITER is built to answer. No derivations, but it uses terms such as pedestal, separatrix and MHD, so read a short tokamak introduction first."
+  quality: 4
+  tags: [burning-plasma, iter]
+
+- id: "campbell-burning-plasma-overview-2025"
+  title: "Introduction and overview: Chapter 1 of the special issue: on the path to tokamak burning plasma operation"
+  short: "Burning Plasma Overview 2025"
+  provider: "D. J. Campbell et al. (Nuclear Fusion 2025)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/2583776"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "The map of current tokamak physics: 50 pages on confinement, edge, disruptions, divertor and diagnostics, leading into the review chapters. Needs a first plasma course."
+  quality: 4
+  tags: [burning-plasma, tokamak]
+
+- id: "loarte-new-iter-baseline-2025"
+  title: "The new ITER baseline, research plan and open R&D issues"
+  short: "New ITER Baseline (2025)"
+  provider: "A. Loarte et al. (PPCF 2025)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/3000024"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "What ITER now plans and why it changed: the tungsten wall, new heating mix, phased route to Q of 10 and the issues still open. Needs tokamak basics."
+  quality: 4
+  tags: [iter, tokamak]
+
+- id: "hawryluk-dt-tokamak-results"
+  title: "Results from deuterium-tritium tokamak confinement experiments"
+  short: "D-T Tokamak Results"
+  provider: "R. J. Hawryluk (PPPL, 1997)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/304206"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 12
+  summary: "Review of the first tokamak runs with real fusion fuel, on TFTR and JET, covering confinement, stability and alpha particles. For seeing what D-T has shown; needs a plasma course."
+  quality: 4
+  tags: [burning-plasma, tokamak]
+
+# ---- Confinement and H-mode (3)
+
+- id: "burrell-exb-shear-transport"
+  title: "Effects of ExB velocity shear and magnetic shear on turbulence and transport in magnetic confinement devices"
+  short: "Burrell: E x B Shear"
+  provider: "K. H. Burrell (General Atomics, 1996)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/465913"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 10
+  summary: "The standard account of transport barriers: sheared E x B flow breaks up turbulent eddies, which explains the H-mode edge and, with low or negative magnetic shear, barriers in the core. Needs fluid plasma theory."
+  priority: 1
+  quality: 5
+  tags: [h-mode, confinement]
+
+- id: "yoshida-transport-confinement-2025"
+  title: "Transport and confinement physics: Chapter 2 of the special issue: on the path to tokamak burning plasma operation"
+  short: "Transport & Confinement 2025"
+  provider: "M. Yoshida et al. (Nuclear Fusion 2025)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/2526596"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 25
+  summary: "Reference review of how heat, particles and momentum leak from tokamaks, with confinement transitions and reduced models; 133 pages updating the ITER Physics Basis."
+  quality: 4
+  tags: [confinement, turbulence]
+
+- id: "fenstermacher-pedestal-edge-2025"
+  title: "Progress in pedestal and edge physics: Chapter 3 of the special issue: on the path to tokamak burning plasma operation"
+  short: "Pedestal & Edge Review 2025"
+  provider: "M. E. Fenstermacher et al. (Nuclear Fusion 2025)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/2566832"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 25
+  summary: "Reference review of the H-mode pedestal: its structure, edge localized modes, how to control them and regimes without large ones. Read after an introduction to H-mode."
+  quality: 4
+  tags: [h-mode, edge-physics]
+
+# ---- Disruptions (2)
+
+- id: "bandyopadhyay-mhd-disruptions-2025"
+  title: "MHD, disruptions and control physics: Chapter 4 of the special issue: on the path to tokamak burning plasma operation"
+  short: "MHD & Disruptions 2025"
+  provider: "I. Bandyopadhyay et al. (Nuclear Fusion 2025)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/2589448"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, controls]
+  level: "advanced"
+  cost: "free"
+  estHours: 25
+  summary: "Reference review of what ends a tokamak discharge and how it is controlled, including machine-learning disruption prediction, a natural way in for a programmer. Needs MHD."
+  quality: 4
+  tags: [disruptions, mhd]
+
+- id: "breizman-runaway-electrons"
+  title: "Physics of runaway electrons in tokamaks"
+  short: "Runaway Electrons Review"
+  provider: "Boris Breizman et al. (Nuclear Fusion 2019)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/1595259"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 25
+  summary: "The main review of the relativistic electron beams a disruption can create: how they form, lose energy and might be tamed in ITER. Needs kinetic theory."
+  quality: 4
+  tags: [disruptions, runaway-electrons]
+
+# ---- Exhaust and plasma-facing materials (3)
+
+- id: "goldston-heuristic-drift-sol-width"
+  title: "Heuristic Drift-based Model of the Power Scrape-off width in H-mode Tokamaks"
+  short: "Goldston: Heat-Flux Width"
+  provider: "Robert Goldston (PPPL, 2011)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/1013252"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Short paper behind the exhaust problem: a heuristic drift model of how narrow the strip carrying a tokamak's heat is, about 2 mm in ITER. Later turbulence models suggest ITER's may be wider. Needs particle drifts and a two-point divertor model."
+  quality: 4
+  tags: [divertor, edge-physics]
+
+- id: "ryutov-snowflake-divertor"
+  title: "The snowflake divertor"
+  short: "Snowflake Divertor"
+  provider: "D. D. Ryutov, V. A. Soukhanovskii (Physics of Plasmas 2015)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/1241977"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 7
+  summary: "Tutorial review of one proposed answer to exhaust: a second magnetic null that shares heat among more channels, with results from several tokamaks."
+  quality: 4
+  tags: [divertor, tokamak]
+
+- id: "rapp-plasma-material-challenges"
+  title: "The Challenges of Plasma Material Interactions in Nuclear Fusion Devices and Potential Solutions"
+  short: "Plasma-Material Challenges"
+  provider: "Juergen Rapp (ORNL, Fusion Science and Technology 2017)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/1394140"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2.5
+  summary: "Compact overview of why the wall is hard: heat flux, erosion, trapped tritium and neutron damage together. It closes with ORNL's own MPEX test device."
+  quality: 4
+  tags: [fusion-materials, divertor]
+
+# ---- Stellarators (2)
+
+- id: "pedersen-w7x-field-topology"
+  title: "Confirmation of the topology of the Wendelstein 7-X magnetic field to better than 1:100,000"
+  short: "W7-X Field Topology"
+  provider: "T. Sunn Pedersen et al. (Nature Communications 2016)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/1340114"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Readable evidence that a large superconducting stellarator can be built precisely: electron-beam maps of Wendelstein 7-X show the intended magnetic surfaces, with a measured field error below 1 in 100,000. Needs basic electromagnetism."
+  quality: 4
+  tags: [stellarator, magnets]
+
+- id: "gates-stellarator-optimization"
+  title: "Recent advances in stellarator optimization"
+  short: "Stellarator Optimization"
+  provider: "D. A. Gates et al. (Nuclear Fusion 2017)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/1414907"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "How codes search for better stellarator shapes: buildable coils, lower turbulence, confined fast particles. Good for seeing where programming meets fusion; needs equilibrium basics."
+  quality: 4
+  tags: [stellarator, optimization]
+
+# ---- Inertial fusion at NIF (3)
+
+- id: "zylstra-burning-plasma-icf"
+  title: "Burning plasma achieved in inertial fusion"
+  short: "NIF Burning Plasma"
+  provider: "A. B. Zylstra et al. (Nature 2022)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/1860813"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "The first laboratory plasma heated mainly by its own fusion reactions, and how the NIF team established it; the step before ignition. Read after an ICF introduction."
+  quality: 4
+  tags: [nif, inertial-fusion]
+
+- id: "nif-lawson-criterion-exceeded"
+  title: "Lawson Criterion for Ignition Exceeded in an Inertial Fusion Experiment"
+  short: "NIF Ignition (PRL 2022)"
+  provider: "H. Abu-Shawareb et al. (Physical Review Letters 2022)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/1880954"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "The ignition result itself: 1.37 MJ of fusion from 1.92 MJ of laser light, checked against nine forms of the Lawson criterion. It states plainly that target gain was 0.72."
+  priority: 1
+  quality: 5
+  tags: [nif, ignition]
+
+- id: "hurricane-icf-physics-principles"
+  title: "Physics principles of inertial confinement fusion and U.S. program overview"
+  short: "ICF Principles (RMP 2023)"
+  provider: "O. A. Hurricane et al. (Reviews of Modern Physics 2023)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/1992495"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 35
+  summary: "Full review of how inertial fusion works, from ignition conditions to X-ray, laser and magnetic drive. The reference to read behind the NIF papers; needs thermodynamics and fluids."
+  quality: 4
+  tags: [inertial-fusion, ignition]
+
+# ---- The critical side: cost and feasibility (3)
+
+- id: "krakowski-magnetic-fusion-economics"
+  title: "Magnetic fusion reactor economics"
+  short: "Krakowski: Fusion Economics"
+  provider: "Robert Krakowski (Los Alamos, 1995)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/150945"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "A reactor designer's critique: the fusion core costs far more than cheap fuel saves, so unless rival energy gets dearer, research must look beyond today's tokamak to simpler, more compact confinement schemes. Old figures, live argument."
+  quality: 4
+  tags: [fusion-economics, reactor-design]
+
+- id: "mulder-fusion-plant-efficiency"
+  title: "Plant efficiency: a sensitivity analysis of the capacity factor for fusion power plants with high recirculated power"
+  short: "Fusion Plant Efficiency"
+  provider: "Ruward Mulder et al. (Nuclear Fusion 2021)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2103.12451"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Shows with simple algebra how a plant that feeds much of its power back to itself loses out whenever it runs below full output. A critique you can recompute in an evening."
+  quality: 4
+  tags: [fusion-economics, reactor-design]
+
+- id: "bohnlein-too-cheap-to-meter"
+  title: "Too cheap to meter? A stochastic analysis of projected future fusion costs"
+  short: "Too Cheap to Meter?"
+  provider: "Stefania Böhnlein et al. (arXiv preprint 2026)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2606.26536"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Sceptical Monte Carlo study of 56 cost sources: about 110 to 144 USD per MWh if mature, which the authors call optimistic next to fission. A preprint, so check its inputs."
+  quality: 4
+  tags: [fusion-economics]

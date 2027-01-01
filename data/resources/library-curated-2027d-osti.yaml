@@ -1,0 +1,595 @@
+# OSTI (US Department of Energy, Office of Scientific and Technical Information): free full-text reports and accepted
+# manuscripts on pulsed power, high-voltage safety, landmark fusion experiments, reactor studies, materials and tritium.
+# Added by the library curator on 2027-01-01. Every record page was opened with curl and its full text (PDF or video) was
+# downloaded from the record. Older reports are scans: some have little or no searchable text.
+
+# ---- Pulsed power: the Los Alamos course notes (5)
+
+- id: "osti-lasl-pulse-power-lecture-1"
+  title: "Lecture 1: introduction to power conditioning systems"
+  short: "Pulse Power Lecture 1"
+  provider: "Los Alamos / University of New Mexico EECS 596 (W. J. Sarjeant, 1980)"
+  type: "lectures"
+  url: "https://www.osti.gov/biblio/5028108"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, ee]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Opens a graduate pulse-power course: how energy stores, switches and loads fit together, for anyone starting on Marx banks or pulsers. Needs circuit analysis and basic E&M."
+  quality: 4
+  tags: [pulsed-power, capacitors]
+
+- id: "osti-lasl-pulse-voltage-circuits"
+  title: "Pulse voltage circuits"
+  short: "Marx Banks & Blumleins"
+  provider: "Los Alamos / University of New Mexico EECS 596 (W. L. Willis, 1980)"
+  type: "lectures"
+  url: "https://www.osti.gov/biblio/5047516"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, ee]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Lecture 3 of the course: how Marx banks, spiral generators, inversion generators and Blumleins multiply voltage. For understanding and analysis, not building: it does not cover safety, and these circuits can kill. Needs RLC transients."
+  quality: 4
+  tags: [pulsed-power, marx-generators]
+  after: [osti-lasl-pulse-power-lecture-1]
+
+- id: "osti-lasl-transmission-lines-capacitors"
+  title: "Lecture 4: transmission lines and capacitors"
+  short: "Pulse-Forming Lines & PFNs"
+  provider: "Los Alamos / University of New Mexico EECS 596 (R. R. Butcher, 1980)"
+  type: "lectures"
+  url: "https://www.osti.gov/biblio/5102986"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, ee]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Lecture 4 of the course: transmission lines, pulse-forming networks and the capacitors that limit them, for shaping a flat pulse. Needs RLC circuits and basic wave ideas."
+  quality: 4
+  tags: [pulsed-power, pulse-forming-lines]
+  after: [osti-lasl-pulse-power-lecture-1]
+
+- id: "osti-lasl-discharge-circuits-loads"
+  title: "Discharge circuits and loads"
+  short: "Discharge Circuits & Loads"
+  provider: "Los Alamos / University of New Mexico EECS 596 (W. J. Sarjeant, 1980)"
+  type: "lectures"
+  url: "https://www.osti.gov/biblio/5028098"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, ee]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Lecture 5 of the course: an overview of how different loads, and their faults, push back on the energy store and switch of a pulser. Explains the problems rather than giving a design recipe, and does not teach high-voltage safety. Needs RLC transients."
+  quality: 4
+  tags: [pulsed-power]
+  after: [osti-lasl-pulse-power-lecture-1]
+
+- id: "osti-lasl-pulse-measurement-techniques"
+  title: "Measurement techniques"
+  short: "Pulse Measurement Techniques"
+  provider: "Los Alamos / University of New Mexico EECS 596 (W. L. Willis, 1980)"
+  type: "lectures"
+  url: "https://www.osti.gov/biblio/5101030"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, ee]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Lecture 10 of the course: a mostly non-mathematical survey of spark gaps, voltage dividers, Rogowski loops and other ways to measure pulsed voltage and current, with the limits of each. Does not teach high-voltage safety. Needs circuits and oscilloscope basics."
+  quality: 4
+  tags: [pulsed-power, diagnostics]
+  after: [osti-lasl-pulse-power-lecture-1]
+
+# ---- Pulsed power: capacitor banks, drivers and railguns (7)
+
+- id: "osti-kemp-large-capacitor-banks"
+  title: "Principal considerations in large energy-storage capacitor banks"
+  short: "Large Capacitor Banks (Kemp)"
+  provider: "E. L. Kemp, Los Alamos (1976)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/7128926"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, ee]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Design principles for megajoule banks drawn from Scyllac and Shiva: charging, layout, switching, transmission and project planning. Shows what changes at scale; needs RLC circuits."
+  quality: 4
+  tags: [pulsed-power, capacitors]
+
+- id: "osti-llnl-large-capacitor-banks"
+  title: "Design and construction of large capacitor banks"
+  short: "LLNL Laser Capacitor Banks"
+  provider: "K. Whitham, D. G. Gritton et al., LLNL (1983)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/5463689"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, ee]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "How Livermore designed to cost and built the banks that fire its fusion-laser flashlamps, a practical view of large energy storage. Needs RLC circuits."
+  quality: 4
+  tags: [pulsed-power, capacitors, inertial-fusion]
+
+- id: "osti-pbfa-z-pulsed-power-performance"
+  title: "Pulsed power performance of PBFA Z"
+  short: "How the Z Machine Fires"
+  provider: "R. B. Spielman, W. A. Stygar et al., Sandia (1997)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/505712"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Follows the energy through the original Z machine, from 36 Marx generators and water lines to the vacuum insulator and load, with measured waveforms. Needs pulse-forming lines first."
+  quality: 4
+  tags: [pulsed-power, z-pinch, marx-generators]
+  after: [osti-lasl-pulse-voltage-circuits]
+
+- id: "osti-stygar-petawatt-accelerators"
+  title: "Conceptual designs of two petawatt-class pulsed-power accelerators for high-energy-density-physics experiments"
+  short: "Z 300 and Z 800 Designs"
+  provider: "W. A. Stygar, T. J. Awe et al. (Phys. Rev. ST Accel. Beams, 2015)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/1256436"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "Full concept designs for successors to Z built from 90 linear-transformer-driver modules, for seeing how LTDs scale to fusion drivers. Needs transmission lines and the LTD primer."
+  quality: 4
+  tags: [pulsed-power, linear-transformer-drivers, inertial-fusion]
+  after: [pp-mcbride-ltd-primer]
+
+- id: "osti-sandia-grounding-shielding-pulsed-power"
+  title: "Grounding and Shielding for Pulsed Power Systems - Best Practices"
+  short: "Pulsed Power Grounding"
+  provider: "C. Grabowski, O. Johns et al., Sandia (2025)"
+  type: "article"
+  url: "https://www.osti.gov/biblio/3367140"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, ee]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "One-poster review of single-point grounding, isolators, shielded enclosures and cabling that keep pulser noise out of controls and scopes. Its steps for lifting capacitor-bank grounds are for trained crews only: do not copy them. Needs basic circuits."
+  quality: 4
+  tags: [pulsed-power, emi, diagnostics]
+
+- id: "osti-pulsed-power-fusion-preroadmap"
+  title: "Challenges and Gaps in the Development of Pulsed Power for Fusion Applications: A Preroadmapping Perspective From Industry, Academia, and National Laboratory Experts"
+  short: "Pulsed Power for Fusion Gaps"
+  provider: "R. D. Curry, M. E. Cuneo et al. (IEEE TPS, 2025)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/2588719"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, ee]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Results of a 177-person workshop on which pulsed-power parts fusion plants still lack, for finding problems worth working on. Readable after a first look at pulsed power."
+  quality: 4
+  tags: [pulsed-power, fusion-roadmaps]
+
+- id: "osti-railgun-decade-summary"
+  title: "Summary of a decade of railgun development for high-pressure research"
+  short: "A Decade of Railguns"
+  provider: "R. S. Hawke (LLNL) and J. R. Asay (Sandia), 1989"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/5215483"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Short review of what railguns achieved as hypervelocity launchers for shock-physics research and what held them back. Needs magnetic forces and circuits."
+  quality: 4
+  tags: [railguns, pulsed-power]
+
+# ---- High-voltage and capacitor safety (3)
+
+- id: "osti-doe-electrical-safety-handbook-1998"
+  title: "DOE handbook electrical safety"
+  short: "DOE Electrical Safety 1998"
+  provider: "US Department of Energy (DOE-HDBK-1092-98)"
+  type: "book"
+  url: "https://www.osti.gov/biblio/587700"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, ee]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "DOE guidance on working safely with electricity, with chapters on grounding, work above 600 V and research equipment. Good background before high-voltage work, but the codes it cites date from 1997 and it does not replace training or supervision."
+  quality: 4
+  tags: [electrical-safety, high-voltage]
+  reference: true
+  note: "1998 edition, since replaced; for real work use DOE-HDBK-1092-2013 or later, free from DOE Technical Standards"
+
+- id: "osti-gordon-electrical-hazard-classification"
+  title: "A complete electrical hazard classification system and its application"
+  short: "Electrical Hazard Classes"
+  provider: "L. B. Gordon and L. Cartelli, Los Alamos (2009)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/956350"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, ee]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Sorts AC, DC, capacitor, battery and RF hazards by what actually injures people, for judging how dangerous a lab circuit is. Needs only voltage, current and stored energy."
+  quality: 4
+  tags: [electrical-safety, high-voltage, capacitors]
+
+- id: "osti-electrical-safety-high-voltage-lab"
+  title: "Electrical safety in the high voltage laboratory"
+  short: "High Voltage Lab Safety"
+  provider: "L. B. Gordon et al., LLNL (1989)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/5438804"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, ee]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "How Livermore built a safety course for people working around pulsed power and stored energy; a short first read on why such labs need special training. No prerequisites."
+  quality: 4
+  tags: [electrical-safety, high-voltage]
+
+# ---- Inertial fusion: NIF, Z pinches and MagLIF (7)
+
+- id: "osti-lindl-five-decades-to-ignition"
+  title: "A review of five decades of strategic decisions and key results on the path to ignition on the National Ignition Facility"
+  short: "Lindl: Path to Ignition"
+  provider: "J. D. Lindl and S. W. Haan (Physics of Plasmas, 2026)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/3367335"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 12
+  summary: "Traces the decisions and physics from the 20 J Janus laser to gain above 1 on the 2 MJ NIF, for understanding why ignition took fifty years. Needs plasma physics and ICF basics."
+  quality: 4
+  tags: [inertial-fusion, nif, ignition]
+
+- id: "osti-national-ignition-campaign-review"
+  title: "Review of the National Ignition Campaign 2009-2012"
+  short: "Ignition Campaign Review"
+  provider: "J. Lindl, O. Landen et al. (Physics of Plasmas, 2014)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/1129430"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 12
+  summary: "The record of NIF's first ignition attempts: targets, diagnostics, results and the gap from prediction, useful for learning how a big design misses. Needs ICF basics."
+  quality: 4
+  tags: [inertial-fusion, nif, ignition]
+
+- id: "osti-hurricane-ignition-gain-understanding"
+  title: "Present understanding of ignition and gain using indirect-drive inertial confinement fusion target designs on the U.S. National Ignition Facility"
+  short: "Hurricane: Ignition & Gain"
+  provider: "O. A. Hurricane et al. (Plasma Phys. Control. Fusion, 2024)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/2497918"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Explains in 17 pages the physics behind NIF ignition and target gain, and which problems remain open. A compact way in before the long reviews; needs introductory plasma physics."
+  quality: 4
+  tags: [inertial-fusion, nif, ignition]
+
+- id: "osti-nif-laser-system-performance"
+  title: "National Ignition Facility Laser System Performance"
+  short: "NIF Laser Performance"
+  provider: "M. L. Spaeth, K. R. Manes et al. (Fusion Sci. Technol., 2017)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/1259761"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "Compares what NIF's laser was required to do with what it delivers: energy, pulse shape, timing, pointing and spot size. A model of requirements engineering; needs optics."
+  quality: 4
+  tags: [inertial-fusion, nif, lasers]
+
+- id: "osti-ryutov-physics-fast-z-pinches"
+  title: "The physics of fast Z pinches"
+  short: "Physics of Fast Z Pinches"
+  provider: "D. D. Ryutov, M. S. Derzon, M. K. Matzen (SAND98-1632, 1998)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/291043"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 25
+  summary: "The standard survey of fast Z pinches: breakdown, implosion, Rayleigh-Taylor growth, stagnation and scaling, with nearly 300 references. For Z and MagLIF work; needs MHD."
+  quality: 5
+  priority: 1
+  tags: [z-pinch, pulsed-power]
+  note: "Free 1998 report version; the revised, peer-reviewed version is Reviews of Modern Physics 72, 167 (2000)"
+
+- id: "osti-gomez-z-pinch-fundamentals-slides"
+  title: "Fundamentals of the z-pinch and its applications in magneto inertial fusion."
+  short: "Z-Pinch Fundamentals Slides"
+  provider: "M. Gomez, Sandia (HEDS Summer School 2021)"
+  type: "lectures"
+  url: "https://www.osti.gov/biblio/1881681"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Summer-school slides that build from the Lorentz force on a plasma column to pulsed pinches and MagLIF, the gentle way into Z-machine fusion. Needs E&M and basic plasma ideas."
+  quality: 4
+  tags: [z-pinch, maglif, magneto-inertial-fusion]
+
+- id: "osti-gomez-maglif-first-experiments"
+  title: "Experimental demonstration of fusion-relevant conditions in magnetized liner inertial fusion"
+  short: "First MagLIF Results (PRL)"
+  provider: "M. R. Gomez, S. A. Slutz et al. (PRL, 2014)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/1146936"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "The first fully integrated MagLIF shots on Z, with a preheated, magnetized fuel crushed by a 19 MA current. Shows the concept working; needs the Z-pinch slides first."
+  quality: 4
+  tags: [maglif, z-pinch, magneto-inertial-fusion]
+  after: [osti-gomez-z-pinch-fundamentals-slides]
+
+# ---- Magnetic fusion: first read and history (3)
+
+- id: "osti-glasstone-controlled-nuclear-fusion"
+  title: "Controlled Nuclear Fusion"
+  short: "Glasstone: Fusion Booklet"
+  provider: "Samuel Glasstone, US Atomic Energy Commission (1974)"
+  type: "book"
+  url: "https://www.osti.gov/biblio/1135810"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "A 96-page booklet for the public on fusion reactions, the Lawson criterion, confinement and each machine type. A first read with school physics; its programme news is from 1974."
+  quality: 4
+  tags: [fusion-basics, history]
+
+- id: "osti-spitzer-proposed-stellarator"
+  title: "A Proposed Stellarator"
+  short: "Spitzer's 1951 Stellarator"
+  provider: "Lyman Spitzer Jr., Princeton (NYO-993, 1951)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/4285898"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "The report that proposed the stellarator and began Princeton's fusion work, for seeing how a machine concept is argued from basic physics. Needs particle motion in magnetic fields."
+  quality: 4
+  tags: [stellarators, history]
+
+- id: "osti-meade-50-years-magnetic-fusion"
+  title: "50 Years of Magnetic Fusion Research"
+  short: "Meade: 50 Years of Fusion"
+  provider: "Dale Meade, PPPL Colloquium (2009)"
+  type: "lectures"
+  url: "https://www.osti.gov/biblio/1006405"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [physics, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "A 70-minute recorded colloquium on how magnetic fusion grew from the 1950s: theory, budgets and the climb in temperature and confinement. For context; easier after a first fusion course."
+  quality: 4
+  tags: [history, tokamaks]
+
+# ---- Reactor studies, materials and tritium (7)
+
+- id: "osti-starfire-tokamak-power-plant"
+  title: "STARFIRE: a commercial tokamak fusion power plant study"
+  short: "STARFIRE Plant Study"
+  provider: "Argonne National Laboratory and partners (ANL/FPP-80-1, 1980)"
+  type: "book"
+  url: "https://www.osti.gov/biblio/6679109"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "Volume 1 of a complete 1200 MWe tokamak plant design with remote maintenance, blanket and cost, for seeing everything a plant needs beyond the plasma. Consult by chapter."
+  quality: 4
+  tags: [reactor-design, tokamaks]
+  reference: true
+
+- id: "osti-blanket-comparison-selection-study"
+  title: "Blanket comparison and selection study. Final report. Volume 1"
+  short: "Blanket Comparison Study"
+  provider: "Argonne National Laboratory (ANL/FPP-84-1, 1984)"
+  type: "book"
+  url: "https://www.osti.gov/biblio/6089118"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "Scores breeding-blanket concepts on feasibility, cost, safety and R&D risk, for learning how to compare reactor designs fairly. Needs heat transfer and neutronics basics."
+  quality: 4
+  tags: [breeding-blankets, reactor-design]
+  reference: true
+
+- id: "osti-sheffield-generic-reactor-cost"
+  title: "Cost assessment of a generic magnetic fusion reactor"
+  short: "Sheffield Reactor Cost Model"
+  provider: "J. Sheffield et al., Oak Ridge (ORNL/TM-9311, 1986)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/6086979"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "A simple model of electricity cost from the size and weight of the fusion core, clear enough to code yourself. Dollar figures are from the 1980s; needs algebra and reactor terms."
+  quality: 4
+  tags: [fusion-economics, reactor-design]
+
+- id: "osti-menard-pilot-plant-shpd"
+  title: "Fusion pilot plant performance and the role of a sustained high power density tokamak"
+  short: "Menard: Pilot Plant Tokamak"
+  provider: "J. E. Menard et al., PPPL (Nuclear Fusion, 2022)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/1856193"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Projects what a compact steady-state tokamak must reach to make net electricity, and a test device to close the gap. For pilot-plant trade-offs; needs tokamak physics."
+  quality: 4
+  tags: [tokamaks, pilot-plants, reactor-design]
+
+- id: "osti-rafm-ods-steels-irradiation-review"
+  title: "Irradiation damage concurrent challenges with RAFM and ODS steels for fusion reactor first-wall/blanket: a review"
+  short: "RAFM & ODS Steels Review"
+  provider: "A. Bhattacharya, S. J. Zinkle et al. (JPhys Energy, 2022)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/1876325"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "Reviews how neutrons and helium embrittle and swell the steels meant for fusion blankets, for judging allowed temperature and dose. Needs materials science."
+  quality: 4
+  tags: [fusion-materials, radiation-damage]
+
+- id: "osti-doe-tritium-primer"
+  title: "Primer on tritium safe handling practices"
+  short: "DOE Tritium Primer"
+  provider: "US Department of Energy (DOE-HDBK-1079-94)"
+  type: "tutorial"
+  url: "https://www.osti.gov/biblio/10196000"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "A 49-page self-study primer on what tritium is, how it moves through the body and materials, and how it is monitored. The first read on fusion's fuel; needs school chemistry."
+  quality: 4
+  tags: [tritium, radiation-safety]
+
+- id: "osti-doe-tritium-handling-handbook-1999"
+  title: "DOE handbook: Tritium handling and safe storage"
+  short: "DOE Tritium Handbook 1999"
+  provider: "US Department of Energy (DOE-HDBK-1129-99)"
+  type: "book"
+  url: "https://www.osti.gov/biblio/350880"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Covers tritium facility and equipment design, material choice, storage, shipping and waste, for anyone designing a system that holds tritium. Read the tritium primer first."
+  quality: 4
+  tags: [tritium, radiation-safety]
+  reference: true
+  note: "1999 edition, since replaced; for real work use DOE-STD-1129-2015 or later, free from DOE Technical Standards"
+  after: [osti-doe-tritium-primer]
+
+# ---- Roadmaps and technology status (3)
+
+- id: "osti-renew-magnetic-fusion-research-needs"
+  title: "Research Needs for Magnetic Fusion Energy Sciences. Report of the Research Needs Workshop (ReNeW) Bethesda, Maryland, June 8-12, 2009"
+  short: "ReNeW Research Needs 2009"
+  provider: "US DOE Office of Fusion Energy Sciences (2009)"
+  type: "book"
+  url: "https://www.osti.gov/biblio/972502"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "The US community's map of open magnetic-fusion problems in five themes plus detailed research thrusts, for finding a topic and its background. Consult by theme after a first fusion course."
+  quality: 4
+  tags: [fusion-roadmaps]
+  reference: true
+
+- id: "osti-fesac-transformative-capabilities"
+  title: "Summary of the FESAC Transformative Enabling Capabilities Panel Report"
+  short: "FESAC Enabling Technologies"
+  provider: "R. Maingi, A. Lumsdaine et al. (Fusion Sci. Technol., 2019)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/1558791"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Names the technologies most likely to speed up fusion: advanced algorithms, HTS magnets, new materials and tritium control. Good for a computing student looking for a way in."
+  quality: 4
+  tags: [fusion-roadmaps, hts-magnets]
+
+- id: "osti-us-fusion-materials-roadmap"
+  title: "The U.S. Fusion Materials Community Roadmap: Near-term research priorities for the development of plasma-facing and structural materials for fusion power plants"
+  short: "US Fusion Materials Roadmap"
+  provider: "S. E. Ferry et al. (Curr. Opin. Solid State Mater. Sci., 2026)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/3682468"
+  urlVerified: true
+  lastVerified: 2027-01-01
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Picks out the most urgent plasma-facing and structural materials work for the next two to three years, with the state of the art for each class. For choosing a materials topic; needs materials basics."
+  quality: 4
+  tags: [fusion-materials, fusion-roadmaps]

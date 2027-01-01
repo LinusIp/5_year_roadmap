@@ -1,0 +1,292 @@
+# The classics whose own pages refuse automated requests (Springer, Oxford University Press, Wiley, Elsevier, USPAS):
+# plasma and fusion textbooks, superconducting magnets, pulsed power and high voltage.
+# Added by the library curator on 2027-01-01. NO page here was opened: each title was matched in a web search result at
+# the publisher's or USPAS's own address, given in the comment above its row. The schema does not store an unverified
+# link, so url is null and searchHint finds the page; once a person has opened an address, set url, urlVerified: true
+# and lastVerified. Grades and hours are the curator's judgement, not taken from the pages.
+
+
+# ---- Plasma and fusion physics textbooks (6)
+
+# Search result address: https://link.springer.com/book/10.1007/978-3-319-22309-4
+- id: "book-chen-plasma-physics-controlled-fusion"
+  title: "Introduction to Plasma Physics and Controlled Fusion"
+  short: "Chen: Plasma Physics"
+  provider: "Francis F. Chen (Springer)"
+  type: "book"
+  url: null
+  urlVerified: false
+  searchHint: "Francis F. Chen Introduction to Plasma Physics and Controlled Fusion Springer 978-3-319-22309-4"
+  tracks: [physics, engineering]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 120
+  summary: "The usual first plasma book: particle motions, fluid equations, waves, diffusion, Landau damping and instabilities. Read it after electromagnetism and differential equations."
+  priority: 1
+  note: "Paid"
+  quality: 5
+  tags: [plasma-physics, fusion]
+
+# Search result address: https://link.springer.com/book/10.1007/978-3-662-49781-4
+- id: "book-miyamoto-plasma-physics-controlled-fusion"
+  title: "Plasma Physics for Controlled Fusion"
+  short: "Miyamoto: Fusion Plasmas"
+  provider: "Kenro Miyamoto (Springer)"
+  type: "book"
+  url: null
+  urlVerified: false
+  searchHint: "Kenro Miyamoto Plasma Physics for Controlled Fusion Springer 978-3-662-49781-4"
+  tracks: [physics, engineering]
+  level: "advanced"
+  cost: "paid"
+  estHours: 120
+  summary: "Graduate reference for comparing fusion concepts in one notation: tokamaks and ITER, reversed field pinches, stellarators, mirrors and inertial confinement. For after a first plasma course."
+  note: "Paid"
+  after: [book-chen-plasma-physics-controlled-fusion]
+  quality: 4
+  tags: [plasma-physics, fusion]
+
+# Search result address: https://www.wiley.com/en-us/Fusion+Plasma+Physics,+2nd+Edition-p-9783527411344
+- id: "book-stacey-fusion-plasma-physics"
+  title: "Fusion Plasma Physics, 2nd Edition"
+  short: "Stacey: Fusion Plasmas"
+  provider: "Weston M. Stacey (Wiley-VCH)"
+  type: "book"
+  url: null
+  urlVerified: false
+  searchHint: "Weston Stacey Fusion Plasma Physics 2nd Edition Wiley 9783527411344"
+  tracks: [physics, engineering]
+  level: "advanced"
+  cost: "paid"
+  estHours: 120
+  summary: "Graduate textbook and reference on magnetic fusion plasmas, from the basics to gyrokinetic theory, the divertor and the plasma edge. Needs electromagnetism, vector calculus and a first plasma course."
+  note: "Paid"
+  after: [book-chen-plasma-physics-controlled-fusion]
+  quality: 4
+  tags: [plasma-physics, fusion, magnetic-confinement]
+
+# Search result address: https://global.oup.com/academic/product/tokamaks-9780199592234
+- id: "book-wesson-tokamaks"
+  title: "Tokamaks"
+  short: "Wesson: Tokamaks"
+  provider: "John Wesson (Oxford University Press)"
+  type: "book"
+  url: null
+  urlVerified: false
+  searchHint: "John Wesson Tokamaks Oxford University Press 9780199592234"
+  tracks: [physics, engineering]
+  level: "advanced"
+  cost: "paid"
+  estHours: 0
+  summary: "The tokamak field's reference, for looking up a topic once you know basic plasma physics; the edition listed covers the machines' development and the issues facing ITER."
+  priority: 1
+  reference: true
+  note: "Paid"
+  after: [book-chen-plasma-physics-controlled-fusion]
+  quality: 5
+  tags: [fusion, tokamak, magnetic-confinement]
+
+# Search result address: https://global.oup.com/academic/product/the-physics-of-inertial-fusion-9780198562641
+- id: "book-atzeni-meyer-ter-vehn-inertial-fusion"
+  title: "The Physics of Inertial Fusion"
+  short: "Atzeni: Inertial Fusion"
+  provider: "Stefano Atzeni, Jürgen Meyer-ter-Vehn (Oxford University Press)"
+  type: "book"
+  url: null
+  urlVerified: false
+  searchHint: "Atzeni Meyer-ter-Vehn The Physics of Inertial Fusion Oxford University Press 9780198562641"
+  tracks: [physics]
+  level: "advanced"
+  cost: "paid"
+  estHours: 120
+  summary: "For modelling fusion targets: spherical implosion, ignition and burn, hydrodynamics, instabilities and hot dense matter, built on simple models. Needs fluid dynamics and thermodynamics."
+  priority: 1
+  note: "Paid"
+  after: [book-chen-plasma-physics-controlled-fusion]
+  quality: 5
+  tags: [fusion, inertial-confinement, high-energy-density]
+
+# Search result address: https://www.wiley.com/en-us/Principles+of+Plasma+Discharges+and+Materials+Processing,+3rd+Edition-p-9781394245390
+- id: "book-lieberman-plasma-discharges"
+  title: "Principles of Plasma Discharges and Materials Processing, 3rd Edition"
+  short: "Lieberman: Discharges"
+  provider: "Michael A. Lieberman, Allan J. Lichtenberg (Wiley)"
+  type: "book"
+  url: null
+  urlVerified: false
+  searchHint: "Lieberman Lichtenberg Principles of Plasma Discharges and Materials Processing 3rd Edition Wiley 9781394245390"
+  tracks: [physics, engineering]
+  level: "advanced"
+  cost: "paid"
+  estHours: 100
+  summary: "Graduate text on the low-temperature side of plasma: collisions, discharges and processing chemistry, for plasma sources and chip-making tools rather than reactor cores."
+  note: "Paid"
+  quality: 4
+  tags: [plasma-physics, plasma-processing]
+
+
+# ---- Superconducting magnets (3)
+
+# Search result address: https://www.springer.com/978-0-387-09799-2
+- id: "book-iwasa-case-studies-sc-magnets"
+  title: "Case Studies in Superconducting Magnets: Design and Operational Issues"
+  short: "Iwasa: SC Magnets"
+  provider: "Yukikazu Iwasa (Springer)"
+  type: "book"
+  url: null
+  urlVerified: false
+  searchHint: "Yukikazu Iwasa Case Studies in Superconducting Magnets Design and Operational Issues Springer 978-0-387-09799-2"
+  tracks: [engineering, physics]
+  level: "advanced"
+  cost: "paid"
+  estHours: 100
+  summary: "Learn magnet design by working problems: fields, forces, cryogenics, magnetization, stability, AC losses and protection. Needs electromagnetism, heat transfer and basic stress analysis."
+  note: "Paid"
+  quality: 4
+  tags: [superconducting-magnets, quench-protection, cryogenics]
+
+# Search result address: https://global.oup.com/academic/product/superconducting-magnets-9780198548102
+- id: "book-wilson-superconducting-magnets"
+  title: "Superconducting Magnets"
+  short: "Wilson: SC Magnets"
+  provider: "Martin N. Wilson (Oxford University Press)"
+  type: "book"
+  url: null
+  urlVerified: false
+  searchHint: "Martin N. Wilson Superconducting Magnets Oxford University Press 9780198548102"
+  tracks: [engineering, physics]
+  level: "advanced"
+  cost: "paid"
+  estHours: 70
+  summary: "The classic on engineering with superconductors, for field shapes, stabilization, quenching, protection and construction. This paperback dates from 1987, so look elsewhere for modern HTS tape."
+  note: "Paid"
+  quality: 4
+  tags: [superconducting-magnets, quench-protection]
+
+# Search result address: https://uspas.fnal.gov/materials/18MSU/MSU-Super-Accel-Mag.shtml
+- id: "uspas-superconducting-accelerator-magnets-2018"
+  title: "Superconducting Accelerator Magnets (USPAS, June 2018)"
+  short: "USPAS SC Magnets 2018"
+  provider: "Soren Prestemon, Steve Gourlay (US Particle Accelerator School)"
+  type: "course"
+  url: null
+  urlVerified: false
+  searchHint: "USPAS Superconducting Accelerator Magnets course materials Michigan State University June 2018"
+  tracks: [engineering, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "Slide units from superconductor basics and practical conductors to field harmonics, coil design, forces, training and quench protection. Needs electromagnetism, thermodynamics and elasticity. USPAS also lists materials for a January 2025 session."
+  quality: 4
+  tags: [superconducting-magnets, quench-protection]
+
+
+# ---- Pulsed power and high voltage (6)
+
+# Search result address: https://link.springer.com/book/10.1007/3-540-34662-7
+- id: "book-bluhm-pulsed-power-systems"
+  title: "Pulsed Power Systems: Principles and Applications"
+  short: "Bluhm: Pulsed Power"
+  provider: "Hansjoachim Bluhm (Springer)"
+  type: "book"
+  url: null
+  urlVerified: false
+  searchHint: "Hansjoachim Bluhm Pulsed Power Systems Principles and Applications Springer 978-3-540-26137-7"
+  tracks: [ee, engineering]
+  level: "advanced"
+  cost: "paid"
+  estHours: 70
+  summary: "The text the USPAS pulsed-power course assigns: energy storage, switches, pulse-forming networks, transmission, voltage adding and diagnostics. Needs circuits and electromagnetism."
+  note: "Paid"
+  quality: 4
+  tags: [pulsed-power, high-voltage]
+
+# Search result address: https://www.wiley.com/en-us/Foundations+of+Pulsed+Power+Technology-p-9781118628393
+- id: "book-lehr-ron-pulsed-power-technology"
+  title: "Foundations of Pulsed Power Technology"
+  short: "Lehr & Ron: Pulsed Power"
+  provider: "Jane Lehr, Pralhad Ron (Wiley-IEEE Press)"
+  type: "book"
+  url: null
+  urlVerified: false
+  searchHint: "Lehr Ron Foundations of Pulsed Power Technology Wiley-IEEE Press 9781118628393"
+  tracks: [ee, engineering]
+  level: "advanced"
+  cost: "paid"
+  estHours: 100
+  summary: "For designing pulsers part by part: Marx generators, pulse transformers, forming lines, switches, capacitor banks, breakdown, measurement and noise suppression. Needs circuits and transmission lines."
+  note: "Paid"
+  quality: 4
+  tags: [pulsed-power, high-voltage]
+
+# Search result address: https://www.springer.com/gp/book/9780306486531
+- id: "book-mesyats-pulsed-power"
+  title: "Pulsed Power"
+  short: "Mesyats: Pulsed Power"
+  provider: "Gennady A. Mesyats (Springer)"
+  type: "book"
+  url: null
+  urlVerified: false
+  searchHint: "Gennady A. Mesyats Pulsed Power Springer 978-0-306-48653-1"
+  tracks: [ee, physics]
+  level: "advanced"
+  cost: "paid"
+  estHours: 0
+  summary: "A specialist's reference for the discharge physics behind fast switches: vacuum and gas discharges, spark gaps, pulse generators, and electron and ion beams. Consult it after Bluhm."
+  reference: true
+  note: "Paid"
+  after: [book-bluhm-pulsed-power-systems]
+  quality: 4
+  tags: [pulsed-power, high-voltage]
+
+# Search result address: https://uspas.fnal.gov/materials/22onlineTAMU/Pulsed-Power-Engineering.shtml
+- id: "uspas-pulsed-power-engineering-2022"
+  title: "Pulsed Power Engineering (USPAS, January 2022)"
+  short: "USPAS Pulsed Power 2022"
+  provider: "Craig Burkhart, Tony Beukers and colleagues (US Particle Accelerator School)"
+  type: "course"
+  url: null
+  urlVerified: false
+  searchHint: "USPAS Pulsed Power Engineering course materials Texas A&M online January 2022"
+  tracks: [ee, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 50
+  summary: "A course by national-lab staff whose page lists lectures, video recordings and problem sets, for designing high-voltage pulsers with LTspice and a field solver. Needs circuits, linear algebra and differential equations. Newer slides exist from January 2025."
+  quality: 4
+  tags: [pulsed-power, high-voltage]
+
+# Search result address: https://uspas.fnal.gov/materials/22onlineTAMU/Accelerator-Power-Electronics.shtml
+- id: "uspas-accelerator-power-electronics-2022"
+  title: "Accelerator Power Electronics Engineering (USPAS, January 2022)"
+  short: "USPAS Power Electronics"
+  provider: "James Sebek, Paul Bellomo, Yugang Tan (US Particle Accelerator School)"
+  type: "course"
+  url: null
+  urlVerified: false
+  searchHint: "USPAS Accelerator Power Electronics Engineering course materials Texas A&M online January 2022"
+  tracks: [ee, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "Lecture slides and LTspice lab files on DC supplies, superconducting-magnet power, pulsed supplies, magnetics, controls and high-voltage safety: how big magnets are fed. Needs circuits. The same instructors posted newer slides in January 2025."
+  quality: 4
+  tags: [power-electronics, high-voltage, magnet-power]
+
+# Search result address: https://shop.elsevier.com/books/high-voltage-engineering-fundamentals/kuffel/978-0-7506-3634-6
+- id: "book-kuffel-high-voltage-engineering"
+  title: "High Voltage Engineering Fundamentals"
+  short: "Kuffel: High Voltage"
+  provider: "E. Kuffel, W. S. Zaengl, J. Kuffel (Newnes, Elsevier)"
+  type: "book"
+  url: null
+  urlVerified: false
+  searchHint: "Kuffel Zaengl High Voltage Engineering Fundamentals 2nd Edition Elsevier Newnes 978-0-7506-3634-6"
+  tracks: [ee]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 80
+  summary: "A general high-voltage text for insulating gases, diagnostics and test procedures with their statistics, for the theory behind insulation and testing. Needs circuits and electromagnetism."
+  note: "Paid"
+  quality: 4
+  tags: [high-voltage]
