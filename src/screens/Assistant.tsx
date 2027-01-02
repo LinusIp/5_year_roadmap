@@ -38,10 +38,10 @@ const relay: Relay = async (body) => {
 let conversation = new Conversation(relay);
 
 const STARTERS = [
-  'I want to become a machine learning engineer. Help me reshape the plan.',
-  'I only have 3 hours on weekdays and more at weekends.',
-  'I am new to programming. What should I start with?',
-  'Make the plan focus on game development.',
+  'I am a first-year medical student. Build my plan for anatomy, physiology and biochemistry.',
+  'I study mechanical engineering. Plan my next two years.',
+  'I want to become a machine learning engineer in three years.',
+  'I am new to programming and have 3 hours on weekdays. Where do I start?',
 ];
 
 /**

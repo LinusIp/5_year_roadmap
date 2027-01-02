@@ -49,6 +49,29 @@ describe('what the assistant can see', () => {
   });
 });
 
+describe('the Library search, for people of every field', () => {
+  const whole: AssistantContext = { ...ctx(), library: loadSeedOrThrow().resources as AssistantContext['library'] };
+  const find = (query: string, more: object = {}) => searchLibrary(whole, { query, kind: 'resource', ...more }) as { results: { title: string; tracks: string[]; level?: string }[]; note?: string };
+
+  it('understands a job or a field, not only the words in a title', () => {
+    for (const query of ['I want to become a doctor', 'nursing', 'pharmacology', 'medicine']) {
+      expect(find(query).results.slice(0, 3).every((r) => r.tracks.includes('med')), query).toBe(true);
+    }
+    expect(find('biologist').results.slice(0, 3).every((r) => r.tracks.includes('bio'))).toBe(true);
+  });
+
+  it('takes "for beginners" as a level, not as a subject', () => {
+    const top = find('biology for beginners').results.slice(0, 4);
+    expect(top.every((r) => /biology/i.test(r.title))).toBe(true);
+    expect(top.every((r) => r.level !== 'advanced')).toBe(true);
+  });
+
+  it('says so when nothing covers the words', () => {
+    expect(find('underwater basket weaving').note).toMatch(/Few or no items/);
+    expect(find('linear algebra').note).toBeUndefined();
+  });
+});
+
 describe('proposals', () => {
   it('turns adds, drops and a block change into plan patches and a schedule, each described', () => {
     const target = lane(seed, firstPhase, 'E')[0]!;

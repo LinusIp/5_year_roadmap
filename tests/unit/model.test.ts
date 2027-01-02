@@ -30,10 +30,11 @@ describe('authoritative data model', () => {
     expect(Object.values(checks).every(Boolean)).toBe(true);
   });
 
-  it('has the sixteen tracks, architecture, devops, engineering, hardware, quantum and bio, the five blocks of the brief and H, Hugging Face (the daily schedule)', () => {
-    expect(TRACK_IDS).toHaveLength(22);
-    expect(new Set(TRACK_IDS).size).toBe(22);
+  it('has the sixteen tracks, architecture, devops, engineering, hardware, quantum, bio and med, the five blocks of the brief and H, Hugging Face (the daily schedule)', () => {
+    expect(TRACK_IDS).toHaveLength(23);
+    expect(new Set(TRACK_IDS).size).toBe(23);
     expect(TRACK_IDS).toContain('bio');
+    expect(TRACK_IDS).toContain('med');
     expect(TRACK_IDS).toContain('engineering');
     expect(TRACK_IDS).toContain('hardware');
     expect(TRACK_IDS).toContain('quantum');
