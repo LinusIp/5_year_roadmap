@@ -27,7 +27,7 @@ const relay: Relay = async (body) => {
       body: JSON.stringify(body),
     });
     const json = (await response.json().catch(() => ({}))) as { error?: string; message?: string; candidates?: never[]; usage?: { today: number; limit: number } };
-    if (!response.ok) return { ok: false, message: json.error ?? json.message ?? 'The assistant could not answer (' + response.status + ').' };
+    if (!response.ok) return { ok: false, message: json.error ?? json.message ?? 'The assistant could not answer (' + response.status + ').', passing: response.status >= 502 };
     return { ok: true, candidates: json.candidates ?? [], ...(json.usage ? { usage: json.usage } : {}) };
   } catch {
     return { ok: false, message: 'No connection. Check your internet and try again.' };

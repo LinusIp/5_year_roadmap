@@ -174,6 +174,18 @@ describe('a conversation', () => {
     expect(await undoLastPlanEdit()).toBe('Assistant: Start with statistics');
   });
 
+  it('tries a step once more when Gemini was only slow or busy, and no more than once', async () => {
+    let calls = 0;
+    const chat = new Conversation(async () => (++calls === 1 ? { ok: false, message: 'timed out', passing: true } : { ok: true, candidates: [{ content: { role: 'model', parts: [{ text: 'Hi' }] } }] }));
+    await chat.send('Hello', ctx());
+    expect(chat.entries.map((e) => e.kind)).toEqual(['person', 'assistant']);
+    calls = 0;
+    const down = new Conversation(async () => (calls++, { ok: false, message: 'timed out', passing: true }));
+    await down.send('Hello', ctx());
+    expect(calls).toBe(2);
+    expect(down.entries.map((e) => e.kind)).toEqual(['person', 'error']);
+  });
+
   it('shows a relay failure and keeps the conversation well-formed for the next try', async () => {
     const { relay } = scripted([]);
     const chat = new Conversation(relay);

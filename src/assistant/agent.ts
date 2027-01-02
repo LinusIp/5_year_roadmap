@@ -30,7 +30,7 @@ export type ChatEntry =
   | { kind: 'activity'; text: string };
 
 /** The relay call: the Atlas API with a fresh sign-in token. Injected, so tests can stand in for Gemini. */
-export type Relay = (body: unknown) => Promise<{ ok: true; candidates: { content?: Content; finishReason?: string }[]; usage?: { today: number; limit: number } } | { ok: false; message: string }>;
+export type Relay = (body: unknown) => Promise<{ ok: true; candidates: { content?: Content; finishReason?: string }[]; usage?: { today: number; limit: number } } | { ok: false; message: string; /** A passing failure (Gemini slow or busy): the same step is worth one more try. */ passing?: boolean }>;
 
 const MAX_STEPS = 14;
 
@@ -259,7 +259,10 @@ export class Conversation {
     onUpdate();
 
     for (let step = 0; step < MAX_STEPS; step++) {
-      const result = await this.relay({ systemInstruction: { parts: [{ text: systemPrompt(ctx) }] }, contents: this.history, tools: TOOLS });
+      const ask = () => this.relay({ systemInstruction: { parts: [{ text: systemPrompt(ctx) }] }, contents: this.history, tools: TOOLS });
+      let result = await ask();
+      // A plan takes ten steps or so: one slow answer must not throw the whole conversation away.
+      if (!result.ok && result.passing) result = await ask();
       if (!result.ok) {
         this.entries.push({ kind: 'error', text: result.message });
         // The person's message stays visible; it is taken out of what Gemini sees so a retry starts clean.
