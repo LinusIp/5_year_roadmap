@@ -45,8 +45,7 @@ function reducedMotion(): boolean {
 
 /**
  * The project deck, the one orchestrated motion in Atlas (section 4.0, Motion), with Take it as the one filled button
- * and Shuffle and Skip quiet under it. Up to four cards; each one
- * behind steps down 10 px and scales by 4 %. Shuffle makes 7 to 10 swaps that slow down and land on one card;
+ * and Shuffle and Skip quiet under it. Up to four cards; each one behind steps down 10 px and scales by 4 %. Shuffle makes 7 to 10 swaps that slow down and land on one card;
  * Skip flies the top card left and the next one rises; Take it hands the card to the caller. A swipe does the
  * same as Skip (left) and Take it (right); a tap opens the card's tech doc. With reduced motion every change is instant.
  *
@@ -160,7 +159,7 @@ export function ProjectDeck({ cards, onTake, hint, onOpen }: DeckProps) {
 
   return (
     <div>
-      <div className={'relative h-[328px] [@media(max-height:700px)]:h-[284px]' + (n > 1 ? ' touch-pan-y' : '')}>
+      <div className={'relative h-[328px] [@media(max-height:700px)]:h-[270px]' + (n > 1 ? ' touch-pan-y' : '')}>
         {stack.map((position) => {
           const i = position - top;
           const card = current(position);

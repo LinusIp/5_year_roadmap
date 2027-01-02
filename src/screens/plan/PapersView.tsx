@@ -124,7 +124,7 @@ export function PapersView({ atlas, states }: { atlas: Atlas; states: Map<string
       />
       {next && !status && (
         <RowList label="Next up">
-          <Row title={next.title} meta={[next.authors, next.year].filter(Boolean).join(' · ')} metaWraps />
+          <Row title={next.title} meta={[next.authors, next.year].filter(Boolean).join(' · ')} metaWraps onClick={() => setPaperId(next.id, { replace: false })} />
           <li className="!border-t-0 pb-2 pt-1">
             <Button variant="filled" size="lg" className="w-full" onClick={() => setPaperId(next.id, { replace: false })}>
               Open the next paper

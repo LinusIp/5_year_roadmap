@@ -129,7 +129,7 @@ export function ProjectsView({ atlas, phase, weekly, onOpenItem }: { atlas: Atla
       </RowList>
 
       <RowList label="Capstones">
-        {capstones.filter(open).map((p) => projectRow(p, (seed.phases.find((ph) => ph.id === p.phaseId)?.title ?? 'Capstone') + ' · ' + p.estHours + ' h'))}
+        {capstones.filter(open).map((p) => projectRow(p, (seed.phases.find((ph) => ph.id === p.phaseId)?.title ?? 'Capstone') + ' · ' + p.estHours + '\u00a0h'))}
         {doneRow('capstone', capstones.filter((p) => !open(p)), 'capstone')}
       </RowList>
     </div>
