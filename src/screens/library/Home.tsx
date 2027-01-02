@@ -330,7 +330,7 @@ export function LibraryHome({
               <li>
                 <Link to="/portfolio" className="lane-tile lane-2 flex min-h-[72px] w-full flex-col items-center justify-center gap-0.5 rounded-[14px] px-2 py-2" aria-label={'Portfolio, ' + portfolio.map((s) => (s.title ?? 'Projects') + ' ' + plural(s.projects.length, 'project')).join(', ')}>
                   <Icon name="trophy" size={18} />
-                  <span className="text-chip font-semibold leading-tight">{portfolio.map((s) => count(s.projects.length)).join(' + ')}</span>
+                  <span className="text-chip font-semibold leading-tight">{count(portfolio.reduce((n, s) => n + s.projects.length, 0))}</span>
                   <span className="text-[11px] font-semibold">Portfolio</span>
                 </Link>
               </li>

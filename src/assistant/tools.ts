@@ -99,7 +99,8 @@ const BEGINNER = new Set(['basic', 'basics', 'beginner', 'beginners', 'beginning
  * for less than the word itself, and only inside the field: "anatomy" helps a doctor, not in "Anatomy of a syscall".
  */
 const RELATED: readonly { ask: readonly string[]; find: readonly string[]; tracks: readonly string[] }[] = [
-  { ask: ['doctor', 'physician', 'medicine', 'medical', 'surgeon'], find: ['medicine', 'medical', 'clinical', 'anatomy', 'physiology', 'pathology'], tracks: ['med'] },
+  { ask: ['doctor', 'physician', 'surgeon'], find: ['anatomy', 'physiology', 'pathology', 'internal medicine', 'medical terminology'], tracks: ['med'] },
+  { ask: ['medicine', 'medical'], find: ['medicine', 'medical', 'clinical', 'anatomy', 'physiology', 'pathology'], tracks: ['med'] },
   { ask: ['nurse', 'nursing', 'paramedic', 'midwife'], find: ['nursing', 'clinical', 'patient', 'patients', 'anatomy', 'physiology', 'pharmacology'], tracks: ['med'] },
   { ask: ['dentist', 'dentistry', 'dental'], find: ['dental', 'head and neck', 'anatomy', 'physiology'], tracks: ['med'] },
   { ask: ['pharmacist', 'pharmacy', 'pharmacology', 'drug', 'drugs'], find: ['pharmacology', 'pharmacy', 'drug', 'drugs', 'medicinal'], tracks: ['med', 'chem'] },
@@ -131,7 +132,8 @@ function wordPattern(word: string): RegExp {
  */
 export function searchLibrary(ctx: AssistantContext, args: { query?: string; track?: string; level?: string; type?: string; kind?: string }): unknown {
   const asked = (args.query ?? '').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 1);
-  const beginner = asked.some((w) => BEGINNER.has(w));
+  // Someone who wants to become something, or asks where to start, is at the start.
+  const beginner = asked.some((w) => BEGINNER.has(w) || ['become', 'becoming', 'start', 'starting'].includes(w));
   const words = [...new Set(asked.filter((w) => !FILLER.has(w) && !BEGINNER.has(w)))];
   const planned = new Set(ctx.seed.plan.map(refOf));
   type Hit = { id: string; kind: 'resource' | 'project'; title: string; text: string; tracks: string[]; level?: string; type?: string; hours?: number; summary?: string; quality: number };
@@ -434,12 +436,17 @@ export function buildFullPlan(ctx: AssistantContext, input: unknown): ProposalRe
   const refExists = (id: string): boolean => ctx.library.some((r) => r.id === id) || ctx.seed.resources.some((r) => r.id === id) || ctx.seed.projects.some((p) => p.id === id);
   const isProject = (id: string): boolean => ctx.seed.projects.some((p) => p.id === id);
 
+  // Progress is kept per item, so an item planned twice would be done the first time and leave a hole the second.
+  const placed = new Map<string, number>();
   spec.phases.forEach((ph, i) => {
     if (!isDate(ph.start) || !isDate(ph.end) || ph.end < ph.start) errors.push(`phases.${i}: dates are YYYY-MM-DD, end after start.`);
     if (i > 0 && ph.start < spec.phases[i - 1]!.end) errors.push(`phases.${i}: starts before phase ${i} ends.`);
     ph.items.forEach((it, j) => {
       if (it.lane > spec.lanes.length) errors.push(`phases.${i}.items.${j}: there are only ${spec.lanes.length} lanes.`);
       if (!refExists(it.refId)) errors.push(`phases.${i}.items.${j}: no Library item "${it.refId}". Use search_library and its refId.`);
+      const first = placed.get(it.refId);
+      if (first !== undefined) errors.push(`phases.${i}.items.${j}: "${it.refId}" is already in phase ${first + 1}. Use each item once: pick another here, or leave it out.`);
+      else placed.set(it.refId, i);
     });
   });
   for (const [i, g] of (spec.goals ?? []).entries()) if (!isDate(g.date)) errors.push(`goals.${i}: the date is YYYY-MM-DD.`);

@@ -64,7 +64,8 @@ describe('the rows the pass dropped', () => {
     // core CS, AI security), every link opened when added.
     // 9,134 with the second 2027 batch, 9,411 with fusion, AI for science and engineering (277 rows, each rechecked by a
     // second reviewer).
-    expect(raw.resources.length).toBeLessThan(9_800);
+    // 2 January 2027: 1,305 rechecked rows across medicine, science and every engineering field took it past 9,800.
+    expect(raw.resources.length).toBeLessThan(11_200);
     expect(raw.resources.length).toBeGreaterThan(7_600);
     // 30 Days of Python was graded 1 or 2, but it is on the plan (phase y1-p0, lane B) with its units and its certificate.
     expect(ids.has('30-days-of-python')).toBe(true);

@@ -60,6 +60,10 @@ describe('the Library search, for people of every field', () => {
     expect(find('biologist').results.slice(0, 3).every((r) => r.tracks.includes('bio'))).toBe(true);
   });
 
+  it('starts someone who wants to become something with intro material', () => {
+    expect(find('I want to become a doctor').results.slice(0, 5).every((r) => r.level === 'intro' && r.tracks.includes('med'))).toBe(true);
+  });
+
   it('takes "for beginners" as a level, not as a subject', () => {
     const top = find('biology for beginners').results.slice(0, 4);
     expect(top.every((r) => /biology/i.test(r.title))).toBe(true);
@@ -263,12 +267,18 @@ describe('a complete plan of their own', () => {
   });
 
   it('adds phases past the example plan when the span needs more', () => {
-    const many = { ...spec, phases: Array.from({ length: seed.phases.length + 2 }, (_, i) => ({ title: 'Stage ' + (i + 1), start: `20${27 + i}-01-01`, end: `20${27 + i}-12-31`, goal: 'Progress', items: [{ lane: 1, refId: refs[i % refs.length]! }] })) };
+    const many = { ...spec, phases: Array.from({ length: seed.phases.length + 2 }, (_, i) => ({ title: 'Stage ' + (i + 1), start: `20${27 + i}-01-01`, end: `20${27 + i}-12-31`, goal: 'Progress', items: [{ lane: 1, refId: seed.resources[i]!.id }] })) };
     const built = buildFullPlan(ctx(), many);
     expect(built.ok).toBe(true);
     if (!built.ok) return;
     const resolved = resolveSeed(seed, [], [], stampPatches(built.proposal.patches, 'test'));
     expect(resolved.phases.map((p) => p.title)).toEqual(many.phases.map((p) => p.title));
+  });
+
+  it('refuses the same item twice, which would leave a hole once it is done', () => {
+    const twice = buildFullPlan(ctx(), { ...spec, phases: [spec.phases[0]!, { ...spec.phases[1]!, items: [{ lane: 1, refId: refs[0]! }] }] });
+    expect(twice.ok).toBe(false);
+    if (!twice.ok) expect(twice.errors.join(' ')).toMatch(/already in phase 1/);
   });
 
   it('refuses invented courses, missing lanes and overlapping phases, saying what to fix', () => {
