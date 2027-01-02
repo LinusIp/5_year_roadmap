@@ -107,7 +107,8 @@ describe('the six new filters', () => {
     for (const r of seed.resources) for (const key of quickPicks({ id: r.id, title: r.title, summary: r.summary, track: r.tracks[0], tags: r.tags, shelf: shelfOf(r) })) counts.set(key, counts.get(key)! + 1);
     // The 7,679-row file's certificate rows: two are certifications the plan already tracks, one merged into the
     // Library's HF MCP course; the upgrade pass replaced AWS Cloud Practitioner with the professional-level ones.
-    expect(counts.get('certificates')).toBe(50);
+    // +149 on 2 January 2027: certificates for every field (languages, engineering licences, finance, cloud, trades).
+    expect(counts.get('certificates')).toBe(199);
     // The "four stars and up" pass (7,640 rows) kept a library under half the size: the floors follow it.
     // The upgrade pass (7,679 rows) replaced the thin career and speaking rows with fewer, better ones.
     expect(counts.get('career')).toBeGreaterThan(35);
