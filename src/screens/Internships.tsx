@@ -84,7 +84,7 @@ function Targets({ goal, progress, today, atlas, onRoadmap }: GoalProps & { atla
             <ProgressLine value={gate.total ? gate.done / gate.total : 0} label={'Gate to apply: ' + gate.done + ' of ' + gate.total + ' done'} size={12} />
           </li>
           {phase.gate.map((g) => (
-            <Row key={g.id} height={44} title={g.text} check={{ checked: progress.gates[g.id] === true, onChange: (checked) => void setGateDone(goal.goal.id, g.id, checked), label: g.text }} />
+            <Row key={g.id} height={44} className="py-1" title={g.text} check={{ checked: progress.gates[g.id] === true, onChange: (checked) => void setGateDone(goal.goal.id, g.id, checked), label: g.text }} />
           ))}
         </RowList>
       )}
