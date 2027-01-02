@@ -38,8 +38,8 @@ export function ProjectsActivity({ atlas }: { atlas: Atlas }) {
   const skipped = events.filter((e) => e.event === 'skipped').length;
 
   return (
-    <div className="mt-6 flex flex-col gap-6">
-      <p className="text-body">
+    <div className="mt-4 flex flex-col gap-4">
+      <p className="px-1 text-body">
         Daily challenge streak: {plural(streak.current, 'day')} · longest {plural(streak.longest, 'day')}
         {skipped > 0 ? ' · ' + plural(skipped, 'skip') : ''}
       </p>
@@ -58,13 +58,13 @@ export function ProjectsActivity({ atlas }: { atlas: Atlas }) {
           const mine = entries.filter((e) => e.kind !== 'challenge' && e.group === d);
           const done = mine.filter((e) => isDone(e.id, e.kind)).length;
           const active = mine.filter((e) => atlas.states.get(e.id)?.status === 'active').length;
-          return <Row key={d} height={48} title={groupLabel(d)} meta={active > 0 ? active + ' in progress' : undefined} trailing={done + ' of ' + mine.length} to={'/library?type=project&group=' + d} />;
+          return <Row key={d} height={48} title={groupLabel(d)} meta={active > 0 ? active + ' in progress' : undefined} trailing={done + ' of ' + mine.length} to={'/library?type=project&group=' + d} chevron />;
         })}
       </RowList>
 
       <RowList flat label="Challenge topics, solved">
         {topics.map((t) => (
-          <Row key={t.topic} height={48} title={groupLabel(t.topic)} meta={t.done + ' of ' + t.total} trailing={percent(t.rate)} to={'/plan/pick?cadence=daily&group=' + t.topic} />
+          <Row key={t.topic} height={48} title={groupLabel(t.topic)} meta={t.done + ' of ' + t.total} trailing={percent(t.rate)} to={'/plan/pick?cadence=daily&group=' + t.topic} chevron />
         ))}
       </RowList>
     </div>

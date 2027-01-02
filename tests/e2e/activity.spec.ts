@@ -45,6 +45,16 @@ test('a full day of 10 hours lights the day up at the top step, and the sentence
   await expect(page.getByRole('button', { name: /^Today 0 of 5 blocks done 10 h$/ })).toBeVisible();
 });
 
+test('Stats and Charts give the same plan for this week, so far and whole', async ({ page }) => {
+  await logFullDay(page);
+  for (const path of ['./#/activity', './#/stats']) {
+    await open(page, path);
+    const week = page.getByRole('region', { name: 'This week' });
+    await expect(week).toContainText('10 h logged');
+    await expect(week).toContainText('10 h planned so far, 70 h this week');
+  }
+});
+
 test('a day opens in a sheet to look at; corrections are Calendar\'s', async ({ page }) => {
   await logFullDay(page);
   await open(page, './#/activity?year=2026');
