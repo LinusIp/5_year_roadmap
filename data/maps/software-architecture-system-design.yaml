@@ -19,7 +19,7 @@ sections:
       - { id: complexity, title: Keep complexity down, about: "Spot what makes code hard to hold in your head, and put a lot of work behind a small, simple interface.", resources: [zakirullin-cognitive-load, video-ousterhout-philosophy-software-design, book-philosophy-of-software-design-2e] }
       - { id: coupling, title: Coupling and cohesion, about: "Say which parts change together, and judge whether a dependency between them is worth its cost.", resources: [khononov-balancing-coupling-goto] }
       - { id: solid, title: The SOLID principles, about: "Name the five principles, show one violation of each, and know when following them is too much.", resources: [fcc-solid-plain-english, okhravi-object-oriented-design-playlist] }
-      - { id: dependency-injection, title: Pass dependencies in, about: "Hand a class the database or clock it needs, so a test can hand it a fake one.", resources: [fowler-dependency-injection] }
+      - { id: dependency-injection, title: Pass dependencies in, about: "Hand a class the database or clock it needs, so a test can hand it a fake one. Then do the first Racing Car kata: code that cannot be tested until you do this.", resources: [fowler-dependency-injection, bache-racing-car-katas] }
   - id: patterns
     title: Design patterns
     topics:
@@ -32,16 +32,18 @@ sections:
       - { id: what-architecture-is, title: What architecture means, about: "Describe architecture as the decisions that are hard to change later, and find three of them in your own project.", resources: [guide-fowler-software-architecture, article-goedecke-good-system-design] }
       - { id: http-apis, title: Design an HTTP API, about: "Model resources, methods, errors and paging so that another team could use your API without asking you.", resources: [mdn-http-overview, azure-web-api-design, aip-158-pagination, openapi-initiative-learn] }
       - { id: data-model, title: Design the database, about: "Turn requirements into tables without repeating facts, and choose keys and constraints.", resources: [fcc-database-normalization, postgresql-official-tutorial] }
+      - { id: first-api, title: Build a small web service, about: "Serve your design over HTTP with a database behind it, and test it from outside. Take one guide: the first two are Python, the third is Node and needs JavaScript.", resources: [docs-fastapi-tutorial, flask-tutorial-flaskr, fcc-back-end-apis-v9] }
       - { id: ports-adapters, title: Keep the core independent, about: "Separate business rules from the web framework and the database, and test the rules alone.", resources: [article-uncle-bob-clean-architecture, article-cockburn-hexagonal, talk-rhodes-clean-architecture-python] }
       - { id: domain-model, title: Model the domain, about: "Use the words of the business in the code, and draw a boundary where a word changes its meaning.", resources: [evans-what-is-ddd-2019, ddd-starter-modelling-process, repo-cosmicpython-book] }
       - { id: app-project, title: "Project: a complete application", about: "Build the same specified app that hundreds of others have built, run its tests, then compare your structure with theirs.", resources: [realworld-conduit-spec] }
   - id: decide-and-explain
     title: Decide and explain
     topics:
-      - { id: qualities, title: Name what the system must be good at, about: "Turn fast and reliable into numbers, and say which quality you would give up for which.", resources: [ears-requirements-syntax, azure-design-principles, cmu-software-architectures-2026] }
+      - { id: qualities, title: Name what the system must be good at, about: "Turn fast and reliable into numbers, and say which quality you would give up for which. Write each one as a requirement that can be checked; the last guide gives a sentence pattern for it.", resources: [google-slis-slas-slos, azure-design-principles, ears-requirements-syntax] }
       - { id: diagrams, title: Diagrams people understand, about: "Draw your project at two zoom levels with the C4 model, so a newcomer can find their way.", resources: [docs-c4-model, simon-brown-c4-model-talk] }
+      - { id: design-for-security, title: Ask what can go wrong, about: "Mark the trust boundaries on your diagram, list what an attacker could do at each, and decide how people sign in and who checks their rights.", resources: [paper-shostack-four-question-framework, ms-threat-modeling-fundamentals, video-oauth-oidc-plain-english] }
       - { id: decision-records, title: Write decisions down, about: "Record one decision with its context, its alternatives and its price, on one page.", resources: [fowler-architecture-decision-record, article-nygard-adr, madr-templates] }
-      - { id: architect-books, title: Catalogues of styles and patterns, optional: true, about: "Look up a style or a pattern when a real problem calls for it. The first is free, the books are paid.", resources: [azure-cloud-design-patterns, book-fundamentals-software-architecture-2e, book-software-architecture-hard-parts] }
+      - { id: architect-books, title: Catalogues of styles and patterns, optional: true, about: "Look up a style or a pattern when a real problem calls for it. The catalogue and the lectures are free, the books are paid.", resources: [azure-cloud-design-patterns, cmu-software-architectures-2026, book-fundamentals-software-architecture-2e, book-software-architecture-hard-parts] }
   - id: building-blocks
     title: Building blocks for more users
     topics:
@@ -58,6 +60,7 @@ sections:
       - { id: idempotency, title: Safe to repeat, about: "Design an operation, such as a payment, that has the same effect when it is sent twice.", resources: [article-stripe-idempotency, article-aws-idempotent-retries] }
       - { id: limits, title: Limits and overload, about: "Refuse some work early so the rest still succeeds, and explain why a longer queue does not help.", resources: [article-stripe-rate-limiters, article-ferd-queues-overload, article-aws-load-shedding] }
       - { id: observability, title: See what it is doing, about: "Use logs, metrics and traces to answer a question about a running system.", resources: [otel-observability-primer, otel-js-getting-started] }
+      - { id: failure-project, title: "Project: survive a broken dependency", about: "Let your application call a small second service that you write. List how it and the database can fail. Then make one slow and one unavailable, and show in your logs that timeouts, safe retries and a limit keep the rest working.", resources: [azure-failure-mode-analysis, article-aws-timeouts-retries-jitter] }
   - id: data-at-scale
     title: Data that outgrows one machine
     topics:
@@ -70,7 +73,7 @@ sections:
     topics:
       - { id: modular-monolith, title: Start with a well-divided monolith, about: "Divide one deployable application into modules with real boundaries, and say why to start there.", resources: [article-fowler-monolith-first, article-shopify-deconstructing-monolith, repo-kgrzybek-modular-monolith-ddd] }
       - { id: microservices, title: What microservices cost, about: "List what separate services give a team and what they charge for it, then decide for a given case.", resources: [fcc-microservices-for-humans, article-fowler-microservice-trade-offs, book-building-microservices-2e] }
-      - { id: split-service, title: Take one service out, about: "Find a boundary in the domain, move one capability and its data out, and keep the old path working meanwhile.", resources: [ms-domain-analysis-microservices, article-dehghani-break-monolith, article-todkar-extract-data-rich-service] }
+      - { id: split-service, title: Take one service out, about: "Find a boundary in the domain, move one capability and its data out, and keep the old path working meanwhile.", resources: [article-fowler-strangler-fig-bliki, article-dehghani-break-monolith, ms-domain-analysis-microservices, article-todkar-extract-data-rich-service] }
       - { id: events, title: Talk through events, about: "Tell apart an event that notifies and one that carries the data, and say when a direct call is better.", resources: [aws-what-is-eda, fowler-event-driven-talk] }
       - { id: outbox-saga, title: Keep several services in step, about: "Save a change and publish its event together, and undo a long process when a later step fails.", resources: [fcc-outbox-node, article-microservices-io-saga, docs-azure-saga-pattern] }
       - { id: event-sourcing, title: Event sourcing and CQRS, optional: true, about: "Store what happened instead of the latest state. Powerful and costly; most systems do not need it.", resources: [article-fowler-event-sourcing, article-fowler-cqrs, azure-event-sourcing] }

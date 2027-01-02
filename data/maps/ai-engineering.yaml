@@ -8,19 +8,19 @@ sections:
     about: "Enough about the model to predict its mistakes, and a first program that talks to it."
     topics:
       - { id: how-models-work, title: "What a language model does", about: "Explain tokens, next-token prediction and training stages, and why a model can sound sure and still be wrong.", resources: [video-karpathy-deep-dive-llms] }
-      - { id: first-call, title: "A first program that calls a model", about: "Send messages from Python, keep a conversation going, stream the answer, and read the token count and the reason it stopped.", resources: [repo-anthropic-courses, building-with-claude-api-coursera, repo-gemini-api-cookbook] }
-      - { id: settings, title: "Temperature, sampling and limits", about: "Choose sampling settings on purpose and explain why the same prompt can give two answers.", resources: [article-hf-how-to-generate] }
+      - { id: first-call, title: "A first program that calls a model", about: "Send messages from Python, keep a conversation going, stream the answer, and read the token count and the reason it stopped.", resources: [building-with-claude-api-coursera, repo-gemini-api-cookbook] }
       - { id: local-model, title: "Running an open model on your own machine", about: "Run an open-weight model at home, call it through the same kind of interface, and say what you give up and gain.", resources: [tool-ollama, docs-hf-hub-ollama, docs-hf-chat-templates] }
+      - { id: settings, title: "Sampling, and why answers differ", about: "Explain why the same prompt can give two answers, and try temperature and top-p on your local model. Many hosted reasoning models no longer accept these settings; there you choose a thinking effort and an output limit.", resources: [article-hf-how-to-generate] }
       - { id: project-chat, title: "Project: a small chat tool with streaming", about: "Write a command-line or chat bot with history, streaming, a cost counter and retries when a call fails.", resources: [byox-bot, w-py-api-client] }
   - id: prompting
     title: "Prompts and structured answers"
     about: "Clear instructions, good examples, and output that a program can rely on."
     topics:
       - { id: clear-prompts, title: "Clear instructions, context and examples", about: "Write a prompt with a role, the needed facts and a few examples, and change one thing at a time.", resources: [docs-anthropic-prompt-engineering, docs-claude-prompting-best-practices, article-weng-prompt-engineering] }
-      - { id: reasoning, title: "When to let the model think first", about: "Say when step-by-step work or a reasoning model helps, and when it only adds cost and waiting.", resources: [article-anthropic-extended-thinking, paper-chain-of-thought] }
+      - { id: reasoning, title: "When to let the model think first", about: "Say when a reasoning model helps and when it only adds cost and waiting, then set how hard it thinks and compare two levels on the same questions.", resources: [docs-claude-prompting-best-practices, article-raschka-understanding-reasoning-llms, paper-chain-of-thought] }
       - { id: structured-output, title: "Answers that fit a schema", about: "Get valid JSON for a schema, check it in code, and handle a refusal or a cut-off answer.", resources: [doc-claude-structured-outputs, repo-instructor] }
       - { id: constrained-decoding, title: "How constrained decoding works", about: "Explain how a grammar blocks invalid tokens while the answer is being written.", resources: [docs-llamacpp-gbnf, vllm-blog-structured-decoding-intro, article-hf-structured-generation-evals], optional: true }
-      - { id: project-extractor, title: "Project: turn messy text into records", about: "Turn emails or adverts into checked records, and keep twenty hard cases with the right answers beside them.", resources: [w-py-dataclass-parser, repo-anthropic-claude-cookbooks] }
+      - { id: project-extractor, title: "Project: turn messy text into records", about: "Turn emails or adverts into checked records, and keep twenty hard cases with the right answers beside them.", resources: [repo-instructor, repo-anthropic-claude-cookbooks] }
   - id: evaluation
     title: "Evaluation before more features"
     about: "Measure first. Every later section uses the test set you build here."
@@ -35,12 +35,13 @@ sections:
     about: "Find the right passages first, then let the model answer from them and say where they came from."
     topics:
       - { id: rag-idea, title: "Why and how to add retrieval", about: "Draw the path from question to passages to answer, and say when putting the whole text in the prompt is enough.", resources: [video-umar-jamil-rag-explained, paper-rag] }
-      - { id: keyword-search, title: "Keyword search and ranking", about: "Build an inverted index, explain BM25, and use it as the baseline that any newer method has to beat.", resources: [book-manning-intro-to-ir, article-lets-build-fts-engine, uiuc-text-retrieval-search-engines-zhai] }
+      - { id: read-documents, title: "Getting clean text out of documents", about: "Turn PDFs, scans and tables into text with its structure kept, and check a sample by eye before you index anything.", resources: [repo-docling] }
+      - { id: keyword-search, title: "Keyword search and ranking", about: "Build an inverted index, explain BM25, and use it as the baseline that any newer method has to beat.", resources: [article-lets-build-fts-engine, book-manning-intro-to-ir, uiuc-text-retrieval-search-engines-zhai] }
       - { id: embeddings, title: "Meaning as vectors", about: "Embed text, compare vectors, search notes by meaning, and name the questions that this kind of search gets wrong.", resources: [practice-sentence-transformers, w-ml-embedding-search, embedding-retrieval-limits] }
       - { id: chunks-rerank, title: "Chunks, hybrid search and re-ranking", about: "Split documents sensibly, join keyword and vector results, and re-rank the best few.", resources: [cookbook-hf-advanced-rag, article-anthropic-contextual-retrieval, article-hf-train-reranker] }
       - { id: rag-evaluation, title: "Testing search and answer apart", about: "Measure whether the right passage was found, and separately whether the answer stays true to it.", resources: [cookbook-hf-rag-evaluation, paper-ragas] }
-      - { id: vector-indexes, title: "How vector indexes work", about: "Explain the trade between speed, memory and missed results in an approximate index.", resources: [article-hf-embedding-quantization, bruch-foundations-of-vector-retrieval], optional: true }
-      - { id: graph-rag, title: "Graphs and questions about a whole collection", about: "Know when a question needs the whole collection and not only a few passages.", resources: [repo-microsoft-graphrag, paper-rag-survey-gao], optional: true }
+      - { id: vector-indexes, title: "Vector indexes and databases", about: "Keep vectors in a database such as Postgres, and explain the trade between speed, memory and missed results in an approximate index.", resources: [practice-pgvector, article-hf-embedding-quantization, bruch-foundations-of-vector-retrieval], optional: true }
+      - { id: graph-rag, title: "Questions about a whole collection", about: "Know when a question needs the whole collection and not only a few passages, and what a graph adds. Read the GraphRAG code as an example of the idea; it gets no new features.", resources: [paper-rag-survey-gao, repo-microsoft-graphrag], optional: true }
       - { id: project-rag, title: "Project: ask your own notes, with sources", about: "Build a local assistant over your notes that cites its passages and is scored on thirty questions.", resources: [m03] }
   - id: tools-agents
     title: "Tools and agents"
@@ -50,7 +51,7 @@ sections:
       - { id: tool-design, title: "Designing tools a model can use", about: "Name, describe and limit tools so that the right one gets picked, and keep results short.", resources: [article-anthropic-writing-tools, article-anthropic-advanced-tool-use] }
       - { id: workflows-vs-agents, title: "A fixed workflow or an agent", about: "Choose between a chain, a router, parallel calls and a free loop, starting with the simplest that passes your tests.", resources: [anthropic-building-effective-agents, article-12-factor-agents] }
       - { id: agent-loop, title: "Writing the agent loop", about: "Write a loop that reasons, acts and observes, with a limit on steps and money, before you reach for a framework.", resources: [hf-agents-course, paper-react, practice-smolagents] }
-      - { id: context-memory, title: "Context and memory over long tasks", about: "Decide what stays in the window, what gets summarised and what goes into a file or database.", resources: [article-anthropic-context-engineering, article-anthropic-components-of-agent-memory, paper-mem0] }
+      - { id: context-memory, title: "Context and memory over long tasks", about: "Let the model fetch facts through a search tool when it needs them, and decide what stays in the window, what gets summarised and what goes into a file or database.", resources: [article-anthropic-context-engineering, article-anthropic-components-of-agent-memory, paper-mem0] }
       - { id: mcp, title: "Sharing tools through MCP", about: "Put your tools behind the Model Context Protocol so that several applications can use them.", resources: [mcp-server-concepts, tutorial-mcp-build-server, practice-fastmcp] }
       - { id: agent-evals, title: "Evaluating an agent", about: "Judge the end state as well as the path, run each task several times and read the traces.", resources: [article-anthropic-agent-evals, paper-tau2-bench] }
       - { id: frameworks, title: "Agent frameworks", about: "Read what a framework does for you, such as saved state, retries and human approval, and decide whether you need it.", resources: [repo-langgraph, repo-google-adk-python], optional: true }

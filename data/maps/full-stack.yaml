@@ -17,7 +17,7 @@ sections:
       - { id: rest, title: "An API with clear rules", about: "Design routes, status codes and errors that a front end can rely on.", resources: [freecodecamp-rest-api-handbook, azure-web-api-design] }
       - { id: sql-db, title: "SQL and tables", about: "Design tables for one product and query them with joins.", resources: [sqlbolt, practice-pgexercises, fcc-introduction-sql-postgresql] }
       - { id: db-access, title: "The database from your code", about: "Query safely, and change tables with migrations kept in Git.", resources: [prisma-data-guide, odin-nodejs] }
-      - { id: api-tests, title: "Test the API", about: "Test the main routes and the errors.", resources: [nodejs-test-runner-guide] }
+      - { id: api-tests, title: "Test the API", about: "Write a first test, then send requests to the main routes and check the answers and the errors.", resources: [vitest-learn-guides, odin-nodejs, nodejs-test-runner-guide] }
       - { id: project-api, title: "Project: an API for your product", about: "Choose the product you will grow in this roadmap, such as a recipe box or a club calendar. Build its API with a real database and tests.", resources: [fcc-back-end-apis-v9] }
   - id: client
     title: "The browser side"
@@ -30,12 +30,12 @@ sections:
   - id: together
     title: "One app from end to end"
     topics:
-      - { id: framework, title: "A full-stack framework", about: "Build pages that read the database on the server. The course was written before Next.js 16.4 changed caching, so read the release post after it.", resources: [nextjs-react-foundations, nextjs-dashboard-course, nextjs-16-4-release-post] }
+      - { id: framework, title: "A full-stack framework", about: "Build pages that read the database on the server. The course was written before Next.js 16.4 changed caching, so read the release post after it.", resources: [nextjs-dashboard-course, nextjs-16-4-release-post] }
       - { id: server-client, title: "What runs where", about: "Say what may reach the browser, and keep secrets out of it.", resources: [react-server-components-reference, nextjs-data-security] }
       - { id: sign-in, title: "Accounts and permissions", about: "Add sign-in, and check ownership of every record on the server.", resources: [mdn-web-authentication-guides, nextjs-authentication-guide, owasp-authorization-cheat-sheet] }
       - { id: uploads, title: "Pictures and files", about: "Let people upload an image safely without sending it through your server.", resources: [s3-presigned-urls, owasp-file-upload-cheat-sheet] }
       - { id: other-stacks, title: "Another way to build it", optional: true, about: "Rebuild one feature with Django, Rails or server-sent HTML, and compare.", resources: [edx-cs50-web-programming, rails-getting-started-guide, hypermedia-systems-book] }
-      - { id: project-whole, title: "Project: sign-in to saved data", about: "Join your front end, server and database in one app where each person sees only their own data.", resources: [realworld-conduit-spec] }
+      - { id: project-whole, title: "Project: sign-in to saved data", about: "Bring your product together. Keep your Node API and call it from the new pages, or move its rules into the framework. Choose one, and write down why. Each person sees only their own data.", resources: [nextjs-authentication-guide, nextjs-data-security] }
   - id: release
     title: "Put it online"
     topics:
@@ -58,4 +58,4 @@ sections:
       - { id: background-work, title: "Work after the reply", optional: true, about: "Send email or process files in the background, and retry failures.", resources: [river-postgres-job-queue, redis-use-cases-docs] }
       - { id: ai-feature, title: "An AI feature", optional: true, about: "Add one narrow feature with a language model, and measure how often it is right.", resources: [building-with-claude-api-coursera, docs-owasp-llm-top-10-2025] }
       - { id: coding-agents, title: "Work with a coding agent", optional: true, about: "Hand over one feature with clear limits, and review every change.", resources: [claude-code-common-workflows, stanford-cs146s-assignments] }
-      - { id: final-project, title: "Final project: version two", about: "Ask five users what is missing, build the most useful answer, and write up what changed. Read a complete app for ideas.", resources: [full-stack-fastapi-template, tutorial-make-a-readme] }
+      - { id: final-project, title: "Final project: version two", about: "Ask five users what is missing, build the most useful answer, and write up what changed. Read a complete app for ideas.", resources: [cypress-realworld-app, tutorial-make-a-readme] }

@@ -15,7 +15,7 @@ sections:
       - { id: first-queries, title: First queries, about: "Filter, join and group tables to answer a plain question.", resources: [sqlbolt, select-star-sql, course-cs50-sql] }
       - { id: sql-practice, title: Joins until they are easy, about: "Solve exercises on a real PostgreSQL schema, without looking at the answers first.", resources: [practice-pgexercises] }
       - { id: analysis-sql, title: Window functions and CTEs, about: "Rank, compare with the row before and build a long query in readable steps.", resources: [postgresql-official-tutorial, docs-modern-sql] }
-      - { id: sql-project, title: "Project: twenty questions", about: "Load a public dataset, answer twenty questions, and speed up one query.", resources: [w-sys-sql-queries] }
+      - { id: sql-project, title: "Project: twenty questions", about: "Load a public dataset and answer twenty questions. Its last step, making one query faster, can wait until you have done indexes in the next section.", resources: [w-sys-sql-queries] }
   - id: databases
     title: Inside a database
     topics:
@@ -35,23 +35,24 @@ sections:
   - id: warehouse
     title: Warehouses and models
     topics:
-      - { id: columns-rows, title: Databases for analysis, about: "Explain why storing columns together makes large sums quick and single updates slow.", resources: [paper-duckdb, paper-column-vs-row-stores] }
+      - { id: columns-rows, title: Databases for analysis, about: "Explain why storing columns together makes large sums quick and single updates slow. Load one table into PostgreSQL and DuckDB, time the same sum in both, then read the short DuckDB paper.", resources: [paper-duckdb] }
       - { id: dimensional, title: Facts and dimensions, about: "Model a business event as a fact table with dimensions, and keep history when an address changes.", resources: [article-kimball-dimensional-techniques] }
       - { id: transform-dbt, title: Transform with dbt, about: "Turn raw tables into documented models in dependency order. To stay on your own machine, use the DuckDB edition of Jaffle Shop that its page names.", resources: [jaffle-shop-repo, repo-dbt-core] }
-      - { id: test-data, title: Test the data, about: "Check uniqueness, missing values and freshness on every run, and stop a bad load before people see it.", resources: [jaffle-shop-repo] }
+      - { id: incremental, title: Load only what changed, about: "Explain why raw data is often loaded first and changed afterwards. Turn one full load into a load of new and changed rows, then refill a past month without doubles. In the course, use the parts on loading and dbt.", resources: [article-beauchemin-functional-de, de-zoomcamp] }
+      - { id: test-data, title: Test the data, about: "Check uniqueness, missing values and freshness on every run, in dbt and in the Python step before it, and stop a bad load before people see it.", resources: [jaffle-shop-repo, pandera-repo] }
       - { id: sql-style, title: SQL others can read, about: "Agree on a style and review a model as you would review code.", resources: [docs-sql-style-guide] }
-      - { id: real-warehouses, title: How cloud warehouses work, optional: true, about: "See why storage and computing are separated, and what that does to your bill.", resources: [paper-dremel-decade, paper-snowflake-elastic-dw] }
+      - { id: real-warehouses, title: How cloud warehouses work, optional: true, about: "See why storage and computing are separated, and what that does to your bill. The last paper explains where the speed of columns comes from.", resources: [paper-dremel-decade, paper-snowflake-elastic-dw, paper-column-vs-row-stores] }
   - id: schedule
     title: Run it every day
     topics:
-      - { id: orchestrate, title: Schedules and dependencies, about: "Describe a pipeline as tasks that wait for each other, retry and can be run again for last month.", resources: [docs-apache-airflow] }
+      - { id: orchestrate, title: Schedules and dependencies, about: "Describe a pipeline as tasks that wait for each other, retry and can be run again for last month. Start with the quick start and the first tutorial, in version 3. The course shows the same ideas and may use another tool.", resources: [docs-apache-airflow, de-zoomcamp] }
       - { id: check-changes, title: Check changes before they merge, about: "Run the tests of your pipeline on every pull request.", resources: [github-skills-hello-actions, skills-test-with-actions] }
-      - { id: cloud-setup, title: Cloud storage from code, about: "Create a bucket and its access rules from a file instead of by clicking.", resources: [aws-s3-user-guide, terraform-aws-get-started] }
+      - { id: cloud-setup, title: Cloud storage from code, about: "Set a budget alert first. Then create a bucket and its access rules from a file instead of by clicking, and destroy them when you are done.", resources: [aws-control-costs, aws-s3-user-guide, aws-iam-best-practices, terraform-aws-get-started] }
       - { id: batch-project, title: "Project: a daily report", about: "Collect, load, model and test one source every morning, and prove that a failed day repairs itself. The course above has a project brief you can use.", resources: [de-zoomcamp] }
   - id: big-batch
     title: Data too large for one machine
     topics:
-      - { id: one-machine-first, title: Try one machine first, about: "Measure how far DuckDB, Polars or the shell gets you before you start a cluster.", resources: [article-cli-235x-faster-hadoop, repo-polars] }
+      - { id: one-machine-first, title: Try one machine first, about: "Measure how far DuckDB, Polars or the shell gets you before you start a cluster: take a file larger than memory, answer one question with two of them, and note time and memory. Use the user guide linked from the Polars page.", resources: [article-cli-235x-faster-hadoop, repo-polars] }
       - { id: split-work, title: Split the work, about: "Explain map, shuffle and reduce, and why moving data between machines is the slow part.", resources: [paper-mapreduce] }
       - { id: spark, title: Spark, about: "Write a job with DataFrames, find the shuffle in its plan and make it smaller.", resources: [docs-spark-sql-guide, docs-apache-spark] }
       - { id: spark-inside, title: Why Spark works, optional: true, about: "Follow how it recovers lost work and optimizes a query.", resources: [paper-spark-rdd-nsdi12, paper-spark-sql-sigmod15] }
@@ -59,7 +60,8 @@ sections:
     title: Lakes and lakehouses
     topics:
       - { id: lake-idea, title: From lake to lakehouse, about: "Say what goes wrong in a folder of files, and what a table format adds.", resources: [paper-lakehouse-cidr] }
-      - { id: iceberg, title: Tables with Iceberg, about: "Change a table's columns, go back to yesterday's version and clean up small files.", resources: [docs-iceberg-intro] }
+      - { id: iceberg, title: Tables with Iceberg, about: "Explain how snapshots let a reader see one whole version of a table while another job writes, and how columns and partitions can change without rewriting the files.", resources: [docs-iceberg-intro] }
+      - { id: lake-project, title: "Project: a table that remembers", about: "Put your daily report into an Iceberg table with Spark on your own machine. Add a column, break yesterday's load, go back to the version before it, and merge the small files.", resources: [docs-iceberg-intro, docs-spark-sql-guide] }
       - { id: delta, title: Delta Lake and the formats inside, optional: true, about: "Compare how two formats record a change safely on plain storage.", resources: [paper-delta-lake, spec-apache-iceberg, spec-delta-protocol] }
   - id: streams
     title: Data that never stops

@@ -26,21 +26,22 @@ sections:
       - { id: physical-clocks, title: Clocks that disagree, about: "Explain why two machines' clocks differ, and why the later timestamp may be the earlier event.", resources: [kleppmann-cambridge-dist-sys-notes] }
       - { id: logical-clocks, title: Logical clocks, about: "Order events by cause with Lamport and vector clocks, and add one to your own nodes.", resources: [kleppmann-cambridge-dist-sys-notes, paper-time-clocks] }
       - { id: snapshots, title: A snapshot of a running system, optional: true, about: "Record a consistent picture of all machines without stopping them.", resources: [paper-chandy-lamport-snapshots] }
-      - { id: hybrid-clocks, title: Hybrid clocks, optional: true, about: "Combine wall time with a logical counter, as several databases do.", resources: [paper-hybrid-logical-clocks, article-crdb-living-without-atomic-clocks] }
   - id: replication
     title: Copies of the data
     topics:
-      - { id: leader-follower, title: Leaders and followers, about: "Trace a write from the leader to its copies, and say what is lost when the leader dies.", resources: [course-patterns-of-distributed-systems, postgresql-high-availability] }
+      - { id: leader-follower, title: Leaders and followers, about: "Trace a write from the leader to its copies, and say what is lost when the leader dies.", resources: [kleppmann-cambridge-dist-sys-notes, course-patterns-of-distributed-systems] }
       - { id: consistency-baseball, title: What a reader may see, about: "Describe eventual consistency, reading your own writes and strong consistency with an everyday example.", resources: [paper-terry-baseball-consistency, article-vogels-eventually-consistent] }
+      - { id: replica-project, title: "Project: watch a copy fall behind", about: "Run PostgreSQL with one streaming copy in two containers. Cut the network between them, write more, and read the old value from the copy. Kill the leader, promote the copy and list the writes you lost. The first guide is all the Docker you need.", resources: [docker-learn-get-started-path, docker-compose-docs, postgresql-high-availability] }
       - { id: linearizability, title: Linearizability, about: "Decide whether a short history of reads and writes could have come from a single copy.", resources: [mit-65840-linearizability-faq, athalye-testing-linearizability, docs-jepsen-consistency-models] }
       - { id: cap, title: What CAP really says, about: "State the theorem correctly, and say why labels such as CP and AP tell you little about a database.", resources: [article-kleppmann-stop-cp-ap] }
-      - { id: quorums, title: Quorums without a leader, about: "Show why overlapping read and write groups meet, and what Dynamo does when they conflict.", resources: [paper-dynamo] }
+      - { id: quorums, title: Quorums without a leader, about: "Show why overlapping read and write groups meet, and what can go wrong when they do not.", resources: [kleppmann-cambridge-dist-sys-notes, article-vogels-eventually-consistent] }
   - id: split-data
     title: Split the data
     topics:
       - { id: consistent-hashing, title: Consistent hashing, about: "Build a hash ring, then measure how many keys move when a machine joins.", resources: [article-tom-white-consistent-hashing, w-sys-consistent-hashing, paper-consistent-hashing] }
       - { id: sharding-real, title: Sharding in practice, about: "Choose a partition key, find a hot partition, and plan how to split it.", resources: [azure-data-partitioning-guide, article-notion-sharding-postgres] }
-      - { id: membership, title: Who is in the group, about: "Spread news by gossip and detect a dead machine without a central list.", resources: [paper-swim, paper-demers-epidemic-algorithms] }
+      - { id: membership, title: Who is in the group, about: "Spread news by gossip, as in your broadcast challenge, and detect a dead machine without a central list. The notes cover gossip, the first paper the dead machine.", resources: [kleppmann-cambridge-dist-sys-notes, paper-swim, paper-demers-epidemic-algorithms] }
+      - { id: dynamo, title: "Dynamo: ring and quorums together", about: "Follow one write through the hash ring, the quorum and a conflict, and say what the design gives up to stay writable.", resources: [paper-dynamo] }
   - id: consensus
     title: Agreement
     topics:
@@ -56,8 +57,9 @@ sections:
     topics:
       - { id: isolation, title: Isolation on one machine, about: "Show each anomaly with two open sessions of a real database before spreading it over many.", resources: [kleppmann-transactions-myths, repo-hermitage] }
       - { id: two-phase-commit, title: Two-phase commit, about: "Walk through both phases, and explain who is stuck when the coordinator dies.", resources: [paper-trail-two-phase-commit] }
-      - { id: sagas, title: Sagas and the outbox, about: "Replace one large transaction by steps that can be undone, and never lose the message between them.", resources: [docs-azure-saga-pattern, article-debezium-outbox] }
+      - { id: sagas, title: Sagas and the outbox, about: "Replace one large transaction by steps that can be undone. Code an outbox, kill the program between saving and sending, and show that no message is lost, though one may be sent twice. The first guide uses Node; any language will do.", resources: [fcc-outbox-node, docs-azure-saga-pattern, article-debezium-outbox] }
       - { id: durable-execution, title: Durable execution, optional: true, about: "Write a long process as ordinary code that resumes after a crash.", resources: [docs-temporal-durable-execution, temporal-101-go-exercises] }
+      - { id: hybrid-clocks, title: Hybrid clocks, optional: true, about: "Combine wall time with a logical counter, as several databases do.", resources: [paper-hybrid-logical-clocks, article-crdb-living-without-atomic-clocks] }
       - { id: global-databases, title: Transactions around the world, optional: true, about: "See how Spanner and its successors combine consensus, commit and clocks.", resources: [paper-spanner, docs-cockroachdb-architecture-overview] }
   - id: logs-streams
     title: Logs and streams

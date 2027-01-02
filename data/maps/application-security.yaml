@@ -21,12 +21,12 @@ sections:
     about: "For each flaw: learn how it works, try it in the lab, then fix it in code. The fix is the goal."
     topics:
       - { id: top-ten, title: The OWASP Top 10, about: "Know the ten groups of the 2025 list, and which of them your application is most exposed to.", resources: [docs-owasp-top10-2025, lf-owasp-top-ten-skf100] }
-      - { id: injection, title: Injection, about: "Show how text becomes a command, and close the hole with parameters instead of filters.", resources: [basics-of-web-application-security, practice-portswigger-web-academy] }
-      - { id: xss, title: Cross-site scripting, about: "Escape output for the place it lands in, and add a content policy as a second wall.", resources: [docs-owasp-xss-prevention-cheat-sheet, docs-mdn-csp, practice-portswigger-web-academy] }
-      - { id: csrf-cors, title: Requests from another site, about: "Say which requests a strange page can send as your user, and what CORS does and does not stop.", resources: [docs-owasp-csrf-cheat-sheet, mdn-cors] }
+      - { id: injection, title: Injection, about: "Show how text becomes a command, and close the hole with parameters instead of filters. Take the SQL injection labs, then the ones on OS commands and file paths.", resources: [practice-portswigger-web-academy, basics-of-web-application-security] }
+      - { id: xss, title: Cross-site scripting, about: "Escape output for the place it lands in, and add a content policy as a second wall.", resources: [practice-portswigger-web-academy, docs-owasp-xss-prevention-cheat-sheet, docs-mdn-csp] }
+      - { id: csrf-cors, title: Requests from another site, about: "Say which requests a strange page can send as your user, and what CORS does and does not stop.", resources: [mdn-cors, practice-portswigger-web-academy, docs-owasp-csrf-cheat-sheet] }
       - { id: access-control, title: Broken access control, about: "Check on the server, for every request, that this user may touch this record.", resources: [owasp-authorization-cheat-sheet, practice-portswigger-web-academy] }
       - { id: ssrf, title: Server-side request forgery, about: "Stop a user from making your server fetch an address inside your network. Take the SSRF labs, then the SSRF page of the cheat sheets.", resources: [practice-portswigger-web-academy, docs-owasp-cheat-sheet-series] }
-      - { id: uploads, title: File uploads, about: "Accept a file without letting it run, overwrite another or fill the disk.", resources: [owasp-file-upload-cheat-sheet] }
+      - { id: uploads, title: File uploads, about: "Accept a file without letting it run, overwrite another or fill the disk.", resources: [practice-portswigger-web-academy, owasp-file-upload-cheat-sheet] }
       - { id: fix-project, title: "Project: find it and fix it", about: "Repair vulnerable code level by level until both the attack and the tests are satisfied.", resources: [github-secure-code-game, owasp-webgoat] }
   - id: identity
     title: Who is it and what may they do
@@ -43,7 +43,7 @@ sections:
     topics:
       - { id: use-crypto, title: Use encryption without inventing it, about: "Pick the right ready-made tool for hashing, encrypting and signing, and say what each one promises.", resources: [article-latacora-cryptographic-right-answers, repo-pyca-cryptography] }
       - { id: tls, title: Encrypt traffic, about: "Explain what TLS proves and hides, and set a server up with a current configuration.", resources: [docs-mozilla-server-side-tls, article-illustrated-tls13] }
-      - { id: secrets, title: Keep secrets out of code, about: "Find a leaked key, replace it, and give programs short-lived ones from a store.", resources: [owasp-wrongsecrets, vault-foundations] }
+      - { id: secrets, title: Keep secrets out of code, about: "Find a leaked key by hand and with a scanner, replace it, and give programs short-lived ones from a store.", resources: [owasp-wrongsecrets, repo-trivy, vault-foundations] }
       - { id: crypto-deeper, title: How encryption works and breaks, optional: true, about: "Attack weak schemes yourself to see why you should not design one.", resources: [practice-cryptohack, practice-cryptopals, book-joy-of-cryptography] }
   - id: apis
     title: APIs
@@ -56,14 +56,14 @@ sections:
     topics:
       - { id: requirements, title: Write what secure means, about: "Choose the checks that fit your application from a public standard, and turn them into tests.", resources: [docs-owasp-proactive-controls, repo-owasp-asvs] }
       - { id: static-analysis, title: Tools that read code, about: "Run a scanner on every pull request, tune out the noise, and write one rule of your own.", resources: [repo-semgrep, repo-github-codeql] }
-      - { id: manual-testing, title: Test by hand, about: "Follow a testing guide against your own running application and report what you find.", resources: [repo-owasp-wstg] }
+      - { id: manual-testing, title: Test by hand, about: "Follow a testing guide against your own running application, let a scanner such as ZAP look for the simple mistakes, and report what you find.", resources: [repo-owasp-wstg] }
       - { id: fuzzing, title: Fuzzing, optional: true, about: "Let a tool throw millions of odd inputs at a parser until it breaks.", resources: [go-fuzzing-tutorial, tutorial-google-libfuzzer, book-fuzzing-book] }
       - { id: memory-safety, title: Memory safety, optional: true, about: "For C and C++: why these bugs are so serious, and what compilers and safer languages change.", resources: [docs-openssf-compiler-hardening, article-android-eliminating-memory-safety] }
   - id: supply-chain
     title: Code you did not write
     topics:
       - { id: dependencies, title: Dependencies, about: "List what you ship, scan it, update it on purpose, and hesitate before adding more.", resources: [repo-trivy, npm-security-best-practices] }
-      - { id: pipeline, title: The build pipeline, about: "Stop an outsider's pull request from reaching your secrets or your releases.", resources: [docs-gha-secure-use, article-securitylab-pwn-requests, article-securitylab-untrusted-input, repo-zizmor] }
+      - { id: pipeline, title: The build pipeline, about: "Stop an outsider's pull request from reaching your secrets or your releases.", resources: [docs-owasp-top10-cicd-risks, docs-gha-secure-use, article-securitylab-pwn-requests, article-securitylab-untrusted-input, repo-zizmor] }
       - { id: signing, title: Lists and signatures, about: "Publish what is inside a release, and let others check where it was built.", resources: [sigstore-lfs182, docs-slsa-spec-v1, cyclonedx-guides] }
       - { id: case-xz, title: Learn from a real attack, about: "Follow how a patient attacker entered a small project, and list what might have caught it sooner.", resources: [article-xz-timeline, arxiv-oss-supply-chain-taxonomy] }
   - id: running-systems
@@ -77,7 +77,7 @@ sections:
     title: Notice and respond
     topics:
       - { id: logs, title: Logs that help, about: "Record who did what, without writing passwords or personal data into the log.", resources: [docs-owasp-logging-cheat-sheet] }
-      - { id: reports, title: Handle a reported flaw, about: "Take a report, judge how urgent it is, fix it and tell the people affected.", resources: [] }
+      - { id: reports, title: Handle a reported flaw, about: "Publish where to report a flaw. Judge one by its severity and by whether it is already being exploited, fix it, and tell those affected. If you sell software in the EU, check your reporting duties under the Cyber Resilience Act.", resources: [] }
       - { id: incident, title: When someone gets in, about: "Contain, remove and recover in order, and keep the evidence.", resources: [docs-nist-sp-800-61r3, docs-mitre-attack] }
       - { id: programme, title: Security in everyday work, about: "Put a few checks at each stage of development, and make the safe way the easy way.", resources: [docs-nist-ssdf-800-218, owasp-developer-guide] }
   - id: ai-features

@@ -31,7 +31,7 @@ sections:
       - { id: tdd, title: "Test-driven development", about: "Work in the red, green, refactor rhythm on small problems, then judge for yourself where it helps.", resources: [cyber-dojo, tdd-with-python-obey-the-testing-goat, talk-cooper-tdd-where-did-it-all-go-wrong, is-tdd-dead, book-tdd-by-example-beck] }
       - { id: browser-tests, title: "Tests through the browser", about: "Test a few important user paths, and remove the causes of tests that fail at random.", resources: [playwright-getting-started, playwright-best-practices, fowler-eradicating-nondeterminism-tests] }
       - { id: property-tests, title: "Rules, random cases and planted faults", about: "State a rule that always holds and let the computer look for a case that breaks it, then plant small faults and see which ones your tests miss.", resources: [wlaschin-property-based-testing-talk, hypothesis-docs, w-property-tests, mutmut, strykerjs-mutation-testing], optional: true }
-      - { id: project-ci, title: "Project: a pipeline worth having", about: "Run formatting, checks and tests on every push, in a few minutes, and make a failure easy to read.", resources: [w-ci-pipeline, skills-test-with-actions, github-actions-docs] }
+      - { id: project-ci, title: "Project: a pipeline worth having", about: "Set up a formatter, a linter and a type checker, run them with the tests on every push in a few minutes, and make a failure easy to read. Ruff and mypy are for Python; other languages have tools like them.", resources: [w-ci-pipeline, ruff-docs, mypy-docs, docs-pre-commit, skills-test-with-actions, github-actions-docs] }
   - id: review
     title: "Working in the same code"
     about: "Pull requests, reviews and branches that stay short."
@@ -51,14 +51,14 @@ sections:
       - { id: coupling, title: "Coupling and cohesion", about: "Say how two parts depend on each other, and when that is a problem and when it is not.", resources: [khononov-balancing-coupling-goto, bache-racing-car-katas] }
       - { id: large-changes, title: "Large changes without stopping", about: "Change an interface or a database while everything keeps working, and replace an old system piece by piece.", resources: [parallel-change-pattern, evolutionary-database-design, article-patterns-legacy-displacement], optional: true }
       - { id: technical-debt, title: "Choosing which debt to pay", about: "Use the change history to find the code that costs the most, and argue for fixing that part.", resources: [tornhill-prioritizing-technical-debt, code-maat], optional: true }
-      - { id: project-refactor, title: "Project: tidy an old program of yours", about: "Put tests around an old project, refactor it in ten small commits and show before and after.", resources: [bache-supermarket-receipt-kata, w-profiling-session] }
+      - { id: project-refactor, title: "Project: tidy an old program of yours", about: "Put tests around an old project, refactor it in ten small commits and show before and after.", resources: [bache-supermarket-receipt-kata, gilded-rose-kata] }
   - id: requirements
     title: "Building the right thing"
     about: "Find out what is needed before you build it, and plan in small pieces."
     topics:
       - { id: find-needs, title: "Finding out what people need", about: "Ask about the problem and not the feature, and watch how people manage now.", resources: [18f-guides, penzenstadler-requirements-engineering] }
       - { id: write-requirements, title: "Requirements that can be checked", about: "Write what must happen and how well, so that two people would agree whether it is done.", resources: [ears-requirements-syntax, mendez-requirements-engineering-lectures] }
-      - { id: user-stories, title: "Thin slices, estimates and plans", about: "Cut a feature into slices that each help somebody, agree on examples that show a slice works, and give a range and not a date.", resources: [coursera-alberta-agile-planning, fowler-purpose-of-estimation, mcconnell-software-estimation-se-radio] }
+      - { id: user-stories, title: "Thin slices, estimates and plans", about: "Cut a feature into slices that each help somebody, agree on examples that show a slice works, and give a range and not a date.", resources: [coursera-alberta-agile-planning, coursera-alberta-client-needs-requirements, fowler-purpose-of-estimation, mcconnell-software-estimation-se-radio] }
       - { id: domain-language, title: "One language with the experts", about: "Map the events of a business with the people who know it, and use their words in the code.", resources: [evans-what-is-ddd-2019, eventstorming-glossary-cheat-sheet], optional: true }
       - { id: project-specification, title: "Project: specify one small product", about: "Interview two people about a problem, then write a specification of two pages that someone else could build from.", resources: [lf-lfd141-it-specification-basics] }
   - id: writing
@@ -74,6 +74,7 @@ sections:
     title: "Releasing and owning it"
     about: "Code does its work only when it runs for someone."
     topics:
+      - { id: security-basics, title: "Security in everyday work", about: "Keep secrets out of the code, check input, update dependencies with care, and ask what could go wrong before you build.", resources: [docs-openssf-concise-guide-secure-software, docs-owasp-proactive-controls, docs-owasp-top10-2025, threat-modeling-guide-software-teams] }
       - { id: delivery, title: "Small releases, often", about: "Explain why many small releases are safer than one large one, and build the path to production.", resources: [article-fowler-continuous-integration, fcc-cicd-handbook, allspaw-hammond-10-deploys, book-continuous-delivery-humble-farley] }
       - { id: feature-flags, title: "Switching features on slowly", about: "Release code that is turned off, show it to a few people, and remove the flag later.", resources: [openfeature-five-minutes, article-hodgson-feature-toggles] }
       - { id: incidents, title: "When it breaks, and learning from it", about: "Take a clear role and stop the harm first, then write a review that explains how the mistake made sense at the time.", resources: [docs-pagerduty-incident-response, article-sre-postmortem-culture, repo-danluu-post-mortems, majors-observability-ndc, cook-how-complex-systems-fail-talk] }

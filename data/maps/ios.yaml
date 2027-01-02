@@ -16,6 +16,7 @@ sections:
       - { id: xcode, title: "Xcode, previews and the simulator", about: "Create an app, change it, and see the result in a preview and on a simulator.", resources: [apple-develop-in-swift-tutorials] }
       - { id: views, title: "Views and layout", about: "Build a screen from text, images and stacks, and split it into small views.", resources: [apple-develop-in-swift-tutorials, youtube-stanford-cs193p-2025] }
       - { id: lists, title: "Lists and custom types", about: "Show a list of your own data, and add and remove items.", resources: [apple-develop-in-swift-tutorials, apple-app-dev-training] }
+      - { id: debug, title: "Find out why it crashed", about: "Read the crash message in Xcode, stop at a breakpoint just before it, and look at the values there. Use Apple's tutorial on finding and fixing a bug; leave its unit tests for later.", resources: [apple-develop-in-swift-tutorials] }
       - { id: project-card, title: "Project: a one-screen app", about: "Build a small tool you would use, such as a tip calculator or packing list, without following steps.", resources: [apple-develop-in-swift-tutorials] }
   - id: state-nav
     title: "State and navigation"
@@ -30,8 +31,8 @@ sections:
   - id: data
     title: "Data and concurrency"
     topics:
-      - { id: async, title: "Async and await", about: "Wait for a slow task without freezing the screen, and cancel it when the person leaves.", resources: [wwdc21-meet-async-await-swift, video-wwdc25-embracing-swift-concurrency] }
-      - { id: network, title: "Data from the internet", about: "Download JSON, decode it into your types, and show loading and error states. The talk is built around one network request; practise with the types from your last project.", resources: [wwdc21-meet-async-await-swift] }
+      - { id: async, title: "Async and await", about: "Wait for a slow task without freezing the screen, and cancel it when the person leaves.", resources: [video-wwdc25-embracing-swift-concurrency, wwdc21-meet-async-await-swift] }
+      - { id: network, title: "Data from the internet", about: "Download JSON, decode it into your types, and show loading and error states. Apple's Earthquakes tutorial does this step by step.", resources: [apple-app-dev-training, wwdc21-meet-async-await-swift] }
       - { id: swiftdata, title: "Save data with SwiftData", about: "Define models, show them in a view and change them, and keep them after a restart.", resources: [wwdc23-meet-swiftdata, wwdc26-swiftdata-codealong] }
       - { id: actors, title: "Share state between tasks safely", about: "Say what the main actor protects, and fix a data race that the compiler reports.", resources: [wwdc21-protect-mutable-state-swift-actors, wwdc22-eliminate-data-races-swift-concurrency, swift-6-migration-guide] }
       - { id: project-data, title: "Project: an app that reads and saves", about: "Load from a public web service, save favourites, and keep working in flight mode.", resources: [youtube-stanford-cs193p-2025, apple-app-dev-training] }
@@ -49,7 +50,7 @@ sections:
     topics:
       - { id: notifications, title: "Notifications", about: "Ask at a good moment, schedule a local notification, and open the right screen from it.", resources: [apple-user-notifications] }
       - { id: background, title: "Work in the background", about: "Choose the right kind of background task, and explain why iOS may delay it.", resources: [apple-choosing-background-strategies] }
-      - { id: app-intents, title: "Actions for Siri and Shortcuts", about: "Offer one action of your app to Shortcuts, Spotlight and Siri.", resources: [wwdc25-get-to-know-app-intents, apple-app-intents-docs, wwdc24-app-intents-core-features] }
+      - { id: app-intents, title: "Actions for Siri and Shortcuts", about: "Offer one action of your app to Shortcuts, Spotlight and Siri.", resources: [wwdc25-get-to-know-app-intents, apple-app-intents-docs, wwdc26-app-available-to-siri] }
       - { id: sign-in, title: "Sign-in with passkeys", optional: true, about: "Let people create an account and return without a password.", resources: [wwdc22-meet-passkeys] }
       - { id: purchases, title: "Purchases and subscriptions", optional: true, about: "Show a product, take a test payment and unlock what was bought.", resources: [wwdc21-storekit-2] }
       - { id: push, title: "Messages from your server", optional: true, about: "Send a remote notification from a server you run. Needs basic back-end skills.", resources: [apple-remote-notification-server] }
@@ -76,4 +77,6 @@ sections:
     topics:
       - { id: on-device-ai, title: "A language model on the device", optional: true, about: "Add one small feature with Apple's on-device model, and handle phones that lack it.", resources: [wwdc25-meet-foundation-models-framework, wwdc25-foundation-models-code-along, apple-foundation-models-tool-calling] }
       - { id: uikit, title: "UIKit in older apps", optional: true, about: "Read and change a screen in an app that is not all SwiftUI. Apple's Today tutorial uses UIKit.", resources: [apple-app-dev-training] }
+      - { id: widgets, title: "A Home Screen widget", optional: true, about: "Show one useful thing from your app on the Home Screen, and keep it fresh.", resources: [] }
       - { id: whats-new, title: "What changed in 2026", optional: true, about: "Pick two new SwiftUI features, and decide whether your app gains from them.", resources: [wwdc26-whats-new-swiftui, docs-swift-64-release] }
+      - { id: coding-agents, title: "Coding agents for Swift", optional: true, about: "Let an agent make one change, then check it with your tests, the compiler's concurrency checks and a real phone.", resources: [claude-code-common-workflows, swift-concurrency-agent-skill] }

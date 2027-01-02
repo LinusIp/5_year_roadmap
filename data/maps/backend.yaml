@@ -10,13 +10,13 @@ sections:
       - { id: terminal, title: "The command line", about: "Move around, run programs, read a file and search inside it.", resources: [ubuntu-command-line-beginners, tutorial-swcarpentry-unix-shell, missing-semester] }
       - { id: python, title: "Programming in Python", about: "Write small programs with functions, lists, dictionaries and files. Already write Python? Do a few exercises and go on.", resources: [fcc-python-programming-fundamentals, automate-the-boring-stuff, exercism-python-track] }
       - { id: git, title: "Git and pull requests", about: "Commit, branch, resolve a conflict and open a pull request.", resources: [ms-learn-introduction-to-git, github-skills-introduction, github-skills-resolve-merge-conflicts, book-pro-git] }
-      - { id: project-script, title: "Project: a program that saves data", about: "Write a command-line habit tracker that stores entries and has a clear README. Add the tests later, in the testing section.", resources: [byox-command-line-tool, automate-the-boring-stuff] }
+      - { id: project-script, title: "Project: a program that saves data", about: "Write a command-line habit tracker in its own environment, with pinned packages and type hints on its functions. Store entries and write a clear README. Add the tests later, in the testing section.", resources: [byox-command-line-tool, uv-docs, docs-python-typing-best-practices, automate-the-boring-stuff] }
   - id: web
     title: "What happens in a request"
     topics:
       - { id: how-web, title: "Clients, servers and names", about: "Follow a request from a web address to a server and back.", resources: [mdn-how-the-web-works, mdn-domain-name, mdn-server-side-first-steps] }
       - { id: http, title: "HTTP", about: "Read a raw request and response, and choose a method and a status code.", resources: [mdn-http-overview, mdn-http-request-methods, mdn-http-docs] }
-      - { id: call-api, title: "Call someone else's API", about: "Send a request from code, read JSON, and try again safely when it fails.", resources: [w-py-api-client, rfc-8259-json] }
+      - { id: call-api, title: "Call someone else's API", about: "Send a request from code, read JSON, set a time limit, and try again safely when it fails. Start with the book's chapters on the web and on JSON. Leave the project's recorded tests until the testing section.", resources: [automate-the-boring-stuff, w-py-api-client, rfc-8259-json] }
   - id: first-api
     title: "Your first API"
     topics:
@@ -34,12 +34,12 @@ sections:
   - id: databases
     title: "Databases"
     topics:
-      - { id: sql, title: "Ask questions with SQL", about: "Filter, join and group rows from several tables.", resources: [sqlbolt, practice-pgexercises, sql-murder-mystery, w-sys-sql-queries] }
+      - { id: sql, title: "Ask questions with SQL", about: "Filter, join and group rows from several tables.", resources: [sqlbolt, practice-pgexercises, sql-murder-mystery] }
       - { id: modelling, title: "Design tables", about: "Turn a description into tables, keys and constraints that keep bad data out.", resources: [course-cs50-sql, fcc-introduction-sql-postgresql, article-postgres-wiki-dont-do-this] }
       - { id: db-from-code, title: "Use the database from your code", about: "Query safely with parameters, and say what an ORM hides from you.", resources: [tutorial-sqlalchemy-unified, fowler-orm-hate] }
       - { id: transactions, title: "Transactions", about: "Keep two people from selling the same seat, and name what each isolation level allows.", resources: [postgresql-official-tutorial, kleppmann-transactions-myths, docs-postgres-transaction-isolation, repo-hermitage] }
-      - { id: indexes, title: "Indexes and slow queries", about: "Read a query plan, add one index, and show the time it saved.", resources: [book-use-the-index-luke, docs-postgres-using-explain, postgresql-performance-tips] }
-      - { id: migrations, title: "Change a live database", about: "Alter a table in steps that old and new code can both use.", resources: [article-gocardless-zero-downtime-pg-migrations, strong-migrations] }
+      - { id: indexes, title: "Indexes and slow queries", about: "Read a query plan, add one index, and show the time it saved.", resources: [book-use-the-index-luke, docs-postgres-using-explain, postgresql-performance-tips, w-sys-sql-queries] }
+      - { id: migrations, title: "Change tables safely", about: "Keep every table change as a numbered migration in Git. Then alter a live table in steps that old and new code can both use. Strong Migrations is a Rails tool, but its list of dangerous changes holds for any language.", resources: [prisma-data-guide, article-gocardless-zero-downtime-pg-migrations, strong-migrations] }
       - { id: nosql, title: "Other kinds of database", optional: true, about: "Compare key-value and document stores with PostgreSQL for one real need.", resources: [prisma-data-guide, dynamodb-data-modeling] }
       - { id: project-db, title: "Project: bookings that cannot collide", about: "Move the notes API to PostgreSQL, then add bookings with constraints, and prove that two requests at once cannot take one slot.", resources: [postgresql-official-tutorial, postgresql-explicit-locking] }
   - id: testing
@@ -48,18 +48,20 @@ sections:
       - { id: unit-tests, title: "First tests", about: "Test a function, a rule and an error case.", resources: [msl-test-python-pytest, article-practical-test-pyramid] }
       - { id: api-tests, title: "Test the API with a real database", about: "Run requests against the whole app, and start each test from clean data. The book uses Django; the ideas carry over.", resources: [docs-fastapi-tutorial, fastapi-best-practices-repo, tdd-with-python-obey-the-testing-goat] }
       - { id: refactoring, title: "Clear code, and how to get there", about: "Improve messy code in small steps with the tests green throughout, and move business rules out of the routes.", resources: [gilded-rose-kata, fowler-preparatory-refactoring-example, fowler-dependency-injection] }
+      - { id: coding-agents, title: "Work with a coding agent", about: "Ask for a small change, read every line of it, and let your tests judge it. Never give it production passwords or data.", resources: [claude-code-common-workflows, skills-getting-started-copilot] }
   - id: security
     title: "Sign-in and security"
     topics:
       - { id: passwords, title: "Passwords, passkeys and sessions", about: "Store passwords properly, keep people signed in, sign them out everywhere, and say why passkeys are safer.", resources: [mdn-web-authentication-guides, docs-mdn-http-cookies, docs-owasp-password-storage-cheat-sheet, docs-lucia-auth, webdev-passkey-registration] }
+      - { id: browser-access, title: "When a browser calls your API", about: "Allow only the sites you mean to with CORS, say what CORS does not protect, and stop forged requests when you sign people in with cookies.", resources: [mdn-cors, docs-owasp-csrf-cheat-sheet] }
       - { id: permissions, title: "Who may do what", about: "Check permission for each record and each request, not only for each page.", resources: [oso-authorization-academy, owasp-authorization-cheat-sheet] }
       - { id: oauth, title: "Sign in with another account", about: "Explain each step of OAuth and OpenID Connect, and what a token proves.", resources: [video-oauth-oidc-plain-english, article-parecki-oauth2-simplified, owasp-oauth2-cheat-sheet, rfc-8725-jwt-bcp] }
-      - { id: common-attacks, title: "Common attacks on APIs", about: "Try injection and broken access control in practice labs, then close the same holes in your own API. Test only systems you own or labs made for it.", resources: [docs-owasp-top10-2025, practice-portswigger-web-academy, docs-owasp-api-security-top10-2023] }
-      - { id: project-secure, title: "Project: accounts and a threat model", about: "Add sign-up, sign-in and ownership to your API. List what could go wrong, then test that it cannot.", resources: [threat-modeling-guide-software-teams, owasp-crapi] }
+      - { id: common-attacks, title: "Common attacks on APIs", about: "Try injection and broken access control in practice labs, close the same holes in your own API, and limit how often one client may call it. Test only systems you own or labs made for it.", resources: [docs-owasp-top10-2025, practice-portswigger-web-academy, docs-owasp-api-security-top10-2023, article-stripe-rate-limiters] }
+      - { id: project-secure, title: "Project: accounts and a threat model", about: "Add sign-up, sign-in and ownership to your API. List what could go wrong, then test that it cannot.", resources: [threat-modeling-guide-software-teams, owasp-authorization-cheat-sheet] }
   - id: deploy
     title: "Put it online"
     topics:
-      - { id: containers, title: "Containers", about: "Pack your app and its database so that both start with one command.", resources: [docker-learn-get-started-path, fcc-docker-handbook, docker-compose-docs, docker-build-best-practices] }
+      - { id: containers, title: "Containers", about: "Pack your app and its database so that both start with one command. Then start crAPI, a practice app with several services, and attack it on your own machine only.", resources: [docker-learn-get-started-path, fcc-docker-handbook, docker-compose-docs, docker-build-best-practices, owasp-crapi] }
       - { id: config, title: "Settings and secrets", about: "Keep configuration out of the code, and passwords out of Git and images.", resources: [docs-twelve-factor-app, docker-build-secrets] }
       - { id: linux-server, title: "A Linux server", about: "Connect, install, read logs, set a firewall and keep it updated.", resources: [ubuntu-server-docs, repo-how-to-secure-a-linux-server, lfs101-intro-linux] }
       - { id: pipeline, title: "Test and release on every push", about: "Run tests, build an image and release it without typing commands by hand.", resources: [github-skills-hello-actions, fcc-cicd-handbook, docs-gha-publish-docker-images] }
@@ -68,13 +70,13 @@ sections:
     title: "Work outside the request"
     topics:
       - { id: caching, title: "Caching", about: "Cache one slow answer, decide when it expires, and measure the gain.", resources: [mdn-http-caching, redis-use-cases-docs, azure-caching-guidance] }
-      - { id: jobs, title: "Background jobs", about: "Send email or resize an image after you reply, and survive a crash halfway.", resources: [rabbitmq-tutorials-code, river-postgres-job-queue] }
+      - { id: jobs, title: "Background jobs", about: "Send email or resize an image after you reply, and survive a crash halfway.", resources: [rabbitmq-tutorials-code, redis-use-cases-docs, azure-competing-consumers] }
       - { id: idempotency, title: "Retries without doing it twice", about: "Make a payment request safe to repeat.", resources: [article-aws-timeouts-retries-jitter, stripe-idempotent-requests-docs, article-brandur-idempotency-keys-postgres] }
       - { id: files, title: "File uploads", about: "Take large files straight into storage, and refuse dangerous ones.", resources: [s3-presigned-urls, owasp-file-upload-cheat-sheet] }
       - { id: realtime, title: "Live updates", about: "Push messages to a browser, and choose between event streams and WebSockets.", resources: [mdn-server-sent-events, socketio-tutorial] }
       - { id: events, title: "Events between services", optional: true, about: "Publish what happened once, let others react, and avoid losing events.", resources: [fowler-event-driven-talk, kafka-quickstart, article-debezium-outbox] }
-      - { id: other-apis, title: "GraphQL and gRPC", optional: true, about: "Say when either one beats a plain HTTP API.", resources: [docs-graphql-learn, shopify-graphql-design-tutorial, grpc-go-basics-tutorial] }
-      - { id: project-webhooks, title: "Project: reliable webhooks", about: "Deliver signed events to another server, retry with growing pauses, and never process one twice.", resources: [standard-webhooks-spec, river-postgres-job-queue] }
+      - { id: other-apis, title: "GraphQL and gRPC", optional: true, about: "Say when either one beats a plain HTTP API.", resources: [docs-graphql-learn, shopify-graphql-design-tutorial, tutorial-grpc-introduction] }
+      - { id: project-webhooks, title: "Project: reliable webhooks", about: "Deliver signed events to another server, retry with growing pauses, and never process one twice.", resources: [standard-webhooks-spec, rabbitmq-tutorials-code, article-aws-timeouts-retries-jitter] }
   - id: operate
     title: "Run it well"
     topics:

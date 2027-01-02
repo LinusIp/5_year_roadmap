@@ -13,7 +13,7 @@ sections:
   - id: data
     title: Everything is bits
     topics:
-      - { id: binary-hex, title: Whole numbers in binary and hex, about: "Convert small numbers, explain negative numbers and say why a counter can overflow.", resources: [crashcourse-computer-science, nptel-digital-circuits-chattopadhyay] }
+      - { id: binary-hex, title: Whole numbers in binary and hex, about: "Convert small numbers, explain negative numbers and say why a counter can overflow. Take only the first lessons of the second course, on number systems.", resources: [crashcourse-computer-science, nptel-switching-circuits-logic-design] }
       - { id: fractions, title: Fractions and rounding, about: "Explain why 0.1 + 0.2 is not exactly 0.3 and how to compare such numbers.", resources: [python-floating-point, paper-goldberg-floating-point] }
       - { id: text-encoding, title: Text and Unicode, about: "Say what an encoding is, and fix text that shows strange characters.", resources: [article-joel-unicode] }
       - { id: bit-tricks, title: "Practice: bit puzzles", about: "Test, set and count bits using only a few operators. The exercise is in C, which the broad course above teaches.", resources: [w-c-bit-tricks, video-mit6172-3-bit-hacks] }
@@ -26,6 +26,7 @@ sections:
       - { id: assembly, title: Instructions and registers, about: "Read and write a few lines of assembly and follow a function call on the stack.", resources: [easy-risc-v, ripes, course-ost2-arch1001-x86-64-asm] }
       - { id: pipeline, title: How processors go faster, about: "Explain pipelining, branch prediction and why one slow step stalls the rest.", resources: [ripes, course-hmc-e85-harris, mutlu-eth-ddca-spring2026, harris-ddca] }
       - { id: caches, title: The memory hierarchy, about: "Explain why reading neighbouring data is fast and jumping around is slow.", resources: [ripes, cs61c, talk-meyers-cpu-caches-why-you-care] }
+      - { id: many-cores-gpu, title: Many cores and the GPU, optional: true, about: "Say why processors gained more cores instead of more speed, and which kind of work suits a GPU. Take only the GPU lectures of the course, and keep the glossary open beside them.", resources: [mutlu-eth-ddca-spring2026, docs-modal-gpu-glossary] }
       - { id: emulator-project, title: "Project: an emulator", optional: true, about: "Write a program that runs programs made for a small old machine.", resources: [byox-emulator] }
   - id: running-code
     title: How your code runs
@@ -63,6 +64,7 @@ sections:
     title: Theory and limits
     topics:
       - { id: logic-proof, title: "Logic, sets and proof", about: "Read a claim with for all and there exists in it, and write a short proof by induction.", resources: [mit-6-1200j-spring-2024-youtube, book-of-proof, mit-6-042j-mathematics-for-cs-spring-2015] }
+      - { id: algorithm-cost, title: The cost of an algorithm, about: "Say how the work grows with the input, and compare searching a sorted list with searching an unsorted one. The map on data structures and algorithms goes further.", resources: [fcc-big-o-explained, hello-algo, cmu-15122-binary-search] }
       - { id: automata, title: Finite automata and patterns, about: "Describe a pattern as a small machine with states and link it to regular expressions.", resources: [mit-18-404j-fall-2020-youtube, article-rsc-regexp-simple-fast] }
       - { id: regex-project, title: "Project: a tiny pattern matcher", about: "Write a matcher for letters, dots and stars and test it against your language's own.", resources: [article-pike-kernighan-regex-matcher, w-regex-engine-mini] }
       - { id: computability, title: What no program can do, about: "Explain the halting problem and why it rules out a perfect bug finder.", resources: [mit-18-404j-fall-2020-youtube, cmu-15-251-great-ideas-in-tcs, sipser-introduction-to-the-theory-of-computation-3e] }
@@ -74,4 +76,5 @@ sections:
       - { id: databases, title: Where data lives, about: "Ask questions of a database and explain why it is safer than a pile of files.", resources: [sqlbolt, course-cs50-sql] }
       - { id: many-machines, title: Many machines at once, about: "Explain why networks and clocks make several computers harder than one.", resources: [berglund-distributed-systems-one-lesson, fcc-intro-distributed-systems, kleppmann-distributed-systems] }
       - { id: estimate, title: Numbers for rough estimates, about: "Guess whether a design will take a microsecond or a minute before building it.", resources: [napkin-math-repo] }
+      - { id: together-project, title: "Project: a small key-value store", about: "Keep data on disk, find it quickly and lose nothing when the program stops halfway: files, a tree and system calls in one program. Read how the small Python store works, then add a log that survives crashes.", resources: [article-500l-dbdb, w-sys-wal] }
       - { id: systems-course, title: One deep systems course, optional: true, about: "Take the labs on data, machine code, caches, memory and proxies as one piece of work.", resources: [cmu-15-213, csapp-labs] }

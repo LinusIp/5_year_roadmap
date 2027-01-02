@@ -23,10 +23,10 @@ sections:
     title: "JavaScript in the browser"
     topics:
       - { id: js-basics, title: "Values, conditions, loops and functions", about: "Write small functions that pass their tests.", resources: [course-mdn-core-scripting, book-javascript-info, odin-javascript-exercises] }
-      - { id: js-debug, title: "Find and fix mistakes", about: "Read an error message, print values and narrow a fault down to one line.", resources: [mdn-what-went-wrong] }
+      - { id: js-debug, title: "Find and fix mistakes", about: "Read an error message, pause the code with a breakpoint in the browser's developer tools, and narrow a fault down to one line. Use the book's chapter on debugging in the browser.", resources: [mdn-what-went-wrong, book-javascript-info] }
       - { id: js-data, title: "Arrays and objects", about: "Store, search and reshape lists of records.", resources: [book-eloquent-javascript, exercism-javascript-track, fcc-javascript-v9] }
-      - { id: dom, title: "Change the page and react to people", about: "Find elements, update them, and respond to clicks, typing and submitted forms.", resources: [javascript30-repo, book-javascript-info] }
-      - { id: js-async, title: "Fetch data and keep it", about: "Fetch data with async and await, show loading and error states, and keep some of it between visits.", resources: [talk-roberts-event-loop, course-mdn-async-js, mdn-learn-client-side-apis] }
+      - { id: dom, title: "Change the page and react to people", about: "Find elements, update them, and respond to clicks, typing and submitted forms.", resources: [course-mdn-core-scripting, book-javascript-info, javascript30-repo] }
+      - { id: js-async, title: "Fetch data and keep it", about: "Fetch data with async and await, show loading and error states, and keep some of it between visits.", resources: [course-mdn-async-js, talk-roberts-event-loop, mdn-learn-client-side-apis] }
       - { id: js-deeper, title: "Modules, closures and classes", about: "Split code into files and explain what a function remembers.", resources: [docs-mdn-javascript-guide, mdn-advanced-javascript-objects, book-you-dont-know-js-yet] }
       - { id: project-js, title: "Project: an app without a framework", about: "Build a to-do list or a weather app that stores data, handles errors and works with a keyboard.", resources: [odin-javascript-curriculum, mdn-breakout-game] }
   - id: for-everyone
@@ -57,6 +57,7 @@ sections:
     topics:
       - { id: routing, title: "Pages and addresses", about: "Give each screen its own address, load its data, and handle a missing page.", resources: [react-router-address-book, tanstack-router-docs] }
       - { id: server-data, title: "Data from a server", about: "Cache it, refresh it and show errors without writing each step by hand.", resources: [fowler-spa-data-fetching, tanstack-query-guides] }
+      - { id: shared-state, title: "State that many screens share", about: "Lift state first, then use a reducer with context, and say when a store such as Redux earns its place. Keep server data out of it.", resources: [docs-react-learn, redux-essentials-tutorial, epic-advanced-react-apis] }
       - { id: styling-ui, title: "Styling and ready-made parts", about: "Style with utility classes, and adapt accessible parts instead of writing each one.", resources: [tailwind-utility-classes, shadcn-ui-repo, base-ui-repo] }
       - { id: component-tests, title: "Test components as people use them", about: "Find elements by role, act on them, and fake the network.", resources: [testing-library-docs, msw-docs] }
       - { id: browser-tests, title: "Test whole journeys in a browser", about: "Automate signing in and completing a task, and keep the tests steady.", resources: [playwright-getting-started, playwright-best-practices, playwright-accessibility-testing] }
@@ -66,20 +67,20 @@ sections:
     topics:
       - { id: performance, title: "Make pages load and respond quickly", about: "Follow a page from the first byte to pixels. Measure the three Core Web Vitals, then fix the slowest one.", resources: [mdn-how-browsers-work, webdev-learn-performance, webdev-optimize-lcp, webdev-optimize-inp, webdev-optimize-cls] }
       - { id: react-performance, title: "Keep React quick", about: "Say what the compiler handles for you, then find the slow render with a profiler.", resources: [react-compiler-introduction, epic-react-performance] }
-      - { id: web-security, title: "Front-end security", about: "Explain script injection, cross-site requests and the same-origin rule, and defend your app and its packages.", resources: [mdn-cors, docs-owasp-xss-prevention-cheat-sheet, docs-mdn-csp, practice-portswigger-web-academy, npm-security-best-practices] }
+      - { id: web-security, title: "Front-end security", about: "Explain script injection, forged requests and the same-origin rule, and defend your app against each.", resources: [docs-owasp-xss-prevention-cheat-sheet, docs-owasp-csrf-cheat-sheet, mdn-cors, docs-mdn-csp, practice-portswigger-web-academy] }
       - { id: project-audit, title: "Project: audit and repair your app", about: "Write down speed and accessibility results, fix the worst five, and measure again with real visits.", resources: [web-vitals-library, repo-axe-core] }
   - id: server-side
     title: "Rendering on the server"
     topics:
       - { id: server-components, title: "Browser, server or build time?", about: "Choose where each page is rendered, say which code runs on the server, and what may cross to the browser.", resources: [holt-intermediate-react-v6, react-server-components-reference, react-two-computers-talk] }
       - { id: nextjs, title: "A full framework: Next.js", about: "Build a dashboard with a database and sign-in, and check permission in every server action. The course predates the caching change in Next.js 16.4, so read the release post after it.", resources: [nextjs-dashboard-course, nextjs-16-4-release-post, nextjs-data-security, docs-nextjs] }
-      - { id: ship, title: "Check and release on every push", about: "Run types, tests and a build automatically before anything goes live.", resources: [github-skills-hello-actions, fcc-cicd-handbook] }
+      - { id: ship, title: "Project: render and release on every push", about: "Rebuild the reading pages of your blog front end with server rendering, and compare loading speed before and after. Run types, tests and a build automatically before anything goes live, and guard against harmful packages.", resources: [realworld-conduit-spec, github-skills-hello-actions, fcc-cicd-handbook, npm-security-best-practices] }
   - id: teams
     title: "Larger code and a finished product"
     topics:
       - { id: structure, title: "Organise a growing code base", about: "Separate views, logic and data access so that one change touches few files.", resources: [fowler-modularizing-react, bulletproof-react] }
       - { id: design-system, title: "A small design system", about: "Document components with their states, and keep colours and spacing in one place.", resources: [intro-to-storybook-tutorial, atomic-design-book, ui-testing-handbook] }
-      - { id: coding-agents, title: "Work with a coding agent", optional: true, about: "Ask for a small change, read every line of it, and let your tests judge it.", resources: [skills-getting-started-copilot, claude-code-common-workflows] }
+      - { id: coding-agents, title: "Work with a coding agent", about: "Ask for a small change, read every line of it, and let your tests judge it.", resources: [skills-getting-started-copilot, claude-code-common-workflows] }
       - { id: final-project, title: "Final project: a product people can use", about: "Choose a real need. Ship an app with sign-in, tests, good speed, full keyboard use and a clear README, and watch three people use it.", resources: [tutorial-make-a-readme, playwright-accessibility-testing, web-vitals-library] }
   - id: branches
     title: "Side branches"

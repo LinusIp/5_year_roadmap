@@ -7,7 +7,7 @@ sections:
     title: The service and its machine
     topics:
       - { id: what-sre-is, title: What reliability work is, about: "Explain why operations is treated as an engineering problem, and why 100 percent is the wrong target.", resources: [mslearn-intro-sre, chapter-sre-embracing-risk] }
-      - { id: request-path, title: The path of a request, about: "Draw every step from the user to the database and back, with the places where it can wait or fail.", resources: [linkedin-school-of-sre] }
+      - { id: request-path, title: The path of a request, about: "Draw every step from the user to the database and back, with the places where it can wait or fail. The two short pages are enough; the course is there for gaps in Linux or networks.", resources: [mdn-how-the-web-works, repo-what-happens-when, linkedin-school-of-sre] }
       - { id: linux-look, title: A first look at a busy machine, about: "Check CPU, memory, disk and network in one minute, and say what each command told you.", resources: [article-netflix-linux-perf-60s, article-gregg-linux-load-averages] }
       - { id: lab-service, title: A service to practise on, about: "Run a demo shop on your machine. The rest of this map breaks it, measures it and repairs it.", resources: [repo-opentelemetry-demo, docker-compose-docs] }
   - id: service-levels
@@ -29,6 +29,7 @@ sections:
     title: Alerts and incidents
     topics:
       - { id: alerting, title: Alert on what users feel, about: "Page a person only when they must act now, and tie the alert to the error budget.", resources: [prometheus-alerting-practices, chapter-sre-workbook-alerting-on-slos] }
+      - { id: on-call, title: Be on call, about: "Write a runbook for your alert, hand over a shift, and say how many pages a week are too many. Read chapter 8 of the workbook, On-Call.", resources: [book-sre-workbook, docs-pagerduty-incident-response] }
       - { id: troubleshoot, title: Find the cause, about: "Form a guess, test it cheaply and write it down, instead of changing things at random.", resources: [sre-book-effective-troubleshooting, coursera-google-troubleshooting-debugging] }
       - { id: incident, title: Run an incident, about: "Split the roles, keep people informed, and restore service before hunting for the cause.", resources: [docs-pagerduty-incident-response, sre-workbook-incident-response] }
       - { id: postmortem, title: "Project: rehearse an incident", about: "Let a friend break your practice service, repair it in the roles above, and write a report without blame whose actions make the next failure smaller.", resources: [article-sre-postmortem-culture, article-etsy-blameless-postmortems] }
@@ -56,7 +57,7 @@ sections:
     topics:
       - { id: load-tests, title: A first load test, about: "Write a test that behaves like users, with limits that make it pass or fail.", resources: [k6-learn-repo, k6-docs, ms-performance-testing] }
       - { id: find-knee, title: "Project: find the knee", about: "Raise the load step by step, and chart where waiting time takes off.", resources: [w-sys-load-test] }
-      - { id: queueing, title: Why waiting explodes, about: "Explain why a server at 90 percent makes people wait far longer than one at 50 percent.", resources: [] }
+      - { id: queueing, title: Why waiting explodes, about: "Explain why a server at 90 percent makes people wait far longer than one at 50 percent, using the chart from your load test. Then play with the post on queueing, which shows what to do with a full queue.", resources: [blog-samwho] }
       - { id: capacity, title: Plan capacity, about: "Turn a growth forecast and a load test into a number of machines, with room for a failure.", resources: [ms-capacity-planning, sre-workbook-nalsd] }
       - { id: autoscale, title: Scale by itself, optional: true, about: "Add and remove servers with the load, and know what does not scale with them. The lab needs basic Kubernetes.", resources: [k8s-hpa-walkthrough] }
       - { id: tail-at-scale, title: The slowest of many, about: "Explain why one slow server in a hundred slows most requests, and two ways to hide it.", resources: [paper-tail-at-scale] }
@@ -69,17 +70,19 @@ sections:
       - { id: cascade, title: Stop a failure from spreading, about: "Trace how one dead server takes the others with it, and break the chain.", resources: [article-sre-cascading-failures, article-brooker-metastable] }
       - { id: zones, title: Spread the risk, about: "Keep working when a zone is lost, without having to do anything at that moment.", resources: [article-aws-static-stability, aws-wa-reliability-pillar, aws-fault-isolation-boundaries] }
       - { id: restore, title: Backups that restore, about: "Set how much data and time you can lose, then restore a backup and time it.", resources: [aws-dr-whitepaper, sre-book-data-integrity] }
-      - { id: chaos, title: "Project: break it on purpose", about: "Predict what one failure will do, cause it in a test environment, and compare.", resources: [article-principles-of-chaos, paper-chaos-engineering-netflix, aws-fis-tutorials] }
+      - { id: chaos, title: "Project: break it on purpose", about: "Predict what one failure will do, cause it in the demo shop with its failure flags, and compare. The AWS labs are an extra and cost money.", resources: [article-principles-of-chaos, repo-opentelemetry-demo, paper-chaos-engineering-netflix, aws-fis-tutorials] }
   - id: change-safely
     title: Change it safely
     topics:
       - { id: releases, title: Releases and rollbacks, about: "Make going back quick and ordinary, and test that it works.", resources: [cre-reliable-releases-rollbacks, sre-book-release-engineering] }
       - { id: canaries, title: Try it on a few users, about: "Compare a small share of traffic on the new version with the same share on the old one.", resources: [fowler-canary-release, sre-workbook-canarying-releases] }
-      - { id: toil, title: Automate the repeated work, about: "Measure the manual work in a week, and remove the piece that costs the most.", resources: [book-sre-workbook] }
+      - { id: rollback-project, title: "Project: a release that goes wrong", about: "Run two versions of a small service of your own, and send a tenth of the requests to one that returns errors. Let your alert or canary check catch it, go back, and time how long users were affected.", resources: [cre-reliable-releases-rollbacks, ms-safe-deployment-practices] }
+      - { id: toil, title: Automate the repeated work, about: "Measure the manual work in a week, and remove the piece that costs the most. Read chapter 6 of the workbook, Eliminating Toil.", resources: [book-sre-workbook] }
   - id: put-together
     title: Put it together
     topics:
       - { id: design-review, title: Design for reliability, about: "Design a service on paper with targets, numbers and failure cases. Two workshops to do with others.", resources: [sre-classroom-imageserver, sre-classroom-distributed-pubsub] }
       - { id: cost-balance, title: Reliability against cost, about: "Say what one more nine would cost and whether any user would notice.", resources: [aws-cost-optimization] }
-      - { id: final-project, title: "Final project: a pipeline you can trust", about: "Build a small event system with objectives, dashboards and one useful alert, then kill parts of it and write the report.", resources: [m28] }
+      - { id: final-project, title: "Final project: a shop you can trust", about: "Give the demo shop two objectives, a dashboard and one alert tied to the error budget. Load it, break two parts of it, repair them, and write the report and the next three fixes.", resources: [repo-opentelemetry-demo, chapter-sre-workbook-implementing-slos, aws-correction-of-error] }
+      - { id: pipeline-project, title: "Project: a reliable event pipeline", optional: true, about: "Learn the basics of Kafka first, with set-up from the quick start, and read about late events in the last article. Then build a small event system, kill a consumer and prove that the totals stay right.", resources: [fcc-kafka-handbook, kafka-quickstart, article-akidau-streaming-101, m28] }
       - { id: more-reading, title: The two standard books, optional: true, about: "Read chapters as you need them; you have already met several.", resources: [google-sre-book, book-building-secure-reliable-systems] }

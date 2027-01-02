@@ -11,8 +11,8 @@ sections:
       - { id: template-engine, title: "A template engine", about: "Turn a page with gaps and loops into a function, and meet compiling in an afternoon.", resources: [article-500l-template-engine, byox-template-engine] }
       - { id: json-parser, title: "A JSON parser", about: "Read text by hand, one character at a time, and give an error that says where it went wrong.", resources: [w-json-parser] }
       - { id: tiny-compiler, title: "The smallest whole compiler", about: "Point at the tokeniser, the parser, the transformer and the generator in about two hundred lines.", resources: [super-tiny-compiler] }
-      - { id: regex, title: "A regular expression matcher", about: "Write a matcher in a few lines, then one that never becomes slow on nasty input.", resources: [article-pike-kernighan-regex-matcher, article-rsc-regexp-simple-fast, w-regex-engine-mini, article-rsc-regexp2-vm] }
-      - { id: emulator, title: "A tiny machine: CHIP-8", about: "Fetch, decode and run the instructions of a simple computer until an old game plays.", resources: [tutorial-langhoff-chip8, byox-emulator] }
+      - { id: regex, title: "A regular expression matcher", about: "Write a matcher in a few lines, then one that never becomes slow on nasty input.", resources: [article-pike-kernighan-regex-matcher, article-rsc-regexp-simple-fast, w-regex-engine-mini] }
+      - { id: emulator, title: "A tiny machine: CHIP-8", about: "Fetch, decode and run the instructions of a simple computer until an old game plays. Stop at CHIP-8 for now; the Game Boy or NES half of the project is a large step for later.", resources: [tutorial-langhoff-chip8, byox-emulator] }
   - id: interpreters
     title: "An interpreter for your own language"
     about: "The best first large project, and the door to compilers."
@@ -27,7 +27,7 @@ sections:
     title: "Bytecode, memory and speed"
     about: "The same language, now fast, with a collector of its own."
     topics:
-      - { id: bytecode, title: "A bytecode machine", about: "Compile the tree to small instructions and run them on a stack.", resources: [crafting-interpreters, tutorial-lc3-vm] }
+      - { id: bytecode, title: "A bytecode machine", about: "Compile the tree to small instructions and run them on a stack.", resources: [crafting-interpreters, tutorial-lc3-vm, article-rsc-regexp2-vm] }
       - { id: real-vm, title: "How CPython does it", about: "Follow one line of Python from text to bytecode to result.", resources: [article-500l-python-interpreter, docs-cpython-interpreter-design, docs-cpython-compiler-design] }
       - { id: garbage-collection, title: "A garbage collector", about: "Write mark and sweep, then explain what modern collectors do to keep pauses short.", resources: [article-babys-first-gc, article-crafting-interpreters-gc-chapter, docs-go-gc-guide] }
       - { id: jit, title: "Turning bytecode into machine code", about: "Write machine code into memory and jump to it, and read how Python's own compiler works.", resources: [article-bendersky-how-to-jit, article-bendersky-adventures-in-jit, cpython-internaldocs-jit], optional: true }
@@ -36,13 +36,14 @@ sections:
     about: "From C-like text to a program the processor runs."
     topics:
       - { id: assembly, title: "Reading and writing assembly", about: "Write small routines, follow the stack during a call, and read what a compiler made of your code.", resources: [easy-risc-v, introduction-to-assembly-0xax, practice-compiler-explorer] }
-      - { id: first-compiler, title: "A compiler that grows one feature at a time", about: "Begin with a program that returns a number, and add one thing per step with a test for each.", resources: [article-sandler-writing-a-c-compiler, tutorial-acwj, practice-chibicc, book-writing-a-c-compiler] }
+      - { id: first-compiler, title: "A compiler that grows one feature at a time", about: "Begin with a program that returns a number, and add one thing per step with a test for each.", resources: [article-sandler-writing-a-c-compiler, tutorial-acwj, practice-chibicc, book-writing-a-c-compiler, repo-nlsandler-nqcc2] }
+      - { id: type-checker, title: "A type checker", about: "Write a pass that finds the type of each expression and rejects a program that mixes them, then let it work out types the programmer left out.", resources: [article-christiansen-bidirectional-tutorial, article-bernstein-hm-two-ways, paper-cardelli-type-systems, book-plai] }
       - { id: compiler-course, title: "The theory behind it", about: "Explain grammars, type checking and code generation, with exercises that check you.", resources: [course-stanford-cs143-compilers] }
       - { id: ir-ssa, title: "Intermediate code and simple optimisation", about: "Turn code into blocks with single assignment, and remove work that is never used.", resources: [article-advent-compiler-optimisations, practice-bril, course-cornell-cs6120-advanced-compilers, book-engineering-a-compiler-3e] }
       - { id: llvm, title: "Letting LLVM do the last mile", about: "Produce LLVM code from your own language, then write a pass that changes it.", resources: [article-aosa-llvm, tutorial-llvm-kaleidoscope, article-sampson-llvm-grad-students, docs-llvm-writing-newpm-pass], optional: true }
       - { id: mlir, title: "Compilers for machine learning", about: "Explain why several levels of intermediate code help, and lower a small language through them.", resources: [mlir-opt-tutorial, tutorial-mlir-toy, repo-j2kun-mlir-tutorial], optional: true }
       - { id: linking, title: "Linking and loading", about: "Explain how separate object files become one program, and read the usual linker errors.", resources: [article-drysdale-beginners-guide-linkers, article-ilt-linkers-part-1], optional: true }
-      - { id: project-compiler, title: "Project: compile your own language", about: "Give the language you designed a compiler, run its programs natively and compare the speed with the interpreter.", resources: [repo-nlsandler-nqcc2, course-cmu-15411] }
+      - { id: project-compiler, title: "Project: compile your own language", about: "Give the language you designed a compiler to assembly or WebAssembly, and compare the speed with the interpreter.", resources: [article-vgel-c-compiler-500-lines, course-cmu-15411] }
   - id: daily-tools
     title: "The tools you use every day"
     about: "Each of these makes a familiar program lose its mystery."
@@ -65,7 +66,7 @@ sections:
     title: "A database"
     about: "Keep data safe on disk and find it again quickly. Write the web server from sockets first, because the first topic builds on it."
     topics:
-      - { id: key-value, title: "An in-memory store on the network", about: "Speak a real protocol, so that an existing client can talk to your server.", resources: [docs-redis-resp, build-your-own-redis, repo-mini-redis] }
+      - { id: key-value, title: "An in-memory store on the network", about: "Speak a real protocol, so that an existing client can talk to your server.", resources: [docs-redis-resp, build-your-own-redis, repo-mini-redis, m19] }
       - { id: btree, title: "Pages and B-trees", about: "Explain why databases read whole pages, and insert into a tree that lives on disk.", resources: [article-dicken-btrees-db-indexes, lets-build-a-simple-database, docs-sqlite-architecture] }
       - { id: write-ahead-log, title: "Surviving a crash", about: "Log a change before you make it, kill the program at a bad moment, and lose nothing.", resources: [w-sys-wal, docs-sqlite-wal] }
       - { id: lsm, title: "Log-structured storage", about: "Write to memory, flush sorted files and merge them later, and say when this beats a B-tree.", resources: [article-igvita-sstable-leveldb, repo-mini-lsm, m20] }

@@ -1,7 +1,7 @@
 id: coding-with-ai-agents
 title: "Building software with AI coding agents"
 area: ai
-summary: "From a first supervised change to specifications, context, feedback loops, skills, hooks, MCP, sandboxes and parallel agents, then measuring and building an agent of your own. You need to be able to read code and use Git."
+summary: "From a first supervised change to specifications, context, feedback loops, hooks, skills, sandboxes, MCP and parallel agents, then measuring and building an agent of your own. You need to be able to read code and use Git."
 sections:
   - id: first-changes
     title: "A first supervised change"
@@ -12,7 +12,7 @@ sections:
       - { id: approval, title: "What it may do without asking", about: "Read each request before you accept it, switch between asking, planning and accepting edits, and know which actions you never wave through.", resources: [claude-code-permission-modes, claude-code-security] }
       - { id: other-surfaces, title: "Editor, desktop and cloud sessions", about: "Choose between the terminal, a desktop window, a pull request and a cloud session for a given piece of work.", resources: [claude-code-desktop-quickstart, claude-code-web-quickstart, skills-getting-started-copilot], optional: true }
       - { id: everyday-work, title: "Explore, fix, test and refactor", about: "Use the agent on work you know: explain unfamiliar code, reproduce a bug before fixing it, write a missing test, tidy a function.", resources: [claude-code-common-workflows, msl-code-maintenance-copilot-agent] }
-      - { id: project-first-tool, title: "Project: a small tool, every line read", about: "Build a command-line tool with an agent, commit after each step, and be able to explain every line it wrote.", resources: [byox-command-line-tool, w-career-readme-pass] }
+      - { id: project-first-tool, title: "Project: a small tool, every line read", about: "Build a command-line tool with an agent, commit after each step, and be able to explain every line it wrote.", resources: [byox-command-line-tool] }
   - id: judgement
     title: "Keeping your judgement"
     about: "The code is still yours: what to delegate, how to review it, and how to keep learning."
@@ -51,28 +51,28 @@ sections:
     about: "Package what you keep explaining, so that the agent loads it only when it is needed."
     topics:
       - { id: first-skill, title: "Writing a first skill", about: "Turn a repeated instruction into a folder with a SKILL.md, and explain why only its description is loaded at the start.", resources: [agent-skills-quickstart, anthropic-intro-agent-skills-coursera, claude-code-skills-docs, agent-skills-specification] }
-      - { id: better-skills, title: "Skills that trigger and help", about: "Write a description that matches real requests, cut what the model already knows, and compare results with and without the skill.", resources: [agent-skills-best-practices, agent-skills-optimizing-descriptions, agent-skills-evaluating, openai-eval-skills] }
+      - { id: better-skills, title: "Practice: a skill that measurably helps", about: "Write a description that matches real requests, cut what the model already knows, then run the same few tasks with and without the skill and keep it only if it helps.", resources: [agent-skills-best-practices, agent-skills-optimizing-descriptions, agent-skills-evaluating, openai-eval-skills] }
       - { id: read-good-skills, title: "Reading other people's skills", about: "Learn from published sets how others split up work, and borrow one idea rather than a whole method.", resources: [practice-anthropic-skills, mattpocock-skills, superpowers-skills, addyosmani-agent-skills], optional: true }
-      - { id: plugins, title: "Packaging and sharing a plugin", about: "Bundle skills, hooks and servers into one installable plugin with a version that a team can rely on.", resources: [claude-code-create-plugin, claude-plugins-official-repo, claude-code-plugin-evals], optional: true }
+      - { id: plugins, title: "Packaging and sharing a plugin", about: "Bundle skills and hooks, and later MCP servers, into one installable plugin with a version that a team can rely on.", resources: [claude-code-create-plugin, claude-plugins-official-repo, claude-code-plugin-evals], optional: true }
       - { id: vet-extensions, title: "Checking what you install", about: "Read a skill or plugin as code that runs with your rights, and spot the signs of a malicious one.", resources: [claude-code-plugin-security, malicious-agent-skills-wild, trailofbits-skills-curated] }
-  - id: mcp
-    title: "Connecting tools with MCP"
-    about: "The open protocol that gives an agent your issue tracker, database or own service."
-    topics:
-      - { id: mcp-concepts, title: "Hosts, clients, servers, tools and resources", about: "Draw how an agent finds and calls a tool in another process, and say when a plain command would do the job better.", resources: [mcp-server-concepts, docs-mcp-architecture, anthropic-intro-mcp-coursera] }
-      - { id: use-mcp, title: "Using a server somebody else wrote", about: "Connect one trusted server, allow only the tools you need and watch what they add to the context window.", resources: [skills-integrate-mcp-copilot, github-mcp-server, mcp-client-best-practices] }
-      - { id: build-mcp, title: "Building your own server", about: "Write a server with two useful tools, clear errors and short answers, and test it in the inspector before an agent sees it.", resources: [tutorial-mcp-build-server, practice-fastmcp, mcp-inspector-docs, article-anthropic-writing-tools] }
-      - { id: mcp-auth, title: "Remote servers and sign-in", about: "Explain the current revision of the protocol, how a remote server signs people in, and the usual attacks on that step.", resources: [mcp-authorization-tutorial, mcp-spec-2026-07-28-explained, mcp-security-best-practices, owasp-mcp-top-10], optional: true }
-      - { id: project-mcp, title: "Project: give an agent one new tool", about: "Connect an agent to a service you use, with narrow rights and tests for the tool itself.", resources: [w-ml-agent-tool, mcp-for-beginners-microsoft] }
   - id: safety
     title: "Permissions, sandboxes and attacks"
     about: "Decide what an agent may touch before you let it work alone."
     topics:
       - { id: permissions, title: "Rules for what is allowed and denied", about: "Write rules for the commands and paths you always or never allow, and explain what an automatic mode can still miss.", resources: [claude-code-permissions, claude-code-auto-mode-post] }
-      - { id: prompt-injection, title: "Prompt injection and the lethal trifecta", about: "Explain why private data, untrusted text and a way out must not meet in one session, and split a task so that they do not.", resources: [sietsma-agentic-ai-security, your-ai-my-shell, article-invariant-tool-poisoning] }
+      - { id: prompt-injection, title: "Prompt injection and the lethal trifecta", about: "Explain why private data, untrusted text and a way out must not meet in one session, and split a task so that they do not.", resources: [sietsma-agentic-ai-security, your-ai-my-shell] }
       - { id: sandboxes, title: "Sandboxes for files and network", about: "Run an agent where it can write only to its project and reach only named hosts, and test that the walls hold.", resources: [claude-code-sandbox-environments, article-anthropic-claude-code-sandboxing, article-anthropic-how-we-contain-claude] }
       - { id: supply-chain, title: "Poisoned packages and set-up scripts", about: "Check what an agent is about to install or run from a repository you do not know.", resources: [fowler-agent-supply-chain-attack-surface, setup-complete-compromised] }
       - { id: project-sandbox, title: "Practice: try to get out of your own sandbox", about: "Wrap an agent in file and network limits, ask it to read a secret and to call an unknown host, and close every gap you find.", resources: [repo-anthropic-sandbox-runtime] }
+  - id: mcp
+    title: "Connecting tools with MCP"
+    about: "The open protocol that gives an agent your issue tracker, database or own service."
+    topics:
+      - { id: mcp-concepts, title: "Hosts, clients, servers, tools and resources", about: "Draw how an agent finds and calls a tool in another process, and say when a plain command would do the job better.", resources: [mcp-server-concepts, docs-mcp-architecture, anthropic-intro-mcp-coursera] }
+      - { id: use-mcp, title: "Using a server somebody else wrote", about: "Connect one trusted server, allow only the tools you need, read their descriptions as text from a stranger, and watch what they add to the context window.", resources: [skills-integrate-mcp-copilot, github-mcp-server, mcp-client-best-practices, article-invariant-tool-poisoning] }
+      - { id: build-mcp, title: "Building your own server", about: "Write a server with two useful tools, clear errors and short answers, and test it in the inspector before an agent sees it.", resources: [tutorial-mcp-build-server, practice-fastmcp, mcp-inspector-docs, article-anthropic-writing-tools] }
+      - { id: mcp-auth, title: "Remote servers and sign-in", about: "Explain the current revision of the protocol, how a remote server signs people in, and the usual attacks on that step.", resources: [mcp-authorization-tutorial, mcp-spec-2026-07-28-explained, mcp-security-best-practices, owasp-mcp-top-10], optional: true }
+      - { id: project-mcp, title: "Project: give an agent one new tool", about: "Connect an agent to a service you use, with narrow rights and tests for the tool itself.", resources: [w-ml-agent-tool, mcp-for-beginners-microsoft] }
   - id: scale
     title: "Many agents, long work and cost"
     about: "Use more than one agent only where the work really splits."
@@ -88,11 +88,12 @@ sections:
     topics:
       - { id: own-evals, title: "A small evaluation from your own tasks", about: "Turn ten past tasks into checks with a clear pass, run each several times and compare two set-ups.", resources: [article-anthropic-agent-evals, harbor-agent-evals, harbor-cookbook, w-ml-eval-harness-mini] }
       - { id: read-benchmarks, title: "Reading public benchmarks with care", about: "Say what a SWE-bench score measures, and how the harness, the machine and leaked answers can move it.", resources: [practice-swe-bench-harness, swe-bench-pro-v2-paper, scaffold-effect-coding-agents, article-anthropic-infrastructure-noise-evals] }
+      - { id: team-effect, title: "Does it help the whole team?", about: "Name what the studies found about speed, quality and review load, and choose two or three measures for your own team besides the number of pull requests.", resources: [dora-ai-capabilities-model, denisov-blanch-ai-roi-stanford, paper-metr-oss-dev-productivity, ai-writes-faster-than-review] }
   - id: build-agent
     title: "Building your own agent"
-    about: "A loop, a few tools and a stopping rule. Writing one removes the mystery."
+    about: "A loop, a few tools and a stopping rule. Writing one removes the mystery. You need to write Python or Go and have a key for a model's API; set a spending limit first."
     topics:
       - { id: agent-loop, title: "The loop in a few hundred lines", about: "Write an agent that lists, reads and edits files with a model and three tools.", resources: [article-thorsten-ball-how-to-build-an-agent, fcc-build-ai-coding-agent-python, claude-build-tool-using-agent, article-ghuntley-coding-agent-workshop, book-build-an-ai-agent-from-scratch] }
       - { id: agent-growth, title: "Adding memory, permissions and skills", about: "Add compaction, an approval step and skill loading one at a time, and keep only what your evaluation shows is worth having.", resources: [learn-claude-code-python, rasbt-mini-coding-agent, agentskills-adding-skills-support] }
-      - { id: study-harnesses, title: "How real harnesses are built", about: "Compare small and large open agents and explain the choices behind their tools, prompts and limits.", resources: [article-zechner-pi-coding-agent, pi-agent-harness, harness-engineering-eleven-systems, openhands-software-agent-sdk], optional: true }
-      - { id: project-agent, title: "Project: a coding agent you would use", about: "Ship your own agent with four tools, a sandbox and an evaluation, and write down where it fails.", resources: [m-agent-mcp, claude-agent-sdk-quickstart, stanford-cs146s-assignments] }
+      - { id: study-harnesses, title: "How real harnesses are built", about: "Compare small and large open agents and explain the choices behind their tools, prompts and limits.", resources: [article-openai-unrolling-codex-agent-loop, article-zechner-pi-coding-agent, practice-openai-codex, pi-agent-harness, harness-engineering-eleven-systems], optional: true }
+      - { id: project-agent, title: "Project: a coding agent you would use", about: "Ship your own agent with four tools, a sandbox and an evaluation, and write down where it fails.", resources: [claude-agent-sdk-quickstart, repo-anthropic-sandbox-runtime, harbor-cookbook, stanford-cs146s-assignments] }
