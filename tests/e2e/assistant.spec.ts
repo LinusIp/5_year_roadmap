@@ -128,6 +128,14 @@ test('on a roadmap the zoom buttons and the main action sit under the tree, not 
   const tree = (await page.getByRole('group', { name: /a map of topics/ }).boundingBox())!;
   expect(tree.y).toBeLessThan(200);
   for (const name of ['Zoom in', 'Zoom out', /^Start: /]) expect((await page.getByRole('button', { name }).boundingBox())!.y).toBeGreaterThanOrEqual(tree.y + tree.height);
+  // With a keyboard, every topic that takes the focus is brought onto the canvas, the last ones too.
+  const topics = page.getByRole('group', { name: /a map of topics/ }).getByRole('button');
+  await topics.first().focus();
+  for (let i = 0; i < (await topics.count()); i++) {
+    await expect(topics.nth(i)).toBeFocused();
+    await expect.poll(async () => { const t = (await topics.nth(i).boundingBox())!; return t.y >= tree.y && t.y + t.height <= tree.y + tree.height; }, { message: 'topic ' + i }).toBe(true);
+    await page.keyboard.press('Tab');
+  }
   await page.getByRole('button', { name: /^Start: / }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Mark done' }).click();
   await expect(page.getByRole('dialog').getByRole('button', { name: 'Not done yet' })).toBeVisible();
@@ -153,4 +161,34 @@ test('the quiz says when it could not be written and offers another try; memory 
   await expect(page.getByRole('button', { name: 'Add a memory' })).toHaveCount(0);
   await page.getByRole('switch', { name: 'Use memory' }).click();
   await expect(page.getByRole('button', { name: 'Add a memory' })).toBeVisible();
+});
+
+test('five questions: the right answer shows after a wrong one, a wrong question can be reported, and the score follows', async ({ page }) => {
+  const question = (n: number): object => ({ topic: 1, question: `What stops recursion number ${n}?`, options: [`A base case ${n}`, `A loop ${n}`, `A counter ${n}`, `Nothing ${n}`], answer: 0, why: 'Without a base case the stack runs out.' });
+  await signInAsOwner(page);
+  // The second request answers the quiz blind: it finds the base case wherever the shuffle put it.
+  await page.route(/\/v1\/assistant$/, (route) => {
+    if (route.request().method() === 'GET') return route.fallback();
+    const body = route.request().postData()!;
+    const asked = (JSON.parse(body) as { contents: { parts: { text: string }[] }[] }).contents[0]!.parts[0]!.text;
+    const call = body.includes('give_quiz')
+      ? { name: 'give_quiz', args: { questions: [1, 2, 3, 4, 5].map(question) } }
+      : { name: 'give_answers', args: { answers: [...asked.matchAll(/(\d)\) A base case/g)].map((m, i) => ({ question: i + 1, answer: Number(m[1]) })) } };
+    return route.fulfill({ json: { candidates: [{ content: { role: 'model', parts: [{ functionCall: call }] }, finishReason: 'STOP' }], usage: { today: 1, limit: 300 } } });
+  });
+  await open(page, './#/quiz?topic=Recursion');
+  await page.getByRole('button', { name: 'Start the quiz' }).click();
+  await page.getByRole('button', { name: /A loop/ }).click();
+  await expect(page.getByText('Not quite.')).toBeVisible();
+  await expect(page.getByText('1 of 5 answered · 0 right')).toBeVisible();
+  await page.getByRole('button', { name: 'This question is wrong' }).click();
+  await expect(page.getByText('0 of 4 answered · 0 right')).toBeVisible();
+  for (let i = 0; i < 4; i++) {
+    await page.getByRole('button', { name: 'Next' }).click();
+    await page.getByRole('button', { name: /A base case/ }).click();
+    await expect(page.getByText('Right.', { exact: true })).toBeVisible();
+  }
+  await page.getByRole('button', { name: 'Next' }).click();
+  await expect(page.getByRole('heading', { name: 'Done: 4 of 4 right' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Five more' })).toBeVisible();
 });

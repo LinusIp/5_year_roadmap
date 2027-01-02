@@ -147,7 +147,7 @@ function Question({ q, onPick, onFlag, onNext }: { q: QuizQuestion; onPick: (i: 
   // The reason and Next appear under the answers: brought into view when they are below the screen's edge.
   const next = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (answered) next.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (answered) next.current?.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }, [answered]);
   return (
     <section className="tile mt-4 p-5" aria-labelledby="quiz-question">

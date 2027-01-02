@@ -116,7 +116,7 @@ export function Assistant() {
   useEffect(() => {
     if (conversation.entries.length === 0) return;
     following.current = true;
-    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }, [conversation.entries.length, busy, keyboard]);
 
   // The whole Library, its long tail included: read when each message is sent, not from this render, since the tail

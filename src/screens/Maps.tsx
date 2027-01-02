@@ -226,6 +226,9 @@ function MapScreen({ atlas, map, own }: { atlas: Atlas; map: RoadmapTree; own: b
                 type="button"
                 style={place}
                 onClick={() => setTopic(n.topic.id)}
+                // The browser scrolls the clipped canvas to a topic far down before this runs. Taken back first, so that
+                // PanZoom measures where the topic really is and moves the tree to it.
+                onFocus={(e) => void (e.currentTarget.closest('[role="group"]')!.scrollTop = 0)}
                 aria-label={n.topic.title + ', ' + STATE_TEXT[state] + (n.topic.optional ? ', optional' : '')}
                 className={
                   'press knob absolute flex items-center gap-2 px-3 text-left text-button font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--x0)] ' +
