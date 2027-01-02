@@ -1,7 +1,8 @@
 import { defineConfig } from '@playwright/test';
 
 const CI = Boolean(process.env.CI);
-const PORT = 4173;
+/** PW_PORT lets several checkouts run their tests side by side. */
+const PORT = Number(process.env.PW_PORT ?? 4173);
 
 /**
  * The smoke tests run against the production build (`vite preview`), so they exercise exactly what
