@@ -7,6 +7,8 @@
  * something (a plan, a roadmap) is a preview until the person taps Apply. And there is no tool at all for what
  * cannot be taken back: deleting the account or its data, secrets, sync and sign-in.
  */
+import { SHELVES } from '../lib/library-home.ts';
+import { TIMES, TOPICS, topicsFrom } from '../lib/smart-filters.ts';
 import { addCustomEntity, deleteCustomEntity, slugifyId, undoLastPlanEdit } from '../db/edits.ts';
 import { db } from '../db/db.ts';
 import { setTopicDone } from '../db/maps.ts';
@@ -79,7 +81,11 @@ export const ACTION_TOOLS: object[] = [
     id: S('library: a refId to open. roadmaps: a roadmap id.'),
     search: S('library: words to search for. quiz: a topic to be quizzed on.'),
     track: S('library: a track id.'),
-    type: S('library: a type.', { enum: [...RESOURCE_TYPES] }),
+    kind: S('library: a kind.', { enum: SHELVES.map((s) => s.key) }),
+    topics: { type: 'ARRAY', items: { type: 'STRING', enum: TOPICS.map((x) => x.key) }, description: 'library: topics it must be about, all of them. One or two at most.' },
+    time: S('library: how long it takes. short up to 2 h, day 2 to 10, weeks 10 to 40, months over 40, reference to look things up.', { enum: TIMES.map((x) => x.key) }),
+    cost: S('library: free or paid.', { enum: ['free', 'paid'] }),
+    rating: S('library: at least this many stars.', { enum: ['3', '4', '5'] }),
     level: S('library: a level.', { enum: ['intro', 'intermediate', 'advanced'] }),
   }, ['screen']),
   fn('set_item_status', 'Marks a Library item or project as started, done, or back to not started.', { refId: S('A refId.'), status: S('The new status.', { enum: ['todo', 'active', 'done'] }) }, ['refId', 'status']),
@@ -284,7 +290,7 @@ export async function runAction(name: string, args: Record<string, unknown>, ctx
           if (!item(ctx, id)) return fail('There is no Library item ' + id + '.');
           path += '/' + encodeURIComponent(id);
         }
-        const filters = { q: text(args.search), track: text(args.track), type: text(args.type), lvl: text(args.level) };
+        const filters = { q: text(args.search), track: text(args.track), type: text(args.kind), lvl: text(args.level), time: text(args.time), cost: text(args.cost), rating: text(args.rating), topics: topicsFrom(Array.isArray(args.topics) ? args.topics.join(',') : null).join(',') };
         for (const [k, v] of Object.entries(filters)) if (v) query[k] = v;
       }
       if (screen === 'roadmaps' && id) {

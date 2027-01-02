@@ -254,6 +254,10 @@ export function LibraryHome({
         </ul>
       </section>
 
+      <RowList className="mt-[18px]">
+        <Row icon={<IconTile icon="map" lane={1} />} title="Roadmaps" meta="A field as a tree: tap a topic, get what teaches it" to="/maps" chevron />
+      </RowList>
+
       <section aria-labelledby="your-paths" className="tile mt-[18px] px-[18px] py-2">
         <h2 id="your-paths" className="section-label pb-0.5 pt-2">
           Your paths

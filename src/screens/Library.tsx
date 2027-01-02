@@ -27,6 +27,10 @@ import type { MinRating } from '../lib/rating.ts';
 import { buildPaths, byFit, fitOf, inProgress, isCanon, PATH_ALIASES, priorityOf, shelfCounts, groupResults, shelfOf, upNext } from '../lib/library-home.ts';
 import { isCertificate, QUICK_FILTERS, quickFilterOf, quickPicks } from '../lib/quick-filters.ts';
 import type { QuickInput } from '../lib/quick-filters.ts';
+import { inTime, timeFrom, TIMES, topicsFrom, topicsOf } from '../lib/smart-filters.ts';
+import { buildPath } from '../router/paths.ts';
+import { FilterSheet } from './library/FilterSheet.tsx';
+import type { FacetCounts, FilterParam } from './library/FilterSheet.tsx';
 import type { Fit } from '../lib/library-home.ts';
 import type { ShelfKey } from '../lib/library-home.ts';
 import { LibraryHome, SHELF_ICON } from './library/Home.tsx';
@@ -77,6 +81,8 @@ interface Entry {
   picks: string[];
   /** What the quick filters read (resources and papers): the areas of the open pick are computed from it. */
   quick?: QuickInput | undefined;
+  /** Estimated hours; 0 is something to look things up in. */
+  hours?: number | undefined;
   /** A paid book (the books round): a Paid badge, the Books shelf's Free / Paid chip, and out of Up next until owned. */
   paid: boolean;
   /** A certificate row (the plan gap fill): a Certificate badge, and Earned in its sheet. */
@@ -166,6 +172,7 @@ function buildEntries(
       fit: { ...fitOf(r), year: planYear.get(r.id) ?? r.fromYear },
       picks: quickPicks(quick),
       quick,
+      hours: r.estHours,
       paid: r.cost === 'paid',
       certificate: isCertificate(r.id),
       canon: isCanon(r.quality),
@@ -374,6 +381,12 @@ export function Library({ openId }: { openId?: string }) {
   const [sortParam, setSort] = useQueryParam('sort');
   const sortByRating = sortParam === 'rating';
   const [pickingSort, setPickingSort] = useState(false);
+  // The Filters sheet (src/lib/smart-filters.ts): topics add up, time is how long a thing takes.
+  const [topicsParam, setTopics] = useQueryParam('topics');
+  const topics = topicsFrom(topicsParam);
+  const [timeParam, setTime] = useQueryParam('time');
+  const time = timeFrom(timeParam);
+  const [filtering, setFiltering] = useState(false);
   // An old link to Electrical and embedded or Mechanical opens Electrical, mechanical & aerospace (ATLAS-LIBRARY).
   const pathId = pathParam ? (PATH_ALIASES[pathParam] ?? pathParam) : pathParam;
   const [draft, setDraft] = useState<string | null>(null);
@@ -455,9 +468,40 @@ export function Library({ openId }: { openId?: string }) {
   };
   const projectFiltersOn = Boolean(kind || difficulty || group || phaseParam || level || hours);
   const matchesProject = (e: Entry): boolean => !projectFiltersOn || (e.project ? matchesFilter(e.project, projectFilter) : false);
-  const beforeRating = matched.filter(
-    (e) => (!type || e.type === type) && (!pick || e.picks.includes(pick)) && (!pickArea || pickArea.get(e.id)?.includes(area!) === true) && (paidOnly === null || e.paid === paidOnly) && (!track || e.tracks.includes(track)) && (!status || e.status === status) && (!paperLevel || e.level === paperLevel) && (!roadmap || e.roadmap === roadmap) && matchesProject(e),
-  );
+  // Each filter on its own, so the sheet can count what an option would leave with every other filter as it is.
+  const tests: Record<FilterParam | 'topics' | 'rest', (e: Entry) => boolean> = {
+    type: (e) => !type || e.type === type,
+    cost: (e) => paidOnly === null || e.paid === paidOnly,
+    status: (e) => !status || e.status === status,
+    lvl: (e) => !paperLevel || e.level === paperLevel,
+    time: (e) => !time || (e.hours !== undefined && inTime(e.hours, time)),
+    topics: (e) => topics.length === 0 || (e.quick !== undefined && topics.every((k) => topicsOf(e.quick!).has(k))),
+    rating: (e) => passesRating(e.quality, minRating),
+    rest: (e) => (!pick || e.picks.includes(pick)) && (!pickArea || pickArea.get(e.id)?.includes(area!) === true) && (!track || e.tracks.includes(track)) && (!roadmap || e.roadmap === roadmap) && matchesProject(e),
+  };
+  const without = (skip: keyof typeof tests): Entry[] => {
+    const rest = Object.entries(tests).filter(([k]) => k !== skip).map(([, test]) => test);
+    return matched.filter((e) => rest.every((test) => test(e)));
+  };
+  const beforeRating = without('rating');
+  const facets = (): FacetCounts => {
+    const tally = (param: FilterParam, keys: (e: Entry) => readonly string[]): Record<string, number> => {
+      const n: Record<string, number> = {};
+      for (const e of without(param)) for (const k of keys(e)) n[k] = (n[k] ?? 0) + 1;
+      return n;
+    };
+    const byTopic = new Map<string, number>();
+    for (const e of filtered) if (e.quick) for (const k of topicsOf(e.quick)) byTopic.set(k, (byTopic.get(k) ?? 0) + 1);
+    return {
+      type: tally('type', (e) => [e.type]),
+      cost: tally('cost', (e) => [e.paid ? 'paid' : 'free']),
+      status: tally('status', (e) => [e.status]),
+      lvl: tally('lvl', (e) => (e.level ? [e.level] : [])),
+      time: tally('time', (e) => (e.hours === undefined ? [] : TIMES.filter((x) => inTime(e.hours!, x.key)).map((x) => x.key))),
+      rating: tally('rating', (e) => (['3', '4', '5'] as const).filter((min) => passesRating(e.quality, min))),
+      topics: byTopic,
+    };
+  };
   // Each rating's count, live: what the list would hold at that minimum, with every other filter as it is.
   const ratingCounts = { all: beforeRating.length, '3': 0, '4': 0, '5': 0 } as Record<'all' | MinRating, number>;
   for (const e of beforeRating) for (const min of ['3', '4', '5'] as const) if (passesRating(e.quality, min)) ratingCounts[min] += 1;
@@ -475,7 +519,7 @@ export function Library({ openId }: { openId?: string }) {
     else navigate('/library/' + entry.id + (keep ? '?' + keep : ''));
   };
   const clear = (): void => {
-    for (const set of [setQuery, setType, setTrack, setStatus, setKind, setDifficulty, setGroup, setPhase, setLevel, setHours, setPaperLevel, setRoadmap, setPick, setArea]) set(null);
+    for (const set of [setQuery, setType, setTrack, setStatus, setKind, setDifficulty, setGroup, setPhase, setLevel, setHours, setPaperLevel, setRoadmap, setPick, setArea, setTopics, setTime, setCost]) set(null);
     setCanon(null);
     setRating(null);
     setSort(null);
@@ -483,7 +527,10 @@ export function Library({ openId }: { openId?: string }) {
   };
 
   const shelf = (type as ShelfKey | null) ?? null;
-  const filtersOn = Boolean(type || track || status || projectFiltersOn || pick || paidOnly !== null);
+  // Level, rating and roadmap narrow a search in place; with nothing searched for, they open the list.
+  const filtersOn = Boolean(type || track || status || projectFiltersOn || pick || paidOnly !== null || topics.length || time || (!query && (paperLevel || minRating || roadmap)));
+  const filterCount = [type, track, status, pick, cost, time, paperLevel, minRating, roadmap].filter(Boolean).length + topics.length;
+  const filtersChip = { key: 'filters', label: 'Filters', count: filterCount || undefined, pressed: filterCount > 0, chevron: true, onClick: () => setFiltering(true) };
   // The deferred query switches home to results too, so the first keystroke only updates the field.
   const mode: 'home' | 'path' | 'search' | 'shelf' = pathId ? 'path' : deferredQuery && !filtersOn ? 'search' : filtersOn ? 'shelf' : 'home';
   const { counts, homeSub } = summary;
@@ -545,6 +592,7 @@ export function Library({ openId }: { openId?: string }) {
       <Chips
         label="Level and roadmap"
         items={[
+          filtersChip,
           ...LEVEL_CHIPS.map((chip) => ({ key: chip.key, label: chip.label, pressed: paperLevel === chip.key, onClick: () => setPaperLevel(paperLevel === chip.key ? null : chip.key) })),
           { key: 'roadmap', label: roadmapName ?? 'Roadmap', pressed: Boolean(roadmapName), chevron: true, onClick: () => setPickingRoadmap(true) },
           { key: 'sort', label: sortByRating ? 'Rating, high to low' : 'Sort', pressed: sortByRating, chevron: true, onClick: () => setPickingSort(true) },
@@ -585,7 +633,7 @@ export function Library({ openId }: { openId?: string }) {
           {/* The quick filters (ATLAS-LIBRARY) as the mockup's chips, each in a lane's tint with its count. */}
           {mode === 'home' && (
             <div className="mt-2.5">
-              <Chips label="Quick filters" items={quickCounts.map((q, i) => ({ key: q.key, label: q.label, count: count(q.count), lane: i % 5, pressed: false, onClick: () => navigate('/library?pick=' + q.key, { replace: false }) }))} />
+              <Chips label="Quick filters" items={[filtersChip, ...quickCounts.map((q, i) => ({ key: q.key, label: q.label, count: count(q.count), lane: i % 5, pressed: false, onClick: () => navigate('/library?pick=' + q.key, { replace: false }) }))]} />
             </div>
           )}
           {mode === 'home' ? (
@@ -669,7 +717,7 @@ export function Library({ openId }: { openId?: string }) {
             </div>
           )}
           {results.length === 0 ? (
-            <EmptyState action={<Button onClick={() => { for (const set of [setQuery, setTrack, setStatus, setKind, setDifficulty, setGroup, setPhase, setLevel, setHours, setPaperLevel, setRoadmap]) set(null); setDraft(null); }}>Clear filters</Button>}>No matches. Clear filters.</EmptyState>
+            <EmptyState action={<Button onClick={() => { for (const set of [setQuery, setTrack, setStatus, setKind, setDifficulty, setGroup, setPhase, setLevel, setHours, setPaperLevel, setRoadmap, setTopics, setTime, setRating]) set(null); setDraft(null); }}>Clear filters</Button>}>No matches. Clear filters.</EmptyState>
           ) : (
             <VirtualList items={results} label={count(results.length) + ' of ' + count(shelfTotal)} keyOf={(entry) => entry.kind + entry.id} render={row} />
           )}
@@ -686,6 +734,21 @@ export function Library({ openId }: { openId?: string }) {
       <ItemSheet atlas={atlas} id={openId ?? null} onClose={() => navigate('/library' + (keep ? '?' + keep : ''))} />
       <PaperSheet paper={paperId ? (seed.papers.find((p) => p.id === paperId) ?? null) : null} state={paperId ? paperStates.get(paperId) : undefined} onClose={() => setPaperId(null)} />
       <AddResourceSheet open={adding} onClose={() => setAdding(false)} seed={seed} />
+      <FilterSheet
+        open={filtering}
+        total={results.length}
+        values={{ type, cost, status, lvl: paperLevel, time, rating: minRating }}
+        topics={topics}
+        counts={filtering ? facets() : null}
+        onSet={(param, value) => ({ type: setType, cost: setCost, status: setStatus, lvl: setPaperLevel, time: setTime, rating: setRating })[param](value)}
+        onTopics={(next) => setTopics(next.length ? next.join(',') : null)}
+        onPreset={(set) => {
+          setDraft(null);
+          navigate(buildPath('/library', { ...set }), { replace: true });
+        }}
+        onClear={clear}
+        onClose={() => setFiltering(false)}
+      />
       <PickerSheet
         open={pickingTrack}
         title="Track"
