@@ -1,0 +1,1154 @@
+# Circuits, electronics, electromagnetics, RF, power electronics, machines, the grid, high voltage,
+# board design, measurement and digital design, collected by the library curator on 2027-01-02.
+# Every link was opened and read on that date; hours come from running times, stated study load or length.
+
+# ---- Circuits and electronics (16)
+- id: "nptel-basic-electrical-circuits-krishnapura"
+  title: "NPTEL Basic Electrical Circuits (Krishnapura)"
+  provider: "NPTEL / IIT Madras"
+  type: lectures
+  url: "https://nptel.ac.in/courses/108106172"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: intro
+  cost: "free"
+  estHours: 25
+  summary: "138 short lessons, about 25 hours, that build circuit theory from voltage and current through nodal and mesh analysis, two-ports and op-amps to first- and second-order circuits. AC power and three-phase are not covered."
+  quality: 4
+  tags: [circuits, nptel]
+- id: "fundamentals-of-electric-circuits-alexander-sadiku"
+  title: "Fundamentals of Electric Circuits (Alexander and Sadiku, 2026 Release)"
+  provider: "McGraw Hill"
+  type: book
+  url: "https://www.mheducation.com/highered/product/fundamentals-of-electric-circuits-alexander.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: intro
+  cost: "paid"
+  estHours: 120
+  summary: "The circuits textbook many first-year courses are built on. This link is the 2026 Release; older editions are widely sold second-hand and teach the same methods."
+  quality: 5
+  tags: [circuits, textbook]
+  note: "Paid"
+  priority: 1
+- id: "mit-ec-s06-practical-electronics"
+  title: "MIT EC.S06 Practical Electronics (Fall 2004)"
+  provider: "MIT OpenCourseWare"
+  type: course
+  url: "https://ocw.mit.edu/courses/ec-s06-practical-electronics-fall-2004/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, embedded]
+  level: intro
+  cost: "free"
+  estHours: 35
+  summary: "Nine weekly labs, four short homeworks and a final project, from voltage dividers and diodes to transistors, op-amps, 555 timers and a light-activated motor. The syllabus asks for no past experience."
+  quality: 4
+  tags: [electronics, labs, mit]
+- id: "mit-8-02x-experimental-em-2005"
+  title: "MIT 8.02X Electricity and Magnetism, Experimental Focus (Spring 2005)"
+  provider: "MIT OpenCourseWare"
+  type: course
+  url: "https://ocw.mit.edu/courses/8-02x-physics-ii-electricity-magnetism-with-an-experimental-focus-spring-2005/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, ee]
+  level: intro
+  cost: "free"
+  estHours: 100
+  summary: "First-year electromagnetism built around experiments, with 30 sets of lecture notes, problem sets and quizzes, most with solutions. Caution: several labs use a home-built supply of up to about 1,000 volts; read those, and do them only in a supervised lab."
+  quality: 4
+  tags: [electromagnetism, problem-sets, mit]
+- id: "libretexts-scharf-first-course-ece"
+  title: "A First Course in Electrical and Computer Engineering (Scharf)"
+  provider: "LibreTexts"
+  type: book
+  url: "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Introductory_Electrical_Engineering/A_First_Course_in_Electrical_and_Computer_Engineering_(Scharf)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, math]
+  level: intro
+  cost: "free"
+  estHours: 40
+  summary: "A freshman text on the mathematics behind the subject: complex numbers, phasors, linear algebra, filtering and binary codes, with MATLAB programs."
+  quality: 4
+  tags: [phasors, linear-algebra, textbook]
+- id: "phet-circuit-construction-kit-dc"
+  title: "PhET Circuit Construction Kit: DC"
+  provider: "PhET, University of Colorado Boulder"
+  type: practice
+  url: "https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: intro
+  cost: "free"
+  estHours: 2
+  summary: "Wire batteries, bulbs, resistors and switches on screen, then measure them with a virtual voltmeter and ammeter. The safest place for a first circuit."
+  quality: 4
+  tags: [circuits, simulation]
+- id: "phet-circuit-construction-kit-ac"
+  title: "PhET Circuit Construction Kit: AC"
+  provider: "PhET, University of Colorado Boulder"
+  type: practice
+  url: "https://phet.colorado.edu/en/simulations/circuit-construction-kit-ac"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: intro
+  cost: "free"
+  estHours: 2
+  summary: "Adds AC sources, capacitors and inductors to the DC kit, so you can watch charging, phase and resonance before meeting the equations."
+  quality: 4
+  tags: [circuits, ac, simulation]
+- id: "fiore-lab-manual-dc-circuits"
+  title: "Laboratory Manual: DC Electrical Circuit Analysis (Fiore)"
+  provider: "LibreTexts"
+  type: practice
+  url: "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Laboratory_Manual_-_DC_Electrical_Circuit_Analysis_(Fiore)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: intro
+  cost: "free"
+  estHours: 30
+  summary: "Fifteen bench exercises that go with Fiore's free DC circuits text, run from a low-voltage bench supply with a meter and resistors."
+  quality: 4
+  tags: [circuits, labs]
+- id: "fiore-lab-manual-ac-circuits"
+  title: "Laboratory Manual: AC Electrical Circuit Analysis (Fiore)"
+  provider: "LibreTexts"
+  type: practice
+  url: "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Laboratory_Manual_-_AC_Electrical_Circuit_Analysis_(Fiore)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: intro
+  cost: "free"
+  estHours: 34
+  summary: "Seventeen exercises on phasors, impedance and resonance using a function generator and oscilloscope. Do the DC manual first; never use wall power as the AC source."
+  quality: 4
+  tags: [circuits, ac, labs]
+- id: "fiore-lab-manual-semiconductor-devices"
+  title: "Laboratory Manual: Semiconductor Devices (Fiore)"
+  provider: "LibreTexts"
+  type: practice
+  url: "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Laboratory_Manual_-_Semiconductor_Devices_-_Theory_and_Application_(Fiore)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: intermediate
+  cost: "free"
+  estHours: 60
+  summary: "Thirty exercises on diodes, transistors and amplifiers. Caution: the transformer and DC supply exercises involve mains voltage; do those only in a supervised lab."
+  quality: 4
+  tags: [semiconductors, labs, safety]
+- id: "eevblog-dc-fundamentals"
+  title: "EEVblog DC Fundamentals"
+  provider: "EEVblog (YouTube)"
+  type: lectures
+  url: "https://www.youtube.com/playlist?list=PLvOlSehNtuHtVLq2MDPIz82BWMIZcuwhK"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: intro
+  cost: "free"
+  estHours: 4
+  summary: "Eight whiteboard videos, under four hours, on the DC circuit ideas every later electronics topic uses, taught by a working design engineer."
+  quality: 4
+  tags: [circuits, video]
+- id: "eevblog-ac-circuit-theory"
+  title: "EEVblog AC Circuit Theory"
+  provider: "EEVblog (YouTube)"
+  type: lectures
+  url: "https://www.youtube.com/playlist?list=PLvOlSehNtuHvD6M_7WeN071OVsZFE0_q-"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: intro
+  cost: "free"
+  estHours: 3
+  summary: "Eight videos, just under three hours, introducing AC circuits. Take it after the DC Fundamentals playlist."
+  quality: 4
+  tags: [circuits, ac, video]
+- id: "coursera-gatech-linear-circuits-1-dc"
+  title: "Linear Circuits 1: DC Analysis"
+  provider: "Coursera / Georgia Tech"
+  type: course
+  url: "https://www.coursera.org/learn/linear-circuits-dcanalysis"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: intro
+  cost: "paid"
+  estHours: 86
+  summary: "Seven modules with 136 assignments on DC circuits, resistive networks, capacitors and inductors: plenty of graded practice for a first course."
+  quality: 4
+  tags: [circuits, problem-sets]
+  note: "Paid"
+- id: "eggleston-basic-electronics-scientists-engineers-2e"
+  title: "Basic Electronics for Scientists and Engineers, 2nd Edition (Eggleston)"
+  provider: "Cambridge University Press"
+  type: book
+  url: "https://www.cambridge.org/highereducation/books/basic-electronics-for-scientists-and-engineers/BB4D52BF05FFBC5729AC9BF22A252425"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, physics]
+  level: intro
+  cost: "paid"
+  estHours: 60
+  summary: "A 330-page electronics book sized for one semester or self-study, aimed at scientists who need to build and read instruments. This is the 2025 second edition."
+  quality: 4
+  tags: [electronics, textbook]
+  note: "Paid"
+- id: "fesz-ltspice-tutorial"
+  title: "FesZ Electronics LTspice tutorial"
+  provider: "FesZ Electronics (YouTube)"
+  type: tutorial
+  url: "https://www.youtube.com/playlist?list=PLT84nve2j1g_wgGcm0Bv3K4RSl2Jdjsey"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, simulation]
+  level: intro
+  cost: "free"
+  estHours: 13
+  summary: "47 videos, about 13 hours, that take you from a first LTspice schematic to trickier simulations. Know basic circuits before starting."
+  quality: 4
+  tags: [ltspice, spice, simulation]
+- id: "qucs-s-source"
+  title: "Qucs-S circuit simulator"
+  provider: "Qucs-S project"
+  type: tool
+  url: "https://github.com/ra3xdh/qucs_s"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, simulation]
+  level: intermediate
+  cost: "free"
+  estHours: 0
+  summary: "An open-source schematic editor and plotting front end for SPICE engines such as ngspice and Xyce, including RF analysis."
+  quality: 4
+  tags: [spice, open-source]
+  reference: true
+
+# ---- Semiconductors and radiation effects (3)
+- id: "edx-delft-intro-semiconductor-technology"
+  title: "Introduction to Semiconductor Technology and Manufacturing"
+  provider: "edX / TU Delft"
+  type: course
+  url: "https://www.edx.org/learn/electronics/delft-university-of-technology-introduction-to-semiconductor-technology-and-manufacturing"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, hardware]
+  level: intro
+  cost: "audit-free"
+  estHours: 30
+  summary: "Six weeks at 4-6 hours on how chips are made, from materials and design to lithography and production, with no prior experience required. It runs on fixed dates, so check when the next run starts."
+  quality: 4
+  tags: [semiconductors, fabrication]
+- id: "libretexts-wilson-physical-electronics"
+  title: "Introduction to Physical Electronics (Wilson)"
+  provider: "LibreTexts / Rice University"
+  type: book
+  url: "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Introduction_to_Physical_Electronics_(Wilson)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, physics]
+  level: intermediate
+  cost: "free"
+  estHours: 50
+  summary: "A free text on why diodes, bipolar transistors and FETs work, how chips are manufactured, and how signals travel on transmission lines."
+  quality: 4
+  tags: [semiconductors, textbook]
+- id: "edx-ku-leuven-radiation-effects-electronics"
+  title: "Radiation Effects on Electronics: from Accelerators to Space"
+  provider: "edX / KU Leuven"
+  type: course
+  url: "https://www.edx.org/learn/physics/ku-leuven-radiation-effects-on-electronics-from-space-to-accelerators"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, physics]
+  level: intermediate
+  cost: "paid"
+  estHours: 42
+  summary: "Six weeks on how particles damage or upset circuits and how hardness is tested, which matters for electronics near accelerators and in space. Needs basic solid-state physics and electronic devices and circuits."
+  quality: 4
+  tags: [radiation, reliability, fusion]
+  note: "Paid"
+
+# ---- Electromagnetics and antennas (7)
+- id: "phet-faradays-electromagnetic-lab"
+  title: "PhET Faraday's Electromagnetic Lab"
+  provider: "PhET, University of Colorado Boulder"
+  type: practice
+  url: "https://phet.colorado.edu/en/simulations/faradays-electromagnetic-lab"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, physics]
+  level: intro
+  cost: "free"
+  estHours: 1
+  summary: "Move magnets through coils and watch current appear: a one-hour picture of induction, electromagnets, transformers and generators."
+  quality: 4
+  tags: [electromagnetism, simulation]
+- id: "att-archives-similarities-wave-behavior"
+  title: "AT&T Archives: Similarities of Wave Behavior"
+  provider: "AT&T Tech Channel (YouTube)"
+  type: lectures
+  url: "https://www.youtube.com/watch?v=DovunOxlY1k"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, physics]
+  level: intro
+  cost: "free"
+  estHours: 1
+  summary: "A 28-minute Bell Labs film that uses a mechanical wave machine to show reflection, standing waves and impedance matching, the ideas behind transmission lines."
+  quality: 4
+  tags: [waves, transmission-lines, video]
+- id: "empossible-electromagnetic-field-theory"
+  title: "EMPossible Electromagnetic Field Theory"
+  provider: "EMPossible (YouTube)"
+  type: lectures
+  url: "https://www.youtube.com/playlist?list=PLLYQF5WvJdJXI8LCaJVNsvklW3fjnPMif"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, physics]
+  level: intermediate
+  cost: "free"
+  estHours: 9
+  summary: "31 clearly drawn lectures, about nine hours, on the first half of a university electromagnetics course: vector calculus, Maxwell's equations, electrostatics and magnetostatics. Waves are not covered. Needs calculus and first-year physics."
+  quality: 4
+  tags: [electromagnetism, video]
+- id: "nptel-transmission-lines-em-waves-shevgaonkar"
+  title: "NPTEL Transmission Lines and EM Waves (Shevgaonkar)"
+  provider: "NPTEL / IIT Bombay"
+  type: lectures
+  url: "https://nptel.ac.in/courses/117101056"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: intermediate
+  cost: "free"
+  estHours: 53
+  summary: "Sixty lectures that start from transmission lines and go on to Maxwell's equations, plane waves, media boundaries, waveguides and antennas, with four problem sessions. Needs circuits and vector calculus."
+  quality: 4
+  tags: [transmission-lines, electromagnetism, nptel]
+- id: "mit-6-661-receivers-antennas-signals"
+  title: "MIT 6.661 Receivers, Antennas, and Signals (Spring 2003)"
+  provider: "MIT OpenCourseWare"
+  type: course
+  url: "https://ocw.mit.edu/courses/6-661-receivers-antennas-and-signals-spring-2003/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: advanced
+  cost: "free"
+  estHours: 120
+  summary: "Graduate notes and solved problem sets on receiver noise, antennas, radar and aperture synthesis, useful for anyone who must measure weak signals. Needs probability and electromagnetics."
+  quality: 4
+  tags: [antennas, noise, radar, mit]
+- id: "nptel-antennas-girish-kumar"
+  title: "NPTEL Antennas (Girish Kumar)"
+  provider: "NPTEL / IIT Bombay"
+  type: lectures
+  url: "https://nptel.ac.in/courses/108101092"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: intermediate
+  cost: "free"
+  estHours: 30
+  summary: "Sixty short lectures and 12 assignments on dipoles, loops, arrays and microstrip antennas, with a section on radiation hazards. Needs basic electromagnetics."
+  quality: 4
+  tags: [antennas, nptel]
+- id: "nptel-computational-electromagnetics-khankhoje"
+  title: "NPTEL Computational Electromagnetics (Khankhoje)"
+  provider: "NPTEL / IIT Madras"
+  type: lectures
+  url: "https://nptel.ac.in/courses/108106152"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, simulation]
+  level: advanced
+  cost: "free"
+  estHours: 33
+  summary: "117 lessons on the method of moments, finite elements and FDTD, including how to program them. Needs one electromagnetics course."
+  quality: 4
+  tags: [fdtd, finite-element, nptel]
+
+# ---- RF and microwave engineering (7)
+- id: "steer-microwave-rf-design-1-radio-systems"
+  title: "Microwave and RF Design I: Radio Systems (Steer)"
+  provider: "LibreTexts"
+  type: book
+  url: "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Microwave_and_RF_Design_I_-_Radio_Systems_(Steer)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: intermediate
+  cost: "free"
+  estHours: 50
+  summary: "Volume one of five: modulation, transmitters, receivers, antennas and the radio link. Needs signals and basic electronics."
+  quality: 4
+  tags: [rf, radio, textbook]
+- id: "steer-microwave-rf-design-2-transmission-lines"
+  title: "Microwave and RF Design II: Transmission Lines (Steer)"
+  provider: "LibreTexts"
+  type: book
+  url: "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Microwave_and_RF_Design_II_-_Transmission_Lines_(Steer)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: intermediate
+  cost: "free"
+  estHours: 50
+  summary: "Volume two treats transmission lines in depth, the base for every microwave circuit and fast circuit board. Needs AC circuits and electromagnetics."
+  quality: 4
+  tags: [rf, transmission-lines, textbook]
+- id: "steer-microwave-rf-design-3-networks"
+  title: "Microwave and RF Design III: Networks (Steer)"
+  provider: "LibreTexts"
+  type: book
+  url: "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Microwave_and_RF_Design_III_-_Networks_(Steer)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: advanced
+  cost: "free"
+  estHours: 50
+  summary: "Volume three covers S-parameters, how they are measured, and impedance matching. Read the transmission line volume first."
+  quality: 4
+  tags: [rf, s-parameters, textbook]
+- id: "w2aew-smith-charts"
+  title: "Smith Charts (w2aew)"
+  provider: "w2aew (YouTube)"
+  type: tutorial
+  url: "https://www.youtube.com/playlist?list=PL4ZSD4omd_AzQ7T0Dt4zTBW8sHLQHjqMQ"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: intermediate
+  cost: "free"
+  estHours: 3
+  summary: "Nine videos, two and a half hours, on reading the Smith chart and using it with a NanoVNA to measure antennas, filters and cables. Start with #297, Basics of the Smith Chart, which is not first in the list. Know complex impedance first."
+  quality: 4
+  tags: [rf, smith-chart, video]
+- id: "cas-basics-of-rf-electronics-gallo"
+  title: "Basics of RF Electronics (Gallo)"
+  provider: "arXiv / CERN Accelerator School"
+  type: article
+  url: "https://arxiv.org/abs/1112.3226"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, physics]
+  level: intermediate
+  cost: "free"
+  estHours: 4
+  summary: "A 36-page tour of the parts in an RF system, from filters and couplers to mixers and phase detectors, written for accelerator engineers."
+  quality: 4
+  tags: [rf, accelerators]
+- id: "cas-rf-power-generation-carter"
+  title: "RF Power Generation (Carter)"
+  provider: "arXiv / CERN Accelerator School"
+  type: article
+  url: "https://arxiv.org/abs/1112.3209"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, physics]
+  level: intermediate
+  cost: "free"
+  estHours: 4
+  summary: "35 pages on how klystrons, magnetrons, gyrotrons and other tubes make high RF power, the kind also used to heat fusion plasmas."
+  quality: 4
+  tags: [rf, gyrotron, fusion]
+- id: "lee-design-of-cmos-rf-integrated-circuits"
+  title: "The Design of CMOS Radio-Frequency Integrated Circuits, 2nd Edition (Lee)"
+  provider: "Cambridge University Press"
+  type: book
+  url: "https://www.cambridge.org/highereducation/books/the-design-of-cmos-radio-frequency-integrated-circuits/A81450CAE27BBDD03914214FB8AFF19A"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: advanced
+  cost: "paid"
+  estHours: 150
+  summary: "The classic text on building radios in CMOS, from passive components and noise to amplifiers, mixers and oscillators, with 185 exercises. Needs analog electronics."
+  quality: 5
+  tags: [rf, cmos, textbook]
+  note: "Paid"
+  priority: 1
+
+# ---- Power electronics (7)
+- id: "kassakian-open-lecture-power-electronics-energy"
+  title: "Engineering Energy: The Role of Power Electronics (Kassakian)"
+  provider: "Princeton Power Electronics (YouTube)"
+  type: lectures
+  url: "https://www.youtube.com/watch?v=5t4wYWwmXc8"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: intro
+  cost: "free"
+  estHours: 1
+  summary: "An 80-minute public talk by John Kassakian on where power electronics sits in the energy system. Watch it before choosing a full course."
+  quality: 4
+  tags: [power-electronics, video]
+- id: "kassakian-principles-of-power-electronics-2e"
+  title: "Principles of Power Electronics, 2nd Edition (Kassakian, Perreault, Verghese, Schlecht)"
+  provider: "Cambridge University Press"
+  type: book
+  url: "https://www.cambridge.org/highereducation/books/principles-of-power-electronics/D8B559E0FE5AC2949F5446C54C33BFF3"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: advanced
+  cost: "paid"
+  estHours: 150
+  summary: "The long-standing text by MIT authors on converter circuits, control, devices and magnetics, in its 2023 edition. Needs circuits, signals and electronics."
+  quality: 5
+  tags: [power-electronics, textbook]
+  note: "Paid"
+  priority: 1
+- id: "tudelft-ocw-electronic-power-conversion"
+  title: "TU Delft Electronic Power Conversion"
+  provider: "TU Delft OpenCourseWare"
+  type: course
+  note: "TU Delft replaces this site in February 2027: the link may change and the course may not move"
+  url: "https://ocw.tudelft.nl/courses/electronic-power-conversion/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: intermediate
+  cost: "free"
+  estHours: 112
+  summary: "Slides for eight modules on power semiconductors, rectifiers, DC-DC and DC-AC converters and power supplies, with exercises and past exams with solutions. There are no videos, and it follows the textbook by Mohan. Stated study load 112 hours."
+  quality: 4
+  tags: [power-electronics, problem-sets]
+- id: "nptel-design-of-power-electronic-converters"
+  title: "NPTEL Design of Power Electronic Converters (Nath)"
+  provider: "NPTEL / IIT Guwahati"
+  type: lectures
+  url: "https://nptel.ac.in/courses/117103148"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: advanced
+  cost: "free"
+  estHours: 29
+  summary: "70 lessons on what a core course leaves out: magnetics, board layout and interference in real converters. Caution: build and test converters only with trained supervision."
+  quality: 4
+  tags: [power-electronics, magnetics, nptel, safety]
+- id: "nptel-power-conversion-open-source-tools"
+  title: "NPTEL Design and Simulation of Power Conversion using Open Source Tools (Umanand)"
+  provider: "NPTEL / IISc Bangalore"
+  type: lectures
+  url: "https://nptel.ac.in/courses/108108166"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, simulation]
+  level: intermediate
+  cost: "free"
+  estHours: 25
+  summary: "53 lessons that simulate rectifiers, isolated converters, solar chargers and motor control in ngspice and Octave. Needs only basic electric circuits."
+  quality: 4
+  tags: [power-electronics, spice, nptel]
+- id: "nptel-grid-connected-power-converters"
+  title: "NPTEL Grid-Connected Power Converters: Operating Principles (Sravan Kumar)"
+  provider: "NPTEL / IIT Hyderabad"
+  type: lectures
+  url: "https://nptel.ac.in/courses/108106003"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: intermediate
+  cost: "free"
+  estHours: 12
+  summary: "A four-week course on the inverters that join solar and wind to the grid, from the switching pole to space vector modulation. Needs circuits, control and introductory power electronics."
+  quality: 4
+  tags: [power-electronics, inverters, nptel]
+- id: "ti-current-mode-control-theory-sheehan"
+  title: "Understanding and Applying Current-Mode Control Theory (TI SNVA555)"
+  provider: "Texas Instruments"
+  type: article
+  url: "https://www.ti.com/lit/an/snva555/snva555.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, controls]
+  level: advanced
+  cost: "free"
+  estHours: 5
+  summary: "Robert Sheehan's 30-page explanation of how current-mode converters are modelled and kept stable. Needs converter basics and feedback control."
+  quality: 4
+  tags: [power-electronics, control]
+
+# ---- Machines, drives and magnets (11)
+- id: "doe-electrical-science-vol-1"
+  title: "DOE Fundamentals Handbook: Electrical Science, Volume 1"
+  provider: "U.S. Department of Energy (OSTI)"
+  type: book
+  url: "https://www.osti.gov/biblio/7232958"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: intro
+  cost: "free"
+  estHours: 12
+  summary: "161 plain pages on basic electrical theory and DC theory, written in 1992 to train nuclear facility staff with no electrical background."
+  quality: 4
+  tags: [circuits, handbook, nuclear]
+- id: "doe-electrical-science-vol-3"
+  title: "DOE Fundamentals Handbook: Electrical Science, Volume 3"
+  provider: "U.S. Department of Energy (OSTI)"
+  type: book
+  url: "https://www.osti.gov/biblio/7295870"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: intro
+  cost: "free"
+  estHours: 10
+  summary: "119 pages on AC theory, reactance, three-phase power, generators and voltage regulators, at the same plain level as Volume 1."
+  quality: 4
+  tags: [ac, generators, handbook]
+- id: "doe-electrical-science-vol-4"
+  title: "DOE Fundamentals Handbook: Electrical Science, Volume 4"
+  provider: "U.S. Department of Energy (OSTI)"
+  type: book
+  url: "https://www.osti.gov/biblio/7295869"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: intro
+  cost: "free"
+  estHours: 10
+  summary: "124 pages that open with how AC motors work and go on to transformers, test instruments and distribution systems. Read Volume 3 first."
+  quality: 4
+  tags: [motors, transformers, handbook]
+- id: "fitzgerald-kingsley-electric-machinery-umans"
+  title: "Fitzgerald and Kingsley's Electric Machinery, 7th Edition (Umans)"
+  provider: "McGraw Hill"
+  type: book
+  url: "https://www.mheducation.com/highered/product/fitzgerald-and-kingsleys-electric-machinery-umans.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: intermediate
+  cost: "paid"
+  estHours: 130
+  summary: "The standard text on transformers and rotating machines, built up from magnetic circuits. Needs AC circuits and basic electromagnetism."
+  quality: 5
+  tags: [electric-machines, textbook]
+  note: "Paid"
+  priority: 1
+- id: "nptel-electrical-machines-1-bhattacharya"
+  title: "NPTEL Electrical Machines I (Bhattacharya)"
+  provider: "NPTEL / IIT Kharagpur"
+  type: lectures
+  url: "https://nptel.ac.in/courses/108105155"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: intermediate
+  cost: "free"
+  estHours: 47
+  summary: "94 blackboard lessons on transformers and DC machines. Needs AC circuits and magnetic circuits."
+  quality: 4
+  tags: [electric-machines, transformers, nptel]
+- id: "nptel-electrical-machines-2-bhattacharya"
+  title: "NPTEL Electrical Machines II (Bhattacharya)"
+  provider: "NPTEL / IIT Kharagpur"
+  type: lectures
+  url: "https://nptel.ac.in/courses/108105131"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: intermediate
+  cost: "free"
+  estHours: 46
+  summary: "90 lessons on windings, the rotating magnetic field, induction machines and synchronous machines. Take part I first."
+  quality: 4
+  tags: [electric-machines, motors, nptel]
+- id: "tudelft-ocw-electrical-machines-drives"
+  title: "TU Delft Electrical Machines and Drives"
+  provider: "TU Delft OpenCourseWare"
+  type: course
+  note: "TU Delft replaces this site in February 2027: the link may change and the course may not move"
+  url: "https://ocw.tudelft.nl/courses/electrical-machines-and-drives/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: intermediate
+  cost: "free"
+  estHours: 112
+  summary: "Recorded lectures and slides from magnetic circuits to permanent magnet and switched reluctance machines, with ten past exams without solutions. The lab work is described but needs Delft's supervised laboratory; do not try it at home."
+  quality: 4
+  tags: [electric-machines, drives, safety]
+- id: "cusp-design-of-electric-machines"
+  title: "Design of Electric Machines (CUSP)"
+  provider: "CUSP, University of Minnesota (YouTube)"
+  type: lectures
+  url: "https://www.youtube.com/playlist?list=PLR3pRvvCj_Y_jcg_Ia6ARvzefov05c7vf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: advanced
+  cost: "free"
+  estHours: 17
+  summary: "36 lectures, about 17 hours, on sizing and designing motors and generators rather than only analysing them. Needs a first machines course."
+  quality: 4
+  tags: [electric-machines, design, video]
+- id: "ti-field-orientated-control-ac-motors-bpra073"
+  title: "Field Orientated Control of 3-Phase AC-Motors (TI BPRA073)"
+  provider: "Texas Instruments"
+  type: article
+  url: "https://www.ti.com/lit/an/bpra073/bpra073.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, controls]
+  level: intermediate
+  cost: "free"
+  estHours: 3
+  summary: "A short 1998 note that explains space vectors, the Clarke and Park transforms and the basic field-oriented control loop step by step."
+  quality: 4
+  tags: [motor-control, foc]
+- id: "motulator-source"
+  title: "motulator"
+  provider: "Aalto University Electric Drives"
+  type: tool
+  url: "https://github.com/Aalto-Electric-Drives/motulator"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, simulation]
+  level: advanced
+  cost: "free"
+  estHours: 0
+  summary: "An open-source Python simulator for motor drives and grid converters, with runnable examples of common control methods, so nothing has to spin."
+  quality: 4
+  tags: [motor-control, python, open-source]
+  reference: true
+- id: "cas-iron-dominated-electromagnets-zickler"
+  title: "Basic Design and Engineering of Normal-Conducting, Iron-Dominated Electromagnets (Zickler)"
+  provider: "arXiv / CERN Accelerator School"
+  type: article
+  url: "https://arxiv.org/abs/1103.1119"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, engineering]
+  level: intermediate
+  cost: "free"
+  estHours: 4
+  summary: "38 pages that walk through a real magnet design: pole shape, coil current, cooling and cost. Needs basic magnetism."
+  quality: 4
+  tags: [magnets, design, accelerators]
+
+# ---- Power systems and the grid (8)
+- id: "practical-engineering-electrical-grid"
+  title: "The Electrical Grid (Practical Engineering)"
+  provider: "Practical Engineering (YouTube)"
+  type: lectures
+  url: "https://www.youtube.com/playlist?list=PLTZM4MrZKfW-ftqKGSbO-DwDiOGqNmq53"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, engineering]
+  level: intro
+  cost: "free"
+  estHours: 7
+  summary: "24 videos, under seven hours, on how the power grid is built, run and restarted, using models and real failures and no mathematics."
+  quality: 4
+  tags: [power-grid, video]
+- id: "nrel-inertia-and-the-power-grid"
+  title: "Inertia and the Power Grid: A Guide Without the Spin"
+  provider: "NREL (OSTI)"
+  type: article
+  url: "https://www.osti.gov/biblio/1659820"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: intro
+  cost: "free"
+  estHours: 2
+  summary: "A 2020 guide for non-specialists on why spinning machines steady the grid and what changes when solar, wind and batteries replace them."
+  quality: 4
+  tags: [power-grid, frequency]
+- id: "coursera-buffalo-electric-power-systems"
+  title: "Electric Power Systems"
+  provider: "Coursera / University at Buffalo"
+  type: course
+  url: "https://www.coursera.org/learn/electric-power-systems"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: intro
+  cost: "paid"
+  estHours: 12
+  summary: "A 12-hour beginner course on how electricity is generated, moved and delivered, useful before any course with power flow equations."
+  quality: 4
+  tags: [power-grid]
+  note: "Paid"
+- id: "kai-sun-ece-421-power-system-analysis"
+  title: "ECE 421 Power System Analysis I (Kai Sun)"
+  provider: "University of Tennessee, Knoxville (YouTube)"
+  type: lectures
+  url: "https://www.youtube.com/playlist?list=PLh018LipdLUCAJJ4yJ2k2k6FpxnxPAqTI"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: intermediate
+  cost: "free"
+  estHours: 23
+  summary: "29 recorded lectures from Fall 2025 that follow Saadat's textbook, from generators and lines to power flow and economic dispatch. Lecture 3 is missing, and the playlist runs newest first, so start from the bottom. Needs AC circuits."
+  quality: 4
+  tags: [power-systems, load-flow, video]
+- id: "kai-sun-ece-522-power-system-stability"
+  title: "ECE 522 Power System Stability and Control (Kai Sun)"
+  provider: "University of Tennessee, Knoxville (YouTube)"
+  type: lectures
+  url: "https://www.youtube.com/playlist?list=PLh018LipdLUBM65tK2khLkyRRVVoJURdJ"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, controls]
+  level: advanced
+  cost: "free"
+  estHours: 29
+  summary: "27 graduate lectures on keeping generators in step and voltages steady after a disturbance. Needs power system analysis and control."
+  quality: 4
+  tags: [power-systems, stability, video]
+- id: "nptel-dc-power-transmission-krishna"
+  title: "NPTEL DC Power Transmission Systems (Krishna S)"
+  provider: "NPTEL / IIT Madras"
+  type: lectures
+  url: "https://nptel.ac.in/courses/108106160"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: advanced
+  cost: "free"
+  estHours: 26
+  summary: "67 lessons on high-voltage DC links that use thyristor converters. Needs power electronics and power systems."
+  quality: 4
+  tags: [hvdc, power-systems, nptel]
+- id: "tu-berlin-data-science-energy-modelling"
+  title: "Data Science for Energy System Modelling (TU Berlin)"
+  provider: "TU Berlin, Fabian Neumann"
+  type: course
+  url: "https://github.com/fneum/data-science-for-esm"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, simulation]
+  level: intermediate
+  cost: "free"
+  estHours: 40
+  summary: "Python notebooks, starting at basic Python, that build up to wind and solar data, power flow and capacity planning in PyPSA. The course page links recorded lectures."
+  quality: 4
+  tags: [energy-systems, python, optimization]
+- id: "andes-power-system-simulator"
+  title: "ANDES"
+  provider: "CURENT"
+  type: tool
+  url: "https://github.com/curent/andes"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, simulation]
+  level: advanced
+  cost: "free"
+  estHours: 0
+  summary: "Open-source Python software for power flow, transient stability and eigenvalue studies, for use after a power system dynamics course."
+  quality: 4
+  tags: [power-systems, stability, open-source]
+  reference: true
+
+# ---- High voltage and pulsed power (2)
+- id: "nptel-high-voltage-engineering-arora"
+  title: "NPTEL High Voltage Engineering (Arora)"
+  provider: "NPTEL / IIT Kanpur"
+  type: lectures
+  url: "https://nptel.ac.in/courses/108104048"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: advanced
+  cost: "free"
+  estHours: 37
+  summary: "37 lessons on how gases, liquids and solids break down and how test voltages are made and measured. Theory only: high-voltage work needs a supervised laboratory."
+  quality: 4
+  tags: [high-voltage, insulation, nptel, safety]
+- id: "slac-solid-state-marx-modulators"
+  title: "Solid State Marx Modulators for Emerging Applications (Kemp)"
+  provider: "SLAC (OSTI)"
+  type: paper
+  url: "https://www.osti.gov/biblio/1050845"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: advanced
+  cost: "free"
+  estHours: 1
+  summary: "A five-page 2012 overview of pulse generators that switch stacked capacitors with transistors instead of spark gaps. Read it, do not build it: stored charge is lethal."
+  quality: 4
+  tags: [pulsed-power, high-voltage, safety]
+
+# ---- Board design and signal integrity (4)
+- id: "nptel-electronic-systems-design-pcb"
+  title: "NPTEL Electronic Systems Design: Hands-on Circuits and PCB Design"
+  provider: "NPTEL / IIT Delhi"
+  type: lectures
+  url: "https://nptel.ac.in/courses/108102481"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, hardware]
+  level: "intermediate"
+  cost: "free"
+  estHours: 18
+  summary: "36 lessons over 12 weeks that take circuits from SPICE simulation and simple logic design to a finished board layout in CircuitMaker. The course asks for basic electronics first."
+  quality: 4
+  tags: [pcb, design, nptel]
+- id: "ti-high-speed-layout-guidelines-scaa082"
+  title: "High-Speed Layout Guidelines (TI SCAA082)"
+  provider: "Texas Instruments"
+  type: article
+  url: "https://www.ti.com/lit/an/scaa082a/scaa082a.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, hardware]
+  level: intermediate
+  cost: "free"
+  estHours: 2
+  summary: "21 illustrated pages of rules for traces, vias, ground planes and decoupling once signals get fast. Needs basic circuits and one finished board."
+  quality: 4
+  tags: [pcb, signal-integrity]
+- id: "kaist-signal-integrity-lectures"
+  title: "Signal Integrity class lectures (KAIST TERA Lab)"
+  provider: "KAIST TERA Lab (YouTube)"
+  type: lectures
+  url: "https://www.youtube.com/playlist?list=PLv7izQ1itK4Wncd6dlsyT3r0-bSiFM2JH"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, hardware]
+  level: advanced
+  cost: "free"
+  estHours: 28
+  summary: "22 recorded classes and eight short term-project talks, about 28 hours, on signals and power in high-speed chips, packages and boards. Needs electromagnetics and circuits."
+  quality: 4
+  tags: [signal-integrity, video]
+- id: "nptel-electromagnetic-compatibility-kth"
+  title: "NPTEL Electromagnetic Compatibility (Månsson and Thottappillil)"
+  provider: "NPTEL / KTH"
+  type: lectures
+  url: "https://nptel.ac.in/courses/108106138"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: intermediate
+  cost: "free"
+  estHours: 14
+  summary: "29 lessons and eight assignments on how equipment interferes with its neighbours and how grounding, shielding and filtering stop it. Needs basic electromagnetics."
+  quality: 4
+  tags: [emc, shielding, nptel]
+
+# ---- Measurement and instrumentation (4)
+- id: "tudelft-ocw-measurement-science"
+  title: "TU Delft Measurement Science"
+  provider: "TU Delft OpenCourseWare"
+  type: course
+  note: "TU Delft replaces this site in February 2027: the link may change and the course may not move"
+  url: "https://ocw.tudelft.nl/courses/measurement-science/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: intermediate
+  cost: "free"
+  estHours: 56
+  summary: "A bachelor course on uncertainty, sensors, readout circuits, instrumentation amplifiers and ADCs, with lectures, exercises and an exam. Stated study load 56 hours."
+  quality: 4
+  tags: [measurement, sensors]
+- id: "tudelft-ocw-electronic-instrumentation"
+  title: "TU Delft Electronic Instrumentation"
+  provider: "TU Delft OpenCourseWare"
+  type: course
+  note: "TU Delft replaces this site in February 2027: the link may change and the course may not move"
+  url: "https://ocw.tudelft.nl/courses/electronic-instrumentation/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: advanced
+  cost: "free"
+  estHours: 138
+  summary: "Slides, readings, project topics and past exams from a master's course on measuring signals buried in noise: error sources, differential inputs, modulation and coherent detection. There are no videos. Stated study load 138 hours."
+  quality: 4
+  tags: [measurement, noise, instrumentation]
+- id: "pymeasure-source"
+  title: "PyMeasure"
+  provider: "PyMeasure project"
+  type: tool
+  url: "https://github.com/PyMeasure/pymeasure"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: intermediate
+  cost: "free"
+  estHours: 0
+  summary: "A Python library with ready drivers for many laboratory instruments and a framework for running and plotting experiments. Needs basic Python."
+  quality: 4
+  tags: [instrument-control, python, open-source]
+  reference: true
+
+# ---- Digital design and FPGA (11)
+- id: "kann-digital-circuit-projects"
+  title: "Digital Circuit Projects (Kann)"
+  provider: "LibreTexts / Gettysburg College"
+  type: book
+  url: "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Digital_Circuit_Projects_-_An_Overview_of_Digital_Circuits_Through_Implementing_Integrated_Circuits_(Kahn)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, architecture]
+  level: intro
+  cost: "free"
+  estHours: 25
+  summary: "Teaches gates, adders, decoders and flip-flops by having you build each one, with no electronics background assumed."
+  quality: 4
+  tags: [digital-logic, textbook]
+- id: "kann-one-address-cpu-logisim"
+  title: "Implementing a One Address CPU in Logisim (Kann)"
+  provider: "LibreTexts / Gettysburg College"
+  type: book
+  url: "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Implementing_a_One_Address_CPU_in_Logisim_(Kann)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, ee]
+  level: intro
+  cost: "free"
+  estHours: 25
+  summary: "Design a small working processor in a free logic simulator, from its instruction set to its wiring. Learn gates and flip-flops first."
+  quality: 4
+  tags: [cpu, logisim, textbook]
+- id: "logisim-evolution-source"
+  title: "Logisim-evolution"
+  provider: "Logisim-evolution project"
+  type: tool
+  url: "https://github.com/logisim-evolution/logisim-evolution"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, architecture]
+  level: intro
+  cost: "free"
+  estHours: 0
+  summary: "A free simulator for drawing and testing digital circuits by clicking, from one gate up to a whole processor."
+  quality: 4
+  tags: [digital-logic, open-source]
+  reference: true
+- id: "nptel-switching-circuits-logic-design"
+  title: "NPTEL Switching Circuits and Logic Design (Sengupta)"
+  provider: "NPTEL / IIT Kharagpur"
+  type: lectures
+  url: "https://nptel.ac.in/courses/106105185"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, architecture]
+  level: intro
+  cost: "free"
+  estHours: 27
+  summary: "57 lessons and 12 assignments on number systems, Boolean algebra, minimisation and sequential circuits. Starts from nothing."
+  quality: 4
+  tags: [digital-logic, nptel]
+- id: "nptel-hardware-modeling-verilog"
+  title: "NPTEL Hardware Modeling using Verilog (Sengupta)"
+  provider: "NPTEL / IIT Kharagpur"
+  type: lectures
+  url: "https://nptel.ac.in/courses/106105165"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, architecture]
+  level: intermediate
+  cost: "free"
+  estHours: 20
+  summary: "41 lessons on describing circuits in Verilog and writing test benches. Needs basic digital logic and some C."
+  quality: 4
+  tags: [verilog, nptel]
+- id: "digikey-introduction-to-fpga"
+  title: "Introduction to FPGA (DigiKey, Shawn Hymel)"
+  provider: "DigiKey (YouTube)"
+  type: tutorial
+  url: "https://www.youtube.com/playlist?list=PLEBQazB0HUyT1WmMONxRZn9NmQ_9CIKhb"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, embedded]
+  level: intro
+  cost: "free"
+  estHours: 10
+  summary: "Twelve videos, about four hours plus exercises, from a first blinking LED to a RISC-V soft processor, all with open-source tools on a small low-voltage board."
+  quality: 4
+  tags: [fpga, verilog, video]
+- id: "cornell-hunter-adams-de1-soc-lectures"
+  title: "DE1-SoC FPGA Lectures (V. Hunter Adams, Cornell)"
+  provider: "V. Hunter Adams (YouTube)"
+  type: lectures
+  url: "https://www.youtube.com/playlist?list=PLDqMkB5cbBA4OW0fDTu1FY6aw4uBWOpBa"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, embedded]
+  level: advanced
+  cost: "free"
+  estHours: 17
+  summary: "20 lectures and three short student demos on computing with an FPGA joined to an ARM processor, aimed at numerical and graphics projects. Needs Verilog and C."
+  quality: 4
+  tags: [fpga, verilog, video]
+- id: "free-range-vhdl"
+  title: "Free Range VHDL (Mealy and Tappero)"
+  provider: "Free Range Factory"
+  type: book
+  url: "https://github.com/fabriziotappero/Free-Range-VHDL-book"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, architecture]
+  level: intermediate
+  cost: "free"
+  estHours: 25
+  summary: "A free 14-chapter book that gets you writing useful VHDL quickly and explains the habits that go wrong. Needs basic digital logic."
+  quality: 4
+  tags: [vhdl, textbook]
+- id: "dally-digital-design-vhdl"
+  title: "Digital Design Using VHDL: A Systems Approach (Dally, Harting, Aamodt)"
+  provider: "Cambridge University Press"
+  type: book
+  url: "https://www.cambridge.org/core/books/digital-design-using-vhdl/0649D96BCF9E14D1AC4D192D629A3E5A"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, architecture]
+  level: intro
+  cost: "paid"
+  estHours: 110
+  summary: "A full first course in digital design from gates to complete systems, which assumes no earlier digital knowledge."
+  quality: 4
+  tags: [digital-logic, vhdl, textbook]
+  note: "Paid"
+- id: "teman-digital-vlsi-design-rtl-to-gds"
+  title: "Digital VLSI Design: RTL to GDS (Adi Teman)"
+  provider: "Bar-Ilan University (YouTube)"
+  type: lectures
+  url: "https://www.youtube.com/playlist?list=PLZU5hLL_713x0_AV_rVbay0pWmED7992G"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, architecture]
+  level: advanced
+  cost: "free"
+  estHours: 20
+  summary: "73 short lectures on turning a logic description into a chip layout: synthesis, timing, placement and routing. Needs digital design in Verilog."
+  quality: 4
+  tags: [vlsi, asic, video]
+- id: "icarus-verilog-source"
+  title: "Icarus Verilog"
+  provider: "Icarus Verilog project"
+  type: tool
+  url: "https://github.com/steveicarus/iverilog"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, architecture]
+  level: intermediate
+  cost: "free"
+  estHours: 0
+  summary: "A free Verilog compiler and simulator that runs on an ordinary laptop, so you can learn hardware design without a board."
+  quality: 4
+  tags: [verilog, open-source]
+  reference: true

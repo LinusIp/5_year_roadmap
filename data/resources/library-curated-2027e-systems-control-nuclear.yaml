@@ -1,0 +1,1231 @@
+# Systems engineering, project engineering, reliability and safety, control, state estimation, robotics for harsh places,
+# nuclear engineering, and the aerospace courses that teach the same skills.
+# Added by the library curator on 2027-01-02. Every page was opened that day. Hours follow the running time or the study
+# load the page states where it states one, and are estimates elsewhere. Rows marked reference are for looking things up.
+
+# ---- Systems engineering: start here and tools (10)
+
+- id: "unsw-introduction-systems-engineering"
+  title: "Introduction to Systems Engineering"
+  provider: "UNSW Sydney (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/systems-engineering"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 20
+  summary: "Nine beginner modules on how complex systems are specified and built: life cycle, needs and requirements, conceptual, preliminary and detailed design, and management. No prior experience needed."
+  quality: 4
+  tags: [systems-engineering, requirements]
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+
+- id: "cu-boulder-intro-systems-engineering-spec"
+  title: "Introduction to Systems Engineering Specialization"
+  short: "CU Intro to Systems Eng"
+  provider: "University of Colorado Boulder (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/introduction-systems-engineering"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intro"
+  cost: "paid"
+  estHours: 60
+  summary: "Three beginner courses by William Van Atten: why systems engineering exists, applying it to the design process, and how it fits with programme management. Uses real engineering examples."
+  quality: 4
+  tags: [systems-engineering, project-management]
+  note: "Paid"
+
+- id: "buffalo-mbse"
+  title: "MBSE: Model-Based Systems Engineering"
+  provider: "University at Buffalo (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/mbse"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 20
+  summary: "Four beginner modules on replacing document piles with linked models: systems engineering basics, the model-based approach, digital twins and the model-based enterprise."
+  quality: 4
+  tags: [systems-engineering, mbse, digital-twin]
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+
+- id: "nptel-systems-engineering-theory-practice"
+  title: "Systems Engineering: Theory & Practice"
+  provider: "IIT Kanpur / Deepu Philip (NPTEL)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/110104074"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "Eight weeks with assignments on the life cycle, requirements, functional analysis, quality function deployment and design synthesis, with one lecture on an unmanned aircraft as a case study."
+  quality: 4
+  tags: [systems-engineering, requirements]
+
+- id: "mit-sts-471j-engineering-apollo"
+  title: "Engineering Apollo: The Moon Project as a Complex System (MIT STS.471J, Spring 2007)"
+  short: "MIT Engineering Apollo"
+  provider: "MIT OpenCourseWare"
+  type: "lectures"
+  url: "https://ocw.mit.edu/courses/sts-471j-engineering-apollo-the-moon-project-as-a-complex-system-spring-2007/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Session notes and readings on how Apollo was organised and engineered: the lunar-orbit choice, guidance, software, the lander and Apollo 11. A graduate seminar, but it is reading, not maths."
+  quality: 4
+  tags: [systems-engineering, apollo, engineering-history]
+
+- id: "libretexts-system-design-uncertainty"
+  title: "System Design for Uncertainty"
+  provider: "Franz Hover and Michael Triantafyllou / Engineering LibreTexts"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/System_Design_for_Uncertainty_(Hover_and_Triantafyllou)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "A free text on designing field robots and marine systems for disturbances they cannot predict, with ocean waves as the main example: linear systems, probability, random processes, optimisation and control. Needs calculus and basic dynamics."
+  quality: 4
+  tags: [systems-engineering, uncertainty, random-processes]
+
+- id: "capella-mbse-tool"
+  title: "Eclipse Capella: open-source MBSE workbench"
+  short: "Capella MBSE"
+  provider: "Eclipse Foundation (GitHub)"
+  type: "tool"
+  url: "https://github.com/eclipse-capella/capella"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "An open-source modelling tool for system architecture that follows the Arcadia method from user needs to physical design. Learn the systems engineering vocabulary first."
+  quality: 4
+  tags: [mbse, systems-engineering]
+  reference: true
+
+- id: "openmdao"
+  title: "OpenMDAO: multidisciplinary analysis and optimization"
+  short: "OpenMDAO"
+  provider: "OpenMDAO team (GitHub)"
+  type: "tool"
+  url: "https://github.com/OpenMDAO/OpenMDAO"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "A Python framework that couples models from different disciplines and optimises the whole design with analytic derivatives. Needs Python, calculus and some optimisation."
+  quality: 4
+  tags: [optimization, multidisciplinary-design]
+  reference: true
+
+- id: "mit-16-660j-lean-six-sigma"
+  title: "Introduction to Lean Six Sigma Methods (MIT 16.660J, January IAP 2012)"
+  short: "MIT 16.660J Lean Six Sigma"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/16-660j-introduction-to-lean-six-sigma-methods-january-iap-2012/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 14
+  summary: "Slides and videos from a three-day course on removing waste and variation from a process, with aerospace and hospital examples. The hands-on Lego simulation can only be watched: its materials are not on the site."
+  quality: 4
+  tags: [lean, six-sigma, quality]
+
+- id: "mit-15-988-system-dynamics-self-study"
+  title: "System Dynamics Self Study (MIT 15.988)"
+  short: "MIT 15.988 System Dynamics"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/15-988-system-dynamics-self-study-fall-1998-spring-1999/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, simulation]
+  level: "intro"
+  cost: "free"
+  estHours: 200
+  summary: "The free Road Maps book plus exercises and solutions for learning stocks, flows and feedback at your own pace, planned over 30 weeks. From 1999, so some software advice is dated."
+  quality: 4
+  tags: [system-dynamics, modeling, feedback]
+
+# ---- Project engineering and decisions (4)
+
+- id: "rice-engineering-project-management-spec"
+  title: "Engineering Project Management Specialization"
+  provider: "Rice University (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/engineering-project-management"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intro"
+  cost: "paid"
+  estHours: 58
+  summary: "Three beginner courses on starting and planning a project, controlling scope, time and cost, and managing risk and quality. No background needed."
+  quality: 4
+  tags: [project-management, risk-management]
+  note: "Paid"
+
+- id: "tudelft-project-management-preparing-success"
+  title: "Project Management of Engineering Projects: Preparing for Success"
+  short: "TU Delft Project Management"
+  provider: "TU Delft OpenCourseWare"
+  type: "course"
+  url: "https://ocw.tudelft.nl/courses/project-management-engineering-projects-preparing-success/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "Lectures and readings on the early phases that decide a project: team, framing, value, contracts, and cost and schedule estimates. You build your own project execution plan."
+  quality: 4
+  tags: [project-management, cost-estimation]
+  note: "TU Delft replaces this site in February 2027: the link may change and the course may not move"
+
+- id: "nptel-project-planning-control"
+  title: "Project Planning & Control"
+  provider: "IIT Madras / Koshy Varghese (NPTEL)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/105106149"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 32
+  summary: "Eight weeks on scheduling real work: work breakdown, Gantt charts, critical path, crashing, precedence networks, PERT and earned value. Examples come from construction."
+  quality: 4
+  tags: [project-management, scheduling, critical-path]
+
+- id: "mit-16-810-rapid-prototyping"
+  title: "Engineering Design and Rapid Prototyping (MIT 16.810, January IAP 2007)"
+  short: "MIT 16.810 Rapid Prototyping"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/16-810-engineering-design-and-rapid-prototyping-january-iap-2007/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Student teams design, model in CAD, analyse, build and test parts for a concept car or a space-elevator climber, with templates and example reports. Notes cover only some sessions. Caution: cut and load-test only in a supervised workshop."
+  quality: 4
+  tags: [design, prototyping, cnc]
+
+# ---- Human factors, reliability and safety (12)
+
+- id: "tudelft-forensic-engineering"
+  title: "Forensic Engineering: Learning from Failures"
+  provider: "TU Delft OpenCourseWare"
+  type: "course"
+  url: "https://ocw.tudelft.nl/courses/forensic-engineering-learning-failures/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 24
+  summary: "Lectures on how investigators find out why things fail, with cases from buildings, aircraft and medical devices. A good first look at failure analysis."
+  quality: 4
+  tags: [failure-analysis, accident-investigation]
+  note: "TU Delft replaces this site in February 2027: the link may change and the course may not move"
+
+- id: "mit-16-400-human-factors"
+  title: "Human Factors Engineering (MIT 16.400, Fall 2011)"
+  short: "MIT 16.400 Human Factors"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/16-400-human-factors-engineering-fall-2011/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 90
+  summary: "Notes for 15 of 22 lectures, two problem sets and two projects on designing displays and controls around what people can see, remember and do, with manual control, fatigue and aviation accident readings."
+  quality: 4
+  tags: [human-factors, human-error]
+
+- id: "tudelft-human-controller"
+  title: "The Human Controller"
+  provider: "TU Delft OpenCourseWare / David Abbink"
+  type: "course"
+  url: "https://ocw.tudelft.nl/courses/the-human-controller/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [controls, robotics]
+  level: "advanced"
+  cost: "free"
+  estHours: 60
+  summary: "Award-winning lectures, exercises and exams on measuring and modelling a person inside a control loop, with haptics and shared control for vehicles and remote handling."
+  quality: 4
+  tags: [human-factors, teleoperation, haptics]
+  note: "TU Delft replaces this site in February 2027: the link may change and the course may not move"
+
+- id: "nptel-introduction-reliability-engineering"
+  title: "Introduction to Reliability Engineering"
+  provider: "IIT Kharagpur / Neeraj Kumar Goyal (NPTEL)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/127105234"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 35
+  summary: "Eight weeks with assignments on failure rates, Weibull and other life models, system models built from parts, and Markov methods. Needs basic probability."
+  quality: 4
+  tags: [reliability, weibull]
+
+- id: "nptel-industrial-safety-engineering"
+  title: "Industrial Safety Engineering"
+  provider: "IIT Kharagpur / Jhareswar Maiti (NPTEL)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/110105094"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 50
+  summary: "Twelve weeks on finding and ranking hazards: HAZOP, FMEA, fault and event trees, bow-ties, quantitative risk, human error and accident investigation."
+  quality: 4
+  tags: [safety-engineering, hazop, risk-analysis]
+
+- id: "nptel-risk-based-engineering"
+  title: "Risk-based Engineering"
+  provider: "P. V. Varde (NPTEL)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/121101490"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 50
+  summary: "A postgraduate course on using probabilistic risk assessment in design, operation and regulation, taught from nuclear practice. Needs reliability and probability."
+  quality: 4
+  tags: [risk-analysis, probabilistic-risk-assessment, nuclear-safety]
+
+- id: "nptel-explosions-and-safety"
+  title: "Explosions and Safety"
+  provider: "IIT Madras / K. Ramamurthi (NPTEL)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/112106177"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 45
+  summary: "The physics of blast waves, detonation, dust and vapour clouds and pressure bursts, and how to judge their damage. Needs mechanics and thermodynamics; theory only, never to be tried."
+  quality: 4
+  tags: [explosions, safety-engineering, combustion]
+
+- id: "nptel-statistical-learning-reliability"
+  title: "Statistical Learning for Reliability Analysis"
+  provider: "IIT Kharagpur / Monalisa Sarma (NPTEL)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/106105239"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, math]
+  level: "intro"
+  cost: "free"
+  estHours: 45
+  summary: "Twelve weeks of statistics from distributions and hypothesis tests to regression, aimed at reliability data. Asks only for school-level mathematics."
+  quality: 4
+  tags: [statistics, reliability]
+
+- id: "nureg-cr-1278-human-reliability"
+  title: "Handbook of Human Reliability Analysis with Emphasis on Nuclear Power Plant Applications (NUREG/CR-1278)"
+  short: "NUREG/CR-1278 THERP"
+  provider: "Alan Swain and Henry Guttmann / OSTI"
+  type: "book"
+  url: "https://www.osti.gov/biblio/5752058"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "The 1983 handbook that introduced THERP and its tables of human error rates. Newer methods exist, but it is still the reference that later ones are compared with."
+  quality: 4
+  tags: [human-reliability, nuclear-safety]
+  reference: true
+
+- id: "reliability-python-library"
+  title: "reliability: a Python library for reliability engineering"
+  short: "reliability (Python)"
+  provider: "Matthew Reid (GitHub)"
+  type: "repo"
+  url: "https://github.com/MatthewReid854/reliability"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Fits Weibull and other life distributions to censored data, and covers accelerated tests and repairable systems, with a documentation folder of worked examples. Needs Python and basic statistics."
+  quality: 4
+  tags: [reliability, weibull, python]
+  reference: true
+
+- id: "nasa-progpy"
+  title: "ProgPy: prognostics Python package"
+  provider: "NASA (GitHub)"
+  type: "repo"
+  url: "https://github.com/nasa/progpy"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Models and estimators for predicting how long a battery, pump or valve will last, with a tutorial notebook and many short examples. Needs Python and basic probability."
+  quality: 4
+  tags: [prognostics, state-estimation, python]
+  reference: true
+
+- id: "amlas-machine-learning-safety"
+  title: "Guidance on the Assurance of Machine Learning in Autonomous Systems (AMLAS)"
+  short: "AMLAS guidance"
+  provider: "Hawkins et al., University of York (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2102.01564"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "A step-by-step method for arguing that a machine-learned part is safe enough, from safety requirements through data and verification to deployment. Needs basic machine learning."
+  quality: 4
+  tags: [safety-case, ai-safety]
+
+# ---- Control theory and practice (6)
+
+- id: "nptel-control-systems-shankar-ram"
+  title: "Control systems"
+  provider: "IIT Madras / C. S. Shankar Ram (NPTEL)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/107106081"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [controls]
+  level: "intermediate"
+  cost: "free"
+  estHours: 45
+  summary: "A twelve-week classical control course with assignments: transfer functions, time response, stability, root locus, Bode and Nyquist, and controller design. Needs differential equations."
+  quality: 4
+  tags: [feedback-control, root-locus]
+
+- id: "libretexts-linear-time-invariant-systems-hallauer"
+  title: "Introduction to Linear Time-Invariant Dynamic Systems for Students of Engineering"
+  short: "LTI Dynamic Systems"
+  provider: "William Hallauer / Engineering LibreTexts"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Signal_Processing_and_Modeling/Introduction_to_Linear_Time-Invariant_Dynamic_Systems_for_Students_of_Engineering_(Hallauer)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [controls, mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "A free textbook on first and second order systems, Laplace transforms, frequency response, vibration and feedback. Needs calculus and basic mechanics."
+  quality: 4
+  tags: [dynamic-systems, laplace]
+
+- id: "stanford-ee392m-control-industry"
+  title: "EE392m: Control Engineering in Industry (2005)"
+  provider: "Stanford University / Dimitry Gorinevsky"
+  type: "lectures"
+  url: "https://web.stanford.edu/class/archive/ee/ee392m/ee392m.1056/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [controls, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "Sixteen slide decks and three assignments on how control is really done in industry: PID tuning, identification, model predictive control and health management. Needs a first control course."
+  quality: 4
+  tags: [feedback-control, mpc, industrial-control]
+
+- id: "do-mpc-toolbox"
+  title: "do-mpc: model predictive control toolbox"
+  provider: "do-mpc developers (GitHub)"
+  type: "repo"
+  url: "https://github.com/do-mpc/do-mpc"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [controls]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "A Python toolbox for predictive control and moving horizon estimation, with worked examples from a stirred tank reactor to a double inverted pendulum. Needs Python and state-space models."
+  quality: 4
+  tags: [mpc, python, optimization]
+  reference: true
+
+- id: "control-barrier-functions-review"
+  title: "Control Barrier Functions: Theory and Applications"
+  provider: "Ames et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1903.11199"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [controls, robotics]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "The standard short review of filters that keep a controller inside a safe set, with robot examples. Needs nonlinear control and Lyapunov functions."
+  quality: 4
+  tags: [safe-control, nonlinear-control]
+
+# ---- State estimation, identification and navigation (9)
+
+- id: "van-biezen-kalman-filter"
+  title: "Special Topics 1: The Kalman Filter"
+  provider: "Michel van Biezen (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLX2gX-ftPVXU3oUFNATxGXY90AULiqnWT"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [controls]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "Short blackboard videos that work the Kalman filter by hand, from averaging one number to tracking an aircraft's position and speed. Titles are numbered to 55, but the playlist stops at 42. Needs school algebra and a little matrix work."
+  quality: 4
+  tags: [kalman-filter, state-estimation]
+
+- id: "elementary-introduction-kalman-filtering"
+  title: "An Elementary Introduction to Kalman Filtering"
+  provider: "Pei et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1710.04055"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [controls, math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Builds the filter from one idea, the best way to combine noisy estimates, before any dynamics appear. Needs basic probability and matrices."
+  quality: 4
+  tags: [kalman-filter, state-estimation]
+
+- id: "tudelft-observation-theory"
+  title: "Observation Theory: Estimating the Unknown"
+  provider: "TU Delft OpenCourseWare"
+  type: "course"
+  url: "https://ocw.tudelft.nl/courses/observation-theory-estimating-unknown/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Lectures and readings on getting the best estimate, and an honest error bar, from noisy measurements: least squares, best linear unbiased estimation and testing the model."
+  quality: 4
+  tags: [least-squares, measurement, state-estimation]
+  note: "TU Delft replaces this site in February 2027: the link may change and the course may not move"
+
+- id: "kok-inertial-sensors-estimation"
+  title: "Using Inertial Sensors for Position and Orientation Estimation"
+  short: "Inertial sensor estimation"
+  provider: "Kok, Hol and Schon (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1704.06053"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics, controls]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "A 90-page tutorial on turning accelerometer and gyroscope data into position and orientation with smoothing, extended Kalman and complementary filters. Needs probability and linear algebra."
+  quality: 4
+  tags: [imu, sensor-fusion, kalman-filter]
+
+- id: "barfoot-state-estimation-robotics"
+  title: "State Estimation for Robotics (2nd edition)"
+  provider: "Timothy Barfoot / Cambridge University Press"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/state-estimation-for-robotics/00E53274A2F1E6CC1A55CA5C3D1C9718"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics, controls]
+  level: "advanced"
+  cost: "paid"
+  estHours: 100
+  summary: "The standard text on estimation for moving robots: Gaussian filtering and batch smoothing, then rotations and poses as matrix Lie groups. The 2024 second edition replaces the 2017 book."
+  quality: 5
+  priority: 1
+  tags: [state-estimation, lie-groups, slam]
+  note: "Paid"
+
+- id: "sarkka-bayesian-filtering-smoothing"
+  title: "Bayesian Filtering and Smoothing (2nd edition)"
+  provider: "Simo Sarkka and Lennart Svensson / Cambridge University Press"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/bayesian-filtering-and-smoothing/F88740E8D25010CF3119A5CA379FA37A"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [controls, math]
+  level: "advanced"
+  cost: "paid"
+  estHours: 90
+  summary: "One Bayesian view of Kalman, extended, unscented and particle filters, smoothers and parameter estimation. The 2023 second edition replaces the 2013 one. Needs probability."
+  quality: 4
+  tags: [bayesian-filtering, kalman-filter, particle-filter]
+  note: "Paid"
+
+- id: "mit-16-322-stochastic-estimation"
+  title: "Stochastic Estimation and Control (MIT 16.322, Fall 2004)"
+  short: "MIT 16.322 Estimation"
+  provider: "MIT OpenCourseWare / Wallace Vander Velde"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/16-322-stochastic-estimation-and-control-fall-2004/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [controls]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "Graduate lecture notes from probability and random processes to Wiener and Kalman filtering. The problem list points to the paid Brown and Hwang textbook, so practice needs that book. Needs linear systems and probability."
+  quality: 4
+  tags: [kalman-filter, random-processes]
+
+- id: "nptel-system-identification-tangirala"
+  title: "System Identification"
+  provider: "IIT Madras / Arun K. Tangirala (NPTEL)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/103106149"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [controls]
+  level: "advanced"
+  cost: "free"
+  estHours: 90
+  summary: "A deep video course of 120 short lessons on building dynamic models from input and output data, with estimation theory and practice. Needs probability and linear systems."
+  quality: 4
+  tags: [system-identification, time-series]
+
+- id: "robot-localization-ros"
+  title: "robot_localization: state estimation nodes for ROS"
+  short: "robot_localization"
+  provider: "Charles River Analytics (GitHub)"
+  type: "repo"
+  url: "https://github.com/cra-ros-pkg/robot_localization"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "The ROS package many robots use to fuse wheel odometry, inertial sensors and GPS with extended or unscented Kalman filters. Its docs explain how to prepare sensor data."
+  quality: 4
+  tags: [sensor-fusion, ros, kalman-filter]
+  reference: true
+
+# ---- Robotics, including harsh environments (5)
+
+- id: "correll-introduction-autonomous-robots"
+  title: "Introduction to Autonomous Robots"
+  provider: "Nikolaus Correll et al. / Engineering LibreTexts"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Introduction_to_Autonomous_Robots_(Correll)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 45
+  summary: "A free robotics textbook: kinematics, path planning, sensors, vision, grasping, localisation and mapping, with maths appendices. This is an older version: the 2022 MIT Press edition adds chapters such as deep learning. Written for third- and fourth-year students."
+  quality: 4
+  tags: [robotics-fundamentals, kinematics, localization]
+
+- id: "jpl-open-source-rover"
+  title: "JPL Open Source Rover"
+  provider: "NASA Jet Propulsion Laboratory (GitHub)"
+  type: "repo"
+  url: "https://github.com/nasa-jpl/open-source-rover"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics, mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 100
+  summary: "Plans, parts list and code for a six-wheel rocker-bogie rover like those on Mars; parts cost about $1600. Caution: it runs on a lithium battery and needs soldering and hand tools: build with supervision."
+  quality: 4
+  tags: [rover, build-project, ros]
+
+- id: "tum-autonomous-navigation-flying-robots"
+  title: "Autonomous Navigation for Flying Robots"
+  short: "TUM Flying Robots"
+  provider: "TUM Computer Vision Group / Jurgen Sturm (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLTBdjV_4f-EKBCUs1HmMtsnXv4JUoFrzg"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics, controls]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Twenty-six short lectures that take a quadrotor from geometry and motor control to Kalman filtering and visual motion estimation. Needs linear algebra and some Python."
+  quality: 4
+  tags: [quadrotor, state-estimation]
+
+- id: "slam-extreme-underground-environments"
+  title: "Present and Future of SLAM in Extreme Underground Environments"
+  short: "SLAM underground survey"
+  provider: "Ebadi et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2208.01787"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "Six DARPA Subterranean Challenge teams compare how they mapped harsh tunnels and caves with no GPS, and what still fails. Useful for any robot sent where people cannot go."
+  quality: 4
+  tags: [slam, harsh-environments]
+
+- id: "tmi-2-lessons-doe"
+  title: "TMI-2: Lessons Learned by the US Department of Energy: A Programmatic Perspective"
+  short: "TMI-2 lessons learned"
+  provider: "US Department of Energy / OSTI"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/6977840"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "What the 1979 accident cleanup taught about working in a wrecked reactor building: defuelling, remote tools, waste, data and running such a programme."
+  quality: 4
+  tags: [nuclear-safety, remote-handling, harsh-environments]
+
+# ---- Nuclear engineering: first steps (7)
+
+- id: "energyprof-nuclear-power"
+  title: "Nuclear Power (Illinois EnergyProf)"
+  provider: "David Ruzic, University of Illinois (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLYcMUdmtJe6tet8c1wLzLjW8-PN1HkNtL"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "Eighteen plain talks at a lightboard on how reactors work, their fuel, waste and newer designs. Needs no more than school physics."
+  quality: 4
+  tags: [nuclear-energy, reactors]
+
+- id: "energyprof-basics-of-radiation"
+  title: "The Basics of Radiation (Illinois EnergyProf)"
+  provider: "David Ruzic, University of Illinois (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLYcMUdmtJe6sdgkK0xQL7SbH6Y6MTOLq9"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Five short talks on what makes things radioactive, natural background, how much is too much and food irradiation. A good first hour and a half before any shielding or detector course."
+  quality: 4
+  tags: [radiation, radiation-protection]
+
+- id: "energyprof-nuclear-accidents"
+  title: "Nuclear Accidents (Illinois EnergyProf)"
+  provider: "David Ruzic, University of Illinois (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLYcMUdmtJe6t-v9whc-Vq2gBOqGE1j0Om"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Seven talks on what went wrong at Three Mile Island, Chernobyl and Fukushima, including why xenon made Chernobyl unstable."
+  quality: 4
+  tags: [nuclear-safety, accidents]
+
+- id: "tudelft-understanding-nuclear-energy"
+  title: "Understanding Nuclear Energy"
+  provider: "TU Delft OpenCourseWare"
+  type: "course"
+  url: "https://ocw.tudelft.nl/courses/understanding-nuclear-energy/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "Lectures and readings from nuclear science and fission reactors through safety and the fuel cycle to cost, waste and next-generation designs. For beginners."
+  quality: 4
+  tags: [nuclear-energy, fuel-cycle]
+  note: "TU Delft replaces this site in February 2027: the link may change and the course may not move"
+
+- id: "inl-reactor-fundamentals-handbook"
+  title: "Reactor Fundamentals Handbook"
+  provider: "Idaho National Laboratory / OSTI"
+  type: "book"
+  url: "https://www.osti.gov/biblio/1615634"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "A 71-page introduction from 2019 to fission, criticality and how light water reactors are controlled, cooled and kept safe, covering both pressurised and boiling water plants. Other reactor types are not covered."
+  quality: 4
+  tags: [reactor-physics, nuclear-energy]
+
+- id: "sydney-life-health-radiation"
+  title: "Life, Health and Radiation"
+  provider: "The University of Sydney (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/life-health-radiation"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, bio]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 10
+  summary: "Five modules along the whole spectrum from radio waves to gamma rays: who found them, what they are used for, whether they ionise and what risk they carry."
+  quality: 4
+  tags: [radiation, radiation-protection]
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+
+- id: "mit-22-s902-diy-geiger-counters"
+  title: "Do-It-Yourself (DIY) Geiger Counters (MIT 22.S902, January IAP 2015)"
+  short: "MIT DIY Geiger Counters"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/22-s902-do-it-yourself-diy-geiger-counters-january-iap-2015/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, ee]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "A one-week introduction to radiation in which students build a counter, then test sources and shielding. Caution: the circuit makes high voltage; build it only with qualified supervision."
+  quality: 4
+  tags: [radiation-detection, build-project]
+
+# ---- Nuclear engineering: reactor physics, systems, safety and materials (12)
+
+- id: "doe-nuclear-physics-reactor-theory-v2"
+  title: "DOE Fundamentals Handbook: Nuclear Physics and Reactor Theory, Volume 2"
+  short: "DOE Reactor Theory Vol 2"
+  provider: "US Department of Energy / OSTI"
+  type: "book"
+  url: "https://www.osti.gov/biblio/10144945"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "Operator-level chapters on neutron life cycle, reactivity, coefficients, poisons, control rods and reactor operation, with worked examples. Read Volume 1 first."
+  quality: 4
+  tags: [reactor-physics, reactor-kinetics]
+
+- id: "doe-material-science-v1"
+  title: "DOE Fundamentals Handbook: Material Science, Volume 1"
+  short: "DOE Material Science Vol 1"
+  provider: "US Department of Energy / OSTI"
+  type: "book"
+  url: "https://www.osti.gov/biblio/10144933"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 10
+  summary: "Plain explanations of metal structure, alloys, stress and strain, strength, corrosion and hydrogen embrittlement, written for reactor plant staff with worked examples. Brittle fracture and thermal shock are in Volume 2."
+  quality: 4
+  tags: [materials, fracture]
+
+- id: "doe-instrumentation-control-v1"
+  title: "DOE Fundamentals Handbook: Instrumentation and Control, Volume 1"
+  short: "DOE Instrumentation Vol 1"
+  provider: "US Department of Energy / OSTI"
+  type: "book"
+  url: "https://www.osti.gov/biblio/7295868"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [controls, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 10
+  summary: "How plants measure temperature, pressure, level, flow and position, and what happens when a sensor fails. Short chapters, useful well beyond nuclear work."
+  quality: 4
+  tags: [instrumentation, sensors]
+
+- id: "mit-22-05-reactor-physics"
+  title: "Neutron Science and Reactor Physics (MIT 22.05, Fall 2009)"
+  short: "MIT 22.05 Reactor Physics"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/22-05-neutron-science-and-reactor-physics-fall-2009/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 120
+  summary: "The undergraduate reactor physics course, with selected notes, problem sets and exams from cross-sections and slowing down to diffusion and kinetics. Uses the Lewis textbook."
+  quality: 4
+  tags: [reactor-physics, neutron-diffusion]
+
+- id: "mit-22-06-engineering-nuclear-systems"
+  title: "Engineering of Nuclear Systems (MIT 22.06, Fall 2010)"
+  short: "MIT 22.06 Nuclear Systems"
+  provider: "MIT OpenCourseWare / Jacopo Buongiorno"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/22-06-engineering-of-nuclear-systems-fall-2010/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 120
+  summary: "How a power plant is sized and kept safe: fuel temperature, coolant flow, boiling limits, power cycles and accidents, with problem sets and solved exams. Needs thermodynamics."
+  quality: 4
+  tags: [nuclear-energy, thermal-hydraulics]
+
+- id: "nptel-introduction-nuclear-engineering-iyer"
+  title: "Introduction to Nuclear Engineering"
+  provider: "IIT Bombay / Kannan Iyer (NPTEL)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/112101007"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 45
+  summary: "Thirty-nine lectures for engineers on reactor physics and heat removal, including nine sessions that only work through problems. Needs calculus and basic heat transfer."
+  quality: 4
+  tags: [reactor-physics, thermal-hydraulics]
+
+- id: "mit-22-033-nuclear-design-project"
+  title: "Nuclear Systems Design Project (MIT 22.033, Fall 2011)"
+  short: "MIT 22.033 Nuclear Design"
+  provider: "MIT OpenCourseWare / Michael Short"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/22-033-nuclear-systems-design-project-fall-2011/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "Lecture videos, notes and the finished report of a class that designed a plant making electricity, hydrogen and other fuels. Shows how a large team splits and joins a design."
+  quality: 4
+  tags: [nuclear-energy, design-project, systems-engineering]
+
+- id: "mit-22-39-reactor-design-safety"
+  title: "Integration of Reactor Design, Operations, and Safety (MIT 22.39, Fall 2006)"
+  short: "MIT 22.39 Reactor Design"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/22-39-integration-of-reactor-design-operations-and-safety-fall-2006/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "Graduate notes, nine problem sets and oral-exam questions joining reactor physics, heat removal, risk assessment and licensing into one design view. MIT's prerequisites are its reactor physics and reactor engineering courses, 22.211 and 22.312."
+  quality: 4
+  tags: [nuclear-safety, probabilistic-risk-assessment, licensing]
+
+- id: "olander-nuclear-fuel-elements"
+  title: "Fundamental Aspects of Nuclear Reactor Fuel Elements"
+  short: "Olander: Fuel Elements"
+  provider: "Donald Olander / OSTI"
+  type: "book"
+  url: "https://www.osti.gov/biblio/7343826"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "The classic 1976 graduate text on how fuel and cladding heat, swell, crack and release gas under irradiation, free from the Department of Energy. Needs thermodynamics and materials science."
+  quality: 5
+  priority: 1
+  tags: [nuclear-materials, radiation-damage]
+
+- id: "bell-glasstone-nuclear-reactor-theory"
+  title: "Nuclear Reactor Theory"
+  provider: "George Bell and Samuel Glasstone / OSTI"
+  type: "book"
+  url: "https://www.osti.gov/biblio/4074688"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, math]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "The 1970 classic on the neutron transport equation and the methods still used to solve it, from diffusion and discrete ordinates to kinetics, with exercises. Needs partial differential equations."
+  quality: 4
+  tags: [neutron-transport, reactor-physics]
+
+- id: "judd-fast-nuclear-reactors"
+  title: "An Introduction to the Engineering of Fast Nuclear Reactors"
+  provider: "Anthony Judd / Cambridge University Press"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/an-introduction-to-the-engineering-of-fast-nuclear-reactors/8F5DC80098186F39CA441F772848D95C"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, physics]
+  level: "advanced"
+  cost: "paid"
+  estHours: 40
+  summary: "A short 2014 book on fast reactor physics, fuel, irradiated steels and sodium and lead coolants, subjects that overlap with fusion blankets. Needs basic reactor physics."
+  quality: 4
+  tags: [fast-reactors, nuclear-materials, liquid-metals]
+  note: "Paid"
+
+- id: "licensing-non-lwr-defense-in-depth"
+  title: "Modernization of Technical Requirements for Licensing of Advanced Non-Light Water Reactors: Risk-Informed and Performance-Based Evaluation of Defense-in-Depth Adequacy"
+  short: "Non-LWR licensing: DID"
+  provider: "Idaho National Laboratory / OSTI"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/1700533"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "An industry-led method (Southern Company with the US Department of Energy) for arguing to a regulator that a new reactor type has enough layers of protection, using event frequencies and consequences. Needs basic risk assessment."
+  quality: 4
+  tags: [licensing, nuclear-safety, risk-analysis]
+
+# ---- Radiation, shielding, criticality and nuclear codes (5)
+
+- id: "los-alamos-criticality-accidents"
+  title: "A Review of Criticality Accidents (2000 Revision, LA-13638)"
+  short: "Criticality Accidents Review"
+  provider: "Los Alamos National Laboratory / OSTI"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/758324"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "The standard record of sixty accidental power excursions: what people did, what happened and what it taught. Sobering and readable once you know what criticality means."
+  quality: 5
+  priority: 1
+  tags: [criticality-safety, accidents, nuclear-safety]
+
+- id: "panda-passive-nondestructive-assay"
+  title: "Passive Nondestructive Assay of Nuclear Materials (the PANDA manual)"
+  short: "PANDA NDA manual"
+  provider: "Los Alamos National Laboratory / US NRC / OSTI"
+  type: "book"
+  url: "https://www.osti.gov/biblio/5428834"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "The 1991 reference manual on gamma spectroscopy, neutron counting and calorimetry for measuring nuclear material without opening it. The physics still holds, but instruments and electronics have moved on, so check newer sources for equipment."
+  quality: 4
+  tags: [radiation-detection, gamma-spectroscopy, safeguards]
+  reference: true
+
+- id: "rockwell-reactor-shielding-manual"
+  title: "Reactor Shielding Design Manual"
+  short: "Reactor Shielding Manual"
+  provider: "Theodore Rockwell (ed.) / OSTI"
+  type: "book"
+  url: "https://www.osti.gov/biblio/4360248"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "The 1956 manual for designing and hand-calculating gamma and neutron shields, written for the Naval Reactors programme. Use modern data and codes for real designs."
+  quality: 4
+  tags: [shielding, radiation-protection]
+  reference: true
+
+- id: "pnnl-compendium-material-composition"
+  title: "Compendium of Material Composition Data for Radiation Transport Modeling (Revision 2)"
+  short: "PNNL Materials Compendium"
+  provider: "Pacific Northwest National Laboratory / OSTI"
+  type: "article"
+  url: "https://www.osti.gov/biblio/1782721"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Densities and element fractions for hundreds of materials, from air and concrete to steels, ready to put into a transport model. The 2021 revision replaces the 2011 one."
+  quality: 4
+  tags: [radiation-transport, material-data]
+  reference: true
+
+- id: "pyne-nuclear-toolkit"
+  title: "PyNE: the nuclear engineering toolkit"
+  short: "PyNE"
+  provider: "PyNE developers (GitHub)"
+  type: "repo"
+  url: "https://github.com/pyne/pyne"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Python tools for nuclear data, materials, decay and input files for larger codes, with tutorial notebooks. Needs Python and the vocabulary of nuclear physics."
+  quality: 4
+  tags: [nuclear-data, python]
+  reference: true
+
+# ---- Aerospace and propulsion (7)
+
+- id: "yale-rocket-science-for-everyone"
+  title: "Rocket Science for Everyone"
+  provider: "Yale University / Marla Geha (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/rocket-science-for-everyone"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 6
+  summary: "Five light modules on why rockets are needed, how orbits work and what satellites do there. Aimed at all ages, with no experience assumed."
+  quality: 4
+  tags: [rockets, orbital-mechanics]
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+
+- id: "tudelft-introduction-aeronautical-engineering"
+  title: "Introduction to Aeronautical Engineering I"
+  short: "TU Delft Aeronautics"
+  provider: "TU Delft OpenCourseWare"
+  type: "course"
+  url: "https://ocw.tudelft.nl/courses/introduction-aeronautical-engineering/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, physics]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "Lectures that teach aerodynamics and flight mechanics along the history of flight, from balloons to modern airliners. Needs school physics and calculus."
+  quality: 4
+  tags: [aerodynamics, flight-mechanics]
+  note: "TU Delft replaces this site in February 2027: the link may change and the course may not move"
+
+- id: "mit-16-00-introduction-aerospace"
+  title: "Introduction to Aerospace Engineering and Design (MIT 16.00, Spring 2003)"
+  short: "MIT 16.00 Intro Aerospace"
+  provider: "MIT OpenCourseWare / Dava Newman"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/16-00-introduction-to-aerospace-engineering-and-design-spring-2003/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, mech]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "A first-year design course: teams build and race radio-controlled airships. The site has the project and rocket-lab guides and three homeworks but no lecture notes; the theory is in the instructor's paid textbook. Caution: the model rocket lab needs trained supervision."
+  quality: 4
+  tags: [aerospace, design-project]
+
+- id: "libretexts-fundamentals-aerospace-arnedo"
+  title: "Fundamentals of Aerospace Engineering"
+  provider: "Manuel Soler Arnedo / Engineering LibreTexts"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Aerospace_Engineering/Fundamentals_of_Aerospace_Engineering_(Arnedo)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, physics]
+  level: "intro"
+  cost: "free"
+  estHours: 50
+  summary: "A free overview book for new aerospace students: aerodynamics, structures, instruments, propulsion, flight mechanics, airports and navigation."
+  quality: 4
+  tags: [aerospace, flight-mechanics]
+
+- id: "mit-16-687-private-pilot-ground-school"
+  title: "Private Pilot Ground School (MIT 16.687, January IAP 2019)"
+  short: "MIT Pilot Ground School"
+  provider: "MIT OpenCourseWare / Philip Greenspun and Tina Srivastava"
+  type: "lectures"
+  url: "https://ocw.mit.edu/courses/16-687-private-pilot-ground-school-january-iap-2019/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 24
+  summary: "Videos and slides covering what a pilot must know about aircraft systems, weather, navigation and human limits. Shows how an operator works with a safety-critical machine."
+  quality: 4
+  tags: [aviation, human-factors]
+
+- id: "mit-16-851-satellite-engineering"
+  title: "Satellite Engineering (MIT 16.851, Fall 2003)"
+  short: "MIT 16.851 Satellite Eng"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/16-851-satellite-engineering-fall-2003/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 110
+  summary: "Graduate notes and design assignments on launch, orbits, power, propulsion, attitude control and optics, and how the subsystems trade against each other."
+  quality: 4
+  tags: [spacecraft, systems-engineering]
+
+- id: "nptel-introduction-to-propulsion"
+  title: "Introduction to Propulsion"
+  provider: "IIT Kanpur / D. P. Mishra (NPTEL)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/101104018"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 45
+  summary: "Video lectures from thermodynamics and compressible flow to combustion, gas turbine cycles, compressors and rocket engines. Needs thermodynamics and fluids."
+  quality: 4
+  tags: [propulsion, compressible-flow]

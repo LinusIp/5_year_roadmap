@@ -1,0 +1,1301 @@
+# AI for the physical world and AI in practice: reinforcement learning for control, robot learning, simulation,
+# perception and self-driving, edge and embedded AI, AI for electronics and mechanical design, scientific foundation
+# models, digital twins, MLOps, testing and evaluation, and efficient training and serving.
+# Added by the library curator on 2027-01-02. Every page was opened that day. Hours for lecture lists are the running
+# time; hours for courses follow the load the page states where it states one, and are estimates elsewhere.
+
+# ---- Beginner curricula for AI and connected devices (3)
+
+- id: "microsoft-ml-for-beginners"
+  title: "ML for Beginners"
+  provider: "Microsoft Cloud Advocates (GitHub)"
+  type: "course"
+  url: "https://github.com/microsoft/ML-For-Beginners"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "A 12-week, 26-lesson project course in classic machine learning with scikit-learn, with quizzes, assignments and solutions; two lessons teach Q-learning and Gymnasium. Needs basic Python."
+  quality: 4
+  tags: [machine-learning, reinforcement-learning]
+
+- id: "microsoft-ai-for-beginners"
+  title: "Artificial Intelligence for Beginners: A Curriculum"
+  short: "AI for Beginners"
+  provider: "Microsoft Cloud Advocates (GitHub)"
+  type: "course"
+  url: "https://github.com/microsoft/AI-For-Beginners"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "A 12-week, 24-lesson course from symbolic AI and the perceptron to vision and language models, with PyTorch and TensorFlow notebooks, quizzes and labs that run without a cloud account."
+  quality: 4
+  tags: [deep-learning, computer-vision]
+
+- id: "microsoft-iot-for-beginners"
+  title: "IoT for Beginners: A Curriculum"
+  short: "IoT for Beginners"
+  provider: "Microsoft Cloud Advocates (GitHub)"
+  type: "course"
+  url: "https://github.com/microsoft/IoT-For-Beginners"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [embedded]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "A 12-week, 24-lesson project course in sensors, actuators and connected devices, with quizzes and assignments; virtual hardware can replace the boards. Some lessons use Azure. Caution: switch only low-voltage loads with the relay, never mains."
+  quality: 4
+  tags: [iot, edge-ai]
+
+# ---- Reinforcement learning for control (12)
+
+- id: "matlab-tech-talks-reinforcement-learning"
+  title: "Reinforcement Learning (MATLAB Tech Talks)"
+  short: "RL Tech Talks"
+  provider: "MATLAB (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLn8PRpmsu08qw_IwpgVNsKiJQpvvW0MmM"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [controls, ai]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Seven short talks that explain environments, rewards and policies as a control problem, then train a walking robot and discuss the practical difficulties. No coding needed to follow."
+  quality: 4
+  tags: [reinforcement-learning, control]
+
+- id: "brunton-reinforcement-learning-lectures"
+  title: "Reinforcement Learning (Steve Brunton lectures)"
+  short: "Brunton: RL"
+  provider: "Steve Brunton (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLMrJAkhIeNNQe1JXNvaFvURxGY4gE9k74"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, controls]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Eight lectures placing reinforcement learning between machine learning and control: policy and value iteration, Q-learning, deep methods, flow control and the HJB equation."
+  quality: 4
+  tags: [reinforcement-learning, control]
+
+- id: "abbeel-foundations-of-deep-rl"
+  title: "Foundations of Deep RL (6-lecture series)"
+  short: "Foundations of Deep RL"
+  provider: "Pieter Abbeel (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLwRJQ4m4UJjNymuBM9RdmB3Z9N5-0IlY0"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Six lectures in under four hours: MDPs and exact solutions, deep Q-learning, policy gradients, TRPO and PPO, DDPG and SAC, and model-based RL. Needs probability and calculus."
+  quality: 4
+  tags: [reinforcement-learning]
+
+- id: "zhao-mathematical-foundations-rl"
+  title: "Mathematical Foundations of Reinforcement Learning"
+  short: "Math Foundations of RL"
+  provider: "Shiyu Zhao, WINDY Lab (GitHub)"
+  type: "book"
+  url: "https://github.com/MathFoundationRL/Book-Mathematical-Foundation-of-Reinforcement-Learning"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "A ten-chapter book, free as chapter PDFs, that derives each algorithm from the Bellman equation to actor-critic using one grid-world example. Needs probability and linear algebra."
+  quality: 4
+  tags: [reinforcement-learning]
+
+- id: "nptel-reinforcement-learning-ravindran"
+  title: "Reinforcement Learning"
+  short: "NPTEL RL (Ravindran)"
+  provider: "IIT Madras, Balaraman Ravindran (NPTEL)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/106106143"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "Twelve weeks, 60 lessons and 12 assignments on bandits, MDPs, temporal-difference learning, eligibility traces, function approximation and policy gradients, with proofs."
+  quality: 4
+  tags: [reinforcement-learning]
+
+- id: "alberta-reinforcement-learning-specialization"
+  title: "Reinforcement Learning Specialization"
+  short: "Alberta RL Specialization"
+  provider: "University of Alberta (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/reinforcement-learning"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 80
+  summary: "Four courses of quizzes and programming assignments, from bandits and dynamic programming to a complete RL system. Expects comfortable Python, a year of computer science, and basic probability, linear algebra and derivatives."
+  quality: 4
+  tags: [reinforcement-learning]
+
+- id: "sb3-rl-tutorial-jnrr19"
+  title: "Stable Baselines3 RL tutorial (JNRR 2019)"
+  short: "SB3 RL tutorial"
+  provider: "Edward Beeching, Ashley Hill and Antonin Raffin (GitHub)"
+  type: "tutorial"
+  url: "https://github.com/araffin/rl-tutorial-jnrr19"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, robotics]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "Five notebooks that train a first agent, add wrappers, run environments in parallel, tune hyperparameters and build a custom environment. Needs Python, not RL theory."
+  quality: 4
+  tags: [reinforcement-learning]
+
+- id: "digikey-reinforcement-learning-for-robotics"
+  title: "Reinforcement Learning for Robotics"
+  short: "RL for Robotics (DigiKey)"
+  provider: "DigiKey, Shawn Hymel (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLYExBrZNJeQg"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics, embedded]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "Six videos that model a small balance bot in MuJoCo, train it with PPO, then run the policy on the real robot. Caution: follow battery instructions and keep hands clear of moving parts."
+  quality: 4
+  tags: [reinforcement-learning, sim-to-real]
+
+- id: "comma-controls-challenge"
+  title: "comma Controls Challenge v2"
+  short: "Controls Challenge"
+  provider: "comma.ai (GitHub)"
+  type: "practice"
+  url: "https://github.com/commaai/controls_challenge"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [controls]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "Write a steering controller for a learned simulator of car lateral motion, and score it against PID on recorded routes. The contest is closed, but the exercise still runs. Needs Python and basic PID."
+  quality: 4
+  tags: [control, autonomous-driving]
+
+- id: "paper-challenges-real-world-rl"
+  title: "Challenges of Real-World Reinforcement Learning"
+  short: "Real-World RL challenges"
+  provider: "Dulac-Arnold et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1904.12901"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, controls]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Names nine obstacles between RL papers and working systems, with a definition, known approaches and a metric for each: a checklist before applying RL to a machine."
+  quality: 4
+  tags: [reinforcement-learning]
+
+- id: "paper-rl-commercial-cooling"
+  title: "Controlling Commercial Cooling Systems Using Reinforcement Learning"
+  short: "RL for cooling systems"
+  provider: "DeepMind and Google (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2211.07357"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [controls, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Reports live RL control of cooling plant at two real buildings, with about 9% and 13% energy savings, and explains the evaluation, offline-data and constraint problems met on the way."
+  quality: 4
+  tags: [reinforcement-learning, energy]
+
+- id: "paper-safe-learning-in-robotics"
+  title: "Safe Learning in Robotics: From Learning-Based Control to Safe Reinforcement Learning"
+  short: "Safe Learning in Robotics"
+  provider: "Brunke et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2108.06266"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics, controls]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "A review that puts learning-based control and safe RL in one framework, from methods that encourage safety to those that certify it. Needs control theory and RL."
+  quality: 4
+  tags: [control, safety]
+
+# ---- Power grids as control environments (1)
+
+- id: "grid2op"
+  title: "Grid2Op: power grid operation environments"
+  short: "Grid2Op"
+  provider: "Grid2Op project (GitHub)"
+  type: "repo"
+  url: "https://github.com/Grid2op/grid2op"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, controls]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "A simulator for operating a power grid as a sequential decision problem, with a numbered notebook series from first example to training an agent. Needs Python and basic RL."
+  quality: 4
+  tags: [reinforcement-learning, power-grid]
+
+# ---- Robotics courses (10)
+
+- id: "princeton-introduction-to-robotics-2026"
+  title: "Princeton Introduction to Robotics (Fall 2026)"
+  short: "Princeton Robotics 2026"
+  provider: "Introduction to Robotics @ Princeton (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLAaexraeO3h8"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 26
+  summary: "Twenty-three lectures, about 26 hours, on motion planning, quadrotor dynamics, LQR, filtering, vision and learning. Needs linear algebra, calculus, probability and Python."
+  quality: 4
+  tags: [planning, control, drones]
+
+- id: "princeton-introduction-to-robotics-2026-labs"
+  title: "Introduction to Robotics Fall 2026: lab notebooks"
+  short: "Princeton Robotics labs"
+  provider: "Princeton University (GitHub)"
+  type: "practice"
+  url: "https://github.com/Princeton-Introduction-to-Robotics/F2026"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Eight lab notebooks and a final project for the course, several run on a Crazyflie drone. Caution: fly small drones only in a clear netted space with eye protection."
+  quality: 4
+  after: ["princeton-introduction-to-robotics-2026"]
+  tags: [drones, planning]
+
+- id: "cu-boulder-introduction-robotics-webots"
+  title: "Introduction to Robotics with Webots Specialization"
+  short: "Robotics with Webots"
+  provider: "University of Colorado Boulder (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/introduction-robotics-webots"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics, simulation]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 108
+  summary: "Three beginner courses by Nikolaus Correll that build a full mobile-manipulation pipeline in Python inside the free Webots simulator, so no robot is needed."
+  quality: 4
+  tags: [mobile-robots, simulation]
+
+- id: "nptel-ai-applied-to-robotics"
+  title: "Introduction to Application of Artificial Intelligence to Robotics"
+  short: "NPTEL AI in Robotics"
+  provider: "IIT Roorkee, Pushparaj Mani Pathak (NPTEL)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/106107001"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "Twelve weeks and 60 lessons joining robot kinematics, dynamics and control with object recognition, path planning and learned grasping, for mechanical, electrical, electronics and computer science students."
+  quality: 4
+  tags: [mobile-robots, computer-vision]
+
+- id: "mit-16-410-autonomy-decision-making"
+  title: "MIT 16.410 Principles of Autonomy and Decision Making (Fall 2010)"
+  short: "16.410 Autonomy"
+  provider: "MIT OCW"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/16-410-principles-of-autonomy-and-decision-making-fall-2010/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, robotics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 120
+  summary: "Undergraduate course with notes, problem sets, programming assignments and exams on search, planning, constraint reasoning, linear and integer programming and Markov decision processes."
+  quality: 4
+  tags: [planning, autonomy]
+
+- id: "mit-16-412j-cognitive-robotics"
+  title: "MIT 16.412J Cognitive Robotics (Spring 2016)"
+  short: "16.412J Cognitive Robotics"
+  provider: "MIT OCW"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/16-412j-cognitive-robotics-spring-2016/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 80
+  summary: "Graduate course on programming robots that plan and reason about goals, with lecture notes, advanced-lecture videos and programming assignments ending in a shared grand challenge."
+  quality: 4
+  after: ["mit-16-410-autonomy-decision-making"]
+  tags: [planning, autonomy]
+
+- id: "mit-6-270-autonomous-robot-design"
+  title: "MIT 6.270 Autonomous Robot Design Competition (January IAP 2005)"
+  short: "6.270 Robot Competition"
+  provider: "MIT OCW"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/6-270-autonomous-robot-design-competition-january-iap-2005/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "A month-long student contest to build a robot that plays a game alone, with notes, assignments and match videos. Read it for method: the 2005 parts kit (about $1500) is not supplied. Caution: take care with tools, motors and batteries."
+  quality: 4
+  tags: [robot-building]
+
+- id: "roboracer-f1tenth-coursekit"
+  title: "RoboRacer (F1TENTH) Course Kit"
+  short: "RoboRacer course kit"
+  provider: "RoboRacer community (GitHub)"
+  type: "course"
+  url: "https://github.com/f1tenth/f1tenth_coursekit"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics, controls]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "Source of a full autonomous-racing course: lectures, ten labs and three races on 1/10-scale cars or in simulation. Caution: fast cars and lithium packs need a closed track and supervision."
+  quality: 4
+  tags: [autonomous-driving, planning]
+
+- id: "stachniss-mobile-sensing-robotics-1"
+  title: "Mobile Sensing and Robotics 1 (Winter 2021/22)"
+  short: "Mobile Sensing 1"
+  provider: "Cyrill Stachniss, University of Bonn (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLgnQpQtFTOGQEn33QDVGJpiZLi-SlL7vA"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "Twenty-one videos: Bayes, Kalman and particle filters, motion and sensor models, occupancy grids and localisation, then about six hours on robot control, model predictive control and path planning. Starts from a probability primer."
+  quality: 4
+  tags: [localization, state-estimation]
+
+- id: "corke-rvc3-python"
+  title: "Robotics, Vision and Control (3rd edition, Python): notebooks and code"
+  short: "RVC3 Python notebooks"
+  provider: "Peter Corke (GitHub)"
+  type: "repo"
+  url: "https://github.com/petercorke/RVC3-python"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Chapter notebooks, figures and tools for Corke's textbook, runnable on their own for arms, mobile robots and vision. The book itself is sold by Springer. Needs matrices and Python."
+  quality: 4
+  tags: [kinematics, computer-vision]
+
+# ---- Robot learning and physical foundation models, 2022 to 2026 (8)
+
+- id: "ethz-robot-learning-2026-guest-lectures"
+  title: "Guest Lectures: ETH Zurich Robot Learning Course 2026"
+  short: "ETH Robot Learning talks"
+  provider: "Oier Mees (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLPU18BnWYUZIpmc2GuFlSXVGJxXZVeZ2B"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 7
+  summary: "Talks by active researchers in spring 2026 on simulation for manipulation, human data, learning from experience and generalist models: where robot learning stands now."
+  quality: 4
+  tags: [robot-learning, vla]
+
+- id: "nvidia-getting-started-isaac-lab"
+  title: "Getting Started With Isaac Lab"
+  provider: "NVIDIA (Physical AI Learning)"
+  type: "course"
+  url: "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/index.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 7
+  summary: "Train a teacher policy and distil a camera-based student for an SO-101 arm, teach a small biped to walk, and study the sim-to-real gap. Needs Python and a capable NVIDIA GPU."
+  quality: 4
+  tags: [reinforcement-learning, sim-to-real]
+
+- id: "nvidia-so101-sim-to-real"
+  title: "Train an SO-101 Robot From Sim-to-Real With NVIDIA Isaac"
+  short: "SO-101 sim-to-real"
+  provider: "NVIDIA (Physical AI Learning)"
+  type: "course"
+  url: "https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/index.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "Calibrate an SO-101 arm, collect demonstrations, fine-tune a vision-language-action model and test four ways to close the sim-to-real gap. Needs the arm and workspace (under $500) and a strong NVIDIA RTX GPU on Ubuntu. Caution: keep clear of the arm while it moves."
+  quality: 4
+  tags: [vla, sim-to-real]
+
+- id: "hf-async-robot-inference"
+  title: "Asynchronous Robot Inference: Decoupling Action Prediction and Execution"
+  short: "Async robot inference"
+  provider: "Hugging Face"
+  type: "article"
+  url: "https://huggingface.co/blog/async-robot-inference"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Explains why a robot pauses between action chunks and how a separate policy server and robot client remove the wait, with diagrams, measurements and a link to the setup guide."
+  quality: 4
+  blog: true
+  tags: [vla, inference]
+
+- id: "paper-code-as-policies"
+  title: "Code as Policies: Language Model Programs for Embodied Control"
+  short: "Code as Policies"
+  provider: "Google (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2209.07753"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Shows a code-writing language model turning natural-language commands into robot programs that call perception and motion functions. An approachable entry to language models in robotics."
+  quality: 4
+  tags: [llm, robot-learning]
+
+- id: "paper-pi-star-0-6"
+  title: "π*0.6: a VLA That Learns From Experience"
+  short: "π*0.6"
+  provider: "Physical Intelligence (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2511.14759"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Improves a vision-language-action model with its own deployment data, expert corrections and advantage conditioning; more than doubles throughput on some of the hardest tasks."
+  quality: 4
+  tags: [vla, reinforcement-learning]
+
+- id: "paper-roboarena"
+  title: "RoboArena: Distributed Real-World Evaluation of Generalist Robot Policies"
+  short: "RoboArena"
+  provider: "Atreya, Pertsch et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2506.18123"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Ranks seven generalist policies with over 600 blind pairwise trials at seven institutions, showing how to evaluate robots when no fixed benchmark covers the task."
+  quality: 4
+  tags: [evaluation, robot-learning]
+
+- id: "paper-world-models-robot-learning-survey"
+  title: "World Model for Robot Learning: A Comprehensive Survey"
+  short: "World models survey (2026)"
+  provider: "Hou et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2605.00080"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "A 2026 map of how predictive models serve policy learning, planning, simulation and evaluation in robotics and driving, with datasets and benchmarks. Use it to choose papers."
+  quality: 4
+  reference: true
+  tags: [world-models]
+
+# ---- Simulation environments (4)
+
+- id: "webots-simulator"
+  title: "Webots: open-source robot simulator"
+  short: "Webots"
+  provider: "Cyberbotics (GitHub)"
+  type: "tool"
+  url: "https://github.com/cyberbotics/webots"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics, simulation]
+  level: "intro"
+  cost: "free"
+  estHours: 15
+  summary: "A free simulator with eight guided tutorials in the repository, from a first simulation to a four-wheeled robot and supervisor programs. Written for newcomers who can program a little."
+  quality: 4
+  tags: [simulation, mobile-robots]
+
+- id: "nvidia-getting-started-isaac-sim"
+  title: "Getting Started With Isaac Sim"
+  provider: "NVIDIA (Physical AI Learning)"
+  type: "course"
+  url: "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/index.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, robotics]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "Import a small robot, check its joints and sensors, build a scene, test software over ROS 2 and generate training images. Beginner level, but it needs Python and an NVIDIA RTX GPU."
+  quality: 4
+  tags: [simulation, synthetic-data]
+
+- id: "robocasa"
+  title: "RoboCasa: large-scale simulation of everyday tasks"
+  short: "RoboCasa"
+  provider: "UT Austin and collaborators (GitHub)"
+  type: "repo"
+  url: "https://github.com/robocasa/robocasa"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 12
+  summary: "A kitchen simulator with 365 tasks, over 2,500 scenes, human demonstrations and benchmark policies, for studying generalist robots without a laboratory."
+  quality: 4
+  tags: [simulation, robot-learning]
+
+- id: "gym-pybullet-drones"
+  title: "gym-pybullet-drones"
+  provider: "Learning Systems and Robotics Lab (GitHub)"
+  type: "repo"
+  url: "https://github.com/learnsyslab/gym-pybullet-drones"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics, controls]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "Small quadrotor environments for PID and reinforcement learning, compatible with Gymnasium and Stable Baselines3: crash drones in software before buying one."
+  quality: 4
+  tags: [drones, simulation]
+
+# ---- Perception and self-driving (6)
+
+- id: "geiger-self-driving-cars-lectures"
+  title: "Self-Driving Cars (Andreas Geiger lectures)"
+  short: "Geiger: Self-Driving Cars"
+  provider: "Tübingen Machine Learning (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL05umP7R6ij321zzKXK6XCQXAaaYjQbzr"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 19
+  summary: "Compares imitation learning, direct perception and modular pipelines, then covers vehicle dynamics, control, localisation, detection and planning. Needs linear algebra, probability and deep learning."
+  quality: 4
+  tags: [autonomous-driving]
+
+- id: "donkeycar"
+  title: "Donkeycar: a Python self-driving library"
+  short: "Donkeycar"
+  provider: "Donkeycar community (GitHub)"
+  type: "tool"
+  url: "https://github.com/autorope/donkeycar"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "Build or simulate a small car, record your own driving and train a network to copy it; no prior knowledge required. Caution: charge lithium packs safely and test on a closed track."
+  quality: 4
+  tags: [autonomous-driving, robot-building]
+
+- id: "carla-simulator"
+  title: "CARLA: open-source simulator for autonomous driving"
+  short: "CARLA simulator"
+  provider: "CARLA team (GitHub)"
+  type: "tool"
+  url: "https://github.com/carla-simulator/carla"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, robotics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "The standard open simulator for driving research: towns, traffic, weather and a full sensor suite driven from Python, with docs in the repository. Needs a strong GPU."
+  priority: 1
+  quality: 5
+  tags: [autonomous-driving, simulation]
+
+- id: "highway-env"
+  title: "HighwayEnv: environments for driving decisions"
+  short: "HighwayEnv"
+  provider: "Farama Foundation (GitHub)"
+  type: "repo"
+  url: "https://github.com/Farama-Foundation/HighwayEnv"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, simulation]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "Light 2D driving tasks (highway, merge, roundabout, parking, intersection) that train on a laptop, with the vehicle and behaviour models explained in the docs. Good first RL project."
+  quality: 4
+  tags: [autonomous-driving, reinforcement-learning]
+
+- id: "eclipse-sumo"
+  title: "Eclipse SUMO: Simulation of Urban Mobility"
+  short: "SUMO"
+  provider: "German Aerospace Center and Eclipse (GitHub)"
+  type: "tool"
+  url: "https://github.com/eclipse-sumo/sumo"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation]
+  level: "intro"
+  cost: "free"
+  estHours: 12
+  summary: "Microscopic traffic simulation for whole cities, with tutorials from Hello SUMO to importing a town from OpenStreetMap; can be controlled live for traffic-light learning."
+  quality: 4
+  tags: [traffic, simulation]
+
+- id: "paper-end-to-end-self-driving-nvidia"
+  title: "End to End Learning for Self-Driving Cars"
+  short: "End-to-End Self-Driving"
+  provider: "NVIDIA (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1604.07316"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, robotics]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "The short 2016 paper that trained one CNN to steer from a single camera. Readable once you know what a convolution is, and easy to copy in a simulator."
+  quality: 4
+  tags: [autonomous-driving, imitation-learning]
+
+# ---- Edge and embedded AI (8)
+
+- id: "harvard-tinyml-courseware"
+  title: "TinyML Courseware"
+  provider: "Harvard University and Google (GitHub)"
+  type: "course"
+  url: "https://github.com/tinyMLx/courseware"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [embedded, ai]
+  level: "intro"
+  cost: "free"
+  estHours: 80
+  summary: "Slides, readings and assignments of the HarvardX TinyML courses: machine-learning basics, small applications such as keyword spotting, and deployment to an Arduino board. Needs Python."
+  quality: 4
+  tags: [tinyml, microcontrollers]
+
+- id: "edge-impulse-embedded-ml-courseware"
+  title: "Embedded Machine Learning Courseware"
+  short: "Embedded ML Courseware"
+  provider: "Edge Impulse (GitHub)"
+  type: "course"
+  url: "https://github.com/edgeimpulse/courseware-embedded-machine-learning"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [embedded, ai]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "Free slides, readings, sample questions and project prompts on training small networks for motion, sound and images on microcontrollers; the projects use Edge Impulse's own platform. Needs algebra, basic statistics, Arduino C++ and Python."
+  quality: 4
+  tags: [tinyml, microcontrollers]
+
+- id: "jetson-hello-ai-world"
+  title: "Hello AI World: deep learning on NVIDIA Jetson"
+  short: "Hello AI World"
+  provider: "Dustin Franklin, NVIDIA (GitHub)"
+  type: "tutorial"
+  url: "https://github.com/dusty-nv/jetson-inference"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [embedded, ai]
+  level: "intro"
+  cost: "free"
+  estHours: 15
+  summary: "Step-by-step guide to classification, detection, segmentation and pose on a Jetson board with a live camera, then retraining on your own images. Needs a Jetson and basic Python."
+  quality: 4
+  tags: [edge-ai, computer-vision]
+
+- id: "espressif-esp-dl"
+  title: "ESP-DL: neural network inference for ESP chips"
+  short: "ESP-DL"
+  provider: "Espressif (GitHub)"
+  type: "repo"
+  url: "https://github.com/espressif/esp-dl"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [embedded]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "Quantise an ONNX or PyTorch model and run it on a low-cost ESP32-S3 or P4, with tutorials on loading, profiling and deploying MobileNetV2 and YOLO11n."
+  quality: 4
+  tags: [tinyml, quantization]
+
+- id: "ti-tinyml-modelzoo"
+  title: "Tiny ML ModelZoo"
+  provider: "Texas Instruments (GitHub)"
+  type: "repo"
+  url: "https://github.com/TexasInstruments/tinyml-modelzoo"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [embedded, ee]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "Runnable configs for sensing tasks: bearing faults, blower imbalance, battery charge, rotor temperature. Caution: run the motor and arc-fault examples on supplied data, not live mains."
+  quality: 4
+  tags: [tinyml, fault-detection]
+
+- id: "mlperf-tiny"
+  title: "MLPerf Tiny: deep learning benchmarks for embedded devices"
+  short: "MLPerf Tiny"
+  provider: "MLCommons (GitHub)"
+  type: "repo"
+  url: "https://github.com/mlcommons/tiny"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [embedded]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Reference code for keyword spotting, image classification and anomaly detection on tiny devices, with the rules for measuring speed, accuracy and energy fairly."
+  quality: 4
+  tags: [tinyml, benchmark]
+
+- id: "flower-federated-learning"
+  title: "Flower: a friendly federated AI framework"
+  short: "Flower"
+  provider: "Flower Labs (GitHub)"
+  type: "repo"
+  url: "https://github.com/flwrlabs/flower"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "Train one model across many devices without collecting their data, with quickstarts for PyTorch, Hugging Face and scikit-learn and a tutorial series. Needs a first PyTorch model."
+  quality: 4
+  tags: [federated-learning, edge-ai]
+
+- id: "paper-on-device-training-256kb"
+  title: "On-Device Training Under 256KB Memory"
+  short: "Training under 256KB"
+  provider: "MIT and MIT-IBM Watson AI Lab (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2206.15472"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [embedded, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Makes training fit in 256 KB of SRAM and 1 MB of flash with quantisation-aware scaling, sparse updates and compile-time differentiation."
+  quality: 4
+  tags: [tinyml, efficient-training]
+
+# ---- AI for electronics (3)
+
+- id: "paper-ml-for-eda-survey"
+  title: "Machine Learning for Electronic Design Automation: A Survey"
+  short: "ML for EDA survey (2021)"
+  provider: "Huang et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2102.03357"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, hardware]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Follows the chip-design flow step by step (synthesis, placement, routing, verification, analogue) and shows what learning does at each. From 2021, before language models were used for chip design; pair it with a newer one."
+  quality: 4
+  tags: [eda, chip-design]
+
+- id: "paper-cvdp-verilog-benchmark"
+  title: "Comprehensive Verilog Design Problems: A Next-Generation Benchmark Dataset for Evaluating Large Language Models and Agents on RTL Design and Verification"
+  short: "CVDP benchmark"
+  provider: "NVIDIA (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2506.14074"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [hardware, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "783 expert-written RTL design and verification problems; the best models tested solved no more than 34% of code generation, a sober measure of AI hardware design in 2025."
+  quality: 4
+  tags: [eda, benchmark]
+
+- id: "hls4ml-tutorial"
+  title: "hls4ml tutorial notebooks"
+  short: "hls4ml tutorial"
+  provider: "Fast Machine Learning Lab (GitHub)"
+  type: "tutorial"
+  url: "https://github.com/fastmachinelearning/hls4ml-tutorial"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [hardware, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 12
+  summary: "Notebooks that take a small network from Keras or PyTorch to FPGA firmware, covering quantisation, reuse factor and profiling: the route used for fast triggers. Needs AMD Vitis."
+  quality: 4
+  tags: [fpga, quantization]
+
+# ---- AI for mechanical design (4)
+
+- id: "michigan-ai-for-mechanical-engineers"
+  title: "AI for Mechanical Engineers Specialization"
+  short: "AI for Mechanical Engineers"
+  provider: "University of Michigan (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/ai-for-mechanical-engineers"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, ai]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 40
+  summary: "Three short courses on machine learning for design and optimisation, autonomous vehicles and robots, and energy and biomedical problems, aimed at engineers rather than AI specialists."
+  quality: 4
+  tags: [engineering-design]
+
+- id: "paper-deepcad"
+  title: "DeepCAD: A Deep Generative Network for Computer-Aided Design Models"
+  short: "DeepCAD"
+  provider: "Columbia University (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2105.09492"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Treats a part as a sequence of sketch and extrude commands and trains a Transformer on a new public dataset of 178,238 models, for encoding and generating shapes."
+  quality: 4
+  tags: [cad, generative-design]
+
+- id: "paper-cad-recode"
+  title: "CAD-Recode: Reverse Engineering CAD Code from Point Clouds"
+  short: "CAD-Recode"
+  provider: "Rukhovich et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2412.14042"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Turns a 3D scan into editable CadQuery Python with a small language model, trained on one million generated sequences, so the output is a program an engineer can change."
+  quality: 4
+  after: ["paper-deepcad"]
+  tags: [cad, reverse-engineering]
+
+- id: "paper-neural-networks-topology-optimisation"
+  title: "On the use of Artificial Neural Networks in Topology Optimisation"
+  short: "Neural nets in topology opt."
+  provider: "Woldseth et al., DTU (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2208.02563"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "A critical review by topology-optimisation specialists: why many neural-network claims fail to beat the classical method and how to compare fairly."
+  quality: 4
+  tags: [topology-optimization]
+
+# ---- Scientific foundation models, materials and weather (3)
+
+- id: "paper-walrus-continuum-dynamics"
+  title: "Walrus: A Cross-Domain Foundation Model for Continuum Dynamics"
+  short: "Walrus"
+  provider: "Polymathic AI (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2511.15684"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "A 2025 open model pretrained on nineteen fluid-like scenarios, including plasma physics, with methods for stable long rollouts. Code and weights are released."
+  quality: 4
+  tags: [foundation-models, plasma]
+
+- id: "paper-weather-foundation-models-survey"
+  title: "Deep Learning and Foundation Models for Weather Prediction: A Survey"
+  short: "AI weather survey (2025)"
+  provider: "Shi et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2501.06907"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Sorts AI weather models by how they are trained and lists datasets and code. Read it before the papers on single models such as GraphCast or GenCast."
+  quality: 4
+  tags: [weather, foundation-models]
+
+- id: "paper-finetuning-universal-potentials-tutorial"
+  title: "Fine-Tuning Universal Machine-Learned Interatomic Potentials: A Tutorial on Methods and Applications"
+  short: "Fine-tuning U-MLIPs"
+  provider: "Liu et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2506.21935"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "A 2025 worked guide to adapting a pretrained atomistic model: building the dataset, choosing settings, validating, with code for newcomers. Needs basic DFT vocabulary."
+  quality: 4
+  tags: [materials, interatomic-potentials]
+
+# ---- Digital twins (3)
+
+- id: "paper-digital-twin-values-challenges"
+  title: "Digital Twin: Values, Challenges and Enablers"
+  short: "Digital Twin review"
+  provider: "Rasheed, San and Kvamsdal (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1910.01719"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "A much-read review of what a digital twin is and what it needs: physics models, data, reduced-order modelling, sensing and trust. Start here before any vendor material."
+  quality: 4
+  tags: [digital-twins]
+
+- id: "nvidia-learn-openusd"
+  title: "Learn OpenUSD"
+  provider: "NVIDIA"
+  type: "course"
+  url: "https://docs.nvidia.com/learn-openusd/latest/index.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [graphics, simulation]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "A free open-source curriculum on the scene format behind many industrial digital twins: stages, prims, composition, asset structure and data exchange, with Python exercises."
+  quality: 4
+  tags: [openusd, digital-twins]
+
+- id: "nvidia-assembling-digital-twins"
+  title: "Assembling Digital Twins With Omniverse and OpenUSD"
+  short: "Assembling Digital Twins"
+  provider: "NVIDIA (Physical AI Learning)"
+  type: "course"
+  url: "https://docs.nvidia.com/learning/physical-ai/assembling-digital-twins/latest/index.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "Lay out a factory scene from supplied assets: validate them, place machines on a production line, attach data and optimise the scene. No earlier USD experience required."
+  quality: 4
+  tags: [digital-twins, openusd]
+
+# ---- MLOps and machine learning in production (7)
+
+- id: "kastner-machine-learning-in-production"
+  title: "Machine Learning in Production: From Models to Products"
+  short: "ML in Production (book)"
+  provider: "Christian Kästner, MIT Press (GitHub)"
+  type: "book"
+  url: "https://github.com/mlip-cmu/book"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 50
+  summary: "The 2025 textbook behind the Carnegie Mellon course, free under Creative Commons: 29 chapters on requirements, architecture, testing, operations, safety and teams around a model."
+  quality: 4
+  tags: [mlops, testing]
+
+- id: "evidently-ml-observability-course"
+  title: "Open-source ML observability course"
+  short: "ML observability course"
+  provider: "Evidently AI (GitHub)"
+  type: "course"
+  url: "https://github.com/evidentlyai/ml_observability_course"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, ai]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "Forty short lessons with videos, notes and code on what breaks after deployment: data quality, drift, model quality and dashboards. Needs Python. The code is from 2023: install Evidently 0.4.x, as the current version has a different API."
+  quality: 4
+  tags: [mlops, monitoring]
+
+- id: "mlops-basics-nine-weeks"
+  title: "MLOps-Basics"
+  provider: "Raviraja Ganta (GitHub)"
+  type: "tutorial"
+  url: "https://github.com/graviraja/MLOps-Basics"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, ai]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "One small text classifier carried through ten weekly steps: logging, configuration, data versioning, ONNX, Docker, GitHub Actions, AWS Lambda and monitoring. Needs an AWS account; libraries are pinned to 2021 versions, so use an old Python environment."
+  quality: 4
+  tags: [mlops]
+
+- id: "dvc-data-version-control"
+  title: "DVC: Data Version Control"
+  short: "DVC"
+  provider: "Treeverse (GitHub)"
+  type: "tool"
+  url: "https://github.com/treeverse/dvc"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 5
+  summary: "Git for datasets and models, plus pipelines and experiment tracking from the command line, so a machine-learning project can be repeated exactly. Needs basic Git."
+  quality: 4
+  tags: [mlops, reproducibility]
+
+- id: "optuna-framework"
+  title: "Optuna: a hyperparameter optimization framework"
+  short: "Optuna"
+  provider: "Optuna team (GitHub)"
+  type: "tool"
+  url: "https://github.com/optuna/optuna"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 5
+  summary: "Automatic tuning with a few lines of Python; the tutorials in the repository run from a first study to pruning, multiple objectives and distributed search."
+  quality: 4
+  tags: [hyperparameter-tuning]
+
+- id: "fiftyone-vision-datasets"
+  title: "FiftyOne: inspect and improve vision datasets"
+  short: "FiftyOne"
+  provider: "Voxel51 (GitHub)"
+  type: "tool"
+  url: "https://github.com/voxel51/fiftyone"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "See what is really in an image dataset and where a detector fails, with notebooks on evaluating detections, finding label mistakes and exploring embeddings."
+  quality: 4
+  tags: [computer-vision, data-centric-ai]
+
+- id: "paper-deploying-ml-case-studies"
+  title: "Challenges in Deploying Machine Learning: a Survey of Case Studies"
+  short: "Deploying ML: case studies"
+  provider: "Paleyes, Urma and Lawrence (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2011.09926"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "Reads published deployment reports and sorts what went wrong by stage, from data collection to monitoring and ethics. A useful read before a first real project."
+  quality: 4
+  tags: [mlops]
+
+# ---- Testing and evaluating AI systems (5)
+
+- id: "stanford-aa228v-validation-lectures"
+  title: "Stanford AA228V Validation of Safety Critical Systems (2025 lectures)"
+  short: "AA228V Validation"
+  provider: "Stanford Online (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLoROMvodv4rOq1LMLI8U7djzDb8--xpaC"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 20
+  summary: "Nineteen videos on proving an autonomous system safe enough: modelling, writing specifications, falsification, failure distributions and importance sampling. Needs probability and some programming."
+  quality: 4
+  tags: [safety, testing]
+
+- id: "book-introduction-neural-network-verification"
+  title: "Introduction to Neural Network Verification"
+  short: "Neural Network Verification"
+  provider: "Aws Albarghouthi, University of Wisconsin-Madison (arXiv)"
+  type: "book"
+  url: "https://arxiv.org/abs/2109.10317"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "A free textbook that builds from logic and constraint solving to abstract interpretation, showing how to prove that a network cannot misbehave. Needs logic and linear algebra."
+  quality: 4
+  tags: [verification, safety]
+
+- id: "paper-imagenet-c-robustness"
+  title: "Benchmarking Neural Network Robustness to Common Corruptions and Perturbations"
+  short: "ImageNet-C"
+  provider: "Hendrycks and Dietterich (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1903.12261"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Introduces ImageNet-C and ImageNet-P, the standard test of whether a classifier survives noise, blur, weather and compression rather than an attacker."
+  priority: 1
+  quality: 5
+  tags: [robustness, benchmark]
+
+- id: "paper-shortcut-learning"
+  title: "Shortcut Learning in Deep Neural Networks"
+  short: "Shortcut Learning"
+  provider: "Geirhos et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2004.07780"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "A readable perspective on why networks pass benchmarks for the wrong reasons, linking it to how animals and students also find easy cues, with advice on fairer benchmarks."
+  quality: 4
+  tags: [robustness, evaluation]
+
+- id: "paper-model-cards"
+  title: "Model Cards for Model Reporting"
+  short: "Model Cards"
+  provider: "Mitchell et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1810.03993"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Proposes the one-page record of intended use, tests and limits now attached to released models, with two complete examples. Write one for every model you publish."
+  quality: 4
+  tags: [documentation, evaluation]
+
+# ---- Training and serving models efficiently (2)
+
+- id: "illinois-cs598-genai-systems-2026"
+  title: "CS 598: Systems for Generative AI (Spring 2026)"
+  short: "CS 598 GenAI Systems"
+  provider: "University of Illinois Urbana-Champaign, Fan Lai (GitHub)"
+  type: "course"
+  url: "https://github.com/fanlai0990/CS598"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 60
+  summary: "Slides, mostly from student presentations, and a 2026 reading list on parallel training, fault tolerance, RLHF systems, serving throughput and latency, and agent systems. Needs one systems course, such as operating systems or databases."
+  quality: 4
+  tags: [distributed-training, inference]
+
+- id: "paper-efficient-deep-learning-survey"
+  title: "Efficient Deep Learning: A Survey on Making Deep Learning Models Smaller, Faster, and Better"
+  short: "Efficient Deep Learning"
+  provider: "Gaurav Menghani, Google (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2106.08962"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "One map of compression, learning techniques, automation, efficient layers and hardware, with a practical guide and code. Read after training a first network."
+  quality: 4
+  tags: [efficient-training, quantization]

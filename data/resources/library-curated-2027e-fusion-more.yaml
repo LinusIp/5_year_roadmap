@@ -1,0 +1,1211 @@
+# More fusion and plasma (2027 shelf): beginner talks, lecture series, space plasma as a way in, diagnostics, heating and
+# current drive, control, divertor and walls, blankets and tritium, remote handling, magnets, stellarators, mirrors,
+# magneto-inertial and inertial fusion, low-temperature plasma, open data and codes. Added by the library curator on
+# 2027-01-02. The Library and data/papers.yaml were searched first by link, title and id. Checked that day: YouTube rows
+# by oEmbed or by the playlist page (running times from YouTube's own listings), OSTI rows by their OSTI record with full
+# text, books by their Cambridge pages, arXiv rows by their abstract pages, and repositories by a shallow clone.
+
+# ---- Beginner talks and first courses (14)
+
+- id: "columbia-powering-the-future-fusion"
+  title: "Powering the Future: The Physics of Fusion Energy"
+  short: "Columbia fusion lectures"
+  provider: "Columbia Plasma Outreach (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLCnQv0rRBFGKZELUm2yQzHLOdWY4pNGMY"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 8.5
+  summary: "Nine lectures from why fusion and electromagnetism 101 to plasma motion, tokamaks, other reactor concepts and diagnostics. The playlist runs backwards, so start with Lecture 1 at the bottom."
+  quality: 4
+  tags: [fusion-basics, tokamak, plasma-physics]
+
+- id: "ocw-22-012-fusion-seminar"
+  title: "Seminar: Fusion and Plasma Physics (MIT 22.012, Spring 2006)"
+  short: "MIT 22.012 fusion seminar"
+  provider: "Kim Molvig (MIT OpenCourseWare)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/22-012-seminar-fusion-and-plasma-physics-spring-2006/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "Undergraduate seminar with no problem sets: three lecture slide decks and eleven student papers on stellarators, ICF, ITER materials and more. From 2006."
+  quality: 4
+  tags: [fusion-basics, stellarator, inertial-fusion]
+
+- id: "energy-encyclopedia-fusion"
+  title: "Learning: Thermonuclear fusion"
+  short: "Energy Encyclopedia: fusion"
+  provider: "Energy Encyclopedia (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL8T8T0zJ5LrFQGncmpRfmbW2h1k686oOT"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Six short explainers, 8 to 14 minutes each: how fusion works, tokamak and stellarator construction, a power plant, laser fusion and ITER."
+  quality: 4
+  tags: [fusion-basics, tokamak, stellarator]
+
+- id: "stanford-understand-energy-fusion"
+  title: "Nuclear Fusion (Stanford Understand Energy)"
+  short: "Stanford fusion lecture set"
+  provider: "Stanford Understand Energy (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLj03YfdUVX_CFtx1ch3Ab3BTckWNemqT-"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, physics]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "The fusion week of a Stanford energy course: Clea Kolster's 39-minute lecture plus the short videos set as pre-work, including news films from other channels."
+  quality: 4
+  tags: [fusion-basics, energy]
+
+- id: "iter-fusion-explained-non-specialists"
+  title: "Fusion Explained: A Lecture for Non Specialists"
+  short: "ITER: a lecture for everyone"
+  provider: "ITER Organization (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=wX6ChZLdvZg"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "One hour from the ITER Organization that assumes no plasma physics. Watch it before the more detailed ITER Talks series."
+  quality: 4
+  tags: [fusion-basics, iter]
+
+- id: "ri-ukaea-latest-fusion"
+  title: "The latest developments in fusion energy - with the UKAEA"
+  short: "RI talk: UKAEA on fusion"
+  provider: "The Royal Institution (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=jI5K7PCiW3Y"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "A public Royal Institution evening with UK Atomic Energy Authority staff on where magnetic fusion stands, for an audience with no physics beyond school."
+  quality: 4
+  tags: [fusion-basics, tokamak]
+
+- id: "ri-turrell-race-to-power"
+  title: "Nuclear Fusion and the Race to Power the Planet - with Arthur Turrell"
+  short: "RI talk: Arthur Turrell"
+  provider: "The Royal Institution (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=iRHCv6iNPYE"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "A plasma physicist who wrote a popular book on fusion explains the star-in-a-jar idea and the rival approaches. No background needed."
+  quality: 4
+  tags: [fusion-basics, inertial-fusion]
+
+- id: "psfc-magnets-vs-lasers"
+  title: "The Race to Fusion Energy: Magnets vs. Lasers"
+  short: "MIT: magnets vs. lasers"
+  provider: "MIT Plasma Science and Fusion Center (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=bdvJHHW0sCk"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "MIT talk that sets magnetic and laser fusion side by side, a quick way to see what the two communities share and where they differ."
+  quality: 4
+  tags: [inertial-fusion, magnetic-confinement]
+
+- id: "messel-wilson-nuclear-fusion"
+  title: "Energy from Nuclear Fusion (Prof. Howard Wilson)"
+  short: "Howard Wilson: fusion talk"
+  provider: "The Professor Harry Messel International Science School (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=IWg_kT1xEg0"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Hour-long lecture for a science school of high-school students, by a tokamak theorist."
+  quality: 4
+  tags: [fusion-basics, tokamak]
+
+- id: "psfc-hartwig-pathway-iap-2017"
+  title: "MIT's Pathway to Fusion Energy (IAP 2017) - Zach Hartwig"
+  short: "Hartwig: MIT's fusion path"
+  provider: "MIT Plasma Science and Fusion Center (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=L0KuAx1COEk"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 1.25
+  summary: "MIT January-term talk on reaching fusion with smaller, high-field tokamaks. From 2017 and given by the group that proposed the idea, so expect a point of view."
+  quality: 4
+  tags: [hts-magnets, tokamak]
+
+- id: "loureiro-plancks-2021"
+  title: "Plasma Physics: from fusion energy to cosmic magnetogenesis"
+  short: "Loureiro: fusion to cosmos"
+  provider: "Nuno Loureiro, PLANCKS 2021 (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=0hiy7hxjZ5s"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "A talk for physics students that links fusion, magnetic reconnection and the origin of magnetic fields in the universe. First-year electromagnetism helps."
+  quality: 4
+  tags: [plasma-physics, magnetic-reconnection]
+
+- id: "suplee-plasma-universe"
+  title: "The Plasma Universe"
+  short: "Suplee: The Plasma Universe"
+  provider: "Curt Suplee (Cambridge University Press)"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/plasma-universe/EDC536DB314DA661370EC4E557C635F8"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intro"
+  cost: "paid"
+  estHours: 8
+  summary: "Illustrated 2009 tour of plasma for non-technical readers, from neon lights and lightning to fusion reactors and cosmic jets."
+  quality: 4
+  tags: [plasma-physics, popular-science]
+  note: "Paid"
+
+- id: "mipse-plasma-short-talks"
+  title: "Michigan Institute for Plasma Science and Engineering: short talks"
+  short: "MIPSE: plasma in 4 minutes"
+  provider: "University of Michigan ECE (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLne5DR2JgvVoOL3r20GqNmSKs5d8qLFbv"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, career]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "More than a hundred clips of two to five minutes in which researchers explain their plasma field: fusion, chips, space weather, medicine, thrusters. Good for finding what interests you."
+  quality: 4
+  tags: [plasma-physics, careers]
+
+# ---- Lecture series and schools (5)
+
+- id: "magnetus-webinar-tutorials"
+  title: "MagNetUS Webinar Tutorials"
+  short: "MagNetUS tutorials"
+  provider: "MagNetUS (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLHawdBYmIzv17Xs_WTl32wJ15UFnpv_0Y"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 9
+  summary: "Nine tutorials for new lab members: two on plasma diagnostics, vacuum hygiene, wave-particle resonances, plus pytest, uv packaging and machine learning basics."
+  quality: 4
+  tags: [plasma-diagnostics, vacuum, research-software]
+
+- id: "ipam-2026-fusion-tutorials"
+  title: "2026 Multi-Fidelity Methods for Fusion Energy Tutorials"
+  short: "IPAM 2026 fusion tutorials"
+  provider: "Institute for Pure & Applied Mathematics (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLHyI3Fbmv0ScXr-e-RAh0hUkphgWjBWMN"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 17
+  summary: "Fourteen tutorials that teach fusion to mathematicians and computing to fusion people: confinement, plasma models, inertial fusion, materials, uncertainty."
+  quality: 4
+  tags: [uncertainty-quantification, surrogate-models, plasma-simulation]
+
+- id: "psfc-computing-seminars"
+  title: "Seminars at the PSFC"
+  short: "MIT PSFC computing seminars"
+  provider: "MIT Plasma Science and Fusion Center (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLz-fwVclkGwwoIEbYAXssStroZinaq888"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "Mostly computing for plasma people: OpenMP in three parts, MPI and GPU clusters, surrogate models, uncertainty and deep learning. A computer science way into fusion."
+  quality: 4
+  tags: [hpc, openmp, surrogate-models]
+
+- id: "ocw-22-63-design-finals-2025"
+  title: "Engineering Principles for Fusion Devices (MIT 22.63): Fall '25 Final Presentations"
+  short: "MIT 22.63 design finals"
+  provider: "MIT Plasma Science and Fusion Center (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=KehVVTSSbtc"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.75
+  summary: "MIT students present and defend their fusion device design projects, which shows what engineering a machine asks of you. Final talks only, not the course."
+  quality: 4
+  tags: [fusion-reactor-design]
+
+# ---- Space plasma as a way in (11)
+
+- id: "heliophysics-summer-school-2016"
+  title: "Heliophysics Summer School 2016"
+  short: "Heliophysics school 2016"
+  provider: "UCAR CPAESS (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLGm4xKS-ph3pXSMfLK0xA8rNZGSeyJHSv"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 21
+  summary: "Lectures built on questions: why do planets have magnetic fields, why is there a solar wind, then reconnection, shocks, flares and forecasting."
+  quality: 4
+  tags: [space-plasma, magnetic-reconnection, space-weather]
+
+- id: "heliophysics-summer-school-2025"
+  title: "Heliophysics Summer School 2025"
+  short: "Heliophysics school 2025"
+  provider: "UCAR CPAESS (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLGm4xKS-ph3qOgX7YQ7h-LYy1Xp9z52DQ"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 27
+  summary: "The 2025 school: 18 recordings that pair space plasma lectures with a set on machine learning for heliophysics data. The same channel also has a 2026 school with a similar programme."
+  quality: 4
+  tags: [space-plasma, machine-learning]
+
+- id: "noaa-live-super-storms"
+  title: "NOAA Live! Webinar 14: Super Storms from the Sun?! An intro to space weather"
+  short: "NOAA Live: space weather"
+  provider: "Woods Hole Oceanographic Institution (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=QYyQpKoKj5k"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "An hour of space weather for school-age viewers: what leaves the Sun and why it matters on Earth."
+  quality: 4
+  tags: [space-weather, solar-wind]
+
+- id: "umn-aurora-northern-lights"
+  title: "Aurora: Mysteries of the Northern Lights"
+  short: "Minnesota aurora lecture"
+  provider: "UMN College of Science and Engineering (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=Bejk7JnNmYw"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 1.5
+  summary: "Public lecture of the Minnesota Institute for Astrophysics on the aurora, the plasma process you can see with your own eyes."
+  quality: 4
+  tags: [aurora, magnetosphere]
+
+- id: "psw-fox-parker-solar-probe"
+  title: "Hot! The Parker Solar Probe (PSW 2435)"
+  short: "Fox: Parker Solar Probe"
+  provider: "PSW Science, Nicola Fox (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=ViS_pBW94Eg"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "A NASA heliophysics leader explains the spacecraft that flies through the Sun's outer atmosphere. Two-hour society meeting."
+  quality: 4
+  tags: [solar-wind, spacecraft]
+
+- id: "nasa-what-is-solar-wind"
+  title: "What Is the Solar Wind?"
+  short: "NASA: what is the solar wind"
+  provider: "NASA Science"
+  type: "article"
+  url: "https://science.nasa.gov/sun/what-is-the-solar-wind/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 0.25
+  summary: "Short illustrated answer from NASA on where the solar wind comes from, how fast it blows and what it does to planets."
+  quality: 4
+  tags: [solar-wind]
+
+- id: "kivelson-russell-space-physics"
+  title: "Introduction to Space Physics"
+  short: "Kivelson: Space Physics"
+  provider: "Margaret G. Kivelson, Christopher T. Russell (Cambridge University Press)"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/introduction-to-space-physics/BA017948E00BF032AA06D8D2BFD8062F"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "advanced"
+  cost: "paid"
+  estHours: 120
+  summary: "The standard first text on space plasma for senior undergraduates: Sun, solar wind, magnetospheres, shocks, waves and aurora. From 1995, so mission results are dated."
+  quality: 5
+  priority: 1
+  tags: [space-plasma, magnetosphere, solar-wind]
+  note: "Paid"
+
+- id: "cravens-solar-system-plasmas"
+  title: "Physics of Solar System Plasmas"
+  short: "Cravens: Solar Plasmas"
+  provider: "Thomas E. Cravens (Cambridge University Press)"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/physics-of-solar-system-plasmas/BC537493CE40418B2FC4D82850DC8B8D"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "advanced"
+  cost: "paid"
+  estHours: 110
+  summary: "Teaches kinetic theory and MHD first, then the Sun, solar wind and magnetospheres, with problem sets at the end of each chapter. From 1997."
+  quality: 4
+  tags: [space-plasma, mhd, problem-sets]
+  note: "Paid"
+
+- id: "spruit-essential-mhd"
+  title: "Essential Magnetohydrodynamics for Astrophysics"
+  short: "Spruit: Essential MHD"
+  provider: "H. C. Spruit"
+  type: "book"
+  url: "https://arxiv.org/abs/1301.5572"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 25
+  summary: "An 86-page MHD text whose first 39 pages are the practical core, with exercises and solutions. Needs fluid mechanics and vector calculus, little electromagnetism."
+  quality: 4
+  tags: [mhd, problem-sets]
+
+- id: "verscharen-solar-wind-review"
+  title: "The multi-scale nature of the solar wind"
+  short: "Solar wind across scales"
+  provider: "Daniel Verscharen, Kristopher G. Klein, Bennett A. Maruca"
+  type: "paper"
+  url: "https://arxiv.org/abs/1902.03448"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 18
+  summary: "A 155-page review of the solar wind as a plasma laboratory, including how spacecraft measure particles and fields. Needs a first plasma course."
+  quality: 4
+  tags: [solar-wind, plasma-turbulence]
+
+- id: "priest-forbes-reconnection"
+  title: "Magnetic Reconnection: MHD Theory and Applications"
+  short: "Priest: Reconnection"
+  provider: "Eric Priest, Terry Forbes (Cambridge University Press)"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/magnetic-reconnection/2D62F71D8E22132C3A97CE96B11C56FA"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "advanced"
+  cost: "paid"
+  estHours: 110
+  summary: "Graduate text on how field lines break and rejoin, with cases from lab machines, the magnetosphere, flares and accretion disks. From 2000."
+  quality: 4
+  tags: [magnetic-reconnection, mhd]
+  note: "Paid"
+
+# ---- Diagnostics (5)
+
+- id: "fusionep-plasma-diagnostics"
+  title: "Plasma diagnostics (FusionEPtalks)"
+  short: "FusionEP: diagnostics talks"
+  provider: "FusionEPtalks (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLHcR1pUSdxsZow0tARRAdVsx3LxG9KPNC"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 9
+  summary: "Eleven seminars, about half on measuring a plasma: current profile, edge neutrals, molecular spectroscopy, tomography, cleaning ITER's mirrors. Others cover heating, confinement and data science. Six are also in the Fusion technology playlist."
+  quality: 4
+  tags: [plasma-diagnostics, spectroscopy]
+
+- id: "itpa-diagnostics-chapter-8"
+  title: "Diagnostics: Chapter 8 of the special issue: on the path to tokamak burning plasma operation"
+  short: "Burning plasma Ch. 8"
+  provider: "Didier Mazon, G. Vayakis, M. Walsh et al. (OSTI)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/2999850"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 25
+  summary: "Fifteen years of work on measuring a burning plasma, organised by ITER measurement role and by specialist group. The current reference on reactor diagnostics."
+  quality: 4
+  tags: [plasma-diagnostics, iter, burning-plasma]
+  after: [campbell-burning-plasma-overview-2025]
+
+- id: "griem-plasma-spectroscopy"
+  title: "Principles of Plasma Spectroscopy"
+  short: "Griem: Plasma Spectroscopy"
+  provider: "Hans R. Griem (Cambridge University Press)"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/principles-of-plasma-spectroscopy/90F6DBB512089B7E3AC121744EFE3D93"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "advanced"
+  cost: "paid"
+  estHours: 120
+  summary: "Monograph on reading a plasma from its light: line strengths, broadening and radiation theory, then experiments. Needs quantum mechanics. From 1997."
+  quality: 4
+  tags: [spectroscopy, plasma-diagnostics]
+  note: "Paid"
+
+- id: "calcam-camera-calibration"
+  title: "Calcam"
+  short: "Calcam: camera calibration"
+  provider: "Euratom software (UKAEA)"
+  type: "repo"
+  url: "https://github.com/euratom-software/calcam"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Python package with a GUI that maps camera pixels to real 3D sight lines, written for fusion machines but usable elsewhere. A nice computer vision entry to diagnostics."
+  quality: 4
+  tags: [plasma-diagnostics, camera-calibration, python]
+
+- id: "cherab-core"
+  title: "Cherab"
+  short: "Cherab: virtual diagnostics"
+  provider: "Cherab project"
+  type: "repo"
+  url: "https://github.com/cherab/core"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 12
+  summary: "Python framework that models the light a plasma emits and what a diagnostic would see, with demos in the repository. Used for machines such as JET."
+  quality: 4
+  tags: [plasma-diagnostics, ray-tracing, python]
+
+# ---- Heating and current drive (3)
+
+- id: "fisch-theory-current-drive"
+  title: "Theory of current-drive in plasmas"
+  short: "Fisch: current drive theory"
+  provider: "Nathaniel J. Fisch (PPPL, OSTI)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/6990150"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 25
+  summary: "The classic review of driving tokamak current with waves and beams instead of a transformer, about 150 pages. Report version from 1986 of the Reviews of Modern Physics article; needs kinetic theory."
+  quality: 5
+  priority: 1
+  tags: [current-drive, tokamak, rf-heating]
+
+- id: "pinsker-whistlers-helicons"
+  title: "Whistlers, helicons, and lower hybrid waves: The physics of radio frequency wave propagation and absorption for current drive via Landau damping"
+  short: "Pinsker: RF waves tutorial"
+  provider: "Robert I. Pinsker (OSTI)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/1356318"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Calls itself an introductory tutorial: which plasma waves can push electrons, how Landau damping takes their energy, and how rays travel in a torus."
+  quality: 4
+  tags: [rf-heating, current-drive, plasma-waves]
+
+- id: "prater-electron-cyclotron"
+  title: "Heating and current drive by electron cyclotron waves"
+  short: "Prater: ECH and ECCD review"
+  provider: "Ron Prater (General Atomics, OSTI)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/836640"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Review comparing theory and experiment for microwave heating, and its use to hold down tearing modes. From 2004, still a clear statement of the physics."
+  quality: 4
+  tags: [electron-cyclotron, current-drive]
+  after: [pinsker-whistlers-helicons]
+
+# ---- Plasma control and operation (4)
+
+- id: "ukaea-how-to-drive-a-tokamak"
+  title: "How to drive a tokamak"
+  short: "UKAEA: driving a tokamak"
+  provider: "UKAEA (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=bmso0r-dpdc"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, controls]
+  level: "intro"
+  cost: "free"
+  estHours: 1.75
+  summary: "A long public session from the UK fusion lab on how a tokamak is operated."
+  quality: 4
+  tags: [tokamak, plasma-control]
+
+- id: "ukaea-mast-upgrade-talk"
+  title: "MAST Upgrade: The UK's Premier Fusion Device"
+  short: "UKAEA: MAST Upgrade talk"
+  provider: "UKAEA (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=-cLJ1ClyfzA"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 1.5
+  summary: "The lab introduces its own spherical tokamak. Watch it before you open the public MAST data, so the signals have a machine behind them."
+  quality: 4
+  tags: [spherical-tokamak, tokamak]
+
+- id: "humphreys-iter-control"
+  title: "Novel aspects of plasma control in ITER"
+  short: "Humphreys: control in ITER"
+  provider: "David Humphreys, G. Ambrosino, P. de Vries et al. (OSTI)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/1350062"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [controls, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "What makes ITER harder to control than today's tokamaks: few shots for tuning, high stored energy, long pulses. A clear map for a control engineer."
+  quality: 4
+  tags: [plasma-control, iter, tokamak]
+
+- id: "ipam-2026-fusion-control"
+  title: "2026 Multi-Fidelity Methods to Enable Robust Optimization and Real-Time Control of Fusion Processes"
+  short: "IPAM 2026: fusion control"
+  provider: "Institute for Pure & Applied Mathematics (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLHyI3Fbmv0SfHZ7IMlCDTyASTJReRv6HN"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [controls, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 11
+  summary: "Fifteen workshop talks. About half are fusion cases, such as TCV operation, fault-resilient control on DIII-D and its digital twin; the rest are general numerical methods for surrogates, flows and optimisation."
+  quality: 4
+  tags: [plasma-control, machine-learning, digital-twin]
+
+# ---- Divertor, plasma-facing components and materials (4)
+
+- id: "federici-plasma-material-interactions"
+  title: "Plasma-material Interactions in Current Tokamaks and their Implications for Next-step Fusion Reactors"
+  short: "Federici: plasma-wall review"
+  provider: "G. Federici, C. H. Skinner, J. N. Brooks et al. (PPPL, OSTI)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/773280"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "The landmark 2001 review of erosion, tritium trapping and wall damage. Its carbon focus predates tungsten walls, but the physics is where people start."
+  quality: 5
+  priority: 1
+  tags: [plasma-facing-materials, divertor, tritium]
+
+- id: "leonard-divertor-detachment"
+  title: "Plasma detachment in divertor tokamaks"
+  short: "Leonard: detachment review"
+  provider: "A. W. Leonard (General Atomics, OSTI)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/1432037"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Review of how a cushion of cool gas keeps heat off the divertor plates, what geometry and drifts do to it, and how it is measured and controlled."
+  quality: 4
+  tags: [divertor, detachment, edge-plasma]
+
+- id: "fusionep-plasma-material-talks"
+  title: "Plasma material Interactions (FusionEPtalks)"
+  short: "FusionEP: plasma-wall talks"
+  provider: "FusionEPtalks (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLHcR1pUSdxsanL23fyAnu93Rcak9-iKeY"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 13.5
+  summary: "Seventeen seminars on walls: hydrogen in tungsten, heat loads, tritium permeation, tungsten-diamond composites and a stellarator divertor. About half are also in the Fusion technology playlist."
+  quality: 4
+  tags: [plasma-facing-materials, tritium, tungsten]
+
+- id: "psfc-arc-divertor-class"
+  title: "ARC Divertor Design Class Final Presentation"
+  short: "MIT ARC divertor class"
+  provider: "MIT Plasma Science and Fusion Center (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=RkpIVBAxBS4"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.25
+  summary: "An MIT class presents the divertor it designed for the ARC reactor concept. Useful once you know what a divertor is for; final talks only."
+  quality: 4
+  tags: [divertor, fusion-reactor-design]
+
+# ---- Blankets, tritium and power plants (4)
+
+- id: "meier-breeding-blanket-assessment"
+  title: "Tritium Breeding Blanket for a Commercial Fusion Power Plant - A System Engineering Assessment"
+  short: "Meier: breeding blankets"
+  provider: "Wayne R. Meier (LLNL, OSTI)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/1305833"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "A 31-page systems engineering report: why a D-T plant must make its own tritium and what the blanket has to do. A readable first document on the topic."
+  quality: 4
+  tags: [tritium, breeding-blanket, systems-engineering]
+
+- id: "fusenet-breeding-blankets-demo"
+  title: "Master Event 2021: Breeding blanket concepts for DEMO"
+  short: "FuseNet: DEMO blankets"
+  provider: "FuseNet Association (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=6BW2I35wYyI"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "A 36-minute talk for master's students that walks through the blanket designs considered for Europe's demonstration plant."
+  quality: 4
+  tags: [breeding-blanket, demo]
+  after: [meier-breeding-blanket-assessment]
+
+- id: "fusionep-fusion-technology-talks"
+  title: "Fusion technology & engineering (FusionEPtalks)"
+  short: "FusionEP: technology talks"
+  provider: "FusionEPtalks (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLHcR1pUSdxsbzAyNvyh-9qCXNwWSdpRiT"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 24.5
+  summary: "Close to thirty seminars, mostly on hardware: pellet injectors, superconducting cables, tritium traps and permeation, coatings, plus some modelling and data science. About half are also in the channel's diagnostics and wall playlists."
+  quality: 4
+  tags: [fusion-technology, tritium, superconducting-magnets]
+
+- id: "kessel-aries-act-study"
+  title: "The ARIES Advanced and Conservative Tokamak Power Plant Study"
+  short: "ARIES-ACT power plant study"
+  provider: "C. E. Kessel et al. (OSTI)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/1178069"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Two whole power plants worked out side by side, one bold and one careful, with the numbers for field, size, blanket and divertor heat."
+  quality: 4
+  tags: [fusion-reactor-design, tokamak]
+
+# ---- Remote handling (4)
+
+- id: "ukaea-race-robotics-talk"
+  title: "RACE: Robotics for Fusion and Beyond"
+  short: "UKAEA RACE robotics talk"
+  provider: "UKAEA (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=3c520I_JnvA"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 0.75
+  summary: "The UK centre that maintained JET by robot explains its work on machines for places people cannot enter."
+  quality: 4
+  tags: [remote-handling, robotics]
+
+- id: "ukaea-foster-robotic-maintenance"
+  title: "FOSTER 2026 Webinar Series: Webinar 3 - Robotic Maintenance"
+  short: "UKAEA: robotic maintenance"
+  provider: "UKAEA (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=jeOechLUwBw"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "A 24-minute introduction from 2026 to why a fusion plant has to be repaired by robots."
+  quality: 4
+  tags: [remote-handling, robotics]
+  after: [ukaea-race-robotics-talk]
+
+- id: "eurofusion-remote-handling-jet"
+  title: "Getting a Grip - Remote Handling at JET"
+  short: "Remote handling at JET"
+  provider: "EUROfusion (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=e7Q7YfRnWY8"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics]
+  level: "intro"
+  cost: "free"
+  estHours: 0.1
+  summary: "A seven-minute film on the remote handling work at JET, where machines did the repairs inside the vessel that people could not."
+  quality: 4
+  tags: [remote-handling, tokamak]
+
+- id: "spampinato-remote-handling-dt"
+  title: "Remote handling requirements and considerations for D-T fusion reactors"
+  short: "Remote handling for D-T"
+  provider: "P. T. Spampinato (ORNL, OSTI)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/6211504"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [robotics, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "Nineteen pages on designing a reactor so it can be taken apart by machine: modules, planned repairs and availability. From 1984; the questions have not changed."
+  quality: 4
+  tags: [remote-handling, fusion-reactor-design]
+
+# ---- Magnets and project lessons (4)
+
+- id: "fusionep-hts-magnets-salazar"
+  title: "High-Temperature Superconducting Magnets open an accelerated path to fusion energy"
+  short: "HTS magnets for fusion"
+  provider: "Erica Salazar, FusionEPtalks (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=xJ2h3vbOag4"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.75
+  summary: "A 41-minute seminar on what new superconducting tapes change for compact tokamaks. Know what a superconductor is first. Also part of the channel's Fusion technology playlist."
+  quality: 4
+  tags: [hts-magnets, superconducting-magnets]
+
+- id: "martovetsky-iter-cs-tests"
+  title: "Testing of the ITER Central Solenoid Modules"
+  short: "Testing ITER's solenoid"
+  provider: "Nicolai Martovetsky, Kevin Freudenberg, Graham Rossano et al. (ORNL, OSTI)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/1923232"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, ee]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Test plan and results for some of the largest pulsed superconducting coils: Paschen high-voltage checks, then 40 kA at 4.5 K, losses, joints and strain."
+  quality: 4
+  tags: [superconducting-magnets, iter, testing]
+
+- id: "kozman-mftf-magnets"
+  title: "Construction and testing of the Mirror Fusion Test Facility magnets"
+  short: "MFTF magnet construction"
+  provider: "T. Kozman, D. Shimer, J. VanSant et al. (OSTI)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/5068510"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "How 42 superconducting magnets weighing over 1200 tonnes were built and tested for a mirror machine, told by its engineers in about 16 pages. From 1986."
+  quality: 4
+  tags: [superconducting-magnets, magnetic-mirror]
+
+- id: "ncsx-modular-coil-lessons"
+  title: "Lessons Learned During the Manufacture of the NCSX Modular Coils"
+  short: "NCSX coil lessons learned"
+  provider: "Princeton Plasma Physics Laboratory (OSTI)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/963972"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Honest account of winding the twisted coils of a stellarator that was later cancelled: tooling, tolerances and a steep learning curve."
+  quality: 4
+  tags: [stellarator, manufacturing, lessons-learned]
+
+# ---- Stellarators, mirrors, magneto-inertial and inertial fusion (4)
+
+- id: "kaptanoglu-stellarator-optimization"
+  title: "Introduction to Stellarator Optimization"
+  short: "Kaptanoglu: stellarators"
+  provider: "Alan Kaptanoglu (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=I2zWXreeUxw"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.25
+  summary: "A researcher's recorded introduction to choosing a stellarator's shape and coils by numerical optimisation. Needs vector calculus and some optimisation."
+  quality: 4
+  tags: [stellarator, optimization]
+
+- id: "simonen-axisymmetric-tandem-mirror"
+  title: "The Axisymmetric Tandem Mirror: A Magnetic Mirror Concept Game Changer"
+  short: "Axisymmetric tandem mirror"
+  provider: "T. Simonen, R. Cohen, D. Correll et al. (LLNL, OSTI)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/945844"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "A 31-page study by mirror veterans on why simple round mirrors may work after all. It argues for the concept, and it reviews the history and evidence."
+  quality: 4
+  tags: [magnetic-mirror, fusion-concepts]
+
+- id: "thio-plasma-jet-mif"
+  title: "Plasma Jet Driven Magneto-Inertial Fusion (PJMIF)"
+  short: "Thio: plasma jet MIF"
+  provider: "Y. C. Francis Thio, Scott C. Hsu, F. Douglas Witherspoon et al. (OSTI)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/1506631"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Scientists at HyperJet Fusion, a company developing the idea, and partner labs describe squeezing a magnetised target with a ball of plasma jets. Read it as the company's case; it also lists the open challenges."
+  quality: 4
+  tags: [magneto-inertial-fusion, fusion-concepts]
+
+- id: "goodin-ife-target-fabrication"
+  title: "Cost-Effective Target Fabrication for Inertial Fusion Energy"
+  short: "IFE targets for 25 cents"
+  provider: "D. T. Goodin, A. Nobile, D. G. Schroen et al. (General Atomics, OSTI)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/828518"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Laser fusion fuel capsules cost about $2500 each and a plant needs them near $0.25. The paper lists the process changes that might get there. From 2004."
+  quality: 4
+  tags: [inertial-fusion, manufacturing]
+
+# ---- Low-temperature plasma (4)
+
+- id: "dtu-dry-etch-lectures"
+  title: "Dry Etch tool training: lectures"
+  short: "DTU dry etch lectures"
+  provider: "DTU Nanolab (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLjWVU97LayHBu0XwMGHss5CdEhka6B72U"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, hardware]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Nine cleanroom lectures on how plasma carves chips: etch mechanisms, the Bosch process, tuning, RF matching. Theory only: toxic gases and RF power need trained, supervised access."
+  quality: 4
+  tags: [plasma-etching, semiconductor-fabrication]
+
+- id: "nptel-ghorui-thermal-cold-plasma"
+  title: "Theory and Applications in Thermal and Cold Plasma (NPTEL, July 2025)"
+  short: "NPTEL: thermal & cold plasma"
+  provider: "Srikumar Ghorui, IIT Bombay, NPTEL (YouTube)"
+  type: "course"
+  url: "https://www.youtube.com/playlist?list=PLOzRYVm0a65fLdH6vVdJFu8w9hiiNsg6L"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 36
+  summary: "A 12-week video course on industrial plasmas, about 36 hours. The playlist runs backwards, so start at the bottom. Watching needs no equipment; do not build plasma sources from it, since they use lethal voltages."
+  quality: 4
+  tags: [low-temperature-plasma, plasma-processing]
+
+- id: "doe-low-temperature-plasma-report"
+  title: "Low Temperature Plasma Science: Not Only the Fourth State of Matter but All of Them"
+  short: "DOE low-temperature plasma"
+  provider: "US Department of Energy workshop report (OSTI)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/972505"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Workshop report from 2008 on the plasmas behind lamps, chips and surgery and the science questions inside them. Good background before choosing a topic."
+  quality: 4
+  tags: [low-temperature-plasma, roadmap]
+
+- id: "loki-gm-plasma-kinetics"
+  title: "LoKI-GM"
+  short: "LoKI-GM: plasma kinetics"
+  provider: "IST Lisbon"
+  type: "repo"
+  url: "https://github.com/IST-Lisbon/LoKI"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 10
+  summary: "Open tool that couples an electron Boltzmann solver to plasma chemistry for low-temperature gas mixtures. The README opens with ten steps to get started. Needs MATLAB R2024b or newer, which is paid."
+  quality: 4
+  tags: [low-temperature-plasma, plasma-kinetics]
+
+# ---- Open data and open-source codes (9)
+
+- id: "open-density-limit-database"
+  title: "Open Density Limit Database"
+  short: "Open density limit data"
+  provider: "MIT PSFC"
+  type: "repo"
+  url: "https://github.com/MIT-PSFC/open_density_limit_database"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, physics]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Real Alcator C-Mod data released for teaching, with a notebook that trains an SVM to spot unstable plasmas. Basic Python and scikit-learn are enough."
+  quality: 4
+  tags: [fusion-data, machine-learning, tokamak]
+
+- id: "plasma-hack-week-2021"
+  title: "2021 Plasma Hack Week"
+  short: "Plasma Hack Week 2021"
+  provider: "PlasmaPy (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLKpKGRIZZV_R2ZnpbSZ5-Qm2bpUMZs7by"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, physics]
+  level: "intro"
+  cost: "free"
+  estHours: 5
+  summary: "Seven recordings for newcomers: git and GitHub, virtual environments, a first open-source contribution and getting started with PlasmaPy."
+  quality: 4
+  tags: [python, open-source, research-software]
+
+- id: "sunpy-core"
+  title: "sunpy"
+  short: "SunPy: solar data in Python"
+  provider: "SunPy project"
+  type: "repo"
+  url: "https://github.com/sunpy/sunpy"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "The community Python package for solar physics, with an examples folder and docs in the repository. An active project to read and contribute to."
+  quality: 4
+  tags: [solar-physics, python, open-source]
+
+- id: "pyspedas-space-physics"
+  title: "PySPEDAS"
+  short: "PySPEDAS: space plasma data"
+  provider: "SPEDAS project"
+  type: "repo"
+  url: "https://github.com/spedas/pyspedas"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Loads, analyses and plots measurements from dozens of space missions, such as ACE, Cluster and GOES, in a few lines of Python."
+  quality: 4
+  tags: [space-plasma, python, open-data]
+
+- id: "fuse-jl-framework"
+  title: "FUSE.jl"
+  short: "FUSE.jl: fusion plant design"
+  provider: "General Atomics / Project Torrey Pines"
+  type: "repo"
+  url: "https://github.com/ProjectTorreyPines/FUSE.jl"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 12
+  summary: "Julia framework that designs a whole fusion device, from plasma core to plant, by linking models. Its README links an intro tutorial and docs."
+  quality: 4
+  tags: [fusion-reactor-design, julia]
+
+- id: "adept-differentiable-plasma"
+  title: "ADEPT"
+  short: "ADEPT: differentiable plasma"
+  provider: "Ergodic"
+  type: "repo"
+  url: "https://github.com/ergodicio/adept"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "Vlasov, Fokker-Planck and laser-plasma solvers in JAX that can be differentiated end to end, so you can train or optimise through a simulation."
+  quality: 4
+  tags: [differentiable-simulation, jax, plasma-simulation]
+
+- id: "rustbca-ion-material"
+  title: "RustBCA"
+  short: "RustBCA: ions hitting walls"
+  provider: "lcpp-org (University of Illinois)"
+  type: "repo"
+  url: "https://github.com/lcpp-org/RustBCA"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "Simulates ions striking a surface: sputtering, reflection and implantation. Written in Rust, with libraries for C/C++, Python and Fortran and worked examples in the README."
+  quality: 4
+  tags: [plasma-facing-materials, rust, monte-carlo]
+
+- id: "hallthruster-jl"
+  title: "HallThruster.jl"
+  provider: "University of Michigan PEPL"
+  type: "repo"
+  url: "https://github.com/UM-PEPL/HallThruster.jl"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "Open one-dimensional fluid code for Hall thrusters in Julia, from a university propulsion lab. About 9,600 lines of source, with online documentation and a published software paper."
+  quality: 4
+  tags: [hall-thruster, julia, plasma-simulation]
+
+- id: "openmc-plasma-source"
+  title: "openmc-plasma-source"
+  short: "OpenMC plasma source"
+  provider: "fusion-energy"
+  type: "repo"
+  url: "https://github.com/fusion-energy/openmc-plasma-source"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Turns a plasma's shape, density and temperature into a neutron source for OpenMC, for tokamaks, stellarators, rings or points. Quickstart and examples."
+  quality: 4
+  tags: [neutronics, openmc, python]

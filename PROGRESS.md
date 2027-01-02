@@ -30,6 +30,18 @@ with each. "Verified" means it was run, not assumed.
 | – | The daily blog helper (pull request #12) | **done** |
 | – | Accounts (Google or email), Account Sync and the assistant | **done** |
 
+## 2027-01-02: the Library across STEM and medicine
+
+- **1,305 new resources** in 17 files (`library-curated-2027e-*` and `-2027f-*`), 9,503 to 10,808: medicine (233), electrical,
+  mechanical, chemical, aerospace, civil, solar and nuclear engineering, chemistry, biology and Earth science, software and
+  hardware, maths and physics, AI and robotics, scientific computing.
+- Every list was written by one curator and checked against its pages by a separate reviewer: about 340 corrections made,
+  18 rows removed.
+- TU Delft replaces its OpenCourseWare site in February 2027: every row that links there says so and needs a recheck then.
+- The Portfolio tile in Browse all shows the total number of projects, not a sum of six numbers.
+- The assistant starts people who want to become something with intro material, and refuses a plan that holds the same item
+  twice: progress is kept per item, so the second place would be empty once the first is done.
+
 ## 2027-01-02: the assistant serves every field
 
 - **Medicine & health** is a track (`med`) and a Library path; 42 medical rows already held moved into it.

@@ -1,0 +1,1054 @@
+# Thermal, fluid and process engineering: thermodynamics and refrigeration, heat transfer and boiling, fluid mechanics,
+# turbulence, CFD practice, cryogenics, vacuum technology, and chemical engineering (transport, separations, reactors,
+# process control and safety).
+# Added by the library curator on 2027-01-02; pages opened with curl, YouTube items checked through oembed or the
+# playlist page, and repositories read from a shallow clone, all in the same session.
+
+# ---- Thermodynamics, cycles and refrigeration (9)
+- id: "miller-thermodynamics-1-lectures"
+  title: "Thermodynamics I: Professor David Miller's Lecture Series"
+  short: "Miller: Thermodynamics I"
+  provider: "CPPMechEngTutorials (Cal Poly Pomona), YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLZOZfX_TaWAH3zDurz4ds7jMFzhxhfKZV"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 55
+  summary: "25 recorded class lectures, about 26 hours: property tables and ideal gases, the first law for closed and open systems, the second law, entropy, and the Brayton gas power cycle; the first engineering course."
+  quality: 4
+  tags: [thermodynamics]
+
+- id: "nptel-elementary-thermodynamics-for-all"
+  title: "Elementary Thermodynamics for All"
+  short: "NPTEL Thermo for All"
+  provider: "NPTEL (IIT Kharagpur, Srabani Taraphder)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/104105365"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem, physics]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "60 short lectures (29 hours) that begin with three variables describing a system and build to engines and efficiency, with elementary chemical applications."
+  quality: 4
+  tags: [thermodynamics]
+
+- id: "stanford-thermodynamics-phase-equilibria-edx"
+  title: "Thermodynamics and Phase Equilibria"
+  short: "Stanford Phase Equilibria"
+  provider: "Stanford Online (edX)"
+  type: "course"
+  url: "https://www.edx.org/learn/thermodynamics/stanford-university-thermodynamics-and-phase-equilibria"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem, mech]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 120
+  summary: "A 16-week self-paced preparation for a first thermodynamics class, based on Stanford's MATSCI 204: thermodynamic functions, phase transitions and metastability, and solutions."
+  quality: 4
+  tags: [thermodynamics, phase-equilibria]
+
+- id: "harvardx-energy-thermodynamics"
+  title: "Energy and Thermodynamics"
+  provider: "HarvardX (edX)"
+  type: "course"
+  url: "https://www.edx.org/learn/chemistry/harvard-university-energy-and-thermodynamics"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem, physics]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 60
+  summary: "A 10-week self-paced first course with no prerequisites: forms and units of energy, atoms and bonds, then enthalpy and thermodynamics, with energy technology in view."
+  quality: 4
+  tags: [thermodynamics, energy]
+
+- id: "coursera-kaist-chemical-engineering-thermodynamics-1"
+  title: "Chemical Engineering Thermodynamics 1"
+  short: "KAIST ChemE Thermo 1"
+  provider: "KAIST (Coursera, Dong-Yeun Koh)"
+  type: "course"
+  url: "https://www.coursera.org/learn/chemtherm1"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem]
+  level: "intro"
+  cost: "audit-free"
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+  estHours: 30
+  summary: "Eight modules on the first and second laws and on non-ideal single- and multi-component systems, with the solution thermodynamics that separations such as distillation rest on."
+  quality: 4
+  tags: [thermodynamics, chemical-engineering]
+
+- id: "mit-2-61-internal-combustion-engines"
+  title: "Internal Combustion Engines (MIT 2.61, Spring 2017)"
+  short: "MIT 2.61 Engines"
+  provider: "MIT OCW (Wai Cheng)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/2-61-internal-combustion-engines-spring-2017/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 100
+  summary: "Fluid flow, thermodynamics, combustion, heat transfer and friction studied together in one machine, with lecture notes, problem sets and exams that come with solutions."
+  quality: 4
+  tags: [engines, combustion]
+
+- id: "nptel-refrigeration-air-conditioning-ramgopal"
+  title: "Refrigeration and Air Conditioning"
+  short: "NPTEL Refrigeration & AC"
+  provider: "NPTEL (IIT Kharagpur, M. Ramgopal)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/112105129"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "40 lessons on refrigeration and air conditioning, including heating and cooling load calculations, duct design and ventilation; take it after a first thermodynamics course."
+  quality: 4
+  tags: [refrigeration, hvac]
+
+- id: "doe-steam-system-sourcebook-2e"
+  title: "Improving Steam System Performance: A Sourcebook for Industry, Second Edition"
+  short: "DOE Steam Sourcebook"
+  provider: "U.S. Department of Energy (2012)"
+  type: "book"
+  url: "https://www.osti.gov/biblio/1219550"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  reference: true
+  estHours: 0
+  summary: "A 64-page plain-language tour of a real steam plant, from boiler and distribution to recovery, and where its energy is lost; useful to see what the textbook cycle leaves out."
+  quality: 4
+  tags: [steam, energy-efficiency]
+
+- id: "repo-tespy"
+  title: "TESPy: Thermal Engineering Systems in Python"
+  short: "TESPy"
+  provider: "oemof developers"
+  type: "repo"
+  url: "https://github.com/oemof/tespy"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "Open-source Python package for modelling heat pumps, refrigeration machines and power plants at design and off-design, with tutorials on a heat pump, a gas turbine and a Rankine cycle."
+  quality: 4
+  tags: [thermodynamic-cycles, heat-pumps]
+
+# ---- Heat transfer: conduction, radiation, exchangers and boiling (8)
+- id: "klein-nellis-introduction-engineering-heat-transfer"
+  title: "Introduction to Engineering Heat Transfer"
+  short: "Nellis & Klein: Intro HT"
+  provider: "Cambridge University Press (G. F. Nellis, S. A. Klein, 2020)"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/introduction-to-engineering-heat-transfer/44EE334823FC1EC034340DA6A9E5DF2B"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 110
+  summary: "Undergraduate text that separates setting up a problem from solving it, works real engineering problems step by step, and uses EES, MATLAB and FEHT throughout."
+  quality: 4
+  tags: [heat-transfer]
+
+- id: "nptel-heat-exchangers-das-ghosh"
+  title: "Heat Exchangers: Fundamentals and Design Analysis"
+  short: "NPTEL Heat Exchangers"
+  provider: "NPTEL (IIT Kharagpur, Prasanta Kumar Das, Indranil Ghosh)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/112105248"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, chem]
+  level: "intermediate"
+  cost: "free"
+  estHours: 80
+  summary: "66 lessons on the types of heat exchanger, how they are built and how they are sized, with power, refrigeration, cryogenic and process applications in view."
+  quality: 4
+  tags: [heat-exchangers]
+
+- id: "nptel-thermal-management-electronics"
+  title: "Thermal Management of Electronics"
+  short: "NPTEL Electronics Cooling"
+  provider: "NPTEL (IIT Mandi, Sarthak Nag, Parmod Kumar)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/112106005"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, ee]
+  level: "intermediate"
+  cost: "free"
+  estHours: 50
+  summary: "40 lessons on where heat comes from in electronics and how to remove it, from heat sinks to two-phase cooling, with cases from power electronics and data centres."
+  quality: 4
+  tags: [electronics-cooling, heat-transfer]
+
+- id: "ghiaasiaan-two-phase-flow-boiling-2e"
+  title: "Two-Phase Flow, Boiling, and Condensation (2nd edition)"
+  short: "Ghiaasiaan: Boiling (2e)"
+  provider: "Cambridge University Press (S. Mostafa Ghiaasiaan, 2017)"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/twophase-flow-boiling-and-condensation/B10D2A1976AD8F8D6D63DEC72EF5B17D"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 140
+  summary: "Graduate text on two-phase hydrodynamics, pool and flow boiling, condensation and choked flow, in large and miniature channels, with solved examples; replaces the 2007 first edition."
+  quality: 4
+  tags: [two-phase-flow, boiling]
+
+- id: "silk-spacecraft-thermal-design"
+  title: "Introduction to Spacecraft Thermal Design"
+  short: "Spacecraft Thermal Design"
+  provider: "Cambridge University Press (Eric A. Silk, 2020)"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/introduction-to-spacecraft-thermal-design/F0B38F08FDF3F7780FEC1FA9893068FD"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, engineering]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 80
+  summary: "Tutorial-style guide to thermal circuits, multilayer insulation, orbital heat sources and sinks and radiative exchange, with a separate treatment of cryogenic temperatures."
+  quality: 4
+  tags: [spacecraft-thermal, heat-transfer]
+
+- id: "zuber-hydrodynamic-aspects-boiling-1959"
+  title: "Hydrodynamic Aspects of Boiling Heat Transfer (Thesis)"
+  short: "Zuber 1959: Boiling"
+  provider: "Novak Zuber (AEC report AECU-4439, 1959)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/4175511"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 12
+  summary: "The thesis that derived the critical heat flux from the stability of vapour jets leaving a surface; its result is still the starting point for how hot a boiling surface can run."
+  quality: 5
+  priority: 1
+  tags: [boiling, critical-heat-flux]
+
+- id: "repo-chedl-ht"
+  title: "ht: Heat Transfer component of ChEDL"
+  short: "ChEDL ht"
+  provider: "Caleb Bell"
+  type: "repo"
+  url: "https://github.com/CalebBell/ht"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, chem]
+  level: "intermediate"
+  cost: "free"
+  reference: true
+  estHours: 0
+  summary: "Python library of published heat-transfer correlations: shell-and-tube sizing, boiling, condensation, tube banks, insulation and radiation, with a tutorial and documented sources."
+  quality: 4
+  tags: [heat-transfer, correlations]
+
+# ---- Fluid mechanics: first courses and worked lessons (8)
+- id: "efficient-engineer-fluid-mechanics"
+  title: "Fluid Mechanics (The Efficient Engineer)"
+  short: "Efficient Engineer: Fluids"
+  provider: "The Efficient Engineer, YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLEYqyyrm-hQ09B9JWzypjjTMAITgUItVh"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Five animated videos, 72 minutes in all, on viscosity, Bernoulli's equation, laminar and turbulent flow, lift and drag; the quickest honest overview for a beginner."
+  quality: 4
+  tags: [fluid-mechanics]
+
+- id: "cimbala-fluid-mechanics-lessons"
+  title: "Fluid Mechanics Lesson Series"
+  short: "Cimbala: Fluid Mechanics"
+  provider: "John Cimbala (Penn State), YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLQR3QcO-W5he1X1GHd_IutnslXcr4mIh8"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 45
+  summary: "86 short lessons (17 hours) covering a full undergraduate course by the co-author of the Cengel and Cimbala textbook, from units and fluid properties onward."
+  quality: 4
+  tags: [fluid-mechanics]
+
+- id: "macdonald-fluid-mechanics-course"
+  title: "Fluid Mechanics Course (Brendan MacDonald)"
+  short: "MacDonald: Fluid Mechanics"
+  provider: "Prof. Brendan MacDonald, YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLzsw4j7Owox7vvMZaPvjHiMENZYwl5hj1"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "40 videos (14 hours) of first-course lectures with separate worked-example videos, such as a multiple-liquid manometer, so theory and problem solving alternate."
+  quality: 4
+  tags: [fluid-mechanics, worked-examples]
+
+- id: "biddle-fluid-mechanics-1-lectures"
+  title: "Fluid Mechanics I: Dr. Biddle's Lecture Series"
+  short: "Biddle: Fluid Mechanics I"
+  provider: "CPPMechEngTutorials (Cal Poly Pomona, John Biddle), YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLZOZfX_TaWAGocs2k5QmTL44OKOl7rn34"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 45
+  summary: "18 full classroom lectures (about 19 hours) at the board, from fluid properties, manometers and forces on submerged surfaces to Bernoulli, momentum, energy and Navier-Stokes equations and losses in pipe flow."
+  quality: 4
+  tags: [fluid-mechanics]
+
+- id: "biddle-fluid-mechanics-2-lectures"
+  title: "Fluid Mechanics II: Dr. John Biddle's Lecture Series"
+  short: "Biddle: Fluid Mechanics II"
+  provider: "CPPMechEngTutorials (Cal Poly Pomona, John Biddle), YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLZOZfX_TaWAE7uM59dIBr-rH73WTJCcp_"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 35
+  summary: "16 lectures (14 hours) that follow Fluid Mechanics I: pipes in series and parallel, centrifugal pumps, dimensional analysis, then compressible flow with nozzles and shock waves, boundary layers and drag."
+  quality: 4
+  tags: [fluid-mechanics, pumps]
+  after: [biddle-fluid-mechanics-1-lectures]
+
+- id: "morrison-introduction-fluid-mechanics"
+  title: "An Introduction to Fluid Mechanics"
+  short: "Morrison: Fluid Mechanics"
+  provider: "Cambridge University Press (Faith A. Morrison, 2013)"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/an-introduction-to-fluid-mechanics/A62A482B397EF5033F10553B55B8E539"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, chem]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 130
+  summary: "An introductory engineering text with many examples and exercises that goes deep into the mathematics of flows and the stresses they create; needs calculus, no earlier fluids course."
+  quality: 4
+  tags: [fluid-mechanics]
+
+- id: "coursera-umn-fluid-power"
+  title: "Fundamentals of Fluid Power"
+  provider: "University of Minnesota (Coursera, James Van de Ven, Will Durfee)"
+  type: "course"
+  url: "https://www.coursera.org/learn/fluid-power"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "How hydraulic pumps, valves, cylinders and circuits work and how to model them, in six modules; the page says every feature of the course is free and gives no certificate."
+  quality: 4
+  tags: [hydraulics, fluid-power]
+
+- id: "mit-2-016-hydrodynamics"
+  title: "Hydrodynamics (MIT 2.016, Fall 2005)"
+  short: "MIT 2.016 Hydrodynamics"
+  provider: "MIT OCW (Alexandra Techet)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/2-016-hydrodynamics-13-012-fall-2005/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 90
+  summary: "Conservation laws, lift and drag, dimensional analysis, added mass and ocean waves, with readings, labs and problem sets that include solutions; needs 8.02 and differential equations."
+  quality: 4
+  tags: [fluid-mechanics, ocean-engineering]
+
+# ---- Fluid mechanics: second courses, compressible flow and small scales (7)
+- id: "smyth-all-things-flow"
+  title: "All Things Flow: Fluid Mechanics for the Natural Sciences"
+  short: "Smyth: All Things Flow"
+  provider: "LibreTexts (Bill Smyth, Oregon State University)"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Civil_Engineering/All_Things_Flow_-_Fluid_Mechanics_for_the_Natural_Sciences_(Smyth)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 70
+  summary: "Free textbook that reviews the linear algebra and tensors it needs, then derives fluid motion, vortices and waves for flows seen in rivers and oceans, with an exercises chapter."
+  quality: 4
+  tags: [fluid-mechanics, open-textbook]
+
+- id: "cimbala-compressible-flow-lessons"
+  title: "Compressible Flow Lesson Series"
+  short: "Cimbala: Compressible Flow"
+  provider: "John Cimbala (Penn State), YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLQR3QcO-W5hfSCkZ_5S5TN0j3FYNxrk2j"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 45
+  summary: "71 short lessons (14 hours) on high-speed gas flow, beginning with ideal gases, entropy, the speed of sound and Mach number, for readers with a first fluids course."
+  quality: 4
+  tags: [compressible-flow, gas-dynamics]
+  after: [cimbala-fluid-mechanics-lessons]
+
+- id: "cantwell-aa210-compressible-flow"
+  title: "AA210A: Fundamentals of Compressible Flow (book, lectures and homework)"
+  short: "Stanford AA210A Gas Dynamics"
+  provider: "Stanford University (Brian J. Cantwell)"
+  type: "course"
+  url: "https://web.stanford.edu/~cantwell/AA210A_Course_Material/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 140
+  summary: "Cantwell's full free course book with 14 chapters of lecture slides and nine homework sets, from thermodynamics of gases to nozzles, shock waves and thin-airfoil theory."
+  quality: 4
+  tags: [compressible-flow, gas-dynamics]
+
+- id: "cantwell-aa283-aircraft-rocket-propulsion"
+  title: "AA283: Aircraft and Rocket Propulsion (book, lectures and homework)"
+  short: "Stanford AA283 Propulsion"
+  provider: "Stanford University (Brian J. Cantwell)"
+  type: "course"
+  url: "https://web.stanford.edu/~cantwell/AA283_Course_Material/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "Course book, slides and eight 2024 homework sets on ramjet, turbojet and turbofan cycles, rocket performance, reacting mixtures, and solid and hybrid rockets."
+  quality: 4
+  tags: [propulsion, thermodynamic-cycles]
+  after: [cantwell-aa210-compressible-flow]
+
+- id: "nptel-microfluidics-nanofluidics-chakraborty"
+  title: "Microfluidics and Nanofluidics"
+  short: "NPTEL Microfluidics"
+  provider: "NPTEL (IIT Kharagpur, Suman Chakraborty)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/112105318"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 80
+  summary: "68 lessons that start from applications, then give a lucid mathematical treatment with simple experimental demonstrations of the theory; the page asks only for school-level mathematics."
+  quality: 4
+  tags: [microfluidics]
+
+- id: "repo-openpiv-python"
+  title: "OpenPIV (Python)"
+  provider: "OpenPIV community"
+  type: "repo"
+  url: "https://github.com/OpenPIV/openpiv-python"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "Turns pairs of particle images into velocity fields (particle image velocimetry); sample images and tutorials let you analyse real flow data without a laser or a lab. Its authors still call it beta."
+  quality: 4
+  tags: [flow-measurement, image-analysis]
+
+- id: "batchelor-introduction-fluid-dynamics"
+  title: "An Introduction to Fluid Dynamics"
+  short: "Batchelor: Fluid Dynamics"
+  provider: "Cambridge University Press (G. K. Batchelor, 1967; reissued 2000)"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/an-introduction-to-fluid-dynamics/18AA1576B9C579CE25621E80F9266993"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, mech]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 200
+  summary: "The classic text on the theory of fluids, with flow photographs and exercises in each chapter; written for graduate students despite the title, so start with a gentler course."
+  quality: 5
+  priority: 1
+  tags: [fluid-mechanics]
+
+# ---- Turbulence and its modelling (6)
+- id: "3blue1brown-turbulence-five-thirds"
+  title: "Why 5/3 is a fundamental constant for turbulence"
+  short: "3Blue1Brown: Turbulence"
+  provider: "3Blue1Brown (Grant Sanderson), YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=_UoTTq651dE"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Eleven animated minutes on vortices, the energy cascade and Kolmogorov's five-thirds law; a clear picture of the one result every turbulence course builds on."
+  quality: 4
+  tags: [turbulence]
+
+- id: "pope-turbulent-flows"
+  title: "Turbulent Flows"
+  provider: "Cambridge University Press (Stephen B. Pope, 2000)"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/turbulent-flows/C58EFF59AF9B81AE6CFAC9ED16486B3A"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, physics]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 200
+  summary: "The standard graduate text, from a course taught at Cornell: the physics and statistics of turbulence, then every main way to model or simulate it, with nearly 400 exercises."
+  quality: 5
+  priority: 1
+  tags: [turbulence, turbulence-modelling]
+
+- id: "frisch-turbulence-legacy-kolmogorov"
+  title: "Turbulence: The Legacy of A. N. Kolmogorov"
+  short: "Frisch: Turbulence"
+  provider: "Cambridge University Press (Uriel Frisch, 1995)"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/turbulence/FD8C5E35E5F1CA850E017461942A59AC"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 100
+  summary: "Fully developed turbulence seen by a physicist: Kolmogorov's 1941 theory rebuilt from symmetries, then intermittency and its models, set in a history that begins with Leonardo."
+  quality: 5
+  priority: 1
+  tags: [turbulence, statistical-physics]
+
+- id: "nptel-turbulence-modeling-narasimhamurthy"
+  title: "Turbulence Modeling"
+  provider: "NPTEL (IIT Madras, Vagesh Narasimhamurthy)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/112106453"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 80
+  summary: "74 lessons on turbulence models from statistical to eddy-resolving, their strengths, and how to put them in a program; asks for graduate-level fluids and basic CFD."
+  quality: 4
+  tags: [turbulence-modelling, cfd]
+
+- id: "paper-kim-moin-moser-channel-dns"
+  title: "Turbulence statistics in fully developed channel flow at low Reynolds number"
+  short: "Kim, Moin & Moser 1987"
+  provider: "John Kim, Parviz Moin, Robert Moser (J. Fluid Mech. 177, 1987)"
+  type: "paper"
+  url: "https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/turbulence-statistics-in-fully-developed-channel-flow-at-low-reynolds-number/308DCF387F4488D6A0FB189D8206DF7B"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, simulation]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 8
+  summary: "The direct numerical simulation that made computed turbulence trustworthy: every scale of a channel flow resolved and compared with experiment; codes are still checked against it."
+  quality: 5
+  priority: 1
+  tags: [turbulence, direct-numerical-simulation]
+
+# ---- CFD practice: learning codes and production codes (5)
+- id: "repo-cfd-julia-pawar-san"
+  title: "CFD Julia: A Learning Module Structuring an Introductory Course on Computational Fluid Dynamics"
+  short: "CFD Julia"
+  provider: "Suraj Pawar, Omer San"
+  type: "repo"
+  url: "https://github.com/surajp92/CFD_Julia"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "22 small Julia programs in teaching order: the heat equation, WENO schemes, Riemann solvers, multigrid Poisson solvers and spectral Navier-Stokes, with a published paper as the text."
+  quality: 4
+  tags: [cfd, numerical-methods]
+
+- id: "paper-trac-pen-eulerian-cfd-primer"
+  title: "A Primer on Eulerian Computational Fluid Dynamics for Astrophysics"
+  short: "Eulerian CFD Primer"
+  provider: "Hy Trac, Ue-Li Pen (2003)"
+  type: "paper"
+  url: "https://arxiv.org/abs/astro-ph/0210611"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "23 pages that build a working shock-capturing gas code from conservation laws, one idea at a time, and include the sample 3-D program; short enough to reimplement in a week."
+  quality: 4
+  tags: [cfd, finite-volume]
+
+- id: "repo-code-saturne"
+  title: "code_saturne"
+  provider: "EDF R&D"
+  type: "repo"
+  url: "https://github.com/code-saturne/code_saturne"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "General-purpose finite-volume CFD code developed at EDF since 1997, with modules for heat transfer, radiation, combustion, MHD, two-phase and atmospheric flows; a documented industrial codebase for Linux and UNIX."
+  quality: 4
+  tags: [cfd, finite-volume]
+
+- id: "pitsch-combustion-theory-cfd-2023"
+  title: "Combustion Theory and Applications in CFD (2023)"
+  short: "Pitsch: Combustion & CFD"
+  provider: "Princeton Combustion Summer School (Heinz Pitsch), YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLbInEHTmP9VYSWy1-rIE_Brl3xSVY5LEC"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "15 lectures (15 hours) on laminar and turbulent flames, flammability limits and how combustion is modelled in CFD, including machine learning and data analysis."
+  quality: 4
+  tags: [combustion, cfd]
+
+- id: "brunton-machine-learning-fluid-dynamics"
+  title: "Machine Learning for Fluid Dynamics"
+  short: "Brunton: ML for Fluids"
+  provider: "Steve Brunton (University of Washington), YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLMrJAkhIeNNQWO3ESiccZmPssvUDFHL4M"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "13 videos (6 hours) on where learning helps in fluids: patterns, reduced models, control and faster CFD, with lectures on turbulence, RANS and LES among them; a bridge from AI to fluids."
+  quality: 4
+  tags: [machine-learning, fluid-mechanics]
+
+# ---- Cryogenics (7)
+- id: "lanl-cryogen-safety-course"
+  title: "Cryogen Safety (Course 8876)"
+  provider: "Los Alamos National Laboratory (George Glass, 2017)"
+  type: "course"
+  url: "https://www.osti.gov/biblio/1363741"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "61-page laboratory training course on dewars, pressure build-up, frostbite and oxygen deficiency, with real accidents; it does not replace hands-on training or supervision."
+  quality: 4
+  tags: [cryogenics, safety]
+  doFirst: "Read it before going near liquid nitrogen or helium; never handle a cryogen without supervision."
+
+- id: "csb-fatal-fog-liquid-nitrogen"
+  title: "Fatal Fog: Liquid Nitrogen Release at Foundation Food Group"
+  short: "CSB: Liquid Nitrogen Release"
+  provider: "U.S. Chemical Safety Board, YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=-UoyIV6oZEc"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "20-minute official film of a fatal liquid-nitrogen release at a food plant; the clearest warning that a cold cloud displaces oxygen and kills. It describes real deaths."
+  quality: 4
+  tags: [cryogenics, safety]
+
+- id: "paper-alekseev-low-temperature-refrigeration"
+  title: "Basics of Low-temperature Refrigeration"
+  short: "CAS: Helium Refrigeration"
+  provider: "CERN Accelerator School, Erice 2013 (A. Alekseev)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1501.07392"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "20 pages on how machines reach 4 kelvin: the Joule-Thomson, Brayton and Claude processes compared, then a working helium laboratory refrigerator taken apart as the example."
+  quality: 4
+  tags: [cryogenics, refrigeration]
+
+- id: "paper-duthil-material-properties-low-temperature"
+  title: "Material Properties at Low Temperature"
+  short: "CAS: Materials When Cold"
+  provider: "CERN Accelerator School, Erice 2013 (P. Duthil)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1501.07100"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "18 pages on how metals, alloys and insulators change when cold, electrically, thermally and mechanically, with data for the materials cryostats are commonly made of."
+  quality: 4
+  tags: [cryogenics, materials]
+
+- id: "nptel-cryogenic-hydrogen-technology"
+  title: "Cryogenic Hydrogen Technology"
+  short: "NPTEL Liquid Hydrogen"
+  provider: "NPTEL (IIT Kharagpur, Indranil Ghosh)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/112105422"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 45
+  summary: "40 lectures (21 hours) on making, liquefying, storing and using hydrogen, from its odd cold properties to fuel cells and rockets, with one on safety. Theory only: hydrogen is explosive and cryogens burn and suffocate."
+  quality: 4
+  tags: [cryogenics, hydrogen]
+
+- id: "paper-sherman-hydrogen-isotope-distillation"
+  title: "Application of sidestream recycle to the separation of hydrogen isotopes by cryogenic distillation"
+  short: "H-Isotope Distillation"
+  provider: "R. H. Sherman, D. J. Taylor, J. W. Barnes, T. Yamanishi et al. (Los Alamos and Japan Atomic Energy Research Institute, 1993)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/10104288"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Measurements from a real column separating hydrogen isotopes, and a way to use fewer columns and hold less tritium in a fusion fuel plant; read after a distillation course."
+  quality: 4
+  tags: [distillation, tritium, fusion]
+
+# ---- Vacuum technology (3)
+- id: "biltoft-vacuum-technology-chapter"
+  title: "Vacuum Technology"
+  provider: "Lawrence Livermore National Laboratory (P. J. Biltoft, 2004)"
+  type: "book"
+  url: "https://www.osti.gov/biblio/1018758"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "A 20-page handbook chapter that starts at \"what is vacuum?\" and covers gauges, every common pump, flanges, valves, feedthroughs and leak detection; the best short first reading."
+  quality: 4
+  tags: [vacuum]
+
+- id: "paper-aldmour-fundamentals-vacuum"
+  title: "Fundamentals of Vacuum Physics and Technology"
+  short: "CAS: Vacuum Fundamentals"
+  provider: "CERN Accelerator School, Glumslöv 2017 (Eshraq Al-Dmour)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2006.01464"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, physics]
+  level: "intro"
+  cost: "free"
+  estHours: 5
+  summary: "21 pages on why accelerators need a good vacuum, the basic gas physics and technology behind it, and where the gas in a chamber comes from; an introductory lecture from CERN's 2017 vacuum school."
+  quality: 4
+  tags: [vacuum]
+
+- id: "paper-pigny-vacuum-controls-diagnostics"
+  title: "Vacuum Controls and Diagnostics"
+  short: "CAS: Vacuum Controls"
+  provider: "CERN Accelerator School, Glumslöv 2017 (G. Pigny, A. Rocha)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2006.03263"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [controls, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "CERN's vacuum control system from field devices to supervisory software, including noise and radiation that corrupt readings; a good read for a programmer entering hardware."
+  quality: 4
+  tags: [vacuum, scada, control-systems]
+
+# ---- Chemical engineering: first courses and process simulation (6)
+- id: "stanford-e20-introduction-chemical-engineering"
+  title: "Introduction to Chemical Engineering (Stanford E20)"
+  short: "Stanford E20 Intro to ChemE"
+  provider: "Stanford University, YouTube"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLD2D34BCA5468DD9A"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem]
+  level: "intro"
+  cost: "free"
+  estHours: 35
+  summary: "Stanford's own recording of its introductory course: 20 lectures (17 hours) that give a basic overview of chemical engineering as a field and of where it is applied."
+  quality: 4
+  tags: [chemical-engineering]
+
+- id: "verret-foundations-chemical-biological-engineering"
+  title: "Foundations of Chemical and Biological Engineering I"
+  short: "Foundations of ChemE I"
+  provider: "LibreTexts (Verret, Qiao, Barghout)"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Chemical_Engineering/Foundations_of_Chemical_and_Biological_Engineering_I_(Verret_Qiao_Barghout)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "Free first textbook: process diagrams, reaction chemistry, phase equilibrium, energy balances, process control, economics, green engineering and process safety."
+  quality: 4
+  tags: [chemical-engineering, open-textbook]
+
+- id: "kantor-cbe20255-chemical-engineering-analysis"
+  title: "CBE20255: Introduction to Chemical Engineering Analysis (Jupyter notebooks)"
+  short: "Notre Dame CBE20255"
+  provider: "Jeffrey Kantor (University of Notre Dame)"
+  type: "repo"
+  url: "https://github.com/jckantor/CBE20255"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem]
+  level: "intro"
+  cost: "free"
+  estHours: 35
+  summary: "Python notebooks that run in the browser and teach a first course by example: units, stoichiometry, material and energy balances, flash and McCabe-Thiele distillation."
+  quality: 4
+  tags: [material-balances, python]
+
+- id: "nptel-basic-principles-calculations-chemical-engineering"
+  title: "Basic Principles and Calculations in Chemical Engineering"
+  short: "NPTEL ChemE Calculations"
+  provider: "NPTEL (IIT Guwahati, Subrata Kumar Majumder)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/103103165"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem]
+  level: "intro"
+  cost: "free"
+  estHours: 75
+  summary: "35 long lectures (33 hours) on the calculations everything else depends on: units, and material and energy balances for processes with and without reactors."
+  quality: 4
+  tags: [material-balances, chemical-engineering]
+
+- id: "duncan-reimer-chemical-engineering-design-analysis-2e"
+  title: "Chemical Engineering Design and Analysis: An Introduction (2nd edition)"
+  short: "Duncan & Reimer (2e)"
+  provider: "Cambridge University Press (T. Michael Duncan, Jeffrey A. Reimer, 2019)"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/chemical-engineering-design-and-analysis/EC98381C4946329B51E04D9C6200D15C"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 90
+  summary: "A first course taught through design: mass and energy balances, graphical methods and dimensional analysis used on real processes; use this edition, not the 1998 one."
+  quality: 4
+  tags: [chemical-engineering, process-design]
+
+- id: "repo-biosteam"
+  title: "BioSTEAM: Biorefinery Simulation and Techno-Economic Analysis"
+  short: "BioSTEAM"
+  provider: "BioSTEAM Development Group"
+  type: "repo"
+  url: "https://github.com/BioSTEAMDevelopmentGroup/biosteam"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 25
+  summary: "Python process simulator that designs and costs whole plants; its tutorials build a flowsheet, a distillation column and a techno-economic and uncertainty analysis step by step."
+  quality: 4
+  tags: [process-simulation, techno-economics]
+
+# ---- Transport phenomena and separations (5)
+- id: "nptel-transport-phenomena-dasgupta"
+  title: "Transport Phenomena"
+  provider: "NPTEL (IIT Kharagpur, Sunando DasGupta)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/103105128"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem, mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 90
+  summary: "60 lectures (35 hours) that treat momentum, heat and mass transfer as one subject with one kind of equation, the way the field has been taught since Bird, Stewart and Lightfoot."
+  quality: 4
+  tags: [transport-phenomena]
+
+- id: "mit-3-185-transport-phenomena-materials"
+  title: "Transport Phenomena in Materials Engineering (MIT 3.185, Fall 2003)"
+  short: "MIT 3.185 Transport"
+  provider: "MIT OCW (Adam Powell)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/3-185-transport-phenomena-in-materials-engineering-fall-2003/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, chem]
+  level: "intermediate"
+  cost: "free"
+  estHours: 110
+  summary: "Diffusion, heat conduction and fluid flow for people who make materials, with lecture notes, recitations and both problem sets and exams with solutions, which suits self-study."
+  quality: 4
+  tags: [transport-phenomena, materials]
+
+- id: "cussler-diffusion-3e"
+  title: "Diffusion: Mass Transfer in Fluid Systems (3rd edition)"
+  short: "Cussler: Diffusion (3e)"
+  provider: "Cambridge University Press (E. L. Cussler, 2009)"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/diffusion/52ADCBD2746CA771AFF0CC572CE190A6"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 120
+  summary: "The standard textbook of mass transfer, written to be read: it goes from why things mix by themselves to absorption, distillation, adsorption, membranes and simultaneous heat transfer."
+  quality: 5
+  priority: 1
+  tags: [mass-transfer, separations]
+
+- id: "lamm-jarboe-separations-handbook"
+  title: "Chemical Engineering Separations: A Handbook for Students"
+  short: "Separations Handbook"
+  provider: "LibreTexts (Monica Lamm, Laura Jarboe, Iowa State University)"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Chemical_Engineering/Chemical_Engineering_Separations%3A_A_Handbook_for_Students_(Lamm_and_Jarboe)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem]
+  level: "intermediate"
+  cost: "free"
+  reference: true
+  estHours: 0
+  summary: "A free handbook for undergraduates taking a separations course, made to sit beside the lectures as a compact statement of each method and its equations."
+  quality: 4
+  tags: [separations, open-textbook]
+
+- id: "nptel-mass-transfer-operations-1"
+  title: "Mass Transfer Operations - I"
+  provider: "NPTEL (IIT Guwahati, Bishnupada Mandal)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/103103145"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "41 lessons that take diffusion and transfer between phases and apply them to gas absorption and distillation columns; the first half of the standard separations sequence."
+  quality: 4
+  tags: [mass-transfer, distillation]
+
+# ---- Reactors, process control, equipment and safety (4)
+- id: "nptel-chemical-reaction-engineering-1-krishnaiah"
+  title: "Chemical Reaction Engineering 1 (Homogeneous Reactors)"
+  short: "NPTEL Reactors 1"
+  provider: "NPTEL (IIT Madras, K. Krishnaiah)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/103106116"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem]
+  level: "intermediate"
+  cost: "free"
+  estHours: 120
+  summary: "60 classroom recordings (51 hours) on kinetics and the design of batch, plug-flow and mixed reactors, multiple reactions and non-isothermal operation, ending with residence-time distributions that diagnose a real vessel."
+  quality: 4
+  tags: [reaction-engineering]
+
+- id: "nptel-process-equipment-design-khanam"
+  title: "Process Equipment Design"
+  provider: "NPTEL (IIT Roorkee, Shabina Khanam)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/103107207"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem, mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 75
+  summary: "60 lectures (33 hours) of step-by-step sizing of heat exchangers, condensers, reboilers, evaporators, crystallisers, packed columns and distillation columns."
+  quality: 4
+  tags: [process-design, heat-exchangers]
+
+- id: "coursera-ucdavis-process-safety-risk"
+  title: "Introduction to Process Safety and Risk Analysis"
+  short: "UC Davis Process Safety"
+  provider: "University of California, Davis (Coursera, Jason White)"
+  type: "course"
+  url: "https://www.coursera.org/learn/introduction-to-process-safety-and-risk-analysis"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem, engineering]
+  level: "intermediate"
+  cost: "audit-free"
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+  estHours: 9
+  summary: "Nine hours on how to spot, assess and reduce the risks of a chemical process by studying past mistakes, and how safety enters engineering decisions; four modules at intermediate level."
+  quality: 4
+  tags: [process-safety]

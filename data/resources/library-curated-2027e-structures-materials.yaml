@@ -1,0 +1,1182 @@
+# Structures and materials: mechanics, vibration, finite elements, fracture,
+# metallurgy, composites, manufacturing, CAD, tolerancing and machine design.
+# Added by the library curator. Every link was opened on 2027-01-02.
+
+# ---- Statics, dynamics and strength of materials (12)
+- id: "jeff-hanson-online-statics"
+  title: "Online Statics Course"
+  provider: "Jeff Hanson (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLRqDfxcafc23LXGoItpkYMKtUdHaQwSDC"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 23
+  summary: "Ninety-four short videos that work through a whole statics course problem by problem, from vectors to moments of inertia. Algebra and trigonometry are enough to start; a little calculus appears near the end."
+  quality: 4
+  tags: [statics, worked-examples]
+- id: "jeff-hanson-mechanics-of-materials"
+  title: "Online Mechanics of Materials (Solids) Course"
+  provider: "Jeff Hanson (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLRqDfxcafc21wlI3E56IkDmRJ-33apMjv"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 26
+  summary: "Eighty-four worked-example videos on stress, strain, torsion, bending and deflection, taken one step at a time. Take statics first."
+  quality: 4
+  after: [jeff-hanson-online-statics]
+  tags: [strength-of-materials, worked-examples]
+- id: "structurefree-engineering-dynamics"
+  title: "Engineering Dynamics"
+  provider: "structurefree (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL81251F4A3D0AF09B"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 10
+  summary: "Sixty-two short videos on particle and rigid-body motion, mostly solved problems. Needs statics and first calculus."
+  quality: 4
+  after: [jeff-hanson-online-statics]
+  tags: [dynamics, worked-examples]
+- id: "coursera-gatech-dynamics-2d"
+  title: "Engineering Systems in Motion: Dynamics of Particles and Bodies in 2D Motion"
+  short: "Dynamics in 2D Motion"
+  provider: "Georgia Tech (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/dynamics"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 20
+  summary: "Seven modules by Wayne Whiteman on planar motion of particles and rigid bodies: force, work-energy and momentum methods. Needs statics and calculus."
+  quality: 4
+  note: "Check the audit option at enrolment; certificate paid"
+  after: [coursera-gatech-intro-engineering-mechanics]
+  tags: [dynamics, mooc]
+- id: "coursera-gatech-dynamics-3d"
+  title: "Advanced Engineering Systems in Motion: Dynamics of Three Dimensional (3D) Motion"
+  short: "Dynamics in 3D Motion"
+  provider: "Georgia Tech (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/motion-and-kinetics"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 20
+  summary: "Six modules that extend planar dynamics to three dimensions: angular velocity, inertia and the motion equations of rigid bodies."
+  quality: 4
+  note: "Check the audit option at enrolment; certificate paid"
+  after: [coursera-gatech-dynamics-2d]
+  tags: [dynamics, rigid-body, mooc]
+- id: "libretexts-strength-of-materials"
+  title: "Strength of Materials"
+  provider: "Engineering LibreTexts"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Strength_of_Materials"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "Open undergraduate text on axial load, torsion, bending, transverse shear, Mohr's circle and thin-walled vessels. Read after statics."
+  quality: 4
+  tags: [strength-of-materials, textbook]
+- id: "mit-1-033-mechanics-material-systems-energy"
+  title: "Mechanics of Material Systems: An Energy Approach (1.033, Fall 2003)"
+  short: "Material Systems by Energy"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/1-033-mechanics-of-material-systems-an-energy-approach-fall-2003/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 140
+  summary: "Continuum mechanics from energy principles, taught to undergraduates and graduates together: strain, stress, elasticity bounds, plasticity and yield design. Both quizzes and two of the four problem sets have solutions."
+  quality: 4
+  tags: [continuum-mechanics, plasticity]
+- id: "rejali-stress-analysis-cpp"
+  title: "Stress Analysis: Dr. Hassan Rejali's Lecture Series"
+  provider: "CPPMechEngTutorials (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLZOZfX_TaWAHfpBzrqHBNjd9G1_SxMvfr"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 25
+  summary: "Seventeen full classroom lectures on stress concentration, failure theories, pressure vessels, contact stress, Castigliano's theorem, fatigue, bolted joints, shafts and springs."
+  quality: 4
+  tags: [stress-analysis, failure-theories]
+- id: "nptel-112106247-experimental-stress-analysis"
+  title: "Experimental Stress Analysis"
+  provider: "IIT Madras (NPTEL)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/112106247"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 37
+  summary: "Thirty-seven lessons by K. Ramesh on measuring stress in real parts with optical methods and strain gauges. Needs strength of materials."
+  quality: 4
+  tags: [stress-analysis, photoelasticity, strain-gauges]
+- id: "lemaitre-chaboche-mechanics-solid-materials"
+  title: "Mechanics of Solid Materials (Lemaitre and Chaboche)"
+  short: "Mechanics of Solid Materials"
+  provider: "Cambridge University Press"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/mechanics-of-solid-materials/E6E936A73BFCD3A59AAE37AC0EDFEB6F"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "advanced"
+  cost: "paid"
+  estHours: 120
+  summary: "The standard graduate reference on constitutive models for metals: plasticity, viscoplasticity, damage and crack growth in one thermodynamic frame."
+  quality: 5
+  priority: 1
+  note: "Paid"
+  tags: [plasticity, damage, constitutive-models]
+- id: "johnson-contact-mechanics"
+  title: "Contact Mechanics (K. L. Johnson)"
+  provider: "Cambridge University Press"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/contact-mechanics/E3707F77C2EBCE727C3911AFBD2E4AC2"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "advanced"
+  cost: "paid"
+  estHours: 100
+  summary: "The standard treatise on stresses where solids touch: Hertz contact, friction, roughness, plastic indentation, rolling and impact."
+  quality: 5
+  priority: 1
+  note: "Paid"
+  tags: [contact-mechanics, tribology]
+- id: "persson-contact-mechanics-rough-surfaces"
+  title: "Contact Mechanics for Randomly Rough Surfaces"
+  short: "Contact of Rough Surfaces"
+  provider: "arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/cond-mat/0603807"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Persson's 2006 review of why real contact area is tiny and how roughness at every scale sets it, with elastic, plastic and adhesive cases."
+  quality: 4
+  tags: [contact-mechanics, roughness, review-paper]
+
+# ---- Structures (5)
+- id: "mit-16-21-structural-analysis-design"
+  title: "Techniques for Structural Analysis and Design (16.21, Spring 2005)"
+  short: "Structural Analysis (16.21)"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/16-21-techniques-for-structural-analysis-and-design-spring-2005/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 120
+  summary: "Junior-level aerospace structures: elasticity, energy methods and the road to finite elements. Nine problem sets have solutions, mostly as Mathematica notebooks; the final exam has none."
+  quality: 4
+  tags: [structures, energy-methods]
+- id: "anastruct-2d-frames"
+  title: "anaStruct: 2D Frames and Trusses in Python"
+  provider: "Ritchie Vink (GitHub)"
+  type: "repo"
+  url: "https://github.com/ritchie46/anaStruct"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, simulation]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "Small Python library that solves planar trusses and frames and draws moment, shear and deflection. A good way for a programmer to check statics homework."
+  quality: 4
+  tags: [structural-analysis, python]
+- id: "section-properties-python"
+  title: "sectionproperties: Cross-Section Analysis in Python"
+  short: "sectionproperties"
+  provider: "Robbie van Leeuwen (GitHub)"
+  type: "repo"
+  url: "https://github.com/robbievanleeuwen/section-properties"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Meshes any cross-section and computes its area, torsion, warping, plastic and stress results, with notebooks and published validation cases."
+  quality: 4
+  tags: [cross-sections, torsion, python]
+- id: "opensees-framework"
+  title: "OpenSees: Earthquake Engineering Simulation"
+  short: "OpenSees"
+  provider: "OpenSees (GitHub)"
+  type: "repo"
+  url: "https://github.com/OpenSees/OpenSees"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "Open framework widely used in research to simulate structures and soil under earthquakes. Scripted, with no interface, so learn structural dynamics first."
+  quality: 4
+  reference: true
+  tags: [earthquake-engineering, finite-element]
+
+# ---- Vibration, waves and sound (4)
+- id: "freeball-intro-mechanical-vibrations"
+  title: "Introduction to Mechanical Vibrations"
+  provider: "Good Vibrations with Freeball (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL2ym2L69yzkZJ1fY3SQ1JCyvZIoJYXQGZ"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 16
+  summary: "Fifty-four clear lectures from the single mass on a spring to damping, forcing and several degrees of freedom. Needs dynamics and differential equations."
+  quality: 4
+  tags: [vibration]
+- id: "freeball-structural-dynamics"
+  title: "Structural Dynamics"
+  provider: "Good Vibrations with Freeball (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL2ym2L69yzkamORF9DGWRhE9qUnb0_-6H"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 9
+  summary: "Twenty-four lectures that take vibration theory to beams, continuous systems and approximate methods."
+  quality: 4
+  after: [freeball-intro-mechanical-vibrations]
+  tags: [structural-dynamics, vibration]
+- id: "mit-2-062j-wave-propagation"
+  title: "Wave Propagation (2.062J, Spring 2017)"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/2-062j-wave-propagation-spring-2017/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 110
+  summary: "Graduate notes and exams on waves in strings, rods, beams, sound, water and traffic, including dispersion and scattering. Needs advanced calculus."
+  quality: 4
+  tags: [waves, acoustics, elasticity]
+- id: "nptel-112105232-machinery-fault-diagnosis"
+  title: "Machinery Fault Diagnosis and Signal Processing"
+  short: "Machinery Fault Diagnosis"
+  provider: "IIT Kharagpur (NPTEL)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/112105232"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 50
+  summary: "Sixty lessons by A. R. Mohanty on reading vibration and other signals to find faults in rotating machines. A natural data project for a programmer."
+  quality: 4
+  tags: [condition-monitoring, signal-processing, vibration]
+
+# ---- Finite elements and computational mechanics (11)
+- id: "doitpoms-finite-element-method"
+  title: "The Finite Element Method (DoITPoMS TLP)"
+  provider: "University of Cambridge DoITPoMS (LibreTexts)"
+  type: "tutorial"
+  url: "https://eng.libretexts.org/Bookshelves/Materials_Science/TLP_Library_I/30%3A_Finite_Element_Method"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, simulation]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Short illustrated package that explains nodes, elements and stiffness for materials students, with questions at the end. A first look before a full course."
+  quality: 4
+  tags: [finite-element]
+- id: "fertig-me5045-advanced-fea"
+  title: "ME 5045: Advanced Finite Element Analysis"
+  provider: "Fertig Research Group (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLg-qZt1rlLQSbZAkZJunMYIW_18hzFhm_"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 17
+  summary: "Fifty-five lecture videos from weak form, interpolation and mapping to variational methods for solids. Needs a first finite element course."
+  quality: 4
+  tags: [finite-element]
+- id: "mit-16-225-computational-mechanics-materials"
+  title: "Computational Mechanics of Materials (16.225, Fall 2003)"
+  short: "Computational Mechanics"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/16-225-computational-mechanics-of-materials-fall-2003/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 130
+  summary: "Graduate notes and five problem sets on finite elements for large deformation, incompressible and inelastic solids, and dynamics. Some problems need a course code you must request from the instructor."
+  quality: 4
+  tags: [finite-element, nonlinear, plasticity]
+- id: "elkady-abaqus-tutorial"
+  title: "ABAQUS Tutorial: Full Series"
+  provider: "Ahmed Elkady (YouTube)"
+  type: "tutorial"
+  url: "https://www.youtube.com/playlist?list=PLz_XdUL-6Y_k-LgmCKo5ejqRAGpfXPk23"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 14
+  summary: "Forty-three videos by a structural engineer on building and checking Abaqus models step by step. Needs Abaqus, which is commercial software."
+  quality: 4
+  tags: [abaqus, finite-element]
+- id: "cardiff-learning-abaqus"
+  title: "Learning Abaqus"
+  provider: "Philip Cardiff (YouTube)"
+  type: "tutorial"
+  url: "https://www.youtube.com/playlist?list=PLPAC97NOPFq_2L6c9FUm7qyt4ojsX0-8q"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, mech]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Short guided runs in Abaqus: heat flow in a bar, a plate with a hole, a hot pipe and a contact problem. A quick first session with the tool."
+  quality: 4
+  tags: [abaqus, finite-element]
+- id: "solidspy-teaching-fea"
+  title: "SolidsPy: 2D Finite Elements in Python"
+  short: "SolidsPy"
+  provider: "Universidad EAFIT (GitHub)"
+  type: "repo"
+  url: "https://github.com/AppliedMechanics-EAFIT/SolidsPy"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "Compact 2D elasticity code written for teaching, with worked tutorials on a square plate, meshing in Gmsh and the Brazilian test."
+  quality: 4
+  tags: [finite-element, python, teaching-code]
+- id: "prisms-plasticity-code"
+  title: "PRISMS-Plasticity"
+  provider: "University of Michigan PRISMS Center (GitHub)"
+  type: "repo"
+  url: "https://github.com/prisms-center/plasticity"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 15
+  summary: "Open crystal plasticity finite element code with training files that go from a microstructure to a simulated pole figure."
+  quality: 4
+  tags: [crystal-plasticity, finite-element]
+- id: "chandrupatla-belegundu-finite-elements"
+  title: "Introduction to Finite Elements in Engineering (5th ed.)"
+  short: "Intro to Finite Elements"
+  provider: "Cambridge University Press"
+  type: "book"
+  url: "https://www.cambridge.org/highereducation/books/introduction-to-finite-elements-in-engineering/2406D52ABAED86EDDC869DB41C071E30"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, simulation]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 100
+  summary: "Chandrupatla and Belegundu's practical text with over 230 problems and downloadable Python, MATLAB and C programs for each element."
+  quality: 4
+  note: "Paid"
+  tags: [finite-element, textbook]
+- id: "bonet-wood-nonlinear-continuum-fem"
+  title: "Nonlinear Continuum Mechanics for Finite Element Analysis (2nd ed.)"
+  short: "Nonlinear Continuum for FEA"
+  provider: "Cambridge University Press"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/nonlinear-continuum-mechanics-for-finite-element-analysis/67AD6DBAAB77E755C09E7FB82565DA0B"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, simulation]
+  level: "advanced"
+  cost: "paid"
+  estHours: 110
+  summary: "Bonet and Wood explain large-deformation mechanics together with the finite element equations that solve it. Needs linear finite elements."
+  quality: 4
+  note: "Paid"
+  tags: [continuum-mechanics, nonlinear, finite-element]
+- id: "bonet-gil-wood-worked-examples"
+  title: "Worked Examples in Nonlinear Continuum Mechanics for Finite Element Analysis"
+  short: "Worked Nonlinear Mechanics"
+  provider: "Cambridge University Press"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/worked-examples-in-nonlinear-continuum-mechanics-for-finite-element-analysis/15B08A935F0B5F390BD92174C4CE10A8"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, simulation]
+  level: "advanced"
+  cost: "paid"
+  estHours: 40
+  summary: "Full exercises and solutions that accompany Bonet and Wood's textbook, in the same notation."
+  quality: 4
+  note: "Paid"
+  after: [bonet-wood-nonlinear-continuum-fem]
+  tags: [continuum-mechanics, worked-examples]
+
+# ---- Fatigue, fracture and damage (7)
+- id: "nptel-112106065-engineering-fracture-mechanics"
+  title: "Engineering Fracture Mechanics"
+  provider: "IIT Madras (NPTEL)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/112106065"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 45
+  summary: "K. Ramesh's 36 lessons on energy release rate, stress intensity and crack growth. Needs a basic strength of materials course."
+  quality: 4
+  tags: [fracture-mechanics]
+- id: "alava-statistical-models-of-fracture"
+  title: "Statistical Models of Fracture"
+  provider: "arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/cond-mat/0609650"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 10
+  summary: "A 148-page review of how disorder makes strength random and size dependent, using lattice models that are easy to code."
+  quality: 4
+  tags: [fracture, statistical-physics, review-paper]
+- id: "fatpack-rainflow"
+  title: "fatpack: Fatigue Analysis in Python"
+  short: "fatpack"
+  provider: "Gunnstein Frøseth (GitHub)"
+  type: "repo"
+  url: "https://github.com/Gunnstein/fatpack"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Small library for rainflow counting, fatigue strength curves and damage sums, with notebooks. Good for seeing the whole fatigue method in code."
+  quality: 4
+  tags: [fatigue, rainflow, python]
+- id: "pylife-fatigue"
+  title: "pyLife: Fatigue and Reliability in Python"
+  short: "pyLife"
+  provider: "Bosch Research (GitHub)"
+  type: "repo"
+  url: "https://github.com/boschresearch/pylife"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 12
+  summary: "Open toolkit for load counting, Woehler curve fitting and lifetime from finite element stress, shown in demo notebooks."
+  quality: 4
+  tags: [fatigue, reliability, python]
+- id: "sandia-fracture-challenge-slides"
+  title: "The Sandia Fracture Challenge: Validating Predictions of Ductile Failure"
+  short: "Sandia Fracture Challenge"
+  provider: "Sandia National Laboratories (OSTI)"
+  type: "article"
+  url: "https://www.osti.gov/biblio/1458181"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Slides by Brad Boyce on teams predicting a metal part's fracture blind, then seeing the test. An honest lesson in simulation limits."
+  quality: 4
+  tags: [ductile-fracture, validation]
+- id: "lawn-fracture-of-brittle-solids"
+  title: "Fracture of Brittle Solids (Lawn, 2nd ed.)"
+  short: "Fracture of Brittle Solids"
+  provider: "Cambridge University Press"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/fracture-of-brittle-solids/B1EC1413BDBA1DCF49E1665D4B0A20F3"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "advanced"
+  cost: "paid"
+  estHours: 90
+  summary: "The standard text on cracks in ceramics and glass, from Griffith's energy balance to microstructure and atomic bonding."
+  quality: 5
+  priority: 1
+  note: "Paid"
+  tags: [fracture, ceramics]
+- id: "am-metals-fatigue-review"
+  title: "A Holistic Review on Fatigue Properties of Additively Manufactured Metals"
+  short: "Fatigue of Printed Metals"
+  provider: "arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/2311.07046"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 12
+  summary: "A 201-page review gathering fatigue data for 3D-printed metals and explaining why pores and rough surfaces still limit their life."
+  quality: 4
+  tags: [fatigue, additive-manufacturing, review-paper]
+
+# ---- Metallurgy and materials (13)
+- id: "coursera-materials-science-10-things"
+  title: "Materials Science: 10 Things Every Engineer Should Know"
+  short: "Materials: 10 Things to Know"
+  provider: "UC Davis (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/materials-science"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 9
+  summary: "James Shackelford's short tour of ten ideas, from crystal defects and creep to fracture and semiconductors. A friendly start with little prior knowledge."
+  quality: 4
+  note: "Check the audit option at enrolment; certificate paid"
+  tags: [materials-science, mooc]
+- id: "nptel-113102080-materials-science"
+  title: "Introduction to Materials Science and Engineering"
+  short: "Materials Science, IIT Delhi"
+  provider: "IIT Delhi (NPTEL)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/113102080"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 45
+  summary: "Rajesh Prasad's 146 short lessons on crystals, defects, phase diagrams and strength, with many physical models shown by hand."
+  quality: 4
+  tags: [materials-science, crystallography]
+- id: "coursera-ferrous-technology-1"
+  title: "Ferrous Technology I"
+  provider: "POSTECH (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/ferrous-technology-1"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 5
+  summary: "Beginner course from a Korean university on how steel is made: history, ironmaking, the oxygen furnace, refining, casting and rolling. Structure and properties come in part II."
+  quality: 4
+  note: "Check the audit option at enrolment; certificate paid"
+  tags: [steel, metallurgy, mooc]
+- id: "coursera-ferrous-technology-2"
+  title: "Ferrous Technology II"
+  provider: "POSTECH (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/ferrous-technology-2"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 8
+  summary: "Follows the first part with more on steel microstructure and properties, still at beginner level."
+  quality: 4
+  note: "Check the audit option at enrolment; certificate paid"
+  after: [coursera-ferrous-technology-1]
+  tags: [steel, metallurgy, mooc]
+- id: "bhadeshia-physical-metallurgy-steels"
+  title: "Physical Metallurgy of Steels"
+  provider: "Harry Bhadeshia (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLD896F39D159E244E"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 21
+  summary: "A twelve-part course by a leading steel researcher on the structure and strength of steels, followed by fourteen separate talks on bearings, diffusion, hydrogen and displacive transformations. Needs phase diagrams."
+  quality: 4
+  tags: [steel, metallurgy, phase-transformations]
+- id: "nptel-113104074-heat-treatment"
+  title: "Heat Treatment and Surface Hardening I"
+  short: "Heat Treatment I"
+  provider: "IIT Kanpur (NPTEL)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/113104074"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Forty lessons on how heating and cooling change steel, from phase transformation theory to practice. Needs introductory materials science."
+  quality: 4
+  tags: [heat-treatment, steel]
+- id: "doitpoms-jominy-test"
+  title: "The Jominy End Quench Test (DoITPoMS TLP)"
+  provider: "University of Cambridge DoITPoMS (LibreTexts)"
+  type: "tutorial"
+  url: "https://eng.libretexts.org/Bookshelves/Materials_Science/TLP_Library_I/35%3A_The_Jominy_End_Quench_Test"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Shows how one quenched bar reveals how deeply a steel will harden, with questions to check yourself."
+  quality: 4
+  tags: [hardenability, heat-treatment, steel]
+- id: "doitpoms-mechanical-testing-metals"
+  title: "Mechanical Testing of Metals (DoITPoMS TLP)"
+  provider: "University of Cambridge DoITPoMS (LibreTexts)"
+  type: "tutorial"
+  url: "https://eng.libretexts.org/Bookshelves/Materials_Science/TLP_Library_II/5%3A_Mechanical_Testing_of_Metals"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Explains what tensile, hardness and related tests really measure, and how to read their curves. Good before any materials lab."
+  quality: 4
+  tags: [mechanical-testing, metals]
+- id: "doitpoms-materials-nuclear-power"
+  title: "Materials for Nuclear Power Generation (DoITPoMS TLP)"
+  short: "Materials for Nuclear Power"
+  provider: "University of Cambridge DoITPoMS (LibreTexts)"
+  type: "tutorial"
+  url: "https://eng.libretexts.org/Bookshelves/Materials_Science/TLP_Library_II/4%3A_Materials_for_Nuclear_Power_Generation"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Covers cross-sections, radiation damage, fuel, cladding and moderators, with questions. Useful background for a reader heading to fusion."
+  quality: 4
+  tags: [nuclear-materials, radiation-damage]
+- id: "nptel-113104082-corrosion-part-i"
+  title: "Corrosion Part I"
+  provider: "IIT Kanpur (NPTEL)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/113104082"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, chem]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Kallol Mondal's 41 lessons on why and how fast metals corrode, from thermodynamics to kinetics. Needs basic chemistry."
+  quality: 4
+  tags: [corrosion, electrochemistry]
+- id: "nptel-113106088-creep-deformation"
+  title: "Creep Deformation of Materials"
+  provider: "IIT Bhubaneswar (NPTEL)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/113106088"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 20
+  summary: "Twenty-four lessons on how hot metals slowly flow under load, the mechanisms behind it and predicting remaining life. Needs dislocation basics."
+  quality: 4
+  tags: [creep, high-temperature-materials]
+- id: "hydrogen-embrittlement-review-chen"
+  title: "Hydrogen Trapping and Embrittlement in Metals: A Review"
+  short: "Hydrogen Embrittlement"
+  provider: "arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/2404.07736"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "2024 review of how hydrogen enters metals, where it is trapped and how it weakens them. Relevant to hydrogen storage."
+  quality: 4
+  tags: [hydrogen-embrittlement, review-paper]
+- id: "mit-3-012s-structure-of-materials"
+  title: "Structure of Materials (3.012Sx, Spring 2019)"
+  short: "Structure of Materials"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/3-012sx-structure-of-materials-spring-2019/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, chem]
+  level: "intermediate"
+  cost: "free"
+  estHours: 80
+  summary: "Silvija Gradecak's sophomore course on glasses, crystals, X-ray diffraction, liquid crystals and defects, with lecture videos and solved exams."
+  quality: 4
+  tags: [crystallography, x-ray-diffraction, defects]
+
+# ---- Ceramics, polymers, glass and composites (5)
+- id: "mit-3-071-amorphous-materials"
+  title: "Amorphous Materials (3.071, Spring 2025)"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/3-071-amorphous-materials-spring-2025/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "Recent lecture videos and notes on glass: how it forms, flows, breaks and is strengthened, plus metallic glass and optical fibre."
+  quality: 4
+  tags: [glass, amorphous-materials]
+- id: "mit-3-064-polymer-engineering"
+  title: "Polymer Engineering (3.064, Fall 2003)"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/3-064-polymer-engineering-fall-2003/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 130
+  summary: "David Roylance's design-led course on plastics: processing, structure and stiffness, with notes, problem sets and exams."
+  quality: 4
+  tags: [polymers, plastics]
+- id: "nptel-112104229-introduction-to-composites"
+  title: "Introduction to Composites"
+  provider: "IIT Kanpur (NPTEL)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/112104229"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "Seventy-two lessons by Nachiketa Tiwari from fibres and matrix to laminate theory. Needs strength of materials."
+  quality: 4
+  tags: [composites, laminate-theory]
+- id: "hull-clyne-composite-materials"
+  title: "An Introduction to Composite Materials (Clyne and Hull, 3rd ed.)"
+  short: "Intro to Composite Materials"
+  provider: "Cambridge University Press"
+  type: "book"
+  url: "https://www.cambridge.org/highereducation/books/an-introduction-to-composite-materials/402C0AAFF04754C676E22D2B1F9080DB"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 70
+  summary: "Widely used text on fibres, interfaces, laminates and toughness, revised with new chapters on coatings, porous and nano-composites."
+  quality: 4
+  note: "Paid"
+  tags: [composites, textbook]
+- id: "gibson-ashby-cellular-solids"
+  title: "Cellular Solids: Structure and Properties (Gibson and Ashby, 2nd ed.)"
+  short: "Cellular Solids"
+  provider: "Cambridge University Press"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/cellular-solids/BC25789552BAA8E3CAD5E1D105612AB5"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "advanced"
+  cost: "paid"
+  estHours: 80
+  summary: "The standard book on foams, honeycombs, wood and bone, and how density and cell shape set stiffness, strength and heat flow."
+  quality: 5
+  priority: 1
+  note: "Paid"
+  tags: [cellular-solids, foams]
+
+# ---- Welding, casting, forming and machining (9)
+- id: "osti-intro-welding-metallurgy"
+  title: "Introduction to Welding Metallurgy"
+  provider: "Los Alamos National Laboratory (OSTI)"
+  type: "tutorial"
+  url: "https://www.osti.gov/biblio/1785466"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Twenty-three slides comparing arc, laser, electron beam and brazed joints in simple terms. Caution: reading only; learn to weld under trained supervision."
+  quality: 4
+  tags: [welding, metallurgy]
+- id: "mit-3-37-welding-joining"
+  title: "Welding and Joining Processes (3.37, Fall 2002)"
+  short: "Welding and Joining"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/3-37-welding-and-joining-processes-fall-2002/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 60
+  summary: "Thomas Eagar's graduate notes and ten open-ended problems on bonding, adhesives, soldering, brazing, flames and arcs. The laser and heat-flow notes are not posted. Caution: theory only, not training to weld."
+  quality: 4
+  tags: [welding, joining]
+- id: "doitpoms-casting"
+  title: "Casting (DoITPoMS TLP)"
+  provider: "University of Cambridge DoITPoMS (LibreTexts)"
+  type: "tutorial"
+  url: "https://eng.libretexts.org/Bookshelves/Materials_Science/TLP_Library_I/10%3A_Casting"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Short illustrated lesson on casting methods and the grain structure they leave. Caution: molten metal is for equipped foundries only."
+  quality: 4
+  tags: [casting, metals]
+- id: "doitpoms-deformation-processes"
+  title: "Introduction to Deformation Processes (DoITPoMS TLP)"
+  short: "Deformation Processes"
+  provider: "University of Cambridge DoITPoMS (LibreTexts)"
+  type: "tutorial"
+  url: "https://eng.libretexts.org/Bookshelves/Materials_Science/TLP_Library_I/17%3A_Introduction_to_Deformation_Processes"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "First look at rolling, forging, extrusion and drawing, and what each does to a metal. Ends with questions."
+  quality: 4
+  tags: [metal-forming]
+- id: "nptel-112107215-casting-technology"
+  title: "Principles of Casting Technology"
+  provider: "IIT Roorkee (NPTEL)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/112107215"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Forty lessons by Pradeep Jha on moulds, gating, risering and defects. Caution: foundry work needs supervision and protective gear."
+  quality: 4
+  tags: [casting, manufacturing]
+- id: "hosford-caddell-metal-forming"
+  title: "Metal Forming: Mechanics and Metallurgy (Hosford and Caddell, 4th ed.)"
+  short: "Metal Forming"
+  provider: "Cambridge University Press"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/metal-forming/7B0EB9AD03DACC64E4CE879DDAE433E5"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "advanced"
+  cost: "paid"
+  estHours: 90
+  summary: "Connects plasticity theory to drawing, extrusion and sheet stamping, with over 200 problems. Skip the older third edition."
+  quality: 4
+  note: "Paid"
+  tags: [metal-forming, plasticity, textbook]
+- id: "nptel-112105306-metal-cutting-machine-tools"
+  title: "Elements of Metal Cutting, Machine Tools, Gear Cutting and CNC Machining"
+  short: "Metal Cutting and CNC"
+  provider: "IIT Kharagpur (NPTEL)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/112105306"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 45
+  summary: "Sixty lessons on chip formation, tool geometry, lathes, mills, gear cutting and CNC. Caution: machine tools need in-person training."
+  quality: 4
+  tags: [machining, cnc, gears]
+- id: "joe-pie-single-point-threading"
+  title: "Single Point Threading"
+  provider: "Joe Pieczynski (YouTube)"
+  type: "tutorial"
+  url: "https://www.youtube.com/playlist?list=PL4wikbEbcE3Lkebdj7roUYG4RAr7MDhTj"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Nine shop videos by a working machinist on cutting accurate screw threads. Caution: lathes injure; use one only after supervised training."
+  quality: 4
+  tags: [lathe, threading, machining]
+- id: "clickspring-clockmaking"
+  title: "Clockmaking"
+  provider: "Clickspring (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLZioPDnFPNsETq9h35dgQq80Ryx-beOli"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 5
+  summary: "Twenty-four films that make a brass clock from raw stock, showing layout, turning, gear cutting and finishing. Caution: to watch, not copy untrained."
+  quality: 4
+  tags: [clockmaking, machining, gears]
+
+# ---- CAD, drawings, tolerances and metrology (7)
+- id: "libretexts-cad-skills-first-year"
+  title: "CAD Skills for First-Year Engineers"
+  short: "CAD Skills for Engineers"
+  provider: "Engineering LibreTexts"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Introductory_Engineering/CAD_Skills_for_First-Year_Engineers%3A_A_Hands-On_Guide_to_Sketching_Drafting_and_Prototyping"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 25
+  summary: "Open guide by Chvosta and Terán to hand sketching, technical drawings and CAD for prototypes. Starts from zero."
+  quality: 4
+  tags: [cad, engineering-drawing]
+- id: "learn-fusion-30-days-2026"
+  title: "Learn Autodesk Fusion 360 in 30 Days (2026 Edition)"
+  short: "Fusion in 30 Days (2026)"
+  provider: "Product Design Online (YouTube)"
+  type: "tutorial"
+  url: "https://www.youtube.com/playlist?list=PLrZ2zKOtC_-C4rWfapgngoe9o2-ng8ZBr"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 15
+  summary: "Thirty beginner videos on modelling, assemblies, sheet metal and drawings in Fusion. Days 1 to 15 are mostly new for 2026; later days still use the 2023 and 2024 recordings until they are replaced."
+  quality: 4
+  tags: [cad, fusion-360]
+- id: "tootalltoby-practice-models"
+  title: "TooTallToby's Practice Models"
+  short: "CAD Practice Models"
+  provider: "Too Tall Toby (YouTube)"
+  type: "practice"
+  url: "https://www.youtube.com/playlist?list=PLzMIhOgu1Y5ch66npEIe0AZEyYMo9nki_"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 50
+  summary: "Playlist of 178 videos, mostly drawing-to-3D-model exercises worked on screen and usable with any CAD program, mixed with Onshape and SolidWorks tutorials and a few promotions. Learn the basic tools first."
+  quality: 4
+  tags: [cad, practice]
+- id: "nptel-112102304-engineering-graphics"
+  title: "Engineering Graphics and Design"
+  provider: "IIT Delhi (NPTEL)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/112102304"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 45
+  summary: "Fifty lessons from Datla and Kale on projections, sections and drawing conventions, with computer modelling. A first-year course."
+  quality: 4
+  tags: [engineering-drawing, cad]
+- id: "sandia-intro-drawings-gdt"
+  title: "Intro to Drawings and Geometric Dimensioning and Tolerancing"
+  short: "Intro to Drawings and GD&T"
+  provider: "Sandia National Laboratories (OSTI)"
+  type: "tutorial"
+  url: "https://www.osti.gov/biblio/1908764"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Eighteen slides by Caleb White that explain drawing blocks, datums and tolerance symbols. Follows ASME Y14.5-2009, which the 2018 standard replaced."
+  quality: 4
+  tags: [gdt, engineering-drawing, tolerancing]
+- id: "sandia-dimensional-metrology-tutorial"
+  title: "Dimensional Metrology Tutorial"
+  provider: "Sandia National Laboratories (OSTI)"
+  type: "tutorial"
+  url: "https://www.osti.gov/biblio/1684788"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Seventy-eight slides by Hy Tran on gauges, calibration, tolerances and measurement uncertainty. No earlier metrology needed."
+  quality: 4
+  tags: [metrology, calibration, uncertainty]
+- id: "sandia-topics-dimensional-metrology"
+  title: "Topics in Dimensional Metrology"
+  provider: "Sandia National Laboratories (OSTI)"
+  type: "tutorial"
+  url: "https://www.osti.gov/biblio/1342356"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Forrest and Tran show where precision instruments go wrong: Abbe offset, stiffness, heat, kinematics and sensor choice."
+  quality: 4
+  after: [sandia-dimensional-metrology-tutorial]
+  tags: [metrology, precision-engineering]
+
+# ---- Machine design, products and manufacturing systems (7)
+- id: "less-boring-mechanical-design-i"
+  title: "Mechanical Engineering Design I"
+  provider: "Less Boring Lectures (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLd-0K-8ZyM0UvumiOA3tyraUb-BKFn2cN"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 13
+  summary: "Over 130 short worked videos on shafts, bolts, springs, gears, bearings and fatigue design. Some titles say a corrected version exists; watch that one. Needs strength of materials."
+  quality: 4
+  after: [jeff-hanson-mechanics-of-materials]
+  tags: [machine-design, worked-examples]
+- id: "doe-handbook-mechanical-science-v2"
+  title: "DOE Fundamentals Handbook: Mechanical Science, Volume 2"
+  short: "DOE Mechanical Science Vol 2"
+  provider: "U.S. Department of Energy (OSTI)"
+  type: "book"
+  url: "https://www.osti.gov/biblio/10154825"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 8
+  summary: "Training text with plain diagrams of valves, air compressors, cooling towers and other plant machinery. Written in 1993 for operators, no calculus."
+  quality: 4
+  tags: [valves, plant-machinery]
+- id: "nptel-112105268-kinematics-mechanisms"
+  title: "Kinematics of Mechanisms and Machines"
+  short: "Kinematics of Mechanisms"
+  provider: "IIT Kharagpur (NPTEL)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/112105268"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, robotics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Anirvan DasGupta's 40 lessons on linkages, planar robots, singularities and gear trains, with solved problems. Needs engineering mechanics."
+  quality: 4
+  tags: [mechanisms, linkages, gears]
+- id: "nptel-112108211-compliant-mechanisms"
+  title: "Compliant Mechanisms: Principles and Design"
+  short: "Compliant Mechanisms"
+  provider: "IISc Bangalore (NPTEL)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/112108211"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 60
+  summary: "Seventy-one lessons by G. K. Ananthasuresh on parts that move by bending instead of hinges. Aimed at final-year and graduate students; kinematics, finite elements and optimization help."
+  quality: 4
+  tags: [compliant-mechanisms, flexures]
+- id: "mit-2-00b-toy-product-design"
+  title: "Toy Product Design (2.00B, Spring 2021)"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/2-00b-toy-product-design-spring-2021/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 90
+  summary: "Introductory project class: brainstorm, sketch, model and present a toy, with notes and example projects. Caution: get shop training before using tools."
+  quality: 4
+  tags: [product-design, prototyping]
+- id: "mit-16-881-robust-system-design"
+  title: "Robust System Design (16.881, Summer 1998)"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/16-881-robust-system-design-summer-1998/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 80
+  summary: "Graduate course on Taguchi methods and designed experiments for products that tolerate variation. Notes, seven quizzes and a final exam with solutions; only some of the homework is solved."
+  quality: 4
+  tags: [robust-design, design-of-experiments]
+- id: "nptel-112107258-manufacturing-guidelines"
+  title: "Manufacturing Guidelines for Product Design"
+  short: "Design for Manufacturing"
+  provider: "IIT Roorkee (NPTEL)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/112107258"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech]
+  level: "intro"
+  cost: "free"
+  estHours: 35
+  summary: "Forty lessons by Inderdeep Singh on shaping parts so they can be cast, moulded, machined or joined without trouble."
+  quality: 4
+  tags: [design-for-manufacturing]
