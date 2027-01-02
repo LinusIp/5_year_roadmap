@@ -17,6 +17,7 @@ import { useQueryParam } from '../router/router.tsx';
 import type { Unit } from '../seed/schema.ts';
 import { Button } from '../ui/Button.tsx';
 import { Header } from '../ui/Header.tsx';
+import { Icon } from '../ui/Icon.tsx';
 import { Switch } from '../ui/Row.tsx';
 import { Screen } from '../ui/Screen.tsx';
 import { nameOf, span } from './parts/text.ts';
@@ -80,16 +81,16 @@ function composePost(draft: BlogDraft, heading: string, outline: string): string
   return lines.join('\n').trimEnd() + '\n';
 }
 
-/** A sunken text field of the log (the mockup's .well): the title in 17/800, the answers in 15/600. */
+/** A text field of the log: a label above, an outline, a hint of what goes in it. */
 function Field({ label, value, placeholder, onChange, onBlur, title = false, rows = 3 }: { label: string; value: string; placeholder: string; onChange: (v: string) => void; onBlur: () => void; title?: boolean; rows?: number }) {
   const id = 'log-' + label.toLowerCase().replace(/[^a-z]+/g, '-');
   return (
     <label htmlFor={id} className="flex flex-col gap-1.5">
-      {title ? <span className="section-label mb-0 uppercase">{label}</span> : <span className="text-chip font-medium">{label}</span>}
+      <span className="section-label mb-0">{label}</span>
       {title ? (
-        <input id={id} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} onBlur={onBlur} className="well min-h-12 w-full rounded-knob px-3.5 text-[17px] font-semibold text-ink outline-none placeholder:text-ink2 focus-visible:outline-2 focus-visible:outline-[var(--x2)]" />
+        <input id={id} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} onBlur={onBlur} className="well min-h-12 w-full border border-[var(--outline)] px-4 text-body font-medium text-ink outline-none placeholder:font-normal placeholder:text-ink2 focus-visible:outline-2 focus-visible:outline-blue-deep" />
       ) : (
-        <textarea id={id} value={value} placeholder={placeholder} rows={rows} onChange={(e) => onChange(e.target.value)} onBlur={onBlur} className="well w-full resize-none rounded-knob px-3.5 py-3 text-chip leading-[1.45] text-ink outline-none placeholder:text-ink2 focus-visible:outline-2 focus-visible:outline-[var(--x2)]" />
+        <textarea id={id} value={value} placeholder={placeholder} rows={rows} onChange={(e) => onChange(e.target.value)} onBlur={onBlur} className="well w-full resize-y border border-[var(--outline)] px-4 py-3 text-body text-ink outline-none placeholder:text-ink2 focus-visible:outline-2 focus-visible:outline-blue-deep" />
       )}
     </label>
   );
@@ -215,21 +216,26 @@ export function BlogPost() {
         backTo={backTo}
         backLabel={backLabel}
         sub={'Day ' + blogDayNumber(date) + ' · ' + shortDate(date) + (streak > 0 ? ' · ' + streak + (streak === 1 ? ' day' : ' days') + ' in a row' : '') + (posted && record?.auto ? ' · found in your blog' : '')}
-        actions={<span className="pill-tint lane-2 rounded-pill px-2.5 py-1 text-small font-black">{posted ? 'Done' : 'Draft'}</span>}
+        actions={<span className={(posted ? 'pill-tint lane-0' : 'pill-neutral') + ' rounded-pill px-3 py-1 text-small font-semibold'}>{posted ? 'Done' : 'Draft'}</span>}
       />
 
-      {/* What the day's logs say (the mockup's pills): each block with time, its first tick and its minutes. */}
-      <section className="tile mt-4 flex flex-col gap-2.5 px-[18px] py-3.5" aria-labelledby="studied-title">
-        <h2 id="studied-title" className="section-label mb-0 uppercase">
-          {(isToday ? 'What you studied today' : 'What you studied that day') + ' (from your logs)'}
-        </h2>
+      {/* What the day's logs say: each block with time, its first tick and its minutes, a dot in its lane's colour. */}
+      <section className="tile mt-4 flex flex-col px-[18px] py-3.5" aria-labelledby="studied-title">
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 id="studied-title" className="section-label mb-0">
+            {isToday ? 'What you studied today' : 'What you studied that day'}
+          </h2>
+          <span className="shrink-0 text-small text-ink2">from your logs</span>
+        </div>
         {view.facts.blocks.length === 0 ? (
-          <p className="text-meta text-ink2">Nothing logged yet · time on the timer shows here, block by block</p>
+          <p className="mt-1 text-meta text-ink2">Nothing logged yet. Start a block on Today and its time shows here.</p>
         ) : (
-          <ul className="flex flex-wrap gap-2">
+          <ul className="mt-1.5 flex flex-col gap-1.5">
             {view.facts.blocks.map((b) => (
-              <li key={b.id} className={'pill-tint lane-' + laneSlot(b.id) + ' inline-flex min-h-10 items-center rounded-pill px-3.5 text-label font-semibold'}>
-                {blockNameOf(b.id) + (b.ticked[0] ? ' · ' + b.ticked[0] : '') + ' · ' + span(b.minutes)}
+              <li key={b.id} className={'lane-' + laneSlot(b.id) + ' flex items-baseline gap-2.5 text-body'}>
+                <span aria-hidden="true" className="lane-fill size-2.5 shrink-0 rounded-pill" />
+                <span className="line-clamp-2 min-w-0 flex-1 font-medium">{blockNameOf(b.id) + (b.ticked[0] ? ' · ' + b.ticked[0] : '')}</span>
+                <span className="shrink-0 text-meta text-ink2">{span(b.minutes)}</span>
               </li>
             ))}
           </ul>
@@ -245,12 +251,12 @@ export function BlogPost() {
 
       <section className="tile mt-4 px-[18px] py-1">
         <ul className="rows">
-          <li className="flex min-h-[60px] items-center gap-3 py-1">
+          <li className="flex min-h-16 items-center gap-3 py-2">
             <span className="flex min-w-0 flex-1 flex-col">
               <span id="publish-label" className="text-chip font-medium">
                 Publish to my blog
               </span>
-              <span className="truncate text-small text-ink2">{blog.repo.split('/')[1] ?? blog.repo} · GitHub Pages</span>
+              <span className="line-clamp-2 text-meta text-ink2">{blog.repo.split('/')[1] ?? blog.repo} · GitHub Pages</span>
             </span>
             <Switch
               on={publish}
@@ -262,10 +268,10 @@ export function BlogPost() {
               }}
             />
           </li>
-          <li className="flex min-h-[60px] items-center gap-3 py-1">
+          <li className="flex min-h-16 items-center gap-3 py-2">
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="text-chip font-medium">Attach today&apos;s photo</span>
-              <span className="truncate text-small text-ink2">{draft.photo ? draft.photo + ' · add it in your blog’s editor' : 'For the gallery on your site'}</span>
+              <span className="line-clamp-2 text-meta text-ink2">{draft.photo ? draft.photo + ' · add it in your blog’s editor' : 'For the gallery on your site'}</span>
             </span>
             <input
               ref={photoInput}
@@ -281,7 +287,7 @@ export function BlogPost() {
                 store(next);
               }}
             />
-            <Button variant="ice" lane={1} size="sm" className="!min-h-10" onClick={() => photoInput.current?.click()}>
+            <Button size="sm" className="shrink-0" onClick={() => photoInput.current?.click()}>
               {draft.photo ? 'Change photo' : 'Add photo'}
             </Button>
           </li>
@@ -289,10 +295,10 @@ export function BlogPost() {
       </section>
 
       <div className="mt-4 flex gap-2.5">
-        <Button className="flex-1" onClick={saveDraft}>
+        <Button className="!min-h-14 flex-1" onClick={saveDraft}>
           Save draft
         </Button>
-        <Button variant="filled" lane={2} className="flex-[1.4]" aria-pressed={posted} name={posted ? 'Published, tap to undo' : publish ? 'Publish: copy the post, open my blog and mark it posted' : 'Save the draft'} onClick={() => void publishPost()}>
+        <Button variant="filled" size="lg" className="flex-[1.4]" aria-pressed={posted} name={posted ? 'Published, tap to undo' : publish ? 'Publish: copy the post, open my blog and mark it posted' : 'Save the draft'} onClick={() => void publishPost()}>
           {posted ? 'Published ✓' : publish ? 'Publish' : 'Save'}
         </Button>
       </div>
@@ -300,17 +306,21 @@ export function BlogPost() {
         {publish ? 'Publish copies the post, opens ' + blog.editorLink.replace(/^https:\/\//, '') + ' in a new tab to paste it, and marks the day posted. Change the link in Settings › Blog.' : 'Only the draft is kept, on this device and in your sync.'}
       </p>
 
-      <details className="mt-4">
-        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-1 text-meta font-semibold text-ink2">
-          The post as Markdown
-          <Button size="sm" icon="copy" onClick={() => void copy()}>
-            Copy outline
-          </Button>
-        </summary>
-        <pre className="doc-block mt-2 whitespace-pre-wrap" aria-label="The post, in Markdown">
+      {/* The copy button lies over the end of the summary's row: a button inside a summary is two controls in one. */}
+      <div className="relative mt-4">
+        <details className="group">
+          <summary className="flex min-h-12 cursor-pointer list-none items-center gap-1 whitespace-nowrap pr-36 text-meta font-semibold text-ink2 [&::-webkit-details-marker]:hidden">
+            The post as Markdown
+            <Icon name="chevronDown" size={18} className="transition-transform duration-150 group-open:rotate-180" />
+          </summary>
+          <pre className="doc-block mt-2 whitespace-pre-wrap" aria-label="The post, in Markdown">
           {post}
-        </pre>
-      </details>
+          </pre>
+        </details>
+        <Button size="sm" icon="copy" className="absolute right-0 top-0" onClick={() => void copy()}>
+          Copy outline
+        </Button>
+      </div>
 
       <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-[calc(var(--tab-bar)+12px)] z-20 mx-auto max-w-[640px] px-5">
         {(copied ?? saved) && <p className="pointer-events-auto flex min-h-11 items-center knob rounded-pill px-5 text-meta text-ink">{copied ?? saved}</p>}

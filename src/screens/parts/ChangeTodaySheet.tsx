@@ -56,8 +56,8 @@ export function ChangeTodaySheet({ open, onClose, date, settings, title }: { ope
           ) : undefined
         }
       >
-        <RowList plain>
-          <Row title="Template" trailing={day.rest ? 'Rest day' : day.templateName} meta={day.overrideLabel ? 'From ' + day.overrideLabel : day.source === 'pattern' ? 'From the weekly pattern' : undefined} onClick={() => setPicking({ kind: 'template' })} />
+        <RowList>
+          <Row title="Template" trailing={day.rest ? 'Rest day' : day.templateName} meta={day.overrideLabel ? 'From ' + day.overrideLabel : day.source === 'pattern' ? 'From the weekly pattern' : undefined} metaWraps chevron onClick={() => setPicking({ kind: 'template' })} />
           <Row title="Rest day" meta="Nothing planned; the streak is safe" toggle={{ on: Boolean(change.rest), onChange: (on) => apply((c) => ({ ...c, rest: on || undefined })) }} />
         </RowList>
 
@@ -74,7 +74,7 @@ export function ChangeTodaySheet({ open, onClose, date, settings, title }: { ope
                 .join(' · ');
               const expanded = openBlock === block.id;
               return (
-                <Row key={block.id} title={nameOf(block.id)} meta={meta} trailing={span(block.minutes)} expanded={expanded} onClick={() => setOpenBlock(expanded ? null : block.id)}>
+                <Row key={block.id} title={nameOf(block.id)} meta={meta} trailing={span(block.minutes)} expanded={expanded} chevron onClick={() => setOpenBlock(expanded ? null : block.id)}>
                   {expanded && (
                     <div className="space-y-3 pb-3 pt-1">
                       <NumberField
@@ -128,7 +128,7 @@ export function ChangeTodaySheet({ open, onClose, date, settings, title }: { ope
           </RowList>
         )}
 
-        <p className="mt-4 text-meta text-ink2">These changes are for this day only. Templates, the weekly pattern and date ranges are in Settings › Schedule.</p>
+        <p className="text-meta text-ink2">These changes are for this day only. Templates, the weekly pattern and date ranges are in Settings › Schedule.</p>
       </Sheet>
 
       <PickerSheet

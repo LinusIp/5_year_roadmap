@@ -90,13 +90,13 @@ export function LogTimeSheet({
       title="Log time"
       onClose={close}
       footer={
-        <Button variant="filled" onClick={submit}>
+        <Button variant="filled" size="lg" className="flex-1" onClick={submit}>
           Log time
         </Button>
       }
     >
       {portfolio && (
-        <div className="mb-4 space-y-3">
+        <div className="space-y-3">
           <p className="text-meta text-ink2">{portfolioLabel(portfolio.code) + ': counts toward today\u2019s hours and the streak, never a lane\u2019s pace.'}</p>
           <Chips
             label="Block"
@@ -106,7 +106,7 @@ export function LogTimeSheet({
       )}
 
       {item && !portfolio && (
-        <div className="mb-4">
+        <div>
           <SegmentedControl
             label="What the time was for"
             value={mode}
@@ -120,10 +120,10 @@ export function LogTimeSheet({
       )}
 
       {effective === 'other' && !portfolio && (
-        <div className="mb-4 space-y-3">
+        <div className="space-y-3">
           <TextField label="What did you do?" value={what} onChange={(v) => { setWhat(v); setError(null); }} autoFocus />
           <RowList>
-            <Row title="Track" trailing={trackName} onClick={() => setPicking(true)} />
+            <Row title="Track" trailing={trackName} chevron onClick={() => setPicking(true)} />
           </RowList>
           <Chips
             label="Block"
@@ -134,7 +134,6 @@ export function LogTimeSheet({
 
       <Chips label="Quick amounts" items={[15, 30, 60].map((m) => ({ key: String(m), label: 'Log ' + m + ' min', pressed: false, onClick: () => log(m) }))} />
       <TextField
-        className="mt-3"
         label="Minutes"
         value={minutes}
         onChange={(v) => {

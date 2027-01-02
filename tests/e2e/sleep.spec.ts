@@ -83,6 +83,20 @@ test('last night can be edited, and a night over 16 hours asks first', async ({ 
   await expect(page.getByRole('listitem').filter({ hasText: 'Sunday 18 October' })).toContainText('16 h 40 m');
 });
 
+test('a saved night says Saved, keeps the keyboard on its button, and asks to be saved again once changed', async ({ page }) => {
+  await page.clock.install({ time: at('07:00') });
+  await open(page, './#/sleep');
+  await expect(page.getByText('Last night · not saved yet')).toBeVisible();
+  await typeTime(page, 'Woke up', '05:40');
+  await page.getByRole('button', { name: 'Save night', exact: true }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('listitem').filter({ hasText: 'Sunday 18 October' })).toContainText('23:00 → 05:40');
+  await expect(page.getByRole('button', { name: 'Saved ✓' })).toBeFocused();
+  await expect(page.getByText('Last night', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Woke up 15 minutes later' }).click();
+  await expect(page.getByRole('button', { name: 'Save night', exact: true })).toBeVisible();
+});
+
 test('the week chart shows each night and the average, with the goal and the bedtime for it', async ({ page }) => {
   await page.clock.install({ time: at('07:00') });
   await logNight(page, '2026-10-12', '23:00', '06:00');

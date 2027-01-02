@@ -62,6 +62,17 @@ test('ticking a gate item moves the bar on Targets and Today’s card, and the n
   await expect(page.getByRole('radio', { name: 'Roadmap' })).toHaveAttribute('aria-checked', 'true');
 });
 
+test('a gate box on Targets is the Roadmap’s box: a tick there shows on both', async ({ page }) => {
+  await page.clock.install({ time: NOVEMBER });
+  await open(page, './#/internships');
+  await expect(page.locator('main [data-variant="filled"]')).toHaveCount(1);
+  await page.getByRole('checkbox', { name: 'Python fluency' }).click();
+  await expect(page.getByRole('progressbar', { name: 'Gate to apply: 1 of 5 done' })).toBeVisible();
+  await writesSettled(page);
+  await page.getByRole('radio', { name: 'Roadmap' }).click();
+  await expect(page.getByRole('checkbox', { name: 'Python fluency' })).toHaveAttribute('aria-checked', 'true');
+});
+
 test('the Roadmap tab lists the library items a phase names, and one opens its sheet', async ({ page }) => {
   await page.clock.install({ time: NOVEMBER });
   await open(page, './#/internships?tab=roadmap&phase=p1');
