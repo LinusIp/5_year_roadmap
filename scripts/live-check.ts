@@ -144,14 +144,16 @@ try {
   const icons = await page.locator('main svg.lucide').count();
   if (icons === 0) throw new Error('Today shows no icons');
   step('Today shows its icons (' + icons + ')');
-  // The brush mark at the top of Today, in the theme's colour, and the font the clay style sets.
-  const mark = page.locator('img[src*="brand/atlas-mark-"]');
-  await mark.waitFor({ timeout: 30_000 });
-  const markLoaded = await mark.evaluate((img) => (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0);
-  if (!markLoaded) throw new Error('The Atlas mark did not load');
+  // The day's photo at the top of Today, and the font the app is set in.
+  const photo = page.locator('img[src*="scenes/"]').first();
+  await photo.waitFor({ state: 'attached', timeout: 30_000 });
+  await page.waitForFunction(() => {
+    const img = document.querySelector<HTMLImageElement>('img[src*="scenes/"]');
+    return Boolean(img && img.complete && img.naturalWidth > 0);
+  }, undefined, { timeout: 30_000 });
   const font = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
   if (!font.includes('Nunito')) throw new Error('Today is not set in Nunito: ' + font);
-  step('Today shows the Atlas mark (' + (await mark.getAttribute('src')) + ') in Nunito');
+  step('Today shows its photo (' + (await photo.getAttribute('src')) + ') in Nunito');
 
   // Calendar: today's day view draws the day's blocks at their times; Today has no Log time, only the timer.
   if ((await page.getByRole('button', { name: 'Log time' }).count()) > 0) throw new Error('Today still shows Log time');
