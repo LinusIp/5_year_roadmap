@@ -1,0 +1,1156 @@
+# Supercomputing and scientific computing: MPI, OpenMP, GPU simulation, numerical analysis, solvers, PDEs,
+# meshing, particles, Monte Carlo, uncertainty, inverse problems, data assimilation, Julia, Fortran, C++,
+# research software and visualization. Added by the library curator, 2027-01-02.
+
+# ---- Supercomputers, MPI and OpenMP (11)
+- id: "openmp-mattson-introduction-videos"
+  title: "Introduction to OpenMP (Tim Mattson)"
+  short: "OpenMP with Tim Mattson"
+  provider: "OpenMP (YouTube) / Tim Mattson, Intel"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLLX-Q6B8xqZ8n8bwjGdzBJ25X2utwnoEG"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, simulation]
+  level: "intro"
+  cost: "free"
+  estHours: 10
+  summary: "27 short videos that build OpenMP up from a parallel pi program to the memory model. Needs basic C; pause and do each exercise."
+  quality: 4
+  tags: [openmp, shared-memory, c]
+- id: "nersc-openmp-training-2024"
+  title: "OpenMP Training Series, May to October 2024"
+  provider: "NERSC"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL20S5EeApOSsT03t7oLRhx7iCDf2ETFmO"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 11
+  summary: "Seven recorded sessions on OpenMP, from parallel regions to GPU offload. Needs C, C++ or Fortran; some examples are specific to NERSC machines."
+  quality: 4
+  tags: [openmp, gpu-offload, nersc]
+- id: "mit-12-950-openmp-mpi-2010"
+  title: "Parallel Programming for Multicore Machines Using OpenMP and MPI (MIT 12.950, IAP 2010)"
+  short: "MIT 12.950 OpenMP and MPI"
+  provider: "MIT OpenCourseWare / Constantinos Evangelinos"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/12-950-parallel-programming-for-multicore-machines-using-openmp-and-mpi-january-iap-2010/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "Compact graduate course on OpenMP and MPI for numerical programs, with lecture notes and problem sets. Needs C or Fortran; the hardware examples are from 2010."
+  quality: 4
+  tags: [mpi, openmp, problem-sets]
+- id: "argonne-mpi-scalable-computing"
+  title: "MPI for Scalable Computing"
+  provider: "Argonne National Laboratory (YouTube) / Yanfei Guo, Ken Raffenetti, Rajeev Thakur"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=SGTfkQr5RS8"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Five-hour lecture on writing MPI programs that scale, given by MPI developers at Argonne. Start with a first MPI tutorial, then come here."
+  quality: 4
+  tags: [mpi, scalability, atpesc]
+- id: "nptel-106108055-hpc-iisc"
+  title: "High Performance Computing (NPTEL, IISc Bangalore)"
+  provider: "IISc Bangalore / Mathew Jacob (NPTEL)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/106108055"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 37
+  summary: "41 lectures on what really decides program speed: pipelines, caches, virtual memory and then parallel machines. Needs C and basic computer organisation."
+  quality: 4
+  tags: [caches, performance, nptel]
+- id: "iitb-hpsc-2025-lectures"
+  title: "High Performance Scientific Computing (January 2025)"
+  short: "IIT Bombay HPSC 2025"
+  provider: "NPTEL IIT Bombay (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLOzRYVm0a65fSrgx3kroerFJtFjGGIcXm"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, systems]
+  level: "intro"
+  cost: "free"
+  estHours: 33
+  summary: "76 videos that begin with Linux and the command line before reaching parallel code for numerical problems. Suits a student who has only basic programming."
+  quality: 4
+  tags: [hpc, linux, openacc]
+- id: "csc-hpc-summerschool-materials"
+  title: "CSC Summer School in High-Performance Computing (materials)"
+  short: "CSC HPC summer school"
+  provider: "CSC, Finland"
+  type: "repo"
+  url: "https://github.com/csc-training/summerschool"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Slides and exercises for MPI, OpenMP, GPU programming, parallel file access and performance work. Needs C++ or Fortran and the command line."
+  quality: 4
+  tags: [mpi, openmp, gpu, exercises]
+- id: "csc-mpi-introduction-exercises"
+  title: "Parallel Programming with MPI (exercises)"
+  provider: "CSC, Finland"
+  type: "problems"
+  url: "https://github.com/csc-training/mpi-introduction"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, simulation]
+  level: "intro"
+  cost: "free"
+  estHours: 12
+  summary: "Small MPI exercises with model answers, good for checking yourself after each new call. Needs basic C or Fortran; materials date from 2021."
+  quality: 4
+  tags: [mpi, exercises, solutions]
+- id: "princeton-hpc-beginning-workshop"
+  title: "Getting Started with the Research Computing Clusters (job script examples)"
+  short: "First Slurm job scripts"
+  provider: "Princeton University Research Computing"
+  type: "repo"
+  url: "https://github.com/PrincetonUniversity/hpc_beginning_workshop"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, simulation]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Working Slurm job scripts for Python, C, Fortran, Julia, MPI, CUDA and more. Written for Princeton clusters, so module names differ elsewhere."
+  quality: 4
+  tags: [slurm, job-scripts, beginner]
+- id: "hpcg-new-metric-report"
+  title: "Toward a New Metric for Ranking High Performance Computing Systems"
+  provider: "Michael Heroux, Jack Dongarra (Sandia, 2013)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/1089988"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The report that argues Linpack scores mislead for real science codes and proposes HPCG. Short, and clear about why memory speed matters."
+  quality: 4
+  tags: [hpcg, linpack, supercomputers]
+- id: "xsbench-monte-carlo-proxy"
+  title: "XSBench: the Monte Carlo neutron transport mini-app"
+  provider: "Argonne National Laboratory (ANL-CESAR)"
+  type: "repo"
+  url: "https://github.com/ANL-CESAR/XSBench"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Small code that isolates the costly cross-section lookup of reactor Monte Carlo, in several GPU and CPU models. Good first performance study for fusion and fission work."
+  quality: 4
+  tags: [neutron-transport, mini-app, gpu]
+
+# ---- GPU programming for simulation (9)
+- id: "princeton-gpu-programming-intro"
+  title: "A Hands-On Introduction to GPU Computing"
+  provider: "Princeton University Research Computing"
+  type: "tutorial"
+  url: "https://github.com/PrincetonUniversity/gpu_programming_intro"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, systems]
+  level: "intro"
+  cost: "free"
+  estHours: 8
+  summary: "First GPU programs: using libraries from Python and others, then writing CUDA kernels. Written for Princeton clusters; needs basic programming and a GPU to practise."
+  quality: 4
+  tags: [cuda, gpu, beginner]
+- id: "nways-accelerated-programming"
+  title: "N-Ways to GPU Programming Bootcamp"
+  provider: "Open Hackathons"
+  type: "tutorial"
+  url: "https://github.com/openhackathons-org/nways_accelerated_programming"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 11
+  summary: "Solves the same problem with standard C++ and Fortran, OpenACC, OpenMP, CUDA, CuPy and Numba, so you can compare them. Needs C, Fortran or Python and an NVIDIA GPU; no GPU experience."
+  quality: 4
+  tags: [cuda, openacc, openmp, cupy]
+- id: "nvidia-multi-gpu-programming-models"
+  title: "Multi GPU Programming Models"
+  provider: "NVIDIA"
+  type: "repo"
+  url: "https://github.com/NVIDIA/multi-gpu-programming-models"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 10
+  summary: "One Jacobi solver written with threads, CUDA-aware MPI, NCCL and NVSHMEM, with and without overlap. Needs CUDA and MPI."
+  quality: 4
+  tags: [multi-gpu, nccl, mpi, jacobi]
+- id: "cuda-aware-mpi-introduction"
+  title: "An Introduction to CUDA-Aware MPI"
+  provider: "NVIDIA Technical Blog / Jiri Kraus"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/introduction-cuda-aware-mpi/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Explains how MPI can send data straight from GPU memory and what the library does underneath. From 2013, yet the ideas still hold."
+  quality: 4
+  blog: true
+  tags: [cuda-aware-mpi, gpudirect]
+- id: "uob-openmp-gpu-tutorial"
+  title: "Programming Your GPU with OpenMP"
+  provider: "University of Bristol HPC Group"
+  type: "tutorial"
+  url: "https://github.com/UoB-HPC/openmp-tutorial"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Takes four small serial programs, from vector add to a heat equation, to the GPU with OpenMP directives. Needs C; uses OpenMP 4.5."
+  quality: 4
+  tags: [openmp, gpu-offload, heat-equation]
+- id: "sycl-academy"
+  title: "SYCL Academy"
+  provider: "Khronos Group, Codeplay and contributors"
+  type: "course"
+  url: "https://github.com/KhronosGroup/syclacademy"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 25
+  summary: "Slides and coding exercises for SYCL, the open C++ model for GPUs from several makers. Runs from first kernel to local memory tiling; needs modern C++."
+  quality: 4
+  tags: [sycl, cpp, portable-gpu]
+- id: "yifan-amd-hip-tutorial"
+  title: "AMD HIP Tutorial"
+  provider: "Yifan&GPU (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLB1fSi1mbw6IKbZSPz9a2r2DbnHWnLbF-"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, simulation]
+  level: "intro"
+  cost: "free"
+  estHours: 9
+  summary: "72 short videos that teach GPU programming from zero with HIP, the AMD model that closely follows CUDA. Needs C or C++ basics."
+  quality: 4
+  tags: [hip, amd, gpu-programming]
+- id: "stdpar-multi-gpu-lattice-boltzmann"
+  title: "Multi-GPU Programming with Standard Parallel C++, Part 1"
+  provider: "NVIDIA Technical Blog / Jonas Latt and others"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/multi-gpu-programming-with-standard-parallel-c-part-1/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Refactors the Palabos lattice Boltzmann fluid code from objects to GPU-friendly arrays using only standard C++. A rare look at porting a real solver."
+  quality: 4
+  blog: true
+  tags: [lattice-boltzmann, data-oriented-design]
+- id: "openhackathons-hpc-profiler"
+  title: "Profiling with NVIDIA Nsight Tools Bootcamp"
+  provider: "Open Hackathons"
+  type: "tutorial"
+  url: "https://github.com/openhackathons-org/HPC_Profiler"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Labs that profile a small weather code, find the slow part and speed it up with OpenACC step by step. Needs C and an NVIDIA GPU."
+  quality: 4
+  tags: [profiling, nsight, openacc]
+
+# ---- Numerical analysis and linear solvers (15)
+- id: "chasnov-numerical-methods-engineers-coursera"
+  title: "Numerical Methods for Engineers"
+  provider: "HKUST / Jeffrey R. Chasnov (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/numerical-methods-engineers"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, simulation]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 40
+  summary: "Root finding, matrix algebra, integration, interpolation and differential equations with MATLAB projects. Needs basic matrix algebra, differential equations, vector calculus and some programming."
+  quality: 4
+  note: "Look for the free no-certificate option at enrolment"
+  tags: [matlab, root-finding, odes]
+- id: "chasnov-numerical-methods-libretexts"
+  title: "Numerical Methods (Chasnov)"
+  provider: "Jeffrey R. Chasnov, HKUST (LibreTexts)"
+  type: "book"
+  url: "https://math.libretexts.org/Bookshelves/Applied_Mathematics/Numerical_Methods_(Chasnov)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, simulation]
+  level: "intro"
+  cost: "free"
+  estHours: 15
+  summary: "Short free text on floating point, linear systems, least squares, interpolation, integration and ODEs. Written for engineers; needs first-year calculus."
+  quality: 4
+  tags: [numerical-methods, free-textbook]
+- id: "chasnov-scientific-computing-libretexts"
+  title: "Scientific Computing (Chasnov)"
+  provider: "Jeffrey R. Chasnov, HKUST (LibreTexts)"
+  type: "book"
+  url: "https://math.libretexts.org/Bookshelves/Scientific_Computing_Simulations_and_Modeling/Scientific_Computing_(Chasnov)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "Free notes in three parts: numerical methods, dynamical systems and chaos, and fluid dynamics. Assumes calculus and ODEs but no earlier numerical analysis."
+  quality: 4
+  tags: [chaos, cfd, free-textbook]
+- id: "downey-physical-modeling-matlab"
+  title: "Physical Modeling in MATLAB"
+  provider: "Allen B. Downey (Green Tea Press, LibreTexts)"
+  type: "book"
+  url: "https://math.libretexts.org/Bookshelves/Scientific_Computing_Simulations_and_Modeling/Physical_Modeling_in_MATLAB_(Downey)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 25
+  summary: "Teaches programming and physical simulation together, from loops to systems of differential equations. Made for people who have never programmed."
+  quality: 4
+  tags: [matlab, modelling, beginner]
+- id: "barba-engineering-computations"
+  title: "Engineering Computations (EngComp)"
+  provider: "Lorena A. Barba, Natalia Clementi"
+  type: "course"
+  url: "https://github.com/engineersCode/EngComp"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, math]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "Jupyter lessons for first-year engineers: Python, data, motion and linear algebra seen visually. Modules 1 to 4 are finished; 5 and 6 are still in progress."
+  quality: 4
+  tags: [python, jupyter, beginner]
+- id: "nptel-111107105-numerical-methods"
+  title: "Numerical Methods (NPTEL, IIT Roorkee)"
+  provider: "IIT Roorkee (NPTEL)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/111107105"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "Eight-week course of 40 lectures on errors, linear systems, interpolation, integration and differential equations, with weekly assignments. Needs school calculus and matrices."
+  quality: 4
+  tags: [numerical-methods, nptel]
+- id: "klockner-numerics-notes-cs450"
+  title: "Numerical Analysis / Scientific Computing (UIUC CS 450 notes and demos)"
+  short: "UIUC CS 450 numerics"
+  provider: "Andreas Klöckner, University of Illinois"
+  type: "course"
+  url: "https://github.com/inducer/numerics-notes"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Slides and many short Python demos that follow Heath’s textbook, from conditioning to PDEs. Needs linear algebra, calculus and Python."
+  quality: 4
+  tags: [python-demos, conditioning]
+- id: "anthonissen-numerical-linear-algebra"
+  title: "Numerical Linear Algebra"
+  provider: "Martijn Anthonissen (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLRb3xghOQGNKbUt8zIRpwrQ-SZ6aIZNvt"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 13
+  summary: "38 clear videos on how linear systems, least squares and eigenvalue problems are solved on a computer. Needs a first linear algebra course."
+  quality: 4
+  tags: [matrix-computations, eigenvalues]
+- id: "utaustin-alaff-edx"
+  title: "Advanced Linear Algebra: Foundations to Frontiers"
+  short: "UT Austin ALAFF"
+  provider: "UT Austin (edX) / Robert van de Geijn, Maggie Myers"
+  type: "course"
+  url: "https://www.edx.org/learn/linear-algebra/the-university-of-texas-at-austin-advanced-linear-algebra-foundations-to-frontiers"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math]
+  level: "advanced"
+  cost: "audit-free"
+  estHours: 160
+  summary: "Graduate numerical linear algebra over 16 weeks: orthogonality, stability, iterative solvers and eigenvalues. Needs solid undergraduate linear algebra."
+  quality: 4
+  note: "Free audit track; certificate paid"
+  tags: [stability, krylov, eigenvalues]
+- id: "wise-multigrid-methods-lectures"
+  title: "Multigrid Methods"
+  provider: "Steven M. Wise (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLRC4Oo56zlKk4oq6_nl38iy_R-12oOXj4"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 66
+  summary: "54 graduate lectures on the theory of multigrid, the fast solver behind many PDE codes. Needs numerical linear algebra and finite elements."
+  quality: 4
+  tags: [multigrid, convergence-theory]
+- id: "falgout-introduction-algebraic-multigrid"
+  title: "An Introduction to Algebraic Multigrid"
+  provider: "Robert D. Falgout, LLNL (2006)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/897960"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Ten-page introduction to multigrid that needs only the matrix and no mesh, by a hypre author. Read after you know Gauss-Seidel."
+  quality: 4
+  tags: [algebraic-multigrid, solvers]
+- id: "pyamg-examples"
+  title: "PyAMG Examples"
+  provider: "PyAMG developers"
+  type: "repo"
+  url: "https://github.com/pyamg/pyamg-examples"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Short Python scripts that build, plot and diagnose algebraic multigrid solvers. Lets you see aggregation and smoothing on small matrices; needs NumPy and SciPy."
+  quality: 4
+  tags: [pyamg, algebraic-multigrid, python]
+- id: "petsc-newbie-tutorial-video"
+  title: "PETSc Newbie Tutorial"
+  provider: "PETSc (YouTube) / Richard Mills, Matt Knepley"
+  type: "tutorial"
+  url: "https://www.youtube.com/watch?v=rm34jR-p0xk"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "First steps with PETSc, the parallel solver library, shown by two of its developers. Needs C or Python and the idea of an iterative solver."
+  quality: 4
+  tags: [petsc, krylov, solvers]
+- id: "scipy-1-0-paper"
+  title: "SciPy 1.0: Fundamental Algorithms for Scientific Computing in Python"
+  provider: "Pauli Virtanen and others (2019)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1907.10121"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, math]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "How the main Python science library is built, tested and governed, with a tour of what it contains. Easy to read once you have used NumPy."
+  quality: 4
+  tags: [scipy, python, open-source]
+- id: "numpy-array-programming-paper"
+  title: "Array Programming with NumPy"
+  provider: "Charles R. Harris and others (2020)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2006.10256"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, languages]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Short review of arrays, indexing, broadcasting and vectorised code, with the place of NumPy in science. A good read after your first week of NumPy."
+  quality: 4
+  tags: [numpy, arrays, python]
+
+# ---- PDE methods, modelling and meshing (8)
+- id: "leveque-fvmhp-lectures"
+  title: "Finite Volume Methods for Hyperbolic Problems (FVMHP Lectures)"
+  short: "LeVeque FVM lectures"
+  provider: "Randall J. LeVeque (Clawpack Videos, YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLHJVj2zE9oLRPo7Xn1QI6WTl9QrBXLkqS"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, math]
+  level: "advanced"
+  cost: "free"
+  estHours: 17
+  summary: "The author teaches his standard book on shock waves, Riemann problems and high-resolution methods. Needs PDEs, linear algebra and a first numerical course."
+  quality: 4
+  tags: [finite-volume, riemann-problems, shocks]
+- id: "mit-18-336-numerical-pde-2009"
+  title: "Numerical Methods for Partial Differential Equations (MIT 18.336, Spring 2009)"
+  short: "MIT 18.336 numerical PDEs"
+  provider: "MIT OpenCourseWare / Benjamin Seibold"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/18-336-numerical-methods-for-partial-differential-equations-spring-2009"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 100
+  summary: "Graduate course on stability, spectral methods, conservation laws and level sets, with notes, problem sets and projects. Needs PDEs and MATLAB."
+  quality: 4
+  tags: [stability, spectral-methods, problem-sets]
+- id: "rutgers-haule-computational-physics"
+  title: "Computational Physics Course in Python (Rutgers, 2021)"
+  provider: "Kristjan Haule, Rutgers (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLXmUYdQdC9IGv61Y1lhGBH0NsDQRdwcJE"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 36
+  summary: "26 full lectures that code real physics problems in Python and speed them up. Needs university physics, calculus and some Python."
+  quality: 4
+  tags: [python, physics, performance]
+- id: "geneva-simulation-natural-processes"
+  title: "Simulation and Modeling of Natural Processes"
+  provider: "University of Geneva / Bastien Chopard (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/modeling-simulation-natural-processes"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, physics]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 20
+  summary: "Eight modules on modelling ideas, Monte Carlo, cellular automata, lattice Boltzmann, particles and agents in Python. Needs only basic programming and maths."
+  quality: 4
+  note: "Look for the free no-certificate option at enrolment"
+  tags: [modelling, lattice-boltzmann, agents]
+- id: "sayama-modeling-complex-systems"
+  title: "Introduction to the Modeling and Analysis of Complex Systems"
+  provider: "Hiroki Sayama (OpenSUNY, LibreTexts)"
+  type: "book"
+  url: "https://math.libretexts.org/Bookshelves/Scientific_Computing_Simulations_and_Modeling/Introduction_to_the_Modeling_and_Analysis_of_Complex_Systems_(Sayama)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, math]
+  level: "intro"
+  cost: "free"
+  estHours: 45
+  summary: "Free textbook that models everything in Python: dynamics, chaos, cellular automata, fields, networks and agents. Needs calculus and basic linear algebra."
+  quality: 4
+  tags: [complex-systems, python, networks]
+- id: "shewchuk-delaunay-mesh-generation"
+  title: "Lecture Notes on Delaunay Mesh Generation"
+  short: "Shewchuk: Delaunay meshing"
+  provider: "Jonathan Richard Shewchuk, UC Berkeley (2012)"
+  type: "book"
+  url: "https://people.eecs.berkeley.edu/~jrs/meshpapers/delnotes.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, math]
+  level: "advanced"
+  cost: "free"
+  estHours: 30
+  summary: "139 pages on building triangle and tetrahedron meshes with proven quality by Delaunay refinement, by the author of Triangle. Needs algorithms and geometry proofs."
+  quality: 4
+  tags: [meshing, delaunay, computational-geometry]
+- id: "shewchuk-good-linear-finite-element"
+  title: "What Is a Good Linear Finite Element?"
+  provider: "Jonathan Richard Shewchuk, UC Berkeley (2002)"
+  type: "paper"
+  url: "https://people.eecs.berkeley.edu/~jrs/papers/elemj.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, math]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "Explains which element shapes hurt accuracy and which hurt the solver, and why these are not the same. Needs finite element basics."
+  quality: 4
+  tags: [mesh-quality, finite-elements]
+- id: "triangle-mesh-generator"
+  title: "Triangle: A Two-Dimensional Quality Mesh Generator and Delaunay Triangulator"
+  short: "Triangle mesh generator"
+  provider: "Jonathan Richard Shewchuk"
+  type: "tool"
+  url: "https://www.cs.cmu.edu/~quake/triangle.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Small C program that turns an outline into a good triangle mesh, with a clear manual and pictures. An easy way to make your first meshes."
+  quality: 4
+  tags: [meshing, triangulation, finite-elements]
+
+# ---- Particle methods and Monte Carlo (8)
+- id: "mocz-nbody-python"
+  title: "Create Your Own N-body Simulation (With Python)"
+  provider: "Philip Mocz, Princeton University"
+  type: "repo"
+  url: "https://github.com/pmocz/nbody-python"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, physics]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "One short NumPy file that moves stars under gravity and plots them live. A fine first simulation to read, run and change."
+  quality: 4
+  tags: [n-body, numpy, beginner]
+- id: "barba-fmm-tutorial"
+  title: "FMM tutorial"
+  provider: "Barba Group"
+  type: "tutorial"
+  url: "https://github.com/barbagroup/FMM_tutorial"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Six notebooks that go from direct summation to multipole expansions, a tree and a fast treecode; they stop before the full FMM. From 2016, so expect small fixes. Needs Python and multivariable calculus."
+  quality: 4
+  tags: [treecode, fast-multipole, jupyter]
+- id: "price-sph-and-mhd-review"
+  title: "Smoothed Particle Hydrodynamics and Magnetohydrodynamics"
+  provider: "Daniel J. Price, Monash University (2010)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1012.1885"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "Derives SPH from the density estimate, clears up common myths and extends it to magnetic fluids. Needs fluid equations and some Lagrangian mechanics."
+  quality: 4
+  tags: [sph, mhd, plasma]
+- id: "dehnen-read-nbody-review"
+  title: "N-body Simulations of Gravitational Dynamics"
+  provider: "Walter Dehnen, Justin Read (2011)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1105.1082"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "28-page review of time steps, softening, tree codes and collisional clusters. Needs classical mechanics and some programming."
+  quality: 4
+  tags: [n-body, tree-codes, integrators]
+- id: "walter-barkema-monte-carlo-intro"
+  title: "An Introduction to Monte Carlo Methods"
+  provider: "Jean-Charles Walter, Gerard Barkema (2014)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1404.0209"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "19-page summer school notes that explain ergodicity and detailed balance with the Ising model. Needs probability and a little statistical physics."
+  quality: 4
+  tags: [ising-model, metropolis]
+- id: "speagle-conceptual-mcmc"
+  title: "A Conceptual Introduction to Markov Chain Monte Carlo Methods"
+  provider: "Joshua S. Speagle (2019)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1909.12313"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, simulation]
+  level: "intro"
+  cost: "free"
+  estHours: 5
+  summary: "Explains what MCMC is for and why it works before giving recipes, with many pictures. Needs basic probability and integrals."
+  quality: 4
+  tags: [mcmc, bayesian, sampling]
+- id: "pal-finite-markov-chains-monte-carlo"
+  title: "Finite Markov Chains and Monte-Carlo Methods: An Undergraduate Introduction"
+  short: "Finite Markov chains book"
+  provider: "Soumik Pal, Tim Mesikepp (2025)"
+  type: "book"
+  url: "https://arxiv.org/abs/2510.14165"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math]
+  level: "intro"
+  cost: "free"
+  estHours: 45
+  summary: "Free 246-page undergraduate textbook from first chains to mixing times and Monte Carlo. Needs only basic probability and linear algebra."
+  quality: 4
+  tags: [markov-chains, free-textbook]
+- id: "giles-multilevel-monte-carlo"
+  title: "Multilevel Monte Carlo Methods"
+  provider: "Michael B. Giles (2013)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1304.5472"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Review by the method’s main author: do most samples on cheap coarse grids and few on fine ones. Needs probability and numerical ODEs or PDEs."
+  quality: 4
+  tags: [multilevel-monte-carlo, variance-reduction]
+
+# ---- Uncertainty, inverse problems and data assimilation (9)
+- id: "mit-12-s990-quantifying-uncertainty"
+  title: "Quantifying Uncertainty (MIT 12.S990, Fall 2012)"
+  short: "MIT 12.S990 uncertainty"
+  provider: "MIT OpenCourseWare / Sai Ravela"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/12-s990-quantifying-uncertainty-fall-2012"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, math]
+  level: "advanced"
+  cost: "free"
+  estHours: 25
+  summary: "Nine lecture PDFs on Bayesian models, MCMC sampling, ensemble and particle filters and graphical models, with two student projects. No problem sets; needs probability and linear algebra."
+  quality: 4
+  tags: [uncertainty-quantification, bayesian]
+- id: "purdue-me539-scientific-ml"
+  title: "Introduction to Scientific Machine Learning (Purdue ME 539)"
+  short: "Purdue ME 539 SciML"
+  provider: "Ilias Bilionis, Purdue University"
+  type: "course"
+  url: "https://github.com/PredictiveScienceLab/data-analytics-se"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 100
+  summary: "Notebooks and homework from probability review to uncertainty propagation, Gaussian processes and physics-informed networks. The videos are for enrolled students only."
+  quality: 4
+  tags: [uncertainty-quantification, gaussian-processes]
+- id: "salib-sensitivity-analysis"
+  title: "SALib: Sensitivity Analysis Library in Python"
+  provider: "SALib developers"
+  type: "repo"
+  url: "https://github.com/SALib/SALib"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Python tools for Sobol, Morris and other sensitivity methods: find which inputs drive a model. Works with any simulation you can call; needs NumPy."
+  quality: 4
+  tags: [sensitivity-analysis, sobol, python]
+  reference: true
+- id: "saltelli-sensitivity-analyses-false"
+  title: "Why So Many Published Sensitivity Analyses Are False"
+  provider: "Andrea Saltelli and others (2017)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1711.11359"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, math]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Checks published papers and finds that many vary one input at a time and so miss interactions. Short, readable and a warning worth having early."
+  quality: 4
+  tags: [sensitivity-analysis, research-practice]
+- id: "stuart-inverse-problems-bayesian"
+  title: "Inverse Problems: A Bayesian Perspective"
+  short: "Stuart: Bayesian inversion"
+  provider: "Andrew M. Stuart (Acta Numerica, 2010)"
+  type: "paper"
+  url: "https://www.cambridge.org/core/journals/acta-numerica/article/inverse-problems-a-bayesian-perspective/587A3A0D480A1A7C2B1B284BCEDF7E23"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, simulation]
+  level: "advanced"
+  cost: "paid"
+  estHours: 25
+  summary: "The standard reference for treating inverse problems in PDEs as Bayesian statistics. Needs PDEs, probability and functional analysis."
+  quality: 5
+  priority: 1
+  tags: [inverse-problems, bayesian, acta-numerica]
+  note: "Paid"
+- id: "dtu-02906-inverse-problems"
+  title: "Introduction to Inverse Problems (DTU 02906)"
+  provider: "Technical University of Denmark (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLMn2aW3wpAtMnYBVsPHF5n1Z0uMBvrVt8"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 7
+  summary: "13 videos on why working backwards from data is unstable and how to choose the right amount of regularisation. Chapter 4 is missing and one video is out of order. Needs linear algebra and the SVD."
+  quality: 4
+  tags: [inverse-problems, regularisation]
+- id: "nansen-da-tutorials-enkf"
+  title: "Intro to Data Assimilation (DA) and the EnKF"
+  short: "EnKF notebooks"
+  provider: "Nansen Center (Patrick Raanes)"
+  type: "tutorial"
+  url: "https://github.com/nansencenter/DA-tutorials"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, math]
+  level: "intro"
+  cost: "free"
+  estHours: 12
+  summary: "Interactive notebooks from Bayes’ rule to the ensemble Kalman filter, runnable in the browser. Needs basic calculus, matrices, random variables and NumPy."
+  quality: 4
+  tags: [data-assimilation, enkf, jupyter]
+- id: "carrassi-data-assimilation-geosciences"
+  title: "Data Assimilation in the Geosciences: An Overview of Methods, Issues, and Perspectives"
+  provider: "Alberto Carrassi, Marc Bocquet, Laurent Bertino, Geir Evensen (2017)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1709.02798"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, math]
+  level: "advanced"
+  cost: "free"
+  estHours: 12
+  summary: "79-page review of how forecasts blend models with observations, from Kalman filters to ensemble-variational methods. Needs probability and linear algebra."
+  quality: 4
+  tags: [data-assimilation, weather, review]
+- id: "law-stuart-data-assimilation"
+  title: "Data Assimilation: A Mathematical Introduction"
+  provider: "Kody Law, Andrew Stuart, Konstantinos Zygalakis (2015)"
+  type: "book"
+  url: "https://arxiv.org/abs/1506.07825"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "Free book-length notes that treat smoothing and filtering with proofs and MATLAB programs. Needs probability, dynamical systems and analysis."
+  quality: 4
+  tags: [data-assimilation, filtering, free-textbook]
+
+# ---- Julia, Fortran and C++ for science (11)
+- id: "uct-julia-scientific-programming"
+  title: "Julia Scientific Programming"
+  provider: "University of Cape Town (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/julia-programming"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, simulation]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 20
+  summary: "First course in Julia in four modules, about 20 hours: syntax, plotting, notebooks and real Ebola epidemic data. Made as a first programming language. Skip the Juno setup videos; that editor is discontinued."
+  quality: 4
+  note: "Look for the free no-certificate option at enrolment"
+  tags: [julia, beginner]
+- id: "pc2-julia-for-hpc-2025"
+  title: "Introduction to Julia for HPC 2025"
+  provider: "Paderborn Center for Parallel Computing PC2 (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLKNFQamVSA_t7VSfBK3Ns4KH_6n3aXvX5"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "Eight recorded sessions on making Julia fast and then parallel. Needs programming experience; Julia basics help."
+  quality: 4
+  tags: [julia, hpc, multithreading]
+- id: "eth-pdes-parallel-gpus-julia"
+  title: "Solving PDEs in Parallel on GPUs with Julia (ETH 101-0250-00)"
+  short: "ETH: PDEs on GPUs"
+  provider: "ETH Zurich / Ludovic Räss, Mauro Werder, Ivan Utkin, Samuel Omlin"
+  type: "course"
+  url: "https://github.com/eth-vaw-glaciology/course-101-0250-00"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 90
+  summary: "Lecture scripts and exercises from a 1D diffusion loop to multi-GPU solvers, with testing and Git on the way. Needs calculus and some programming."
+  quality: 4
+  tags: [julia, gpu, stencil, multi-gpu]
+- id: "julia-fresh-approach-numerical-computing"
+  title: "Julia: A Fresh Approach to Numerical Computing"
+  provider: "Jeff Bezanson, Alan Edelman, Stefan Karpinski, Viral B. Shah (2014)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1411.1607"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "The creators explain how types and multiple dispatch let a friendly language run fast. Needs some programming in any numerical language."
+  quality: 4
+  tags: [julia, multiple-dispatch, language-design]
+- id: "jorgensen-fortran-95-2003-2008"
+  title: "Introduction to Programming using Fortran 95/2003/2008"
+  short: "Modern Fortran textbook"
+  provider: "Ed Jorgensen, UNLV (LibreTexts)"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Computer_Science/Programming_Languages/Introduction_to_Programming_using_Fortran_95_2003_2008_(Jorgensen)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, simulation]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "Free first programming book in modern Fortran, with quizzes and projects, from variables to modules and recursion. No earlier programming needed."
+  quality: 4
+  tags: [fortran, beginner, free-textbook]
+- id: "state-of-fortran-2022"
+  title: "The State of Fortran"
+  provider: "Laurence Kedward and others (2022)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2203.15110"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, simulation]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Twelve pages on why Fortran is still used and how its new tools and community grew. Written by people leading that effort."
+  quality: 4
+  tags: [fortran, ecosystem]
+- id: "cern-hsf-cpp-course"
+  title: "C++ Course (CERN / HSF)"
+  provider: "HEP Software Foundation, Sebastien Ponce (CERN)"
+  type: "course"
+  url: "https://github.com/hsf-training/cpluspluscourse"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "The C++ course taught at CERN: an essentials and a full slide set with exercises, kept up to recent standards. Best if you know another language first."
+  quality: 4
+  tags: [cpp, exercises, cern]
+- id: "ucl-research-computing-cpp"
+  title: "Research Computing with C++"
+  provider: "UCL Advanced Research Computing"
+  type: "course"
+  url: "https://github.com/UCL-ARC/research-computing-with-cpp"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Postgraduate course notes on modern C++, tooling, performance, OpenMP and MPI, all in one place. Needs solid programming experience in some language; a little C or C++ helps."
+  quality: 4
+  tags: [cpp, openmp, mpi, performance]
+- id: "mit-18-s096-performance-computing-julia"
+  title: "Performance Computing in a High Level Language (MIT 18.S096, IAP 2018)"
+  short: "MIT 18.S096 fast Julia"
+  provider: "MIT / Steven G. Johnson, Alan Edelman"
+  type: "course"
+  url: "https://github.com/mitmath/18S096"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "Why some high-level code is fast: registers, boxes, type stability and caches, shown in Julia notebooks with two problem sets. Most notebooks predate Julia 1.0, so expect to fix code. Needs programming and linear algebra."
+  quality: 4
+  tags: [julia, performance, problem-sets]
+- id: "mit-12-010-scientific-programming"
+  title: "Computational Methods of Scientific Programming (MIT 12.010, Fall 2011)"
+  short: "MIT 12.010 science coding"
+  provider: "MIT OpenCourseWare / Thomas Herring, Chris Hill"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/12-010-computational-methods-of-scientific-programming-fall-2011/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, simulation]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "Compares Fortran, C, C++, MATLAB and Mathematica on the same kinds of science problem, with notes, problem sets and solutions. Good first science coding course."
+  quality: 4
+  tags: [fortran, cpp, matlab, problem-sets]
+
+# ---- Research software, data files and visualization (9)
+- id: "ucl-research-software-engineering-python"
+  title: "Research Software Engineering with Python"
+  provider: "UCL"
+  type: "course"
+  url: "https://github.com/UCL/rsd-engineeringcourse"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Course notebooks on Git, testing, packaging, documentation and performance for people who write science code. Includes a quick Python introduction, but expects earlier programming experience and the Unix shell."
+  quality: 4
+  tags: [research-software, testing, git]
+- id: "ideas-hpc-best-practices-webinars"
+  title: "HPC Best Practices Webinar Series"
+  provider: "IDEAS Productivity (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLuWzStas9iWEZ9XaP2TU-EpxFCwMefp_d"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "About 100 one-hour talks on testing, refactoring, performance and teamwork in large science codes. Pick by topic rather than watching in order."
+  quality: 4
+  reference: true
+  tags: [research-software, testing, hpc]
+- id: "jhu-reproducible-research-coursera"
+  title: "Reproducible Research"
+  provider: "Johns Hopkins University / Roger D. Peng (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/reproducible-research"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, simulation]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 8
+  summary: "How to publish an analysis that others can rerun, using R and knitr. Short and practical; needs basic R."
+  quality: 4
+  note: "Look for the free no-certificate option at enrolment"
+  tags: [reproducibility, r, knitr]
+- id: "ten-rules-robust-research-software"
+  title: "Ten Simple Rules for Making Research Software More Robust"
+  provider: "Morgan Taschuk, Greg Wilson (2016)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1610.04546"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, simulation]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Plain checklist for code that must run on someone else’s computer: versions, options, errors and tests. Read before you share your first science script."
+  quality: 4
+  tags: [research-software, checklist]
+- id: "boettiger-docker-reproducible-research"
+  title: "An Introduction to Docker for Reproducible Research, with Examples from the R Environment"
+  provider: "Carl Boettiger (2014)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1410.0846"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, devops]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Explains why old analyses stop running and how containers help. Docker itself has changed since 2014, but the reasons have not."
+  quality: 4
+  tags: [docker, reproducibility]
+- id: "hdf5-tutorial-notebooks"
+  title: "HDF5 Tutorial"
+  provider: "The HDF Group"
+  type: "tutorial"
+  url: "https://github.com/HDFGroup/hdf5-tutorial"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, systems]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "Notebooks on the file format most simulations use, from a first file to parallel and cloud access. Runs in the browser; the Python part is the easiest start."
+  quality: 4
+  tags: [hdf5, data-formats, jupyter]
+- id: "apes-paraview-beginner-tutorial"
+  title: "ParaView Beginner Tutorial"
+  provider: "APES-suite (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLPOCtUdJ08Ml13D0Y6041SgZ1LWBvwCdC"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation]
+  level: "intro"
+  cost: "free"
+  estHours: 1.5
+  summary: "15 short lessons that take you from opening a file to slices, streamlines, glyphs and line plots in ParaView. The playlist skips lesson 15 and lists lesson 3 twice. No earlier experience needed."
+  quality: 4
+  tags: [paraview, visualization, beginner]
+- id: "pyvista-tutorial"
+  title: "3D Visualization with PyVista (tutorial)"
+  provider: "PyVista developers"
+  type: "tutorial"
+  url: "https://github.com/pyvista/pyvista-tutorial"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, graphics]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "Lessons and exercises that plot meshes, slices and flow fields in a few lines of Python. Needs basic Python; no VTK knowledge."
+  quality: 4
+  tags: [pyvista, vtk, python, meshes]
+- id: "laramee-flow-visualization-intro"
+  title: "A Concise Introduction to Visualization of Flow Simulation Data"
+  provider: "Robert S. Laramee (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=IpI8qax04CY"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [simulation, graphics]
+  level: "intro"
+  cost: "free"
+  estHours: 0.6
+  summary: "34-minute tour of arrows, streamlines, textures and surfaces for showing fluid flow, and when each one helps. No special background needed."
+  quality: 4
+  tags: [flow-visualization, streamlines]

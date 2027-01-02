@@ -1,0 +1,1389 @@
+# Artificial intelligence foundations: statistics, Bayesian and probabilistic machine learning, causal inference,
+# learning theory, optimisation, information theory, speech and audio, computer vision, graphs, time series,
+# classical and tabular machine learning, interpretability, retrieval and data quality.
+# Added by the library curator on 2027-01-02; every link opened with curl that day, GitHub repositories with a
+# shallow clone. Some books are linked at their authors' repository, which holds the full text or notebooks.
+
+# ---- Statistics and data science foundations (13)
+
+- id: "data8-computational-inferential-thinking"
+  title: "Computational and Inferential Thinking: The Foundations of Data Science (2nd ed.)"
+  short: "Data 8 textbook"
+  provider: "UC Berkeley (Ani Adhikari, John DeNero, David Wagner)"
+  type: "book"
+  url: "https://github.com/data-8/textbook"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, ai]
+  level: "intro"
+  cost: "free"
+  estHours: 80
+  summary: "Start here with no statistics and no code: 18 chapters of Python notebooks teach tables, sampling, bootstrap tests, regression and classification. The text of Berkeley's Data 8."
+  quality: 5
+  priority: 1
+  tags: [statistics, data-science]
+
+- id: "learning-data-science-lau-gonzalez-nolan"
+  title: "Learning Data Science"
+  provider: "Sam Lau, Joseph Gonzalez, Deborah Nolan (O'Reilly, free edition)"
+  type: "book"
+  url: "https://github.com/DS-100/textbook"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 90
+  summary: "The next book after Data 8: sampling bias, messy files, SQL, loss functions, regression and classification over 21 chapters. Needs Python, gradients and matrix algebra."
+  quality: 4
+  tags: [data-science, statistics, data-quality]
+
+- id: "think-stats-3e-notebooks"
+  title: "Think Stats (3rd ed.)"
+  provider: "Allen B. Downey"
+  type: "book"
+  url: "https://github.com/AllenDowney/ThinkStats"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, ai]
+  level: "intro"
+  cost: "free"
+  estHours: 45
+  summary: "Statistics for people who can program a little: 15 notebooks that work real survey data, from distributions to regression, time series and survival analysis, each with a solutions version."
+  quality: 4
+  tags: [statistics]
+
+- id: "openintro-introduction-to-modern-statistics"
+  title: "Introduction to Modern Statistics (2nd ed.)"
+  provider: "OpenIntro (Mine Çetinkaya-Rundel, Johanna Hardin)"
+  type: "book"
+  url: "https://github.com/OpenIntroStat/ims"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math]
+  level: "intro"
+  cost: "free"
+  estHours: 90
+  summary: "A first statistics course that explains tests and intervals by simulation before formulas. Repository holds the chapters, exercises and selected answers; it links to the web edition."
+  quality: 4
+  tags: [statistics]
+
+- id: "openstax-principles-of-data-science"
+  title: "Principles of Data Science"
+  provider: "OpenStax (Rice University)"
+  type: "book"
+  url: "https://openstax.org/books/principles-data-science/pages/preface"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, math]
+  level: "intro"
+  cost: "free"
+  estHours: 90
+  summary: "One- or two-semester first text in Python: collecting data, descriptive and inferential statistics, time series, machine learning and ethics. Needs only college algebra."
+  quality: 4
+  tags: [data-science, statistics]
+
+- id: "stanford-online-introduction-to-statistics-coursera"
+  title: "Introduction to Statistics: Interpret Data and Uncertainty"
+  short: "Stanford Intro to Statistics"
+  provider: "Stanford University (Coursera), Guenther Walther"
+  type: "course"
+  url: "https://www.coursera.org/learn/stanford-statistics"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 13
+  summary: "Twelve short modules on sampling, regression, significance tests, resampling and multiple comparisons: about 4.4 hours of video plus quizzes, at beginner level."
+  quality: 4
+  tags: [statistics]
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+
+- id: "mit-14-310x-data-analysis-social-scientists"
+  title: "MIT 14.310x Data Analysis for Social Scientists (Spring 2023)"
+  short: "MIT 14.310x"
+  provider: "MIT OpenCourseWare (Esther Duflo, Sara Ellison)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/14-310x-data-analysis-for-social-scientists-spring-2023/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, ai]
+  level: "intro"
+  cost: "free"
+  estHours: 120
+  summary: "Lecture videos and problem sets in R that run from probability to regression, randomised trials, A/B tests and machine learning. Assumes high-school calculus."
+  quality: 4
+  tags: [statistics, experiment-design, causal-inference]
+
+- id: "mit-18-443-statistics-for-applications-2015"
+  title: "MIT 18.443 Statistics for Applications (Spring 2015)"
+  short: "MIT 18.443"
+  provider: "MIT OpenCourseWare (Peter Kempthorne)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 120
+  summary: "Proof-light mathematical statistics with R projects: likelihood, tests, ANOVA, regression, decision theory and Bayes. Follows Rice's book and needs calculus-based probability."
+  quality: 4
+  tags: [statistics]
+
+- id: "stanford-stats200-statistical-inference-2016"
+  title: "Stanford STATS 200: Introduction to Statistical Inference (Autumn 2016)"
+  short: "Stanford STATS 200"
+  provider: "Stanford University (Zhou Fan)"
+  type: "course"
+  url: "https://web.stanford.edu/class/stats200/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 110
+  summary: "Posted lecture notes and eight problem sets with full solutions on tests, maximum likelihood, Fisher information, Bayes and the bootstrap. Needs probability and multivariable calculus."
+  quality: 4
+  tags: [statistics, problem-sets]
+
+- id: "berkeley-data140-probability-textbook"
+  title: "Data 140 Textbook (Probability for Data Science)"
+  short: "Data 140 textbook"
+  provider: "UC Berkeley (Prob 140)"
+  type: "book"
+  url: "https://github.com/prob140/textbook"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 110
+  summary: "Probability taught with Python beside the algebra in 25 chapters of notebooks. A calculus-based partner to Data 8 for readers who want to simulate every result."
+  quality: 4
+  tags: [probability, data-science]
+
+- id: "tuebingen-mathematics-for-machine-learning-luxburg"
+  title: "Mathematics for Machine Learning (Tübingen, 2020/21)"
+  short: "Math for ML, Tübingen"
+  provider: "University of Tübingen (Ulrike von Luxburg)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL05umP7R6ij1a6KdEy8PVE9zoCv6SlHRS"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 80
+  summary: "89 recorded lectures, 41 hours, that recap linear algebra, calculus, probability and statistics for machine learning at master's level. Moves fast, with few examples and few proofs, so take it after first courses in these subjects."
+  quality: 4
+  tags: [linear-algebra, probability]
+
+- id: "steve-brunton-probability-bootcamp"
+  title: "Probability Bootcamp"
+  provider: "Steve Brunton (University of Washington)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLMrJAkhIeNNR3sNYvfgiKgcStwuPSts9V"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "44 short board lectures, 10.6 hours in all, by an engineering professor. Good as a first pass through probability or a refresher before statistics; it has calculus in places."
+  quality: 4
+  tags: [probability, statistics]
+
+- id: "statsmodels-library"
+  title: "statsmodels"
+  provider: "statsmodels developers"
+  type: "tool"
+  url: "https://github.com/statsmodels/statsmodels"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Python's classical statistics library: regression, generalised linear models, tests, ARIMA and state-space models, with dozens of worked example notebooks."
+  quality: 4
+  tags: [statistics, time-series]
+  reference: true
+
+# ---- Bayesian and probabilistic machine learning (12)
+
+- id: "think-bayes-2-downey"
+  title: "Think Bayes 2"
+  provider: "Allen B. Downey"
+  type: "book"
+  url: "https://github.com/AllenDowney/ThinkBayes2"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, ai]
+  level: "intro"
+  cost: "free"
+  estHours: 45
+  summary: "Bayes's theorem as short Python programs instead of integrals: 20 chapter notebooks from coin flips to MCMC, each with a solutions version. Needs basic Python only."
+  quality: 4
+  tags: [bayesian]
+
+- id: "bayesian-methods-for-hackers"
+  title: "Bayesian Methods for Hackers"
+  provider: "Cameron Davidson-Pilon"
+  type: "book"
+  url: "https://github.com/CamDavidsonPilon/Probabilistic-Programming-and-Bayesian-Methods-for-Hackers"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 35
+  summary: "Six finished notebook chapters that teach inference with code first and mathematics second; a seventh was never completed. Last updated in 2023, so expect small fixes to run it on today's PyMC."
+  quality: 4
+  tags: [bayesian, probabilistic-programming]
+
+- id: "coursera-ucsc-bayesian-statistics-concept-to-data"
+  title: "Bayesian Statistics: From Concept to Data Analysis"
+  short: "UCSC Bayesian Statistics"
+  provider: "University of California, Santa Cruz (Coursera), Herbert Lee"
+  type: "course"
+  url: "https://www.coursera.org/learn/bayesian-statistics"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 11
+  summary: "A short first course on priors, posteriors and conjugate models, compared with the frequentist approach; exercises in R or Excel. Know basic probability first."
+  quality: 4
+  tags: [bayesian, statistics]
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+
+- id: "bayesian-modeling-computation-python"
+  title: "Bayesian Modeling and Computation in Python"
+  short: "Bayesian Modeling in Python"
+  provider: "Osvaldo Martin, Ravin Kumar, Junpeng Lao (CRC Press, open access)"
+  type: "book"
+  url: "https://github.com/BayesianModelingandComputationInPython/BookCode_Edition1"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 80
+  summary: "Open-access text in 11 chapters on model checking, splines, time series, trees and approximate inference in PyMC and TensorFlow Probability, with some exercise solutions."
+  quality: 4
+  tags: [bayesian, probabilistic-programming]
+
+- id: "aalto-bayesian-data-analysis-course"
+  title: "Bayesian Data Analysis (Aalto CS-E5710)"
+  short: "Aalto BDA course"
+  provider: "Aalto University (Aki Vehtari)"
+  type: "course"
+  url: "https://github.com/avehtari/BDA_course_Aalto"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 130
+  summary: "The course taught by a co-author of BDA3: slides, chapter notes, lecture-video links, assignments and R and Python demos. Needs probability, calculus and some R or Python."
+  quality: 4
+  tags: [bayesian, statistics]
+
+- id: "tuebingen-probabilistic-ml-hennig-2023"
+  title: "Probabilistic Machine Learning (Tübingen, 2023)"
+  short: "Probabilistic ML, Tübingen"
+  provider: "University of Tübingen (Philipp Hennig)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL05umP7R6ij2YE8rRJSb-olDNbntAQ_Bx"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, math]
+  level: "advanced"
+  cost: "free"
+  estHours: 70
+  summary: "24 full lectures, 35 hours, that build Gaussian models, Gaussian processes and deep learning from one probabilistic view. Needs linear algebra, probability and Python."
+  quality: 4
+  tags: [bayesian, gaussian-processes]
+
+- id: "pymc-example-gallery"
+  title: "PyMC Examples"
+  provider: "PyMC developers"
+  type: "practice"
+  url: "https://github.com/pymc-devs/pymc-examples"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "More than 140 worked notebooks with PyMC: regression, mixtures, Gaussian processes, survival, causal inference and time series. Pick a case near your own problem."
+  quality: 4
+  tags: [bayesian, probabilistic-programming]
+
+- id: "exploratory-analysis-of-bayesian-models"
+  title: "Exploratory Analysis of Bayesian Models"
+  short: "Exploratory Bayes"
+  provider: "Osvaldo Martin, Oriol Abril-Pla, Jordan Deklerk (ArviZ)"
+  type: "book"
+  url: "https://github.com/arviz-devs/Exploratory-Analysis-of-Bayesian-Models"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 25
+  summary: "What to do after the sampler stops: convergence checks, predictive checks, prior sensitivity, simulation-based calibration and model comparison, with ArviZ code."
+  quality: 4
+  tags: [bayesian, diagnostics]
+
+- id: "hogg-bovy-lang-fitting-a-model-to-data"
+  title: "Data analysis recipes: Fitting a model to data"
+  short: "Fitting a model to data"
+  provider: "David W. Hogg, Jo Bovy, Dustin Lang (arXiv)"
+  type: "tutorial"
+  url: "https://arxiv.org/abs/1008.4686"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "Fits one straight line properly: errors in both axes, outliers, intrinsic scatter and the likelihood behind each choice, with exercises. Useful to anyone with lab data."
+  quality: 4
+  tags: [bayesian, data-analysis, regression]
+
+- id: "hogg-foreman-mackey-using-mcmc"
+  title: "Data analysis recipes: Using Markov Chain Monte Carlo"
+  short: "Using MCMC (recipes)"
+  provider: "David W. Hogg, Daniel Foreman-Mackey (arXiv)"
+  type: "tutorial"
+  url: "https://arxiv.org/abs/1710.06068"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "Practical MCMC from the author of emcee: what the basic sampler does, how to start and tune it, how to judge convergence, and when not to use it."
+  quality: 4
+  tags: [bayesian, mcmc]
+
+- id: "mit-6-438-algorithms-for-inference"
+  title: "MIT 6.438 Algorithms for Inference (Fall 2014)"
+  short: "MIT 6.438"
+  provider: "MIT OpenCourseWare (Devavrat Shah)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/6-438-algorithms-for-inference-fall-2014/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, math]
+  level: "advanced"
+  cost: "free"
+  estHours: 140
+  summary: "Graduate notes, problem sets and exams on graphical models: message passing, junction trees, sampling, variational methods and learning. Needs solid probability and linear algebra."
+  quality: 4
+  tags: [graphical-models, inference]
+
+- id: "cmu-10-708-probabilistic-graphical-models-2020"
+  title: "CMU 10-708 Probabilistic Graphical Models (Spring 2020)"
+  short: "CMU 10-708"
+  provider: "Carnegie Mellon University (Eric Xing)"
+  type: "course"
+  url: "https://www.cs.cmu.edu/~epxing/Class/10708-20/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, math]
+  level: "advanced"
+  cost: "free"
+  estHours: 140
+  summary: "Slides, scribe notes, lecture videos and homework from Markov properties and exact inference to variational methods and deep generative models. A graduate course."
+  quality: 4
+  tags: [graphical-models, variational-inference]
+
+# ---- Causal inference and experiments (5)
+
+- id: "causal-inference-brave-and-true"
+  title: "Causal Inference for the Brave and True"
+  short: "Causal Inference in Python"
+  provider: "Matheus Facure"
+  type: "book"
+  url: "https://github.com/matheusfacure/python-causality-handbook"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 50
+  summary: "Python notebooks, one clear story per method: experiments, graphs, instruments, matching, difference-in-differences, synthetic control and meta-learners. Needs basic regression."
+  quality: 4
+  tags: [causal-inference]
+
+- id: "harvardx-causal-diagrams-hernan"
+  title: "Causal Diagrams: Draw Your Assumptions Before Your Conclusions"
+  short: "Causal Diagrams"
+  provider: "Harvard University (edX), Miguel Hernán"
+  type: "course"
+  url: "https://www.edx.org/learn/data-analysis/harvard-university-causal-diagrams-draw-your-assumptions-before-your-conclusions"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, ai]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 22
+  summary: "Learn to draw and read causal graphs before any formula: confounding, selection bias and Simpson's paradox over nine weeks at 2 to 3 hours. No background is required."
+  quality: 4
+  tags: [causal-inference]
+
+- id: "upenn-crash-course-in-causality"
+  title: "A Crash Course in Causality: Inferring Causal Effects from Observational Data"
+  short: "A Crash Course in Causality"
+  provider: "University of Pennsylvania (Coursera), Jason Roy"
+  type: "course"
+  url: "https://www.coursera.org/learn/crash-course-in-causality"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, ai]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 18
+  summary: "Ten hours of video plus R practice on potential outcomes, causal graphs, matching, inverse probability weighting and instruments. Know basic statistics and regression."
+  quality: 4
+  tags: [causal-inference]
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+
+- id: "stanford-gsb-ml-causal-inference-short-course"
+  title: "Machine Learning & Causal Inference: A Short Course"
+  short: "ML & Causal Inference"
+  provider: "Stanford Graduate School of Business"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLxq_lXOUlvQAoWZEqhRqHNezS30lI49G-"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, math]
+  level: "advanced"
+  cost: "free"
+  estHours: 20
+  summary: "Nineteen lecture videos, 10 hours, on using machine learning to estimate treatment effects and policies. Watch after a course in regression and potential outcomes."
+  quality: 4
+  tags: [causal-inference]
+
+- id: "dagitty-causal-diagram-tool"
+  title: "DAGitty"
+  provider: "Johannes Textor"
+  type: "tool"
+  url: "https://github.com/jtextor/dagitty"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, ai]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "Draw a causal graph and the tool lists which variables to adjust for. Runs in a browser from the repository or as an R package, with short interactive lessons on d-separation."
+  quality: 4
+  tags: [causal-inference]
+  reference: true
+
+# ---- Learning theory and mathematics of data (8)
+
+- id: "luxburg-schoelkopf-statistical-learning-theory-overview"
+  title: "Statistical Learning Theory: Models, Concepts, and Results"
+  short: "SLT overview"
+  provider: "Ulrike von Luxburg, Bernhard Schölkopf (arXiv)"
+  type: "tutorial"
+  url: "https://arxiv.org/abs/0810.4752"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, math]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "A gentle, mostly non-technical tour of what generalisation means, why capacity matters and what VC theory says. Read it before any formal learning theory text."
+  quality: 4
+  tags: [learning-theory]
+
+- id: "tuebingen-statistical-machine-learning-luxburg-2020"
+  title: "Statistical Machine Learning (Tübingen, 2020)"
+  short: "Statistical ML, Tübingen"
+  provider: "University of Tübingen (Ulrike von Luxburg)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL05umP7R6ij2XCvrRzLokX6EoHWaGA2cC"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 65
+  summary: "58 lectures, 33 hours, that join methods and theory: linear models, kernels, spectral clustering and learning theory, then machine learning and society, matrix completion and the practical pipeline."
+  quality: 4
+  tags: [learning-theory, kernel-methods, clustering]
+
+- id: "cmu-10-806-foundations-of-ml-and-data-science"
+  title: "CMU 10-806 Foundations of Machine Learning and Data Science (Fall 2015)"
+  short: "CMU 10-806"
+  provider: "Carnegie Mellon University (Nina Balcan, Avrim Blum)"
+  type: "course"
+  url: "https://www.cs.cmu.edu/~ninamf/courses/806/10-806-index.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, math]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "Notes and homework with solutions on PAC learning, VC dimension, Rademacher bounds, online learning, boosting, active learning and streaming. Needs algorithms and proofs."
+  quality: 4
+  tags: [learning-theory, problem-sets]
+
+- id: "mit-18-s096-mathematics-of-data-science-bandeira"
+  title: "MIT 18.S096 Topics in Mathematics of Data Science (Fall 2015)"
+  short: "MIT 18.S096 Data Science"
+  provider: "MIT OpenCourseWare (Afonso Bandeira)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-of-data-science-fall-2015/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 100
+  summary: "Lecture notes built around open problems: PCA in high dimension, spectral clustering, concentration, compressed sensing and community detection. Needs linear algebra and probability."
+  quality: 4
+  tags: [learning-theory, high-dimensional]
+
+- id: "slivkins-introduction-to-multi-armed-bandits"
+  title: "Introduction to Multi-Armed Bandits"
+  provider: "Aleksandrs Slivkins (arXiv; Foundations and Trends)"
+  type: "book"
+  url: "https://arxiv.org/abs/1904.07272"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, math]
+  level: "advanced"
+  cost: "free"
+  estHours: 60
+  summary: "Textbook-style chapters with exercises on regret, lower bounds, Bayesian, Lipschitz, adversarial and contextual bandits. Needs probability and comfort with proofs."
+  quality: 4
+  tags: [bandits, learning-theory]
+
+- id: "foster-rakhlin-rl-interactive-decision-making"
+  title: "Foundations of Reinforcement Learning and Interactive Decision Making"
+  short: "Interactive Decision Making"
+  provider: "Dylan Foster, Alexander Rakhlin (arXiv)"
+  type: "book"
+  url: "https://arxiv.org/abs/2312.16730"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, math]
+  level: "advanced"
+  cost: "free"
+  estHours: 80
+  summary: "A statistical route from bandits through contextual and structured bandits to reinforcement learning, built on one complexity measure. Read after an introductory bandit text."
+  quality: 4
+  tags: [bandits, reinforcement-learning, learning-theory]
+
+- id: "alquier-introduction-pac-bayes-bounds"
+  title: "User-friendly introduction to PAC-Bayes bounds"
+  short: "Intro to PAC-Bayes"
+  provider: "Pierre Alquier (arXiv)"
+  type: "tutorial"
+  url: "https://arxiv.org/abs/2110.11216"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, math]
+  level: "advanced"
+  cost: "free"
+  estHours: 20
+  summary: "Explains PAC-Bayes bounds from the first inequality to their use on neural networks, assuming no prior contact with the topic. Needs probability and basic learning theory."
+  quality: 4
+  tags: [learning-theory, pac-bayes]
+
+- id: "angelopoulos-barber-bates-conformal-foundations"
+  title: "Theoretical Foundations of Conformal Prediction"
+  short: "Conformal Prediction Theory"
+  provider: "Anastasios Angelopoulos, Rina Foygel Barber, Stephen Bates (arXiv)"
+  type: "book"
+  url: "https://arxiv.org/abs/2411.11824"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 60
+  summary: "The free preprint of a Cambridge book: proofs behind conformal coverage, conditional guarantees, cross-conformal methods and online settings. Read a practical tutorial first."
+  quality: 4
+  tags: [uncertainty, conformal-prediction]
+
+# ---- Optimisation (2)
+
+- id: "cvxpy-short-course-tutorial"
+  title: "CVXPY short course (convex optimisation tutorial)"
+  short: "CVXPY short course"
+  provider: "Stanford convex optimisation group"
+  type: "tutorial"
+  url: "https://github.com/cvxgrp/cvx_short_course"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, ai]
+  level: "intro"
+  cost: "free"
+  estHours: 12
+  summary: "Write and solve real optimisation problems in Python, with no convex theory assumed: slides, a Python refresher, exercises and application notebooks such as SVMs and portfolios."
+  quality: 4
+  tags: [optimization, convex]
+
+- id: "mit-15-053-optimization-methods-management-science"
+  title: "MIT 15.053 Optimization Methods in Management Science (Spring 2013)"
+  short: "MIT 15.053"
+  provider: "MIT OpenCourseWare (James Orlin)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math]
+  level: "intro"
+  cost: "free"
+  estHours: 110
+  summary: "A first optimisation course with no formal prerequisites: linear and integer programming, networks and decision trees, with slides, tutorials, problem sets and a team project."
+  quality: 4
+  tags: [optimization, linear-programming]
+
+# ---- Information theory and compression (5)
+
+- id: "mit-6-050j-information-and-entropy"
+  title: "MIT 6.050J Information and Entropy (Spring 2008)"
+  short: "MIT 6.050J"
+  provider: "MIT OpenCourseWare (Paul Penfield, Seth Lloyd)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, physics]
+  level: "intro"
+  cost: "free"
+  estHours: 120
+  summary: "Designed for MIT first-years: bits, codes, compression, noisy channels, then entropy in physics and a look at quantum information. Notes and problem sets; mechanics is the prerequisite."
+  quality: 4
+  tags: [information-theory, entropy]
+
+- id: "baez-what-is-entropy"
+  title: "What is Entropy?"
+  provider: "John C. Baez (arXiv)"
+  type: "book"
+  url: "https://arxiv.org/abs/2409.09232"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, math]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "A 129-page elementary course in very short sections that links Shannon information to temperature and ends by computing the entropy of hydrogen gas. Needs calculus."
+  quality: 4
+  tags: [information-theory, entropy]
+
+- id: "cuhk-information-theory-yeung-coursera"
+  title: "Information Theory"
+  short: "Information Theory (CUHK)"
+  provider: "The Chinese University of Hong Kong (Coursera), Raymond Yeung"
+  type: "course"
+  url: "https://www.coursera.org/learn/information-theory"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, ee]
+  level: "advanced"
+  cost: "audit-free"
+  estHours: 37
+  summary: "Over 15 hours of proof-based video on entropy, source coding, channel capacity and rate distortion, following the first 11 chapters of Yeung's textbook. Needs probability."
+  quality: 4
+  tags: [information-theory]
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+
+- id: "stanford-ee274-data-compression-notes"
+  title: "EE274: Data Compression, course notes"
+  short: "Stanford EE274 notes"
+  provider: "Stanford University (EE274)"
+  type: "course"
+  url: "https://github.com/stanfordDataCompressionClass/notes"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "How zip files and codecs work, from Huffman and arithmetic coding to ANS, LZ77 and transform coding. Notes plus four homeworks with solutions. Needs probability and Python."
+  quality: 4
+  tags: [information-theory, compression]
+
+- id: "cmu-10-704-information-processing-and-learning"
+  title: "CMU 10-704 Information Processing and Learning (Spring 2012)"
+  short: "CMU 10-704"
+  provider: "Carnegie Mellon University (Aarti Singh)"
+  type: "course"
+  url: "https://www.cs.cmu.edu/~aarti/Class/10704/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 90
+  summary: "The bridge from information theory to machine learning: scribed notes on maximum entropy, Fano lower bounds, minimum description length and online learning, with homework."
+  quality: 4
+  tags: [information-theory, learning-theory]
+
+# ---- Speech and audio (6)
+
+- id: "velardo-audio-signal-processing-for-ml"
+  title: "Audio Signal Processing for Machine Learning"
+  short: "Audio Signal Processing ML"
+  provider: "Valerio Velardo (The Sound of AI)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL-wATfeyAMNqIee7cH3q1bh4QJFAaeNv0"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 22
+  summary: "Start audio here: 23 videos, 10.4 hours, that explain waveforms, the Fourier transform, spectrograms and MFCCs with intuition and Python. Basic Python is enough."
+  quality: 4
+  tags: [audio, signal-processing]
+
+- id: "hf-audio-course"
+  title: "Hugging Face Audio Course"
+  provider: "Hugging Face"
+  type: "course"
+  url: "https://huggingface.co/learn/audio-course/chapter0/introduction"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "Hands-on units with quizzes: audio data, a music genre classifier, speech recognition, text to speech and a full application. Know deep learning and transformers; no audio needed."
+  quality: 4
+  tags: [speech, audio]
+
+- id: "upf-audio-signal-processing-music-applications"
+  title: "Audio Signal Processing for Music Applications"
+  short: "Audio DSP for Music"
+  provider: "Universitat Pompeu Fabra and Stanford University (Coursera), Xavier Serra"
+  type: "course"
+  url: "https://www.coursera.org/learn/audio-signal-processing"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, ee]
+  level: "intermediate"
+  cost: "free"
+  estHours: 50
+  summary: "Fully free course with open software: 18 hours of video plus Python assignments on the DFT, sinusoidal and harmonic models, and describing sounds. Needs some maths and Python."
+  quality: 4
+  tags: [audio, signal-processing]
+
+- id: "music-information-retrieval-notebooks"
+  title: "Music Information Retrieval notebooks (musicinformationretrieval.com)"
+  short: "MIR notebooks"
+  provider: "Steve Tjoa"
+  type: "tutorial"
+  url: "https://github.com/stevetjoa/musicinformationretrieval.com"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 25
+  summary: "Short runnable notebooks on onset and tempo tracking, chroma, MFCCs, genre classification and music synchronisation. A practical companion to a signal processing course."
+  quality: 4
+  tags: [audio, music]
+
+- id: "stanford-cs224s-spoken-language-processing-2025"
+  title: "Stanford CS224S: Spoken Language Processing (Spring 2025)"
+  short: "Stanford CS224S"
+  provider: "Stanford University (Andrew Maas)"
+  type: "course"
+  url: "https://web.stanford.edu/class/cs224s/semesters/2025-spring/syllabus"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 110
+  summary: "Lecture slides and readings on phonetics, text to speech, neural speech recognition and dialogue systems. Videos are not public; know deep learning in PyTorch first."
+  quality: 4
+  tags: [speech]
+
+- id: "tan-survey-neural-speech-synthesis"
+  title: "A Survey on Neural Speech Synthesis"
+  short: "Neural TTS survey"
+  provider: "Xu Tan, Tao Qin, Frank Soong, Tie-Yan Liu (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2106.15561"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 10
+  summary: "Maps text-to-speech as of 2021: text analysis, acoustic models, vocoders, fast, expressive and low-resource systems. Later codec and diffusion language models are not covered."
+  quality: 4
+  tags: [speech, text-to-speech]
+
+# ---- Computer vision (4)
+
+- id: "cs231n-course-notes-assignments"
+  title: "CS231n course notes and assignments"
+  short: "CS231n notes"
+  provider: "Stanford University (CS231n)"
+  type: "tutorial"
+  url: "https://github.com/cs231n/cs231n.github.io"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 45
+  summary: "The written notes many people learn neural networks from: linear classifiers, backpropagation, training advice and convolutional networks, plus assignments and a NumPy tutorial."
+  quality: 5
+  priority: 1
+  tags: [computer-vision, deep-learning]
+
+- id: "tuebingen-computer-vision-geiger"
+  title: "Computer Vision (Tübingen)"
+  short: "Computer Vision, Tübingen"
+  provider: "University of Tübingen (Andreas Geiger)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL05umP7R6ij35L2MHGzis8AEHz7mg381_"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 45
+  summary: "46 clear lectures, 22 hours: image formation, structure from motion, stereo, graphical models, learned 3D reconstruction and recognition. Needs linear algebra and deep learning basics."
+  quality: 4
+  tags: [computer-vision, 3d-vision]
+
+- id: "mit-6-801-machine-vision-horn"
+  title: "MIT 6.801 Machine Vision (Fall 2020)"
+  short: "MIT 6.801"
+  provider: "MIT OpenCourseWare (Berthold Horn)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "Vision from physics rather than learning: image formation, shape from shading, optical flow and photogrammetry by the author of Robot Vision, with problem sets and projects."
+  quality: 4
+  tags: [computer-vision]
+
+- id: "hf-community-computer-vision-course"
+  title: "Community Computer Vision Course"
+  short: "HF Computer Vision Course"
+  provider: "Hugging Face community"
+  type: "course"
+  url: "https://huggingface.co/learn/computer-vision-course/unit0/welcome/welcome"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 50
+  summary: "Twelve topic units with Colab notebooks: convolutional networks, vision transformers, multimodal and generative models, video, 3D and synthetic data. Know Python, neural networks and transformers."
+  quality: 4
+  tags: [computer-vision]
+
+# ---- Graphs and networks (4)
+
+- id: "mit-14-15j-networks-2018"
+  title: "MIT 14.15J Networks (Spring 2018)"
+  short: "MIT 14.15J Networks"
+  provider: "MIT OpenCourseWare (Mardavij Roozbehani, Evan Sadler)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/14-15j-networks-spring-2018/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 120
+  summary: "Undergraduate notes, problem sets and exams on random graphs, contagion, learning and games on networks. Take one probability course first."
+  quality: 4
+  tags: [graphs, network-science]
+
+- id: "newman-structure-function-complex-networks"
+  title: "The structure and function of complex networks"
+  short: "Complex networks review"
+  provider: "M. E. J. Newman (arXiv; SIAM Review)"
+  type: "paper"
+  url: "https://arxiv.org/abs/cond-mat/0303516"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "The classic review of network science: small worlds, degree distributions, random graph models, growth, and spreading on networks, in 58 readable pages."
+  quality: 5
+  priority: 1
+  tags: [graphs, network-science]
+
+- id: "luxburg-tutorial-spectral-clustering"
+  title: "A Tutorial on Spectral Clustering"
+  provider: "Ulrike von Luxburg (arXiv)"
+  type: "tutorial"
+  url: "https://arxiv.org/abs/0711.0189"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "The standard explanation of why eigenvectors of a graph Laplacian find clusters, from three viewpoints, with practical advice. Needs linear algebra."
+  quality: 5
+  priority: 1
+  tags: [graphs, clustering]
+
+- id: "velickovic-everything-is-connected-gnn"
+  title: "Everything is Connected: Graph Neural Networks"
+  short: "Everything is Connected"
+  provider: "Petar Veličković (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2301.08210"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Fourteen pages on graph neural networks by the author of graph attention: what they compute, the main flavours and where they are used. A good first read on the topic."
+  quality: 4
+  tags: [graphs, graph-neural-networks]
+
+# ---- Time series and forecasting (3)
+
+- id: "nptel-applied-time-series-analysis-tangirala"
+  title: "Applied Time-Series Analysis"
+  provider: "NPTEL (IIT Madras, Prof. Arun K. Tangirala)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/103106123"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 110
+  summary: "117 video lessons over twelve weeks by an engineer: stationarity, correlation functions, ARIMA and seasonal models, spectra and estimation, each illustrated in R."
+  quality: 4
+  tags: [time-series, signal-processing]
+
+- id: "suny-practical-time-series-analysis"
+  title: "Practical Time Series Analysis"
+  provider: "The State University of New York (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/practical-time-series-analysis"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, ai]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 26
+  summary: "Six weeks for scientists and engineers who meet time series by accident: autocorrelation, ARIMA, seasonality and exponential smoothing, with R labs and quizzes."
+  quality: 4
+  tags: [time-series, forecasting]
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+
+- id: "darts-time-series-library"
+  title: "Darts"
+  provider: "Unit8"
+  type: "repo"
+  url: "https://github.com/unit8co/darts"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "One fit-and-predict interface from ARIMA to transformers, plus backtesting and anomaly detection, with 30 numbered example notebooks that work as a course."
+  quality: 4
+  tags: [forecasting, time-series]
+
+# ---- Classical and tabular machine learning (11)
+
+- id: "neupert-machine-learning-for-the-sciences"
+  title: "Introduction to Machine Learning for the Sciences"
+  short: "ML for the Sciences"
+  provider: "Titus Neupert, Mark H. Fischer, Eliska Greplova, et al. (arXiv)"
+  type: "book"
+  url: "https://arxiv.org/abs/2102.04883"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, physics]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "84 pages written for STEM students new to machine learning: PCA, regression, neural networks, generative models, interpretability and reinforcement learning. Needs basic calculus."
+  quality: 4
+  tags: [machine-learning]
+
+- id: "mlcourse-ai-open-machine-learning"
+  title: "mlcourse.ai: Open Machine Learning Course"
+  short: "mlcourse.ai"
+  provider: "OpenDataScience (Yury Kashnitsky)"
+  type: "course"
+  url: "https://github.com/Yorko/mlcourse.ai"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 100
+  summary: "Ten topics of classical machine learning with articles, videos and free demo assignments with solutions: pandas, trees, linear models, boosting, time series. Extra assignments are paid."
+  quality: 4
+  tags: [machine-learning, tabular]
+
+- id: "lmu-introduction-to-machine-learning-i2ml"
+  title: "Introduction to Machine Learning (I2ML)"
+  short: "LMU I2ML"
+  provider: "LMU Munich (Statistical Learning and Data Science)"
+  type: "course"
+  url: "https://github.com/slds-lmu/lecture_i2ml"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 80
+  summary: "Carefully typeset slides, cheat sheets and quizzes, and exercises with solutions in R and Python, on supervised learning, evaluation, trees, forests and tuning."
+  quality: 4
+  tags: [machine-learning, problem-sets]
+
+- id: "nptel-introduction-to-machine-learning-ravindran"
+  title: "Introduction to Machine Learning"
+  short: "NPTEL Intro to ML"
+  provider: "NPTEL (IIT Madras, Prof. Balaraman Ravindran)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/106106139"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 100
+  summary: "71 video lessons over twelve weeks from a mathematically motivated view: regression, SVMs, trees, ensembles, graphical models, clustering and a start on reinforcement learning."
+  quality: 4
+  tags: [machine-learning]
+
+- id: "columbia-coms4995-applied-machine-learning"
+  title: "COMS W4995 Applied Machine Learning (Spring 2020)"
+  short: "Applied ML, Columbia"
+  provider: "Columbia University (Andreas Müller)"
+  type: "course"
+  url: "https://github.com/amueller/COMS4995-s20"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 80
+  summary: "Practical machine learning by a scikit-learn core developer: 21 slide decks on preprocessing, boosting, calibration, imbalance, tuning and text, and five homework sheets."
+  quality: 4
+  tags: [machine-learning, tabular]
+
+- id: "raschka-stat451-introduction-to-ml"
+  title: "STAT 451: Introduction to Machine Learning (Fall 2020)"
+  short: "STAT 451"
+  provider: "University of Wisconsin-Madison (Sebastian Raschka)"
+  type: "course"
+  url: "https://github.com/rasbt/stat451-machine-learning-fs20"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "Notes, slides and code for a first course: nearest neighbours, Python tools, trees and ensembles, then five unusually careful lectures on model evaluation."
+  quality: 4
+  tags: [machine-learning, evaluation]
+
+- id: "mitchell-machine-learning-textbook"
+  title: "Machine Learning"
+  short: "Mitchell's Machine Learning"
+  provider: "Tom M. Mitchell (McGraw Hill, 1997; free from the author)"
+  type: "book"
+  url: "https://www.cs.cmu.edu/~tom/mlbook.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 80
+  summary: "The gentle 1997 classic, free from its author with newer chapters on naive Bayes and logistic regression. Great on concepts, trees and evaluation; it predates deep learning."
+  quality: 4
+  tags: [machine-learning]
+
+- id: "cmu-10-601-introduction-to-machine-learning-2026"
+  title: "CMU 10-301/10-601 Introduction to Machine Learning (Spring 2026)"
+  short: "CMU 10-601"
+  provider: "Carnegie Mellon University (Pat Virtue, Matt Gormley)"
+  type: "course"
+  url: "https://www.cs.cmu.edu/~mgormley/courses/10601/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 150
+  summary: "Public slides, readings and homework handouts for a current core course, from decision trees to transformers and reinforcement learning. Lecture videos need a CMU login."
+  quality: 4
+  tags: [machine-learning, problem-sets]
+
+- id: "mit-15-071-analytics-edge"
+  title: "MIT 15.071 The Analytics Edge (Spring 2017)"
+  short: "The Analytics Edge"
+  provider: "MIT OpenCourseWare (Dimitris Bertsimas)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 90
+  summary: "Each method is taught through a real case in R, from wine prices to medical costs: regression, trees, text, clustering and optimisation. Videos and assignments; know basic statistics and some optimisation first."
+  quality: 4
+  tags: [tabular, machine-learning]
+
+- id: "stanford-cs246-mining-massive-data-sets"
+  title: "Stanford CS246: Mining Massive Data Sets"
+  short: "Stanford CS246"
+  provider: "Stanford University (Jure Leskovec)"
+  type: "course"
+  url: "https://web.stanford.edu/class/cs246/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 130
+  summary: "Slides, Colabs and homework bundles on Spark, similar-item search, recommenders, PageRank, graphs and streams. Page shows 2026 material; videos are for enrolled students."
+  quality: 4
+  tags: [data-mining, retrieval, graphs]
+
+- id: "tabpfn-small-tabular-classification"
+  title: "TabPFN: A Transformer That Solves Small Tabular Classification Problems in a Second"
+  short: "TabPFN"
+  provider: "Noah Hollmann, Samuel Müller, Katharina Eggensperger, Frank Hutter (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2207.01848"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "A transformer trained once on synthetic tables that then classifies small datasets in context, without tuning. The first paper in a line of tabular foundation models."
+  quality: 4
+  tags: [tabular, foundation-models]
+
+# ---- Interpretability (5)
+
+- id: "lmu-interpretable-machine-learning-course"
+  title: "Interpretable Machine Learning (LMU course)"
+  short: "LMU Interpretable ML"
+  provider: "LMU Munich (Giuseppe Casalicchio, Bernd Bischl, et al.)"
+  type: "course"
+  url: "https://github.com/slds-lmu/lecture_iml"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 50
+  summary: "Slides and exercise sheets with solutions on feature effects, feature importance, Shapley values, LIME and counterfactuals, including where each misleads. Needs a first ML course."
+  quality: 4
+  tags: [interpretability, problem-sets]
+
+- id: "explanatory-model-analysis-biecek-burzykowski"
+  title: "Explanatory Model Analysis"
+  provider: "Przemysław Biecek, Tomasz Burzykowski (CRC Press, 2021)"
+  type: "book"
+  url: "https://github.com/pbiecek/ema"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 35
+  summary: "One chapter per method, each with intuition, formula, pros and cons, and R and Python code: break-down plots, SHAP, LIME, partial dependence and residual checks."
+  quality: 4
+  tags: [interpretability, tabular]
+
+- id: "rudin-stop-explaining-black-box-models"
+  title: "Stop Explaining Black Box Machine Learning Models for High Stakes Decisions and Use Interpretable Models Instead"
+  short: "Stop Explaining Black Boxes"
+  provider: "Cynthia Rudin (arXiv; Nature Machine Intelligence)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1811.10154"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "The central argument in the field: explanations of a black box can mislead, and an interpretable model often predicts as well. Readable without heavy mathematics."
+  quality: 5
+  priority: 1
+  tags: [interpretability]
+
+- id: "integrated-gradients-axiomatic-attribution"
+  title: "Axiomatic Attribution for Deep Networks"
+  short: "Integrated Gradients"
+  provider: "Mukund Sundararajan, Ankur Taly, Qiqi Yan (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1703.01365"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Introduces integrated gradients from two simple axioms that most earlier attribution methods break. Easy to implement and now in the main toolkits."
+  quality: 5
+  priority: 1
+  tags: [interpretability, attribution]
+
+- id: "captum-pytorch-interpretability"
+  title: "Captum"
+  provider: "PyTorch (Meta)"
+  type: "tool"
+  url: "https://github.com/pytorch/captum"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Attribution methods for PyTorch models, with tutorials from the Titanic table to images, text and language models. Try it after training your first network."
+  quality: 4
+  tags: [interpretability, attribution]
+  reference: true
+
+# ---- Retrieval and recommendation (3)
+
+- id: "uiuc-text-retrieval-search-engines-zhai"
+  title: "Text Retrieval and Search Engines"
+  provider: "University of Illinois Urbana-Champaign (Coursera), ChengXiang Zhai"
+  type: "course"
+  url: "https://www.coursera.org/learn/text-retrieval"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 32
+  summary: "Nine hours of video plus quizzes on how search works: the vector space model, BM25, language models, evaluation, feedback and web search. A solid base before vector databases."
+  quality: 4
+  tags: [retrieval, search]
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+
+- id: "minnesota-recommender-systems-specialization"
+  title: "Recommender Systems Specialization"
+  short: "Recommender Systems"
+  provider: "University of Minnesota (Coursera), Joseph Konstan"
+  type: "course"
+  url: "https://www.coursera.org/specializations/recommender-systems"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 80
+  summary: "Five courses in a row: content-based, nearest-neighbour and matrix factorisation recommenders, and how to evaluate them properly."
+  quality: 4
+  tags: [recommenders]
+  note: "Paid"
+
+- id: "bruch-foundations-of-vector-retrieval"
+  title: "Foundations of Vector Retrieval"
+  provider: "Sebastian Bruch (arXiv)"
+  type: "book"
+  url: "https://arxiv.org/abs/2401.09350"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 45
+  summary: "The algorithms under a vector database: branch-and-bound trees, hashing, graph search, clustering, sketching and quantisation, with proofs. Needs algorithms and linear algebra."
+  quality: 4
+  tags: [retrieval, nearest-neighbours]
+
+# ---- Data quality and robustness (4)
+
+- id: "mit-data-centric-ai-labs"
+  title: "Introduction to Data-Centric AI: lab assignments"
+  short: "Data-Centric AI labs"
+  provider: "MIT (Introduction to Data-Centric AI class)"
+  type: "practice"
+  url: "https://github.com/dcai-course/dcai-lab"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "Nine notebooks where you improve the data instead of the model: label errors, dataset curation, outliers, class imbalance, distribution shift and privacy. Needs scikit-learn."
+  quality: 4
+  tags: [data-quality]
+
+- id: "quartz-guide-to-bad-data"
+  title: "The Quartz guide to bad data"
+  short: "Quartz guide to bad data"
+  provider: "Quartz (Christopher Groskopf)"
+  type: "article"
+  url: "https://github.com/Quartz/bad-data-guide"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "A checklist of problems found in real data, from zeros that mean missing to biased samples and mangled dates, sorted by who can fix each one. No background needed."
+  quality: 4
+  tags: [data-quality]
+  reference: true
+
+- id: "the-turing-way-handbook"
+  title: "The Turing Way"
+  provider: "The Turing Way community (The Alan Turing Institute)"
+  type: "book"
+  url: "https://github.com/the-turing-way/the-turing-way"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "A community handbook for reproducible research: version control, testing, project design, missing data, data governance and ethics. Read the chapter you need."
+  quality: 4
+  tags: [reproducibility, data-quality]
+  reference: true
+
+- id: "wilds-benchmark-distribution-shifts"
+  title: "WILDS: A Benchmark of in-the-Wild Distribution Shifts"
+  short: "WILDS"
+  provider: "Pang Wei Koh, Shiori Sagawa, et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2012.07421"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "Ten real datasets where training and test data differ by hospital, region or time, showing that models lose accuracy and that known fixes helped little."
+  quality: 4
+  tags: [robustness, distribution-shift]
