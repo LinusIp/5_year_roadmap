@@ -1,0 +1,24 @@
+id: data-structures-algorithms
+title: Data structures and algorithms
+area: software
+summary: From counting steps to graph algorithms and dynamic programming, with problems at every stage.
+sections:
+  - id: foundations
+    title: Foundations
+    topics:
+      - { id: big-o, title: Big-O and counting steps, about: "Say how running time and memory grow with the input, and compare two solutions before writing either.", resources: [mit-6-006-spring-2020-youtube, abdul-bari-algorithms-playlist] }
+      - { id: recursion, title: Recursion, resources: [erickson-algorithms] }
+      - { id: proofs, title: Loop invariants and simple correctness proofs, optional: true, resources: [dpv-algorithms] }
+  - id: linear
+    title: Linear structures
+    topics:
+      - { id: arrays, title: Arrays and strings, resources: [princeton-algorithms-part1, leetcode] }
+      - { id: linked-lists, title: Linked lists, resources: [princeton-algorithms-part1] }
+      - { id: stacks-queues, title: Stacks and queues, resources: [princeton-algorithms-part1] }
+      - { id: hashing, title: Hash tables, resources: [mit-6-006-spring-2020-youtube] }
+      - { id: two-pointers, title: Two pointers and sliding window, resources: [repo-seanprashad-leetcode-patterns] }
+  - id: graphs
+    title: Graphs
+    topics:
+      - { id: bfs-dfs, title: Breadth-first and depth-first search, resources: [course-princeton-algorithms-part2] }
+      - { id: shortest-paths, title: Shortest paths, resources: [course-princeton-algorithms-part2, cp-algorithms] }

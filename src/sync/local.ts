@@ -6,16 +6,16 @@ import { currentSettings } from '../lib/settings.ts';
 import Dexie from 'dexie';
 import type { AtlasDB } from '../db/db.ts';
 import type {
-  BlogPost, SleepNight, PortfolioState, CertState, CustomEntity, DayLog, MilestoneState, Override, PaperState, PlanPatch, ChallengeEvent, ReplanRecord, Review, StoredSettingsInput,
+  BlogPost, SleepNight, QuizDay, OwnMap, PortfolioState, CertState, CustomEntity, DayLog, MilestoneState, Override, PaperState, PlanPatch, ChallengeEvent, ReplanRecord, Review, StoredSettingsInput,
   UserItemState, WeekPick,
 } from '../db/types.ts';
 import { renderDayMarkdown, titleIndex } from '../lib/day-markdown.ts';
 import type { AppSeed } from '../seed/schema.ts';
-import { renderSleep, renderPortfolio, renderBlogPost, renderChallenges, renderDay, renderItems, renderPlan, renderProject, renderReview, renderSettings } from './files.ts';
+import { renderSleep, renderQuiz, renderMap, renderPortfolio, renderBlogPost, renderChallenges, renderDay, renderItems, renderPlan, renderProject, renderReview, renderSettings } from './files.ts';
 import type { ItemsData, PlanData } from './files.ts';
 import { markSilent } from './middleware.ts';
 import {
-  CHALLENGES_PATH, ITEMS_PATH, blogPath, dateOfBlogPath, sleepPath, dateOfSleepPath, portfolioPath, idOfPortfolioPath, PLAN_PATH, SETTINGS_PATH, dateOfLogPath, logMarkdownPath, logPath, projectPath, reviewPath,
+  CHALLENGES_PATH, ITEMS_PATH, blogPath, dateOfBlogPath, sleepPath, dateOfSleepPath, quizPath, dateOfQuizPath, mapPath, idOfMapPath, portfolioPath, idOfPortfolioPath, PLAN_PATH, SETTINGS_PATH, dateOfLogPath, logMarkdownPath, logPath, projectPath, reviewPath,
 } from './paths.ts';
 
 export interface LocalState {
@@ -33,6 +33,8 @@ export interface LocalState {
   challenges: ChallengeEvent[];
   blogPosts: BlogPost[];
   sleep: SleepNight[];
+  quizzes: QuizDay[];
+  maps: OwnMap[];
   portfolio: PortfolioState[];
   settings: StoredSettingsInput[];
 }
@@ -40,7 +42,7 @@ export interface LocalState {
 export async function readLocal(database: AtlasDB): Promise<LocalState> {
   return database.transaction(
     'r',
-    [database.dayLogs, database.itemStates, database.paperStates, database.certStates, database.milestoneStates, database.customEntities, database.overrides, database.reviews, database.weekPicks, database.replans, database.planPatches, database.challenges, database.blogPosts, database.sleep, database.portfolio, database.settings],
+    [database.dayLogs, database.itemStates, database.paperStates, database.certStates, database.milestoneStates, database.customEntities, database.overrides, database.reviews, database.weekPicks, database.replans, database.planPatches, database.challenges, database.blogPosts, database.sleep, database.quizzes, database.maps, database.portfolio, database.settings],
     async () => ({
       dayLogs: await database.dayLogs.toArray(),
       itemStates: await database.itemStates.toArray(),
@@ -56,6 +58,8 @@ export async function readLocal(database: AtlasDB): Promise<LocalState> {
       challenges: await database.challenges.toArray(),
       blogPosts: await database.blogPosts.toArray(),
       sleep: await database.sleep.toArray(),
+      quizzes: await database.quizzes.toArray(),
+      maps: await database.maps.toArray(),
       portfolio: await database.portfolio.toArray(),
       settings: await database.settings.toArray(),
     }),
@@ -79,6 +83,8 @@ export function allPaths(local: LocalState, seed: AppSeed): string[] {
   for (const log of local.dayLogs) paths.push(logPath(log.date));
   for (const post of local.blogPosts) paths.push(blogPath(post.date));
   for (const night of local.sleep) paths.push(sleepPath(night.date));
+  for (const quiz of local.quizzes) paths.push(quizPath(quiz.date));
+  for (const map of local.maps) paths.push(mapPath(map.id));
   for (const state of local.portfolio) paths.push(portfolioPath(state.id));
   for (const review of local.reviews) paths.push(reviewPath(review.id));
   for (const state of local.itemStates) if (projects.has(state.refId)) paths.push(projectPath(state.refId));
@@ -107,6 +113,18 @@ export function renderPath(path: string, local: LocalState, seed: AppSeed): stri
   if (sleepDate) {
     const night = local.sleep.find((n) => n.date === sleepDate);
     return night ? renderSleep(night) : null;
+  }
+
+  const quizDate = dateOfQuizPath(path);
+  if (quizDate) {
+    const quiz = local.quizzes.find((q) => q.date === quizDate);
+    return quiz ? renderQuiz(quiz) : null;
+  }
+
+  const mapId = idOfMapPath(path);
+  if (mapId) {
+    const map = local.maps.find((m) => m.id === mapId);
+    return map ? renderMap(map) : null;
   }
 
   const portfolioId = idOfPortfolioPath(path);
@@ -213,6 +231,21 @@ export async function writeBlogPost(database: AtlasDB, post: BlogPost): Promise<
 export async function writeSleep(database: AtlasDB, night: SleepNight): Promise<void> {
   await silently(database, [database.sleep], async () => {
     await database.sleep.put(night);
+  });
+}
+
+/** A day's quiz from GitHub. */
+export async function writeQuiz(database: AtlasDB, quiz: QuizDay): Promise<void> {
+  await silently(database, [database.quizzes], async () => {
+    await database.quizzes.put(quiz);
+  });
+}
+
+/** A roadmap of the person's own from GitHub; null when it was deleted there. */
+export async function writeMap(database: AtlasDB, map: OwnMap | null, id: string): Promise<void> {
+  await silently(database, [database.maps], async () => {
+    if (map) await database.maps.put(map);
+    else await database.maps.delete(id);
   });
 }
 

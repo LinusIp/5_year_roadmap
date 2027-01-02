@@ -7,6 +7,7 @@ import { loadCatalogue } from './lib/load-catalogue.ts';
 import { loadDesigns } from './lib/load-designs.ts';
 import { loadDocs } from './lib/load-docs.ts';
 import { loadInternships } from './lib/load-internships.ts';
+import { loadMaps } from './lib/load-maps.ts';
 import { loadAliases, loadPortfolios } from './lib/load-portfolio.ts';
 import { loadSeed } from './lib/load-seed.ts';
 import { loadArtManifest } from './lib/load-art.ts';
@@ -46,6 +47,9 @@ if (portfolio) {
   errors.push(...portfolio.errors);
   warnings.push(...portfolio.warnings);
 }
+// The clickable roadmaps (data/maps/): the shape, ids used once, every item in the Library.
+const maps = seed ? loadMaps(seed) : null;
+if (maps) errors.push(...maps.errors);
 // The illustrations' manifest (public/art/art.json, ATLAS-ART): its shape, one image per slot and theme, every
 // file present.
 const art = loadArtManifest();
@@ -88,6 +92,7 @@ const lines: [string, string | number][] = [
   ['portfolio aliases', (portfolio?.resolved.length ?? 0) + ' library ids through data/library-aliases.json'],
   ['focus sessions', (focus.sessions ?? []).length + ' (oEmbed re-checked by CI)'],
   ['daily scenes', (scenes.scenes ?? []).length + ' (every contrast check passed)'],
+  ['roadmaps', (maps?.maps.length ?? 0) + ' (' + (maps?.maps ?? []).reduce((n, m) => n + m.sections.reduce((k, s) => k + s.topics.length, 0), 0) + ' topics)'],
   ['roadmap.sh roadmaps', seed.roadmaps.length + ' (' + seed.roadmaps.reduce((n, r) => n + r.sections.reduce((m, s) => m + s.nodes.length, 0), 0) + ' nodes)'],
 ];
 console.log('/data is valid');

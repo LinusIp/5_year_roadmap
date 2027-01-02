@@ -101,6 +101,8 @@ const TABLE_SUMMARY: Partial<Record<SyncedTable, string>> = {
   challenges: 'solve a challenge',
   blogPosts: "mark the day's blog post",
   sleep: 'log sleep',
+  quizzes: 'answer the daily quiz',
+  maps: 'update roadmaps',
   portfolio: 'update the portfolio',
   settings: 'update settings',
 };

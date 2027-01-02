@@ -26,8 +26,8 @@ async function readTickLog(database: AtlasDB): Promise<TickLog> {
 
 /** Notes the ticks between two states of an item, on `date`. Call inside a transaction over itemStates and meta. */
 export async function noteTicks(before: UserItemState, after: UserItemState, date: string, database: AtlasDB = db): Promise<void> {
-  // roadmap.sh nodes are ticked by hand on the roadmaps, not studied: they stay out of the day.
-  if (after.refId.startsWith('roadmap:')) return;
+  // Topics and roadmap.sh nodes are ticked by hand on the roadmaps, not studied: they stay out of the day.
+  if (after.refId.startsWith('roadmap:') || after.refId.startsWith('map:')) return;
   const had = new Set(before.unitsDone);
   const has = new Set(after.unitsDone);
   const added = after.unitsDone.filter((u) => !had.has(u));

@@ -44,6 +44,12 @@ declare module 'virtual:atlas-internships' {
   export default goals;
 }
 
+declare module 'virtual:atlas-maps' {
+  /** The clickable roadmaps (data/maps/), by area. */
+  const maps: import('./maps.ts').RoadmapTree[];
+  export default maps;
+}
+
 declare module 'virtual:atlas-portfolio' {
   /** The portfolio (ATLAS-PORTFOLIO, ATLAS-SWE, data/portfolio/): its sets, NVIDIA first, with their docs and designs. */
   const sets: import('./portfolio.ts').PortfolioSeed[];

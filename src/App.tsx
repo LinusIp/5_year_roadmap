@@ -42,6 +42,7 @@ const BlogPost = lazy(() => import('./screens/BlogPost.tsx').then((m) => ({ defa
 const Calendar = lazy(() => import('./screens/Calendar.tsx').then((m) => ({ default: m.Calendar })));
 const Account = lazy(() => import('./screens/Account.tsx').then((m) => ({ default: m.Account })));
 const Assistant = lazy(() => import('./screens/Assistant.tsx').then((m) => ({ default: m.Assistant })));
+const Maps = lazy(() => import('./screens/Maps.tsx').then((m) => ({ default: m.Maps })));
 const DevComponents = lazy(() => import('./screens/DevComponents.tsx').then((m) => ({ default: m.DevComponents })));
 
 interface RouteDef {
@@ -71,6 +72,8 @@ const ROUTES: RouteDef[] = [
   { pattern: '/internships', render: () => <Internships /> },
   { pattern: '/portfolio', render: () => <Portfolio /> },
   { pattern: '/portfolio/:id', render: (p) => <Portfolio id={p.id!} /> },
+  { pattern: '/maps', render: () => <Maps /> },
+  { pattern: '/maps/:id', render: (p) => <Maps id={p.id!} /> },
   { pattern: '/dev/components', render: () => <DevComponents /> },
 ];
 
