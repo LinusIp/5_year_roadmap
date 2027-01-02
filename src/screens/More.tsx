@@ -26,7 +26,7 @@ const LEARN: Entry[] = [
 const PROGRESS: Entry[] = [
   { to: '/activity', title: 'Stats', meta: 'Hours, heatmap and streak', icon: 'stats' },
   { to: '/stats', title: 'Charts', meta: 'Hours per track and pace', icon: 'gauge' },
-  { to: '/reviews', title: 'Weekly reviews', meta: 'What worked and what to change', icon: 'reviews' },
+  { to: '/reviews', title: 'Weekly reviews', meta: 'What worked, what to change', icon: 'reviews' },
   { to: '/sleep', title: 'Sleep', meta: 'Last night and the week', icon: 'moon' },
   { to: '/blog', title: 'Daily log', meta: 'Today’s post', icon: 'blog' },
 ];
@@ -57,9 +57,9 @@ export function More() {
       <RowList className="mt-4" label="Learn">{rows(LEARN)}</RowList>
       <RowList className="mt-4" label="Progress">{rows(PROGRESS)}</RowList>
       <RowList className="mt-4" label="Atlas">
-        <Row icon={<IconTile icon="gear" lane={0} />} title="Settings" meta="Schedule, look, backup" to="/settings" chevron />
+        <Row icon={<IconTile icon="gear" lane={0} />} title="Settings" meta="Schedule, appearance, backup" to="/settings" chevron />
         <Row icon={<IconTile icon="shield" lane={0} />} title="Account" meta={signedIn ? 'Signed in' : 'Keep your data on every device'} to="/account" chevron />
-        <Row icon={<IconTile icon="image" lane={0} />} title="Daily photos" meta="Pin, star or skip one" to="/scenes" chevron />
+        <Row icon={<IconTile icon="image" lane={0} />} title="Daily photos" meta="Pin or star one" to="/scenes" chevron />
       </RowList>
     </Screen>
   );
