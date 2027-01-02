@@ -22,6 +22,12 @@ export const TRACK_IDS = [
   'bio',
   // Medicine and health: from anatomy to clinical medicine, public health and biomedical engineering.
   'med',
+  // Every field: the ones beyond STEM and medicine. `languages` is programming languages; these are spoken ones.
+  'business',
+  'society',
+  'world-languages',
+  'arts',
+  'trades',
 ] as const;
 /** The lanes of the curriculum (plan.yaml, the phase table): the five of the first plan and H, Hugging Face, added with
  * the fixed daily schedule. The user can add blocks of their own beyond them. */
