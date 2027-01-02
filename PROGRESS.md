@@ -39,6 +39,8 @@ with each. "Verified" means it was run, not assumed.
   18 rows removed.
 - TU Delft replaces its OpenCourseWare site in February 2027: every row that links there says so and needs a recheck then.
 - The Portfolio tile in Browse all shows the total number of projects, not a sum of six numbers.
+- The assistant starts people who want to become something with intro material, and refuses a plan that holds the same item
+  twice: progress is kept per item, so the second place would be empty once the first is done.
 
 ## 2027-01-02: the assistant serves every field
 
