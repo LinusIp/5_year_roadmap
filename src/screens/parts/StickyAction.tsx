@@ -29,6 +29,12 @@ export function StickyAction({ children }: { children: ReactNode }) {
     };
   }, []);
   const docked = player.session !== null && player.docked;
+  // What takes the keyboard's focus scrolls clear of the button, never behind it.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.style.scrollPaddingBottom = 'calc(var(--tab-bar) + ' + (docked ? 340 : 96) + 'px)';
+    return () => void root.style.removeProperty('scroll-padding-bottom');
+  }, [docked]);
   return (
     <div
       className={
@@ -36,7 +42,7 @@ export function StickyAction({ children }: { children: ReactNode }) {
         'pointer-events-none sticky z-[5] -mx-5 flex bg-linear-to-b from-transparent to-bg to-25% px-5 pb-3 pt-4 transition-transform duration-150 [&>*]:pointer-events-auto [&>*]:flex-1 ' +
         (docked ? 'bottom-[calc(var(--tab-bar)+12px+232px)]' : 'bottom-[var(--tab-bar)]') +
         (access.state === 'yes' ? ' max-[760px]:pr-20' : '') +
-        (lifted ? ' -translate-y-14' : '')
+        (lifted ? ' -translate-y-16 after:absolute after:inset-x-0 after:top-full after:h-16 after:bg-bg' : '')
       }
     >
       {children}

@@ -300,8 +300,9 @@ export function Calendar() {
           </p>
           {/* A phone shows three days: the strip above says which, and reaches the other four. */}
           {view === 'week' && !wide && <WeekStrip days={weekDays} shown={days} today={now} onPick={(d) => go(d)} />}
-          {/* The time grid: a line and a label every two hours; the blocks in their lanes' colours. */}
-          <div className="tile mt-4 overflow-hidden">
+          {/* The time grid: a line and a label every two hours; the blocks in their lanes' colours.
+              Isolated, so its time line stays under the main button. */}
+          <div className="tile isolate mt-4 overflow-hidden">
             {view === 'week' && (
               <div className="flex gap-1.5 pb-2 pl-14 pr-2.5 pt-3">
                 {days.map((d) => (

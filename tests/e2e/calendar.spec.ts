@@ -1,3 +1,4 @@
+import { serveYouTube } from './focus-route.ts';
 import { expect, test } from '@playwright/test';
 import type { Browser, Locator, Page } from '@playwright/test';
 import { FakeGithub } from '../fake-github.ts';
@@ -369,4 +370,45 @@ test('the line of the current time never crosses a block\'s name', async ({ page
       expect(clear, view + ' at ' + time).toBe(true);
     }
   }
+});
+
+test('a busy event in the phone week shows its name, clear of the current time', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-09-21T10:30:00+05:00'));
+  await open(page, './#/calendar?view=week');
+  await page.getByRole('button', { name: 'Add time' }).click();
+  const sheet = page.getByRole('dialog');
+  await sheet.getByText('Busy', { exact: true }).click();
+  await sheet.getByLabel('What', { exact: true }).fill('Dentist visit');
+  await sheet.getByLabel('Starts').fill('10:15');
+  await sheet.getByRole('button', { name: 'Add busy time' }).click();
+  const busy = page.getByRole('button', { name: /^Dentist visit ?, busy, 10:15 to 11:15/ });
+  await expect(busy).toBeVisible();
+  // Under the line, or the line is only its dot: never across the name.
+  const clear = await busy.evaluate((el) => {
+    const line = el.closest('[data-calendar-grid]')!.querySelector('[data-now-line]')?.getBoundingClientRect();
+    const text = el.querySelector('[data-busy-text]')!.getBoundingClientRect();
+    return !line || line.bottom <= text.top + 1 || line.top >= text.bottom - 1;
+  });
+  expect(clear).toBe(true);
+});
+
+test('the keyboard focus never goes behind the button that stays above the tab bar', async ({ page }) => {
+  await open(page, './#/calendar?view=day');
+  const block = page.locator('[data-block="E"]');
+  await block.focus();
+  const button = (await page.getByRole('button', { name: 'Add time' }).boundingBox())!;
+  const at = (await block.boundingBox())!;
+  expect(at.y + 24).toBeLessThan(button.y);
+});
+
+test('with the Focus player docked, the main button stays above it', async ({ page }) => {
+  await serveYouTube(page);
+  await open(page, './#/focus');
+  await page.getByRole('button', { name: /^(Play )?1 A\.M Study Session/ }).first().click();
+  await expect(page.locator('iframe[data-yt-stub]')).toHaveAttribute('data-yt-state', '1');
+  await page.getByRole('link', { name: 'Calendar' }).click();
+  const player = (await page.locator('[data-focus-player="docked"]').boundingBox())!;
+  await expect.poll(async () => { const b = (await page.getByRole('button', { name: 'Add time' }).boundingBox())!; return b.y + b.height; }).toBeLessThanOrEqual(player.y);
+  // The grid's own layers (the time line, a block being dragged) stay under the button that lies over it.
+  expect(await page.locator('[data-calendar-grid]').evaluate((el) => getComputedStyle(el.parentElement!).isolation)).toBe('isolate');
 });

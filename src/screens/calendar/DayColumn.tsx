@@ -182,11 +182,22 @@ export function DayColumn({
     return at > text.top - 4 && at < Math.min(text.top + text.height, minutes * PX_PER_MIN) ? at : null;
   };
   const fitsUnder = (at: number, minutes: number): boolean => minutes * PX_PER_MIN - at >= text.height + 8;
-  // A block too short to hold its text under the line: only the line's dot is drawn then, at the edge.
-  const shortLine = blocks.some((b) => {
-    const at = crossing(b.start, b.minutes);
-    return at !== null && !fitsUnder(at, b.minutes);
-  });
+
+  /** A busy event's title goes under the current time's line too, when the line crosses it and there is room. */
+  const busyText = (e: BusyEvent): { at: number; fits: boolean } | null => {
+    const at = nowMinute === undefined ? -1 : (nowMinute - parseHm(e.start)) * PX_PER_MIN;
+    const height = size === 'three' && e.minutes >= 60 ? 36 : 20;
+    if (at < 0 || at > Math.min(height + 12, e.minutes * PX_PER_MIN)) return null;
+    return { at, fits: e.minutes * PX_PER_MIN - at >= height + 10 };
+  };
+
+  // A block or an event too short to hold its text under the line: only the line's dot is drawn then, at the edge.
+  const shortLine =
+    busy.some((e) => busyText(e)?.fits === false) ||
+    blocks.some((b) => {
+      const at = crossing(b.start, b.minutes);
+      return at !== null && !fitsUnder(at, b.minutes);
+    });
 
   return (
     <div className="relative min-w-0 flex-1" style={{ height: GRID_HEIGHT }}>
@@ -198,18 +209,21 @@ export function DayColumn({
         onPointerUp={emptyTap}
         data-testid={'grid-' + date}
       />
-      {busy.map((e) => (
-        <button
-          key={e.id}
-          type="button"
-          onClick={() => onOpenBusy(e.id)}
-          className={'absolute flex items-start overflow-hidden rounded-knob border-2 border-dashed border-[var(--outline)] text-left text-meta text-ink2 ' + (compact ? 'inset-x-0.5 px-1.5 py-1' : 'inset-x-0 px-3 py-2')}
-          style={{ top: top(parseHm(e.start)), height: Math.max(22, e.minutes * PX_PER_MIN) }}
-        >
-          <span className="truncate font-semibold">{compact ? e.title.slice(0, 3) : e.title + ' · ' + e.start}</span>
-          <span className="sr-only">{(compact ? e.title.slice(3) : '') + ', busy, ' + e.start + ' to ' + hm(parseHm(e.start) + e.minutes)}</span>
-        </button>
-      ))}
+      {busy.map((e) => {
+        const under = busyText(e);
+        return (
+          <button
+            key={e.id}
+            type="button"
+            onClick={() => onOpenBusy(e.id)}
+            className={'absolute flex items-start overflow-hidden rounded-knob border-2 border-dashed border-[var(--outline)] text-left text-meta text-ink2 ' + (compact ? 'inset-x-0.5 px-1.5 py-1' : 'inset-x-0 px-3 py-2')}
+            style={{ top: top(parseHm(e.start)), height: Math.max(22, e.minutes * PX_PER_MIN), ...(under?.fits ? { paddingTop: Math.round(under.at) + 6 } : {}) }}
+          >
+            <span data-busy-text className={'font-semibold ' + (size === 'three' && e.minutes >= 60 ? 'line-clamp-2 min-w-0 break-words leading-[1.2]' : 'truncate')}>{size === 'seven' ? e.title.slice(0, 3) : size === 'three' ? e.title : e.title + ' · ' + e.start}</span>
+            <span className="sr-only">{(size === 'seven' ? e.title.slice(3) : '') + ', busy, ' + e.start + ' to ' + hm(parseHm(e.start) + e.minutes)}</span>
+          </button>
+        );
+      })}
       {blocks.map((b) => {
         const live = drag?.block === b.id && drag.active ? drag : null;
         const start = live ? live.nextStart : b.start;
@@ -235,10 +249,10 @@ export function DayColumn({
           (state === 'done' || state === 'now' ? ' lane-fill text-[var(--on-lane)]' : ' lane-tile') +
           (state === 'planned' ? ' border-2 border-dashed border-[var(--lane-deco)]' : '') +
           (state === 'now' ? ' shadow-[0_0_0_2px_var(--under),0_0_0_4px_var(--lane)]' : '') +
-          (size === 'day' ? ' gap-0.5 rounded-knob px-3' : size === 'three' ? ' gap-0.5 rounded-box px-2 max-[389px]:px-1' : ' items-center gap-0.5 rounded-box px-0.5');
+          (size === 'day' ? ' gap-0.5 rounded-knob ' + (state === 'planned' ? 'px-2.5' : 'px-3') : size === 'three' ? ' gap-0.5 rounded-box ' + (state === 'planned' ? 'px-1.5 max-[389px]:px-0.5' : 'px-2 max-[389px]:px-1') : ' items-center gap-0.5 rounded-box px-0.5');
         const onFill = state === 'done' || state === 'now';
         const at = live ? null : crossing(start, minutes);
-        // The dashed edge takes 2 px of the padding.
+        // The dashed edge takes 2 px of the padding, here and at the sides.
         const padTop = (at !== null && fitsUnder(at, minutes) ? Math.round(at) + 6 : text.top) - (state === 'planned' ? 2 : 0);
         return (
           <div
