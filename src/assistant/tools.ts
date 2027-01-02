@@ -403,11 +403,21 @@ export const BuildPlanSchema = z.object({
   goals: z.array(z.object({ title: z.string().min(1), date: z.string() })).max(5).optional(),
 });
 
-/** The block ids the lanes take: the curriculum's first (so lane colours and icons carry on), then new ones. */
-function laneIds(existing: string[], n: number): string[] {
-  const out = existing.slice(0, n);
-  for (let i = out.length; i < n; i++) out.push('L' + (i + 1));
-  return out;
+/** A lane about writing code, and a lane of software projects: the only ones that get the app's coding extras. */
+const CODING_LANE = /\b(?:programming|coding|code|python|rust|java|javascript|typescript|go|golang|c\+\+|software|algorithms?|leetcode|machine learning|deep learning|ai|web|game dev\w*|data science)(?![\p{L}\p{N}])/iu;
+const PROJECT_LANE = /\b(?:projects?|builds?|building|portfolio)\b/i;
+
+/**
+ * The block ids the lanes take: the curriculum's first (so lane colours and icons carry on), then new ones. Two ids
+ * carry programming extras in the app, B the daily coding challenge and D the weekly software build, so they go only to
+ * a coding lane and to the project lane of a plan that has code in it: "Clinical skills" must not get a compiler to write.
+ */
+function laneIds(existing: string[], names: string[]): string[] {
+  const codes = names.some((n) => CODING_LANE.test(n));
+  const b = names.findIndex((n) => CODING_LANE.test(n) && !PROJECT_LANE.test(n));
+  const d = codes ? names.findIndex((n) => PROJECT_LANE.test(n)) : -1;
+  const plain = existing.filter((id) => id !== 'B' && id !== 'D');
+  return names.map((_, i) => (i === b && existing.includes('B') ? 'B' : i === d && existing.includes('D') ? 'D' : (plain.shift() ?? 'L' + (i + 1))));
 }
 
 /**
@@ -449,7 +459,7 @@ export function buildFullPlan(ctx: AssistantContext, input: unknown): ProposalRe
 
   /* ---- the schedule */
   const base = ctx.settings.core;
-  const ids = laneIds(base.blocks.map((b) => b.id), spec.lanes.length);
+  const ids = laneIds(base.blocks.map((b) => b.id), spec.lanes.map((l) => l.name));
   const allDays = [0, 1, 2, 3, 4, 5, 6];
   const blocks = spec.lanes.map((lane, i) => ({
     id: ids[i]!,

@@ -30,6 +30,16 @@ with each. "Verified" means it was run, not assumed.
 | – | The daily blog helper (pull request #12) | **done** |
 | – | Accounts (Google or email), Account Sync and the assistant | **done** |
 
+## 2027-01-02: the assistant serves every field
+
+- **Medicine & health** is a track (`med`) and a Library path; 42 medical rows already held moved into it.
+- The Library search understands a job or a field ("become a doctor", "biology for beginners"), weighs rare words more,
+  and says so when nothing covers the words.
+- The assistant builds around the person's own field, never pads a plan with off-topic items, and points to "Add a
+  resource" where the Library is thin. Regulated work gets a one-line note that the plan does not replace training.
+- A plan whose lanes have no material yet shows its lanes and topics on Today instead of "Nothing scheduled".
+- The daily coding challenge and the weekly software build stay in lanes about code.
+
 ## Milestone 1 — Scaffold
 
 Built:

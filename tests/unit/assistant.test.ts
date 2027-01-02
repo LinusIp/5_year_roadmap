@@ -229,6 +229,19 @@ describe('a complete plan of their own', () => {
     }
   });
 
+  it('gives the coding extras (daily challenge in B, weekly build in D) only to lanes about code', () => {
+    const lanesOf = (...names: string[]) => {
+      const built = buildFullPlan(ctx(), { ...spec, lanes: names.map((name) => ({ name, minutes: 30 })), phases: [{ ...spec.phases[0]!, items: [] }] });
+      if (!built.ok) throw new Error(built.errors.join('; '));
+      return Object.fromEntries(built.proposal.core!.templates[0]!.blocks.map((b) => [built.proposal.core!.blocks.find((x) => x.id === b.block)!.name, b.block]));
+    };
+    const medical = lanesOf('Anatomy', 'Physiology', 'Biochemistry', 'Clinical skills', 'Research project');
+    expect(Object.values(medical)).not.toContain('B');
+    expect(Object.values(medical)).not.toContain('D');
+    expect(new Set(Object.values(medical)).size).toBe(5);
+    expect(lanesOf('Maths', 'Python', 'Projects')).toMatchObject({ Python: 'B', Projects: 'D' });
+  });
+
   it('sends back a lane whose items do not fit its time', () => {
     const long = [...seed.resources].filter((r) => (r.estHours ?? 0) >= 60).slice(0, 3).map((r) => r.id);
     const tight = { ...spec, lanes: [{ name: 'Python', minutes: 15, days: [6] }], phases: [{ ...spec.phases[0]!, items: long.map((refId) => ({ lane: 1, refId })) }] };

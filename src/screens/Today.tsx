@@ -963,7 +963,32 @@ export function Today() {
           <p className="text-meta text-ink2">Nothing is planned, and the streak is safe.{logged > 0 ? ' ' + span(logged) + ' logged anyway.' : ''}</p>
         </section>
       ) : nothingPlanned ? (
-        <EmptyState action={<Button to="/plan">Open Plan</Button>}>Nothing scheduled. Open Plan to pick what you&apos;re learning.</EmptyState>
+        plan.phase && blocks.some((b) => b.targetMinutes > 0) && !ctx?.seed.plan.some((i) => i.phaseId === plan.phase!.id) ? (
+          // A plan for a field the Library does not hold: the lanes and the phase's topics are the plan until material is added.
+          <section aria-label="Today's lanes" className="tile mt-4 flex flex-col gap-1.5 p-[18px]">
+            <p className="section-label mb-0 uppercase">{plan.phase.title}</p>
+            <ul className="flex flex-col gap-1">
+              {blocks
+                .filter((b) => b.targetMinutes > 0)
+                .map((b) => (
+                  <li key={b.id} className="flex items-baseline justify-between gap-3">
+                    <span className="text-[19px] font-black">{b.def.name}</span>
+                    <span className="text-meta text-ink2">{span(b.targetMinutes)}</span>
+                  </li>
+                ))}
+            </ul>
+            {plan.phase.goal && <p className="text-meta text-ink2">{plan.phase.goal}</p>}
+            <p className="text-meta text-ink2">These lanes have no books or courses yet. Add your own in the Library, then put them on your plan.</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <Button variant="filled" to="/library">
+                Open Library
+              </Button>
+              <Button to="/plan">Open Plan</Button>
+            </div>
+          </section>
+        ) : (
+          <EmptyState action={<Button to="/plan">Open Plan</Button>}>Nothing scheduled. Open Plan to pick what you&apos;re learning.</EmptyState>
+        )
       ) : !nowBlock && clock?.kind === 'break' ? (
         // 12:00 to 18:00: the break, with the block after it underneath (a tap starts it early).
         <section aria-label="Now" className="tile mt-4 flex flex-col gap-1.5 p-[18px]">
