@@ -331,7 +331,7 @@ test('the Books shelf filters by Free / Paid, a paid book wears its badge, and "
   await openFilters(page);
   const freeCount = Number((await filterOption(page, 'Cost', 'Free').innerText()).replace(/\D/g, ''));
   await closeFilters(page);
-  await expect(page.getByRole('heading', { name: new RegExp('^' + freeCount + ' of ' + fmt(freeCount + paidCount) + '$') })).toBeVisible();
+  await expect(page.getByRole('heading', { name: new RegExp('^' + fmt(freeCount) + ' of ' + fmt(freeCount + paidCount) + '$') })).toBeVisible();
   await expect(page.getByRole('button', { name: /Patterson & Hennessy/ })).toHaveCount(0);
   await open(page, './#/library?type=book');
   await expect(page.getByRole('heading', { name: new RegExp('^' + fmt(freeCount + paidCount) + ' of ' + fmt(freeCount + paidCount) + '$') })).toBeVisible();
