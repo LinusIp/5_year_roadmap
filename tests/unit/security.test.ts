@@ -58,7 +58,8 @@ describe('Security & defence', () => {
     // adversarial ML, agent security, red-teaming tools, safety foundations).
     // +1 from the 2027b batch: RowHammer: A Retrospective (memory-system security), in the architecture file.
     // +38 on 2 January 2027, each read: security certificates, NIST frameworks, OWASP and secure-coding guides.
-    expect(tagged.length).toBe(191);
+    // +29 later that day, each read: OWASP guides and labs, supply-chain security, securing coding agents, certificates.
+    expect(tagged.length).toBe(220);
     expect(hits.length).toBeGreaterThan(150);
     const tracks = new Set<string>(hits.map((r) => r.tracks[0]!));
     for (const t of ['systems', 'devops', 'architecture', 'ai']) expect(tracks.has(t)).toBe(true);

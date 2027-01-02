@@ -66,7 +66,8 @@ describe('the rows the pass dropped', () => {
     // second reviewer).
     // 2 January 2027: 1,305 rechecked rows across medicine, science and every engineering field took it past 9,800.
     // Later that day: 1,909 more, reviewed twice, in 22 lists (software from zero to expert, every field, certificates).
-    expect(raw.resources.length).toBeLessThan(13_200);
+    // 13,689 with 551 on software engineering and GPU and inference optimization, each rechecked by a second reviewer.
+    expect(raw.resources.length).toBeLessThan(13_800);
     expect(raw.resources.length).toBeGreaterThan(7_600);
     // 30 Days of Python was graded 1 or 2, but it is on the plan (phase y1-p0, lane B) with its units and its certificate.
     expect(ids.has('30-days-of-python')).toBe(true);

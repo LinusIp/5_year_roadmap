@@ -1,0 +1,83 @@
+id: gpu-inference-optimization
+title: GPU and inference optimization
+area: ai
+summary: From your first GPU program to a measured, faster inference system. You need to be able to program; sections 3 to 5 assume an NVIDIA GPU, owned or rented.
+sections:
+  - id: how-gpus-work
+    title: How a GPU runs work
+    topics:
+      - { id: threads-throughput, title: "Threads, warps and throughput", about: "Explain why a GPU runs thousands of threads at once, and when that beats a CPU.", resources: [docs-modal-gpu-glossary, tutorial-cornell-cvw-gpu-architecture] }
+      - { id: programming-model, title: The CUDA programming model, about: "Describe grids, blocks, threads and the memory each can reach.", resources: [nvidia-blog-cuda-refresher-programming-model, video-jeremy-howard-cuda-python, paper-nickolls-scalable-cuda] }
+  - id: first-programs
+    title: First GPU programs
+    about: Pick the topic that matches the GPU you have. Mojo's puzzles run on all three makes.
+    topics:
+      - { id: first-nvidia, title: On an NVIDIA GPU, about: "Write, run and check small CUDA kernels.", resources: [practice-cis5650-project0-getting-started, practice-mojo-gpu-puzzles, practice-olcf-cuda-training-series, practice-leetgpu] }
+      - { id: first-amd, title: On an AMD GPU, optional: true, about: "Write the same kernels in HIP with ROCm.", resources: [course-csc-hip-programming, practice-rocm-examples, practice-mojo-gpu-puzzles] }
+      - { id: first-apple, title: On an Apple GPU, optional: true, about: "Run a compute kernel in Metal, then a model in MLX.", resources: [docs-apple-metal-performing-calculations-gpu, video-wwdc25-mlx-get-started, practice-mojo-gpu-puzzles] }
+      - { id: first-browser, title: In the browser with WebGPU, optional: true, resources: [webgpu-fundamentals, docs-onnxruntime-webgpu-ep] }
+  - id: measure-first
+    title: Measure before you change code
+    topics:
+      - { id: timing, title: Timing and bandwidth, about: "Time a kernel correctly and compare it with what the hardware can do.", resources: [nvidia-blog-cuda-performance-metrics] }
+      - { id: pytorch-profiler, title: The PyTorch profiler, about: "Read a trace, name the bottleneck, make one change and measure again.", resources: [article-hf-torch-profiler-part1, article-hf-torch-profiler-part2, practice-modal-torch-profiling] }
+      - { id: nsight, title: NVIDIA Nsight, optional: true, about: "Find stalls on the GPU timeline. The bootcamp's examples use OpenACC, so skim its basics first.", resources: [openhackathons-hpc-profiler] }
+      - { id: other-profilers, title: Profiling on AMD and Apple, optional: true, resources: [practice-amd-hpc-training-examples, video-apple-metal-profiling-m3] }
+  - id: parallel-patterns
+    title: Parallel patterns and memory
+    topics:
+      - { id: memory-layout, title: Memory layout and access, about: "Show with numbers how the order of data in memory changes a kernel's speed.", resources: [practice-cis5650-project1-flocking, docs-cuda-best-practices] }
+      - { id: scan-reduce, title: Reductions and prefix sums, about: "Build both, check them against a CPU version, then use a prefix sum to compact a stream.", resources: [article-harris-optimizing-reduction, book-gpugems3-ch39-scan, practice-cis5650-project2-stream-compaction] }
+      - { id: pmpp, title: The standard textbook, optional: true, about: "A full course in book form; paid. The community answers follow the 4th edition, so numbers can differ.", resources: [pmpp-book, practice-pmpp-exercise-solutions] }
+  - id: fast-kernels
+    title: Fast kernels for language models
+    topics:
+      - { id: matmul, title: Matrix multiplication, about: "Write a matrix multiply, tune it step by step, and say what each step fixed.", resources: [article-gordic-inside-nvidia-gpus-matmul, siboehm-cuda-matmul, course-mit-6s894-labs] }
+      - { id: triton, title: Kernels in Triton, resources: [practice-triton-docs-tutorials, tut-triton-03-matmul, triton-puzzles] }
+      - { id: flash-attention, title: FlashAttention, about: "Derive the running softmax, then write an attention kernel that never stores the full score matrix.", resources: [article-cse599m-online-softmax-flashattention, article-hf-torch-profiler-part3, repo-triton-flash-attention-umar, tutorial-triton-fused-attention] }
+  - id: where-time-goes
+    title: Where inference time goes
+    topics:
+      - { id: kv-cache-idea, title: The KV cache, about: "Explain what is cached, why decoding needs it, and how much memory it takes.", resources: [article-hf-kv-caching-explained, article-hf-kv-cache-nanovlm] }
+      - { id: inference-arithmetic, title: Arithmetic or memory bound, about: "Predict from a spec sheet which one limits prefill and which limits decode.", resources: [article-baseten-llm-inference-guide, kipply-inference-arithmetic, tool-llm-viewer, practice-harvard-mlsys-co-labs] }
+      - { id: benchmarking, title: Benchmarking an engine, about: "Measure time to first token, time between tokens and throughput without fooling yourself.", resources: [article-modal-how-to-benchmark-llm-engine, practice-llama-bench] }
+      - { id: inference-overview, title: The whole picture, resources: [book-kiely-inference-engineering, article-modal-gpu-utilization-guide, lilian-weng-inference] }
+  - id: build-engine
+    title: Build a small engine
+    topics:
+      - { id: batching, title: Continuous batching, about: "Serve several requests at once without waiting for the longest.", resources: [article-hf-continuous-batching-first-principles, article-hf-continuous-async] }
+      - { id: own-engine, title: Your own engine, about: "Load a model and serve it with a KV cache and batching, tested against the exercises.", resources: [repo-skyzh-tiny-llm, practice-tiny-vllm] }
+      - { id: inside-vllm, title: Inside vLLM, about: "Follow one request through a real engine.", resources: [article-gordic-inside-vllm, article-modal-host-overhead, docs-vllm-profiling] }
+  - id: smaller-models
+    title: Make the model smaller
+    topics:
+      - { id: quantization-ideas, title: How quantization works, resources: [visual-guide-quantization, course-dlai-quantization-in-depth, paper-white-paper-nn-quantization] }
+      - { id: quantize-model, title: Quantize a model yourself, about: "Report what it saves in memory and time, and what it costs in quality.", resources: [practice-llama-cpp-quantize, repo-llm-compressor, nvidia-blog-post-training-quantization-llms] }
+      - { id: low-bit-formats, title: FP8 and NVFP4, optional: true, resources: [article-baseten-nvfp4-quality, practice-amd-fp8-gemm-hip] }
+  - id: speculative
+    title: Speculative decoding
+    topics:
+      - { id: speculative-idea, title: Draft and verify, about: "Implement both steps and measure how many draft tokens are accepted.", resources: [article-baseten-quick-intro-speculative-decoding, practice-jaymody-speculative-sampling, practice-romsto-speculative-decoding] }
+      - { id: speculative-server, title: On a real server, about: "Turn it on, measure it, and say when it stops paying off.", resources: [docs-llama-cpp-speculative, docs-vllm-speculative-decoding, article-modal-speculation-is-all-you-need] }
+      - { id: train-draft, title: Train a draft model, optional: true, resources: [docs-vllm-speculators-tutorials, article-baseten-production-speculative-decoding] }
+  - id: load-cost
+    title: Load, targets and cost
+    topics:
+      - { id: latency-targets, title: Workloads and latency targets, resources: [article-modal-llm-workloads, paper-sarathi-serve-chunked-prefill] }
+      - { id: load-testing, title: Load testing, about: "Find the highest request rate a server handles inside its latency limits.", resources: [practice-guidellm, practice-aiperf] }
+      - { id: cost, title: Capacity and cost, about: "Turn the results into a number of GPUs and a price per token.", resources: [nvidia-blog-llm-inference-cost, practice-inferencemax] }
+  - id: scale-out
+    title: Many GPUs
+    about: The hands-on work here needs at least two data-centre GPUs, usually rented.
+    topics:
+      - { id: multi-gpu, title: Split a model over GPUs, resources: [article-baseten-multi-node-inference, paper-efficiently-scaling-transformer-inference, practice-distributed-llama] }
+      - { id: disaggregation, title: Separate prefill from decode, about: "Explain when the extra complexity helps, with measurements.", resources: [article-tng-prefill-decode-concurrent, vllm-blog-disaggregated-serving-guide, docs-ray-serve-prefill-decode, article-anyscale-pd-amd-mi325x] }
+      - { id: cluster, title: Run it on Kubernetes, optional: true, about: "Needs basic Kubernetes and Helm first.", resources: [practice-vllm-production-stack-tutorials, article-anyscale-token-aware-routing] }
+  - id: full-system
+    title: Optimize a full system
+    about: Choose one workload and take it from a first profile to a measured result.
+    topics:
+      - { id: image-models, title: A faster image model, about: "Combine precision, compilation and caching, and report the speed and quality of each.", resources: [docs-diffusers-precision-compilation, docs-diffusers-caching, practice-hf-zerogpu-ahead-of-time, article-modal-flux-3x-faster] }
+      - { id: language-serving, title: A faster language model server, resources: [article-modal-trillion-parameter-agents, article-modal-sglang-multimodal-cache, practice-amd-agentic-ai-profiling] }
+      - { id: on-your-devices, title: On laptops and in the browser, optional: true, resources: [tool-mlperf-client, article-pytorch-executorch-webgpu, video-wwdc24-accelerate-ml-metal] }
+      - { id: performance-challenge, title: A performance challenge, about: "Tune a kernel on a simulated machine and compare your result with the published targets.", resources: [repo-anthropic-original-performance-takehome] }

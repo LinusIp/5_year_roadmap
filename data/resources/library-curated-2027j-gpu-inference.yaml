@@ -1,0 +1,1338 @@
+# Atlas Library: GPU programming and inference optimization, from a first kernel to a tuned serving system.
+# Added by the library curator on 2027-01-02 to give the large inference shelf a way in: first CUDA, HIP and Metal
+# programs, profilers, guided rebuilds, measurement and cost, speculative decoding, disaggregation and faster diffusion.
+# Every link was opened on 2027-01-02: pages with curl, GitHub repositories by shallow clone.
+
+# ---- A first GPU program (6)
+
+- id: "practice-mojo-gpu-puzzles"
+  title: "Mojo GPU Puzzles"
+  short: "Mojo GPU Puzzles"
+  provider: "Modular"
+  type: "practice"
+  url: "https://github.com/modular/mojo-gpu-puzzles"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, languages]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "35 puzzles with solutions, from a first kernel to harder parallel patterns. All run on supported NVIDIA GPUs, 27 on AMD and 24 on Apple silicon; the debugging and profiling puzzles are NVIDIA only. Clone the stable branch."
+  quality: 4
+  tags: [inference, gpu-programming, mojo]
+
+- id: "practice-cis5650-project0-getting-started"
+  title: "CIS 5650 Project 0: Getting Started with CUDA"
+  short: "CIS 5650 Project 0"
+  provider: "University of Pennsylvania"
+  type: "practice"
+  url: "https://github.com/CIS5650-Fall-2026/Project0-Getting-Started"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [graphics, ai]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Fill in short CUDA programs (SAXPY, transpose, matrix multiply) and check them against a solutions branch. Fall 2026, 1 to 2 hours, NVIDIA GPU."
+  quality: 4
+  tags: [inference, cuda]
+
+- id: "practice-cis5650-project1-flocking"
+  title: "CIS 5650 Project 1: CUDA Flocking"
+  short: "CIS 5650 CUDA Flocking"
+  provider: "University of Pennsylvania"
+  type: "practice"
+  url: "https://github.com/CIS5650-Fall-2026/Project1-CUDA-Flocking"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [graphics, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "Write a boids simulation in CUDA, speed it up with a uniform grid and coherent memory access, then analyse performance. Fall 2026, NVIDIA GPU."
+  quality: 4
+  after: [practice-cis5650-project0-getting-started]
+  tags: [performance, cuda]
+
+- id: "practice-cis5650-project2-stream-compaction"
+  title: "CIS 5650 Project 2: Stream Compaction"
+  short: "CIS 5650 Compaction"
+  provider: "University of Pennsylvania"
+  type: "practice"
+  url: "https://github.com/CIS5650-Fall-2026/Project2-Stream-Compaction"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [graphics, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "Build prefix sum on the CPU, then naive and work-efficient GPU versions, and use them for stream compaction. The supplied tests check the GPU against your CPU version. Fall 2026, NVIDIA GPU."
+  quality: 4
+  after: [practice-cis5650-project1-flocking]
+  tags: [performance, cuda]
+
+- id: "practice-pmpp-exercise-solutions"
+  title: "PMPP exercise solutions in CUDA and Python"
+  short: "PMPP solutions"
+  provider: "tugot17"
+  type: "practice"
+  url: "https://github.com/tugot17/pmpp"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "Community answers to the exercises in the 4th edition of Programming Massively Parallel Processors, with CUDA code and benchmarks. The book is now in its 5th edition, so exercise numbers may differ. Needs an NVIDIA GPU; try each problem first."
+  quality: 4
+  after: [pmpp-book]
+  tags: [inference, cuda]
+
+- id: "nvidia-blog-cutile-python"
+  title: "Simplify GPU Programming with NVIDIA CUDA Tile in Python"
+  short: "CUDA Tile in Python"
+  provider: "NVIDIA Technical Blog"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/simplify-gpu-programming-with-nvidia-cuda-tile-in-python/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Introduces cuTile (CUDA 13.1, December 2025): write kernels over tiles instead of threads, with a vector-add example and Nsight Compute statistics. Needs an NVIDIA GPU of compute capability 8 or newer."
+  quality: 4
+  tags: [inference, cuda]
+
+# ---- Apple GPUs: Metal and MLX (5)
+
+- id: "video-apple-metal-compute-macbook-pro"
+  title: "Metal Compute on MacBook Pro"
+  short: "Metal compute"
+  provider: "Apple Developer (Tech Talks)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/tech-talks/10580/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Principles of high-performance Metal compute on Apple silicon, such as unified memory and keeping the GPU busy. 2021; assumes you can already write a compute kernel."
+  quality: 4
+  after: [docs-apple-metal-performing-calculations-gpu]
+  tags: [performance, metal]
+
+- id: "video-apple-metal-profiling-m3"
+  title: "Discover new Metal profiling tools for M3 and A17 Pro"
+  short: "Metal profiling tools"
+  provider: "Apple Developer (Tech Talks)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/tech-talks/111374/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [graphics, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "How to read shader cost, performance heat maps and execution history in Xcode to find what slows a Metal workload. Needs an M3 or A17 Pro device."
+  quality: 4
+  tags: [performance, metal]
+
+- id: "video-apple-gpu-advancements-m3"
+  title: "Explore GPU advancements in M3 and A17 Pro"
+  short: "Apple GPU architecture"
+  provider: "Apple Developer (Tech Talks)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/tech-talks/111375/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [graphics, hardware]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Explains how the Apple family 9 GPU allocates registers and caches dynamically, and what that means for shader occupancy. 2023."
+  quality: 4
+  tags: [performance, metal, gpu-architecture]
+
+- id: "video-wwdc25-mlx-get-started"
+  title: "Get started with MLX for Apple silicon (WWDC25)"
+  short: "WWDC25: MLX"
+  provider: "Apple Developer"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2025/315/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "First look at the MLX array framework: unified memory, lazy evaluation, compiling and custom Metal kernels, in Python and Swift. Needs an Apple silicon Mac."
+  quality: 4
+  tags: [inference, mlx]
+
+- id: "video-wwdc24-accelerate-ml-metal"
+  title: "Accelerate machine learning with Metal (WWDC24)"
+  short: "WWDC24: ML with Metal"
+  provider: "Apple Developer"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2024/10218/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Speeds up transformers on Apple GPUs with MPSGraph: fused attention, an in-place KV cache and quantized weights."
+  quality: 4
+  tags: [inference, quantization, metal]
+
+# ---- AMD GPUs: ROCm and HIP (5)
+
+- id: "course-csc-hip-programming"
+  title: "Introduction to GPU programming with HIP (CSC)"
+  short: "CSC: HIP programming"
+  provider: "CSC, IT Center for Science (Finland)"
+  type: "practice"
+  url: "https://github.com/csc-training/hip-programming"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, systems]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "Slides and exercises from a three-day course, updated May 2026: kernels, streams, memory, tracing with rocprofv3, optimization and multi-GPU. The steps assume the LUMI supercomputer; elsewhere you need your own AMD GPU and ROCm."
+  quality: 4
+  tags: [performance, rocm]
+
+- id: "practice-rocm-examples"
+  title: "ROCm Examples"
+  short: "ROCm Examples"
+  provider: "AMD"
+  type: "practice"
+  url: "https://github.com/ROCm/rocm-examples"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 12
+  summary: "Small buildable programs for ROCm 7 on Linux and Windows: HIP basics, the math libraries, applications and step-by-step tutorials. AMD GPU."
+  quality: 4
+  tags: [inference, rocm]
+
+- id: "practice-amd-hpc-training-examples"
+  title: "AMD HPC Training Examples"
+  short: "AMD HPC exercises"
+  provider: "AMD"
+  type: "practice"
+  url: "https://github.com/amd/HPCTrainingExamples"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "Exercises from AMD training events. The Profiling by example section repeats one loop: profile, read the result, change one thing, measure again. AMD Instinct GPU."
+  quality: 4
+  after: [course-csc-hip-programming]
+  tags: [performance, rocm]
+
+- id: "practice-amd-agentic-ai-profiling"
+  title: "Profiling and optimizing an AI agent on AMD Instinct GPUs"
+  short: "Profile an agent on AMD"
+  provider: "AMD AI Developer Hub"
+  type: "practice"
+  url: "https://github.com/ROCm/gpuaidev/blob/main/docs/notebooks/inference/agentic_ai_profiling.ipynb"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Notebook, September 2026: run an agent, find its slow step, fix it and prove the gain with GPU telemetry. No profiling experience assumed; AMD Instinct GPU."
+  quality: 4
+  tags: [inference, performance, rocm]
+
+- id: "practice-amd-fp8-gemm-hip"
+  title: "FP8 GEMM optimization on AMD CDNA4-based GPUs"
+  short: "FP8 GEMM in HIP"
+  provider: "AMD AI Developer Hub"
+  type: "practice"
+  url: "https://github.com/ROCm/gpuaidev/blob/main/docs/notebooks/gpu_dev_optimize/fp8_gemm_hip_cdna4.ipynb"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "Takes an 8-bit matrix multiply from a naive kernel to ping-pong scheduling, timing each version, then runs hipBLASLt once as a reference. Needs an MI350X or MI355X."
+  quality: 4
+  after: [siboehm-cuda-matmul]
+  tags: [performance, rocm]
+
+# ---- Reading a profiler and writing attention kernels (8)
+
+- id: "article-hf-torch-profiler-part1"
+  title: "Profiling in PyTorch (Part 1): A Beginner's Guide to torch.profiler"
+  short: "PyTorch profiling 1"
+  provider: "Hugging Face"
+  type: "tutorial"
+  url: "https://huggingface.co/blog/torch-profiler"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Reads a PyTorch profiler table and trace line by line, starting from one matrix multiply and add. May 2026."
+  quality: 4
+  tags: [performance, pytorch]
+
+- id: "article-hf-torch-profiler-part2"
+  title: "Profiling in PyTorch (Part 2): From nn.Linear to a Fused MLP"
+  short: "PyTorch profiling 2"
+  provider: "Hugging Face"
+  type: "tutorial"
+  url: "https://huggingface.co/blog/torch-mlp-fusion"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Profiles a linear layer, then an MLP, and shows in the trace what torch.compile and a hand-tuned kernel change. June 2026."
+  quality: 4
+  after: [article-hf-torch-profiler-part1]
+  tags: [performance, pytorch]
+
+- id: "article-hf-torch-profiler-part3"
+  title: "Profiling in PyTorch (Part 3): Attention is all you profile"
+  short: "PyTorch profiling 3"
+  provider: "Hugging Face"
+  type: "tutorial"
+  url: "https://huggingface.co/blog/torch-attention-profile"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Profiles naive attention, then the math, efficient, flash and cuDNN backends, so you can see why each is faster or slower. July 2026."
+  quality: 4
+  after: [article-hf-torch-profiler-part2]
+  tags: [inference, performance, pytorch]
+
+- id: "practice-modal-torch-profiling"
+  title: "Tracing and profiling GPU-accelerated PyTorch programs on Modal"
+  short: "Profile on a cloud GPU"
+  provider: "Modal"
+  type: "tutorial"
+  url: "https://modal.com/docs/examples/torch_profiling"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Run a PyTorch function on a rented GPU, save the trace, open it in Perfetto and improve a deliberately slow test. Needs a Modal account, no local GPU."
+  quality: 4
+  tags: [performance, pytorch]
+
+- id: "practice-triton-docs-tutorials"
+  title: "Triton Tutorials, heavily commented"
+  short: "Triton tutorials explained"
+  provider: "Evin Tunador"
+  type: "practice"
+  url: "https://github.com/evintunador/triton_docs_tutorials"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "The official Triton lessons with comments on every step, from vector add to flash attention, plus about 9 hours of video. RTX 40 series or newer advised."
+  quality: 4
+  alternatives: [triton-tutorials]
+  tags: [inference, triton]
+
+- id: "article-modal-reverse-engineer-flash-attention-4"
+  title: "We reverse-engineered Flash Attention 4"
+  short: "Inside FlashAttention-4"
+  provider: "Modal"
+  type: "article"
+  url: "https://modal.com/blog/reverse-engineer-flash-attention-4"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Follows one tile through the FlashAttention-4 kernel and explains what each group of threads does on a Blackwell GPU. September 2025."
+  quality: 4
+  after: [article-cse599m-online-softmax-flashattention]
+  blog: true
+  tags: [inference, cuda]
+
+- id: "article-pytorch-paged-attention-helion"
+  title: "Portable Paged Attention in Helion"
+  short: "Paged attention in Helion"
+  provider: "PyTorch Blog (IBM Research)"
+  type: "article"
+  url: "https://pytorch.org/blog/portable-paged-attention-in-helion/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "The vLLM team at IBM writes paged attention in Helion, autotunes it, and compares it with Triton alone and end to end in vLLM. February 2026."
+  quality: 4
+  blog: true
+  tags: [inference, compilers]
+
+- id: "docs-vllm-profiling"
+  title: "Profiling vLLM"
+  short: "Profiling vLLM"
+  provider: "vLLM"
+  type: "tutorial"
+  url: "https://docs.vllm.ai/en/latest/contributing/profiling/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Commands for tracing a running vLLM server with the PyTorch profiler and NVIDIA Nsight Systems, and for profiling its Python code. Written for vLLM developers; profiling slows a server, so keep it out of production."
+  quality: 4
+  after: [article-hf-torch-profiler-part1]
+  tags: [inference, performance]
+
+# ---- Where GPU time goes (5)
+
+- id: "article-modal-gpu-utilization-guide"
+  title: "'I paid for the whole GPU, I am going to use the whole GPU': A high-level guide to GPU utilization"
+  short: "GPU utilization guide"
+  provider: "Modal (Charles Frye)"
+  type: "article"
+  url: "https://modal.com/blog/gpu-utilization-guide"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, devops]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "Separates three numbers often confused: GPU time you pay for, time a kernel is running, and the share of peak arithmetic achieved. 2025."
+  quality: 4
+  blog: true
+  tags: [inference, performance]
+
+- id: "article-modal-host-overhead"
+  title: "Host overhead is killing your inference efficiency"
+  short: "Host overhead"
+  provider: "Modal"
+  type: "article"
+  url: "https://modal.com/blog/host-overhead-inference-efficiency"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "How to recognise a GPU waiting on the CPU, and how to cut the wait with fewer syncs, fused kernels and CUDA graphs. November 2025."
+  quality: 4
+  after: [article-modal-gpu-utilization-guide]
+  blog: true
+  tags: [inference, performance]
+
+- id: "article-hf-continuous-async"
+  title: "Unlocking asynchronicity in continuous batching"
+  short: "Async batching"
+  provider: "Hugging Face"
+  type: "article"
+  url: "https://huggingface.co/blog/continuous_async"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Rebuilds a batching loop so the CPU prepares the next batch while the GPU works, explaining CUDA streams, events and race conditions. May 2026."
+  quality: 4
+  after: [article-hf-continuous-batching-first-principles]
+  blog: true
+  tags: [inference, performance]
+
+- id: "paper-mind-the-memory-gap"
+  title: "Mind the Memory Gap: Unveiling GPU Bottlenecks in Large-Batch LLM Inference"
+  short: "Mind the Memory Gap"
+  provider: "Recasens et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2503.08311"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Measures why throughput stops growing with batch size, traces it to memory access, and uses the result to choose a batch size. Revised July 2025."
+  quality: 4
+  tags: [inference, performance]
+
+- id: "nvidia-blog-co-designing-attention"
+  title: "Co-Designing AI Model Attention for Fast, Interactive Long-Context Inference"
+  short: "Attention and GPU limits"
+  provider: "NVIDIA Technical Blog"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/co-designing-ai-model-attention-for-fast-interactive-long-context-inference/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Works out when attention is limited by arithmetic or by memory, and how head size, groups and context length change prefill and decode. July 2026."
+  quality: 4
+  tags: [inference, performance]
+
+# ---- Rebuild the parts yourself (4)
+
+- id: "practice-tiny-vllm"
+  title: "tiny-vllm: build an LLM inference engine in C++ and CUDA"
+  short: "tiny-vllm"
+  provider: "Jedrzej Maczan"
+  type: "practice"
+  url: "https://github.com/jmaczan/tiny-vllm"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 35
+  summary: "Written course and source for a small engine that loads Llama 3.2 1B: KV cache, batching, online softmax and paged attention. NVIDIA GPU; also runs on ROCm."
+  quality: 4
+  after: [repo-llama2c]
+  tags: [inference, cuda]
+
+- id: "practice-harvard-tinytorch"
+  title: "TinyTorch: build your own ML framework"
+  short: "TinyTorch"
+  provider: "Harvard University (CS249r)"
+  type: "practice"
+  url: "https://github.com/harvard-edge/cs249r_book/tree/dev/tinytorch"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "20 tested modules in NumPy; the last ones cover profiling, quantization, acceleration, KV caching and benchmarking. Runs on a CPU. Early release, 2026."
+  quality: 4
+  tags: [inference, quantization, performance]
+
+- id: "practice-harvard-mlsys-co-labs"
+  title: "Co-Labs: interactive machine learning systems labs"
+  short: "MLSys Co-Labs"
+  provider: "Harvard University (CS249r)"
+  type: "practice"
+  url: "https://github.com/harvard-edge/cs249r_book/tree/dev/labs"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "Browser notebooks where you predict a result, then test it: rooflines, compression, serving latency and more. No GPU or install. Early release, 2026."
+  quality: 4
+  tags: [inference, performance]
+
+- id: "practice-ucsd-cse234-assignments"
+  title: "CSE 234: Data Systems for Machine Learning assignments"
+  short: "UCSD CSE 234 labs"
+  provider: "UC San Diego (Hao AI Lab)"
+  type: "practice"
+  url: "https://github.com/hao-ai-lab/cse234-w25-PA"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 45
+  summary: "Winter 2025 assignments: automatic differentiation, a Triton matrix multiply, MPI parallelism, mixture of experts, and a speculative decoder with target speeds. Most parts come with tests; the Triton part runs on a free Colab T4."
+  quality: 4
+  tags: [inference, distributed-training]
+
+# ---- KV cache from the beginning (3)
+
+- id: "article-hf-kv-caching-explained"
+  title: "KV Caching Explained: Optimizing Transformer Inference Efficiency"
+  short: "KV caching explained"
+  provider: "Hugging Face community (not-lain)"
+  type: "article"
+  url: "https://huggingface.co/blog/not-lain/kv-caching"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "Shows step by step why generation repeats work, how stored keys and values avoid it, and times both versions in Transformers. January 2025."
+  quality: 4
+  tags: [inference, kv-cache]
+
+- id: "article-hf-kv-cache-nanovlm"
+  title: "KV Cache from scratch in nanoVLM"
+  short: "KV cache from scratch"
+  provider: "Hugging Face"
+  type: "tutorial"
+  url: "https://huggingface.co/blog/kv-cache"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Adds a KV cache to a small pure PyTorch model, one code change at a time, and measures a 38 percent speedup. June 2025."
+  quality: 4
+  after: [article-hf-kv-caching-explained]
+  tags: [inference, kv-cache]
+
+- id: "docs-hf-transformers-kv-cache-strategies"
+  title: "Cache strategies (Transformers)"
+  short: "Cache strategies"
+  provider: "Hugging Face"
+  type: "tutorial"
+  url: "https://huggingface.co/docs/transformers/kv_cache"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "When to use a dynamic, fixed-size, offloaded or quantized cache, and how to reuse a cached prefix, with runnable code."
+  quality: 4
+  after: [article-hf-kv-caching-explained]
+  tags: [inference, kv-cache]
+
+# ---- Quantization (3)
+
+- id: "practice-llama-cpp-quantize"
+  title: "llama.cpp quantize tool guide"
+  short: "llama.cpp quantize"
+  provider: "ggml-org"
+  type: "tutorial"
+  url: "https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Convert a model to GGUF and quantize it, with tables of size, bits per weight and measured speed for each format to compare with your own result."
+  quality: 4
+  tags: [quantization, llama-cpp]
+
+- id: "nvidia-blog-post-training-quantization-llms"
+  title: "Optimizing LLMs for Performance and Accuracy with Post-Training Quantization"
+  short: "Post-training quantization"
+  provider: "NVIDIA Technical Blog"
+  type: "tutorial"
+  url: "https://developer.nvidia.com/blog/optimizing-llms-for-performance-and-accuracy-with-post-training-quantization/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Calibrates and exports NVFP4 and FP8 checkpoints with Model Optimizer, with code and accuracy results, ready for vLLM or SGLang. August 2025."
+  quality: 4
+  tags: [quantization, tensorrt]
+
+- id: "article-baseten-nvfp4-quality"
+  title: "What makes a high-quality NVFP4 quantization?"
+  short: "NVFP4 layer choice"
+  provider: "Baseten"
+  type: "article"
+  url: "https://www.baseten.co/blog/what-makes-a-high-quality-nvfp4-quantization/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.5
+  summary: "Explains block scales, and three ways to decide which layers can run at 4 bits and which need more precision. October 2026."
+  quality: 4
+  blog: true
+  tags: [quantization]
+
+# ---- Speculative decoding (8)
+
+- id: "article-baseten-quick-intro-speculative-decoding"
+  title: "A quick introduction to speculative decoding"
+  short: "Speculative decoding intro"
+  provider: "Baseten"
+  type: "article"
+  url: "https://www.baseten.co/blog/a-quick-introduction-to-speculative-decoding/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 0.25
+  summary: "Explains drafting and checking with simple arithmetic, then a worked example, the limits, and when it is worth using. Assumes you know how a model produces tokens. December 2024."
+  quality: 4
+  blog: true
+  tags: [inference, speculative-decoding]
+
+- id: "practice-jaymody-speculative-sampling"
+  title: "Speculative sampling in NumPy for GPT-2"
+  short: "Speculation in NumPy"
+  provider: "Jay Mody"
+  type: "practice"
+  url: "https://github.com/jaymody/speculative-sampling"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The whole algorithm in one short NumPy file; run it on a CPU and compare the times and text of both decoders. 2023: it pins Python 3.9 and TensorFlow 2.11, so use an old Python environment."
+  quality: 4
+  after: [article-baseten-quick-intro-speculative-decoding]
+  tags: [inference, speculative-decoding]
+
+- id: "practice-romsto-speculative-decoding"
+  title: "Speculative Decoding in PyTorch"
+  short: "Speculation in PyTorch"
+  provider: "Romain (romsto)"
+  type: "practice"
+  url: "https://github.com/romsto/Speculative-Decoding"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Readable PyTorch versions of speculative and n-gram assisted decoding next to ordinary decoding, with an explanation and a command line to compare them. 2024."
+  quality: 4
+  after: [practice-jaymody-speculative-sampling]
+  tags: [inference, speculative-decoding]
+
+- id: "practice-amd-speculative-decoding-vllm"
+  title: "Speculative decoding on AMD GPUs (notebook)"
+  short: "Speculation on AMD"
+  provider: "AMD AI Developer Hub"
+  type: "practice"
+  url: "https://github.com/ROCm/gpuaidev/blob/main/docs/notebooks/inference/speculative_decoding_deep_dive.ipynb"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Serve Llama 3.1 70B in vLLM with and without a 1B draft model and compare the speed. Tested on an AMD Instinct MI300X."
+  quality: 4
+  tags: [inference, speculative-decoding, rocm]
+
+- id: "docs-vllm-speculators-tutorials"
+  title: "Speculators tutorials: train, evaluate and serve a draft model"
+  short: "Speculators tutorials"
+  provider: "vLLM project"
+  type: "tutorial"
+  url: "https://docs.vllm.ai/projects/speculators/en/latest/user_guide/tutorials/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "Train EAGLE-3, DFlash and other draft models for your own target model, check their acceptance, and serve them in vLLM. Needs one or more NVIDIA or AMD GPUs, or an Ascend NPU."
+  quality: 4
+  after: [docs-vllm-speculative-decoding]
+  tags: [inference, speculative-decoding, vllm]
+
+- id: "article-baseten-production-speculative-decoding"
+  title: "How we built production-ready speculative decoding with TensorRT-LLM"
+  short: "Speculation in production"
+  provider: "Baseten"
+  type: "article"
+  url: "https://www.baseten.co/blog/how-we-built-production-ready-speculative-decoding-with-tensorrt-llm/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "The problems after the demo works: coordinating two models, batching, streaming, structured output and cancelled requests. December 2024."
+  quality: 4
+  blog: true
+  tags: [inference, speculative-decoding, tensorrt]
+
+- id: "article-modal-speculation-is-all-you-need"
+  title: "Speculation Is All You Need"
+  short: "Modelling speculation"
+  provider: "Modal"
+  type: "article"
+  url: "https://modal.com/blog/spec-is-all-u-need"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Builds three simple models of how accepted length turns into speed, checks them in SGLang, then refines them with rooflines. June 2026."
+  quality: 4
+  blog: true
+  tags: [inference, speculative-decoding]
+
+- id: "nvidia-blog-co-designing-speculative-decoding"
+  title: "Co-Designing AI Models Using Speculative Decoding for Faster LLM Inference"
+  short: "Choosing draft length"
+  provider: "NVIDIA Technical Blog"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/co-designing-ai-models-using-speculative-decoding-for-faster-llm-inference/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Five guidelines for choosing a draft method and length, derived from how each kernel moves between memory and compute limits. September 2026."
+  quality: 4
+  tags: [inference, speculative-decoding]
+
+# ---- Measure first: benchmarks, targets and cost (9)
+
+- id: "book-kiely-inference-engineering"
+  title: "Inference Engineering"
+  short: "Inference Engineering"
+  provider: "Philip Kiely (Baseten)"
+  type: "book"
+  url: "https://www.baseten.co/inference-engineering/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "256-page book on models, GPUs, engines, optimization techniques and production, focused on NVIDIA data-centre GPUs. Free PDF download; basic coding helps."
+  quality: 4
+  tags: [inference, quantization, performance]
+
+- id: "article-baseten-llm-inference-guide"
+  title: "A guide to LLM inference and performance"
+  short: "Compute or memory bound"
+  provider: "Baseten"
+  type: "article"
+  url: "https://www.baseten.co/blog/llm-transformer-inference-guide/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Calculates from a spec sheet whether a model is limited by arithmetic or memory, then estimates generation time. Written in November 2023 around Llama 2 7B on an A10; the method carries over."
+  quality: 4
+  blog: true
+  tags: [inference, performance]
+
+- id: "article-modal-how-to-benchmark-llm-engine"
+  title: "How do I benchmark an LLM engine?"
+  short: "Benchmark an engine"
+  provider: "Modal (LLM Almanac)"
+  type: "article"
+  url: "https://modal.com/llm-almanac/how-to-benchmark"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Defines time to first token, time to last token and inter-token latency, and how to find the highest throughput and lowest latency of an engine."
+  quality: 4
+  tags: [inference, performance]
+
+- id: "article-modal-llm-workloads"
+  title: "The three types of LLM workloads and how to serve them"
+  short: "Three LLM workloads"
+  provider: "Modal (LLM Almanac)"
+  type: "article"
+  url: "https://modal.com/llm-almanac/workloads"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Sorts work into offline, online and semi-online, then matches each to an engine, hardware and scaling plan with the reasons."
+  quality: 4
+  tags: [inference]
+
+- id: "practice-guidellm"
+  title: "GuideLLM"
+  short: "GuideLLM"
+  provider: "vLLM project"
+  type: "practice"
+  url: "https://github.com/vllm-project/guidellm"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Load-test a model server against latency targets and find where throughput levels off. One walkthrough uses a simulated vLLM server, so no GPU is needed."
+  quality: 4
+  tags: [inference, performance, vllm]
+
+- id: "tool-llm-viewer"
+  title: "LLM Viewer"
+  short: "LLM Viewer"
+  provider: "Zhihang Yuan et al."
+  type: "tool"
+  url: "https://github.com/hahnyuan/LLM-Viewer"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Estimates latency and memory for a chosen model and GPU, operator by operator, using a roofline model. Needs no GPU or weights; the numbers are theoretical."
+  quality: 4
+  tags: [inference, performance]
+
+- id: "practice-llama-bench"
+  title: "llama-bench guide"
+  short: "llama-bench"
+  provider: "ggml-org"
+  type: "tutorial"
+  url: "https://github.com/ggml-org/llama.cpp/blob/master/tools/llama-bench/README.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Measure prompt and generation speed on your own computer while changing batch size, threads and layers on the GPU, with results as tables or JSON."
+  quality: 4
+  tags: [inference, performance, llama-cpp]
+
+- id: "article-tng-prefill-decode-concurrent"
+  title: "Prefill and Decode for Concurrent Requests - Optimizing LLM Performance"
+  short: "Concurrent requests"
+  provider: "TNG Technology Consulting"
+  type: "article"
+  url: "https://huggingface.co/blog/tngtech/llm-performance-prefill-decode-concurrent-requests"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Explains with diagrams how static, continuous and chunked batching share a GPU between users, from a team running 24 H100s. April 2025."
+  quality: 4
+  blog: true
+  tags: [inference]
+
+- id: "nvidia-blog-llm-inference-cost"
+  title: "LLM Inference Benchmarking: How Much Does Your LLM Inference Cost?"
+  short: "Cost of LLM inference"
+  provider: "NVIDIA Technical Blog"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/llm-inference-benchmarking-how-much-does-your-llm-inference-cost/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Turns benchmark results into a plan: pick a latency limit, size servers for peak load, then work out yearly cost and cost per token. June 2025; it measures with GenAI-Perf, since replaced by AIPerf."
+  quality: 4
+  tags: [inference, performance]
+
+# ---- Disaggregation, routing and several GPUs (7)
+
+- id: "article-anyscale-pd-amd-mi325x"
+  title: "Achieving Up to 67% Cost Savings with Prefill-Decode Disaggregation Using Ray + vLLM on AMD MI325X"
+  short: "When disaggregation pays"
+  provider: "Anyscale"
+  type: "article"
+  url: "https://www.anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Measures when splitting prefill and decode helps, including that it can slow the first token, and how the best ratio depends on load. June 2026."
+  quality: 4
+  blog: true
+  tags: [inference, vllm, rocm]
+
+- id: "docs-ray-serve-prefill-decode"
+  title: "Prefill/decode disaggregation (Ray Serve LLM)"
+  short: "Ray Serve disaggregation"
+  provider: "Ray (Anyscale)"
+  type: "tutorial"
+  url: "https://docs.ray.io/en/latest/serve/llm/user-guides/prefill-decode.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, devops]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Deploy separate prefill and decode workers with NIXL or LMCache, test them and troubleshoot the link between them. Ray 2.61; needs several GPUs."
+  quality: 4
+  tags: [inference, vllm]
+
+- id: "practice-amd-sglang-pd-disaggregation"
+  title: "LLM distributed inference and PD disaggregation on AMD Instinct GPUs"
+  short: "SGLang PD on AMD"
+  provider: "AMD AI Developer Hub"
+  type: "practice"
+  url: "https://github.com/ROCm/gpuaidev/blob/main/docs/notebooks/inference/SGlang_PD_Disagg_On_AMD_GPU.ipynb"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "Notebook that sets up Mooncake and RDMA, then runs one prefill and one decode server on a single node or across two. Needs at least two MI300X GPUs and an RDMA network card; last tested on SGLang 0.4.9."
+  quality: 4
+  tags: [inference, sglang, rocm]
+
+- id: "practice-vllm-production-stack-tutorials"
+  title: "vLLM Production Stack tutorials"
+  short: "vLLM production stack"
+  provider: "vLLM project"
+  type: "practice"
+  url: "https://github.com/vllm-project/production-stack/tree/main/tutorials"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 20
+  summary: "26 numbered Kubernetes exercises: KV cache offload, multi-round benchmarks, autoscaling, prefix-aware routing and disaggregated prefill. Needs GPU nodes and basic Kubernetes and Helm; disaggregation needs at least two GPUs."
+  quality: 4
+  tags: [inference, vllm]
+
+- id: "article-anyscale-token-aware-routing"
+  title: "Optimizing LLM Serving Efficiency: Moving Beyond KV Cache Reuse to Token-Load Awareness with Ray Serve LLM"
+  short: "Token-aware routing"
+  provider: "Anyscale and NVIDIA"
+  type: "article"
+  url: "https://www.anyscale.com/blog/llm-kv-token-aware-routing"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, architecture]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Shows why sending each request to the replica with the best cache can overload it, and tests a router that also counts queued tokens. August 2026."
+  quality: 4
+  blog: true
+  tags: [inference]
+
+- id: "article-pytorch-meta-disaggregated-inference"
+  title: "Disaggregated Inference at Scale with PyTorch and vLLM"
+  short: "Disaggregation at Meta"
+  provider: "PyTorch Blog (Meta)"
+  type: "article"
+  url: "https://pytorch.org/blog/disaggregated-inference-at-scale-with-pytorch-vllm/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "How Meta split prefill and decode in production: the proxy, the KV connectors, the fixes that mattered and measured results. September 2025."
+  quality: 4
+  blog: true
+  tags: [inference, vllm]
+
+- id: "article-baseten-multi-node-inference"
+  title: "How multi-node inference works for massive LLMs like DeepSeek-R1"
+  short: "Multi-node inference"
+  provider: "Baseten"
+  type: "article"
+  url: "https://www.baseten.co/blog/how-multi-node-inference-works-llms-deepseek-r1/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Clear introduction to serving one model on 16 GPUs: NVLink, InfiniBand, tensor parallelism and expert parallelism. February 2025."
+  quality: 4
+  blog: true
+  tags: [inference]
+
+# ---- Faster diffusion models (8)
+
+- id: "docs-diffusers-precision-compilation"
+  title: "Precision and compilation (Diffusers)"
+  short: "Faster diffusers"
+  provider: "Hugging Face"
+  type: "tutorial"
+  url: "https://huggingface.co/docs/diffusers/optimization/fp16"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The standard first speedups for an image pipeline, with code: lower precision, torch.compile, regional compilation and fewer GPU syncs. Diffusers 0.44."
+  quality: 4
+  tags: [inference, performance, diffusion]
+
+- id: "docs-diffusers-caching"
+  title: "Caching (Diffusers)"
+  short: "Diffusion caching"
+  provider: "Hugging Face"
+  type: "tutorial"
+  url: "https://huggingface.co/docs/diffusers/optimization/cache"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Reuse work between denoising steps with FirstBlockCache, TaylorSeer, MagCache and others, and choose among them. Diffusers 0.44."
+  quality: 4
+  after: [docs-diffusers-precision-compilation]
+  tags: [inference, diffusion]
+
+- id: "article-pytorch-torch-compile-diffusers"
+  title: "torch.compile and Diffusers: A Hands-On Guide to Peak Performance"
+  short: "torch.compile + Diffusers"
+  provider: "PyTorch Blog"
+  type: "tutorial"
+  url: "https://pytorch.org/blog/torch-compile-and-diffusers-a-hands-on-guide-to-peak-performance/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Cut compile time, avoid needless recompiles, and keep compiled models working with offloading, quantization and LoRA adapters. July 2025."
+  quality: 4
+  tags: [inference, compilers, diffusion]
+
+- id: "article-modal-flux-3x-faster"
+  title: "Run FLUX.1-dev three times faster"
+  short: "FLUX 3x faster"
+  provider: "Modal"
+  type: "article"
+  url: "https://modal.com/blog/flux-3x-faster"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Adds one optimization at a time to an image model and reports the gain: 1.5x from compilation and layout, then 2x from approximate caching. June 2025."
+  quality: 4
+  blog: true
+  tags: [inference, performance, diffusion]
+
+- id: "practice-hf-zerogpu-ahead-of-time"
+  title: "Make your ZeroGPU Spaces go brrr with ahead-of-time compilation"
+  short: "Ahead-of-time compilation"
+  provider: "Hugging Face"
+  type: "tutorial"
+  url: "https://huggingface.co/blog/zerogpu-aoti"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  note: "Free with an account at least 30 days old"
+  estHours: 3
+  summary: "Export, compile and reload a diffusion transformer on a hosted Hugging Face GPU, then compare speed. 2025; a 2026 note covers the newer hardware, where the FlashAttention-3 section no longer works."
+  quality: 4
+  tags: [inference, compilers, diffusion]
+
+- id: "nvidia-blog-torch-tensorrt-rtx-diffusion"
+  title: "Cut Diffusion Model Latency on RTX GPUs with Torch-TensorRT-RTX"
+  short: "Diffusion on RTX"
+  provider: "NVIDIA Technical Blog"
+  type: "tutorial"
+  url: "https://developer.nvidia.com/blog/cut-diffusion-model-latency-on-rtx-gpus-with-torch-tensorrt-rtx/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Export a FLUX.3 Klein transformer, compile it and put it back in the pipeline, with a runnable notebook and speedups for FLUX.2 and FLUX.3. December 2026; needs an NVIDIA RTX GPU, Ada Lovelace or Blackwell."
+  quality: 4
+  tags: [inference, tensorrt, diffusion]
+
+- id: "article-baseten-four-bits-flux2"
+  title: "Four Bits: 4-Bit Quantization for Inference Optimization in FLUX.2 [dev]"
+  short: "4-bit FLUX.2"
+  provider: "Baseten"
+  type: "article"
+  url: "https://www.baseten.co/blog/four-bits/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Profiles FLUX.2, derives blockwise 4-bit quantization from a small example, and reports a 1.6x gain with quality checks. February 2026."
+  quality: 4
+  blog: true
+  tags: [quantization, diffusion]
+
+- id: "repo-antirez-iris"
+  title: "Iris: image generation in C"
+  short: "Iris (C diffusion)"
+  provider: "Salvatore Sanfilippo (antirez)"
+  type: "practice"
+  url: "https://github.com/antirez/flux2.c"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 15
+  summary: "A diffusion pipeline in plain C with no dependencies and optional Metal, CUDA and ROCm. Read it, run it and compare backends. Download about 16 GB."
+  quality: 4
+  tags: [inference, diffusion]
+
+# ---- Your own computer, phone and browser (5)
+
+- id: "docs-llama-cpp-speculative"
+  title: "Speculative decoding in llama.cpp"
+  short: "llama.cpp speculation"
+  provider: "ggml-org"
+  type: "tutorial"
+  url: "https://github.com/ggml-org/llama.cpp/blob/master/docs/speculative.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Options and commands for draft-model and draft-free speculation in llama.cpp, so you can try it on your own machine."
+  quality: 4
+  tags: [inference, speculative-decoding, llama-cpp]
+
+- id: "practice-distributed-llama"
+  title: "Distributed Llama"
+  short: "Distributed Llama"
+  provider: "Bartłomiej Tadych (b4rtaz)"
+  type: "practice"
+  url: "https://github.com/b4rtaz/distributed-llama"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Split one language model over 2, 4 or 8 home computers or Raspberry Pis joined by Ethernet and measure how speed changes each time you double the devices."
+  quality: 4
+  tags: [inference]
+
+- id: "docs-onnxruntime-webgpu-ep"
+  title: "Using the WebGPU Execution Provider (ONNX Runtime Web)"
+  short: "ONNX Runtime WebGPU"
+  provider: "ONNX Runtime (Microsoft)"
+  type: "tutorial"
+  url: "https://onnxruntime.ai/docs/tutorials/web/ep-webgpu.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, graphics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Run a model on the GPU inside a web page, and keep tensors on the GPU between steps to avoid slow copies. JavaScript or TypeScript."
+  quality: 4
+  tags: [inference, webgpu]
+
+- id: "article-pytorch-executorch-webgpu"
+  title: "ExecuTorch WebGPU: PyTorch Models on the GPU, in the Browser"
+  short: "ExecuTorch in the browser"
+  provider: "PyTorch Blog"
+  type: "article"
+  url: "https://pytorch.org/blog/executorch-webgpu-pytorch-models-on-the-gpu-in-the-browser/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "How an exported PyTorch model runs in a browser tab, the backend design, and speeds against the CPU path, with a playground to try. November 2026."
+  quality: 4
+  blog: true
+  tags: [inference, webgpu]
+
+- id: "tool-mlperf-client"
+  title: "MLPerf Client"
+  short: "MLPerf Client"
+  provider: "MLCommons"
+  type: "tool"
+  url: "https://mlcommons.org/benchmarks/client/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Free benchmark app, version 2.5, that measures language, image and agent workloads on a PC, Mac or iPad and reports comparable numbers. Needs a recent machine: 16 GB on a Mac, or 8 GB of video memory on many graphics cards."
+  quality: 4
+  tags: [inference, performance]
+
+# ---- Write-ups from teams that run these systems (3)
+
+- id: "article-modal-trillion-parameter-agents"
+  title: "How to serve trillions of tokens for trillion-parameter coding agents"
+  short: "Serving coding agents"
+  provider: "Modal"
+  type: "article"
+  url: "https://modal.com/blog/trillion-tokens-trillion-parameters"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, architecture]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Follows one project in order: study the workload, tune a single replica, improve KV caching, then rewrite routing across many replicas. September 2026."
+  quality: 4
+  blog: true
+  tags: [inference, sglang]
+
+- id: "article-modal-truly-serverless-gpus"
+  title: "How we achieved truly serverless GPUs"
+  short: "Serverless GPU cold starts"
+  provider: "Modal"
+  type: "article"
+  url: "https://modal.com/blog/truly-serverless-gpus"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Breaks GPU start-up time into parts and removes them one by one, from instance allocation to container and model loading. May 2026."
+  quality: 4
+  blog: true
+  tags: [inference, performance]
+
+- id: "article-modal-sglang-multimodal-cache"
+  title: "Boosting multimodal inference performance by >10% with a single Python dictionary"
+  short: "Profiling SGLang"
+  provider: "Modal"
+  type: "article"
+  url: "https://modal.com/blog/boosting-multimodal-inference-performance-by-greater-than-10-with-a-single-python-dictionary"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "A full optimization story: a py-spy flame graph finds scheduler overhead in SGLang, a small cache removes it, and throughput rises 16 percent. May 2026."
+  quality: 4
+  blog: true
+  tags: [inference, performance, sglang]
