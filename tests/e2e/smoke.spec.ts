@@ -124,8 +124,14 @@ test('the heatmap is one tab stop, and the arrow keys move through the days', as
 
 test('an empty search offers a way back', async ({ page }) => {
   await open(page, './#/library?q=zzzqqq');
-  await expect(page.getByText('No matches. Clear filters.')).toBeVisible();
-  await page.getByRole('button', { name: 'Clear filters' }).click();
-  await expect(page.getByText('No matches. Clear filters.')).toHaveCount(0);
+  await expect(page.getByText('No results for “zzzqqq”.')).toBeVisible();
+  // It can also be added by hand, the form starting with what was searched for.
+  await page.getByRole('button', { name: 'Add it yourself' }).click();
+  const form = page.getByRole('dialog', { name: 'Add a resource' });
+  await expect(form.getByRole('textbox', { name: 'Title' })).toHaveValue('zzzqqq');
+  await page.keyboard.press('Escape');
+  await expect(form).toHaveCount(0);
+  await page.getByRole('button', { name: 'Clear search' }).click();
+  await expect(page.getByText(/^No results/)).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Your paths' })).toBeVisible();
 });

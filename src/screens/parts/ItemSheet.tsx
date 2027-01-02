@@ -142,8 +142,8 @@ function ResourceBody({ atlas, resource }: { atlas: Atlas; resource: AppResource
       <section className={'tile overflow-hidden !p-0 lane-' + lane}>
         <div className="relative h-[130px]">
           <ScenePanel slot="resource" decorative bare focal="50% 55%" className="absolute inset-0 rounded-t-[24px]" fallback={<div className="lane-tile absolute inset-0 rounded-t-[24px]" />} />
-          <div className="art-fade-bottom absolute inset-x-0 bottom-0 h-[70px]" aria-hidden="true" />
-          <span aria-hidden="true" className={'absolute left-[18px] top-4 grid size-[52px] place-items-center rounded-[16px] bg-bg text-[var(--x' + lane + ')] shadow-[3px_3px_8px_rgba(0,0,0,.18)]'}>
+          <div className="art-fade-bottom absolute inset-x-0 bottom-0 h-[70px] [--fade-to:var(--card)]" aria-hidden="true" />
+          <span aria-hidden="true" className={'absolute left-[18px] top-4 grid size-[52px] place-items-center rounded-knob bg-bg text-[var(--x' + lane + ')]'}>
             <Icon name={SHELF_ICON[shelfOf(resource)] ?? 'course'} size={24} />
           </span>
         </div>
@@ -193,7 +193,7 @@ function ResourceBody({ atlas, resource }: { atlas: Atlas; resource: AppResource
       {/* Why it is on the plan (the mockup's tile): the summary, and how it fits. */}
       {(resource.summary || resource.priority || resource.roadmap || resource.research) && (
         <section className="tile flex flex-col gap-1.5 px-[18px] py-3.5">
-          <h3 className="section-label mb-0 uppercase">Why it&apos;s on your plan</h3>
+          <h3 className="section-label mb-0">Why it&apos;s on your plan</h3>
           {resource.summary && <p className="doc-text text-meta">{resource.summary}</p>}
           {(resource.priority || resource.roadmap || resource.research) && (
             <p className="text-meta text-ink2">
@@ -214,13 +214,13 @@ function ResourceBody({ atlas, resource }: { atlas: Atlas; resource: AppResource
         {/* "I own this" on a paid book: then Up next may suggest it like a free one; kept in the item state, by id. A paid
             certificate exam is earned, not owned: its sheet has Earned below instead. */}
         {resource.cost === 'paid' && !isCertificate(resource.id) && (
-          <ul className="rows mt-3 border-t-[1.5px] border-dashed border-dash">
+          <ul className="rows mt-3 border-t border-[var(--rule)]">
             <Row height={48} title="I own this" meta={state?.owned ? 'Suggested like a free book' : 'Not suggested until it is owned'} toggle={{ on: state?.owned === true, onChange: (on) => void editItemState(resource.id, (s) => (on ? { ...s, owned: true } : (({ owned: _o, ...rest }) => rest)(s))) }} />
           </ul>
         )}
         {/* "Earned" on a certificate row (the plan gap fill): the day and the credential's link when given, in the item state. */}
         {isCertificate(resource.id) && (
-          <ul className="rows mt-3 border-t-[1.5px] border-dashed border-dash">
+          <ul className="rows mt-3 border-t border-[var(--rule)]">
             <Row
               height={48}
               title="Earned"
@@ -239,7 +239,7 @@ function ResourceBody({ atlas, resource }: { atlas: Atlas; resource: AppResource
                       const value = e.target.value;
                       void editItemState(resource.id, (s) => (value ? { ...s, earnedOn: value } : (({ earnedOn: _d, ...rest }) => rest)(s)));
                     }}
-                    className="well h-11 rounded-[14px] px-3 text-body tabular-nums"
+                    className="well h-11 rounded-knob px-3 text-body tabular-nums"
                   />
                 </label>
                 <LinkField label="Credential link" value={state.credentialUrl} onSave={(v) => void editItemState(resource.id, (s) => (v ? { ...s, credentialUrl: v } : (({ credentialUrl: _u, ...rest }) => rest)(s)))} />

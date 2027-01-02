@@ -305,7 +305,7 @@
   }
   /* Text over an illustration (src/ui/ArtPanel.tsx) sits on a fade to the ground over the panel's top or bottom third. */
   .art-fade-bottom {
-    background: linear-gradient(to bottom, transparent 0%, var(--bg) 78%);
+    background: linear-gradient(to bottom, transparent 0%, var(--fade-to, var(--bg)) 78%);
   }
   .art-fade-top {
     background: linear-gradient(to bottom, var(--bg) 0%, var(--bg) 45%, color-mix(in srgb, var(--bg) 60%, transparent) 75%, transparent 100%);

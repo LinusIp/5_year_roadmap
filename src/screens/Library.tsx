@@ -17,20 +17,19 @@ import { buildIndex, search } from '../lib/search.ts';
 import { navigate, useLocation, useQueryParam } from '../router/router.tsx';
 import type { Unit } from '../seed/schema.ts';
 import { Chips } from '../ui/Chips.tsx';
+import type { Chip } from '../ui/Chips.tsx';
 import { EmptyState } from '../ui/EmptyState.tsx';
 import { Header } from '../ui/Header.tsx';
 import { DifficultyDots, IconTile, KindIcon, StatusIcon, TypeTile } from '../ui/glyphs.tsx';
 import { tileDescription } from '../ui/StarRating.tsx';
-import { SegmentedControl } from '../ui/SegmentedControl.tsx';
 import { byRating, passesRating, ratingFrom } from '../lib/rating.ts';
-import type { MinRating } from '../lib/rating.ts';
 import { buildPaths, byFit, fitOf, inProgress, isCanon, PATH_ALIASES, priorityOf, shelfCounts, groupResults, shelfOf, upNext } from '../lib/library-home.ts';
 import { isCertificate, QUICK_FILTERS, quickFilterOf, quickPicks } from '../lib/quick-filters.ts';
 import type { QuickInput } from '../lib/quick-filters.ts';
-import { inTime, timeFrom, TIMES, topicsFrom, topicsOf } from '../lib/smart-filters.ts';
+import { inTime, timeFrom, TIMES, topicLabel, topicsFrom, topicsOf } from '../lib/smart-filters.ts';
 import { buildPath } from '../router/paths.ts';
-import { FilterSheet } from './library/FilterSheet.tsx';
-import type { FacetCounts, FilterParam } from './library/FilterSheet.tsx';
+import { FilterSheet, optionLabel } from './library/FilterSheet.tsx';
+import type { FacetCounts, FilterParam, FilterRow } from './library/FilterSheet.tsx';
 import type { Fit } from '../lib/library-home.ts';
 import type { ShelfKey } from '../lib/library-home.ts';
 import { LibraryHome, SHELF_ICON } from './library/Home.tsx';
@@ -50,11 +49,6 @@ import { PaperSheet } from './plan/PapersView.tsx';
 /** One shelf's name, for its own page: "Courses", "Blogs to follow". */
 const SHELF_TITLE: Record<ShelfKey, string> = { course: 'Courses', book: 'Books', paper: 'Papers', article: 'Articles', blog: 'Blogs to follow', tool: 'Tools', practice: 'Practice', project: 'Projects' };
 const SHELF_NOUN: Record<ShelfKey, [string, string]> = { course: ['course', 'courses'], book: ['book', 'books'], paper: ['paper', 'papers'], article: ['article', 'articles'], blog: ['blog', 'blogs'], tool: ['tool', 'tools'], practice: ['practice item', 'practice items'], project: ['project', 'projects'] };
-const STATUS_CHIPS: { key: ItemStatus; label: string }[] = [
-  { key: 'active', label: 'Active' },
-  { key: 'todo', label: 'Not started' },
-  { key: 'done', label: 'Done' },
-];
 const PAPER_AS_ITEM: Record<PaperStatus, ItemStatus> = { queued: 'todo', reading: 'active', read: 'done', implemented: 'done' };
 const PAPER_LABEL: Record<PaperStatus, string> = { queued: '', reading: 'Reading', read: 'Read', implemented: 'Implemented' };
 
@@ -101,13 +95,6 @@ const STATUS_RANK: Record<ItemStatus, number> = { active: 0, todo: 1, done: 2, d
 function byPlanFit(a: Entry, b: Entry): number {
   return STATUS_RANK[a.status] - STATUS_RANK[b.status] || byFit(a.fit, b.fit) || a.title.localeCompare(b.title);
 }
-
-/** The level chips of the shelves and search: the data's levels, as a learner names them. */
-const LEVEL_CHIPS = [
-  { key: 'intro', label: 'Beginner' },
-  { key: 'intermediate', label: 'Intermediate' },
-  { key: 'advanced', label: 'Advanced' },
-] as const;
 
 /** "day 19", or "55%" when the units have no numbered names. */
 function progressOf(id: string, unitsDone: string[], units: Record<string, Unit[]> | undefined): string | null {
@@ -341,8 +328,8 @@ function filterOptions(key: FilterKey, seed: Atlas['seed'], catalogue: readonly 
 }
 
 /**
- * Library: a search field, filter chips (type, then track and status), and one flat list of everything in the
- * plan. A row opens its details in a sheet; `/library/:id` is that sheet's address.
+ * Library: a search field, one Filters button with the filters in use beside it, and one flat list of everything in
+ * the plan. A row opens its details in a sheet; `/library/:id` is that sheet's address.
  */
 export function Library({ openId }: { openId?: string }) {
   const atlas = useAtlas();
@@ -392,6 +379,21 @@ export function Library({ openId }: { openId?: string }) {
   const [draft, setDraft] = useState<string | null>(null);
   const [pickingTrack, setPickingTrack] = useState(false);
   const [adding, setAdding] = useState(false);
+  // What the Add sheet opens with: the words of a search that found nothing.
+  const [addTitle, setAddTitle] = useState('');
+  const startAdding = (title = ''): void => {
+    setAddTitle(title);
+    setAdding(true);
+  };
+  // The Filters sheet belongs to the list under it: going to another page, or back, closes it. Setting a filter only
+  // replaces the address (`navigate` with `replace` sends its own, untrusted, event), and keeps it open.
+  useEffect(() => {
+    const moved = (e: HashChangeEvent): void => {
+      if (e.isTrusted) setFiltering(false);
+    };
+    window.addEventListener('hashchange', moved);
+    return () => window.removeEventListener('hashchange', moved);
+  }, []);
   // Library › Projects: the project filters, also in the URL.
   const [kind, setKind] = useQueryParam('kind');
   const [difficulty, setDifficulty] = useQueryParam('difficulty');
@@ -483,7 +485,7 @@ export function Library({ openId }: { openId?: string }) {
     const rest = Object.entries(tests).filter(([k]) => k !== skip).map(([, test]) => test);
     return matched.filter((e) => rest.every((test) => test(e)));
   };
-  const beforeRating = without('rating');
+  const filtered = matched.filter((e) => Object.values(tests).every((test) => test(e)));
   const facets = (): FacetCounts => {
     const tally = (param: FilterParam, keys: (e: Entry) => readonly string[]): Record<string, number> => {
       const n: Record<string, number> = {};
@@ -502,12 +504,6 @@ export function Library({ openId }: { openId?: string }) {
       topics: byTopic,
     };
   };
-  // Each rating's count, live: what the list would hold at that minimum, with every other filter as it is.
-  const ratingCounts = { all: beforeRating.length, '3': 0, '4': 0, '5': 0 } as Record<'all' | MinRating, number>;
-  for (const e of beforeRating) for (const min of ['3', '4', '5'] as const) if (passesRating(e.quality, min)) ratingCounts[min] += 1;
-  const filtered = beforeRating.filter(
-    (e) => passesRating(e.quality, minRating),
-  );
   // Every shelf but Projects reads by fit: in progress first, then priority, year and level (ATLAS-LIBRARY). Projects
   // keep their order: the plan's first, then the catalogue.
   const results = sortByRating && type !== 'project' ? [...filtered].sort((a, b) => byRating(a.fit, b.fit) || a.title.localeCompare(b.title)) : deferredQuery ? filtered : type === 'project' ? [...filtered].sort((a, b) => a.sortKey.localeCompare(b.sortKey)) : filtered;
@@ -529,8 +525,6 @@ export function Library({ openId }: { openId?: string }) {
   const shelf = (type as ShelfKey | null) ?? null;
   // Level, rating and roadmap narrow a search in place; with nothing searched for, they open the list.
   const filtersOn = Boolean(type || track || status || projectFiltersOn || pick || paidOnly !== null || topics.length || time || (!query && (paperLevel || minRating || roadmap)));
-  const filterCount = [type, track, status, pick, cost, time, paperLevel, minRating, roadmap].filter(Boolean).length + topics.length;
-  const filtersChip = { key: 'filters', label: 'Filters', count: filterCount || undefined, pressed: filterCount > 0, chevron: true, onClick: () => setFiltering(true) };
   // The deferred query switches home to results too, so the first keystroke only updates the field.
   const mode: 'home' | 'path' | 'search' | 'shelf' = pathId ? 'path' : deferredQuery && !filtersOn ? 'search' : filtersOn ? 'shelf' : 'home';
   const { counts, homeSub } = summary;
@@ -540,7 +534,6 @@ export function Library({ openId }: { openId?: string }) {
     <Row
       key={entry.kind + entry.id}
       height={60}
-      truncate
       icon={
         entry.project ? (
           <KindIcon kind={entry.project.kind === 'curriculum' ? (entry.project.group === 'weekly' ? 'build' : 'case') : entry.project.kind} />
@@ -585,34 +578,76 @@ export function Library({ openId }: { openId?: string }) {
     />
   );
 
-  // Level and roadmap (ATLAS-LIBRARY): on every shelf but Projects, and on search.
+  // One Filters button, then only the filters in use; a tap takes one off. The shelf or quick filter a page is named
+  // after is the page itself, not a filter on it.
   const roadmapName = seed.roadmaps.find((r) => r.id === roadmap)?.title;
-  const fitChips = (
-    <div className="mt-2">
+  const projectValues = { kind, difficulty, group, phase: phaseParam, level, hours };
+  const setProject = { kind: setKind, difficulty: setDifficulty, group: setGroup, phase: setPhase, level: setLevel, hours: setHours };
+  const inUse: { key: string; label: string; off: () => void }[] = [
+    ...(shelf && quick ? [{ key: 'pick', label: quick.label, off: () => { setPick(null); setArea(null); } }] : []),
+    ...(paperLevel ? [{ key: 'lvl', label: optionLabel('lvl', paperLevel), off: () => setPaperLevel(null) }] : []),
+    ...(time ? [{ key: 'time', label: optionLabel('time', time), off: () => setTime(null) }] : []),
+    ...(paidOnly !== null ? [{ key: 'cost', label: paidOnly ? 'Paid' : 'Free', off: () => setCost(null) }] : []),
+    ...(minRating ? [{ key: 'rating', label: optionLabel('rating', minRating), off: () => setRating(null) }] : []),
+    ...(status ? [{ key: 'status', label: optionLabel('status', status), off: () => setStatus(null) }] : []),
+    ...(track ? [{ key: 'track', label: trackName ?? track, off: () => setTrack(null) }] : []),
+    ...(roadmap ? [{ key: 'roadmap', label: roadmapName ?? roadmap, off: () => setRoadmap(null) }] : []),
+    ...PROJECT_FILTERS.flatMap((f) => (projectValues[f.key] ? [{ key: 'project-' + f.key, label: f.show(projectValues[f.key]!, seed), off: () => setProject[f.key](null) }] : [])),
+    ...topics.map((k) => ({ key: 'topic-' + k, label: topicLabel(k), off: () => setTopics(topics.filter((x) => x !== k).join(',') || null) })),
+  ];
+  const filtersChip: Chip = { key: 'filters', label: 'Filters', count: inUse.length || undefined, pressed: false, chevron: true, onClick: () => setFiltering(true) };
+  const filterChips = (
+    <div className="mt-3">
       <Chips
-        label="Level and roadmap"
+        label="Filters in use"
         items={[
           filtersChip,
-          ...LEVEL_CHIPS.map((chip) => ({ key: chip.key, label: chip.label, pressed: paperLevel === chip.key, onClick: () => setPaperLevel(paperLevel === chip.key ? null : chip.key) })),
-          { key: 'roadmap', label: roadmapName ?? 'Roadmap', pressed: Boolean(roadmapName), chevron: true, onClick: () => setPickingRoadmap(true) },
-          { key: 'sort', label: sortByRating ? 'Rating, high to low' : 'Sort', pressed: sortByRating, chevron: true, onClick: () => setPickingSort(true) },
+          ...inUse.map((f): Chip => ({ key: f.key, label: f.label, pressed: true, removes: true, onClick: f.off })),
+          ...(sortByRating ? [{ key: 'sort', label: 'Highest rated first', pressed: true, removes: true, onClick: () => setSort(null) }] : []),
         ]}
       />
-      <div className="mt-2">
-        <SegmentedControl
-          label="Minimum rating"
-          lane={2}
-          value={minRating ?? 'all'}
-          onChange={(v) => setRating(v === 'all' ? null : v)}
-          options={[
-            { value: 'all', label: 'All ' + count(ratingCounts.all), name: 'All ratings, ' + count(ratingCounts.all) },
-            { value: '3', label: '★3+ ' + count(ratingCounts['3']), name: '3 stars and up, ' + count(ratingCounts['3']) },
-            { value: '4', label: '★4+ ' + count(ratingCounts['4']), name: '4 stars and up, ' + count(ratingCounts['4']) },
-            { value: '5', label: '★5 ' + count(ratingCounts['5']), name: '5 stars, ' + count(ratingCounts['5']) },
-          ]}
-        />
-      </div>
     </div>
+  );
+  const filterRows: FilterRow[] = [
+    { key: 'track', label: 'Track', value: trackName ?? 'Every track', on: Boolean(track), onOpen: () => setPickingTrack(true) },
+    ...(type === 'project'
+      ? []
+      : [
+          { key: 'roadmap', label: 'Roadmap', value: roadmapName ?? 'Every roadmap', on: Boolean(roadmap), onOpen: () => setPickingRoadmap(true) },
+          { key: 'sort', label: 'Sort', value: sortByRating ? 'Highest rated first' : 'Plan order', on: sortByRating, onOpen: () => setPickingSort(true) },
+        ]),
+    ...PROJECT_FILTERS.filter((f) => type === 'project' || projectValues[f.key]).map((f) => ({ key: f.key, label: f.label, value: projectValues[f.key] ? f.show(projectValues[f.key]!, seed) : 'Any', on: Boolean(projectValues[f.key]), onOpen: () => setPicking(f.key) })),
+  ];
+  const addAction = <Button variant="icon" icon="plus" label="Add a resource" onClick={() => startAdding()} />;
+
+  // Nothing found: say what was searched for, and the ways on.
+  const searched = (query ?? '').trim();
+  const clearSearch = (): void => {
+    setQuery(null);
+    setDraft(null);
+  };
+  const clearFilters = (): void => {
+    for (const set of [setTrack, setStatus, setKind, setDifficulty, setGroup, setPhase, setLevel, setHours, setPaperLevel, setRoadmap, setTopics, setTime, setRating, setArea]) set(null);
+    // On a page named after them they are the page; "paid" and "free" are always a filter.
+    setCost(null);
+  };
+  const narrowed = inUse.length > 0 || Boolean(area);
+  const nothing = (
+    <EmptyState
+      action={
+        <div className="flex flex-wrap justify-center gap-2">
+          {searched && <Button onClick={clearSearch}>Clear search</Button>}
+          {narrowed && <Button onClick={clearFilters}>Clear filters</Button>}
+          {searched && (
+            <Button icon="plus" onClick={() => startAdding(searched)}>
+              Add it yourself
+            </Button>
+          )}
+        </div>
+      }
+    >
+      {searched ? 'No results for “' + searched + '”' + (narrowed ? ' with these filters.' : '.') : 'Nothing matches these filters.'}
+    </EmptyState>
   );
 
   // A shelf's line: how many it holds and how many are active.
@@ -627,9 +662,9 @@ export function Library({ openId }: { openId?: string }) {
       {/* Home and search share one header and one search box, so typing the first letter keeps focus. */}
       {(mode === 'home' || mode === 'search') && (
         <>
-          <Header title="Library" sub={mode === 'home' ? homeSub : plural(results.length, 'match', 'matches')} />
+          <Header title="Library" sub={mode === 'home' ? homeSub : plural(results.length, 'match', 'matches')} actions={addAction} />
           {searchField}
-          {mode === 'search' && fitChips}
+          {mode === 'search' && filterChips}
           {/* The quick filters (ATLAS-LIBRARY) as the mockup's chips, each in a lane's tint with its count. */}
           {mode === 'home' && (
             <div className="mt-2.5">
@@ -647,7 +682,7 @@ export function Library({ openId }: { openId?: string }) {
               onShelf={goShelf}
             />
           ) : results.length === 0 && portfolioHits.length === 0 ? (
-            <EmptyState action={<Button onClick={clear}>Clear filters</Button>}>No matches. Clear filters.</EmptyState>
+            nothing
           ) : (
             <>
             {portfolioHits.length > 0 && (
@@ -674,18 +709,10 @@ export function Library({ openId }: { openId?: string }) {
             title={shelf ? SHELF_TITLE[shelf] : quick ? quick.label : 'Library'}
             sub={shelf ? plural(shelfTotal, ...SHELF_NOUN[shelf]) + (shelfActive > 0 ? ' · ' + shelfActive + ' active' : '') : quick ? plural(shelfTotal, 'resource', 'resources') + ' ' + quick.sub : plural(results.length, 'match', 'matches')}
             back={<Button variant="icon" icon="chevronLeft" label="Back to the Library" to="/library" />}
+            actions={addAction}
           />
           {searchField}
-          <div className="mt-3">
-            <Chips
-              label="Status and track"
-              items={[
-                ...STATUS_CHIPS.map((chip) => ({ key: chip.key, label: chip.label, pressed: status === chip.key, onClick: () => setStatus(status === chip.key ? null : chip.key) })),
-                { key: 'track', label: trackName ?? 'Track', pressed: Boolean(trackName), chevron: true, onClick: () => setPickingTrack(true) },
-              ]}
-            />
-          </div>
-          {type !== 'project' && fitChips}
+          {filterChips}
           {quick?.areas && pickAreas && (
             <div className="mt-2">
               <Chips
@@ -694,52 +721,25 @@ export function Library({ openId }: { openId?: string }) {
               />
             </div>
           )}
-          {type === 'book' && (
-            <div className="mt-2">
-              <Chips
-                label="Cost"
-                items={[
-                  { key: 'free', label: 'Free', count: entries.filter((e) => e.type === 'book' && !e.paid).length, pressed: cost === 'free', onClick: () => setCost(cost === 'free' ? null : 'free') },
-                  { key: 'paid', label: 'Paid', count: entries.filter((e) => e.type === 'book' && e.paid).length, pressed: cost === 'paid', onClick: () => setCost(cost === 'paid' ? null : 'paid') },
-                ]}
-              />
-            </div>
-          )}
-          {(type === 'project' || projectFiltersOn) && (
-            <div className="mt-2">
-              <Chips
-                label="Project filters"
-                items={PROJECT_FILTERS.map((f) => {
-                  const value = { kind, difficulty, group, phase: phaseParam, level, hours }[f.key];
-                  return { key: f.key, label: value ? f.show(value, seed) : f.label, pressed: Boolean(value), chevron: true, onClick: () => setPicking(f.key) };
-                })}
-              />
-            </div>
-          )}
           {results.length === 0 ? (
-            <EmptyState action={<Button onClick={() => { for (const set of [setQuery, setTrack, setStatus, setKind, setDifficulty, setGroup, setPhase, setLevel, setHours, setPaperLevel, setRoadmap, setTopics, setTime, setRating]) set(null); setDraft(null); }}>Clear filters</Button>}>No matches. Clear filters.</EmptyState>
+            nothing
           ) : (
             <VirtualList items={results} label={count(results.length) + ' of ' + count(shelfTotal)} keyOf={(entry) => entry.kind + entry.id} render={row} />
-          )}
-          {type !== 'project' && type !== 'paper' && (
-            <div className="mt-5 flex flex-wrap gap-2">
-              <Button icon="plus" onClick={() => setAdding(true)}>
-                Add a resource
-              </Button>
-            </div>
           )}
         </>
       )}
 
       <ItemSheet atlas={atlas} id={openId ?? null} onClose={() => navigate('/library' + (keep ? '?' + keep : ''))} />
       <PaperSheet paper={paperId ? (seed.papers.find((p) => p.id === paperId) ?? null) : null} state={paperId ? paperStates.get(paperId) : undefined} onClose={() => setPaperId(null)} />
-      <AddResourceSheet open={adding} onClose={() => setAdding(false)} seed={seed} />
+      <AddResourceSheet key={addTitle} open={adding} startTitle={addTitle} onClose={() => setAdding(false)} seed={seed} />
       <FilterSheet
         open={filtering}
         total={results.length}
         values={{ type, cost, status, lvl: paperLevel, time, rating: minRating }}
         topics={topics}
         counts={filtering ? facets() : null}
+        rows={filterRows}
+        projects={type === 'project'}
         onSet={(param, value) => ({ type: setType, cost: setCost, status: setStatus, lvl: setPaperLevel, time: setTime, rating: setRating })[param](value)}
         onTopics={(next) => setTopics(next.length ? next.join(',') : null)}
         onPreset={(set) => {
@@ -784,10 +784,10 @@ export function Library({ openId }: { openId?: string }) {
           open
           title={PROJECT_FILTERS.find((f) => f.key === picking)!.label}
           searchLabel={'Search ' + PROJECT_FILTERS.find((f) => f.key === picking)!.label.toLowerCase()}
-          value={{ kind, difficulty, group, phase: phaseParam, level, hours }[picking]}
+          value={projectValues[picking]}
           clearLabel="Any"
           options={filterOptions(picking, seed, catalogue ?? [])}
-          onPick={(v) => ({ kind: setKind, difficulty: setDifficulty, group: setGroup, phase: setPhase, level: setLevel, hours: setHours })[picking](v)}
+          onPick={(v) => setProject[picking](v)}
           onClose={() => setPicking(null)}
         />
       )}

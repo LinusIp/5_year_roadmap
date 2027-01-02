@@ -218,11 +218,11 @@ for (const theme of ['light', 'dark'] as const) {
 }
 
 for (const theme of ['light', 'dark'] as const) {
-  test('the Papers shelf on a phone, in the plan\'s years with the level chips, matches the committed screenshot, ' + theme + ' theme', async ({ page }) => {
+  test('the Papers shelf on a phone, in the plan\'s years, matches the committed screenshot, ' + theme + ' theme', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await importDemo(page, theme);
     await open(page, './#/library?type=paper');
-    await expect(page.getByRole('group', { name: 'Level and roadmap' })).toBeVisible();
+    await expect(page.getByRole('button', { name: /^Filters/ })).toBeVisible();
     await expect(page.locator('main ul.rows > *').nth(1)).toContainText('Year 1');
     await expect(page).toHaveScreenshot('library-papers-' + theme + '.png', { animations: 'disabled', maxDiffPixelRatio: 0.002 });
   });
@@ -233,7 +233,7 @@ for (const theme of ['light', 'dark'] as const) {
     await page.setViewportSize({ width: 390, height: 844 });
     await importDemo(page, theme);
     await open(page, './#/library?type=course');
-    await expect(page.getByRole('radiogroup', { name: 'Minimum rating' })).toBeVisible();
+    await expect(page.getByRole('button', { name: /^Filters/ })).toBeVisible();
     await expect(page.locator('main ul.rows [data-type-tile]').first()).toBeVisible();
     await expect(page).toHaveScreenshot('library-rating-shelf-' + theme + '.png', { animations: 'disabled', maxDiffPixelRatio: 0.002 });
     await open(page, './#/library/stanford-cs229');

@@ -152,3 +152,37 @@ export async function showMoreUntil(page: Page, row: Locator): Promise<void> {
   }
   await expect(row).toBeVisible();
 }
+
+/** The Library's Filters sheet, opened if it is not: every filter lives in it. */
+export async function openFilters(page: Page): Promise<Locator> {
+  const sheet = page.getByRole('dialog', { name: 'Filters' });
+  if (!(await sheet.isVisible())) await page.getByRole('button', { name: /^Filters/ }).click();
+  await expect(sheet).toBeVisible();
+  return sheet;
+}
+
+/** Closes the Filters sheet with its main button, "Show 1,234 results". */
+export async function closeFilters(page: Page): Promise<void> {
+  await page.getByRole('dialog', { name: 'Filters' }).getByRole('button', { name: /^Show [\d,]+ results?$/ }).click();
+  await expect(page.getByRole('dialog', { name: 'Filters' })).toHaveCount(0);
+}
+
+/** An option of the Filters sheet, by its section: ('Level', 'Beginner'). Its name carries its count. */
+export function filterOption(page: Page, section: string, option: string): Locator {
+  return page.getByRole('dialog', { name: 'Filters' }).getByRole('group', { name: section, exact: true }).getByRole('button', { name: new RegExp('^' + option + ' [\\d,]+$') });
+}
+
+/** Turns an option of the Filters sheet on or off and goes back to the list. */
+export async function toggleFilter(page: Page, section: string, option: string): Promise<void> {
+  await openFilters(page);
+  await filterOption(page, section, option).click();
+  await closeFilters(page);
+}
+
+/** Picks from a filter with a long list (Track, Roadmap, Sort, a project filter) and goes back to the list. */
+export async function pickFilter(page: Page, filter: string, option: string | RegExp): Promise<void> {
+  const sheet = await openFilters(page);
+  await sheet.getByRole('button', { name: new RegExp('^' + filter + ' ') }).click();
+  await page.getByRole('dialog', { name: filter, exact: true }).getByRole('button', { name: option }).click();
+  await closeFilters(page);
+}

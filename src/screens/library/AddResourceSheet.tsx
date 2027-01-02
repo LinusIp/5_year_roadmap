@@ -71,15 +71,16 @@ function unitsFrom(text: string): { id: string; title: string }[] {
  * the same schema as the YAML, carries `source: "user"`, and behaves like anything from /data. A link typed in
  * is recorded as checked by you, today; without one the item gets a search hint.
  */
-export function AddResourceSheet({ open, onClose, seed }: { open: boolean; onClose: () => void; seed: AppSeed }) {
+export function AddResourceSheet({ open, onClose, seed, startTitle = '' }: { open: boolean; onClose: () => void; seed: AppSeed; startTitle?: string }) {
   const [kind, setKind] = useState<Kind>('resource');
-  const [form, setForm] = useState(EMPTY);
+  // A search that found nothing starts the form with its words (the caller gives each start its own `key`).
+  const [form, setForm] = useState({ ...EMPTY, title: startTitle });
   const [picking, setPicking] = useState<'type' | 'tracks' | 'subject' | 'group' | null>(null);
   const [error, setError] = useState<string | null>(null);
   const set = <K extends keyof typeof EMPTY>(key: K, value: (typeof EMPTY)[K]): void => setForm((f) => ({ ...f, [key]: value }));
 
   const close = (): void => {
-    setForm(EMPTY);
+    setForm({ ...EMPTY, title: startTitle });
     setError(null);
     onClose();
   };

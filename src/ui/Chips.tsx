@@ -11,6 +11,8 @@ export interface Chip {
   onClick: () => void;
   /** A chip that opens a sheet (Track) shows a chevron. */
   chevron?: boolean;
+  /** A filter in use: a tap takes it off, and a cross says so. */
+  removes?: boolean;
   /** Pushes the chip to the far end of the row ("By track"). */
   end?: boolean;
   /** The lane whose colour the pressed chip takes; 0 by default. */
@@ -33,7 +35,8 @@ export function Chips({ label, items }: { label: string; items: Chip[] }) {
           <button
             key={chip.key}
             type="button"
-            aria-pressed={chip.pressed}
+            aria-pressed={chip.removes ? undefined : chip.pressed}
+            aria-label={chip.removes ? 'Remove filter: ' + chip.label : undefined}
             onClick={chip.onClick}
             className={
               'press inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill px-3.5 text-meta font-medium lane-' +
@@ -45,6 +48,7 @@ export function Chips({ label, items }: { label: string; items: Chip[] }) {
             {chip.label}
             {chip.count !== undefined && <span className={'font-semibold ' + (chip.pressed ? '' : 'text-ink2')}>{chip.count}</span>}
             {chip.chevron && <Icon name="chevronDown" size={16} />}
+            {chip.removes && <Icon name="x" size={16} />}
           </button>
         ))}
       </div>

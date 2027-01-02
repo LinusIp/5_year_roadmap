@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import type { Browser, Locator, Page } from '@playwright/test';
 import { FakeGithub } from '../fake-github.ts';
 import { serveGithub } from './github-route.ts';
-import { FIRST_DAY, laterRow, makeNow, nowCard, open, pickStatus, reload, writesSettled } from './helpers.ts';
+import { FIRST_DAY, laterRow, makeNow, nowCard, open, pickFilter, pickStatus, reload, writesSettled } from './helpers.ts';
 
 /**
  * The three-tier project catalogue through the real UI: the daily challenge inside Block B, a weekly build finished
@@ -147,14 +147,10 @@ test.describe('with the clock on the plan’s first day', () => {
     await open(page, './#/library');
     await page.getByRole('button', { name: /^Browse all/ }).click();
     await page.getByRole('button', { name: /^[\d,]+ Projects$/ }).click();
-    const pickFilter = async (chip: string, option: string | RegExp): Promise<void> => {
-      await page.getByRole('button', { name: chip, exact: true }).click();
-      await page.getByRole('dialog', { name: chip }).getByRole('button', { name: option }).click();
-    };
-    await pickFilter('Kind', 'Cases');
-    await pickFilter('Difficulty', 'Advanced');
-    await pickFilter('Topic or domain', 'Inference');
-    await pickFilter('Phase', /^Year 2/);
+    await pickFilter(page, 'Kind', 'Cases');
+    await pickFilter(page, 'Difficulty', 'Advanced');
+    await pickFilter(page, 'Topic or domain', 'Inference');
+    await pickFilter(page, 'Phase', /^Year 2/);
     await expect(page).toHaveURL(/kind=case/);
     await expect(page).toHaveURL(/phase=y2/);
     const count = Number((await page.getByText(/^[\d,]+ of [\d,]+$/).innerText()).split(' ')[0]!.replace(/,/g, ''));

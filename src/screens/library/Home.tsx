@@ -219,11 +219,11 @@ export function LibraryHome({
           focal="50% 30%"
           decorative
           bare
-          className="h-[150px] rounded-t-[24px]"
+          className="h-[150px] rounded-t-[24px] [--fade-to:var(--card)]"
           fallback={<div className="h-4" />}
           bottom={
             <div className="flex items-baseline justify-between gap-3">
-              <h2 id="picks" className="text-[19px] font-black">
+              <h2 id="picks" className="text-lead font-bold">
                 This week&apos;s picks
               </h2>
               <span className="text-small text-ink2">new on Monday</span>
@@ -236,14 +236,14 @@ export function LibraryHome({
             const type = u.step.type === 'project' ? 'Project' : u.step.type.charAt(0).toUpperCase() + u.step.type.slice(1);
             const lane = laneOfPath(u.path.id, i);
             return (
-              <li key={u.step.refId} className="flex min-h-[60px] items-center gap-3 border-t-[1.5px] border-dashed border-[var(--sd)] py-2 first:border-t-0">
+              <li key={u.step.refId} className="flex min-h-[60px] items-center gap-3 border-t border-[var(--rule)] py-2 first:border-t-0">
                 <span id={'pick-rating-' + u.step.refId} hidden>
                   {tileDescription(type, u.step.fit.quality)}
                 </span>
                 <TypeTile icon="star" lane={lane} quality={u.step.fit.quality} />
                 <button type="button" onClick={() => onOpen(u.step.refId)} aria-describedby={'pick-rating-' + u.step.refId} className="flex min-h-11 min-w-0 flex-1 flex-col justify-center gap-0.5 text-left">
-                  <span className="truncate text-chip font-medium leading-tight">{u.step.title}</span>
-                  <span className="truncate text-label text-ink2">{u.path.name + ' · ' + type + (u.after ? ' · after ' + u.after : ' · ' + Math.round(u.step.hours) + ' h')}</span>
+                  <span className="line-clamp-2 text-chip font-medium leading-tight">{u.step.title}</span>
+                  <span className="line-clamp-2 text-label text-ink2">{u.path.name + ' · ' + type + (u.after ? ' · after ' + u.after : ' · ' + Math.round(u.step.hours) + ' h')}</span>
                 </button>
                 <Button variant="ice" size="sm" name={'Swap pick: ' + u.step.title} onClick={() => setSwaps((s) => s.map((n, k) => (k === i ? n + 1 : n)))}>
                   Swap
@@ -275,11 +275,11 @@ export function LibraryHome({
                   <span aria-hidden="true" className="size-2.5 shrink-0 rounded-pill" style={{ background: 'var(--l' + lane + ')' }} />
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span className="text-chip font-medium leading-tight">{path.name}</span>
-                    <span className="truncate text-label text-ink2">
+                    <span className="line-clamp-2 text-label text-ink2">
                       {plural(path.steps.length, 'step') + (path.done > 0 ? ' · ' + path.done + ' done' : later ? ' · ' + later.toLowerCase() : '') + (nextStep ? ' · next: ' + nextStep.title : ' · every step done')}
                     </span>
                   </span>
-                  {isNow ? <span className={'lane-fill lane-' + lane + ' rounded-pill px-2.5 py-[3px] text-small font-black text-[var(--on-lane)]'}>Now</span> : <Icon name="chevronRight" size={16} className="text-[var(--x0)]" />}
+                  {isNow ? <span className={'lane-fill lane-' + lane + ' rounded-pill px-2.5 py-[3px] text-small font-bold text-[var(--on-lane)]'}>Now</span> : <Icon name="chevronRight" size={16} className="text-[var(--x0)]" />}
                 </button>
               </li>
             );
@@ -321,10 +321,10 @@ export function LibraryHome({
           <ul className="grid grid-cols-3 gap-3 pb-3 pt-1">
             {SHELVES.map((shelf) => (
               <li key={shelf.key}>
-                <button type="button" onClick={() => onShelf(shelf.key)} className="lane-tile lane-0 flex min-h-[72px] w-full flex-col items-center justify-center gap-0.5 rounded-[14px] px-2 py-2">
+                <button type="button" onClick={() => onShelf(shelf.key)} className="lane-tile lane-0 flex min-h-[72px] w-full flex-col items-center justify-center gap-0.5 rounded-knob press px-2 py-2">
                   <Icon name={SHELF_ICON[shelf.key]} size={18} />
                   <span className="text-chip font-semibold leading-tight">{count(counts[shelf.key])}</span>
-                  <span className="text-[11px] font-semibold">{shelf.key === 'blog' ? 'Blogs' : shelf.label}</span>
+                  <span className="text-small font-medium">{shelf.key === 'blog' ? 'Blogs' : shelf.label}</span>
                 </button>
               </li>
             ))}
@@ -332,10 +332,10 @@ export function LibraryHome({
                 ever count there. The tile shows every set's count and opens the first. */}
             {portfolio && portfolio.length > 0 && (
               <li>
-                <Link to="/portfolio" className="lane-tile lane-2 flex min-h-[72px] w-full flex-col items-center justify-center gap-0.5 rounded-[14px] px-2 py-2" aria-label={'Portfolio, ' + portfolio.map((s) => (s.title ?? 'Projects') + ' ' + plural(s.projects.length, 'project')).join(', ')}>
+                <Link to="/portfolio" className="lane-tile lane-2 flex min-h-[72px] w-full flex-col items-center justify-center gap-0.5 rounded-knob press px-2 py-2" aria-label={'Portfolio, ' + portfolio.map((s) => (s.title ?? 'Projects') + ' ' + plural(s.projects.length, 'project')).join(', ')}>
                   <Icon name="trophy" size={18} />
                   <span className="text-chip font-semibold leading-tight">{count(portfolio.reduce((n, s) => n + s.projects.length, 0))}</span>
-                  <span className="text-[11px] font-semibold">Portfolio</span>
+                  <span className="text-small font-medium">Portfolio</span>
                 </Link>
               </li>
             )}

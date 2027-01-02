@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { FIRST_DAY, open, reload, showMoreUntil, writesSettled } from './helpers.ts';
+import { FIRST_DAY, closeFilters, filterOption, open, openFilters, pickFilter, reload, showMoreUntil, toggleFilter, writesSettled } from './helpers.ts';
 
 /**
  * The whole Atlas Library (ATLAS-LIBRARY): about 2,400 resources, loaded after the first screen, in the plan's order
@@ -21,14 +21,15 @@ test('the Papers shelf filters by level, and every row is of that level', async 
   const count = page.locator('main section .section-label').last();
   const all = Number((await count.innerText()).split(' of ')[1]!.replace(/,/g, ''));
   expect(all).toBeGreaterThan(700);
-  const chips = page.getByRole('group', { name: 'Level and roadmap' });
-  await chips.getByRole('button', { name: 'Beginner' }).click();
+  await toggleFilter(page, 'Level', 'Beginner');
   await expect(page).toHaveURL(/lvl=intro/);
   const beginners = Number((await count.innerText()).split(' of ')[0]!.replace(/,/g, ''));
   expect(beginners).toBeGreaterThan(0);
   expect(beginners).toBeLessThan(all);
-  await chips.getByRole('button', { name: 'Beginner' }).click();
+  // The filter in use shows beside Filters, and a tap takes it off.
+  await page.getByRole('button', { name: 'Remove filter: Beginner' }).click();
   await expect(page).not.toHaveURL(/lvl=/);
+  await expect(page.getByRole('button', { name: /^Remove filter/ })).toHaveCount(0);
 });
 
 test('search finds FlashAttention, Raft, Diffusion Policy and Dreamer', async ({ page }) => {
@@ -43,10 +44,9 @@ test('search finds FlashAttention, Raft, Diffusion Policy and Dreamer', async ({
     await search.fill(query);
     await expect(page.getByRole('button', { name: row }).first()).toBeVisible();
   }
-  // Search has the Level and Roadmap chips too.
+  // Search has the filters too.
   await search.fill('Dreamer');
-  await page.getByRole('group', { name: 'Level and roadmap' }).getByRole('button', { name: /^Roadmap/ }).click();
-  await page.getByRole('dialog', { name: 'Roadmap' }).getByRole('button', { name: /^Inference Engineering/ }).click();
+  await pickFilter(page, 'Roadmap', /^Inference Engineering/);
   await expect(page).toHaveURL(/roadmap=inference-engineering/);
   await expect(page.getByRole('button', { name: /^Dreamer/ })).toHaveCount(0);
 });
@@ -71,8 +71,7 @@ test('search finds the harness additions: Meta-Harness, the Darwin Gödel Machin
   await search.fill('Darwin G');
   await expect(page.getByRole('button', { name: /^Darwin G(ö|o)del Machine/ }).first()).toBeVisible();
   // Both serve roadmap.sh's AI Agents roadmap, so its chip keeps them.
-  await page.getByRole('group', { name: 'Level and roadmap' }).getByRole('button', { name: /^Roadmap/ }).click();
-  await page.getByRole('dialog', { name: 'Roadmap' }).getByRole('button', { name: /^AI Agents/ }).click();
+  await pickFilter(page, 'Roadmap', /^AI Agents/);
   await expect(page).toHaveURL(/roadmap=ai-agents/);
   await expect(page.getByRole('button', { name: /^Darwin G(ö|o)del Machine/ }).first()).toBeVisible();
 });
@@ -99,10 +98,11 @@ test('the Blogs shelf filters by track, and the engineering track reads Electric
     return text.split(' of ').map((n) => Number(n.replace(/,/g, ''))) as [number, number];
   };
   const [, all] = await counted();
-  await page.getByRole('button', { name: 'Track', exact: true }).click();
+  await (await openFilters(page)).getByRole('button', { name: /^Track / }).click();
   const picker = page.getByRole('dialog', { name: 'Track' });
   await picker.getByRole('searchbox', { name: 'Search tracks' }).fill('aerospace');
   await picker.getByRole('button', { name: 'Electrical, mechanical & aerospace' }).click();
+  await closeFilters(page);
   await expect(page).toHaveURL(/track=engineering/);
   // Every track has blogs now (the 11,389-row file): the engineering ones are a few of the shelf's.
   await expect(page.getByRole('heading', { name: /^[\d,]+ of [\d,]+$/ })).not.toHaveText(all + ' of ' + all);
@@ -129,16 +129,14 @@ test('Developer essentials gathers the terminal, Git, Linux, SQL and web resourc
   // The book, not its chapters (the upgrade pass added "Pro Git: Contributing (6.2)").
   await expect(page.getByRole('button', { name: /^Pro Git Scott Chacon/ })).toBeVisible();
   await page.getByRole('searchbox', { name: 'Search developer essentials' }).fill('');
-  await page.getByRole('button', { name: 'Track', exact: true }).click();
-  await page.getByRole('dialog', { name: 'Track' }).getByRole('button', { name: 'DevOps & MLOps' }).click();
+  await pickFilter(page, 'Track', 'DevOps & MLOps');
   await expect(page).toHaveURL(/track=devops/);
   const [shown, total] = (await page.getByRole('heading', { name: /^[\d,]+ of [\d,]+$/ }).innerText()).split(' of ').map((n) => Number(n.replace(/,/g, '')));
   expect(total).toBe(count);
   expect(shown).toBeGreaterThan(15);
   expect(shown).toBeLessThan(count);
   // A title that only contains one of the words is not an essential.
-  await page.getByRole('button', { name: 'DevOps & MLOps' }).click();
-  await page.getByRole('dialog', { name: 'Track' }).getByRole('button', { name: 'Every track' }).click();
+  await pickFilter(page, 'Track', 'Every track');
   await page.getByRole('searchbox', { name: 'Search developer essentials' }).fill('Digital Design');
   await expect(page.getByRole('button', { name: /^Digital Design and Computer Architecture/ })).toHaveCount(0);
 });
@@ -258,8 +256,7 @@ test('Compact power & energy conversion gathers fusion, superconductors and plas
   await expect(page.getByRole('button', { name: /tokamak/i }).first()).toBeVisible();
   await page.getByRole('searchbox', { name: 'Search power and energy conversion' }).fill('');
   // Kernel fusion is not fusion energy: the AI track stays out.
-  await page.getByRole('button', { name: 'Track', exact: true }).click();
-  await page.getByRole('dialog', { name: 'Track' }).getByRole('button', { name: 'Simulation' }).click();
+  await pickFilter(page, 'Track', 'Simulation');
   await expect(page).toHaveURL(/track=simulation/);
   const [shown, total] = (await page.getByRole('heading', { name: /^[\d,]+ of [\d,]+$/ }).innerText()).split(' of ').map((n) => Number(n.replace(/,/g, '')));
   expect(total).toBe(count);
@@ -294,20 +291,21 @@ test('Security & defence gathers the cyber defence rows, with area chips over th
   await areas.getByRole('button', { name: /^Malware \d+$/ }).click();
   await expect(page).not.toHaveURL(/area=/);
   await page.getByRole('searchbox', { name: 'Search security and defence' }).fill('object detection');
-  await expect(page.getByText('No matches. Clear filters.')).toBeVisible();
+  await expect(page.getByText('No results for “object detection”')).toBeVisible();
 });
 
 
-test('the Books shelf has a Free / Paid chip, a paid book wears its badge, and "I own this" survives a reload', async ({ page }) => {
+test('the Books shelf filters by Free / Paid, a paid book wears its badge, and "I own this" survives a reload', async ({ page }) => {
   await open(page, './#/library?type=book');
-  const costs = page.getByRole('group', { name: 'Cost' });
-  const free = costs.getByRole('button', { name: /^Free \d+$/ });
-  const paid = costs.getByRole('button', { name: /^Paid \d+$/ });
+  await openFilters(page);
+  const free = filterOption(page, 'Cost', 'Free');
+  const paid = filterOption(page, 'Cost', 'Paid');
   await expect(free).toBeVisible();
   await expect(paid).toBeVisible();
   const paidCount = Number((await paid.innerText()).replace(/\D/g, ''));
   expect(paidCount).toBeGreaterThan(200);
   await paid.click();
+  await closeFilters(page);
   await expect(page).toHaveURL(/cost=paid/);
   await expect(page.getByRole('heading', { name: new RegExp('^' + paidCount + ' of [\\d,]+$') })).toBeVisible();
   // Every row shown is a paid book, and says so first.
@@ -328,9 +326,11 @@ test('the Books shelf has a Free / Paid chip, a paid book wears its badge, and "
   await writesSettled(page);
   await reload(page);
   await expect(page.getByRole('dialog').getByRole('switch', { name: 'I own this' })).toHaveAttribute('aria-checked', 'true');
-  // Free shows the free books only, as many as its chip says; All (nothing pressed) shows them all.
+  // Free shows the free books only, as many as its option says; no filter shows them all.
   await open(page, './#/library?type=book&cost=free');
-  const freeCount = Number((await page.getByRole('group', { name: 'Cost' }).getByRole('button', { name: /^Free \d+$/ }).innerText()).replace(/\D/g, ''));
+  await openFilters(page);
+  const freeCount = Number((await filterOption(page, 'Cost', 'Free').innerText()).replace(/\D/g, ''));
+  await closeFilters(page);
   await expect(page.getByRole('heading', { name: new RegExp('^' + freeCount + ' of ' + fmt(freeCount + paidCount) + '$') })).toBeVisible();
   await expect(page.getByRole('button', { name: /Patterson & Hennessy/ })).toHaveCount(0);
   await open(page, './#/library?type=book');
@@ -504,11 +504,13 @@ test('the quality pass: canon rows wear a Canon badge, the ★5 rating narrows a
   const heading = page.getByRole('heading', { name: /^[\d,]+ of [\d,]+$/ });
   const [all] = (await heading.innerText()).split(' of ').map((n) => Number(n.replace(/,/g, '')));
   // "Canon only" became the ★5 rating (ATLAS-STAR-RATING).
-  const five = page.getByRole('radiogroup', { name: 'Minimum rating' }).getByRole('radio', { name: /^5 stars, [\d,]+$/ });
-  await expect(five).toHaveAttribute('aria-checked', 'false');
+  await openFilters(page);
+  const five = filterOption(page, 'Rating', '5 stars');
+  await expect(five).toHaveAttribute('aria-pressed', 'false');
   await five.click();
   await expect(page).toHaveURL(/rating=5/);
-  await expect(five).toHaveAttribute('aria-checked', 'true');
+  await expect(five).toHaveAttribute('aria-pressed', 'true');
+  await closeFilters(page);
   await expect(async () => {
     const [shown] = (await heading.innerText()).split(' of ').map((n) => Number(n.replace(/,/g, '')));
     expect(shown).toBeGreaterThan(20);

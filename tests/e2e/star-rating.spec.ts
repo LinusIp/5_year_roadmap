@@ -1,16 +1,22 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { FIRST_DAY, nowCard, open } from './helpers.ts';
+import { FIRST_DAY, closeFilters, filterOption, nowCard, open, openFilters, pickFilter, toggleFilter } from './helpers.ts';
 
 /**
  * The curated star rating (ATLAS-STAR-RATING): the audit's `quality` as five stars under each row's type tile, on the
- * sheet with its label, on Today, in search; a minimum-rating control (All, ★3+, ★4+, ★5) with live counts; a tooltip
+ * sheet with its label, on Today, in search; a minimum rating (3, 4 or 5 stars) in the Filters sheet with live counts; a tooltip
  * on hover and on a long press.
  */
 test.use({ timezoneId: 'Asia/Tashkent' });
 
 const shown = async (page: Page): Promise<number> => Number((await page.getByRole('heading', { name: /^[\d,]+ of [\d,]+$/ }).innerText()).split(' of ')[0]!.replace(/,/g, ''));
-const countOf = async (page: Page, name: RegExp): Promise<number> => Number(((await page.getByRole('radiogroup', { name: 'Minimum rating' }).getByRole('radio', { name }).getAttribute('aria-label')) ?? '').replace(/^.*, /, '').replace(/,/g, ''));
+/** What the Filters sheet says a minimum rating would leave. */
+const countOf = async (page: Page, option: string): Promise<number> => {
+  await openFilters(page);
+  const n = Number((await filterOption(page, 'Rating', option).innerText()).split('\n').pop()!.replace(/^.*stars(?: and up)?/, '').replace(/\D/g, ''));
+  await closeFilters(page);
+  return n;
+};
 
 test('stars sit under the type tile of the Library\'s rows and of search results, and the row says them', async ({ page }) => {
   await open(page, './#/library?type=book');
@@ -53,29 +59,30 @@ test('the sheet shows the rating in words with the way to how it is rated, and t
 test('★4+ hides the 3-star rows, the counts follow every other filter, and the old "Canon only" link opens ★5', async ({ page }) => {
   await open(page, './#/library?type=course');
   const all = await shown(page);
-  const three = await countOf(page, /^3 stars and up/);
-  const four = await countOf(page, /^4 stars and up/);
-  const five = await countOf(page, /^5 stars/);
+  const three = await countOf(page, '3 stars and up');
+  const four = await countOf(page, '4 stars and up');
+  const five = await countOf(page, '5 stars');
   expect(three).toBeLessThanOrEqual(all);
   expect(four).toBeLessThan(three);
   expect(five).toBeLessThan(four);
-  await page.getByRole('radiogroup', { name: 'Minimum rating' }).getByRole('radio', { name: /^4 stars and up/ }).click();
+  await toggleFilter(page, 'Rating', '4 stars and up');
   await expect(page).toHaveURL(/rating=4/);
   await expect.poll(() => shown(page)).toBe(four);
   await expect(page.locator('ul.rows [data-quality="3"], ul.rows [data-quality="2"], ul.rows [data-quality="1"]')).toHaveCount(0);
   // Another filter changes the counts live.
-  await page.getByRole('group', { name: 'Level and roadmap' }).getByRole('button', { name: 'Advanced' }).click();
-  await expect.poll(() => countOf(page, /^4 stars and up/)).toBeLessThan(four);
+  await toggleFilter(page, 'Level', 'Advanced');
+  await expect.poll(() => countOf(page, '4 stars and up')).toBeLessThan(four);
   // "Rating (high → low)" from the Sort picker puts the canon rows first.
-  await page.getByRole('group', { name: 'Level and roadmap' }).getByRole('button', { name: /^Sort/ }).click();
-  await page.getByRole('dialog', { name: 'Sort' }).getByRole('button', { name: /^Rating/ }).click();
+  await pickFilter(page, 'Sort', /^Rating/);
   await expect(page).toHaveURL(/sort=rating/);
   await expect(page.locator('ul.rows [data-quality]').first()).toHaveAttribute('data-quality', '5');
   // An address saved with the old toggle opens ★5.
   await open(page, './#/library?type=course&canon=1');
   await expect(page).toHaveURL(/rating=5/);
   await expect(page).not.toHaveURL(/canon=1/);
-  await expect(page.getByRole('radiogroup', { name: 'Minimum rating' }).getByRole('radio', { name: /^5 stars/ })).toHaveAttribute('aria-checked', 'true');
+  await expect(page.getByRole('button', { name: 'Remove filter: 5 stars' })).toBeVisible();
+  await openFilters(page);
+  await expect(filterOption(page, 'Rating', '5 stars')).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('Today shows the rating of the resource the Now block works on', async ({ page }) => {
@@ -86,7 +93,7 @@ test('Today shows the rating of the resource the Now block works on', async ({ p
   await expect(nowCard(page).getByRole('img', { name: 'Quality 4 of 5: Strong' })).toBeVisible();
 });
 
-test('at 360 px nothing overflows, the stack is no wider than its tile, and the rating control keeps 44 px targets', async ({ page }) => {
+test('at 360 px nothing overflows, the stack is no wider than its tile, and the rating options keep 44 px targets', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await open(page, './#/library?type=course');
   const tile = page.locator('ul.rows [data-type-tile]').first();
@@ -96,7 +103,10 @@ test('at 360 px nothing overflows, the stack is no wider than its tile, and the 
   expect(stars!.width).toBeLessThanOrEqual(40.5);
   expect(box!.width).toBeLessThanOrEqual(40.5);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
-  for (const radio of await page.getByRole('radiogroup', { name: 'Minimum rating' }).getByRole('radio').all()) {
-    expect((await radio.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  await openFilters(page);
+  const options = await page.getByRole('dialog', { name: 'Filters' }).getByRole('group', { name: 'Rating' }).getByRole('button').all();
+  expect(options).toHaveLength(3);
+  for (const option of options) {
+    expect((await option.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   }
 });

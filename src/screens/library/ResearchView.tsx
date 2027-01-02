@@ -46,7 +46,6 @@ export function ResearchView({ atlas, onOpen, onOpenPaper }: { atlas: Atlas; onO
                   title={r.title}
                   meta={[isCanon(r.fit.quality) ? 'Canon' : null, r.fromYear ? 'Year ' + r.fromYear : null, SHELF_LABEL[shelf], r.by].filter(Boolean).join(' · ')}
                   trailing={status === 'active' ? 'Active' : status === 'done' ? 'Done' : undefined}
-                  truncate
                   onClick={() => (r.kind === 'paper' ? onOpenPaper(r.id) : onOpen(r.id))}
                 />
               );

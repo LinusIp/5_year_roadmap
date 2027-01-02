@@ -76,7 +76,7 @@ test('the ten stay apart: none in Plan › Projects, the Library’s Projects sh
   await expect(page.getByRole('heading', { name: n + ' of ' + n })).toBeVisible();
   for (const q of ['nanoserve', 'raftkv', 'Kernel lab: beat']) {
     await page.getByRole('searchbox').fill(q);
-    await expect(page.getByRole('heading', { name: /^0 of / }).or(page.getByText('No matches. Clear filters.'))).toBeVisible();
+    await expect(page.getByRole('heading', { name: /^0 of / }).or(page.getByText('No results for “' + q + '”'))).toBeVisible();
   }
   // Library search lists them in a group of their own.
   await open(page, './#/library?q=raftkv');
