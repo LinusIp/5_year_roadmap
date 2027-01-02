@@ -129,6 +129,50 @@ for (const width of [390, 360]) {
   });
 }
 
+test('with the 12-hour clock the timer still fits at 360 px', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.clock.install({ time: new Date('2026-09-21T10:30:00+05:00') });
+  await serveYouTube(page);
+  await open(page, './#/settings?section=layout');
+  await page.getByRole('radio', { name: '12-hour' }).click();
+  await writesSettled(page);
+  await open(page, './#/focus');
+  const timer = page.getByRole('group', { name: 'Session timer' });
+  await expect(timer.getByRole('button').last()).toHaveText(/^Till 12:00.+m$/i);
+  expect(await timer.evaluate((t) => t.scrollWidth - t.clientWidth)).toBeLessThanOrEqual(0);
+  for (const b of await timer.getByRole('button').all()) expect(await b.evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
+  const box = (await timer.boundingBox())!;
+  expect(box.x + box.width).toBeLessThanOrEqual(340.5);
+});
+
+test('with the keyboard, focus stays on Play as it turns into Pause, and goes back to it after Stop', async ({ page }) => {
+  await page.clock.install({ time: new Date(FIRST_DAY) });
+  await serveYouTube(page);
+  await open(page, './#/focus');
+  const main = page.locator('main [data-variant="filled"]');
+  await main.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('iframe[data-yt-stub]')).toHaveAttribute('data-yt-state', '1');
+  await expect(main).toHaveText('Pause');
+  await expect(main).toBeFocused();
+  await page.getByRole('main').getByRole('button', { name: 'Stop the music' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(main).toHaveText('Play');
+  await expect(main).toBeFocused();
+});
+
+test('with Brown noise chosen, Play starts and stops that sound, and nothing says YouTube', async ({ page }) => {
+  await fakeAudio(page);
+  await serveYouTube(page);
+  await open(page, './#/focus');
+  await page.getByRole('group', { name: 'Category' }).getByRole('button', { name: 'Brown noise' }).click();
+  await expect(page.locator('[data-focus-anchor]')).not.toContainText('YouTube');
+  await page.getByRole('button', { name: 'Play brown noise' }).click();
+  await expect(page.getByRole('switch', { name: 'Brown noise' })).toBeChecked();
+  await page.getByRole('button', { name: 'Stop brown noise' }).click();
+  await expect(page.getByRole('switch', { name: 'Brown noise' })).not.toBeChecked();
+});
+
 test('a session plays from a tap through the embed on youtube-nocookie.com, and keeps playing, docked, on Today', async ({ page }) => {
   await page.clock.install({ time: new Date(FIRST_DAY) });
   await serveYouTube(page);

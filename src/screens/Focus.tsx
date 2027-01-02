@@ -26,6 +26,7 @@ import { Chips } from '../ui/Chips.tsx';
 import { registerPlayerAnchor } from '../ui/FocusPlayer.tsx';
 import { Header } from '../ui/Header.tsx';
 import { Icon } from '../ui/Icon.tsx';
+import type { IconName } from '../ui/Icon.tsx';
 import { Row, RowList } from '../ui/Row.tsx';
 import { ScenePanel } from '../ui/ScenePanel.tsx';
 import { Screen } from '../ui/Screen.tsx';
@@ -53,6 +54,7 @@ export function Focus() {
   const [problem, setProblem] = useState<string | null>(null);
   const [now, setNow] = useState(() => Date.now());
   const anchor = useRef<HTMLDivElement>(null);
+  const controls = useRef<HTMLDivElement>(null);
 
   // The embed sits over the Now playing tile while this screen is open.
   useEffect(() => {
@@ -150,6 +152,13 @@ export function Focus() {
   const playing = player.status === 'playing';
   const brownOn = player.sound === 'brown';
   const toggleBrown = (): void => void toggleSound('brown', { timer: timerOption, blockEndsAt: endsAt, block: blockId });
+  const main: { text: string; name?: string; icon: IconName; run: () => void } | null = current
+    ? { text: playing ? 'Pause' : 'Play', icon: playing ? 'pause' : 'play', run: () => (playing ? pause() : resume()) }
+    : first
+      ? { text: 'Play', name: 'Play ' + first.title, icon: 'play', run: () => start(first) }
+      : shown === 'brown'
+        ? { text: brownOn ? 'Stop' : 'Play', name: (brownOn ? 'Stop' : 'Play') + ' brown noise', icon: brownOn ? 'stop' : 'play', run: toggleBrown }
+        : null;
 
   return (
     // Focus follows the theme like every screen (light by default); the first lane marks what is on.
@@ -164,10 +173,12 @@ export function Focus() {
             <>
               <Cover session={listed[0] ?? { id: 'none', videoId: '', kind: 'video', title: '', channel: '', thumbnail: '', category: shown }} large />
               <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_50%,rgba(0,0,0,.55))]" />
-              <span className="absolute left-2.5 top-2.5 flex items-center gap-1.5 rounded-pill bg-[rgba(0,0,0,.65)] px-2.5 py-1 text-small font-semibold text-[var(--over-image)]">
-                <Icon name="play" size={12} />
-                YouTube
-              </span>
+              {first && (
+                <span className="absolute left-2.5 top-2.5 flex items-center gap-1.5 rounded-pill bg-[rgba(0,0,0,.65)] px-2.5 py-1 text-small font-semibold text-[var(--over-image)]">
+                  <Icon name="play" size={12} />
+                  YouTube
+                </span>
+              )}
               {cover && lengthOf(cover) && <span className="absolute bottom-2.5 right-2.5 rounded-check bg-[rgba(0,0,0,.65)] px-2 py-0.5 text-small font-semibold text-[var(--over-image)]">{lengthOf(cover)}</span>}
               {first && <button type="button" aria-hidden="true" tabIndex={-1} onClick={() => start(first)} className="absolute inset-0 size-full" />}
             </>
@@ -194,22 +205,25 @@ export function Focus() {
             </button>
           ))}
         </div>
-        {current ? (
-          <div className="flex gap-2">
-            <Button variant="filled" size="lg" icon={playing ? 'pause' : 'play'} className="flex-1" onClick={() => (playing ? pause() : resume())}>
-              {playing ? 'Pause' : 'Play'}
+        {/* One button for play and pause, and for Atlas's brown noise, so the keyboard's focus stays on it as it changes. */}
+        {main && (
+          <div ref={controls} className="flex gap-2">
+            <Button variant="filled" size="lg" icon={main.icon} className="flex-1" name={main.name} onClick={main.run}>
+              {main.text}
             </Button>
-            <Button icon="stop" label="Stop the music" className="!size-14" onClick={stop} />
+            {current && (
+              <Button
+                icon="stop"
+                label="Stop the music"
+                className="!size-14"
+                onClick={() => {
+                  stop();
+                  controls.current?.querySelector('button')?.focus();
+                }}
+              />
+            )}
           </div>
-        ) : first ? (
-          <Button variant="filled" size="lg" icon="play" className="w-full" name={'Play ' + first.title} onClick={() => start(first)}>
-            Play
-          </Button>
-        ) : shown === 'brown' ? (
-          <Button variant="filled" size="lg" icon={brownOn ? 'stop' : 'play'} className="w-full" name={(brownOn ? 'Stop' : 'Play') + ' brown noise'} onClick={toggleBrown}>
-            {brownOn ? 'Stop' : 'Play'}
-          </Button>
-        ) : null}
+        )}
       </section>
 
       <div className="mt-3">
