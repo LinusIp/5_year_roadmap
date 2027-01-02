@@ -174,7 +174,10 @@ test('30 minutes logged to a portfolio project add to today’s hours and leave 
   };
   const hoursToday = async (): Promise<string> => {
     await open(page, './');
-    return page.getByRole('region', { name: "Today's hours" }).innerText();
+    const hours = page.getByRole('region', { name: "Today's hours" });
+    // The demo day has time logged: until its log is read the strip says 0 m.
+    await expect(hours).not.toHaveText(/^\s*0 m/);
+    return hours.innerText();
   };
   const beforeLanes = await lanes();
   const beforeHours = await hoursToday();

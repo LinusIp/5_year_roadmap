@@ -20,7 +20,7 @@ import { usePortfolio } from '../hooks/usePortfolio.ts';
 import { today as todayDate } from '../lib/dates.ts';
 import { Markdown } from '../lib/markdown.tsx';
 import {
-  allDoneWhen, cycleStatus, daysToEvent, hoursDone, isElective, isOverrun, isRepoUrl, portfolioLabel, portfolioRef, portfolioTrack, progressLine, progressOf, repoName, shipCount, statusLabel, statusOf,
+  allDoneWhen, currentProject, cycleStatus, daysToEvent, hoursDone, isElective, isOverrun, isRepoUrl, portfolioLabel, portfolioRef, portfolioTrack, progressLine, progressOf, repoName, shipCount, statusLabel, statusOf,
   tickedMilestones, timelineOf, windowLabel, directionOf, shortSetName,
 } from '../lib/portfolio.ts';
 import { parseDoc, readmeSkeleton } from '../lib/project-doc.ts';
@@ -50,10 +50,10 @@ import { plural } from './parts/text.ts';
 import { PaperSheet } from './plan/PapersView.tsx';
 
 /** The label every portfolio card and page wears, so these never read as plan projects. */
-function PortfolioMark({ className = '' }: { className?: string }) {
+function PortfolioMark() {
   return (
-    <span className={'inline-flex items-center gap-1 text-small font-semibold uppercase tracking-[0.04em] text-[var(--x2)] ' + className}>
-      <Icon name="trophy" size={14} />
+    <span className="whitespace-nowrap font-semibold">
+      <Icon name="trophy" size={14} className="mr-1 inline align-[-2px]" />
       Portfolio
     </span>
   );
@@ -91,8 +91,8 @@ function Timeline({ portfolio, today }: { portfolio: PortfolioSeed; today: strin
       <div className="flex">
         <ul className="w-[92px] shrink-0 pt-[28px]" aria-hidden="true">
           {model.rows.map((r) => (
-            <li key={r.project.id} className="flex items-center truncate pr-2 text-small font-semibold" style={{ height: ROW_H }}>
-              {r.project.number + ' · ' + r.project.code}
+            <li key={r.project.id} className="flex items-center pr-2 text-small font-semibold" style={{ height: ROW_H }}>
+              <span className="line-clamp-2 min-w-0 leading-tight [overflow-wrap:anywhere]">{r.project.number + ' · ' + r.project.code}</span>
             </li>
           ))}
         </ul>
@@ -100,7 +100,7 @@ function Timeline({ portfolio, today }: { portfolio: PortfolioSeed; today: strin
           <div className="relative" style={{ width }}>
             <ol className="flex h-[28px] items-end" aria-hidden="true">
               {model.months.map((m, i) => (
-                <li key={m} className="shrink-0 text-center text-[11px] font-semibold text-ink2" style={{ width: MONTH_W }} {...(model.today !== null && Math.floor(model.today) === i ? { 'aria-current': 'date' } : {})}>
+                <li key={m} className="shrink-0 text-center text-small font-semibold text-ink2" style={{ width: MONTH_W }} {...(model.today !== null && Math.floor(model.today) === i ? { 'aria-current': 'date' } : {})}>
                   {m.slice(5) === '01' || i === 0 ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(m.slice(5)) - 1] + " '" + m.slice(2, 4) : ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'][Number(m.slice(5)) - 1]}
                 </li>
               ))}
@@ -120,7 +120,7 @@ function Timeline({ portfolio, today }: { portfolio: PortfolioSeed; today: strin
                         className="absolute top-0 flex items-center px-[3px]"
                         style={{ left: b.from * MONTH_W, width: (b.to - b.from + 1) * MONTH_W, height: ROW_H }}
                       >
-                        <span className={'block h-[18px] w-full rounded-pill ' + (r.project.core ? 'fill-blue' : 'fill-ice') + (on ? ' outline outline-2 outline-offset-1 outline-ink' : '')} />
+                        <span className={'block h-[18px] w-full rounded-pill ' + (r.project.core ? 'bg-[var(--l0)]' : 'bg-[var(--d0)]') + (on ? ' outline outline-2 outline-offset-1 outline-ink' : '')} />
                       </button>
                     );
                   })}
@@ -129,7 +129,7 @@ function Timeline({ portfolio, today }: { portfolio: PortfolioSeed; today: strin
             </ul>
             {model.today !== null && <span aria-hidden="true" data-today-line className="pointer-events-none absolute bottom-0 top-[24px] w-[2px] rounded-pill bg-ink" style={{ left: model.today * MONTH_W }} />}
             {model.events.map((e) => (
-              <span key={e.date} aria-hidden="true" data-event-diamond title={e.title} className="pointer-events-none absolute top-[17px] size-[10px] rotate-45 bg-[var(--x1)]" style={{ left: e.index * MONTH_W + MONTH_W / 2 - 5 }} />
+              <span key={e.date} aria-hidden="true" data-event-diamond title={e.title} className="pointer-events-none absolute top-[17px] size-[10px] rotate-45 bg-[var(--x0)]" style={{ left: e.index * MONTH_W + MONTH_W / 2 - 5 }} />
             ))}
           </div>
         </FadeStrip>
@@ -160,27 +160,31 @@ function ProjectCard({ portfolio, project, state, today, nested = false }: { por
   return (
     <section aria-labelledby={'portfolio-card-' + project.id} data-portfolio-card={project.id} className="tile flex flex-col gap-2.5 p-[18px]">
       <div className="flex items-start gap-3">
-        <span aria-hidden="true" className="well grid size-11 shrink-0 place-items-center rounded-[12px] text-lead font-black text-[var(--x2)]">
+        <span aria-hidden="true" className="lane-tile lane-0 grid size-11 shrink-0 place-items-center rounded-box text-lead font-black">
           {project.number}
         </span>
         <div className="min-w-0 flex-1">
-          <PortfolioMark />
           <Title id={'portfolio-card-' + project.id} className="text-body font-semibold leading-tight">
-            <a href={'#/portfolio/' + project.id} className="flex min-h-11 items-center underline-offset-2 hover:underline">
-              <span className="sr-only">{'Portfolio project ' + project.number + ': '}</span>
-              {project.title}
+            <a href={'#/portfolio/' + project.id} className="flex min-h-11 items-center gap-2 underline-offset-2 hover:underline">
+              <span className="min-w-0 flex-1">
+                <span className="sr-only">{'Portfolio project ' + project.number + ': '}</span>
+                {project.title}
+              </span>
+              <Icon name="chevronRight" size={18} className="text-ink2" />
             </a>
           </Title>
-          <p className="text-meta text-ink2">{windowLabel(project)}</p>
+          <p className="text-meta text-ink2">
+            <PortfolioMark />
+            {' · ' + windowLabel(project)}
+          </p>
         </div>
-        <StatusButton project={project} status={status} />
       </div>
       {(project.core || project.level !== undefined || directionOf(project)) && (
         <p className="flex flex-wrap gap-1.5">
           {project.level !== undefined && <span className="well inline-flex items-center rounded-pill px-2.5 py-0.5 text-small font-semibold text-ink2" data-level={project.level}>{levelLabel(portfolio, project.level)}</span>}
           {directionOf(project) && <DirectionChip direction={directionOf(project)!} />}
           {project.core && (
-            <span className="well well-blue inline-flex items-center gap-1 rounded-pill px-2.5 py-0.5 text-small font-semibold text-blue-deep">
+            <span className="pill-tint lane-0 inline-flex items-center gap-1 rounded-pill px-2.5 py-0.5 text-small font-semibold">
               <Icon name="star" size={12} />
               {coreLabel(portfolio)}
             </span>
@@ -196,14 +200,15 @@ function ProjectCard({ portfolio, project, state, today, nested = false }: { por
           <Chip key={s}>{s}</Chip>
         ))}
       </ul>
-      <div className="flex items-center gap-2.5">
-        <div className="flex-1">
-          <ProgressLine value={value} label={project.code + ' progress'} lane={2} size={12} />
+      <div className="flex items-end gap-4">
+        <div className="flex min-w-0 flex-1 flex-col gap-1.5 pb-1">
+          <span className="text-meta text-ink2 tabular-nums">{hoursDone(project, state) + ' of ' + project.estHours + ' h'}</span>
+          <ProgressLine value={value} label={project.code + ' progress'} size={12} />
         </div>
-        <span className="text-meta text-ink2 tabular-nums">{hoursDone(project, state) + ' of ' + project.estHours + ' h'}</span>
+        <StatusButton project={project} status={status} />
       </div>
       {isOverrun(project, status, today) && (
-        <p className="well well-ice rounded-box px-3 py-2 text-meta" data-overrun>
+        <p className="well rounded-box px-3 py-2 text-meta" data-overrun>
           {portfolio.overrun_rule}
         </p>
       )}
@@ -218,16 +223,23 @@ function PortfolioList({ portfolio, states, today }: { portfolio: PortfolioSeed;
   const event = catalogue ? (portfolio.events.find((e) => daysToEvent(e, today) >= 0) ?? portfolio.events[portfolio.events.length - 1]) : portfolio.events[0];
   const days = event ? daysToEvent(event, today) : null;
   const what = catalogue ? 'the next review' : 'the application date';
+  const current = currentProject(projects, states, today);
   return (
-    <>
-      <section aria-labelledby="portfolio-focus" className="tile mt-4 flex flex-col gap-2 p-[18px]">
+    <div className="mt-4 flex flex-col gap-4">
+      <section aria-labelledby="portfolio-focus" className="tile flex flex-col gap-2 p-[18px]">
         {event && days !== null && (
           <p className="flex items-baseline gap-2">
-            <span className="text-[40px] font-black leading-none text-[var(--x2)] tabular-nums">{Math.max(0, days)}</span>
+            <span className="text-hero font-black text-[var(--x0)] tabular-nums">{Math.max(0, days)}</span>
             <span className="text-body font-semibold">{(days === 1 ? 'day' : 'days') + ' to ' + what + (days < 0 ? ' (passed)' : '')}</span>
           </p>
         )}
         {event && <p className="text-meta text-ink2">{event.title}</p>}
+        {/* The project Plan names too: the one building, else the next. */}
+        {current && (
+          <Button variant="filled" size="lg" icon="projects" className="my-1 w-full" to={'/portfolio/' + current.id}>
+            {'Open ' + current.code}
+          </Button>
+        )}
         <h2 id="portfolio-focus" className="section-label mb-0 mt-1">
           Focus
         </h2>
@@ -249,7 +261,7 @@ function PortfolioList({ portfolio, states, today }: { portfolio: PortfolioSeed;
           <Row title="Portfolio Projects 2027" meta={'The source doc, in Claude · ' + (portfolio.source_doc.note ?? '')} metaWraps href={portfolio.source_doc.url} icon={<IconTile icon="doc" tone="neutral" />} />
         </RowList>
       )}
-    </>
+    </div>
   );
 }
 
@@ -270,11 +282,10 @@ function CatalogueCards({ portfolio, projects, states, today }: { portfolio: Por
         items={[
           ...(hasPath ? [{ key: 'path', label: 'Path', count: projects.filter((p) => p.core && (level === null || p.level === level)).length, pressed: path, onClick: () => setShow('path') }] : []),
           { key: 'all', label: 'All', count: projects.filter((p) => level === null || p.level === level).length, pressed: !path, onClick: () => setShow(null) },
-          ...(portfolio.levels ?? []).map((l, i) => ({
+          ...(portfolio.levels ?? []).map((l) => ({
             key: 'level-' + l.level,
             label: levelLabel(portfolio, l.level),
             pressed: level === l.level,
-            lane: i + 1,
             onClick: () => setLevel(level === l.level ? null : String(l.level)),
           })),
         ]}
@@ -282,7 +293,7 @@ function CatalogueCards({ portfolio, projects, states, today }: { portfolio: Por
       <p className="sr-only" role="status">
         {plural(shown.length, 'project') + ' shown'}
       </p>
-      {groups.length === 0 && <EmptyState>{path ? 'No project on the path at this level.' : 'No project at this level.'}</EmptyState>}
+      {groups.length === 0 && <EmptyState action={<Button onClick={() => setLevel(null)}>Show every level</Button>}>{path ? 'No project on the path at this level.' : 'No project at this level.'}</EmptyState>}
       {groups.map(({ spec, cards }) => (
         <section key={spec.id} aria-labelledby={'portfolio-spec-' + spec.id} data-portfolio-spec={spec.id} className="flex flex-col gap-3">
           <div>
@@ -386,8 +397,8 @@ function Overview({ portfolio, project, state, atlas, today, onOpen }: { portfol
           ))}
         </ul>
         <p className="text-meta text-ink2">{windowLabel(project) + ' · ' + project.weeks + ' weeks · ' + project.estHours + ' h' + (project.core ? ' · ' + coreLabel(portfolio) : '')}</p>
-        {project.hardware_note && <p className="well well-ice rounded-box px-3 py-2 text-meta">{project.hardware_note}</p>}
-        {isOverrun(project, status, today) && <p className="well well-ice rounded-box px-3 py-2 text-meta">{portfolio.overrun_rule}</p>}
+        {project.hardware_note && <p className="well rounded-box px-3 py-2 text-meta">{project.hardware_note}</p>}
+        {isOverrun(project, status, today) && <p className="well rounded-box px-3 py-2 text-meta">{portfolio.overrun_rule}</p>}
       </section>
 
       {roles.length > 0 && (
@@ -416,7 +427,7 @@ function Overview({ portfolio, project, state, atlas, today, onOpen }: { portfol
 
       <RowList label="Milestones" className="mt-4" aside={hoursDone(project, state) + ' of ' + project.estHours + ' h'}>
         <li className="pb-2 pt-1">
-          <ProgressLine value={value} label={'Milestones of ' + project.code} lane={2} size={12} />
+          <ProgressLine value={value} label={'Milestones of ' + project.code} size={12} />
         </li>
         {project.milestones.map((m, i) => (
           <Row
@@ -446,7 +457,7 @@ function Overview({ portfolio, project, state, atlas, today, onOpen }: { portfol
         ))}
       </RowList>
       {allDoneWhen(project, state) && status !== 'done' && (
-        <section className="tile well-ice mt-3 flex flex-wrap items-center gap-3 p-[18px]" aria-live="polite">
+        <section className="tile mt-4 flex flex-wrap items-center gap-3 p-[18px]" aria-live="polite">
           <p className="min-w-0 flex-1 text-body font-semibold">Every check is ticked. Mark {project.code} done?</p>
           <Button size="sm" onClick={() => void setPortfolioStatus(project.id, 'done')}>
             Mark done
@@ -527,8 +538,11 @@ function ProjectPage({ portfolio, project, states, atlas, today }: { portfolio: 
   const milestoneIds = new Set(project.milestones.map((m) => m.id));
   return (
     <>
-      <Header title={project.code} backTo={setPath(portfolio)} backLabel={'Back to ' + setName(portfolio)} sub={<><PortfolioMark className="mr-1.5" />{'Project ' + project.number + ' · ' + statusLabel(status) + ' · ' + tickedMilestones(project, state).length + ' of ' + project.milestones.length + ' milestones'}</>} />
-      <p className="mt-2 text-lead font-semibold leading-snug">{project.title}</p>
+      <Header title={project.code} backTo={setPath(portfolio)} backLabel={'Back to ' + setName(portfolio)} sub={<><PortfolioMark />{' · project ' + project.number + ' · ' + statusLabel(status) + ' · ' + tickedMilestones(project, state).length + ' of ' + project.milestones.length + ' milestones'}</>} />
+      <div className="mt-3 flex items-center justify-between gap-3">
+        <p className="min-w-0 text-lead font-semibold">{project.title}</p>
+        <StatusButton project={project} status={status} />
+      </div>
       {directionOf(project) && (
         <p className="mt-2 flex">
           <DirectionChip direction={directionOf(project)!} />
@@ -539,17 +553,16 @@ function ProjectPage({ portfolio, project, states, atlas, today }: { portfolio: 
           {[portfolio.specs?.find((s) => s.id === project.spec)?.title ?? project.spec, project.level !== undefined ? 'Level ' + project.level + ' · ' + (portfolio.levels?.find((l) => l.level === project.level)?.title ?? '') : null].filter(Boolean).join(' · ')}
         </p>
       )}
-      <div className="mt-3 flex flex-wrap items-center gap-2.5">
-        <Button variant="filled" icon="clock" onClick={() => setLogging(true)}>
+      <div className="mt-3 flex gap-2.5">
+        <Button variant="filled" size="lg" icon="clock" className="flex-1 !px-3" onClick={() => setLogging(true)}>
           Log time
         </Button>
-        <Button icon={running ? 'clock' : 'play'} onClick={() => void startTimer({ block, track, refId: portfolioRef(project.id), note: portfolioLabel(project.code) })} disabled={running}>
+        <Button icon={running ? 'clock' : 'play'} className="!min-h-14 flex-1 !px-3" onClick={() => void startTimer({ block, track, refId: portfolioRef(project.id), note: portfolioLabel(project.code) })} disabled={running}>
           {running ? 'Timer running' : 'Start timer'}
         </Button>
-        <StatusButton project={project} status={status} />
       </div>
       <div className="mt-4">
-        <SegmentedControl label="Section" value={tab} onChange={(v) => setTab(v === 'overview' ? null : v)} options={TABS} lane={2} />
+        <SegmentedControl label="Section" value={tab} onChange={(v) => setTab(v === 'overview' ? null : v)} options={TABS} />
       </div>
       {tab === 'overview' && <Overview portfolio={portfolio} project={project} state={state} atlas={atlas} today={today} onOpen={onOpen} />}
       {tab === 'doc' && (
@@ -596,7 +609,7 @@ function setName(portfolio: PortfolioSeed): string {
 /** "CS → Medicine": which way the project crosses fields, next to its level. */
 function DirectionChip({ direction }: { direction: string }) {
   return (
-    <span className="well well-ice inline-flex items-center rounded-pill px-2.5 py-0.5 text-small font-semibold text-ice-deep" data-direction>
+    <span className="well inline-flex items-center rounded-pill px-2.5 py-0.5 text-small font-semibold text-ink2" data-direction>
       {direction}
     </span>
   );
@@ -622,14 +635,16 @@ function SetSwitcher({ sets, current }: { sets: readonly PortfolioSeed[]; curren
   const narrow = useNarrow();
   if (sets.length < 2) return null;
   return (
-    <div className="mt-3">
-      <SegmentedControl
-        label="Portfolio set"
-        value={current.key}
-        onChange={(key) => navigate(setPath(sets.find((s) => s.key === key)!))}
-        options={sets.map((s) => ({ value: s.key, label: narrow ? shortSetName(setName(s)) : setName(s), name: setName(s) }))}
-        lane={2}
-      />
+    <div className="mt-4">
+      {/* The strip's end fade is square: this keeps it inside the track's round end. */}
+      <div className="overflow-hidden rounded-pill">
+        <SegmentedControl
+          label="Portfolio set"
+          value={current.key}
+          onChange={(key) => navigate(setPath(sets.find((s) => s.key === key)!))}
+          options={sets.map((s) => ({ value: s.key, label: narrow ? shortSetName(setName(s)) : setName(s), name: setName(s) }))}
+        />
+      </div>
     </div>
   );
 }
@@ -651,7 +666,7 @@ export function Portfolio({ id }: { id?: string }) {
       <Screen title="Portfolio">
         <Header title="Portfolio" backTo="/plan" backLabel="Back to Plan" />
         <p className="pt-6 text-meta text-ink2" role="status">
-          Loading…
+          Loading your projects…
         </p>
       </Screen>
     );
@@ -672,7 +687,7 @@ export function Portfolio({ id }: { id?: string }) {
         ) : (
           <>
             <Header title="Portfolio" backTo="/portfolio" backLabel="Back to Portfolio" />
-            <EmptyState>No portfolio project has that id.</EmptyState>
+            <EmptyState action={<Button variant="filled" size="lg" to="/portfolio">Open the portfolio</Button>}>No portfolio project has that id.</EmptyState>
           </>
         )}
       </Screen>
