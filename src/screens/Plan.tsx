@@ -10,6 +10,7 @@ import { Link, useQueryParam } from '../router/router.tsx';
 import type { BlockId, Goal } from '../seed/schema.ts';
 import { EditPlanSheet, GoalSheet } from './plan/EditSheets.tsx';
 import { Header } from '../ui/Header.tsx';
+import { Icon } from '../ui/Icon.tsx';
 import { Screen } from '../ui/Screen.tsx';
 import { SegmentedControl } from '../ui/SegmentedControl.tsx';
 import { ItemSheet } from './parts/ItemSheet.tsx';
@@ -62,6 +63,9 @@ export function Plan() {
     return (
       <Screen title="Plan">
         <Header title="Plan" />
+        <p className="mt-6 px-1 text-body text-ink2" role="status">
+          Loading your plan…
+        </p>
       </Screen>
     );
   }
@@ -81,8 +85,9 @@ export function Plan() {
       <Header
         title="Plan"
         actions={
-          <Link to="/plan/map" className="flex min-h-11 items-center text-meta font-semibold text-[var(--x0)]">
+          <Link to="/plan/map" className="flex min-h-11 items-center gap-1 text-meta font-semibold text-[var(--x0)]">
             Five-year map
+            <Icon name="chevronRight" size={16} />
           </Link>
         }
       />
@@ -104,7 +109,7 @@ export function Plan() {
         />
       )}
       {view !== 'timeline' && (
-        <div className="mt-6">
+        <div className="mt-4">
           {view === 'projects' && <ProjectsView atlas={atlas} phase={phase} weekly={weekly} onOpenItem={openItem} />}
           {view === 'papers' && paperStates && <PapersView atlas={atlas} states={paperStates} />}
           {view === 'credentials' && certStates && milestoneStates && <CredentialsView atlas={atlas} certStates={certStates} milestoneStates={milestoneStates} onOpenItem={openItem} />}
