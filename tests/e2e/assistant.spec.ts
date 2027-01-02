@@ -136,11 +136,13 @@ test('on a roadmap the zoom buttons and the main action sit under the tree, not 
     await expect.poll(async () => { const t = (await topics.nth(i).boundingBox())!; return t.y >= tree.y && t.y + t.height <= tree.y + tree.height; }, { message: 'topic ' + i }).toBe(true);
     await page.keyboard.press('Tab');
   }
+  const before = /0 of (\d+) topics done/.exec(await page.locator('header').innerText());
+  expect(before, 'the header counts the topics').not.toBeNull();
   await page.getByRole('button', { name: /^Start: / }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Mark done' }).click();
   await expect(page.getByRole('dialog').getByRole('button', { name: 'Not done yet' })).toBeVisible();
   await page.keyboard.press('Escape');
-  await expect(page.locator('header')).toContainText('1 of 9 topics done');
+  await expect(page.locator('header')).toContainText('1 of ' + before![1] + ' topics done');
 });
 
 test('the quiz says when it could not be written and offers another try; memory can be switched off and on', async ({ page }) => {
