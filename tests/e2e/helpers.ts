@@ -4,6 +4,9 @@ import type { Locator, Page } from '@playwright/test';
 /** The first day of the plan, in the user's zone: the schedule the brief describes. */
 export const FIRST_DAY = '2026-09-21T09:00:00+05:00';
 
+/** The pages of Settings: the list at ./#/settings links to each of them. */
+export const SETTINGS_PAGES = ['account', 'schedule', 'blocks', 'appearance', 'layout', 'tabs', 'streak', 'backup'].map((section) => './#/settings?section=' + section);
+
 /** Every screen, and the sheets that have an address of their own. */
 export const PAGES = [
   './',
@@ -31,6 +34,9 @@ export const PAGES = [
   './#/reviews?tab=quarter&open=quarter:2026-Q3',
   './#/stats',
   './#/settings',
+  ...SETTINGS_PAGES,
+  './#/more',
+  './#/account',
   './#/scenes',
   './#/focus',
   './#/no-such-page',
@@ -72,9 +78,9 @@ export async function writesSettled(page: Page): Promise<void> {
   );
 }
 
-/** The theme switch lives in Settings (the redesign mockup): Light, Dark or System. */
+/** The theme switch lives in Settings, Appearance: Light, Dark or System. */
 export async function setTheme(page: Page, theme: 'light' | 'dark'): Promise<void> {
-  await open(page, './#/settings');
+  await open(page, './#/settings?section=theme');
   await page.getByRole('radio', { name: theme === 'dark' ? 'Dark' : 'Light' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
   await writesSettled(page);
@@ -151,4 +157,38 @@ export async function showMoreUntil(page: Page, row: Locator): Promise<void> {
     else break;
   }
   await expect(row).toBeVisible();
+}
+
+/** The Library's Filters sheet, opened if it is not: every filter lives in it. */
+export async function openFilters(page: Page): Promise<Locator> {
+  const sheet = page.getByRole('dialog', { name: 'Filters' });
+  if (!(await sheet.isVisible())) await page.getByRole('button', { name: /^Filters/ }).click();
+  await expect(sheet).toBeVisible();
+  return sheet;
+}
+
+/** Closes the Filters sheet with its main button, "Show 1,234 results". */
+export async function closeFilters(page: Page): Promise<void> {
+  await page.getByRole('dialog', { name: 'Filters' }).getByRole('button', { name: /^Show [\d,]+ results?$/ }).click();
+  await expect(page.getByRole('dialog', { name: 'Filters' })).toHaveCount(0);
+}
+
+/** An option of the Filters sheet, by its section: ('Level', 'Beginner'). Its name carries its count. */
+export function filterOption(page: Page, section: string, option: string): Locator {
+  return page.getByRole('dialog', { name: 'Filters' }).getByRole('group', { name: section, exact: true }).getByRole('button', { name: new RegExp('^' + option + ' [\\d,]+$') });
+}
+
+/** Turns an option of the Filters sheet on or off and goes back to the list. */
+export async function toggleFilter(page: Page, section: string, option: string): Promise<void> {
+  await openFilters(page);
+  await filterOption(page, section, option).click();
+  await closeFilters(page);
+}
+
+/** Picks from a filter with a long list (Track, Roadmap, Sort, a project filter) and goes back to the list. */
+export async function pickFilter(page: Page, filter: string, option: string | RegExp): Promise<void> {
+  const sheet = await openFilters(page);
+  await sheet.getByRole('button', { name: new RegExp('^' + filter + ' ') }).click();
+  await page.getByRole('dialog', { name: filter, exact: true }).getByRole('button', { name: option }).click();
+  await closeFilters(page);
 }

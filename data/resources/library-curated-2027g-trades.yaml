@@ -1,0 +1,1111 @@
+# Skilled trades and safety: electrical work, welding, machining, blueprint reading, plumbing, heating and cooling,
+# carpentry, vehicles, bicycles, small engines, electronics repair, industrial maintenance, solar, growing food, cooking,
+# lifting, aviation maintenance and workplace safety. Added by the library curator, 2027-01-02.
+# Every page was opened on that day. Hands-on rows carry a safety caution; summaries name the country whose rules apply.
+
+# ---- Electrician work (6)
+- id: "electrician-u-theory"
+  title: "Theory"
+  short: "Electrician U: Theory"
+  provider: "Electrician U (Dustin Stelzer)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLi5cPc3Yy11D0QipUFA2sBJxN7gxPb7rK"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "free"
+  estHours: 13
+  summary: "53 short US lessons on voltage, current, testers and everyday wiring questions. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  tags: [electrical]
+
+- id: "pytel-dc-circuit-analysis"
+  title: "DC Circuit Analysis"
+  provider: "Jim Pytel"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLdnqjKaksr8qQ9w3XY5zFXQ2H-zXQFMlI"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "free"
+  estHours: 35
+  summary: "81 technician-level lectures, from unit conversion and shop safety to DC circuits, with examples. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  tags: [electrical]
+
+- id: "delmar-textbook-of-electricity-8e"
+  title: "Delmar's Standard Textbook of Electricity, 8th Edition"
+  short: "Delmar's Electricity 8e"
+  provider: "Cengage (Stephen L. Herman and Derek Vigstol)"
+  type: "book"
+  url: "https://www.cengage.com/c/delmar-s-standard-textbook-of-electricity-8e-herman-vigstol/9780357933855"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 150
+  summary: "Electrical theory with no prior knowledge assumed; follows the US 2023 NEC. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  tags: [electrical]
+
+- id: "electrical-wiring-residential-22e"
+  title: "Electrical Wiring Residential, 22nd Edition"
+  short: "Wiring Residential 22e"
+  provider: "Cengage (Mullin, Simmons and Vigstol)"
+  type: "book"
+  url: "https://www.cengage.com/c/electrical-wiring-residential-22e-mullin-simmons-vigstol/9798214133591"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 100
+  summary: "House wiring taught against the US 2026 National Electrical Code. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  after: [delmar-textbook-of-electricity-8e]
+  tags: [electrical]
+
+- id: "gsh-socket-circuits-testing"
+  title: "Socket Circuits Includes Testing of Ring Final and Radial Socket Circuits"
+  short: "UK socket circuits, testing"
+  provider: "GSH Electrical"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL2Ea5r9gxUUcTopPSVZOwxy6VAq4lQTZp"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "92 UK videos for City and Guilds and EAL learners, to BS 7671 and its testing. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  tags: [electrical]
+
+- id: "pytel-motor-control"
+  title: "Motor Control"
+  provider: "Jim Pytel"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLdnqjKaksr8qRPCFkU2Q8XQe0bfo99rs6"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intermediate"
+  cost: "free"
+  estHours: 18
+  summary: "51 lectures on relay ladder logic, contactors, overloads and fuses. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  after: [pytel-dc-circuit-analysis]
+  tags: [industrial-maintenance]
+
+# ---- Welding (4)
+- id: "wa-introduction-to-welding"
+  title: "Introduction to Welding"
+  provider: "Washington State Board for Community and Technical Colleges"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/introduction-to-welding"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "US college text on hazards, stick, MIG, flux-cored, TIG, cutting and weld symbols. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  tags: [welding]
+
+- id: "jeffus-welding-principles-10e"
+  title: "Welding: Principles and Applications, 10th Edition"
+  short: "Jeffus Welding 10e"
+  provider: "Cengage (Larry Jeffus)"
+  type: "book"
+  url: "https://www.cengage.com/c/welding-principles-and-applications-10e-jeffus/9798214114514"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 150
+  summary: "Main welding processes and shop practice, aligned to the US AWS SENSE programme. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  tags: [welding]
+
+- id: "wttt-tig-welding-aluminum"
+  title: "Tips for TIG Welding Aluminum"
+  short: "TIG Welding Aluminum"
+  provider: "Welding Tips and Tricks (Jody Collier)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLp0pALmMwc6sU6HmvHYj9v8yId6-XHbOr"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "11 US videos on TIG joints and test welds in aluminium, for people who can already weld. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  tags: [welding]
+
+- id: "nptel-welding-science-technology"
+  title: "Fundamental Of Welding Science And Technology"
+  short: "Welding Science, Technology"
+  provider: "NPTEL (IIT Guwahati)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/112103263"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades, mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "8-week Indian engineering course on the science behind welding, in 24 lessons; theory rather than torch practice."
+  quality: 4
+  tags: [welding]
+
+# ---- Machining and CNC (3)
+- id: "virasak-manufacturing-processes-4-5"
+  title: "Manufacturing Processes 4-5"
+  provider: "Open Oregon Educational Resources (LamNgeun Virasak)"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/manufacturing-processes-4-5"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "US college shop text on mills, lathes, grinders, heat treating and CNC. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  tags: [machining]
+
+- id: "precision-machining-technology-4e"
+  title: "Precision Machining Technology, 4th Edition"
+  short: "Precision Machining 4e"
+  provider: "Cengage (Hoffman and Hopewell)"
+  type: "book"
+  url: "https://www.cengage.com/c/precision-machining-technology-4e-hoffman-hopewell/9798214114163"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 150
+  summary: "Shop text for readers with little or no background, aligned to US NIMS standards. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  tags: [machining]
+
+- id: "tenaris-intro-cnc"
+  title: "Introduction to Computer Numerical Control"
+  short: "Intro to CNC (edX)"
+  provider: "edX (TenarisUniversity)"
+  type: "course"
+  url: "https://www.edx.org/learn/engineering/tenarisuniversity-introduction-to-computer-numerical-control"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "audit-free"
+  note: "Free to audit; certificate paid"
+  estHours: 10
+  summary: "4-week CNC course; expects basic maths, drawing reading and measuring tools. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  tags: [cnc]
+
+# ---- Blueprint reading and trade maths (4)
+- id: "costin-basic-blueprint-reading"
+  title: "Basic Blueprint Reading"
+  provider: "Linn-Benton Community College (Ric Costin)"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/basic-blueprint-reading"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "Sketching, lines, dimensions, sections and print reading for first-year welding students at a US community college."
+  quality: 4
+  tags: [blueprint-reading]
+
+- id: "moran-metal-fab-drawings"
+  title: "Interpretation of Metal Fab Drawings"
+  short: "Metal Fab Drawings"
+  provider: "Open Oregon Educational Resources (Cameren Moran)"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/interpretation-of-metal-fab-drawings"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intermediate"
+  cost: "free"
+  estHours: 25
+  summary: "Reading fabrication drawings with the US AWS welding symbols, for welding students who know basic drawing views."
+  quality: 4
+  after: [costin-basic-blueprint-reading]
+  tags: [blueprint-reading]
+
+- id: "doe-symbology-prints-drawings-1"
+  title: "DOE Fundamentals Handbook: Engineering Symbology, Prints, and Drawings, Volume 1"
+  short: "DOE Prints and Drawings v1"
+  provider: "US Department of Energy"
+  type: "book"
+  url: "https://www.energy.gov/ehss/articles/doe-hdbk-10161-93"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "1993 US training handbook, now archived by the DOE, for reading piping, fluid power and electrical diagrams in a plant. Check symbols against current standards."
+  quality: 4
+  tags: [blueprint-reading]
+
+- id: "chase-technical-mathematics"
+  title: "Technical Mathematics"
+  provider: "Open Oregon Educational Resources (Morgan Chase)"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/technical-mathematics"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "free"
+  estHours: 50
+  summary: "Measurement, formulas, geometry and trigonometry for career-technical students, with exercises and answers (2nd edition, 2024)."
+  quality: 4
+  tags: [trade-maths]
+
+# ---- Plumbing (3)
+- id: "roger-wakefield-plumbing-basics"
+  title: "Learning the BASICS of Plumbing"
+  short: "Basics of Plumbing"
+  provider: "Roger Wakefield Plumbing Education"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLSpTuwsLqh7vdDAIZ6y4zh5DUaCutur1H"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "127 US videos on pipe types, fittings, soldering, valves and common repairs. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  tags: [plumbing]
+
+- id: "roger-wakefield-water-heaters"
+  title: "Water Heaters 101 | Tank and Tankless"
+  short: "Water Heaters 101"
+  provider: "Roger Wakefield Plumbing Education"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLSpTuwsLqh7sLk3x918zeoUby82MgdNH-"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "38 US videos on gas, electric, tank and tankless heaters: choosing, flushing, faults. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  after: [roger-wakefield-plumbing-basics]
+  tags: [plumbing]
+
+- id: "got2learn-soldering-copper"
+  title: "SOLDERING"
+  short: "Soldering Copper Pipe"
+  provider: "Got2Learn"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLLEVGyi2B-caiXZtuTw6LQGJznIkXk2Hy"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "16 videos by a commercial plumber on soldering copper pipe and fixing bad joints. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  tags: [plumbing]
+
+# ---- Heating, ventilation and air conditioning (4)
+- id: "interplay-hvac-first-step"
+  title: "HVAC: Your First Step Specialization"
+  short: "HVAC First Step"
+  provider: "Coursera (Interplay Learning)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/hvac-first-step"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 13
+  summary: "12 short US courses on HVAC tools, safety and job expectations; no experience needed. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  tags: [hvac]
+
+- id: "interplay-hvac-preparing-field"
+  title: "HVAC: Preparing for the Field Specialization"
+  short: "HVAC Preparing for the Field"
+  provider: "Coursera (Interplay Learning)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/hvac-preparing-for-the-field"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 18
+  summary: "11 US courses on electrical basics, multimeters and refrigerants, A2L types included. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  after: [interplay-hvac-first-step]
+  tags: [hvac]
+
+- id: "refrigeration-ac-technology-10e"
+  title: "Refrigeration & Air Conditioning Technology, 10th Edition"
+  short: "Refrigeration & AC Tech 10e"
+  provider: "Cengage (Silberstein, Obrzut, Tomczyk, Whitman and Johnson)"
+  type: "book"
+  url: "https://www.cengage.com/c/refrigeration-air-conditioning-technology-10e-silberstein-obrzut-tomczyk-whitman-johnson/9780357933992"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 200
+  summary: "The usual US trade-school text on installing and servicing HVACR equipment. Needs a qualified person, local code and the right protective equipment."
+  quality: 5
+  priority: 1
+  tags: [hvac]
+
+- id: "ac-service-tech-epa-608"
+  title: "EPA 608 Test Study Guide"
+  provider: "AC Service Tech"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLxnHR5_D2ojz1mkpQ1ySWdNKa_2i5WAIv"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intermediate"
+  cost: "free"
+  estHours: 7
+  summary: "48 videos on the refrigeration cycle and the US EPA Section 608 exam topics. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  tags: [hvac]
+
+# ---- Carpentry, woodworking and building (5)
+- id: "scheidt-woodworking-machines"
+  title: "Introduction to Woodworking Machines"
+  short: "Woodworking Machines"
+  provider: "Iowa State University (Peter Scheidt)"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/introduction-to-woodworking-machines"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "free"
+  estHours: 8
+  summary: "US guide to drill press, table saw and more; not a substitute for teaching in person. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  tags: [woodworking]
+
+- id: "hawaii-building-maintenance"
+  title: "Building Maintenance & Construction: Tools and Maintenance Tasks"
+  short: "Building Maintenance Tasks"
+  provider: "University of Hawai'i"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/building-maintenance-construction-tools-and-maintenance-tasks"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "free"
+  estHours: 25
+  summary: "US college text on safety, hand and power tools and routine building repairs. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  tags: [construction]
+
+- id: "vogt-carpentry-7e"
+  title: "Carpentry, 7th Edition"
+  provider: "Cengage (Floyd Vogt)"
+  type: "book"
+  url: "https://www.cengage.com/c/carpentry-7e-vogt/9781337798198"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 150
+  summary: "US light-frame building in job order: plans, footings, framing, finish (2020). Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  tags: [carpentry]
+
+- id: "essential-craftsman-spec-house"
+  title: "Spec House Full Build Series"
+  short: "Spec House Full Build"
+  provider: "Essential Craftsman"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLRZePj70B4IwyNn1ABhJWmBPeX1hGhyLi"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "free"
+  estHours: 45
+  summary: "181 videos following one US house from site surveys through the build. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  tags: [carpentry]
+
+- id: "doe-weatherization-job-aids"
+  title: "Weatherization Single-Family and Manufactured Home Job Aids"
+  short: "DOE Weatherization Job Aids"
+  provider: "US Department of Energy"
+  type: "tutorial"
+  url: "https://www.energy.gov/sites/default/files/2022-08/weatherization-job-aids-all.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "160 pages of US step sheets for air sealing, insulation, ducts and windows. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  tags: [construction]
+
+# ---- Vehicle repair (4)
+- id: "weberauto-drivetrain-fundamentals"
+  title: "Automotive Drivetrain Fundamentals"
+  short: "Drivetrain Fundamentals"
+  provider: "WeberAuto (Weber State University)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLSUTm3mdOumE"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "First college-level unit (US) on gearboxes, differentials and four-wheel drive. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  tags: [automotive]
+
+- id: "scannerdanner-starting-charging"
+  title: "Starting, Charging and Battery system problems"
+  short: "Starting & Charging Faults"
+  provider: "ScannerDanner (Paul Danner)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLAFYVCyenqcpZM-kQg5MUX0OvrIPSirz5"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intermediate"
+  cost: "free"
+  estHours: 19
+  summary: "54 US videos finding no-crank and charging faults on real cars by testing. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  tags: [automotive]
+
+- id: "halderman-automotive-technology-7e"
+  title: "Automotive Technology: Principles, Diagnosis, and Service, 7th Edition"
+  short: "Automotive Technology 7e"
+  provider: "Pearson (Halderman and Ward)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/automotive-technology-principles-diagnosis-and-service/P200000009691/9780137871797"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 200
+  summary: "136 chapters covering the whole car, built around the US ASE task areas. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  tags: [automotive]
+
+- id: "weberauto-hybrid-ev-essentials"
+  title: "Hybrid and EV Technician Essentials"
+  short: "Hybrid and EV Essentials"
+  provider: "WeberAuto (Weber State University)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLWcsEq1BbFLQ"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "High-voltage protection, isolation tests and EV parts, aligned to US ASE L3. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  tags: [automotive]
+
+# ---- Bicycle repair and small engines (3)
+- id: "park-tool-bike-maintenance-101"
+  title: "Bike Maintenance 101"
+  provider: "Park Tool"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLbP5gHr-Ja98"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "8 videos on washing, flats, chains, saddle, gears and brake pads. Wear eye protection and gloves, and have a bike shop check brake work if unsure."
+  quality: 4
+  tags: [bicycle-repair]
+
+- id: "park-tool-true-wheels"
+  title: "How to True Bicycle Wheels"
+  provider: "Park Tool"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLGNna5jFQCuA"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Five parts: how a wheel works, lateral and radial truing, dishing and spoke tension. Wear eye protection and have a bike shop check the wheel if unsure."
+  quality: 4
+  after: [park-tool-bike-maintenance-101]
+  tags: [bicycle-repair]
+
+# ---- Electronics repair (3)
+- id: "pace-basic-soldering-lessons"
+  title: "Basic Soldering Lessons 1 - 9"
+  short: "PACE Basic Soldering"
+  provider: "PACE Worldwide"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL926EC0F1F93C1837"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "The soldering-tool maker's nine lessons on making sound joints. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  tags: [electronics-repair]
+
+- id: "learn-electronics-repair-beginners"
+  title: "Learn Electronics Repair For Beginners"
+  short: "Electronics Repair Basics"
+  provider: "Learn Electronics Repair"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLQ_OzNEYrepX6tZUWbq5QfGfx5a_aYc-b"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "free"
+  estHours: 26
+  summary: "39 videos on components and circuits from a repairer's view, with almost no maths. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  tags: [electronics-repair]
+
+- id: "pace-rework-repair-lessons"
+  title: "Rework & Repair Lessons 1 - 8"
+  short: "PACE Rework & Repair"
+  provider: "PACE Worldwide"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL958FF32927823D12"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Eight lessons on removing parts, clearing solder and mending damaged boards. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  after: [pace-basic-soldering-lessons]
+  tags: [electronics-repair]
+
+# ---- Industrial maintenance (4)
+- id: "doe-mechanical-science-1"
+  title: "DOE Fundamentals Handbook: Mechanical Science, Volume 1"
+  short: "DOE Mechanical Science v1"
+  provider: "US Department of Energy"
+  type: "book"
+  url: "https://www.energy.gov/ehss/articles/doe-hdbk-10181-93"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "1993 US training text, now archived by the DOE, for plant staff on how diesel engines, heat exchangers, pumps and valves work."
+  quality: 4
+  tags: [industrial-maintenance]
+
+- id: "brumbach-industrial-maintenance-2e"
+  title: "Industrial Maintenance, 2nd Edition"
+  short: "Industrial Maintenance 2e"
+  provider: "Cengage (Brumbach and Clade)"
+  type: "book"
+  url: "https://www.cengage.com/c/industrial-maintenance-2e-brumbach-clade/9781133131199"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 150
+  summary: "US text on mechanical, electrical, welding and preventive work (2014); its 3rd edition, Manufacturing Maintenance Technology, is due 26 January 2027. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  tags: [industrial-maintenance]
+
+- id: "realpars-plc-basics"
+  title: "PLC Basics"
+  provider: "RealPars"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLln3BHg93SQ85ymy4VvtmRGxo2Stps2Iv"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "free"
+  estHours: 12
+  summary: "96 short videos on control panels, ladder logic and PLC programming. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  tags: [industrial-maintenance]
+
+- id: "pytel-hydraulics"
+  title: "Hydraulics and Electrical Control of Hydraulic Systems"
+  short: "Hydraulics, Electrical Ctrl"
+  provider: "Jim Pytel"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLdnqjKaksr8ruhw85YYSSO6EWLhVVmSKm"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intermediate"
+  cost: "free"
+  estHours: 21
+  summary: "46 lectures on pumps, valves, cylinders and their relay control. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  after: [pytel-motor-control]
+  tags: [industrial-maintenance]
+
+# ---- Solar installation (2)
+- id: "doe-homeowners-guide-solar"
+  title: "Homeowner's Guide to Solar"
+  provider: "US Department of Energy"
+  type: "article"
+  url: "https://www.energy.gov/cmei/systems/homeowners-guide-solar"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "US questions and answers on whether a roof suits solar and how systems are bought; background before installer training."
+  quality: 4
+  tags: [solar]
+
+- id: "buffalo-solar-energy-specialization"
+  title: "Solar Energy for Engineers, Architects and Code Inspectors Specialization"
+  short: "Solar for Code Inspectors"
+  provider: "Coursera (University at Buffalo)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/solar-energy"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 40
+  summary: "3 courses on solar PV design, project needs and US code; high-school level start. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  tags: [solar]
+
+# ---- Agriculture and gardening (7)
+- id: "charles-dowding-no-dig-beginners"
+  title: "Beginners No Dig"
+  provider: "Charles Dowding"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL7WDfop74y-lSGvEb2qqeL9WiczseGCfq"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "23 videos from a UK market gardener on beds, compost, sowing and pests without digging; adapt the timing to your climate."
+  quality: 4
+  tags: [gardening]
+
+- id: "virginia-gardener-handbook"
+  title: "Virginia Cooperative Extension Gardener Handbook"
+  short: "Virginia Gardener Handbook"
+  provider: "Virginia Cooperative Extension"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/virginia-cooperative-extension-gardener-handbook"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "free"
+  estHours: 50
+  summary: "US (Virginia) guide to soils, pests, propagation and pruning. Obey local pesticide law, wear the right protective equipment and ask a qualified person."
+  quality: 4
+  tags: [gardening]
+
+- id: "umn-science-of-plants"
+  title: "The Science of Plants"
+  provider: "University of Minnesota"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/the-science-of-plants"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "Plant structure, growth and reproduction, written for a US university plant propagation course."
+  quality: 4
+  tags: [gardening]
+
+- id: "florida-sustainable-agriculture"
+  title: "Sustainable Agricultural Land Management"
+  short: "Sustainable Agriculture"
+  provider: "Coursera (University of Florida)"
+  type: "course"
+  url: "https://www.coursera.org/learn/sustainable-agriculture"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "audit-free"
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+  estHours: 20
+  summary: "8 modules on soil, water and nutrients, using best practices set for Florida, US."
+  quality: 4
+  tags: [agriculture]
+
+- id: "illinois-livestock-farming"
+  title: "Sustainable Food Production Through Livestock Health Management"
+  short: "Livestock Health Management"
+  provider: "Coursera (University of Illinois)"
+  type: "course"
+  url: "https://www.coursera.org/learn/livestock-farming"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "audit-free"
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+  estHours: 20
+  summary: "Beginner course in 7 modules on keeping herds healthy and how animal disease affects food supply."
+  quality: 4
+  tags: [agriculture]
+
+- id: "nptel-farm-machinery"
+  title: "Farm Machinery"
+  provider: "NPTEL (IIT Kharagpur)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/126105009"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "advanced"
+  cost: "free"
+  estHours: 45
+  summary: "60 Indian lessons with worked problems on field machines. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  tags: [agriculture]
+
+- id: "hartmann-kester-plant-propagation-9e"
+  title: "Hartmann & Kester's Plant Propagation: Principles and Practices, 9th Edition"
+  short: "Hartmann & Kester 9e"
+  provider: "Pearson (Davies, Geneve and Wilson)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/hartmann--kesters-plant-propagation-principles-and-practices/P200000000940/9780134483672"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 80
+  summary: "Reference text on seeds, cuttings, grafting and tissue culture for nursery growers and horticulture students (2018)."
+  quality: 4
+  after: [umn-science-of-plants]
+  tags: [gardening]
+
+# ---- Cooking and food safety (7)
+- id: "who-five-keys-safer-food"
+  title: "Five Keys to Safer Food Manual"
+  short: "WHO Five Keys, Safer Food"
+  provider: "World Health Organization"
+  type: "book"
+  url: "https://www.who.int/publications/i/item/9789241594639"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "28-page international guide from 2006: keep clean, separate raw and cooked, cook fully, hold safe temperatures, use safe water and raw materials."
+  quality: 4
+  tags: [food-safety]
+
+- id: "pepin-techniques"
+  title: "Jacques Pépin Techniques"
+  provider: "Jacques Pépin Foundation"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLMO4e_FzXX12QHXOnBt2NGPbPhsV-onvC"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "39 short lessons on knives, fish, poultry, pastry and crêpes. Take care with knives and heat, and handle raw poultry and shellfish safely."
+  quality: 4
+  tags: [cooking]
+
+- id: "atk-techniquely"
+  title: "Techniquely with Lan Lam"
+  provider: "America's Test Kitchen"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLnbzopdwFrnbpXROBFSsuvQaf8QzY7xpR"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "free"
+  estHours: 11
+  summary: "56 US videos on why methods such as browning, salting and pan sauces work. Take care with knives, hot fat and raw meat."
+  quality: 4
+  tags: [cooking]
+
+- id: "labensky-on-cooking-7e"
+  title: "On Cooking: A Textbook of Culinary Fundamentals, 7th Edition"
+  short: "On Cooking 7e"
+  provider: "Pearson (Labensky, Martel and Hause)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/on-cooking-a-textbook-of-culinary-fundamentals/P200000010329/9780138094317"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 150
+  summary: "US culinary-school text with nearly 900 recipes and a food safety chapter. Take care with knives and heat, and follow local food safety rules."
+  quality: 4
+  tags: [cooking]
+
+- id: "worksafebc-kitchen-safety"
+  title: "Kitchen Safety"
+  provider: "WorkSafeBC"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUyWkHwckhS7IsZk9-hNo_YT3amwRxA45"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "7 videos for British Columbia, Canada on cuts, burns and fryers. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  tags: [food-safety]
+
+- id: "fda-haccp-guidelines"
+  title: "HACCP Principles & Application Guidelines"
+  short: "FDA HACCP Guidelines"
+  provider: "US Food and Drug Administration"
+  type: "article"
+  url: "https://www.fda.gov/food/hazard-analysis-critical-control-point-haccp/haccp-principles-application-guidelines"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "1997 US advisory committee guidance, hosted by the FDA, on the seven principles for finding and controlling food hazards and how to write a plan. Check current local food law."
+  quality: 4
+  tags: [food-safety]
+
+- id: "fda-food-code-2026"
+  title: "FDA Food Code 2026"
+  provider: "US Food and Drug Administration"
+  type: "book"
+  url: "https://www.fda.gov/food/fda-food-code/food-code-2026"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "US model rules for restaurants and shops; replaces the 2022 edition. States adopt their own versions, so check local law."
+  quality: 5
+  priority: 1
+  reference: true
+  tags: [food-safety]
+
+# ---- Lifting and forklifts (1)
+- id: "doe-hoisting-rigging-1090"
+  title: "Hoisting and Rigging (DOE-STD-1090-2020)"
+  short: "DOE Hoisting and Rigging"
+  provider: "US Department of Energy"
+  type: "book"
+  url: "https://www.energy.gov/ehss/articles/doe-std-1090-2020"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "39-page US site standard on cranes, slings and forklifts. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  reference: true
+  tags: [lifting]
+
+# ---- Aviation maintenance (4)
+- id: "faa-amt-general"
+  title: "Aviation Maintenance Technician Handbook: General (FAA-H-8083-30B)"
+  short: "FAA AMT Handbook: General"
+  provider: "Federal Aviation Administration"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/aviation-maintenance-technician-handbook-general-faa-h-8083-30b"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "free"
+  estHours: 100
+  summary: "US handbook on maths, physics, drawings, materials and basic aircraft electricity. Needs a qualified person, local code and the right protective equipment."
+  quality: 5
+  priority: 1
+  tags: [aviation-maintenance]
+
+- id: "faa-amt-airframe"
+  title: "Aviation Maintenance Technician Handbook: Airframe (FAA-H-8083-31B)"
+  short: "FAA AMT Handbook: Airframe"
+  provider: "Federal Aviation Administration"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/aviation-maintenance-technician-handbook-airframe-faa-h-8083-31b"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intermediate"
+  cost: "free"
+  estHours: 120
+  summary: "US handbook on aircraft structures, hydraulics, fuel and other systems. Needs a qualified person, local code and the right protective equipment."
+  quality: 5
+  priority: 1
+  after: [faa-amt-general]
+  tags: [aviation-maintenance]
+
+- id: "faa-amt-powerplant"
+  title: "Aviation Maintenance Technician Handbook: Powerplant (FAA-H-8083-32B)"
+  short: "FAA AMT Handbook: Powerplant"
+  provider: "Federal Aviation Administration"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/aviation-maintenance-technician-handbook-powerplant-faa-h-8083-32b"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intermediate"
+  cost: "free"
+  estHours: 100
+  summary: "US handbook on piston and turbine engines, propellers and their care. Needs a qualified person, local code and the right protective equipment."
+  quality: 5
+  priority: 1
+  after: [faa-amt-general]
+  tags: [aviation-maintenance]
+
+- id: "nptel-advance-aircraft-maintenance"
+  title: "Advance Aircraft Maintenance"
+  short: "Advance Aircraft Maintenance"
+  provider: "NPTEL (IIT Kanpur)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/101104075"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades, mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 30
+  summary: "8-week Indian university course, in 28 lessons, on keeping aircraft airworthy; theory for engineers rather than hangar training."
+  quality: 4
+  after: [nptel-aircraft-maintenance]
+  tags: [aviation-maintenance]
+
+# ---- Workplace safety and first aid at work (5)
+- id: "foster-canadian-workplace-safety"
+  title: "Health and Safety in Canadian Workplaces"
+  short: "Canadian Workplace Safety"
+  provider: "Athabasca University Press (Foster and Barnetson)"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/health-and-safety-in-canadian-workplaces"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "free"
+  estHours: 25
+  summary: "2016 textbook on hazards, controls, injury and workers' rights under Canadian law."
+  quality: 4
+  tags: [workplace-safety]
+
+- id: "worksafebc-first-aid-requirements"
+  title: "Workplace First Aid Requirements"
+  short: "Workplace First Aid Rules"
+  provider: "WorkSafeBC"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUyWkHwckhS52dFfOe8ES9gncPwD_Gacb"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Four videos on assessing and equipping first aid at work in British Columbia, Canada. Needs a qualified person, local code and the right protective equipment."
+  quality: 4
+  tags: [first-aid]
+
+- id: "medlineplus-first-aid"
+  title: "First Aid"
+  short: "MedlinePlus First Aid"
+  provider: "MedlinePlus (US National Library of Medicine)"
+  type: "article"
+  url: "https://medlineplus.gov/firstaid.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "US health library page gathering first aid advice by injury; a reference, not a replacement for a taught, certified course."
+  quality: 4
+  reference: true
+  tags: [first-aid]
+
+- id: "ucdavis-chemical-hazards-process-safety"
+  title: "Chemical Hazards and Process Safety Specialization"
+  short: "Chemical & Process Safety"
+  provider: "Coursera (University of California, Davis)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/chemical-hazards-and-process-safety"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 40
+  summary: "Advanced US programme of about 16 weeks on toxic, fire and reaction hazards and controlling them in process plants."
+  quality: 4
+  tags: [workplace-safety]

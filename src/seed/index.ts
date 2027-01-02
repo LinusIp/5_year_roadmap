@@ -10,6 +10,7 @@
  */
 import seed from 'virtual:atlas-seed';
 import type { InternshipGoal } from './internships.ts';
+import type { RoadmapTree } from './maps.ts';
 import type { PortfolioSeed } from './portfolio.ts';
 import type { AppResource, Unit } from './schema.ts';
 
@@ -90,6 +91,19 @@ export function peekPortfolio(): readonly PortfolioSeed[] | undefined {
 export function subscribePortfolio(listener: () => void): () => void {
   portfolioListeners.add(listener);
   return () => portfolioListeners.delete(listener);
+}
+
+let maps: readonly RoadmapTree[] | undefined;
+let mapsLoad: Promise<readonly RoadmapTree[]> | null = null;
+
+/** The clickable roadmaps (data/maps/), their own chunk, loaded on first use. */
+export function loadMaps(): Promise<readonly RoadmapTree[]> {
+  mapsLoad ??= import('virtual:atlas-maps').then((m) => (maps = m.default));
+  return mapsLoad;
+}
+
+export function peekMaps(): readonly RoadmapTree[] | undefined {
+  return maps;
 }
 
 let cache: Record<string, Unit[]> | null = null;

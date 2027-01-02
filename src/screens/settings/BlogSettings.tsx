@@ -4,8 +4,7 @@ import { DEFAULT_BLOG_SETTINGS, checkBlogPost, saveBlogSettings, useBlogSettings
 import { detectPost } from '../../lib/blog-detect.ts';
 import { today } from '../../lib/dates.ts';
 import { Row, RowList } from '../../ui/Row.tsx';
-import { TextField } from '../../ui/TextField.tsx';
-import { Section } from './shared.tsx';
+import { Card, Field, Section } from './shared.tsx';
 
 /** A link Atlas may open: https only. */
 function isLink(text: string): boolean {
@@ -64,8 +63,8 @@ export function BlogSettings() {
 
   return (
     <Section id="blog" title="Blog">
-      <div className="flex flex-col gap-3">
-        <TextField
+      <Card>
+        <Field
           label="Editor link"
           type="url"
           autoComplete="off"
@@ -78,16 +77,18 @@ export function BlogSettings() {
           error={linkError}
           hint="Where Open my blog goes: Pages CMS, or the link of your posts collection in it."
         />
-      </div>
+      </Card>
       <RowList flat className="mt-4">
         <Row
           title="Detect my post automatically"
-          meta={'Reads ' + blog.repo + ' (' + blog.postsFolder + ') for a post dated that day. Read-only: Atlas never writes to your blog.'}
+          meta="Looks for a post dated that day and marks the day as posted"
+          metaWraps
           toggle={{ on: blog.autoDetect, onChange: (on) => void setDetect(on), ...(busy ? { disabled: true } : {}) }}
         />
       </RowList>
+      <p className="mt-2 px-1 text-meta text-ink2 [overflow-wrap:anywhere]">{'It reads the posts in ' + blog.repo + '. Atlas never writes to your blog.'}</p>
       {(busy || message) && (
-        <p role="status" className="mt-2 px-1 text-meta text-ink2">
+        <p role="status" className="mt-2 px-1 text-meta text-ink">
           {busy ? 'Looking at ' + blog.repo + '…' : message}
         </p>
       )}

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { open } from './helpers.ts';
+import { SETTINGS_PAGES, open } from './helpers.ts';
 
 /**
  * Practice was removed in pull request #6. Nothing of it is left to see, `#/practice` is an address like any unknown
@@ -27,11 +27,14 @@ async function expectNoPractice(page: Page): Promise<void> {
   await expect(page.getByRole('radio', { name: 'Practice' })).toHaveCount(0);
   await expect(page.getByRole('region', { name: 'This week' }).first()).toBeVisible();
 
-  await open(page, './#/settings');
-  await expect(page.getByRole('heading', { name: 'Schedule' }).first()).toBeVisible();
-  await expect(page.getByRole('heading', { name: /Practice/ })).toHaveCount(0);
-  await expect(page.getByLabel('Questions a subject')).toHaveCount(0);
-  await expect(page.locator('#practice')).toHaveCount(0);
+  // No page of Settings has a Practice part.
+  for (const path of SETTINGS_PAGES) {
+    await open(page, path);
+    await expect(page.locator('main section[id]').first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Practice/ })).toHaveCount(0);
+    await expect(page.getByLabel('Questions a subject')).toHaveCount(0);
+    await expect(page.locator('#practice')).toHaveCount(0);
+  }
 
   await open(page, './#/library?type=course');
   await expect(page.getByRole('button', { name: 'Add a resource' })).toBeVisible();
@@ -45,13 +48,13 @@ async function expectNoPractice(page: Page): Promise<void> {
 test('a fresh install has no Practice anywhere, and plans the 10-hour day', async ({ page }) => {
   await page.clock.install({ time: new Date(PRACTICE_DAY) });
   await open(page, './');
-  await expect(page.getByText('0 m of 10 h today · no streak yet')).toBeVisible();
+  await expect(page.getByText('Planned today: 10 h.')).toBeVisible();
   await expectNoPractice(page);
 });
 
 test('a backup from the build with Practice restores without it, and its Practice minutes stay', async ({ page }) => {
   await page.clock.install({ time: new Date('2026-10-17T10:00:00+05:00') });
-  await open(page, './#/settings');
+  await open(page, './#/settings?section=backup');
   await page.getByLabel('Backup file to import').setInputFiles({ name: 'atlas-backup-2026-10-16.json', mimeType: 'application/json', buffer: BACKUP });
   await page.getByRole('button', { name: 'Replace', exact: true }).click();
   await expect(page.getByText(/Restored \d+ records/)).toBeVisible();

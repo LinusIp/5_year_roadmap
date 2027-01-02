@@ -9,8 +9,8 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /*
- * Soft clay (CLAY-STYLE.md): every surface is the background colour, raised out of it or pressed into it by a
- * light top-left and a shadow bottom-right. The only colours are a dusty periwinkle blue and an ice aqua; the rest
+ * Quiet photo (DESIGN.md): the day's photo sets the palette, cards are flat (--card) on the ground (--bg), and only
+ * what can be tapped is raised. Without a photo the colours are a dusty periwinkle blue and an ice aqua; the rest
  * is sage grey and ink. Every text pair is at least 4.5:1 on every ground it sits on (ink2 on the soft wells and the
  * ice fills included); --ink3, --deco and --ice never carry text.
  */
@@ -18,6 +18,12 @@
 :root[data-theme="light"] {
   color-scheme: light;
   --bg: #E6EAE7;
+  /* A card on the ground, a field or track set into it, and the hairline between rows and around what can be tapped. */
+  --card: #FFFFFF;
+  --sunk: #DFE4E0;
+  --rule: #CDD4CF;
+  /* The outline of a field, an empty checkbox or a switch: 3:1 on the card and on the ground. */
+  --outline: #7A808C;
   --hi: #FFFFFF;
   --lo: #C3CBC6;
   --edge: rgba(255, 255, 255, .55);
@@ -40,6 +46,8 @@
   --ramp-2: #AEBDE0;
   --ramp-3: #8FA3D3;
   --ramp-4: #6A82BC;
+  /* A chart's series: fixed hues, checked on the card in each theme (src/ui/colors.ts). */
+  --series-1: #257DE0; --series-2: #F47230; --series-3: #00B894; --series-4: #F2A600; --series-5: #EE7FAC; --series-6: #008A17; --series-7: #6A4CE2; --series-8: #EC4647;
   /* The filled button's inner top highlight. */
   --gloss: rgba(255, 255, 255, .35);
   --scrim: rgba(59, 64, 75, .35);
@@ -78,11 +86,21 @@
   /* The active tab and the pressed chip: a lane tint, or on the dark screen the accent. */
   --tab-on-bg: var(--t0);
   --tab-on-text: var(--x0);
+  /* The docked tab bar's height with the phone's safe area: what floats above it starts here (src/ui/Screen.tsx). */
+  --tab-bar-base: calc(60px + env(safe-area-inset-bottom));
+  /* The same, until something docked above it takes more room (the Assistant's message box). */
+  --tab-bar: var(--tab-bar-base);
+  /* The colour a fade or a ring blends into: the ground, or the card or track it sits in. */
+  --under: var(--bg);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #2B2F36;
+  --card: #363B44;
+  --sunk: #24282E;
+  --rule: #4A505B;
+  --outline: #969CA8;
   --hi: #363B44;
   --lo: #1F2227;
   --edge: rgba(255, 255, 255, .04);
@@ -105,6 +123,7 @@
   --ramp-2: #52638F;
   --ramp-3: #6E83B8;
   --ramp-4: #8EA3D6;
+  --series-1: #338CED; --series-2: #E76624; --series-3: #00A888; --series-4: #D28E05; --series-5: #E24D8B; --series-6: #0AAC23; --series-7: #9887EF; --series-8: #EB6263;
   --gloss: rgba(255, 255, 255, .18);
   --scrim: rgba(0, 0, 0, .45);
   --l0: #52638F; --t0: var(--blue-soft); --x0: var(--blue-deep); --d0: var(--deco);
@@ -138,19 +157,19 @@
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   /*
-   * The clay scale: page title 26, card and Now title 24, big numbers 32, row title and body 16, meta 14, section
-   * label 13, tab and small print 12; 18 and 30 on the wide five-year map.
+   * Six sizes (DESIGN.md): 12 tab names and small print, 14 meta and labels, 16 text and row titles, 18 lead,
+   * 24 titles, 32 big numbers. The names say what a size is for; several share one size.
    */
   --text-*: initial;
   --text-small: 0.75rem;
   --text-small--line-height: 1.4;
-  --text-label: 0.8125rem;
+  --text-label: 0.875rem;
   --text-label--line-height: 1.3;
   --text-meta: 0.875rem;
   --text-meta--line-height: 1.35;
   --text-button: 1rem;
   --text-button--line-height: 1.25;
-  --text-chip: 0.9375rem;
+  --text-chip: 1rem;
   --text-chip--line-height: 1.25;
   --text-body: 1rem;
   --text-body--line-height: 1.55;
@@ -158,9 +177,9 @@
   --text-lead--line-height: 1.25;
   --text-card: 1.5rem;
   --text-card--line-height: 1.2;
-  --text-headline: 1.625rem;
+  --text-headline: 1.5rem;
   --text-headline--line-height: 1.15;
-  --text-hero: 1.875rem;
+  --text-hero: 2rem;
   --text-hero--line-height: 1.15;
   --text-big: 2rem;
   --text-big--line-height: 1.1;
@@ -173,9 +192,9 @@
   --font-weight-bold: 800;
   --font-weight-black: 900;
 
-  /* 26 px tiles, 16 px knobs and wells, 12 px boxes in a diagram, 999 px pills. */
+  /* 24 px cards, 16 px buttons, knobs and fields, 12 px boxes in a diagram, 999 px pills (chips, segments, tracks). */
   --radius-*: initial;
-  --radius-tile: 26px;
+  --radius-tile: 24px;
   --radius-knob: 16px;
   --radius-box: 12px;
   --radius-check: 8px;
@@ -205,8 +224,14 @@
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
+    /* What takes the keyboard's focus scrolls clear of the docked tab bar, and of what sits above it. */
+    scroll-padding-bottom: calc(var(--tab-bar) + var(--dock-room, 16px));
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+  }
+  /* The page behind an open sheet stays where it is. */
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
   body {
     min-height: 100dvh;
@@ -279,11 +304,11 @@
   }
   .fade-strip::before {
     left: 0;
-    background: linear-gradient(to right, var(--bg), transparent);
+    background: linear-gradient(to right, var(--under), transparent);
   }
   .fade-strip::after {
     right: 0;
-    background: linear-gradient(to left, var(--bg), transparent);
+    background: linear-gradient(to left, var(--under), transparent);
   }
   .fade-strip[data-fade-start='true']::before,
   .fade-strip[data-fade-end='true']::after {
@@ -291,10 +316,14 @@
   }
   /* Text over an illustration (src/ui/ArtPanel.tsx) sits on a fade to the ground over the panel's top or bottom third. */
   .art-fade-bottom {
-    background: linear-gradient(to bottom, transparent 0%, var(--bg) 78%);
+    background: linear-gradient(to bottom, transparent 0%, var(--fade-to, var(--bg)) 78%);
   }
   .art-fade-top {
     background: linear-gradient(to bottom, var(--bg) 0%, var(--bg) 45%, color-mix(in srgb, var(--bg) 60%, transparent) 75%, transparent 100%);
+  }
+  /* White text on the day's photo (Today's date) sits on this fade: 3:1 or more for the title on a white sky. */
+  .photo-shade {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, .56), rgba(0, 0, 0, .46) 52%, transparent);
   }
   /* A paper-coloured chip behind text that sits over a scene image (src/ui/ScenePanel.tsx). */
   .scene-chip {
@@ -313,59 +342,90 @@
   /* A verdict or status pill in a lane's tint, or neutral on the shadow colour. */
   .pill-tint { background: var(--lane-tint); color: var(--lane-text); }
   .pill-neutral { background: color-mix(in srgb, var(--ink) 9%, transparent); color: var(--ink); }
-  /* The ground rising behind the floating tab bar (src/ui/Screen.tsx): solid under the bar, gone 40 px above it. */
-  .tab-bar-fade {
-    background: linear-gradient(to top, var(--bg) 60%, transparent);
-  }
   /*
-   * Depth: raised (.tile, cards and groups), small raised (.knob, icon buttons, icon tiles, chips) and sunken
-   * (.well: search, progress tracks, the segmented track, unchecked boxes, the selected chip or tab). No other
-   * shadows, and no borders on surfaces.
+   * Depth (DESIGN.md, Surfaces): a card is flat (.tile), a field or track is set in (.well), and only what can be
+   * tapped is raised: a hairline and a 2 px edge under it, which a press takes away (.knob, .btn-fill, .btn-tint).
    */
   .tile {
-    background: var(--bg);
+    background: var(--card);
     border-radius: var(--radius-tile);
-    border: 2px solid var(--edge);
-    box-shadow: 6px 6px 14px var(--lo), -6px -6px 14px var(--hi);
+    --under: var(--card);
+  }
+  /* A card inside a card takes the ground, so the two stay apart. */
+  .tile .tile {
+    background: var(--bg);
+    --under: var(--bg);
   }
   .knob {
-    background: var(--bg);
+    background: var(--card);
     border-radius: var(--radius-knob);
-    box-shadow: 3px 3px 7px var(--lo), -3px -3px 7px var(--hi);
+    box-shadow: 0 0 0 1px var(--rule), 0 2px 0 1px var(--rule);
   }
   .well {
-    background: var(--bg);
+    background: var(--sunk);
     border-radius: var(--radius-knob);
-    box-shadow: inset 3px 3px 7px var(--lo), inset -3px -3px 7px var(--hi);
+    --under: var(--sunk);
   }
   .well-blue { background: var(--blue-soft); }
   .well-ice { background: var(--ice-soft); }
-  /* A raised control pressed in: sunken for 120 ms (no animation with reduced motion). */
-  .press:active:not([aria-disabled="true"]) {
-    box-shadow: inset 3px 3px 7px var(--lo), inset -3px -3px 7px var(--hi);
-    transition: box-shadow 120ms;
+  /* Pressed: the control goes down by its edge, at once; it comes back in 120 ms (reduced motion: no transition). */
+  .press {
+    transition: transform 120ms ease-out;
   }
-  /* The one primary action (the mockup's .btn.p): a flat fill in a lane's colour with white text, raised. */
+  .press:active:not([aria-disabled="true"]):not(:disabled) {
+    transform: translateY(2px);
+    transition-duration: 0ms;
+  }
+  .press.knob:active:not([aria-disabled="true"]):not(:disabled) {
+    box-shadow: 0 0 0 1px var(--rule);
+  }
+  .press.btn-fill:active:not([aria-disabled="true"]):not(:disabled),
+  .press.btn-tint:active:not([aria-disabled="true"]):not(:disabled) {
+    box-shadow: none;
+  }
+  /* The one primary action: a lane's colour with white text. */
   .btn-fill {
     background: var(--lane, var(--l0));
     color: var(--on-lane);
-    box-shadow: 3px 3px 7px var(--lo), -3px -3px 7px var(--hi);
+    box-shadow: 0 2px 0 color-mix(in srgb, var(--lane, var(--l0)) 70%, black);
   }
-  /* A secondary action (the mockup's Lofi and Swap pills): the lane's tint with its text, flat. */
+  /* A secondary action: the lane's tint with its text. */
   .btn-tint {
     background: var(--lane-tint, var(--t0));
     color: var(--lane-text, var(--x0));
+    box-shadow: 0 2px 0 color-mix(in srgb, var(--lane-text, var(--x0)) 30%, var(--lane-tint, var(--t0)));
   }
-  /* Kept for the few places that still name them: the same two looks. */
-  .btn-blue {
+  /* The tab bar: docked to the bottom edge, a card with a hairline over it. */
+  .tab-bar {
+    background: var(--card);
+    border-top: 1px solid var(--rule);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  /*
+   * The route (Today's schedule, src/screens/parts/Route.tsx): a line down the day with a stop for each block. Solid
+   * where the day has been, dashed where it is still to come.
+   */
+  .route-line {
+    position: absolute;
+    left: 50%;
+    width: 6px;
+    margin-left: -3px;
     background: var(--l0);
-    color: var(--on-lane);
-    box-shadow: 3px 3px 7px var(--lo), -3px -3px 7px var(--hi);
   }
-  .btn-ice {
-    background: var(--t1);
-    color: var(--x1);
+  .route-line[data-ahead] {
+    background: repeating-linear-gradient(to bottom, var(--l0) 0 6px, transparent 6px 12px);
   }
+  .route-stop {
+    position: relative;
+    display: block;
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    border: 4px solid var(--l0);
+    background: var(--under);
+  }
+  .route-stop[data-state='done'] { background: var(--l0); }
+  .route-stop[data-state='now'] { width: 26px; height: 26px; border-width: 8px; }
   /* A filled blue mark: a checked box, a done day, a done stop. */
   .fill-blue {
     background: linear-gradient(180deg, var(--blue), var(--blue-deep));
@@ -385,16 +445,16 @@
   .day-2 { background: var(--ramp-2); color: var(--ink); }
   .day-3 { background: var(--l0); color: var(--on-lane); }
   .day-4 { background: var(--l0); color: var(--on-lane); }
-  .day-ring { background: var(--t0); color: var(--x0); box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--l0); }
+  .day-ring { background: var(--t0); color: var(--x0); box-shadow: 0 0 0 2px var(--under), 0 0 0 4px var(--l0); }
   /* A block under way (Blocks today): the pressed-in dot, half filled. */
-  .half-dot { background: linear-gradient(to right, var(--blue-deep) 50%, var(--bg) 50%); }
+  .half-dot { background: linear-gradient(to right, var(--blue-deep) 50%, var(--under) 50%); }
   /* Progress: a well with 3 px padding and a pill in the lane's colour (src/ui/ProgressLine.tsx). */
   .progress-fill {
     background: var(--lane, var(--l0));
   }
-  /* Rows in a list group: 1.5 px dashed dividers. */
+  /* Rows in a list group: a hairline between them. */
   .rows > * + * {
-    border-top: 1.5px dashed var(--sd);
+    border-top: 1px solid var(--rule);
   }
   @media (prefers-contrast: more) {
     .tile, .knob { outline: 1px solid var(--ink2); }
@@ -434,32 +494,30 @@
   }
   /* Code: sunken, 13 px mono. */
   .doc-block {
-    background: var(--bg);
+    background: var(--sunk);
     border-radius: var(--radius-knob);
-    box-shadow: inset 3px 3px 7px var(--lo), inset -3px -3px 7px var(--hi);
     padding: 1rem;
     overflow-x: auto;
     font-family: var(--font-mono);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     font-weight: 500;
     line-height: 1.55;
   }
   /* A small sunken mono pill for a code term in running text. */
   .code-pill {
     font-family: var(--font-mono);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     font-weight: 500;
     padding: 1px 7px;
     border-radius: 8px;
-    box-shadow: inset 2px 2px 4px var(--lo), inset -2px -2px 4px var(--hi);
+    background: var(--sunk);
     white-space: nowrap;
   }
-  /* A section label: 13 px, 800, ink2, sentence case. */
+  /* A section label: 14 px, 800, ink2, sentence case. */
   .section-label {
     font-size: var(--text-label);
     line-height: 1.3;
     font-weight: 800;
-    letter-spacing: .03em;
     color: var(--ink2);
     margin-bottom: 0.5rem;
   }
@@ -516,6 +574,7 @@ html.scene-fade *::after {
   .taken-line {
     animation: none;
   }
+  .press,
   .press:active {
     transition: none;
   }
@@ -534,3 +593,12 @@ html.scene-fade *::after {
 .typing-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--ink2, currentColor); opacity: 0.4; animation: typing-dot 1s infinite ease-in-out; }
 @keyframes typing-dot { 40% { opacity: 1; transform: translateY(-3px); } }
 @media (prefers-reduced-motion: reduce) { .chat-in, .typing-dot { animation: none; } }
+
+/* The voice conversation's circle (src/screens/parts/VoiceTalk.tsx): --level follows the voice, 0 to 1. */
+.voice-orb { --level: 0; width: 176px; height: 176px; border-radius: 999px; background: var(--l0); box-shadow: 0 0 0 calc(10px + var(--level) * 34px) color-mix(in srgb, var(--l0) 16%, transparent); transform: scale(calc(1 + var(--level) * 0.12)); transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, opacity 0.2s; }
+.voice-orb[data-state='muted'], .voice-orb[data-state='starting'] { opacity: 0.35; }
+.voice-orb[data-state='thinking'] { animation: voice-think 1.4s infinite ease-in-out; }
+.voice-orb[data-state='speaking'] { animation: voice-speak 0.9s infinite ease-in-out; }
+@keyframes voice-think { 50% { opacity: 0.5; } }
+@keyframes voice-speak { 50% { transform: scale(1.06); box-shadow: 0 0 0 26px color-mix(in srgb, var(--l0) 16%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .voice-orb, .voice-orb[data-state] { animation: none; transition: none; transform: none; } }

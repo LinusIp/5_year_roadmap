@@ -26,6 +26,7 @@ import { DEFAULT_SCENE_PREFS } from './lib/scenes.ts';
 const Activity = lazy(() => import('./screens/Activity.tsx').then((m) => ({ default: m.Activity })));
 const Plan = lazy(() => import('./screens/Plan.tsx').then((m) => ({ default: m.Plan })));
 const Focus = lazy(() => import('./screens/Focus.tsx').then((m) => ({ default: m.Focus })));
+const More = lazy(() => import('./screens/More.tsx').then((m) => ({ default: m.More })));
 const Scenes = lazy(() => import('./screens/Scenes.tsx').then((m) => ({ default: m.Scenes })));
 const Library = lazy(() => import('./screens/Library.tsx').then((m) => ({ default: m.Library })));
 const Reviews = lazy(() => import('./screens/Reviews.tsx').then((m) => ({ default: m.Reviews })));
@@ -42,6 +43,9 @@ const BlogPost = lazy(() => import('./screens/BlogPost.tsx').then((m) => ({ defa
 const Calendar = lazy(() => import('./screens/Calendar.tsx').then((m) => ({ default: m.Calendar })));
 const Account = lazy(() => import('./screens/Account.tsx').then((m) => ({ default: m.Account })));
 const Assistant = lazy(() => import('./screens/Assistant.tsx').then((m) => ({ default: m.Assistant })));
+const Memory = lazy(() => import('./screens/Memory.tsx').then((m) => ({ default: m.Memory })));
+const Quiz = lazy(() => import('./screens/Quiz.tsx').then((m) => ({ default: m.Quiz })));
+const Maps = lazy(() => import('./screens/Maps.tsx').then((m) => ({ default: m.Maps })));
 const DevComponents = lazy(() => import('./screens/DevComponents.tsx').then((m) => ({ default: m.DevComponents })));
 
 interface RouteDef {
@@ -63,6 +67,9 @@ const ROUTES: RouteDef[] = [
   { pattern: '/settings', render: () => <Settings /> },
   { pattern: '/account', render: () => <Account /> },
   { pattern: '/assistant', render: () => <Assistant /> },
+  { pattern: '/quiz', render: () => <Quiz /> },
+  { pattern: '/memory', render: () => <Memory /> },
+  { pattern: '/more', render: () => <More /> },
   { pattern: '/scenes', render: () => <Scenes /> },
   { pattern: '/focus', render: () => <Focus /> },
   { pattern: '/challenge/:id', render: (p) => <Challenge id={p.id!} /> },
@@ -71,6 +78,8 @@ const ROUTES: RouteDef[] = [
   { pattern: '/internships', render: () => <Internships /> },
   { pattern: '/portfolio', render: () => <Portfolio /> },
   { pattern: '/portfolio/:id', render: (p) => <Portfolio id={p.id!} /> },
+  { pattern: '/maps', render: () => <Maps /> },
+  { pattern: '/maps/:id', render: (p) => <Maps id={p.id!} /> },
   { pattern: '/dev/components', render: () => <DevComponents /> },
 ];
 

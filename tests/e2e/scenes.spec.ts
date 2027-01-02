@@ -17,10 +17,10 @@ const byId = (id: string) => scenes.find((s) => s.id === id)!;
 /** A light scene, a colourful one and a monochrome one, as the brief asks. */
 const THREE = [byId('snowtree'), byId('willow'), byId('greyhills')];
 
-/** Pins a scene from the Daily scenes page. */
+/** Pins a scene from the Daily photos page. */
 async function pin(page: Page, name: string): Promise<void> {
   await open(page, './#/scenes');
-  await page.getByRole('button', { name: new RegExp('^Preview scene ' + name) }).click();
+  await page.getByRole('button', { name: new RegExp('^Preview photo ' + name) }).click();
   await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
   await page.getByRole('button', { name: 'Pin', exact: true }).click();
   await writesSettled(page);
@@ -38,21 +38,21 @@ test('Today names the day’s scene and Plan shows the same image', async ({ pag
   await expect(header).toBeVisible();
   const id = await header.getAttribute('data-scene');
   const scene = byId(id!);
-  await expect(header).toContainText(scene.name);
-  await expect(header.getByText('Today’s scene')).toBeVisible();
-  await expect(page.getByText(/of 10 h today/)).toBeVisible();
+  const photo = page.getByRole('region', { name: "The day's photo" });
+  await expect(photo).toContainText(scene.name);
+  await expect(photo.getByText('Today’s photo')).toBeVisible();
+  await expect(page.getByText('Planned today: 10 h.')).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('data-scene', scene.id);
   expect(await token(page, '--bg')).toBe(scene.paper);
   expect(await token(page, '--l0')).toBe(scene.lanes[0]);
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', scene.paper);
   // The header's controls still work on the picture.
   await expect(page.getByRole('button', { name: /pick a date/ })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Settings' })).toBeVisible();
   // The plan's phase header: the same scene.
   await open(page, './#/plan');
   await expect(page.locator('[data-scene-panel="plan"]')).toHaveAttribute('data-scene', scene.id);
   await expect(page.locator('[data-scene-panel="plan"] img').last()).toHaveAttribute('src', new RegExp(scene.id + '\\.webp$'));
-  // The Library's banner and the Daily scenes page agree.
+  // The Library's banner and the Daily photos page agree.
   await open(page, './#/library');
   await expect(page.locator('[data-scene-panel="library"]')).toHaveAttribute('data-scene', scene.id);
   await open(page, './#/scenes');
@@ -69,7 +69,7 @@ test('a pin keeps the scene across a reload and the days; unpinning lets the day
   await reload(page);
   await open(page, './');
   await expect(page.locator('[data-scene-panel="today"]')).toHaveAttribute('data-scene', other.id);
-  await expect(page.getByText('Pinned scene')).toBeVisible();
+  await expect(page.getByText('Pinned photo')).toBeVisible();
   // Ten days on, still pinned.
   await page.clock.setFixedTime(new Date(FIRST_DAY).getTime() + 10 * 86_400_000);
   await open(page, './');
@@ -77,7 +77,7 @@ test('a pin keeps the scene across a reload and the days; unpinning lets the day
   // Settings shows the pin and lets go of it.
   await open(page, './#/settings?section=appearance');
   await expect(page.getByText('Pinned · ' + other.name)).toBeVisible();
-  await page.getByRole('switch', { name: 'Pin this scene' }).click();
+  await page.getByRole('switch', { name: 'Pin this photo' }).click();
   await writesSettled(page);
   await open(page, './');
   await expect(page.locator('[data-scene-panel="today"]')).not.toHaveAttribute('data-scene', other.id);
@@ -103,20 +103,20 @@ test('the preview buttons look at the next and previous day without saving anyth
   await page.clock.install({ time: new Date(FIRST_DAY) });
   await open(page, './');
   const header = page.locator('[data-scene-panel="today"]');
+  const photo = page.getByRole('region', { name: "The day's photo" });
   const todays = (await header.getAttribute('data-scene'))!;
-  await header.getByRole('button', { name: "Preview the next day's scene" }).click();
-  await expect(header.getByText(/^Tomorrow · /)).toBeVisible();
-  await expect(header.getByText('A preview, not saved')).toBeVisible();
+  await photo.getByRole('button', { name: "Preview the next day's photo" }).click();
+  await expect(photo.getByText('Tomorrow’s photo, a preview')).toBeVisible();
   const tomorrow = (await header.getAttribute('data-scene'))!;
   expect(tomorrow).not.toBe(todays);
   // The whole screen takes the preview's palette while it shows.
   await expect(page.locator('html')).toHaveAttribute('data-scene', tomorrow);
   expect(await token(page, '--bg')).toBe(byId(tomorrow).paper);
-  await header.getByRole('button', { name: "Preview the previous day's scene" }).click();
-  await expect(header.getByText('Today’s scene')).toBeVisible();
+  await photo.getByRole('button', { name: "Preview the previous day's photo" }).click();
+  await expect(photo.getByText('Today’s photo')).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('data-scene', todays);
   // Nothing was saved: a reload shows the day's scene.
-  await header.getByRole('button', { name: "Preview the next day's scene" }).click();
+  await photo.getByRole('button', { name: "Preview the next day's photo" }).click();
   await expect(header).toHaveAttribute('data-scene', tomorrow);
   await reload(page);
   await open(page, './');
@@ -128,12 +128,12 @@ test('a skip moves on for today only, and Favourites only rotates through the st
   await open(page, './');
   const todays = (await page.locator('[data-scene-panel="today"]').getAttribute('data-scene'))!;
   await open(page, './#/settings?section=appearance');
-  await page.getByRole('button', { name: "Skip today's scene" }).click();
+  await page.getByRole('button', { name: "Skip today's photo" }).click();
   await writesSettled(page);
   await expect(page.getByText('Skipped once today')).toBeVisible();
   await open(page, './');
-  const skippedTo = (await page.locator('[data-scene-panel="today"]').getAttribute('data-scene'))!;
-  expect(skippedTo).not.toBe(todays);
+  await expect(page.locator('[data-scene-panel="today"]')).toHaveAttribute('data-scene', /./);
+  await expect(page.locator('[data-scene-panel="today"]')).not.toHaveAttribute('data-scene', todays);
   // Tomorrow the skip is forgotten: the day's own scene, whatever it is, and never the skipped-to one by the skip.
   await page.clock.setFixedTime(new Date(FIRST_DAY).getTime() + 86_400_000);
   await open(page, './#/settings?section=appearance');
@@ -143,27 +143,28 @@ test('a skip moves on for today only, and Favourites only rotates through the st
   const [a, b] = [byId('willow'), byId('larches')];
   for (const s of [a, b]) {
     await open(page, './#/scenes');
-    await page.getByRole('button', { name: new RegExp('^Preview scene ' + s.name) }).click();
+    await page.getByRole('button', { name: new RegExp('^Preview photo ' + s.name) }).click();
     await page.getByRole('button', { name: 'Star', exact: true }).click();
     await writesSettled(page);
     await expect(page.getByRole('button', { name: 'Starred', exact: true })).toBeVisible();
   }
   await open(page, './#/settings?section=appearance');
-  await expect(page.getByText('Rotate through the 2 starred scenes')).toBeVisible();
+  await expect(page.getByText('Rotate through the 2 starred photos')).toBeVisible();
   await page.getByRole('switch', { name: 'Favourites only' }).click();
   await writesSettled(page);
   for (let d = 0; d < 3; d++) {
     await page.clock.setFixedTime(new Date(FIRST_DAY).getTime() + (2 + d) * 86_400_000);
     await open(page, './');
-    const id = await page.locator('[data-scene-panel="today"]').getAttribute('data-scene');
-    expect([a.id, b.id]).toContain(id);
+    // A fresh start on the new day; the photo follows once the preferences have been read.
+    await reload(page);
+    await expect(page.locator('[data-scene-panel="today"]')).toHaveAttribute('data-scene', new RegExp('^(' + a.id + '|' + b.id + ')$'));
   }
 });
 
 test('with the daily scene off the fixed theme and the illustrations come back', async ({ page }) => {
   await page.clock.install({ time: new Date(FIRST_DAY) });
   await open(page, './#/settings?section=appearance');
-  await page.getByRole('switch', { name: 'Daily scene' }).click();
+  await page.getByRole('switch', { name: 'Daily photo' }).click();
   await writesSettled(page);
   await open(page, './');
   await expect(page.locator('[data-scene-panel]')).toHaveCount(0);
@@ -173,7 +174,9 @@ test('with the daily scene off the fixed theme and the illustrations come back',
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#E6EAE7');
   await expect(page.locator('[data-art-slot]').first()).toHaveAttribute('data-art-slot', 'today-morning');
   await open(page, './#/scenes');
-  await expect(page.getByText('The daily scene is off in Settings › Appearance')).toBeVisible();
+  await expect(page.getByText(/^Daily photos are off\./)).toBeVisible();
+  await page.getByRole('link', { name: 'Open the photo settings' }).click();
+  await expect(page.getByRole('switch', { name: 'Daily photo' })).toHaveAttribute('aria-checked', 'false');
 });
 
 for (const theme of ['light', 'dark'] as const) {

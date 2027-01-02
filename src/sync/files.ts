@@ -9,10 +9,10 @@ import { z } from 'zod';
 import { canonical } from '../db/backup-file.ts';
 import {
   CertStateSchema, CustomEntitySchema, DayLogSchema, MilestoneStateSchema, OverrideSchema, PaperStateSchema,
-  PlanPatchSchema, BlogPostSchema, SleepNightSchema, PortfolioStateSchema, ChallengeEventSchema, ReplanRecordSchema, ReviewSchema, StoredSettingsSchema, UserItemStateSchema, WeekPickSchema,
+  PlanPatchSchema, BlogPostSchema, SleepNightSchema, QuizDaySchema, OwnMapSchema, MemoryFileSchema, PortfolioStateSchema, ChallengeEventSchema, ReplanRecordSchema, ReviewSchema, StoredSettingsSchema, UserItemStateSchema, WeekPickSchema,
 } from '../db/types.ts';
 import { legacyPlanPatches } from '../lib/plan.ts';
-import type { BlogPost, SleepNight, PortfolioState, ChallengeEvent, DayLog, Review, StoredSettingsInput, UserItemState } from '../db/types.ts';
+import type { BlogPost, MemoryFile, OwnMap, QuizDay, SleepNight, PortfolioState, ChallengeEvent, DayLog, Review, StoredSettingsInput, UserItemState } from '../db/types.ts';
 import { formatRange, monthName } from '../lib/dates.ts';
 import type { Project } from '../seed/schema.ts';
 
@@ -172,6 +172,37 @@ export function renderSleep(night: SleepNight): string {
 export function parseSleep(text: string, date: string): ParseResult<SleepNight> {
   const result = parseJson(text, SleepFileSchema, 'sleep/' + date + '.json');
   return result.ok ? { ok: true, value: { date, ...result.value } } : result;
+}
+
+/* ------------------------------------------------------------------ quiz/<date>.json and maps/<id>.json */
+
+/** A day's quiz as its file holds it: the date is the file's name. */
+export const QuizFileSchema = QuizDaySchema.omit({ date: true });
+
+export function renderQuiz(quiz: QuizDay): string {
+  const { date: _date, ...rest } = quiz;
+  return toJson(rest);
+}
+
+export function parseQuiz(text: string, date: string): ParseResult<QuizDay> {
+  const result = parseJson(text, QuizFileSchema, 'quiz/' + date + '.json');
+  return result.ok ? { ok: true, value: { date, ...result.value } } : result;
+}
+
+/** A roadmap of one's own as its file holds it, its id included: the file reads by itself. */
+export function renderMap(map: OwnMap): string {
+  return toJson(map);
+}
+
+export function renderMemory(memory: MemoryFile): string {
+  return toJson(memory);
+}
+export function parseMemory(text: string): ParseResult<MemoryFile> {
+  return parseJson(text, MemoryFileSchema, 'memory/about-me.json');
+}
+export function parseMap(text: string, id: string): ParseResult<OwnMap> {
+  const result = parseJson(text, OwnMapSchema, 'maps/' + id + '.json');
+  return result.ok && result.value.id !== id ? { ok: false, error: 'maps/' + id + '.json holds another roadmap' } : result;
 }
 
 /* ------------------------------------------------------------------ portfolio/<id>.json */

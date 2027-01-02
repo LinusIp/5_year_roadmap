@@ -17,7 +17,7 @@ test('the block of the hour is Now, and the other four wait in Later today by th
   await open(page, './');
 
   await expect(page.getByRole('heading', { level: 1, name: 'Monday 21 September' })).toBeVisible();
-  await expect(page.getByText('0 m of 10 h today · no streak yet')).toBeVisible();
+  await expect(page.getByText('Planned today: 10 h.')).toBeVisible();
 
   // 09:00 falls in GameDevHQ's window, 08:00 to 10:00.
   await expect(page.locator('#now-title')).toHaveText('GameDevHQ');
@@ -136,7 +136,7 @@ test('in my order, marking the block done brings the next one up, and folds the 
   await nowCard(page).getByRole('button', { name: 'Mark done' }).click();
   await expect(page.locator('#now-title')).toHaveText('GameDevHQ');
   await expect(page.getByText('1 of 5 done')).toBeVisible();
-  // Folded into Done today, at the end.
+  // Folded into Done today, at the start of the day's line.
   await expect(laterRow(page, /^LLMs from scratch/)).toHaveCount(0);
   await page.getByText('Done today (1)').click();
   await expect(laterRow(page, /^LLMs from scratch 0 m of 2 h · /)).toBeVisible();
@@ -163,7 +163,7 @@ test('Sunday plans the same five courses, and the weekly review is not a Today b
   await page.clock.setFixedTime(new Date('2026-09-27T09:00:00+05:00'));
   await open(page, './');
   await expect(page.getByRole('heading', { level: 1, name: 'Sunday 27 September' })).toBeVisible();
-  await expect(page.getByText('0 m of 10 h today · no streak yet')).toBeVisible();
+  await expect(page.getByText('Planned today: 10 h.')).toBeVisible();
   await expect(page.locator('#now-title')).toHaveText('GameDevHQ');
   await expect(laterRow(page, /^LLMs from scratch/)).toBeVisible();
   await expect(laterRow(page, /^Hugging Face/)).toBeVisible();

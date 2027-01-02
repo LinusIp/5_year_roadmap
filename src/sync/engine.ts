@@ -24,13 +24,13 @@ import { commitFiles, commitMessage } from './commit.ts';
 import type { FileChange } from './commit.ts';
 import { accountToken } from './account-token.ts';
 import { adoptDeviceId, deviceId } from './device.ts';
-import { parseSleep, parsePortfolio, parseBlogPost, parseDay, parseItems, parseChallenges, parsePlan, parseReview, parseSettings, planUpdatedAt, renderReadme } from './files.ts';
+import { parseSleep, parseQuiz, parseMap, parseMemory, parsePortfolio, parseBlogPost, parseDay, parseItems, parseChallenges, parsePlan, parseReview, parseSettings, planUpdatedAt, renderReadme } from './files.ts';
 import { GithubClient, GithubError, gitBlobSha } from './github-api.ts';
 import type { Author } from './github-api.ts';
-import { allPaths, itemsOf, planOf, readLocal, renderPath, withCompanions, writeSleep, writePortfolio, writeBlogPost, writeDay, writeItems, writeChallenges, writePlan, writeReview, writeSettings } from './local.ts';
+import { allPaths, itemsOf, planOf, readLocal, renderPath, withCompanions, writeSleep, writeQuiz, writeMap, writeMemory, writePortfolio, writeBlogPost, writeDay, writeItems, writeChallenges, writePlan, writeReview, writeSettings } from './local.ts';
 import { lastWriter, mergeDay, mergeItems, mergeRecords } from './merge.ts';
 import { enqueue, onSyncChange, queuedWrites, setSyncVocabulary } from './middleware.ts';
-import { CHALLENGES_PATH, ITEMS_PATH, dateOfBlogPath, dateOfSleepPath, idOfPortfolioPath, PLAN_PATH, README_PATH, SETTINGS_PATH, dateOfLogPath, isArchivedPath, isPulledPath } from './paths.ts';
+import { CHALLENGES_PATH, ITEMS_PATH, MEMORY_PATH, dateOfBlogPath, dateOfSleepPath, dateOfQuizPath, idOfMapPath, idOfPortfolioPath, PLAN_PATH, README_PATH, SETTINGS_PATH, dateOfLogPath, isArchivedPath, isPulledPath } from './paths.ts';
 
 export const URGENT_DELAY_MS = 3_000;
 export const IDLE_DELAY_MS = 60_000;
@@ -166,7 +166,7 @@ export class SyncEngine {
   async connectAccount(input: { apiBase: string; name: string; email: string }): Promise<ConnectResult> {
     const existing = await this.config();
     if (existing && existing.provider !== 'account') {
-      return { ok: false, message: 'GitHub Sync is on. Turn it off in Settings › GitHub Sync first: an account and a repository cannot both be the source of truth.' };
+      return { ok: false, message: 'GitHub Sync is on. Turn it off in Settings › Account and sync first: an account and a repository cannot both be the source of truth.' };
     }
     const config: SyncConfig = {
       id: 'config',
@@ -430,6 +430,9 @@ export class SyncEngine {
     for (const path of Object.keys(cache.files)) {
       const date = dateOfLogPath(path);
       if (date && !(path in remote) && !dirty.has(path)) await writeDay(this.db, null, date);
+      // A roadmap of one's own removed on another device goes here too.
+      const mapId = idOfMapPath(path);
+      if (mapId && !(path in remote) && !dirty.has(path)) await writeMap(this.db, null, mapId);
     }
   }
 
@@ -449,6 +452,30 @@ export class SyncEngine {
       // One night per date: the newer edit wins.
       const [merged] = mergeRecords(await db.sleep.where('date').equals(sleepDate).toArray(), [parsed.value], (n) => n.date);
       if (merged) await writeSleep(db, merged);
+      return;
+    }
+    const quizDate = dateOfQuizPath(path);
+    if (quizDate) {
+      const parsed = parseQuiz(text, quizDate);
+      if (!parsed.ok) return parsed.error;
+      const [merged] = mergeRecords(await db.quizzes.where('date').equals(quizDate).toArray(), [parsed.value], (q) => q.date);
+      if (merged) await writeQuiz(db, merged);
+      return;
+    }
+    if (path === MEMORY_PATH) {
+      const parsed = parseMemory(text);
+      if (!parsed.ok) return parsed.error;
+      // The newer file wins whole: joining two would bring back what the person deleted.
+      const [merged] = mergeRecords(await db.memory.toArray(), [parsed.value], (m) => m.id);
+      if (merged) await writeMemory(db, merged);
+      return;
+    }
+    const mapId = idOfMapPath(path);
+    if (mapId) {
+      const parsed = parseMap(text, mapId);
+      if (!parsed.ok) return parsed.error;
+      const [merged] = mergeRecords(await db.maps.where('id').equals(mapId).toArray(), [parsed.value], (m) => m.id);
+      if (merged) await writeMap(db, merged, mapId);
       return;
     }
     const portfolioId = idOfPortfolioPath(path);

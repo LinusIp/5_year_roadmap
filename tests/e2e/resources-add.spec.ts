@@ -21,7 +21,7 @@ test('the Practice tile opens a shelf of practice and problem sets', async ({ pa
   await tile.click();
   await expect(page).toHaveURL(/type=practice/);
   await expect(page.getByRole('heading', { level: 1, name: 'Practice' })).toBeVisible();
-  await expect(page.getByText(new RegExp('^' + count + ' practice items$'))).toBeVisible();
+  await expect(page.getByText(new RegExp('^' + count.toLocaleString('en-US') + ' practice items$'))).toBeVisible();
   // Hundreds of them since ATLAS-LIBRARY: the shelf's search finds the two.
   const search = page.getByRole('searchbox', { name: 'Search practice' });
   await search.fill('GPU Puzzles');

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { FIRST_DAY, open } from './helpers.ts';
+import { FIRST_DAY, SETTINGS_PAGES, open } from './helpers.ts';
 
 /**
  * The redesign's acceptance checks for the UI, measured in the production build on a 390 x 844 phone:
@@ -22,6 +22,10 @@ const SCREENS: [string, string][] = [
   ['Library', './#/library'],
   ['Focus', './#/focus'],
   ['Settings', './#/settings'],
+  ...SETTINGS_PAGES.map((path): [string, string] => ['Settings, ' + path.split('=')[1]!, path]),
+  ['Account', './#/account'],
+  ['Daily photos', './#/scenes'],
+  ['More', './#/more'],
 ];
 
 /**
@@ -68,20 +72,20 @@ async function smallTargets(page: Page): Promise<string[]> {
   });
 }
 
-test('Today reaches the week strip at 390 x 844 without scrolling, above the tab bar, and shows exactly one filled button', async ({ page }) => {
-  // The redesign mockup's first screenful: the header, the scene, the hours, the two small tiles and the week strip.
-  await open(page, './#/sleep');
-  await page.getByRole('button', { name: 'Save night', exact: true }).click();
-  await expect(page.getByRole('status').getByText(/^Saved /)).toBeVisible();
-  await open(page, './');
-  await expect(page.getByRole('link', { name: /^Sleep \d/ })).toBeVisible();
-  const strip = await page.getByRole('navigation', { name: /^This week/ }).boundingBox();
-  const tabs = await page.getByRole('navigation', { name: 'Main' }).boundingBox();
-  expect(strip).not.toBeNull();
-  expect(tabs).not.toBeNull();
-  expect(strip!.y + strip!.height).toBeLessThanOrEqual(tabs!.y);
-  await expect(page.locator('[data-variant="filled"]')).toHaveCount(1);
-});
+for (const viewport of [{ width: 390, height: 844 }, { width: 360, height: 640 }]) {
+  test('Today shows Start and the day so far without scrolling at ' + viewport.width + ' x ' + viewport.height + ', with exactly one filled button', async ({ page }) => {
+    // DESIGN.md: the block of the hour and its one button come first; the day's hours sit under it.
+    await page.setViewportSize(viewport);
+    await open(page, './');
+    const start = (await page.getByRole('button', { name: 'Start', exact: true }).boundingBox())!;
+    const hours = (await page.getByRole('region', { name: "Today's hours" }).boundingBox())!;
+    const tabs = (await page.getByRole('navigation', { name: 'Main' }).boundingBox())!;
+    expect(start.height).toBeGreaterThanOrEqual(56);
+    expect(start.y + start.height).toBeLessThanOrEqual(viewport.height * 0.62);
+    expect(hours.y + hours.height).toBeLessThanOrEqual(tabs.y);
+    await expect(page.locator('[data-variant="filled"]')).toHaveCount(1);
+  });
+}
 
 test('every screen draws its text from the type scale', async ({ page }) => {
   const report: Record<string, number[]> = {};
@@ -93,9 +97,11 @@ test('every screen draws its text from the type scale', async ({ page }) => {
     report[name] = sizes;
     for (const size of sizes) expect(TYPE_SCALE, name + ' uses ' + size + ' px').toContain(size);
   }
-  // The redesign's Today board sets ten sizes (36 hours, 24 wordmark and sleep, 22 greeting and Now, 18 log, 16 rows
-  // and buttons, 15 row titles, 14 meta, 13 labels, 12 small meta and week days, 11 tab names). Nothing may add to them.
-  expect(report.Today!.length).toBeLessThanOrEqual(10);
+  // DESIGN.md has six sizes; Today, More, Settings, Account and Daily photos keep to them.
+  for (const [name, sizes] of Object.entries(report)) {
+    if (!/^(Today|More|Settings|Account|Daily photos)/.test(name)) continue;
+    for (const size of sizes) expect([12, 14, 16, 18, 24, 32], name + ' uses ' + size + ' px').toContain(size);
+  }
   test.info().annotations.push({ type: 'font sizes', description: JSON.stringify(report) });
   console.log('font sizes ' + JSON.stringify(report));
 });
@@ -126,7 +132,7 @@ test('the keyboard focus ring is visible', async ({ page }) => {
 
 for (const theme of ['light', 'dark'] as const) {
   test('every text colour is at least 4.5:1 on what it sits on, ' + theme + ' theme', async ({ page }) => {
-    await open(page, './#/settings');
+    await open(page, './#/settings?section=theme');
     await page.getByRole('radio', { name: theme === 'dark' ? 'Dark' : 'Light' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
     const ratios = await page.evaluate(() => {

@@ -116,6 +116,7 @@ export function LanePace({ atlas, block, open, onClose }: { atlas: Atlas; block:
             <Row
               title="Catch up"
               meta={catchUp ? 'Up to ' + span(catchUp.capMinutes) + ' a day extra' + (balance && catchUpMinutes(settings, balance) > 0 ? ', ' + span(catchUpMinutes(settings, balance)) + ' today' : '') : 'Off: being behind never adds to tomorrow'}
+              metaWraps
               toggle={{
                 on: Boolean(catchUp),
                 onChange: (on) =>
@@ -170,7 +171,7 @@ export function LanePace({ atlas, block, open, onClose }: { atlas: Atlas; block:
                 <TextField label="Until" value={until} onChange={setUntil} hint="Empty: until you resume" />
               </div>
               <RowList plain>
-                <Row title="Its time goes to" trailing={nameOf(target)} onClick={() => setPicking(true)} />
+                <Row title="Its time goes to" trailing={nameOf(target)} chevron onClick={() => setPicking(true)} />
               </RowList>
               {problem && (
                 <p role="alert" className="text-meta font-medium text-ink">
@@ -178,7 +179,7 @@ export function LanePace({ atlas, block, open, onClose }: { atlas: Atlas; block:
                 </p>
               )}
               <div className="flex gap-2">
-                <Button onClick={startPause}>Pause {name}</Button>
+                <Button variant="filled" onClick={startPause}>Pause {name}</Button>
                 <Button variant="icon" onClick={() => setPausing(false)}>
                   Not now
                 </Button>

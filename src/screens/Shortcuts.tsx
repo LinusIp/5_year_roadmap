@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useMeta } from '../db/state.ts';
-import { SHORTCUTS, SHORTCUTS_META_KEY, helpRequests, shortcutFor } from '../lib/shortcuts.ts';
+import { SHORTCUTS, SHORTCUTS_META_KEY, helpRequests, shortcutFor, switchedOff } from '../lib/shortcuts.ts';
 import { navigate, useLocation } from '../router/router.tsx';
 import { Row, RowList } from '../ui/Row.tsx';
 import { Sheet } from '../ui/Sheet.tsx';
@@ -49,8 +49,12 @@ export function KeyboardShortcuts() {
   );
 
   useEffect(() => {
-    if (enabled === false) return undefined;
+    if (enabled === false) {
+      switchedOff.now = false;
+      return undefined;
+    }
     const onKey = (event: KeyboardEvent): void => {
+      if (switchedOff.now) return;
       if (document.querySelector('dialog[open]')) return;
       const action = shortcutFor(event);
       if (!action) return;

@@ -1,0 +1,1327 @@
+# Machine learning and deep learning from zero to practitioner and beyond:
+# beginner courses, classical and tabular ML, PyTorch and JAX, language model
+# training and post-training, RL, retrieval, time series, graphs, vision, speech,
+# interpretability and MLOps. Added by the library curator, 2027-01-02.
+
+# ---- first steps and maths (4)
+
+- id: "coursera-ai-for-everyone"
+  title: "AI for Everyone"
+  short: "AI for Everyone"
+  provider: "Andrew Ng, DeepLearning.AI (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/ai-for-everyone"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intro"
+  cost: "paid"
+  estHours: 7
+  summary: "Four short modules for people who do not code: what machine learning can and cannot do, how AI projects run, and how AI affects companies and society."
+  quality: 4
+  tags: [machine-learning, beginner-path]
+  note: "Paid"
+
+- id: "ms-learn-create-ml-models"
+  title: "Create machine learning models"
+  short: "ML models learning path"
+  provider: "Microsoft Learn"
+  type: "course"
+  url: "https://learn.microsoft.com/en-us/training/paths/create-machine-learn-models/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 7
+  summary: "Six-module path that starts with the basic ideas of machine learning and goes on to train and evaluate models in Python, with exercises and module assessments."
+  quality: 4
+  tags: [machine-learning, beginner-path, python]
+
+- id: "microsoft-data-science-for-beginners"
+  title: "Data Science for Beginners: A Curriculum"
+  short: "Data Science for Beginners"
+  provider: "Microsoft Cloud Advocates (GitHub)"
+  type: "course"
+  url: "https://github.com/microsoft/Data-Science-For-Beginners"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "Ten weeks and 20 lessons on data, statistics, visualisation and the data science process, each with quizzes, an assignment and a solution."
+  quality: 4
+  tags: [beginner-path, python, data-science]
+
+- id: "imperial-mathematics-for-ml"
+  title: "Mathematics for Machine Learning Specialization"
+  short: "Maths for ML (Imperial)"
+  provider: "Imperial College London (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/mathematics-machine-learning"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, math]
+  level: "intro"
+  cost: "paid"
+  estHours: 58
+  summary: "Three courses on linear algebra, multivariate calculus and principal component analysis, with Python notebook assignments. Needs school maths; the third course is harder and needs basic Python and NumPy."
+  quality: 4
+  tags: [machine-learning, beginner-path, linear-algebra]
+  note: "Paid"
+
+# ---- classical machine learning, evaluation and features (7)
+
+- id: "mit-6-036-intro-ml-2020"
+  title: "6.036 Introduction to Machine Learning (Fall 2020)"
+  short: "MIT 6.036 Intro to ML"
+  provider: "Leslie Kaelbling, Tomás Lozano-Pérez, et al. (MIT OpenCourseWare)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/6-036-introduction-to-machine-learning-fall-2020/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 120
+  summary: "Self-paced version of MIT's undergraduate course, now numbered 6.390: overfitting and generalisation, supervised learning and reinforcement learning, with uses on images and sequences. Free without enrolling (2020)."
+  quality: 4
+  tags: [machine-learning, deep-learning]
+
+- id: "geron-handson-mlp-notebooks"
+  title: "Hands-On Machine Learning with Scikit-Learn and PyTorch: Notebooks"
+  short: "Hands-On ML (PyTorch) code"
+  provider: "Aurélien Géron (GitHub)"
+  type: "repo"
+  url: "https://github.com/ageron/handson-mlp"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 80
+  summary: "Notebooks for the 19 chapters of the PyTorch edition of the book, with exercise solutions and refreshers on NumPy, pandas and the maths."
+  quality: 4
+  tags: [machine-learning, deep-learning, python]
+
+- id: "homemade-machine-learning"
+  title: "Homemade Machine Learning"
+  short: "Homemade ML"
+  provider: "Oleksii Trekhleb (GitHub)"
+  type: "repo"
+  url: "https://github.com/trekhleb/homemade-machine-learning"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "Linear and logistic regression, k-means, anomaly detection and a multilayer perceptron written from scratch in Python, each with its maths and a notebook. The pinned packages date from 2018: read it online or update them."
+  quality: 4
+  tags: [machine-learning, beginner-path, python]
+
+- id: "skrub-repo"
+  title: "skrub: Machine Learning with Dataframes"
+  short: "skrub"
+  provider: "skrub-data (GitHub)"
+  type: "tool"
+  url: "https://github.com/skrub-data/skrub"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Python library that turns messy tables into features for scikit-learn, with worked examples on encoding, fuzzy joins, deduplication and multi-table pipelines."
+  quality: 4
+  tags: [machine-learning, python, feature-engineering]
+
+- id: "feature-engine-repo"
+  title: "Feature-engine"
+  short: "Feature-engine"
+  provider: "Soledad Galli and contributors (GitHub)"
+  type: "tool"
+  url: "https://github.com/feature-engine/feature_engine"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Transformers for missing data, categorical encoding, outliers, dates and feature selection that learn from training data and follow the scikit-learn interface."
+  quality: 4
+  tags: [machine-learning, python, feature-engineering]
+
+- id: "imbalanced-learn-repo"
+  title: "imbalanced-learn"
+  short: "imbalanced-learn"
+  provider: "scikit-learn-contrib (GitHub)"
+  type: "tool"
+  url: "https://github.com/scikit-learn-contrib/imbalanced-learn"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Over- and under-sampling methods and metrics for classes of very unequal size; its guide also covers common pitfalls such as leakage from resampling."
+  quality: 4
+  tags: [machine-learning, python, class-imbalance]
+
+- id: "pandera-repo"
+  title: "Pandera: Data Validation for Dataframes"
+  short: "Pandera"
+  provider: "Union.ai and contributors (GitHub)"
+  type: "tool"
+  url: "https://github.com/unionai-oss/pandera"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Write a schema for a pandas, Polars or PySpark dataframe and have the pipeline check types and values before bad data reaches a model."
+  quality: 4
+  tags: [machine-learning, testing, python, data-quality]
+
+# ---- tabular models (5)
+
+- id: "tabarena-paper"
+  title: "TabArena: A Living Benchmark for Machine Learning on Tabular Data"
+  short: "TabArena"
+  provider: "Nick Erickson, Lennart Purucker, et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2506.16791"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "A tabular benchmark that is maintained and updated as models change, comparing boosted trees, neural networks and foundation models on curated datasets (2025)."
+  quality: 4
+  tags: [machine-learning, tabular-data, evaluation]
+
+- id: "tabular-dl-not-all-you-need"
+  title: "Tabular Data: Deep Learning is Not All You Need"
+  short: "Tabular: DL vs XGBoost"
+  provider: "Ravid Shwartz-Ziv, Amitai Armon (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2106.03253"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Compares deep models for tables with XGBoost on many datasets, and is a good reason to train a boosted-tree baseline first (2021)."
+  quality: 4
+  tags: [machine-learning, tabular-data, gradient-boosting]
+
+- id: "realmlp-better-by-default"
+  title: "Better by Default: Strong Pre-Tuned MLPs and Boosted Trees on Tabular Data"
+  short: "RealMLP and tuned defaults"
+  provider: "David Holzmüller, Léo Grinsztajn, Ingo Steinwart (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2407.04491"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Finds strong default settings for boosted trees and an improved MLP on 118 datasets, so good tabular results need little or no tuning (NeurIPS 2024)."
+  quality: 4
+  tags: [machine-learning, tabular-data, gradient-boosting]
+
+- id: "tabpfn-3-5-report"
+  title: "TabPFN-3.5: Technical Report"
+  short: "TabPFN-3.5"
+  provider: "Benjamin Jäger, Nick Erickson, et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2609.17895"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Report on the September 2026 version of the tabular foundation model, with tests on TabArena, temporal and grouped splits, text columns and wide tables. The model weights have a non-commercial licence."
+  quality: 4
+  tags: [machine-learning, tabular-data]
+
+- id: "tabicl-v2-paper"
+  title: "TabICLv2: A better, faster, scalable, and open tabular foundation model"
+  short: "TabICLv2"
+  provider: "Jingang Qu, David Holzmüller, et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2602.11139"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "An open tabular foundation model for classification and regression, built on new synthetic training data and an attention change that scales to larger tables (2026)."
+  quality: 4
+  tags: [machine-learning, tabular-data]
+
+# ---- deep learning in practice (5)
+
+- id: "bourke-learn-pytorch"
+  title: "Learn PyTorch for Deep Learning: Zero to Mastery"
+  short: "Learn PyTorch (Bourke)"
+  provider: "Daniel Bourke (GitHub)"
+  type: "course"
+  url: "https://github.com/mrdbourke/pytorch-deep-learning"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 50
+  summary: "Code-first PyTorch course in notebooks, from tensors to computer vision and deployment, with exercises, solutions and three milestone projects."
+  quality: 4
+  tags: [deep-learning, beginner-path, python]
+
+- id: "einops-repo"
+  title: "einops"
+  short: "einops"
+  provider: "Alex Rogozhnikov (GitHub)"
+  type: "tool"
+  url: "https://github.com/arogozhnikov/einops"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Readable tensor reshaping for NumPy, PyTorch, JAX and MLX, taught in four short notebooks that replace error-prone view and permute calls."
+  quality: 4
+  tags: [deep-learning, python]
+
+- id: "jax-ai-stack-tutorials"
+  title: "JAX AI Stack"
+  short: "JAX AI Stack tutorials"
+  provider: "Google JAX team (GitHub)"
+  type: "tutorial"
+  url: "https://github.com/jax-ml/jax-ai-stack"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "Notebooks that teach JAX through neural network basics, a guide for PyTorch users, a vision transformer, a variational autoencoder, diffusion and language model pretraining."
+  quality: 4
+  tags: [deep-learning, python, jax]
+
+- id: "jax-llm-examples"
+  title: "JAX LLM Examples"
+  short: "JAX LLM Examples"
+  provider: "Google JAX team (GitHub)"
+  type: "repo"
+  url: "https://github.com/jax-ml/jax-llm-examples"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "Compact JAX implementations of open models such as DeepSeek R1, Qwen 3, Kimi K2, gpt-oss and Gemma 4, useful for reading how each architecture works."
+  quality: 4
+  reference: true
+  tags: [deep-learning, transformers, jax]
+
+- id: "cs224w-2021-lectures"
+  title: "Stanford CS224W: Machine Learning with Graphs (2021 lectures)"
+  short: "CS224W videos"
+  provider: "Jure Leskovec, Stanford Online (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLoROMvodv4rPLKxIpqhjhPgdQy7imNkDn"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 22
+  summary: "Sixty short videos from node embeddings to graph neural networks, their theory, knowledge graphs and scaling to large graphs."
+  quality: 4
+  tags: [machine-learning, deep-learning, graph-neural-networks]
+
+# ---- language models: courses, architecture and tokenisation (13)
+
+- id: "cs124-languages-to-information"
+  title: "CS 124: From Languages to Information"
+  short: "Stanford CS124"
+  provider: "Dan Jurafsky, Stanford University"
+  type: "course"
+  url: "https://web.stanford.edu/class/cs124/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 100
+  summary: "Undergraduate course on text, search, recommendation and LLMs: recorded lectures for most topics, slides, labs and programming homework. The LLM and transformer lecture has slides only. Needs Python, Unix and probability (Winter 2026)."
+  quality: 4
+  tags: [machine-learning, nlp]
+
+- id: "cmu-advanced-nlp-spring-2026"
+  title: "CMU Advanced NLP Spring 2026"
+  short: "CMU Advanced NLP 2026"
+  provider: "Sean Welleck (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLqC25OT8ZpD15emhQhNjRLym77-sp2kAx"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 27
+  summary: "The 23 recorded lectures of the Spring 2026 graduate course, which include mixture of experts, reinforcement learning for language models and test-time scaling."
+  quality: 4
+  tags: [llm-training, post-training, nlp, transformers]
+
+- id: "foundations-of-llms-book"
+  title: "Foundations of Large Language Models"
+  short: "Foundations of LLMs"
+  provider: "Tong Xiao, Jingbo Zhu (arXiv)"
+  type: "book"
+  url: "https://arxiv.org/abs/2501.09223"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 25
+  summary: "Free book in six chapters on pre-training, generative models, prompting, alignment, inference and reasoning, kept to lasting ideas (revised October 2026)."
+  quality: 4
+  tags: [llm-training, post-training, transformers]
+
+- id: "cme295-llm-cheatsheets"
+  title: "Transformers & LLMs cheatsheet for Stanford's CME 295"
+  short: "CME 295 cheatsheet"
+  provider: "Afshine Amidi, Shervine Amidi (GitHub)"
+  type: "repo"
+  url: "https://github.com/afshinea/stanford-cme-295-transformers-large-language-models"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Illustrated summary of attention, LoRA, RLHF, DPO, verifiable-reward training, distillation and agents, for revision beside a full course (updated 2026)."
+  quality: 4
+  reference: true
+  tags: [deep-learning, post-training, cheatsheet]
+
+- id: "hf-moe-in-transformers"
+  title: "Mixture of Experts (MoEs) in Transformers"
+  short: "MoE in Transformers"
+  provider: "Hugging Face"
+  type: "article"
+  url: "https://huggingface.co/blog/moe-transformers"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "How the Transformers library now loads, routes, parallelises and trains mixture-of-experts models (February 2026)."
+  quality: 4
+  blog: true
+  tags: [deep-learning, llm-training, mixture-of-experts]
+
+- id: "hf-tokenization-transformers-v5"
+  title: "Tokenization in Transformers v5: Simpler, Clearer, and More Modular"
+  short: "Tokenization in v5"
+  provider: "Hugging Face"
+  type: "article"
+  url: "https://huggingface.co/blog/tokenizers"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Walks through each stage of a tokeniser and how version 5 separates its architecture from its trained vocabulary (December 2025)."
+  quality: 4
+  blog: true
+  tags: [deep-learning, tokenization]
+
+- id: "superbpe-paper"
+  title: "SuperBPE: Space Travel for Language Models"
+  short: "SuperBPE"
+  provider: "Alisa Liu, Jonathan Hayase, et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2503.13423"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Lets byte-pair encoding learn tokens that cross spaces, which cuts token counts by up to a third and improves an 8B model at the same training compute (2025)."
+  quality: 4
+  tags: [llm-training, tokenization]
+
+- id: "hnet-dynamic-chunking"
+  title: "Dynamic Chunking for End-to-End Hierarchical Sequence Modeling"
+  short: "H-Net dynamic chunking"
+  provider: "Sukjun Hwang, Brandon Wang, Albert Gu (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2507.07955"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Replaces the separate tokeniser with a network that learns where to split raw input as it trains, the H-Net architecture (2025)."
+  quality: 4
+  tags: [deep-learning, llm-training, tokenization]
+
+- id: "modernbert-paper"
+  title: "Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder for Fast, Memory Efficient, and Long Context Finetuning and Inference"
+  short: "ModernBERT"
+  provider: "Benjamin Warner, Antoine Chaffin, et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2412.13663"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Rebuilds BERT with current transformer techniques and an 8,192-token context, for classification and retrieval where a decoder is wasteful."
+  quality: 4
+  tags: [deep-learning, transformers, encoders]
+
+- id: "mhc-hyper-connections"
+  title: "mHC: Manifold-Constrained Hyper-Connections"
+  short: "mHC"
+  provider: "Zhenda Xie, Yixuan Wei, et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2512.24880"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Constrains widened residual connections so that they keep the identity property and train stably at scale (DeepSeek, December 2025)."
+  quality: 4
+  tags: [deep-learning, llm-training, transformers]
+
+- id: "deepseek-v4-report"
+  title: "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence"
+  short: "DeepSeek-V4"
+  provider: "DeepSeek-AI (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2606.19348"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "Technical report on two mixture-of-experts models with one-million-token context, compressed attention, hyper-connections and the Muon optimiser (2026 preview)."
+  quality: 4
+  tags: [llm-training, post-training, mixture-of-experts]
+
+- id: "nemotron-3-ultra-report"
+  title: "Nemotron 3 Ultra: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning"
+  short: "Nemotron 3 Ultra"
+  provider: "NVIDIA (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2606.15007"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "Training report for an open hybrid Mamba model with 55B active parameters, from 4-bit pretraining to multi-environment RL and on-policy distillation (2026)."
+  quality: 4
+  tags: [llm-training, post-training, mixture-of-experts]
+
+- id: "diffusion-language-models-survey"
+  title: "A Survey on Diffusion Language Models"
+  short: "Diffusion LMs survey"
+  provider: "Tianyi Li, Mingda Chen, et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2508.10875"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "Maps language models that denoise tokens in parallel: principles, pre-training, post-training, inference and open problems."
+  quality: 4
+  tags: [diffusion, deep-learning, llm-training]
+
+# ---- pretraining, optimisers and distributed training (4)
+
+- id: "llm-pretraining-optimizer-benchmark"
+  title: "Benchmarking Optimizers for Large Language Model Pretraining"
+  short: "LLM optimiser benchmark"
+  provider: "Andrei Semenov, Matteo Pagliardini, Martin Jaggi (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2509.01440"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Compares recent optimisers under one pretraining protocol with varied model size, batch size and training length, and gives tuning advice (2025)."
+  quality: 4
+  tags: [llm-training, deep-learning, optimizers]
+
+- id: "muon-practical-efficiency"
+  title: "Practical Efficiency of Muon for Pretraining"
+  short: "Muon in practice"
+  provider: "Essential AI (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2505.02222"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Shows where Muon beats AdamW on compute and time at large batch sizes, and how to transfer its settings from small models with muP (2025)."
+  quality: 4
+  tags: [llm-training, optimizers]
+
+- id: "hf-accelerate-nd-parallel"
+  title: "Accelerate ND-Parallel: A guide to Efficient Multi-GPU Training"
+  short: "Accelerate ND-Parallel"
+  provider: "Hugging Face"
+  type: "tutorial"
+  url: "https://huggingface.co/blog/accelerate-nd-parallel"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Explains data, tensor, context and expert ways to split training over GPUs, when to combine them, and how to set that up with Accelerate (2025)."
+  quality: 4
+  blog: true
+  tags: [llm-training, distributed-training]
+
+- id: "ray-train-pytorch"
+  title: "Get Started with Distributed Training using PyTorch"
+  short: "Ray Train with PyTorch"
+  provider: "Ray documentation (Anyscale)"
+  type: "tutorial"
+  url: "https://docs.ray.io/en/latest/train/getting-started-pytorch.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Official steps for turning a single-GPU PyTorch script into a Ray Train job with scaling, checkpoints and metrics (Ray 2.x)."
+  quality: 4
+  tags: [deep-learning, distributed-training, python]
+
+# ---- fine-tuning, post-training and reasoning (9)
+
+- id: "hf-cookbook-grpo"
+  title: "Post training an LLM for reasoning with GRPO in TRL"
+  short: "GRPO in TRL notebook"
+  provider: "Hugging Face Open-Source AI Cookbook"
+  type: "tutorial"
+  url: "https://huggingface.co/learn/cookbook/en/fine_tuning_llm_grpo_trl"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Notebook that trains a small model to reason with GRPO, from dataset and reward functions to checking the result. Written for TRL 0.14 (early 2025), so pin that version or adapt the code to TRL 1.x."
+  quality: 4
+  tags: [post-training, reinforcement-learning, fine-tuning]
+
+- id: "openai-gpt-oss-finetuning"
+  title: "Fine-tuning with gpt-oss and Hugging Face Transformers"
+  short: "Fine-tune gpt-oss"
+  provider: "OpenAI Cookbook"
+  type: "tutorial"
+  url: "https://developers.openai.com/cookbook/examples/gpt-oss/fine_tuning/readme"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Walkthrough of a Python script that fine-tunes the open-weight gpt-oss-20b with LoRA so that it reasons in a chosen language, then checks the result. Needs a large CUDA GPU."
+  quality: 4
+  tags: [post-training, lora, fine-tuning]
+
+- id: "hf-trl-v1"
+  title: "TRL v1.0: Post-Training Library Built to Move with the Field"
+  short: "TRL v1.0"
+  provider: "Hugging Face"
+  type: "article"
+  url: "https://huggingface.co/blog/trl-v1"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The maintainers explain what is stable and what is experimental in TRL 1.0, a library with more than 75 post-training methods (March 2026)."
+  quality: 4
+  blog: true
+  tags: [post-training, reinforcement-learning, fine-tuning]
+
+- id: "async-rl-libraries-lessons"
+  title: "Keep the Tokens Flowing: Lessons from 16 Open-Source RL Libraries"
+  short: "Async RL: 16 libraries"
+  provider: "Hugging Face"
+  type: "article"
+  url: "https://huggingface.co/blog/async-rl-training-landscape"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Compares how 16 open libraries separate generation from training, along seven axes such as buffering, weight sync and stale samples (March 2026)."
+  quality: 4
+  blog: true
+  tags: [post-training, reinforcement-learning, distributed-training]
+
+- id: "trl-openenv-integration"
+  title: "OpenEnv Integration for Training LLMs with Environments"
+  short: "TRL with OpenEnv"
+  provider: "Hugging Face TRL documentation"
+  type: "tutorial"
+  url: "https://huggingface.co/docs/trl/openenv"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Official guide to training a language model with GRPO inside an interactive environment instead of on fixed prompts."
+  quality: 4
+  tags: [post-training, reinforcement-learning, agents]
+
+- id: "openenv-repo"
+  title: "OpenEnv"
+  short: "OpenEnv"
+  provider: "OpenEnv project: Hugging Face, Meta PyTorch and others (GitHub)"
+  type: "repo"
+  url: "https://github.com/openenv/OpenEnv"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 10
+  summary: "Common interface for agent training environments, with more than 40 ready-made environments and tutorials that train on games such as Wordle and 2048."
+  quality: 4
+  tags: [reinforcement-learning, post-training, agents]
+
+- id: "verifiers-repo"
+  title: "verifiers: Environments for LLM Reinforcement Learning"
+  short: "verifiers"
+  provider: "Prime Intellect (GitHub)"
+  type: "repo"
+  url: "https://github.com/PrimeIntellect-ai/verifiers"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 10
+  summary: "Library for building environments with tasks, tools and rewards that serve both to train and to evaluate language models and agents."
+  quality: 4
+  tags: [reinforcement-learning, post-training, agent-evals]
+
+- id: "on-policy-distillation-survey"
+  title: "A Survey of On-Policy Distillation for Large Language Models"
+  short: "On-policy distillation"
+  provider: "Mingyang Song, Mao Zheng (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2604.00626"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Puts one frame around methods where a teacher guides text the student itself generates, now common in post-training (2026)."
+  quality: 4
+  tags: [post-training, distillation]
+
+- id: "rl-post-training-scaling-behaviors"
+  title: "Scaling Behaviors of LLM Reinforcement Learning Post-Training: An Empirical Study in Mathematical Reasoning"
+  short: "Scaling RL post-training"
+  provider: "Zelin Tan, Hejia Geng, et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2509.25300"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Measures how model size, data and compute affect RL training on maths across Qwen2.5 models from 0.5B to 72B (2025)."
+  quality: 4
+  tags: [post-training, reinforcement-learning]
+
+# ---- reinforcement learning from zero (2)
+
+- id: "deepmind-ucl-rl-lectures-2021"
+  title: "DeepMind x UCL Reinforcement Learning Lecture Series 2021"
+  short: "DeepMind x UCL RL 2021"
+  provider: "Google DeepMind and UCL (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLqYmG7hTraZDVH599EItlEWsUOsJbAodm"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "Thirteen lectures from bandits and Markov decision processes to policy gradients, off-policy learning and deep reinforcement learning."
+  quality: 4
+  tags: [reinforcement-learning, deep-learning]
+
+- id: "paderborn-rl-course"
+  title: "Reinforcement Learning Course Materials"
+  short: "Paderborn RL course"
+  provider: "Paderborn University and University of Siegen (GitHub)"
+  type: "course"
+  url: "https://github.com/upb-lea/reinforcement_learning_course_materials"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 100
+  summary: "University course under an open licence, from decision processes to PPO, with slides, lecture videos and Python exercises that have templates and solutions."
+  quality: 4
+  tags: [reinforcement-learning, python]
+
+# ---- retrieval and recommender systems (5)
+
+- id: "hf-train-sparse-encoder"
+  title: "Training and Finetuning Sparse Embedding Models with Sentence Transformers"
+  short: "Train sparse encoders"
+  provider: "Hugging Face"
+  type: "tutorial"
+  url: "https://huggingface.co/blog/train-sparse-encoder"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Explains SPLADE-style sparse embeddings and trains one step by step: model, data, loss, evaluation and hybrid search (July 2025)."
+  quality: 4
+  blog: true
+  tags: [machine-learning, retrieval, fine-tuning]
+
+- id: "hf-train-multi-vector-encoder"
+  title: "Training and Finetuning Multi-Vector Embedding Models with Sentence Transformers"
+  short: "Train multi-vector models"
+  provider: "Hugging Face"
+  type: "tutorial"
+  url: "https://huggingface.co/blog/train-multi-vector-encoder"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Trains a late-interaction model, which keeps one vector for each token, covering dataset, loss, evaluator and trainer (August 2026)."
+  quality: 4
+  blog: true
+  tags: [machine-learning, retrieval, fine-tuning]
+
+- id: "embedding-retrieval-limits"
+  title: "On the Theoretical Limitations of Embedding-Based Retrieval"
+  short: "Limits of embeddings"
+  provider: "Orion Weller, Michael Boratko, et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2508.21038"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Proves that a single vector of fixed size cannot represent every set of relevant documents, and shows strong models failing on simple queries."
+  quality: 4
+  tags: [machine-learning, retrieval]
+
+- id: "semantic-ids-practitioner-handbook"
+  title: "Generative Recommendation with Semantic IDs: A Practitioner's Handbook"
+  short: "Semantic ID handbook"
+  provider: "Clark Mingxuan Ju, Liam Collins, et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2507.22224"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Tests, one by one, the parts of recommenders that generate semantic item codes and reports which choices matter most (2025)."
+  quality: 4
+  tags: [machine-learning, recommender-systems]
+
+- id: "semantic-ids-snapchat"
+  title: "Semantic IDs for Recommender Systems at Snapchat: Use Cases, Technical Challenges, and Design Choices"
+  short: "Semantic IDs at Snapchat"
+  provider: "Clark Mingxuan Ju, Tong Zhao, et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2604.03949"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Engineers describe how semantic item codes are used in production retrieval and ranking, and the problems and design choices they met (April 2026)."
+  quality: 4
+  tags: [machine-learning, recommender-systems]
+
+# ---- time series and graphs (6)
+
+- id: "statsforecast-repo"
+  title: "StatsForecast"
+  short: "StatsForecast"
+  provider: "Nixtla (GitHub)"
+  type: "tool"
+  url: "https://github.com/Nixtla/statsforecast"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "Fast ARIMA, exponential smoothing and other classical forecasts, with notebooks on cross-validation, prediction intervals and intermittent demand."
+  quality: 4
+  tags: [machine-learning, time-series, python]
+
+- id: "neuralforecast-repo"
+  title: "NeuralForecast"
+  short: "NeuralForecast"
+  provider: "Nixtla (GitHub)"
+  type: "tool"
+  url: "https://github.com/Nixtla/neuralforecast"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 10
+  summary: "Neural forecasting models behind one interface, with tutorials, for use once a statistical baseline exists."
+  quality: 4
+  tags: [deep-learning, time-series, python]
+
+- id: "skforecast-repo"
+  title: "skforecast"
+  short: "skforecast"
+  provider: "Joaquín Amat Rodrigo, Javier Escobar Ortiz (GitHub)"
+  type: "tool"
+  url: "https://github.com/skforecast/skforecast"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "Forecasting with scikit-learn style models such as gradient boosting, with user-guide notebooks on backtesting, calendar features and drift."
+  quality: 4
+  tags: [machine-learning, time-series, python]
+
+- id: "chronos-2-paper"
+  title: "Chronos-2: From Univariate to Universal Forecasting"
+  short: "Chronos-2"
+  provider: "Abdul Fatir Ansari, Oleksandr Shchur, et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2510.15821"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Pretrained forecaster that handles several series and covariates without training on your data (October 2025). Chronos-3 replaced the model in December 2026, but this is still the latest technical report."
+  quality: 4
+  tags: [deep-learning, time-series]
+
+- id: "fev-bench-paper"
+  title: "fev-bench: A Realistic Benchmark for Time Series Forecasting"
+  short: "fev-bench"
+  provider: "Oleksandr Shchur, Abdul Fatir Ansari, et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2509.26468"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Forecasting benchmark with covariates and statistically sound comparison, so that small gaps between models are not read as progress (2025)."
+  quality: 4
+  tags: [machine-learning, time-series, evaluation]
+
+- id: "graph-transformers-survey"
+  title: "A Survey of Graph Transformers: Architectures, Theories and Applications"
+  short: "Graph transformers survey"
+  provider: "Chaohao Yuan, Kangfei Zhao, et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2502.16533"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Sorts graph transformer designs, their theory and their uses, after the limits of message passing such as over-smoothing (revised 2026)."
+  quality: 4
+  tags: [deep-learning, graph-neural-networks, transformers]
+
+# ---- vision, multimodal and speech (8)
+
+- id: "hf-object-detection-task"
+  title: "Object detection"
+  short: "Fine-tune a detector"
+  provider: "Hugging Face Transformers documentation"
+  type: "tutorial"
+  url: "https://huggingface.co/docs/transformers/tasks/object_detection"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Official guide that fine-tunes RF-DETR to find interface elements in app screenshots, then runs the trained model on new images."
+  quality: 4
+  tags: [deep-learning, computer-vision, fine-tuning]
+
+- id: "hf-vlms-2025"
+  title: "Vision Language Models (Better, faster, stronger)"
+  short: "VLMs in 2025"
+  provider: "Hugging Face"
+  type: "article"
+  url: "https://huggingface.co/blog/vlms-2025"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "Overview of how vision language models changed in a year: small, reasoning and any-to-any models, video, agents and new benchmarks (May 2025)."
+  quality: 4
+  blog: true
+  tags: [deep-learning, multimodal]
+
+- id: "hf-vlm-alignment-trl"
+  title: "Vision Language Model Alignment in TRL"
+  short: "VLM alignment in TRL"
+  provider: "Hugging Face"
+  type: "tutorial"
+  url: "https://huggingface.co/blog/trl-vlm-alignment"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.5
+  summary: "Shows preference and GRPO-style training for models that take images, with code for each method (August 2025)."
+  quality: 4
+  blog: true
+  tags: [post-training, reinforcement-learning, multimodal]
+
+- id: "siglip-2-paper"
+  title: "SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features"
+  short: "SigLIP 2"
+  provider: "Michael Tschannen, Alexey Gritsenko, et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2502.14786"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Image-text encoders that add captioning and self-supervised losses to the SigLIP objective, released in several sizes (2025)."
+  quality: 4
+  tags: [deep-learning, multimodal, computer-vision]
+
+- id: "molmo-2-paper"
+  title: "Molmo2: Open Weights and Data for Vision-Language Models with Video Understanding and Grounding"
+  short: "Molmo2"
+  provider: "Christopher Clark, Jieyu Zhang, et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2601.10611"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Video-language models published with their training data, which can point to and track objects in pixels (January 2026)."
+  quality: 4
+  tags: [deep-learning, multimodal, computer-vision]
+
+- id: "hf-fine-tune-whisper"
+  title: "Fine-Tune Whisper For Multilingual ASR with Transformers"
+  short: "Fine-tune Whisper"
+  provider: "Sanchit Gandhi, Hugging Face"
+  type: "tutorial"
+  url: "https://huggingface.co/blog/fine-tune-whisper"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Step-by-step guide to adapting Whisper to a new language, from audio features and data collation to word error rate (2022). Its Common Voice data has left the Hugging Face Hub, so bring another speech dataset."
+  quality: 4
+  blog: true
+  tags: [deep-learning, speech, fine-tuning]
+
+- id: "hf-speech-to-speech"
+  title: "speech-to-speech"
+  short: "speech-to-speech"
+  provider: "Hugging Face (GitHub)"
+  type: "repo"
+  url: "https://github.com/huggingface/speech-to-speech"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Open voice agent built from four replaceable parts, voice detection, transcription, a language model and speech synthesis, to run and modify as a project."
+  quality: 4
+  tags: [deep-learning, speech, agents]
+
+- id: "open-asr-leaderboard-paper"
+  title: "Open ASR Leaderboard: Towards Reproducible and Transparent Multilingual and Long-Form Speech Recognition Evaluation"
+  short: "Open ASR Leaderboard"
+  provider: "Vaibhav Srivastav, Steven Zheng, et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2510.06961"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Compares 86 speech recognition systems on 12 datasets for both word errors and speed, with one normalised method (2025)."
+  quality: 4
+  tags: [deep-learning, speech, evaluation]
+
+# ---- interpretability and responsible evaluation (9)
+
+- id: "duke-explainable-ai"
+  title: "Explainable AI (XAI) Specialization"
+  short: "Explainable AI (Duke)"
+  provider: "Brinnae Bent, Duke University (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/explainable-artificial-intelligence-xai"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 35
+  summary: "Three courses on explaining models: LIME and SHAP, interpretable models, and an introduction to mechanistic interpretability."
+  quality: 4
+  tags: [interpretability, machine-learning]
+  note: "Paid"
+
+- id: "shap-repo"
+  title: "SHAP"
+  short: "SHAP library"
+  provider: "Scott Lundberg and contributors (GitHub)"
+  type: "tool"
+  url: "https://github.com/shap/shap"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "The library for explaining a prediction with Shapley values, with many notebooks for tabular, text and image models."
+  quality: 4
+  tags: [interpretability, machine-learning, python]
+
+- id: "pytorch-grad-cam-repo"
+  title: "Advanced AI explainability for PyTorch"
+  short: "pytorch-grad-cam"
+  provider: "Jacob Gildenblat and contributors (GitHub)"
+  type: "tool"
+  url: "https://github.com/jacobgil/pytorch-grad-cam"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Heat maps that show which pixels drive a vision model, with tutorials for detection, segmentation and transformers and metrics to check the maps."
+  quality: 4
+  tags: [interpretability, deep-learning, computer-vision]
+
+- id: "mech-interp-practical-review"
+  title: "A Practical Review of Mechanistic Interpretability for Transformer-Based Language Models"
+  short: "Mech interp review"
+  provider: "Daking Rai, Yilun Zhou, et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2407.02646"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "Guide for newcomers that arranges the field by research question, with the techniques and evaluation methods used for each (revised 2025)."
+  quality: 4
+  tags: [interpretability, llm-training]
+
+- id: "nnsight-repo"
+  title: "nnsight"
+  short: "nnsight"
+  provider: "NDIF team (GitHub)"
+  type: "tool"
+  url: "https://github.com/ndif-team/nnsight"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "Python library for reading and changing the internal activations of PyTorch models, with a walkthrough notebook."
+  quality: 4
+  tags: [interpretability, deep-learning, python]
+
+- id: "anthropic-natural-language-autoencoders"
+  title: "Natural Language Autoencoders: Turning Claude's thoughts into text"
+  short: "Language autoencoders"
+  provider: "Anthropic"
+  type: "article"
+  url: "https://www.anthropic.com/research/natural-language-autoencoders"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Introduces a method that turns a model's activations into readable text, with examples from safety testing (May 2026)."
+  quality: 4
+  blog: true
+  tags: [interpretability, agent-safety]
+
+- id: "fairlearn-repo"
+  title: "Fairlearn"
+  short: "Fairlearn"
+  provider: "Fairlearn contributors (GitHub)"
+  type: "tool"
+  url: "https://github.com/fairlearn/fairlearn"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Python library that measures how a model performs for different groups and offers ways to reduce the gaps, with a user guide and examples."
+  quality: 4
+  tags: [machine-learning, fairness, python]
+
+- id: "bias-fairness-ml-survey"
+  title: "A Survey on Bias and Fairness in Machine Learning"
+  short: "Bias and fairness survey"
+  provider: "Ninareh Mehrabi, Fred Morstatter, et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1908.09635"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Widely cited list of where bias enters data and algorithms and of the competing definitions of fairness."
+  quality: 4
+  tags: [machine-learning, fairness]
+
+- id: "construct-validity-llm-benchmarks"
+  title: "Measuring what Matters: Construct Validity in Large Language Model Benchmarks"
+  short: "Do benchmarks measure it?"
+  provider: "Andrew M. Bean, Ryan Othniel Kearns, et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2511.04703"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Twenty-nine experts review 445 language model benchmarks for whether they measure what they claim, and say how to do better (2025)."
+  quality: 4
+  tags: [agent-evals, llm-training, evaluation]
+
+# ---- ML engineering and MLOps (3)
+
+- id: "fowler-cd4ml"
+  title: "Continuous Delivery for Machine Learning"
+  short: "CD4ML"
+  provider: "Danilo Sato, Arif Wider, Christoph Windheuser (martinfowler.com)"
+  type: "article"
+  url: "https://martinfowler.com/articles/cd4ml.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "Applies continuous delivery to systems where code, data and models all change, with a worked sales-forecasting example (2019, ideas still current)."
+  quality: 4
+  tags: [ci-cd, machine-learning, mlops]
+
+- id: "metaflow-repo"
+  title: "Metaflow"
+  short: "Metaflow"
+  provider: "Netflix (GitHub)"
+  type: "tool"
+  url: "https://github.com/Netflix/metaflow"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Framework from Netflix for writing ML workflows in Python on a laptop and running the same code in the cloud, with built-in tutorials."
+  quality: 4
+  tags: [machine-learning, cloud, mlops]
+
+- id: "aws-ml-lens"
+  title: "Machine Learning Lens: AWS Well-Architected"
+  short: "AWS ML Lens"
+  provider: "Amazon Web Services"
+  type: "book"
+  url: "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lens.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "Checklist of good practice for each stage of the ML lifecycle, from framing the problem to monitoring (edition of November 2025)."
+  quality: 4
+  reference: true
+  tags: [cloud, machine-learning, mlops]

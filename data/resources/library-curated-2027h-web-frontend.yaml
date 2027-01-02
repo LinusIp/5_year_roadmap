@@ -1,0 +1,1734 @@
+# The web platform and frontend, from a first page to staff level, as practised at the end of 2026 (106 rows).
+# Added by the library curator, 2027-01-02. Every link or its source repository was opened. Where a project's own
+# site is closed to this environment, the row links the maintainers' documentation source on GitHub.
+
+# ---- Start here: how the web works and the first page (5)
+
+- id: "mdn-how-the-web-works"
+  title: "How the web works"
+  provider: "MDN Web Docs (Mozilla)"
+  type: "article"
+  url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "What happens between typing an address and seeing a page: clients, servers, DNS, packets and how the browser assembles the files, for a complete beginner."
+  quality: 4
+  tags: [web-basics, beginner-path]
+
+- id: "mdn-your-first-website"
+  title: "Your first website"
+  provider: "MDN Web Docs (Mozilla)"
+  type: "tutorial"
+  url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "A first project for an absolute beginner: plan a simple page, write its HTML, CSS and JavaScript, then publish it."
+  quality: 4
+  tags: [web-basics, beginner-path]
+  after: [mdn-how-the-web-works]
+
+- id: "odin-foundations-curriculum"
+  title: "The Odin Project: Foundations"
+  short: "Odin Project: Foundations"
+  provider: "The Odin Project"
+  type: "course"
+  url: "https://github.com/TheOdinProject/curriculum/tree/main/foundations"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 120
+  summary: "The open-source path from no experience to HTML, CSS, Flexbox, Git and JavaScript, built around projects such as Rock Paper Scissors, Etch-a-Sketch and a calculator."
+  quality: 5
+  priority: 1
+  tags: [web-basics, beginner-path]
+  alternatives: [odin-project-curriculum]
+
+- id: "odin-javascript-curriculum"
+  title: "The Odin Project: JavaScript course"
+  short: "Odin Project: JavaScript"
+  provider: "The Odin Project"
+  type: "course"
+  url: "https://github.com/TheOdinProject/curriculum/tree/main/javascript"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 150
+  summary: "Modules, classes, async code, APIs, testing and data structures, each met through a project: to-do list, weather app, Battleship."
+  quality: 4
+  tags: [javascript, web-basics, testing]
+  after: [odin-foundations-curriculum]
+
+- id: "stanford-cs142-web-applications"
+  title: "CS142: Web Applications"
+  short: "Stanford CS142"
+  provider: "Stanford University (Mendel Rosenblum)"
+  type: "course"
+  url: "https://web.stanford.edu/class/cs142/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 120
+  summary: "Stanford's undergraduate course on web applications: markup and scripting languages, network protocols, event-driven programming and databases (Spring 2023 edition)."
+  quality: 4
+  tags: [full-stack, frontend]
+
+# ---- HTML and forms (3)
+
+- id: "mdn-structuring-content-html"
+  title: "Structuring content with HTML"
+  short: "MDN: HTML core module"
+  provider: "MDN Web Docs (Mozilla)"
+  type: "course"
+  url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 15
+  summary: "MDN's core HTML module: document structure, headings, lists, links, images, tables and forms, with an emphasis on meaning rather than looks."
+  quality: 5
+  priority: 1
+  tags: [web-basics, beginner-path]
+
+- id: "webdev-learn-forms"
+  title: "Learn Forms"
+  provider: "web.dev (Google Chrome team)"
+  type: "course"
+  url: "https://web.dev/learn/forms"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "Forms from the form element to validation, autofill and re-entry, design basics and testing, so that real people can finish them."
+  quality: 4
+  tags: [web-basics, accessibility]
+
+- id: "epic-professional-web-forms"
+  title: "Professional Web Forms"
+  provider: "Kent C. Dodds (EpicWeb.dev)"
+  type: "repo"
+  url: "https://github.com/epicweb-dev/web-forms"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  note: "Exercises are free for private, non-commercial use"
+  estHours: 12
+  summary: "Exercises on production forms in Remix 2 and TypeScript: validation, accessibility, schemas, file upload, nested fields, honeypots, CSRF and rate limiting. The stack is old (React 18), but the ideas carry over to React Router."
+  quality: 4
+  tags: [frontend, full-stack, accessibility]
+  after: [webdev-learn-forms]
+
+# ---- CSS: from the basics to the 2026 platform (12)
+
+- id: "mdn-css-styling-basics"
+  title: "CSS styling basics"
+  short: "MDN: CSS core module"
+  provider: "MDN Web Docs (Mozilla)"
+  type: "course"
+  url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "MDN's core CSS module: selectors, the cascade, the box model, values, sizing and debugging, for someone who has just learned HTML."
+  quality: 5
+  priority: 1
+  tags: [css-design, web-basics, beginner-path]
+  after: [mdn-structuring-content-html]
+
+- id: "webdev-learn-css"
+  title: "Learn CSS"
+  provider: "web.dev (Google Chrome team)"
+  type: "course"
+  url: "https://web.dev/learn/css"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "A course and reference in short modules, from the box model, the cascade and specificity to nesting and modern layout."
+  quality: 5
+  priority: 1
+  tags: [css-design]
+  after: [mdn-css-styling-basics]
+
+- id: "mdn-css-grid-guides"
+  title: "CSS grid layout guides"
+  provider: "MDN Web Docs (Mozilla)"
+  type: "tutorial"
+  url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "The full set of grid guides behind the specification: line-based placement, template areas, auto-placement, alignment and common layouts."
+  quality: 4
+  tags: [css-design]
+
+- id: "mdn-cascade-layers"
+  title: "Cascade layers"
+  provider: "MDN Web Docs (Mozilla)"
+  type: "tutorial"
+  url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Cascade_layers"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Using @layer to decide which styles win without specificity battles, including nested layers and importing third-party CSS into a layer."
+  quality: 4
+  tags: [css-design, architecture]
+
+- id: "mdn-container-queries"
+  title: "CSS container queries"
+  provider: "MDN Web Docs (Mozilla)"
+  type: "tutorial"
+  url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "Styling a component by the size of its container rather than the viewport: containment contexts, named containers, length units and fallbacks, with links to the guides on style and scroll-state queries."
+  quality: 4
+  tags: [css-design]
+
+- id: "mdn-anchor-positioning-guides"
+  title: "CSS anchor positioning"
+  provider: "MDN Web Docs (Mozilla)"
+  type: "tutorial"
+  url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Anchor_positioning"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Tethering menus, tooltips and popovers to another element in CSS alone, with guides on sizing, fallbacks and overflow."
+  quality: 4
+  tags: [css-design]
+
+- id: "mdn-using-popover-api"
+  title: "Using the Popover API"
+  provider: "MDN Web Docs (Mozilla)"
+  type: "tutorial"
+  url: "https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Menus and overlays from HTML attributes: light dismiss, nesting, focus, styling and entry animation, with less JavaScript."
+  quality: 4
+  tags: [web-basics, css-design]
+
+- id: "mdn-using-view-transitions"
+  title: "Using the View Transition API"
+  provider: "MDN Web Docs (Mozilla)"
+  type: "tutorial"
+  url: "https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "How view transitions work and how to customise them, for both single-page updates and navigation between ordinary pages."
+  quality: 4
+  tags: [css-design, animation]
+
+- id: "mdn-scroll-driven-animations"
+  title: "CSS scroll-driven animations"
+  provider: "MDN Web Docs (Mozilla)"
+  type: "tutorial"
+  url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Tying animation progress to scrolling with scroll() and view() timelines in CSS, replacing scroll listeners."
+  quality: 4
+  tags: [css-design, animation]
+
+- id: "chrome-io26-whats-new-web-ui"
+  title: "What's new in Web UI (Google I/O 2026)"
+  short: "What's new in Web UI, 2026"
+  provider: "Chrome for Developers"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=uT7MVcCQ4rw"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.75
+  summary: "The Chrome team's 2026 tour of new interface features in HTML and CSS: check each one's browser support on Baseline before you ship it."
+  quality: 4
+  tags: [css-design, frontend]
+
+- id: "gui-challenges-repo"
+  title: "GUI Challenges"
+  provider: "Adam Argyle"
+  type: "repo"
+  url: "https://github.com/argyleink/gui-challenges"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 25
+  summary: "Source, demos, videos and articles for dozens of components in HTML and CSS, such as dialogs, tabs, switches and carousels: build yours, then compare. Not updated since February 2025, so check for newer CSS."
+  quality: 4
+  tags: [css-design, accessibility]
+
+- id: "webdev-baseline"
+  title: "Baseline"
+  provider: "web.dev (Google Chrome team)"
+  type: "article"
+  url: "https://web.dev/baseline"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "How to tell whether a web feature is safe to use: what Newly available and Widely available mean, with lists of what reached each year, including 2026."
+  quality: 4
+  tags: [web-basics, frontend]
+  reference: true
+
+# ---- JavaScript and the DOM in the browser (4)
+
+- id: "javascript30-repo"
+  title: "JavaScript30"
+  provider: "Wes Bos"
+  type: "practice"
+  url: "https://github.com/wesbos/JavaScript30"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "Starter files and finished solutions for thirty small browser projects in plain JavaScript: drum kit, video player, speech detection, a countdown timer."
+  quality: 4
+  tags: [javascript]
+
+- id: "mdn-using-web-workers"
+  title: "Using Web Workers"
+  provider: "MDN Web Docs (Mozilla)"
+  type: "tutorial"
+  url: "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Moving work off the main thread: dedicated and shared workers, messaging, transferable objects and debugging."
+  quality: 4
+  tags: [javascript, web-performance]
+
+- id: "mdn-navigation-api"
+  title: "Navigation API"
+  provider: "MDN Web Docs (Mozilla)"
+  type: "article"
+  url: "https://developer.mozilla.org/en-US/docs/Web/API/Navigation_API"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.5
+  summary: "The successor to the History API for client-side routing: intercept, commit and inspect navigations; Baseline since January 2026."
+  quality: 4
+  tags: [javascript, frontend]
+
+- id: "mdn-using-custom-elements"
+  title: "Using custom elements"
+  provider: "MDN Web Docs (Mozilla)"
+  type: "tutorial"
+  url: "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Framework-free components: defining custom elements, their lifecycle callbacks, attributes and custom states."
+  quality: 4
+  tags: [javascript, frontend]
+
+# ---- TypeScript for the web (1)
+
+- id: "react-typescript-cheatsheet"
+  title: "React TypeScript Cheatsheet"
+  provider: "typescript-cheatsheets community"
+  type: "repo"
+  url: "https://github.com/typescript-cheatsheets/react"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Maintained answers to everyday typing questions in React: props, hooks, refs, context, forms and events, and polymorphic components."
+  quality: 4
+  tags: [typescript, react]
+  reference: true
+
+# ---- React: core path (4)
+
+- id: "react-tic-tac-toe-tutorial"
+  title: "Tutorial: Tic-Tac-Toe"
+  short: "React tutorial: Tic-Tac-Toe"
+  provider: "React documentation (Meta and contributors)"
+  type: "tutorial"
+  url: "https://react.dev/learn/tutorial-tic-tac-toe"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "The official first project: build a game with components, props and lifted state, then add time travel; no React knowledge assumed."
+  quality: 4
+  tags: [react, beginner-path]
+
+- id: "epic-react-fundamentals"
+  title: "React Fundamentals"
+  provider: "Kent C. Dodds (EpicReact.dev)"
+  type: "repo"
+  url: "https://github.com/epicweb-dev/react-fundamentals"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  note: "Exercises are free for private, non-commercial use"
+  estHours: 10
+  summary: "Ten sets of exercises with solutions, starting from plain DOM code and raw React before JSX, components, TypeScript, forms and errors. Assumes basic HTML, CSS, JavaScript and TypeScript."
+  quality: 4
+  tags: [react, typescript]
+
+- id: "odin-react-curriculum"
+  title: "The Odin Project: React course"
+  short: "Odin Project: React"
+  provider: "The Odin Project"
+  type: "course"
+  url: "https://github.com/TheOdinProject/curriculum/tree/main/react"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 80
+  summary: "Components, state, effects, testing and the ecosystem, with projects to build: a CV application, a memory card game and a shopping cart."
+  quality: 4
+  tags: [react, testing]
+  after: [odin-javascript-curriculum]
+
+- id: "react-rules-of-react"
+  title: "Rules of React"
+  provider: "React documentation (Meta and contributors)"
+  type: "article"
+  url: "https://react.dev/reference/rules"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Purity, no mutation of props and state, and the Rules of Hooks, stated exactly: the assumptions that the compiler and concurrent rendering depend on."
+  quality: 4
+  tags: [react]
+
+# ---- React 19: actions, server components, the compiler (10)
+
+- id: "react-19-release-post"
+  title: "React v19"
+  provider: "The React team"
+  type: "article"
+  url: "https://react.dev/blog/2024/12/05/react-19"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The primary account of React 19: Actions, useActionState, useOptimistic, use, server components, ref as a prop and document metadata."
+  quality: 4
+  tags: [react]
+
+- id: "react-19-3-release-post"
+  title: "React 19.3"
+  provider: "The React team"
+  type: "article"
+  url: "https://react.dev/blog/2026/09/09/react-19-3"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The September 2026 release: View Transitions and Fragment Refs become stable, with runnable examples and the changelog."
+  quality: 4
+  tags: [react]
+  after: [react-19-release-post]
+
+- id: "react-server-components-reference"
+  title: "Server Components"
+  short: "React Server Components"
+  provider: "React documentation (Meta and contributors)"
+  type: "article"
+  url: "https://react.dev/reference/rsc/server-components"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "What runs where: components rendered at build time or per request, mixing them with client components, and async components."
+  quality: 4
+  tags: [react, full-stack]
+
+- id: "react-two-computers-talk"
+  title: "React for Two Computers"
+  provider: "Dan Abramov (React Conf)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=ozI4V_29fj4"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.75
+  summary: "A talk deriving server components from first principles: one program split across a server and a browser."
+  quality: 4
+  tags: [react, full-stack]
+  after: [react-server-components-reference]
+
+- id: "abramov-jsx-over-the-wire"
+  title: "JSX Over The Wire"
+  provider: "Dan Abramov (overreacted)"
+  type: "article"
+  url: "https://github.com/gaearon/overreacted.io/blob/main/public/jsx-over-the-wire/index.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "A long 2025 essay that starts from a JSON API route and arrives at server components by way of view models and backends for frontends."
+  quality: 4
+  tags: [react, api-design, full-stack]
+  blog: true
+
+- id: "epic-react-server-components"
+  title: "React Server Components and Functions"
+  provider: "Kent C. Dodds (EpicReact.dev)"
+  type: "repo"
+  url: "https://github.com/epicweb-dev/react-server-components"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  note: "Exercises are free for private, non-commercial use"
+  estHours: 10
+  summary: "Build a small framework on server components and server functions with only the browser, Node.js and React: no bundler, no JSX."
+  quality: 4
+  tags: [react, full-stack]
+  after: [react-server-components-reference]
+
+- id: "holt-intermediate-react-v6"
+  title: "Intermediate React, v6 (course notes)"
+  short: "Intermediate React, v6"
+  provider: "Brian Holt"
+  type: "course"
+  url: "https://github.com/btholt/intermediate-react-v6"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  note: "The written course is free; the videos are on Frontend Masters (paid)"
+  estHours: 6
+  summary: "Written lessons on render modes, server components with and without Next.js, transitions, optimistic and deferred values (2025)."
+  quality: 4
+  tags: [react, full-stack, web-performance]
+
+- id: "react-compiler-introduction"
+  title: "React Compiler: Introduction"
+  provider: "React documentation (Meta and contributors)"
+  type: "tutorial"
+  url: "https://react.dev/learn/react-compiler/introduction"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "What the compiler memoizes for you, what it does not, and what to do with existing useMemo and useCallback."
+  quality: 4
+  tags: [react, web-performance, compilers]
+  after: [react-rules-of-react]
+
+- id: "react-compiler-design-goals"
+  title: "React Compiler: Goals, Design Principles, and Architecture"
+  short: "React Compiler design"
+  provider: "React team (Meta)"
+  type: "article"
+  url: "https://github.com/facebook/react/blob/main/compiler/docs/DESIGN_GOALS.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.5
+  summary: "The maintainers' own design document: goals and non-goals, and the passes from Babel AST through a high-level IR to output."
+  quality: 4
+  tags: [react, compilers]
+  after: [react-compiler-introduction]
+
+- id: "react-conf-2025-recap"
+  title: "React Conf 2025 Recap"
+  provider: "The React team"
+  type: "lectures"
+  url: "https://react.dev/blog/2025/10/16/react-conf-2025-recap"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "The official index to both conference days, with full streams and summaries of the talks on React 19.2, the compiler and async React."
+  quality: 4
+  tags: [react]
+  after: [react-19-release-post]
+
+# ---- React: patterns, performance, advanced practice (3)
+
+- id: "epic-advanced-react-apis"
+  title: "Advanced React APIs"
+  provider: "Kent C. Dodds (EpicReact.dev)"
+  type: "repo"
+  url: "https://github.com/epicweb-dev/advanced-react-apis"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  note: "Exercises are free for private, non-commercial use"
+  estHours: 8
+  summary: "Exercises on reducers, state optimisation, custom hooks, context, portals, layout measurement, focus and syncing external stores."
+  quality: 4
+  tags: [react]
+  after: [epic-react-fundamentals]
+
+- id: "epic-advanced-react-patterns"
+  title: "Advanced React Patterns"
+  provider: "Kent C. Dodds (EpicReact.dev)"
+  type: "repo"
+  url: "https://github.com/epicweb-dev/advanced-react-patterns"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  note: "Exercises are free for private, non-commercial use"
+  estHours: 8
+  summary: "Exercises on library-grade component APIs: composition, compound components, slots, prop getters, state reducers and control props."
+  quality: 4
+  tags: [react, architecture]
+  after: [epic-advanced-react-apis]
+
+- id: "epic-react-performance"
+  title: "React Performance"
+  provider: "Kent C. Dodds (EpicReact.dev)"
+  type: "repo"
+  url: "https://github.com/epicweb-dev/react-performance"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  note: "Exercises are free for private, non-commercial use"
+  estHours: 8
+  summary: "Find and fix slow React with the profilers: element optimisation, context splits, concurrent rendering, code splitting and windowing."
+  quality: 4
+  tags: [react, web-performance]
+  after: [epic-advanced-react-apis]
+
+# ---- State, data fetching and routing (5)
+
+- id: "tanstack-query-guides"
+  title: "TanStack Query: guides and concepts"
+  short: "TanStack Query guides"
+  provider: "TanStack"
+  type: "tutorial"
+  url: "https://github.com/TanStack/query/tree/main/docs/framework/react/guides"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "The v5 guides to server state: query keys, caching, invalidation, mutations, optimistic updates, infinite queries, Suspense and SSR."
+  quality: 4
+  tags: [react, frontend]
+
+- id: "fowler-spa-data-fetching"
+  title: "Data Fetching Patterns in Single-Page Applications"
+  short: "SPA data fetching patterns"
+  provider: "Juntao Qiu (martinfowler.com)"
+  type: "article"
+  url: "https://martinfowler.com/articles/data-fetch-spa.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "Five named patterns, from asynchronous state handlers and parallel fetching to fallback markup, code splitting and prefetching, with code."
+  quality: 4
+  tags: [frontend, architecture, web-performance]
+
+- id: "react-router-address-book"
+  title: "React Router tutorial: Address Book"
+  short: "React Router: Address Book"
+  provider: "React Router (Remix team)"
+  type: "tutorial"
+  url: "https://github.com/remix-run/react-router/blob/main/docs/tutorials/address-book.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "A 30 to 45 minute build of a contacts app that covers nested routes, loaders, actions, pending states and optimistic UI in framework mode."
+  quality: 4
+  tags: [react, full-stack]
+
+- id: "tanstack-router-docs"
+  title: "TanStack Router documentation"
+  short: "TanStack Router docs"
+  provider: "TanStack"
+  type: "tutorial"
+  url: "https://github.com/TanStack/router/tree/main/docs/router"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Type-safe routing for React and Solid: file-based routes, loaders, validated search parameters, preloading and code splitting."
+  quality: 4
+  tags: [react, typescript]
+
+- id: "tanstack-start-docs"
+  title: "TanStack Start documentation (React)"
+  short: "TanStack Start docs"
+  provider: "TanStack"
+  type: "tutorial"
+  url: "https://github.com/TanStack/router/tree/main/docs/start/framework/react"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 10
+  summary: "TanStack's full-stack React framework, stable since version 1.169: server functions, middleware, selective SSR, a comparison with Next.js and a guide to migrating from it."
+  quality: 4
+  tags: [react, full-stack, typescript]
+  after: [tanstack-router-docs]
+
+# ---- Next.js (4)
+
+- id: "nextjs-react-foundations"
+  title: "React Foundations"
+  provider: "Next.js (Vercel)"
+  type: "course"
+  url: "https://nextjs.org/learn/react-foundations"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "An example-led bridge from plain JavaScript and the DOM to React components, props and state, and then to a first Next.js app."
+  quality: 4
+  tags: [react, beginner-path]
+
+- id: "nextjs-dashboard-course"
+  title: "Learn Next.js: App Router"
+  short: "Next.js dashboard course"
+  provider: "Next.js (Vercel)"
+  type: "course"
+  url: "https://nextjs.org/learn/dashboard-app"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "The official free course: build a financial dashboard with Postgres, streaming, search, server actions, validation and login. Needs GitHub and Vercel accounts, and predates Cache Components, the default since 16.4."
+  quality: 4
+  tags: [react, full-stack, databases]
+  after: [nextjs-react-foundations]
+
+- id: "nextjs-16-4-release-post"
+  title: "Next.js 16.4"
+  provider: "Next.js (Vercel)"
+  type: "article"
+  url: "https://nextjs.org/blog/next-16-4"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "The October 2026 release that makes Cache Components the default for new apps, explaining 'use cache', streaming and instant navigation."
+  quality: 4
+  tags: [react, full-stack, web-performance]
+  after: [nextjs-dashboard-course]
+
+- id: "nextjs-data-security"
+  title: "How to think about data security in Next.js"
+  short: "Data security in Next.js"
+  provider: "Next.js (Vercel)"
+  type: "article"
+  url: "https://nextjs.org/docs/app/guides/data-security"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Where data can leak in a server components app, and how a data access layer, tainting and checked server actions prevent it."
+  quality: 4
+  tags: [react, full-stack, security]
+
+# ---- Build tools and Tailwind (6)
+
+- id: "vite-guide"
+  title: "Vite: Getting Started and guide"
+  short: "Vite guide"
+  provider: "Vite team"
+  type: "tutorial"
+  url: "https://vite.dev/guide/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "The official guide to the build tool most current frameworks sit on: scaffolding, the dev server, assets, environment variables and production builds."
+  quality: 4
+  tags: [frontend, build-tools]
+
+- id: "vite-8-release-post"
+  title: "Vite 8.0 is out!"
+  provider: "Vite team"
+  type: "article"
+  url: "https://vite.dev/blog/announcing-vite8"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Why Vite replaced esbuild and Rollup with the single Rust bundler Rolldown in March 2026, and how to migrate."
+  quality: 4
+  tags: [frontend, build-tools]
+  after: [vite-guide]
+
+- id: "vite-plugin-api"
+  title: "Vite Plugin API"
+  provider: "Vite team"
+  type: "tutorial"
+  url: "https://vite.dev/guide/api-plugin"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "How to write a plugin: hooks shared with Rolldown, Vite's own hooks, virtual modules, ordering and client-server messages."
+  quality: 4
+  tags: [frontend, build-tools]
+  after: [vite-guide]
+
+- id: "rolldown-in-depth"
+  title: "Rolldown: in-depth guides"
+  provider: "Rolldown team (VoidZero)"
+  type: "article"
+  url: "https://github.com/rolldown/rolldown/tree/main/docs/in-depth"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "How a modern bundler thinks: why bundlers still exist, dead code elimination, automatic and manual code splitting, and CommonJS interop."
+  quality: 4
+  tags: [build-tools, web-performance]
+  after: [vite-8-release-post]
+
+- id: "tailwind-utility-classes"
+  title: "Styling with utility classes"
+  short: "Tailwind: utility classes"
+  provider: "Tailwind Labs"
+  type: "tutorial"
+  url: "https://tailwindcss.com/docs/styling-with-utility-classes"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1.5
+  summary: "The page to read before using Tailwind (v4.3): why utilities, states, media queries, arbitrary values and managing duplication."
+  quality: 4
+  tags: [css-design]
+  after: [mdn-css-styling-basics]
+
+- id: "tailwind-theme-variables"
+  title: "Theme variables"
+  short: "Tailwind: theme variables"
+  provider: "Tailwind Labs"
+  type: "tutorial"
+  url: "https://tailwindcss.com/docs/theme"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "Design tokens in Tailwind v4: the CSS-first @theme directive, namespaces, overriding defaults and sharing a theme between projects."
+  quality: 4
+  tags: [css-design, design-systems]
+  after: [tailwind-utility-classes]
+
+# ---- Vue, Svelte, Angular, Solid, Astro (13)
+
+- id: "mdn-frameworks-and-libraries"
+  title: "JavaScript frameworks and libraries"
+  short: "MDN: choosing a framework"
+  provider: "MDN Web Docs (Mozilla)"
+  type: "course"
+  url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Frameworks_libraries"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Two introductory articles on what frameworks do, what they cost and how the big four differ, before you commit to one. Skip the React tutorials that follow: MDN last tested them in January 2023 with Create React App."
+  quality: 4
+  tags: [frontend, javascript]
+
+- id: "vue-guide-source"
+  title: "Vue.js guide"
+  provider: "Vue team"
+  type: "tutorial"
+  url: "https://github.com/vuejs/docs/tree/main/src/guide"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 25
+  summary: "The official Vue 3 guide, from the essentials to larger applications: reactivity, components, composables, TypeScript, testing and performance."
+  quality: 4
+  tags: [vue, frontend]
+
+- id: "vue-reactivity-in-depth"
+  title: "Reactivity in Depth"
+  short: "Vue: reactivity in depth"
+  provider: "Vue team"
+  type: "article"
+  url: "https://github.com/vuejs/docs/blob/main/src/guide/extras/reactivity-in-depth.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Builds a small reactive system with proxies and effects, then connects it to refs, debugging and signals in other frameworks."
+  quality: 4
+  tags: [vue, frontend]
+  after: [vue-guide-source]
+
+- id: "svelte-tutorial-source"
+  title: "Svelte and SvelteKit tutorial"
+  short: "Svelte tutorial"
+  provider: "Svelte team"
+  type: "tutorial"
+  url: "https://github.com/sveltejs/svelte.dev/tree/main/apps/svelte.dev/content/tutorial"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 12
+  summary: "The official exercises in four parts: basic and advanced Svelte 5 with runes, then SvelteKit routing, loading, forms and hooks."
+  quality: 4
+  tags: [svelte, frontend, full-stack]
+
+- id: "angular-learn-tutorial"
+  title: "Learn Angular"
+  provider: "Angular team (Google)"
+  type: "tutorial"
+  url: "https://github.com/angular/angular/tree/main/adev/src/content/tutorials/learn-angular"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 5
+  summary: "The official step-by-step introduction to current Angular: components, control flow, inputs, deferrable views, routing, forms and dependency injection."
+  quality: 4
+  tags: [angular, frontend, typescript]
+
+- id: "angular-signals-tutorial"
+  title: "Angular signals tutorial"
+  provider: "Angular team (Google)"
+  type: "tutorial"
+  url: "https://github.com/angular/angular/tree/main/adev/src/content/tutorials/signals"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Eleven steps through the reactive core of modern Angular: computed and linked signals, async resources, model signals and effects."
+  quality: 4
+  tags: [angular, frontend, typescript]
+  after: [angular-learn-tutorial]
+
+- id: "angular-signal-forms-guide"
+  title: "Angular Signal Forms guide"
+  provider: "Angular team (Google)"
+  type: "tutorial"
+  url: "https://github.com/angular/angular/tree/main/adev/src/content/guide/forms/signals"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "The guides to signal-based forms, stable since Angular 22 in 2026: form models, schemas, cross-field logic, async validation and migration."
+  quality: 4
+  tags: [angular, frontend, typescript]
+  after: [angular-signals-tutorial]
+
+- id: "solid-docs-source"
+  title: "Solid documentation: concepts"
+  short: "Solid docs"
+  provider: "Solid team"
+  type: "tutorial"
+  url: "https://github.com/solidjs/solid-docs/tree/main/src/routes"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Fine-grained reactivity explained by the framework that made it popular: signals, derived values, effects and stores (most pages cover 1.x)."
+  quality: 4
+  tags: [solid, frontend]
+
+- id: "solid-2-rfcs"
+  title: "Solid 2.0 RFCs and migration guide"
+  short: "Solid 2.0 design RFCs"
+  provider: "Ryan Carniato and the Solid team"
+  type: "article"
+  url: "https://github.com/solidjs/solid/tree/main/documentation/solid-2.0"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Twelve design documents and a maintained migration guide for the November 2026 release, which puts async into the reactive graph."
+  quality: 4
+  tags: [solid, frontend, architecture]
+  after: [solid-docs-source]
+
+- id: "astro-blog-tutorial"
+  title: "Build your first Astro Blog"
+  provider: "Astro team"
+  type: "tutorial"
+  url: "https://github.com/withastro/docs/tree/main/src/content/docs/en/tutorial"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 8
+  summary: "Six units that take you from an empty folder to a deployed blog: pages, components, layouts, the Astro API and islands."
+  quality: 4
+  tags: [astro, frontend, beginner-path]
+
+- id: "astro-islands-architecture"
+  title: "Islands architecture"
+  provider: "Astro team"
+  type: "article"
+  url: "https://github.com/withastro/docs/blob/main/src/content/docs/en/concepts/islands.mdx"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Static HTML with small interactive parts that load on their own: the idea, its history, and client and server islands."
+  quality: 4
+  tags: [astro, web-performance, architecture]
+  after: [astro-blog-tutorial]
+
+- id: "tc39-signals-proposal"
+  title: "JavaScript Signals standard proposal"
+  short: "TC39 signals proposal"
+  provider: "TC39 champions"
+  type: "article"
+  url: "https://github.com/tc39/proposal-signals"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "A Stage 1 proposal written with the authors of many frameworks: a clear account of the algorithm beneath today's reactive frameworks. The text has not changed since August 2025."
+  quality: 4
+  tags: [javascript, frontend]
+
+- id: "js-framework-benchmark"
+  title: "js-framework-benchmark"
+  provider: "Stefan Krause"
+  type: "repo"
+  url: "https://github.com/krausest/js-framework-benchmark"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "The benchmark that framework authors cite: more than 200 implementations of one large table, compared on timings and memory. Only keyed implementations are accepted now."
+  quality: 4
+  tags: [frontend, web-performance]
+  reference: true
+
+# ---- Design systems and components (9)
+
+- id: "atomic-design-book"
+  title: "Atomic Design"
+  provider: "Brad Frost"
+  type: "book"
+  url: "https://github.com/bradfrost/atomic-design"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "The book that gave design systems their vocabulary of atoms, molecules and organisms, with chapters on workflow and maintenance."
+  quality: 5
+  priority: 1
+  tags: [design-systems, css-design]
+
+- id: "shadcn-ui-repo"
+  title: "shadcn/ui"
+  provider: "shadcn"
+  type: "repo"
+  url: "https://github.com/shadcn-ui/ui"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Accessible components that you copy and own rather than install, with guides to theming, forms and running your own registry."
+  quality: 4
+  tags: [design-systems, react, css-design]
+
+- id: "base-ui-repo"
+  title: "Base UI"
+  provider: "MUI and the authors of Radix and Floating UI"
+  type: "repo"
+  url: "https://github.com/mui/base-ui"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Unstyled, accessible React primitives for a design system of your own: read how dialogs, menus and comboboxes handle focus and keyboards."
+  quality: 4
+  tags: [design-systems, react, accessibility]
+
+- id: "react-aria-docs-source"
+  title: "React Aria documentation"
+  short: "React Aria docs"
+  provider: "Adobe"
+  type: "repo"
+  url: "https://github.com/adobe/react-spectrum/tree/main/packages/dev/s2-docs/pages/react-aria"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "Hooks and unstyled components for difficult widgets such as calendars, comboboxes, grids and drag and drop, across input types and languages."
+  quality: 4
+  tags: [design-systems, react, accessibility]
+
+- id: "fowler-headless-component"
+  title: "Headless Component: a pattern for composing React UIs"
+  short: "Headless component pattern"
+  provider: "Juntao Qiu (martinfowler.com)"
+  type: "article"
+  url: "https://martinfowler.com/articles/headless-component.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Grows a dropdown until its logic and looks must part, showing why headless libraries exist and how to write one."
+  quality: 4
+  tags: [react, architecture, design-systems]
+
+- id: "govuk-design-system-repo"
+  title: "GOV.UK Design System"
+  provider: "Government Digital Service (UK)"
+  type: "repo"
+  url: "https://github.com/alphagov/govuk-design-system"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "A public design system with guidance on when to use each component and pattern, including known issues and its accessibility strategy."
+  quality: 4
+  tags: [design-systems, accessibility, css-design]
+  reference: true
+
+- id: "design-tokens-format"
+  title: "Design Tokens technical reports"
+  short: "Design tokens format"
+  provider: "W3C Design Tokens Community Group"
+  type: "article"
+  url: "https://github.com/design-tokens/community-group/tree/main/technical-reports"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "The shared file format for colours, spacing and type between design and code tools, whose first stable version is 2025.10."
+  quality: 4
+  tags: [design-systems, frontend]
+  reference: true
+
+- id: "lit-tutorials"
+  title: "Lit tutorials"
+  provider: "Lit team"
+  type: "tutorial"
+  url: "https://github.com/lit/lit.dev/tree/main/packages/lit-dev-content/site/tutorials/content"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Lessons on building web components with Lit: reactivity, lists, tooltips, a carousel, and moving from plain web components."
+  quality: 4
+  tags: [frontend, javascript, design-systems]
+  after: [mdn-using-custom-elements]
+
+- id: "motion-animation-library"
+  title: "Motion"
+  provider: "Matt Perry and contributors"
+  type: "repo"
+  url: "https://github.com/motiondivision/motion"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "The animation library formerly called Framer Motion, for React, JavaScript and Vue: springs, gestures, layout and scroll-linked animation."
+  quality: 4
+  tags: [frontend, react, animation]
+
+# ---- Accessibility (4)
+
+- id: "mdn-accessibility-module"
+  title: "Accessibility on the web"
+  short: "MDN: accessibility module"
+  provider: "MDN Web Docs (Mozilla)"
+  type: "course"
+  url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 10
+  summary: "Who uses assistive technology and how to build for them: semantic HTML, CSS and JavaScript practice, WAI-ARIA, media and mobile. Assumes you already know some HTML, CSS and JavaScript."
+  quality: 4
+  tags: [accessibility, web-basics]
+
+- id: "webdev-learn-accessibility"
+  title: "Learn Accessibility"
+  provider: "web.dev (Google Chrome team)"
+  type: "course"
+  url: "https://web.dev/learn/accessibility"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "A module for each area of practice: ARIA versus HTML, content structure, focus, forms, colour, motion, and manual and assistive technology testing."
+  quality: 4
+  tags: [accessibility]
+  after: [mdn-accessibility-module]
+
+- id: "playwright-accessibility-testing"
+  title: "Playwright: Accessibility testing"
+  short: "Accessibility tests"
+  provider: "Playwright (Microsoft)"
+  type: "tutorial"
+  url: "https://playwright.dev/docs/accessibility-testing"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Running axe inside end-to-end tests: scanning part of a page, handling known issues and sharing configuration, with the limits of automation stated."
+  quality: 4
+  tags: [accessibility, testing]
+
+- id: "w3cx-intro-web-accessibility"
+  title: "Introduction to Web Accessibility"
+  short: "W3Cx: Web Accessibility"
+  provider: "W3C (edX)"
+  type: "course"
+  url: "https://www.edx.org/learn/web-accessibility/the-world-wide-web-consortium-w3c-introduction-to-web-accessibility"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "audit-free"
+  note: "Free to audit; the certificate is paid"
+  estHours: 18
+  summary: "The standards body's own course, 4 weeks at 4 to 5 hours: what accessibility means, whom it serves, the business case and the WCAG standards."
+  quality: 4
+  tags: [accessibility, beginner-path]
+
+# ---- Performance, Core Web Vitals and browser internals (8)
+
+- id: "webdev-learn-performance"
+  title: "Learn Performance"
+  short: "Learn Web Performance"
+  provider: "web.dev (Google Chrome team)"
+  type: "course"
+  url: "https://web.dev/learn/performance"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "The Chrome team's course for newcomers: HTML performance, the critical path, resource hints, images, fonts, code splitting and workers."
+  quality: 5
+  priority: 1
+  tags: [web-performance]
+
+- id: "webdev-optimize-lcp"
+  title: "Optimize Largest Contentful Paint"
+  provider: "web.dev (Google Chrome team)"
+  type: "article"
+  url: "https://web.dev/articles/optimize-lcp"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.5
+  summary: "Splits LCP into four parts and shows how to shorten each, with the reasoning for where to begin."
+  quality: 4
+  tags: [web-performance]
+  after: [webdev-learn-performance]
+
+- id: "webdev-optimize-inp"
+  title: "Optimize Interaction to Next Paint"
+  provider: "web.dev (Google Chrome team)"
+  type: "article"
+  url: "https://web.dev/articles/optimize-inp"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.5
+  summary: "Finding slow interactions in field data, then cutting input delay, processing time and presentation delay."
+  quality: 4
+  tags: [web-performance]
+  after: [webdev-learn-performance]
+
+- id: "webdev-optimize-cls"
+  title: "Optimize Cumulative Layout Shift"
+  provider: "web.dev (Google Chrome team)"
+  type: "article"
+  url: "https://web.dev/articles/optimize-cls"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The common causes of content that jumps, such as images without sizes, late content and web fonts, and the repair for each."
+  quality: 4
+  tags: [web-performance]
+  after: [webdev-learn-performance]
+
+- id: "webdev-optimize-long-tasks"
+  title: "Optimize long tasks"
+  provider: "web.dev (Google Chrome team)"
+  type: "article"
+  url: "https://web.dev/articles/optimize-long-tasks"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "How to break up main-thread work and yield to the user, with the trade-offs between setTimeout and scheduler.yield."
+  quality: 4
+  tags: [web-performance, javascript]
+  after: [webdev-optimize-inp]
+
+- id: "web-vitals-library"
+  title: "web-vitals JavaScript library"
+  provider: "Google Chrome team"
+  type: "repo"
+  url: "https://github.com/GoogleChrome/web-vitals"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The small library for measuring Core Web Vitals from real users, with attribution data and support for soft navigations."
+  quality: 4
+  tags: [web-performance, observability]
+
+- id: "mdn-how-browsers-work"
+  title: "Populating the page: how browsers work"
+  short: "MDN: how browsers work"
+  provider: "MDN Web Docs (Mozilla)"
+  type: "article"
+  url: "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The journey from navigation to interactivity: DNS, TCP and TLS, parsing, style, layout, paint and compositing."
+  quality: 4
+  tags: [web-performance, networking]
+
+- id: "v8-hidden-classes"
+  title: "Maps (Hidden Classes) in V8"
+  short: "V8 hidden classes"
+  provider: "V8 team (Google)"
+  type: "article"
+  url: "https://github.com/v8/v8.dev/blob/main/src/docs/hidden-classes.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.75
+  summary: "How V8 tracks the shape of objects with maps, transition arrays and descriptor arrays, then how TurboFan uses them to inline constant properties and when it deoptimises."
+  quality: 4
+  tags: [performance, javascript, compilers]
+
+# ---- Progressive web apps and WebAssembly (6)
+
+- id: "mdn-cycletracker-pwa"
+  title: "CycleTracker PWA tutorial"
+  short: "CycleTracker PWA"
+  provider: "MDN Web Docs (Mozilla)"
+  type: "tutorial"
+  url: "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Tutorials/CycleTracker"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 5
+  summary: "A first progressive web app in plain HTML, CSS and JavaScript: local storage, the manifest and a service worker for offline use."
+  quality: 4
+  tags: [web-basics, javascript]
+
+- id: "webdev-learn-pwa"
+  title: "Learn PWA"
+  provider: "web.dev (Google Chrome team)"
+  type: "course"
+  url: "https://web.dev/learn/pwa"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "A course on installable, offline-capable web apps: architecture, service workers, caching, installation and operating system features."
+  quality: 4
+  tags: [frontend, web-performance]
+  after: [mdn-cycletracker-pwa]
+
+- id: "mdn-using-service-workers"
+  title: "Using Service Workers"
+  provider: "MDN Web Docs (Mozilla)"
+  type: "tutorial"
+  url: "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Registration, installation, activation, updates, cache control and custom responses, worked through an offline photo gallery."
+  quality: 4
+  tags: [javascript, web-performance]
+
+- id: "mdn-webassembly-guides"
+  title: "WebAssembly"
+  short: "MDN: WebAssembly guides"
+  provider: "MDN Web Docs (Mozilla)"
+  type: "tutorial"
+  url: "https://developer.mozilla.org/en-US/docs/WebAssembly"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "MDN's guides to the concepts, the JavaScript API, loading modules, and compiling existing C and Rust for the browser."
+  quality: 4
+  tags: [webassembly, performance]
+
+- id: "mdn-rust-to-wasm"
+  title: "Compiling from Rust to WebAssembly"
+  short: "Rust to WebAssembly"
+  provider: "MDN Web Docs (Mozilla)"
+  type: "tutorial"
+  url: "https://developer.mozilla.org/en-US/docs/WebAssembly/Guides/Rust_to_Wasm"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Build a Rust package with wasm-pack and call it from a web page and from a bundled JavaScript project."
+  quality: 4
+  tags: [webassembly, rust]
+  after: [mdn-webassembly-guides]
+
+- id: "mdn-wasm-text-format"
+  title: "Understanding WebAssembly text format"
+  short: "WebAssembly text format"
+  provider: "MDN Web Docs (Mozilla)"
+  type: "tutorial"
+  url: "https://developer.mozilla.org/en-US/docs/WebAssembly/Guides/Understanding_the_text_format"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Write WebAssembly by hand: functions, the stack, memory, tables and shared memory, in the readable .wat form."
+  quality: 4
+  tags: [webassembly, compilers]
+  after: [mdn-webassembly-guides]
+
+# ---- Testing (5)
+
+- id: "epic-testing-fundamentals"
+  title: "Testing Fundamentals"
+  provider: "Artem Zakharchenko (EpicWeb.dev)"
+  type: "repo"
+  url: "https://github.com/epicweb-dev/testing-fundamentals"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  note: "Exercises are free for private, non-commercial use"
+  estHours: 4
+  summary: "Build your own small version of Vitest, then move to the real one: a short workshop on what an automated test is."
+  quality: 4
+  tags: [testing, javascript]
+
+- id: "vitest-learn-guides"
+  title: "Vitest: Learn guides"
+  provider: "Vitest team"
+  type: "tutorial"
+  url: "https://github.com/vitest-dev/vitest/tree/main/docs/guide/learn"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "The official introduction to testing with Vitest: writing tests, matchers, async code, mocks, snapshots and debugging."
+  quality: 4
+  tags: [testing]
+
+- id: "vitest-browser-mode-guides"
+  title: "Vitest: Browser Mode guides"
+  provider: "Vitest team"
+  type: "tutorial"
+  url: "https://github.com/vitest-dev/vitest/tree/main/docs/guide/browser"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Running component tests in a real browser rather than a simulated DOM, with visual regression, ARIA snapshots and traces."
+  quality: 4
+  tags: [testing, frontend]
+  after: [vitest-learn-guides]
+
+- id: "testing-library-docs"
+  title: "Testing Library documentation"
+  short: "Testing Library docs"
+  provider: "Testing Library"
+  type: "tutorial"
+  url: "https://github.com/testing-library/testing-library-docs/tree/main/docs"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "The guiding principles and queries behind nearly all modern component tests: find elements as a user would, by role and label."
+  quality: 5
+  priority: 1
+  tags: [testing, accessibility, react]
+
+- id: "playwright-getting-started"
+  title: "Playwright: Installation and first tests"
+  short: "Playwright: first tests"
+  provider: "Playwright (Microsoft)"
+  type: "tutorial"
+  url: "https://playwright.dev/docs/intro"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Set up end-to-end tests for Chromium, WebKit and Firefox in TypeScript or JavaScript, run them and read the report."
+  quality: 4
+  tags: [testing]
+
+# ---- Front-end architecture (4)
+
+- id: "bulletproof-react"
+  title: "Bulletproof React"
+  provider: "Alan Alickovic"
+  type: "repo"
+  url: "https://github.com/alan2207/bulletproof-react"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "A sample production React codebase with written guidance on structure, state, the API layer, security and tests, in Vite and Next.js versions. Read it for the structure: the apps still use React 18, Next.js 14 and Vite 5."
+  quality: 4
+  tags: [react, architecture, testing]
+
+- id: "fowler-modularizing-react"
+  title: "Modularizing React Applications with Established UI Patterns"
+  short: "Modularizing React apps"
+  provider: "Juntao Qiu (martinfowler.com)"
+  type: "article"
+  url: "https://martinfowler.com/articles/modularizing-react-apps.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Refactors one component in steps into views, hooks and domain objects, showing where business logic belongs."
+  quality: 4
+  tags: [react, architecture, refactoring]
+
+- id: "feature-sliced-design-docs"
+  title: "Feature-Sliced Design"
+  provider: "Feature-Sliced Design community"
+  type: "tutorial"
+  url: "https://github.com/feature-sliced/documentation/tree/main/src/content/docs/docs"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "A method for organising a front end into layers, slices and segments, with a tutorial on a Medium clone and migration guides."
+  quality: 4
+  tags: [architecture, frontend]
+
+- id: "fowler-micro-frontends"
+  title: "Micro Frontends"
+  provider: "Cam Jackson (martinfowler.com)"
+  type: "article"
+  url: "https://martinfowler.com/articles/micro-frontends.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.5
+  summary: "The standard account of splitting a front end between teams: benefits, integration approaches, a worked example and the costs."
+  quality: 5
+  priority: 1
+  tags: [architecture, staff-level]

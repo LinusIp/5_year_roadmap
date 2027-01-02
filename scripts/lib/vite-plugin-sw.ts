@@ -34,8 +34,11 @@ export function sceneIdsFrom(manifest: unknown): string[] {
   return Array.isArray(manifest) ? manifest.map((s: { id?: unknown }) => (typeof s.id === 'string' ? s.id : '')).filter(Boolean) : [];
 }
 
+/** The PDF reader (2 MB): fetched when someone attaches a PDF to the assistant, which needs a connection anyway. */
+const ON_DEMAND = /^assets\/pdf[.-]/;
+
 export function buildServiceWorkerSource(files: string[], version: string, sceneIds: string[] = []): string {
-  const assets = ['./'].concat(files.filter((f) => precachedArt(f) && precachedScene(f)).map((f) => './' + f));
+  const assets = ['./'].concat(files.filter((f) => !ON_DEMAND.test(f) && precachedArt(f) && precachedScene(f)).map((f) => './' + f));
   return [
     '/* Atlas service worker. Generated at build time: do not edit. */',
     'const VERSION = ' + JSON.stringify(version) + ';',

@@ -83,14 +83,14 @@ async function fakeAudio(page: Page): Promise<void> {
   });
 }
 
-test('six labelled tabs fit at 360 px with 44 px targets, Focus among them', async ({ page }) => {
+test('five labelled tabs fit at 360 px with 44 px targets, and Focus is under More', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
   await open(page, './');
   const tabs = page.getByRole('navigation', { name: 'Main' }).getByRole('link');
-  await expect(tabs).toHaveCount(6);
-  await expect(tabs.nth(5)).toHaveText('Focus');
+  await expect(tabs).toHaveCount(5);
+  await expect(tabs.nth(4)).toHaveText('More');
   const bar = (await page.getByRole('navigation', { name: 'Main' }).locator('ul').boundingBox())!;
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 5; i++) {
     const box = (await tabs.nth(i).boundingBox())!;
     expect(box.width, 'tab ' + i).toBeGreaterThanOrEqual(44);
     expect(box.height, 'tab ' + i).toBeGreaterThanOrEqual(44);
@@ -100,8 +100,77 @@ test('six labelled tabs fit at 360 px with 44 px targets, Focus among them', asy
     const label = (await tabs.nth(i).locator('span').boundingBox())!;
     expect(label.width, 'label ' + i).toBeLessThanOrEqual(box.width + 0.5);
   }
-  await tabs.nth(5).click();
+  await tabs.nth(4).click();
+  await page.getByRole('link', { name: /^Focus/ }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Focus' })).toBeVisible();
+});
+
+for (const width of [390, 360]) {
+  test('the timer lengths are never clipped and Play is the one filled button, at ' + width + ' px', async ({ page }) => {
+    await page.setViewportSize({ width, height: 780 });
+    await page.clock.install({ time: new Date('2026-09-21T10:30:00+05:00') }); // Hugging Face's window
+    await serveYouTube(page);
+    await open(page, './#/focus');
+    const timer = page.getByRole('group', { name: 'Session timer' });
+    await expect(timer.getByRole('button', { name: 'Till 12:00', exact: true })).toBeVisible();
+    const slack = await timer.getByRole('button').evaluateAll((buttons) =>
+      buttons.map((b) => {
+        const text = document.createRange();
+        text.selectNodeContents(b);
+        return b.getBoundingClientRect().width - text.getBoundingClientRect().width;
+      }),
+    );
+    for (const px of slack) expect(px).toBeGreaterThanOrEqual(8);
+    const box = (await timer.boundingBox())!;
+    const last = (await timer.getByRole('button').last().boundingBox())!;
+    expect(last.x + last.width).toBeLessThanOrEqual(box.x + box.width);
+    await expect(page.locator('main [data-variant="filled"]')).toHaveCount(1);
+    await expect(page.locator('main [data-variant="filled"]')).toHaveAccessibleName(/^Play /);
+  });
+}
+
+test('with the 12-hour clock the timer still fits at 360 px', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.clock.install({ time: new Date('2026-09-21T10:30:00+05:00') });
+  await serveYouTube(page);
+  await open(page, './#/settings?section=theme');
+  await page.getByRole('radio', { name: '12-hour' }).click();
+  await writesSettled(page);
+  await open(page, './#/focus');
+  const timer = page.getByRole('group', { name: 'Session timer' });
+  await expect(timer.getByRole('button').last()).toHaveText(/^Till 12:00.+m$/i);
+  expect(await timer.evaluate((t) => t.scrollWidth - t.clientWidth)).toBeLessThanOrEqual(0);
+  for (const b of await timer.getByRole('button').all()) expect(await b.evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
+  const box = (await timer.boundingBox())!;
+  expect(box.x + box.width).toBeLessThanOrEqual(340.5);
+});
+
+test('with the keyboard, focus stays on Play as it turns into Pause, and goes back to it after Stop', async ({ page }) => {
+  await page.clock.install({ time: new Date(FIRST_DAY) });
+  await serveYouTube(page);
+  await open(page, './#/focus');
+  const main = page.locator('main [data-variant="filled"]');
+  await main.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('iframe[data-yt-stub]')).toHaveAttribute('data-yt-state', '1');
+  await expect(main).toHaveText('Pause');
+  await expect(main).toBeFocused();
+  await page.getByRole('main').getByRole('button', { name: 'Stop the music' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(main).toHaveText('Play');
+  await expect(main).toBeFocused();
+});
+
+test('with Brown noise chosen, Play starts and stops that sound, and nothing says YouTube', async ({ page }) => {
+  await fakeAudio(page);
+  await serveYouTube(page);
+  await open(page, './#/focus');
+  await page.getByRole('group', { name: 'Category' }).getByRole('button', { name: 'Brown noise' }).click();
+  await expect(page.locator('[data-focus-anchor]')).not.toContainText('YouTube');
+  await page.getByRole('button', { name: 'Play brown noise' }).click();
+  await expect(page.getByRole('switch', { name: 'Brown noise' })).toBeChecked();
+  await page.getByRole('button', { name: 'Stop brown noise' }).click();
+  await expect(page.getByRole('switch', { name: 'Brown noise' })).not.toBeChecked();
 });
 
 test('a session plays from a tap through the embed on youtube-nocookie.com, and keeps playing, docked, on Today', async ({ page }) => {
@@ -119,7 +188,7 @@ test('a session plays from a tap through the embed on youtube-nocookie.com, and 
   await expect(page.locator('[data-focus-player="tile"]')).toBeVisible();
   await expect(page.getByRole('heading', { name: /^1 A\.M Study Session/ })).toBeVisible();
   await expect(page.getByText('Lofi Girl · YouTube')).toBeVisible();
-  await expect(page.getByText('ON', { exact: true })).toBeVisible();
+  await expect(page.getByText('On', { exact: true })).toBeVisible();
   // The player was created on the privacy-enhanced host.
   const host = await page.evaluate(() => (window as unknown as { __ytPlayers: { options: { host: string } }[] }).__ytPlayers[0]!.options.host);
   expect(host).toBe('https://www.youtube-nocookie.com');
@@ -209,7 +278,7 @@ test('the session timer stops playback, fading out', async ({ page }) => {
   await page.clock.fastForward(3_000);
   await expect(frame).toHaveCount(0);
   await expect(page.locator('[data-focus-player]')).toHaveCount(0);
-  await expect(page.getByText('ON', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('On', { exact: true })).toHaveCount(0);
   // A second session plays again from a tap: a new player.
   await page.getByRole('button', { name: /^Relaxing Piano Music/ }).click();
   await expect(page.locator('iframe[data-yt-stub]')).toHaveAttribute('data-yt-state', '1');
@@ -218,8 +287,8 @@ test('the session timer stops playback, fading out', async ({ page }) => {
 test('Today’s block card opens Focus with the block’s mix, Start offers it once, and the block’s Stop fades it out', async ({ page }) => {
   await page.clock.install({ time: new Date('2026-09-21T10:30:00+05:00') }); // Hugging Face's window
   await serveYouTube(page);
-  // Settings › Schedule: Hugging Face starts with Lofi.
-  await open(page, './#/settings?section=schedule');
+  // Settings › Blocks and projects: Hugging Face starts with Lofi.
+  await open(page, './#/settings?section=blocks');
   await page.getByRole('button', { name: /^Hugging Face/ }).click();
   await page.getByRole('dialog', { name: 'Focus music for Hugging Face' }).getByRole('button', { name: 'Lofi', exact: true }).click();
   await writesSettled(page);

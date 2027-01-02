@@ -19,7 +19,7 @@ async function changeToday(page: Page) {
 
 test('changing today to a University day changes the targets', async ({ page }) => {
   await open(page, './');
-  await expect(page.getByText('0 m of 10 h today · no streak yet')).toBeVisible();
+  await expect(page.getByText('Planned today: 10 h.')).toBeVisible();
 
   const sheet = await changeToday(page);
   await sheet.getByRole('button', { name: /^Template/ }).click();
@@ -27,7 +27,7 @@ test('changing today to a University day changes the targets', async ({ page }) 
   await expect(sheet.getByText('Blocks · 3 h')).toBeVisible();
   await sheet.getByRole('button', { name: 'Close' }).click();
 
-  await expect(page.getByText('0 m of 3 h today · University day · no streak yet')).toBeVisible();
+  await expect(page.getByText('Planned today: 3 h, University day.')).toBeVisible();
   await expect(nowCard(page).getByText('0 m of 1 h · GameDevHQ Unity course')).toBeVisible();
   // A University day has four blocks: Hugging Face (H) and Projects (D) are not part of it.
   await expect(page.getByText('0 of 4 done')).toBeVisible();
@@ -35,7 +35,7 @@ test('changing today to a University day changes the targets', async ({ page }) 
   await expect(laterRow(page, /Weekly build/)).toHaveCount(0);
 
   await reload(page);
-  await expect(page.getByText('0 m of 3 h today · University day · no streak yet')).toBeVisible();
+  await expect(page.getByText('Planned today: 3 h, University day.')).toBeVisible();
   await page.screenshot({ path: 'test-results/flex-university-today.png', fullPage: true });
 });
 
@@ -53,7 +53,7 @@ test('skips a block and moves another to tomorrow, for this day only', async ({ 
   await page.screenshot({ path: 'test-results/flex-change-today-sheet.png' });
   await sheet.getByRole('button', { name: 'Close' }).click();
 
-  await expect(page.getByText('0 m of 6 h today · no streak yet')).toBeVisible();
+  await expect(page.getByText('Planned today: 6 h.')).toBeVisible();
   await expect(laterRow(page, /^Math and physics/)).toHaveCount(0);
   await expect(laterRow(page, /^LLMs from scratch/)).toHaveCount(0);
 
@@ -81,7 +81,7 @@ test('changes one block’s minutes and makes a rest day', async ({ page }) => {
   const again = await changeToday(page);
   await again.getByRole('button', { name: "Undo today's changes" }).click();
   await again.getByRole('button', { name: 'Close' }).click();
-  await expect(page.getByText('0 m of 10 h today · no streak yet')).toBeVisible();
+  await expect(page.getByText('Planned today: 10 h.')).toBeVisible();
 });
 
 test('an exam-week date range shifts the forecast', async ({ page }) => {
@@ -113,8 +113,16 @@ test('an exam-week date range shifts the forecast', async ({ page }) => {
   expect(before).toBeGreaterThan(0);
 
   await open(page, './#/settings?section=schedule');
-  await page.getByRole('button', { name: /^Give a date or a range another template/ }).click();
+  const opener = page.getByRole('button', { name: /^Give a date or a range another template/ });
   const sheet = page.getByRole('dialog', { name: 'Give dates another template' });
+  // Closing the sheet gives focus back to the row that opened it, and the next opening is a fresh form.
+  await opener.click();
+  await sheet.getByRole('textbox', { name: 'Name' }).fill('Not kept');
+  await page.keyboard.press('Escape');
+  await expect(sheet).toBeHidden();
+  await expect(opener).toBeFocused();
+  await opener.click();
+  await expect(sheet.getByRole('textbox', { name: 'Name' })).toHaveValue('');
   await sheet.getByRole('textbox', { name: 'Name' }).fill('Exam week');
   await sheet.getByRole('textbox', { name: 'First day' }).fill('2026-10-06');
   await sheet.getByRole('textbox', { name: 'Last day' }).fill('2026-10-19');
@@ -240,6 +248,7 @@ test('pauses a lane, giving its time to another, and resumes it', async ({ page 
 test('compact Today, other tabs, and a reset to the default layout', async ({ page }) => {
   await open(page, './#/settings?section=layout');
   await page.getByRole('radio', { name: 'Compact' }).first().click();
+  await open(page, './#/settings?section=tabs');
   await page.locator('section').filter({ has: page.getByRole('heading', { name: 'Layout · Tabs' }) }).getByRole('switch', { name: 'Calendar' }).click();
   await page.getByRole('switch', { name: 'Reviews' }).click();
   await page.getByRole('switch', { name: 'Library' }).click();
@@ -247,21 +256,21 @@ test('compact Today, other tabs, and a reset to the default layout', async ({ pa
 
   await open(page, './');
   const tabs = page.getByRole('navigation', { name: 'Main' }).getByRole('link');
-  await expect(tabs).toHaveText(['Today', 'Plan', 'Stats', 'Focus', 'Reviews']);
+  await expect(tabs).toHaveText(['Today', 'Plan', 'Stats', 'Focus', 'More']);
   await expect(laterRow(page, /^Coding lessons 18:00–20:00$/)).toBeVisible();
   await page.screenshot({ path: 'test-results/flex-compact-today.png' });
 
   await reload(page);
   // The first paint already shows the chosen tabs (mirrored to localStorage), never the six defaults.
   await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
-  expect(await tabs.allTextContents()).toEqual(['Today', 'Plan', 'Stats', 'Focus', 'Reviews']);
-  await expect(tabs).toHaveText(['Today', 'Plan', 'Stats', 'Focus', 'Reviews']);
+  expect(await tabs.allTextContents()).toEqual(['Today', 'Plan', 'Stats', 'Focus', 'More']);
+  await expect(tabs).toHaveText(['Today', 'Plan', 'Stats', 'Focus', 'More']);
 
-  await open(page, './#/settings?section=layout');
-  for (const section of ['Layout · Today', 'Layout · Tabs']) {
-    await page.locator('section').filter({ has: page.getByRole('heading', { name: section }) }).getByRole('button', { name: 'Reset to default' }).click();
+  for (const [section, heading] of [['layout', 'Layout · Today'], ['tabs', 'Layout · Tabs']] as const) {
+    await open(page, './#/settings?section=' + section);
+    await page.locator('section').filter({ has: page.getByRole('heading', { name: heading }) }).getByRole('button', { name: 'Reset to default' }).click();
   }
   await open(page, './');
-  await expect(tabs).toHaveText(['Today', 'Plan', 'Calendar', 'Library', 'Stats', 'Focus']);
+  await expect(tabs).toHaveText(['Today', 'Plan', 'Calendar', 'Library', 'More']);
   await expect(laterRow(page, /^Coding lessons 30 Days of Python · day 1/)).toBeVisible();
 });

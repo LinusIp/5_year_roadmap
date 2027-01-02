@@ -76,7 +76,7 @@ test('the ten stay apart: none in Plan › Projects, the Library’s Projects sh
   await expect(page.getByRole('heading', { name: n + ' of ' + n })).toBeVisible();
   for (const q of ['nanoserve', 'raftkv', 'Kernel lab: beat']) {
     await page.getByRole('searchbox').fill(q);
-    await expect(page.getByRole('heading', { name: /^0 of / }).or(page.getByText('No matches. Clear filters.'))).toBeVisible();
+    await expect(page.getByRole('heading', { name: /^0 of / }).or(page.getByText('No results for “' + q + '”'))).toBeVisible();
   }
   // Library search lists them in a group of their own.
   await open(page, './#/library?q=raftkv');
@@ -158,7 +158,7 @@ test('the project page: roles, Read first rows that open their sheet, the ship c
 
 test('30 minutes logged to a portfolio project add to today’s hours and leave every lane’s forecast as it was', async ({ page }) => {
   await page.clock.setFixedTime(new Date(DEMO_TIME));
-  await open(page, './#/settings');
+  await open(page, './#/settings?section=backup');
   await page.getByLabel('Backup file to import').setInputFiles({ name: 'atlas-backup-demo.json', mimeType: 'application/json', buffer: Buffer.from(demoBackupText('light')) });
   await page.getByRole('button', { name: 'Replace', exact: true }).click();
   await expect(page.getByText(/Restored \d+ records/)).toBeVisible();
@@ -174,7 +174,10 @@ test('30 minutes logged to a portfolio project add to today’s hours and leave 
   };
   const hoursToday = async (): Promise<string> => {
     await open(page, './');
-    return page.getByRole('region', { name: "Today's hours" }).innerText();
+    const hours = page.getByRole('region', { name: "Today's hours" });
+    // The demo day has time logged: until its log is read the strip says 0 m.
+    await expect(hours).not.toHaveText(/^\s*0 m/);
+    return hours.innerText();
   };
   const beforeLanes = await lanes();
   const beforeHours = await hoursToday();

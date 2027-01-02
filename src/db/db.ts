@@ -5,7 +5,7 @@
 import Dexie from 'dexie';
 import type { EntityTable, Table } from 'dexie';
 import type {
-  BlogPost, SleepNight, PortfolioState, CertState, CustomEntity, DayLog, EntityKind, Meta, MilestoneState, OutboxEntry, Override, PaperState, PlanPatch, PracticeAnswer, ChallengeEvent,
+  BlogPost, SleepNight, QuizDay, OwnMap, MemoryFile, PortfolioState, CertState, CustomEntity, DayLog, EntityKind, Meta, MilestoneState, OutboxEntry, Override, PaperState, PlanPatch, PracticeAnswer, ChallengeEvent,
   ReplanRecord, Review, Secret, StoredSettingsInput, SyncRow, UserItemState, WeekPick,
 } from './types.ts';
 import { legacyPlanPatches } from '../lib/plan.ts';
@@ -45,6 +45,12 @@ export class AtlasDB extends Dexie {
   blogPosts!: EntityTable<BlogPost, 'date'>;
   /** Nights of sleep, by wake-up date (sleep log brief). */
   sleep!: EntityTable<SleepNight, 'date'>;
+  /** The daily quizzes, by date. */
+  quizzes!: EntityTable<QuizDay, 'date'>;
+  /** Roadmaps the assistant made for the person. */
+  maps!: EntityTable<OwnMap, 'id'>;
+  /** What the assistant remembers about the person: one record. */
+  memory!: EntityTable<MemoryFile, 'id'>;
   /** The portfolio's progress, one row per project (ATLAS-PORTFOLIO). */
   portfolio!: EntityTable<PortfolioState, 'id'>;
   /** Version 1 or 2 as stored; read through readSettings, which upgrades. */
@@ -113,6 +119,8 @@ export class AtlasDB extends Dexie {
     });
     // Version 9, the portfolio (ATLAS-PORTFOLIO): the nine projects' progress in a table of its own.
     this.version(9).stores({ portfolio: 'id' });
+    // Version 10: the daily quiz, roadmaps of one's own, and the assistant's memory.
+    this.version(10).stores({ quizzes: 'date', maps: 'id', memory: 'id' });
     this.use(syncMiddleware(this));
   }
 }
@@ -123,7 +131,7 @@ export class AtlasDB extends Dexie {
  */
 export const EXPORTED_TABLES = [
   'dayLogs', 'itemStates', 'paperStates', 'certStates', 'milestoneStates', 'customEntities',
-  'overrides', 'reviews', 'weekPicks', 'replans', 'planPatches', 'practice', 'challenges', 'blogPosts', 'sleep', 'portfolio', 'settings', 'meta',
+  'overrides', 'reviews', 'weekPicks', 'replans', 'planPatches', 'practice', 'challenges', 'blogPosts', 'sleep', 'quizzes', 'maps', 'memory', 'portfolio', 'settings', 'meta',
 ] as const;
 export type ExportedTable = (typeof EXPORTED_TABLES)[number];
 

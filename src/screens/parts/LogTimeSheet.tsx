@@ -14,6 +14,7 @@ import { Sheet } from '../../ui/Sheet.tsx';
 import { TextField } from '../../ui/TextField.tsx';
 import { PickerSheet } from './PickerSheet.tsx';
 import { shortTitle } from './text.ts';
+import { useFocusInvalid } from '../../hooks/useFocusInvalid.ts';
 
 type Mode = 'item' | 'other';
 
@@ -47,7 +48,8 @@ export function LogTimeSheet({
   const [track, setTrack] = useState<TrackId>(item?.track ?? 'swe');
   const [otherBlock, setOtherBlock] = useState<BlockId>(block ?? 'D');
   const [picking, setPicking] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<{ field: 'what' | 'minutes'; text: string } | null>(null);
+  useFocusInvalid(error);
   const effective: Mode = item ? mode : 'other';
 
   const close = (): void => {
@@ -65,7 +67,7 @@ export function LogTimeSheet({
       if (item.status === 'todo') void setItemStatus(item.refId, 'active');
     } else {
       if (!what.trim()) {
-        setError('Say what you did, in a few words.');
+        setError({ field: 'what', text: 'Say what you did, in a few words.' });
         return;
       }
       void editLog(date, (current) => addEntry(current, { block: otherBlock, track, minutes: amount, note: what.trim() }));
@@ -76,7 +78,7 @@ export function LogTimeSheet({
   const submit = (): void => {
     const amount = parseDuration(minutes);
     if (amount === null || amount <= 0) {
-      setError('Enter the time, for example 45 or 1h 30m.');
+      setError({ field: 'minutes', text: 'Enter the time, for example 45 or 1h 30m.' });
       return;
     }
     log(amount);
@@ -90,13 +92,13 @@ export function LogTimeSheet({
       title="Log time"
       onClose={close}
       footer={
-        <Button variant="filled" onClick={submit}>
+        <Button variant="filled" size="lg" className="flex-1" onClick={submit}>
           Log time
         </Button>
       }
     >
       {portfolio && (
-        <div className="mb-4 space-y-3">
+        <div className="space-y-3">
           <p className="text-meta text-ink2">{portfolioLabel(portfolio.code) + ': counts toward today\u2019s hours and the streak, never a lane\u2019s pace.'}</p>
           <Chips
             label="Block"
@@ -106,7 +108,7 @@ export function LogTimeSheet({
       )}
 
       {item && !portfolio && (
-        <div className="mb-4">
+        <div>
           <SegmentedControl
             label="What the time was for"
             value={mode}
@@ -120,10 +122,10 @@ export function LogTimeSheet({
       )}
 
       {effective === 'other' && !portfolio && (
-        <div className="mb-4 space-y-3">
-          <TextField label="What did you do?" value={what} onChange={(v) => { setWhat(v); setError(null); }} autoFocus />
+        <div className="space-y-3">
+          <TextField label="What did you do?" value={what} onChange={(v) => { setWhat(v); setError(null); }} error={error?.field === 'what' ? error.text : null} autoFocus />
           <RowList>
-            <Row title="Track" trailing={trackName} onClick={() => setPicking(true)} />
+            <Row title="Track" trailing={trackName} chevron onClick={() => setPicking(true)} />
           </RowList>
           <Chips
             label="Block"
@@ -134,7 +136,6 @@ export function LogTimeSheet({
 
       <Chips label="Quick amounts" items={[15, 30, 60].map((m) => ({ key: String(m), label: 'Log ' + m + ' min', pressed: false, onClick: () => log(m) }))} />
       <TextField
-        className="mt-3"
         label="Minutes"
         value={minutes}
         onChange={(v) => {
@@ -142,7 +143,7 @@ export function LogTimeSheet({
           setError(null);
         }}
         type="numeric"
-        error={error}
+        error={error?.field === 'minutes' ? error.text : null}
         onKeyDown={(e) => e.key === 'Enter' && submit()}
       />
 

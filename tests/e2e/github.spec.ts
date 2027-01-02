@@ -31,12 +31,12 @@ function watchForeignRequests(page: Page, baseURL: string | undefined): string[]
   return foreign;
 }
 
-test('without a token, no page ever makes a request beyond the app itself, and only Settings says "Not backed up"', async ({ page, baseURL }) => {
+test('without a token, no page ever makes a request beyond the app itself, and only Settings and its Sync part say "Not backed up"', async ({ page, baseURL }) => {
   const foreign = watchForeignRequests(page, baseURL);
-  const pages = ['./', './#/activity', './#/plan', './#/plan?view=projects', './#/plan?view=papers', './#/plan?view=credentials', './#/plan/pick', './#/library', './#/library/mit-18-06', './#/reviews', './#/stats', './#/settings'];
+  const pages = ['./', './#/activity', './#/plan', './#/plan?view=projects', './#/plan?view=papers', './#/plan?view=credentials', './#/plan/pick', './#/library', './#/library/mit-18-06', './#/reviews', './#/stats', './#/settings?section=backup', './#/settings', './#/settings?section=sync'];
   for (const path of pages) {
     await open(page, path);
-    await expect(page.getByText('Not backed up', { exact: true })).toHaveCount(path === './#/settings' ? 1 : 0);
+    await expect(page.getByText('Not backed up', { exact: true })).toHaveCount(path === './#/settings' || path === './#/settings?section=sync' ? 1 : 0);
   }
   await expect(page.getByRole('heading', { name: 'Sync', exact: true })).toBeVisible();
   expect(foreign).toEqual([]);
@@ -57,7 +57,7 @@ test('connecting Sync writes the log to the repository as the user, flushes when
   await expect(nowCard(page)).toContainText('One finished small game');
   await logTime(page, '120');
 
-  await open(page, './#/settings');
+  await open(page, './#/settings?section=sync');
   const section = page.locator('section#sync');
   await expect(section.getByRole('status')).toHaveText('Not backed up');
   await section.getByRole('textbox', { name: 'Repository' }).fill('octo-learner/atlas-data');
@@ -98,7 +98,7 @@ test('connecting Sync writes the log to the repository as the user, flushes when
   expect(fake.log()).toHaveLength(3);
 
   // The calendar comes with the same token.
-  await open(page, './#/settings');
+  await open(page, './#/settings?section=sync');
   await section.getByRole('switch', { name: 'Show my GitHub calendar on Stats' }).click();
   await open(page, './#/activity');
   const calendar = page.getByRole('region', { name: 'GitHub @octo-learner' });
@@ -108,7 +108,7 @@ test('connecting Sync writes the log to the repository as the user, flushes when
   await expect(calendar.locator('svg text').filter({ hasText: /^Dec$/ })).toHaveCount(1);
 
   // Neither a backup nor the repository holds the token.
-  await open(page, './#/settings');
+  await open(page, './#/settings?section=backup');
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export everything' }).click()]);
   const backup = readFileSync((await download.path())!, 'utf8');
   expect(backup).toContain('"username": "octo-learner"');
@@ -116,6 +116,7 @@ test('connecting Sync writes the log to the repository as the user, flushes when
   for (const content of Object.values(fake.files())) expect(content).not.toContain(TOKEN);
 
   // Disconnecting forgets the token and the repository; the calendar goes with them.
+  await open(page, './#/settings?section=sync');
   await section.getByRole('button', { name: 'Disconnect' }).click();
   await expect(section.getByRole('status')).toHaveText('Not backed up');
   await open(page, './#/activity');
@@ -129,7 +130,7 @@ test('connecting Sync writes the log to the repository as the user, flushes when
 test('a token or repository GitHub refuses is not saved, and nothing is written', async ({ page }) => {
   const fake = new FakeGithub({ owner: 'octo-learner', repo: 'atlas-data', token: TOKEN });
   await serveGithub(page, fake);
-  await open(page, './#/settings');
+  await open(page, './#/settings?section=sync');
   const section = page.locator('section#sync');
 
   await section.getByRole('textbox', { name: 'Repository' }).fill('octo-learner/atlas-data');
@@ -139,7 +140,8 @@ test('a token or repository GitHub refuses is not saved, and nothing is written'
 
   await section.getByRole('textbox', { name: 'Repository' }).fill('octo-learner/no-such-repo');
   await section.getByLabel('Personal access token').fill(TOKEN);
-  await section.getByRole('button', { name: 'Connect' }).click();
+  // Enter in a field connects too, like the phone keyboard's Go.
+  await section.getByLabel('Personal access token').press('Enter');
   await expect(section.getByRole('alert')).toHaveText(
     'GitHub found no repository octo-learner/no-such-repo that this token can see. Check the name, and that the token was given access to it. The token was not saved.',
   );

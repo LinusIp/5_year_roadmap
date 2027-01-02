@@ -9,7 +9,7 @@ import { FIRST_DAY, logTime, open } from './helpers.ts';
 
 test('with eight weeks of history no lane is more than four weeks behind', async ({ page }) => {
   await page.clock.setFixedTime(new Date(DEMO_TIME));
-  await open(page, './#/settings');
+  await open(page, './#/settings?section=backup');
   await page.getByLabel('Backup file to import').setInputFiles({ name: 'atlas-backup-demo.json', mimeType: 'application/json', buffer: Buffer.from(demoBackupText('light')) });
   await page.getByRole('button', { name: 'Replace', exact: true }).click();
   await expect(page.getByText(/Restored \d+ records/)).toBeVisible();

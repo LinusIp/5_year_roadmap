@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Button } from '../../ui/Button.tsx';
 
 const DISMISSED = 'atlas-install-dismissed';
 /** "Not now" holds for two weeks. */
@@ -78,8 +79,8 @@ export function InstallNotice() {
   };
 
   return (
-    <div role="status" aria-live="polite" className="fixed inset-x-0 bottom-[calc(6rem+env(safe-area-inset-bottom))] z-20 mx-auto max-w-[640px] px-5">
-      <div className="knob flex flex-col gap-2 rounded-[22px] px-5 py-3.5 text-meta text-ink">
+    <div role="status" aria-live="polite" className="fixed inset-x-0 bottom-[calc(var(--tab-bar)+12px+var(--action-room,0px))] z-20 mx-auto max-w-[640px] px-5">
+      <div className="tile flex flex-col gap-3 border border-[var(--rule)] p-4 text-meta text-ink">
         <p>
           <span className="font-semibold">Install Atlas on your phone.</span>{' '}
           {ios ? (
@@ -88,14 +89,14 @@ export function InstallNotice() {
             <>It opens like an app, from your home screen, and works offline.</>
           )}
         </p>
-        <div className="flex justify-end gap-4">
-          <button type="button" onClick={dismiss} className="min-h-[44px] px-1 text-ink2">
+        <div className="flex justify-end gap-2">
+          <Button size="sm" onClick={dismiss}>
             Not now
-          </button>
+          </Button>
           {!ios && (
-            <button type="button" onClick={() => void install()} className="min-h-[44px] px-1 font-semibold text-blue-deep">
+            <Button size="sm" variant="ice" onClick={() => void install()}>
               Install
-            </button>
+            </Button>
           )}
         </div>
       </div>

@@ -84,5 +84,5 @@ export function blockShort(name: string): string {
 }
 
 export function plural(n: number, one: string, many = one + 's'): string {
-  return n + ' ' + (n === 1 ? one : many);
+  return count(n) + ' ' + (n === 1 ? one : many);
 }

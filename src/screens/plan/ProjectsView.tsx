@@ -26,6 +26,8 @@ export function ProjectsView({ atlas, phase, weekly, onOpenItem }: { atlas: Atla
   const asOf = today();
   const planStart = seed.phases[0]!.start;
   const hoursOn = (id: string): number => Math.round(logs.reduce((sum, l) => sum + minutesForRef(l, id), 0) / 60);
+  /** "0 of 30 h", kept on one line when the meta wraps. */
+  const hoursOf = (id: string, est: number): string => hoursOn(id) + '\u00a0of\u00a0' + est + '\u00a0h';
   const open = (p: Project): boolean => isOpen(p.id, states);
 
   // This month: the phase's monthly projects in Block D order, then any assigned to the phase but not laned.
@@ -45,15 +47,15 @@ export function ProjectsView({ atlas, phase, weekly, onOpenItem }: { atlas: Atla
       : 'The plan has not started yet.';
 
   const projectRow = (p: Project, meta: string) => (
-    <Row key={p.id} icon={<KindIcon kind={p.cadence === 'weekly' ? 'build' : 'case'} />} title={shortTitle(p.title)} meta={meta} onClick={() => onOpenItem(p.id)} action={<ItemStatusPill kind="project" refId={p.id} title={p.title} state={states.get(p.id)} />} />
+    <Row key={p.id} icon={<KindIcon kind={p.cadence === 'weekly' ? 'build' : 'case'} />} title={shortTitle(p.title)} meta={meta} metaWraps onClick={() => onOpenItem(p.id)} action={<ItemStatusPill kind="project" refId={p.id} title={p.title} state={states.get(p.id)} />} />
   );
   const doneRow = (key: string, done: Project[], noun: string) =>
     done.length > 0 && (
-      <Row key={key + '-done'} title={plural(done.length, noun) + ' shipped'} trailing={showDone === key ? 'Hide' : 'Show'} expanded={showDone === key} onClick={() => setShowDone(showDone === key ? null : key)}>
+      <Row key={key + '-done'} title={plural(done.length, noun) + ' shipped'} trailing={showDone === key ? 'Hide' : 'Show'} chevron expanded={showDone === key} onClick={() => setShowDone(showDone === key ? null : key)}>
         {showDone === key && (
           <ul className="rows pb-2">
             {done.map((p) => (
-              <Row key={p.id} title={shortTitle(p.title)} meta={states.get(p.id)?.repoUrl ?? 'Shipped'} onClick={() => onOpenItem(p.id)} />
+              <Row key={p.id} title={shortTitle(p.title)} meta={states.get(p.id)?.repoUrl ?? 'Shipped'} metaWraps onClick={() => onOpenItem(p.id)} />
             ))}
           </ul>
         )}
@@ -61,8 +63,8 @@ export function ProjectsView({ atlas, phase, weekly, onOpenItem }: { atlas: Atla
     );
 
   return (
-    <div className="space-y-6">
-      <p className="text-meta text-ink2">{sentence}</p>
+    <div className="space-y-4">
+      <p className="px-1 text-meta text-ink2">{sentence}</p>
 
       <div>
         <RowList label="This week">
@@ -70,23 +72,24 @@ export function ProjectsView({ atlas, phase, weekly, onOpenItem }: { atlas: Atla
             <Row
               icon={<KindIcon kind="build" />}
               title={nameOf(weekly)}
-              meta={'Weekly build · ' + hoursOn(weekly.refId) + ' of ' + weekly.estHours + ' h done' + (weekly.unitCount > 0 ? ' · ' + weekly.unitsDone + ' of ' + weekly.unitCount + ' ticked' : '')}
+              meta={'Weekly build · ' + hoursOf(weekly.refId, weekly.estHours) + ' done' + (weekly.unitCount > 0 ? ' · ' + weekly.unitsDone + ' of ' + weekly.unitCount + ' ticked' : '')}
+              metaWraps
               onClick={() => onOpenItem(weekly.refId)}
               action={<ItemStatusPill kind="project" refId={weekly.refId} title={weekly.title} state={states.get(weekly.refId)} />}
             />
           ) : (
-            <Row title="No build this week" meta="Pick one from the deck" to="/plan/pick" />
+            <Row title="No build this week" meta="Pick one from the deck" chevron to="/plan/pick" />
           )}
           {doneRow('weekly', weeklyDone, 'weekly build')}
         </RowList>
-        <Button className="mt-3" icon="shuffle" to="/plan/pick">
+        <Button variant="filled" size="lg" className="mt-4 w-full" icon="shuffle" to="/plan/pick">
           Pick a project
         </Button>
       </div>
 
       <RowList label="This month">
-        {monthly.filter(open).map((p, i) => projectRow(p, (i === 0 ? 'Next in Block D · ' : '') + (p.number !== undefined ? 'No. ' + p.number + ' · ' : '') + hoursOn(p.id) + ' of ' + p.estHours + ' h'))}
-        {monthly.filter(open).length === 0 && <Row title="Every monthly project of this phase is shipped" meta="Pick one from the deck" to="/plan/pick?cadence=monthly" />}
+        {monthly.filter(open).map((p, i) => projectRow(p, (i === 0 ? 'Next in Block D · ' : '') + (p.number !== undefined ? 'No. ' + p.number + ' · ' : '') + hoursOf(p.id, p.estHours)))}
+        {monthly.filter(open).length === 0 && <Row title="Every monthly project of this phase is shipped" meta="Pick one from the deck" chevron to="/plan/pick?cadence=monthly" />}
         {doneRow('monthly', monthly.filter((p) => !open(p)), 'monthly project')}
       </RowList>
 
@@ -99,23 +102,26 @@ export function ProjectsView({ atlas, phase, weekly, onOpenItem }: { atlas: Atla
                 key={e.id}
                 icon={<KindIcon kind="case" />}
                 title={e.title}
-                meta={(i === 0 ? 'Next in Block D · ' : '') + stepsTicked(states.get(e.id)?.unitsDone) + ' milestones ticked · ' + hoursOn(e.id) + ' of ' + e.hours + ' h'}
+                meta={(i === 0 ? 'Next in Block D · ' : '') + stepsTicked(states.get(e.id)?.unitsDone) + ' milestones ticked · ' + hoursOf(e.id, e.hours)}
+                metaWraps
                 onClick={() => onOpenItem(e.id)}
                 action={<ItemStatusPill kind="project" refId={e.id} title={e.title} state={states.get(e.id)} />}
               />
             ))}
           {!catalogue.some((e) => e.kind === 'case' && states.get(e.id)?.status === 'active') && (
-            <Row title="No case taken" meta={plural(catalogue.filter((e) => e.kind === 'case').length, 'real case') + ' in the deck'} to="/plan/pick?cadence=monthly" />
+            <Row title="No case taken" meta={plural(catalogue.filter((e) => e.kind === 'case').length, 'real case') + ' in the deck'} chevron to="/plan/pick?cadence=monthly" />
           )}
         </RowList>
       )}
 
       <RowList label="Research">
-        {researchNow.filter(open).map((p) => projectRow(p, (p.number !== undefined ? 'No. ' + p.number + ' · ' : '') + hoursOn(p.id) + ' of ' + p.estHours + ' h'))}
+        {researchNow.filter(open).map((p) => projectRow(p, (p.number !== undefined ? 'No. ' + p.number + ' · ' : '') + hoursOf(p.id, p.estHours)))}
         {researchNow.filter(open).length === 0 && firstResearch && (
           <Row
             title={'Research starts in year ' + (seed.phases.find((ph) => ph.id === firstResearch.phaseId)?.year ?? 2)}
             meta={'First: ' + shortTitle(firstResearch.title)}
+            metaWraps
+            chevron
             onClick={() => onOpenItem(firstResearch.id)}
           />
         )}
@@ -123,7 +129,7 @@ export function ProjectsView({ atlas, phase, weekly, onOpenItem }: { atlas: Atla
       </RowList>
 
       <RowList label="Capstones">
-        {capstones.filter(open).map((p) => projectRow(p, (seed.phases.find((ph) => ph.id === p.phaseId)?.title ?? 'Capstone') + ' · ' + p.estHours + ' h'))}
+        {capstones.filter(open).map((p) => projectRow(p, (seed.phases.find((ph) => ph.id === p.phaseId)?.title ?? 'Capstone') + ' · ' + p.estHours + '\u00a0h'))}
         {doneRow('capstone', capstones.filter((p) => !open(p)), 'capstone')}
       </RowList>
     </div>

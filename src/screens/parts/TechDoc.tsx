@@ -88,7 +88,7 @@ function FlowText({ text }: { text: string }) {
     <>
       {parts.map((p, i) =>
         p.startsWith('`') ? (
-          <code key={i} className="well mx-0.5 rounded-[8px] px-1.5 py-0.5 font-mono text-[0.8125rem] whitespace-nowrap">
+          <code key={i} className="well mx-0.5 rounded-check px-1.5 py-0.5 font-mono text-meta [overflow-wrap:anywhere]">
             {p.slice(1, -1)}
           </code>
         ) : p.startsWith('**') ? (
@@ -109,7 +109,7 @@ function Numbers({ text }: { text: string }) {
     <>
       {keyNumbers(text).map((p, i) =>
         p.number ? (
-          <strong key={i} className="font-extrabold text-ink">
+          <strong key={i} className="font-bold text-ink">
             {p.text}
           </strong>
         ) : (
@@ -294,12 +294,12 @@ export function TechDoc({
   }
 
   return (
-    <div className="space-y-[18px]">
+    <div className="space-y-4">
       <div>
         <p className="text-meta text-ink2">{model.meta}</p>
         <div className="mt-2 flex min-h-8 items-center gap-3">
           <RunningTime atlas={atlas} refId={model.id} pill />
-          <span className="ml-auto text-meta text-ink2">{ticked.length + ' of ' + model.steps.units.length + ' ' + counted}</span>
+          <span className="text-meta text-ink2">{ticked.length + ' of ' + model.steps.units.length + ' ' + counted}</span>
         </div>
       </div>
 
@@ -308,7 +308,7 @@ export function TechDoc({
       </div>
 
       {/* Overview */}
-      <div ref={refs.overview} className="space-y-[18px]" aria-labelledby={'doc-overview-' + model.id} role="region">
+      <div ref={refs.overview} className="space-y-4" aria-labelledby={'doc-overview-' + model.id} role="region">
         <h3 id={'doc-overview-' + model.id} className="sr-only">
           Overview
         </h3>
@@ -319,14 +319,16 @@ export function TechDoc({
         </Tile>
         {design && (
           <Tile title="What you’ll build">
-            <p className="doc-text text-body text-ink2">{design.overview}</p>
+            <p className="doc-text text-body text-ink2">
+              <FlowText text={design.overview} />
+            </p>
           </Tile>
         )}
         {stats.length > 0 && (
           <ul className="grid gap-3" style={{ gridTemplateColumns: 'repeat(' + stats.length + ', minmax(0, 1fr))' }}>
             {stats.map((s, i) => (
               <li key={s.label} className={'well rounded-box px-3 py-3 ' + (i % 2 === 0 ? 'well-blue' : 'well-ice')}>
-                <span className="block text-[1.25rem] font-extrabold leading-tight text-ink">{s.value}</span>
+                <span className="block text-lead font-black text-ink">{s.value}</span>
                 <span className="mt-0.5 block text-small text-ink2">{s.label}</span>
               </li>
             ))}
@@ -353,7 +355,7 @@ export function TechDoc({
                         {l.name}
                       </Button>
                     ) : (
-                      <span className="well inline-flex min-h-11 items-center rounded-pill px-4 text-chip text-ink2">{l.name}</span>
+                      <span className="well inline-flex min-h-11 items-center rounded-pill px-4 text-meta text-ink2">{l.name}</span>
                     )}
                   </li>
                 );
@@ -367,7 +369,7 @@ export function TechDoc({
       </div>
 
       {/* Design */}
-      <div ref={refs.design} className="space-y-[18px]" role="region" aria-labelledby={'doc-design-' + model.id}>
+      <div ref={refs.design} className="space-y-4" role="region" aria-labelledby={'doc-design-' + model.id}>
         <h3 id={'doc-design-' + model.id} className="sr-only">
           Design
         </h3>
@@ -401,7 +403,7 @@ export function TechDoc({
                   <li key={c.id} className="py-3">
                     <p className="flex items-baseline justify-between gap-3">
                       <span className="text-body font-semibold">{c.name}</span>
-                      <span className="shrink-0 text-right text-meta text-ink2">{c.tech}</span>
+                      <span className="max-w-[55%] text-right text-meta text-ink2">{c.tech}</span>
                     </p>
                     <p className="mt-0.5 text-meta text-ink2">
                       {c.role}
@@ -413,7 +415,7 @@ export function TechDoc({
             </Tile>
             {design.interface && (
               <Tile title="Interface">
-                <pre tabIndex={0} aria-label={'Interface, ' + design.interface.lang} className="well overflow-x-auto rounded-box px-4 py-3 font-mono text-[0.8125rem] leading-relaxed">
+                <pre tabIndex={0} aria-label={'Interface, ' + design.interface.lang} className="well overflow-x-auto rounded-box px-4 py-3 font-mono text-meta leading-relaxed">
                   <code>{design.interface.code.replace(/\n$/, '')}</code>
                 </pre>
               </Tile>
@@ -437,13 +439,13 @@ export function TechDoc({
       </div>
 
       {/* Build */}
-      <div ref={refs.build} className="space-y-[18px]" role="region" aria-labelledby={'doc-build-' + model.id}>
+      <div ref={refs.build} className="space-y-4" role="region" aria-labelledby={'doc-build-' + model.id}>
         <h3 id={'doc-build-' + model.id} className="sr-only">
           Build
         </h3>
         <Tile title={model.steps.label} aside={model.steps.hours > 0 ? hoursDone + ' of ' + model.steps.hours + ' h' : ticked.length + ' of ' + model.steps.units.length} className="pb-1">
           <div className="mb-1">
-            <ProgressLine value={model.steps.units.length ? ticked.length / model.steps.units.length : 0} label={model.steps.label + ' of ' + model.title} />
+            <ProgressLine value={model.steps.units.length ? ticked.length / model.steps.units.length : 0} label={model.steps.label + ' of ' + model.title} size={12} />
           </div>
           <StepRows refId={model.id} units={model.steps.units} done={done} {...(onToggle ? { onToggle } : {})} />
         </Tile>
@@ -454,7 +456,9 @@ export function TechDoc({
             </span>
             <div className="min-w-0">
               <h3 className="section-label mb-1">Watch out</h3>
-              <p className="doc-text text-body">{design.watchOut}</p>
+              <p className="doc-text text-body">
+                <FlowText text={design.watchOut} />
+              </p>
             </div>
           </section>
         )}
@@ -464,7 +468,7 @@ export function TechDoc({
       </div>
 
       {/* Checks */}
-      <div ref={refs.checks} className="space-y-[18px]" role="region" aria-labelledby={'doc-checks-' + model.id}>
+      <div ref={refs.checks} className="space-y-4" role="region" aria-labelledby={'doc-checks-' + model.id}>
         <h3 id={'doc-checks-' + model.id} className="sr-only">
           Checks
         </h3>

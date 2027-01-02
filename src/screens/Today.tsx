@@ -1,3 +1,6 @@
+import { useAssistantAccess } from '../assistant/relay.ts';
+import { useQuizzes } from '../db/quizzes.ts';
+import { scoreOf } from '../lib/quiz.ts';
 import { isOwnPlan } from '../lib/plan.ts';
 import { StarRating } from '../ui/StarRating.tsx';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -31,13 +34,12 @@ import { categoryLabel } from '../seed/focus.ts';
 import type { FocusCategory } from '../seed/focus.ts';
 import { firstOf } from '../lib/focus-sessions.ts';
 import { saveFocusPrefs } from './settings/shared.tsx';
-import { ScenePanel, SceneSwatches } from '../ui/ScenePanel.tsx';
+import { ScenePanel } from '../ui/ScenePanel.tsx';
 import { phaseSlot, streakSlot, todaySlot } from '../lib/art.ts';
 import type { ArtSlot } from '../seed/art.ts';
 import { buildPaths } from '../lib/library-home.ts';
 import { buildModel } from './plan/model.ts';
 import { activePhase } from '../lib/schedule.ts';
-import { resolveTheme } from '../lib/theme.ts';
 import { Link, useQueryParam } from '../router/router.tsx';
 import { isRealIsoDate } from '../seed/schema.ts';
 import type { BlockId, TrackId } from '../seed/schema.ts';
@@ -60,6 +62,7 @@ import { checklistCounts, checklistMeta, currentUnit, isChecklist } from '../lib
 import { Checklist, criteriaUnits } from './parts/Checklist.tsx';
 import type { ChecklistUnit } from './parts/Checklist.tsx';
 import type { Unit } from '../seed/schema.ts';
+import { RouteStop } from './parts/Route.tsx';
 import { ChangeTodaySheet } from './parts/ChangeTodaySheet.tsx';
 import { ItemSheet } from './parts/ItemSheet.tsx';
 import { DayFields } from './parts/DayFields.tsx';
@@ -252,6 +255,8 @@ export function Today() {
   const timer = useRunningTimer();
   const blogPosts = useBlogPosts();
   const nights = useSleep();
+  const quizzes = useQuizzes();
+  const quizAccess = useAssistantAccess();
   // Internships: the first goal with an upcoming application has a card.
   const internSummary = useInternSummaries(now)?.find((g) => g.card) ?? null;
   // A plan of one's own (built by the assistant, which starts from a cleared plan) has no part in the curriculum
@@ -413,7 +418,6 @@ export function Today() {
         ? 'The five years ended on ' + formatLong(planEnd) + '. This is what the last phase still has open; Plan can re-plan it.'
         : null;
 
-  const theme = resolveTheme(settings.theme);
   // The illustrations (ATLAS-ART): the header's picture by the hour, the season or the block's track, and a card
   // on the day a streak reaches 7, 30 or 100, a path's last step is ticked, or the phase's lanes are all done.
   const finish = art.on && isToday ? finishCard(atlas, date, streakState.current) : null;
@@ -457,6 +461,8 @@ export function Today() {
   // The day's blog post (DAILY-BLOG): written in the user's own blog; Today reminds once the last block is over.
   const blogPosted = Boolean(blogPosts?.find((p) => p.date === date)?.posted);
   const blogDue = isToday && blogPosts !== undefined && blogReminderDue({ slots: placed, minute: minuteNow, log, runningBlock: timer?.block, posted: blogPosted });
+  const todaysQuiz = quizzes?.find((q) => q.date === now);
+  const quizScore = todaysQuiz ? scoreOf(todaysQuiz.questions) : null;
   const blogTo = isToday ? '/blog' : '/blog?date=' + date;
   const showBlogRow = date <= now && blogPosts !== undefined;
   // Sleep (SLEEP-LOG): the night that ended this morning.
@@ -565,7 +571,7 @@ export function Today() {
   let primary;
   if (nowRunning) {
     primary = (
-      <Button variant="filled" icon="stop" onClick={stop}>
+      <Button variant="filled" size="lg" icon="stop" onClick={stop}>
         Stop
       </Button>
     );
@@ -590,7 +596,7 @@ export function Today() {
     );
   } else {
     primary = (
-      <Button variant="filled" icon="play" onClick={start}>
+      <Button variant="filled" size="lg" icon="play" onClick={start}>
         Start
       </Button>
     );
@@ -619,68 +625,67 @@ export function Today() {
   const linkClass = 'inline-flex min-h-11 items-center gap-2 text-button font-medium text-blue-deep';
 
 
-  // The header row (the mockup's): the wordmark, the date (a tap picks a day), and the knobs. The mockup has one knob,
-  // Daily scenes; Settings and Change today have no other home, so their knobs stay (DECISIONS.md, pull request #43).
-  const knobClass = 'tile grid size-11 shrink-0 place-items-center rounded-[14px] text-[var(--x0)]';
-  const headerRow = (
-    <header className="flex items-center gap-2.5 px-1 pt-[max(44px,env(safe-area-inset-top))]">
-      <span aria-hidden="true" className="flex shrink-0 items-center gap-1.5">
-        <img src={'./brand/atlas-mark-' + theme + '.png'} width={26} height={26} alt="" className="max-[359px]:hidden" />
-        <span className="text-[24px] font-black tracking-[-0.01em]">Atlas</span>
-      </span>
-      <button type="button" className="min-h-11 min-w-0 flex-1 truncate text-left text-meta font-semibold text-[var(--x0)]" onClick={() => setSheet('date')} aria-haspopup="dialog" aria-label={shortDate(date) + (isToday ? ', today' : '') + ', pick a date'}>
-        {shortDate(date) + (previewDay ? ' (preview)' : '')}
+  // The greeting over the date, by the clock; another day says how far it is from today.
+  const greeting = !isToday ? 'Another day' : hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+  const sceneLine = sceneShown
+    ? previewDay
+      ? (sceneShift === 1 ? 'Tomorrow’s photo' : sceneShift === -1 ? 'Yesterday’s photo' : 'Photo for ' + shortDate(todayDate(previewDay))) + ', a preview'
+      : current.why === 'pinned'
+        ? 'Pinned photo'
+        : 'Today’s photo'
+    : '';
+
+  // Over the picture: the greeting, the date (the page's title) and the day picker. White on the picture's own dark fade;
+  // in ink with no picture.
+  const onPicture = Boolean((current.scene && sceneShown) || art.on);
+  const titleRow = (
+    <header className={'relative flex items-start justify-between gap-3 px-5 pt-[max(28px,calc(env(safe-area-inset-top)+12px))] ' + (onPicture ? 'text-[var(--over-image)]' : '')}>
+      <div className="min-w-0 flex-1">
+        <p className="text-meta font-medium">{greeting}</p>
+        <h1 className="text-headline font-black">
+          <span className="sr-only">{dateTitle(date)}</span>
+          <span aria-hidden="true">{dayName(date) + ' ' + Number(date.slice(8, 10)) + ' ' + monthName(Number(date.slice(5, 7)) - 1, true)}</span>
+        </h1>
+      </div>
+      <button type="button" className="press knob grid size-11 shrink-0 place-items-center text-ink" onClick={() => setSheet('date')} aria-haspopup="dialog" aria-label={shortDate(date) + (isToday ? ', today' : '') + ', pick a date'}>
+        <Icon name="calendar" size={20} />
       </button>
-      <span className="flex shrink-0 gap-2">
-        {canChange && (
-          <button type="button" className={knobClass} aria-label={isToday ? 'Change today' : 'Change ' + dateTitle(date)} aria-haspopup="dialog" onClick={() => setSheet('change')}>
-            <Icon name="sliders" size={20} />
-          </button>
-        )}
-        <Link to="/settings" className={knobClass} aria-label="Settings">
-          <Icon name="gear" size={20} />
-        </Link>
-        <Link to="/scenes" className={knobClass} aria-label="Daily scenes">
-          <Icon name="image" size={20} />
-        </Link>
-      </span>
     </header>
   );
 
-  // The greeting on the picture, by the clock; another day is named instead.
-  const greeting = !isToday ? dateTitle(date) : hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
-  const sceneLine = sceneShown
-    ? previewDay
-      ? (sceneShift === 1 ? 'Tomorrow' : sceneShift === -1 ? 'Yesterday' : shortDate(todayDate(previewDay))) + ' · ' + sceneShown.name
-      : (current.why === 'pinned' ? 'Pinned scene · ' : 'Today’s scene · ') + sceneShown.name
-    : '';
+  // Nothing logged on any day yet: the hours and the small cards say what to do first instead of showing zeros.
+  const firstRun = isToday && !timer && !restDay && Boolean(nowBlock) && atlas.logs.every((l) => totalMinutes(l) === 0) && dayMinutes === 0;
 
-  // The day's hours (the mockup's ring tile): the number in 36/900 with a ring of the day's share, or the running
-  // timer with when it started.
+  // The day's hours, at the foot of the Now card: the day's share as a ring and the hours, or the running timer with
+  // when it started.
   const dayFraction = plan.targetMinutes > 0 ? Math.min(1, dayMinutes / plan.targetMinutes) : 0;
   const RING = 2 * Math.PI * 26;
-  const hoursTile =
+  const hoursPart =
     layout.stats || nowRunning || otherRunning ? (
-      <section aria-label="Today's hours" className="tile mt-[18px] flex items-center gap-[18px] px-5 py-[18px]">
-        <svg viewBox="0 0 64 64" className="size-16 shrink-0" role="img" aria-label={Math.round(dayFraction * 100) + " percent of today's plan"}>
-          <circle cx="32" cy="32" r="26" fill="none" stroke="var(--sd)" strokeWidth="8" />
-          <circle cx="32" cy="32" r="26" fill="none" stroke="var(--l0)" strokeWidth="8" strokeLinecap="round" strokeDasharray={dayFraction * RING + ' ' + RING} transform="rotate(-90 32 32)" />
+      <section aria-label="Today's hours" className="flex items-center gap-3.5 border-t border-[var(--rule)] px-5 py-4">
+        <svg viewBox="0 0 64 64" className="size-11 shrink-0" role="img" aria-label={Math.round(dayFraction * 100) + " percent of today's plan"}>
+          <circle cx="32" cy="32" r="26" fill="none" stroke="var(--rule)" strokeWidth="9" />
+          <circle cx="32" cy="32" r="26" fill="none" stroke="var(--l0)" strokeWidth="9" strokeLinecap="round" strokeDasharray={dayFraction * RING + ' ' + RING} transform="rotate(-90 32 32)" />
         </svg>
         {nowRunning || otherRunning ? (
           <p className="flex min-w-0 flex-1 flex-col">
             {/* The block's total for today, not this run alone: a restart continues from it. */}
-            <span role="timer" aria-label={'Running, ' + span(Math.floor(blockMs(timer!.block) / 60_000)) + ' on this block today'} className="text-[36px] font-black leading-none tabular-nums text-[var(--x0)]">
+            <span role="timer" aria-label={'Running, ' + span(Math.floor(blockMs(timer!.block) / 60_000)) + ' on this block today'} className="text-big font-black tabular-nums text-[var(--x0)]">
               {formatStopwatch(blockMs(timer!.block))}
             </span>{' '}
-            <span className="mt-1.5 text-meta text-ink2">
+            <span className="text-meta text-ink2">
               <span className="font-semibold text-[var(--x0)]">Running</span>
               {' · since ' + clockOf(timer!.startedAt) + ' · ' + span(Math.floor(blockMs(timer!.block) / 60_000)) + ' on this block today'}
             </span>
           </p>
         ) : (
           <p className="flex min-w-0 flex-1 flex-col">
-            <span className="text-[36px] font-black leading-none">{span(dayMinutes)}</span>{' '}
-            <span className="mt-1.5 text-meta text-ink2">{'of ' + span(plan.targetMinutes) + ' today' + (templateNote ? ' · ' + templateNote : '') + ' · ' + (streakState.current > 0 ? streakState.current + '-day streak' : 'no streak yet')}</span>
+            <span className="text-lead font-black">{firstRun ? 'Your first session' : span(dayMinutes)}</span>{' '}
+            <span className="text-meta text-ink2">
+              {firstRun
+                ? 'Press Start and Atlas keeps the time. Planned today: ' + span(plan.targetMinutes) + (templateNote ? ', ' + templateNote : '') + '.'
+                : 'of ' + span(plan.targetMinutes) + ' today' + (templateNote ? ' · ' + templateNote : '') + ' · ' + (streakState.current > 0 ? streakState.current + '-day streak' : 'no streak yet')}
+            </span>
           </p>
         )}
       </section>
@@ -705,7 +710,7 @@ export function Today() {
         <div className="flex items-start gap-3">
           <IconTile icon={blockIconName(checkIn.block)} size={44} lane={checkIn.lane} />
           <div className="flex min-w-0 flex-col gap-0.5">
-            <span className={'section-label mb-0 uppercase text-[var(--x' + checkIn.lane + ')]'}>{(checkIn.date === now ? 'Earlier' : 'Last night') + ' · ' + checkIn.window}</span>
+            <span className={'section-label mb-0 text-[var(--x' + checkIn.lane + ')]'}>{(checkIn.date === now ? 'Earlier' : 'Last night') + ' · ' + checkIn.window}</span>
             <span className="text-body font-medium leading-tight">{checkIn.name + ': how did it go?'}</span>
             <span className="text-label text-ink2">No timer ran. One tap logs it.</span>
           </div>
@@ -742,58 +747,63 @@ export function Today() {
     : '';
   const mix = nowBlock ? mixFor(settings.focus, nowBlock.id) : null;
 
-  // A block's row in Later today and its groups (the mockup's NEXT row): its lane tile, its window as the label ("NEXT ·
-  // 18:00–20:00" on the first), the block and what it works on, a chevron. An earlier or done block says how far it got.
-  const blockRow = (block: TodayBlock, progress = false, first = false) => {
+  // A block's stop on the day's route: its start and end on the left, the block and what it works on, a chevron. An
+  // earlier or done block says how far it got.
+  const blockStop = (block: TodayBlock, state: 'done' | 'missed' | 'ahead', ends: { first?: boolean; last?: boolean } = {}) => {
     const row = rowFor(block);
     const minutes = Math.floor(blockMs(block.id) / 60_000);
     const isTaken = Boolean(taken && block.id === 'D' && focusItem(block, monthlyFirst)?.refId === taken.id);
-    const meta = progress
+    const meta = state !== 'ahead'
       ? [span(minutes) + ' of ' + span(block.targetMinutes), row.meta].join(' · ')
       : [minutes >= 1 ? span(minutes) + ' today' : null, row.meta, extrasNote(block.id)].filter(Boolean).join(' · ');
+    const when = windowText(block.id);
     const body = (
       <>
-        <BlockTile block={block.id} size={42} />
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="text-chip font-medium leading-tight">{row.title}</span>
-          {layout.view !== 'compact' && <span className="truncate text-label text-ink2">{meta}</span>}
-          <span className={'section-label mb-0 -order-1 whitespace-nowrap uppercase ' + (first ? 'text-[var(--x' + laneSlot(block.id) + ')]' : '')}>
-            {first && <span aria-hidden="true">Next · </span>}
-            {windowText(block.id)}
-          </span>
+          <span className="text-body font-medium leading-tight">{row.title}</span>
+          {layout.view !== 'compact' && <span className="line-clamp-2 text-meta text-ink2">{meta}</span>}
+          <span className="sr-only">{when}</span>
         </span>
-        <Icon name="chevronRight" size={18} className="text-[var(--x0)]" />
+        <Icon name="chevronRight" size={18} className="text-ink2" />
       </>
     );
-    const cls = 'flex min-h-16 w-full items-center gap-3 py-2 text-left';
+    const cls = 'flex min-h-16 w-full items-center gap-2 rounded-knob py-2 text-left';
     return (
       <li key={block.id} className={'relative ' + (isTaken ? 'taken' : '')}>
-        {row.to ? (
-          <Link to={row.to} className={cls}>
-            {body}
-          </Link>
-        ) : (
-          <button
-            type="button"
-            className={cls}
-            onClick={
-              row.doc
-                ? () => setDoc({ id: row.doc!, block: block.id, from: 'later' })
-                : () => {
-                    setChosen(block.id);
-                    setExpanded(false);
-                    window.scrollTo(0, 0);
-                  }
-            }
-          >
-            {body}
-          </button>
-        )}
+        <RouteStop time={windowOf(block.id) ? when.split('–')[0] : 'Any'} until={windowOf(block.id) ? when.split('–')[1] : undefined} state={state} {...ends}>
+          {row.to ? (
+            <Link to={row.to} className={cls}>
+              {body}
+            </Link>
+          ) : (
+            <button
+              type="button"
+              className={cls}
+              onClick={
+                row.doc
+                  ? () => setDoc({ id: row.doc!, block: block.id, from: 'later' })
+                  : () => {
+                      setChosen(block.id);
+                      setExpanded(false);
+                      window.scrollTo(0, 0);
+                    }
+              }
+            >
+              {body}
+            </button>
+          )}
+        </RouteStop>
         {isTaken && <span aria-hidden="true" className="taken-line absolute inset-x-0 bottom-0 h-0.5 bg-[var(--l0)]" />}
       </li>
     );
   };
   const upcoming = [...groups.sessions.flatMap((g) => g.upcoming), ...unplaced.map((b) => b.id)];
+  // The Now stop sits on the line only while the clock's own block is Now: a block picked from the list keeps its place
+  // out of the line's order.
+  // Another day has no Now: its chosen block is the card above, and the route holds the others.
+  const nowStop = isToday && Boolean(nowBlock) && !restDay;
+  const routeShown = !nothingPlanned && layout.later && (upcoming.length > 0 || leadingExtras.length > 0 || groups.earlier.length > 0 || groups.done.length > 0);
+  const endsOf = (id: string): { first?: boolean; last?: boolean } => ({ first: id === upcoming[0] && !nowStop && groups.done.length === 0 && groups.earlier.length === 0, last: id === upcoming.at(-1) });
   // "How was today?": the day in one line, so the card is never empty.
   const daySummary = [
     span(dayMinutes) + ' logged',
@@ -820,112 +830,34 @@ export function Today() {
           if (Math.abs(dx) > 60 && Math.abs(e.clientY - s.y) < 40) setDate(addDays(date, dx > 0 ? -1 : 1));
         }}
       >
-        {/* The page's title, for screen readers: the date. The mark and wordmark are decoration. */}
-        <h1 className="sr-only">{dateTitle(date)}</h1>
-        {headerRow}
-        {/* The scene (the mockup's 250 px tile): the picture from the top, the greeting and the scene's name on its fade,
-            the swatches on the right, the preview knobs at the top right. */}
-        {current.scene && sceneShown ? (
-          <ScenePanel
-            slot="today"
-            scene={sceneShown}
-            focal="50% 45%"
-            eager
-            alt={(previewDay ? 'Scene for ' + shortDate(todayDate(previewDay)) : 'Today’s scene') + ': ' + sceneShown.name}
-            className="mt-[18px] h-[250px] w-full"
-            bottom={
-              <div className="flex items-end justify-between gap-3">
-                <Link to="/scenes" className="flex min-w-0 flex-1 flex-col rounded-knob">
-                  <span className="text-[22px] font-black leading-tight">{greeting}</span>
-                  <span className="truncate text-label text-ink2">{sceneLine}</span>
-                  {previewDay && <span className="text-label text-ink2">A preview, not saved</span>}
-                </Link>
-                <SceneSwatches scene={sceneShown} size={14} />
-              </div>
-            }
-          >
-            {/* Previous and next day's scenes, a look only: two paper knobs at the picture's top right. */}
-            <span className="absolute right-3 top-3 flex gap-2">
-              <Button variant="icon" icon="chevronLeft" className="scene-chip !size-11 !rounded-pill text-ink" label="Preview the previous day's scene" onClick={() => setSceneShift((n) => n - 1)} />
-              <Button variant="icon" icon="chevronRight" className="scene-chip !size-11 !rounded-pill text-ink" label="Preview the next day's scene" onClick={() => setSceneShift((n) => n + 1)} />
-            </span>
-          </ScenePanel>
-        ) : art.on ? (
-          <ArtPanel slot={todaySlot(art.todayBy, new Date(), item?.track)} aspect="2 / 1" eager alt="" className="mt-[18px]" bottom={<p className="text-[22px] font-black leading-tight">{greeting}</p>} />
-        ) : null}
-        {!isToday && (
-          <div className="mt-3 flex">
-            <Button size="sm" icon="today" onClick={() => setDate(now)}>
-              Back to today
-            </Button>
-          </div>
-        )}
-        {hoursTile}
-        {finish && (
-          <ArtPanel slot={finish.slot} aspect="5 / 2" className="mt-4" alt={finish.alt} bottom={<p className="text-body font-semibold">{finish.line}</p>} />
-        )}
-        {/* The two small tiles (the mockup's): last night's sleep, and today's log. */}
-        <div className="mt-4 grid grid-cols-2 gap-3.5">
-          <Link to={sleepTo} className="tile flex min-h-[108px] flex-col gap-1 px-4 py-3.5">
-            <span className="flex items-center gap-1.5 text-[var(--x1)]">
-              <Icon name="moon" size={16} />
-              <span className="section-label mb-0 uppercase text-[var(--x1)]">Sleep</span>
-            </span>
-            <span className="text-[24px] font-black leading-[1.1] tabular-nums">{slept ? lengthText(slept.minutes) : 'Not logged'}</span>
-            <span className="truncate text-small text-ink2">{slept ? timeOf(slept.bed) + ' → ' + timeOf(slept.wake) + (isToday ? ' · log tonight' : '') : isToday ? 'Log last night' : 'Nothing logged'}</span>
-          </Link>
-          {showBlogRow || isToday ? (
-            <Link to={blogTo} className="tile flex min-h-[108px] flex-col gap-1 px-4 py-3.5">
-              <span className="flex items-center gap-1.5 text-[var(--x2)]">
-                <Icon name="doc" size={16} />
-                <span className="section-label mb-0 uppercase text-[var(--x2)]">{isToday ? 'Today’s log' : 'The day’s log'}</span>
-              </span>
-              <span className="text-[18px] font-black leading-[1.15]">{blogPosted ? 'Posted ✓' : 'Not written yet'}</span>
-              <span className="truncate text-small text-ink2">{blogPosted ? 'Written in your blog' : blogDue ? 'The day’s outline is ready' : topics > 0 ? topics + (topics === 1 ? ' topic' : ' topics') + ' to write about' : 'Nothing to write about yet'}</span>
-            </Link>
-          ) : (
-            <div className="tile flex min-h-[108px] flex-col gap-1 px-4 py-3.5">
-              <span className="section-label mb-0 uppercase text-[var(--x2)]">Log</span>
-              <span className="text-[18px] font-black leading-[1.15]">A day ahead</span>
-            </div>
-          )}
+        {/* The day's picture, a band across the top with the date on it; the Now card laps over its edge. */}
+        <div className="relative -mx-5">
+          {current.scene && sceneShown ? (
+            <>
+              <ScenePanel slot="today" scene={sceneShown} focal="50% 42%" eager bare alt={(previewDay ? 'Photo for ' + shortDate(todayDate(previewDay)) : 'Today’s photo') + ': ' + sceneShown.name} className="!absolute inset-0 rounded-b-tile" />
+              <div aria-hidden="true" className="photo-shade absolute inset-0 rounded-b-tile" />
+            </>
+          ) : art.on ? (
+            <>
+              <ArtPanel slot={todaySlot(art.todayBy, new Date(), item?.track)} aspect="auto" eager alt="" className="!absolute inset-0 !rounded-t-none" />
+              <div aria-hidden="true" className="photo-shade absolute inset-0 rounded-b-tile" />
+            </>
+          ) : null}
+          <div className={onPicture ? 'relative min-h-[150px] pb-12' : 'relative pb-4'}>{titleRow}</div>
         </div>
-        {/* The week so far (the mockup's strip): each day shaded by its share of its plan, today a ring. */}
-        <nav aria-label="This week: a day is shaded by its share of its plan, today is a ring" className="tile mt-4 flex justify-between px-2.5 py-3.5">
-          {weekDays.map((d) => (
-            <button
-              key={d.date}
-              type="button"
-              onClick={() => setDate(d.date)}
-              aria-current={d.date === date ? 'date' : undefined}
-              className={'flex min-w-11 flex-col items-center gap-1.5 text-small font-semibold ' + (d.date === now ? 'text-[var(--x0)]' : 'text-ink2')}
-            >
-              {/* The visible "Sat 10" starts the name; the full date and whether it counted follow for screen readers. */}
-              <span>{dayName(d.date, true)}</span>
-              <span
-                className={
-                  'grid size-[34px] place-items-center rounded-pill text-label font-semibold ' +
-                  (d.date === now ? 'day-ring' : 'day-' + d.level) +
-                  (d.date === date && date !== now ? ' outline outline-2 outline-dashed outline-offset-2 outline-[var(--x0)]' : '')
-                }
-              >
-                {Number(d.date.slice(8, 10))}
-              </span>
-              <span className="sr-only">
-                {', ' + dateTitle(d.date) + (d.date === now ? ', today' : '') + (d.minutes > 0 ? ', ' + span(d.minutes) + ' logged' : ', nothing logged') + (d.met ? ', plan met' : d.counted ? ', streak kept' : '')}
-              </span>
-            </button>
-          ))}
-        </nav>
       </div>
 
-      {outside && <p className="mt-2 text-meta text-ink2">{outside}</p>}
-
-      {checkInCard}
+      {!isToday && (
+        <div className="relative -mt-4 mb-4 flex">
+          <Button size="sm" icon="today" onClick={() => setDate(now)}>
+            Back to today
+          </Button>
+        </div>
+      )}
 
       {moveOn && (
         // A quiet offer when a running block's time is up: the next block starts now, or the day is over.
-        <section aria-label="Move on" className="tile lane-1 lane-tile mt-4 flex flex-col gap-3 p-[18px]">
+        <section aria-label="Move on" className="tile lane-1 lane-tile relative mb-4 flex flex-col gap-3 p-[18px]">
           <p className="text-body font-semibold">
             {moveOn.to ? 'Move on to ' + (settings.core.blocks.find((b) => b.id === moveOn.to)?.name ?? moveOn.to) + '?' : blockName(moveOn.from) + ' ended at ' + hm(moveOn.at) + '.'}
           </p>
@@ -956,23 +888,25 @@ export function Today() {
         </section>
       )}
 
+      {/* Now: what to do this minute and its one button, over the picture's edge, with the day's hours at its foot. */}
+      <div className={'tile relative overflow-hidden' + (onPicture && isToday && !moveOn ? ' -mt-8' : '')}>
       {restDay ? (
-        <section aria-label="Now" className="tile mt-4 flex flex-col gap-1.5 p-[18px]">
-          <p className="section-label mb-0 uppercase">Now</p>
-          <p className="text-[22px] font-black">A rest day.</p>
+        <section aria-label="Now" className="flex flex-col gap-1.5 p-5">
+          <p className="section-label mb-0">Now</p>
+          <p className="text-card font-black">A rest day.</p>
           <p className="text-meta text-ink2">Nothing is planned, and the streak is safe.{logged > 0 ? ' ' + span(logged) + ' logged anyway.' : ''}</p>
         </section>
       ) : nothingPlanned ? (
         plan.phase && blocks.some((b) => b.targetMinutes > 0) && !ctx?.seed.plan.some((i) => i.phaseId === plan.phase!.id) ? (
           // A plan for a field the Library does not hold: the lanes and the phase's topics are the plan until material is added.
-          <section aria-label="Today's lanes" className="tile mt-4 flex flex-col gap-1.5 p-[18px]">
-            <p className="section-label mb-0 uppercase">{plan.phase.title}</p>
+          <section aria-label="Today's lanes" className="flex flex-col gap-1.5 p-5">
+            <p className="section-label mb-0">{plan.phase.title}</p>
             <ul className="flex flex-col gap-1">
               {blocks
                 .filter((b) => b.targetMinutes > 0)
                 .map((b) => (
                   <li key={b.id} className="flex items-baseline justify-between gap-3">
-                    <span className="text-[19px] font-black">{b.def.name}</span>
+                    <span className="text-lead font-black">{b.def.name}</span>
                     <span className="text-meta text-ink2">{span(b.targetMinutes)}</span>
                   </li>
                 ))}
@@ -991,28 +925,28 @@ export function Today() {
         )
       ) : !nowBlock && clock?.kind === 'break' ? (
         // 12:00 to 18:00: the break, with the block after it underneath (a tap starts it early).
-        <section aria-label="Now" className="tile mt-4 flex flex-col gap-1.5 p-[18px]">
-          <p className="section-label mb-0 flex items-center gap-1.5 uppercase">
+        <section aria-label="Now" className="flex flex-col gap-1.5 p-5">
+          <p className="section-label mb-0 flex items-center gap-1.5">
             <Icon name="moon" size={18} />
             {'Break · ' + hm(clock.from) + '–' + hm(clock.until)}
           </p>
-          <h2 className="mt-1 text-[22px] font-black">{'Break until ' + hm(clock.until)}</h2>
+          <h2 className="mt-1 text-card font-black">{'Break until ' + hm(clock.until)}</h2>
           <p className="text-meta text-ink2">{span(dayMinutes) + ' of ' + span(plan.targetMinutes) + ' so far today'}</p>
           {(() => {
             const next = blocks.find((b) => b.id === clock.next);
             if (!next) return null;
             const row = rowFor(next);
             return (
-              <ul className="rows mt-2 border-t-[1.5px] border-dashed border-[var(--sd)]">
+              <ul className="rows mt-2 border-t border-[var(--rule)]">
                 <Row icon={<BlockTile block={next.id} />} title={'Next: ' + blockName(next.id)} meta={row.meta} trailing={<WindowTime text={windowText(next.id)} />} onClick={() => setChosen(next.id)} />
               </ul>
             );
           })()}
         </section>
       ) : !nowBlock ? (
-        <section aria-label="Now" className="tile mt-4 flex flex-col gap-1.5 p-[18px]">
-          <p className="section-label mb-0 uppercase">{clock?.kind === 'done' ? 'Day done' : 'Now'}</p>
-          <p className="text-[22px] font-black">{clock?.kind === 'done' ? 'That was the day.' : 'Every block is done.'}</p>
+        <section aria-label="Now" className="flex flex-col gap-1.5 p-5">
+          <p className="section-label mb-0">{clock?.kind === 'done' ? 'Day done' : 'Now'}</p>
+          <p className="text-card font-black">{clock?.kind === 'done' ? 'That was the day.' : 'Every block is done.'}</p>
           <p className="text-meta text-ink2">{span(dayMinutes) + ' of ' + span(plan.targetMinutes) + ' · ' + blocks.filter(reached).length + ' of ' + blocks.length + ' blocks'}</p>
           {isToday && (
             <Button size="sm" icon="blog" className="mt-2 self-start" to="/blog">
@@ -1021,32 +955,32 @@ export function Today() {
           )}
         </section>
       ) : (
-        <section aria-labelledby="now-title" className={'tile mt-4 flex flex-col gap-3 px-5 py-[18px]' + (taken && item?.refId === taken.id ? ' taken' : '')}>
-          {/* The mockup's Now card: the block's tile, "NOW · 10:00–12:00" in the lane's colour over the block's name, the
-              Focus mix as a tinted pill on the right. */}
-          <div className="flex items-center gap-3">
-            <IconTile icon={blockIconName(nowBlock.id)} size={44} lane={nowLane} />
-            <span className="flex min-w-0 flex-1 flex-col">
-              <span className={'section-label mb-0 truncate uppercase text-[var(--x' + nowLane + ')]'}>{'Now · ' + (windowOf(nowBlock.id) ? windowText(nowBlock.id) : blockShort(nowBlock.def.name))}</span>
-              <h2 className="text-[22px] font-black leading-tight">
-                {isProject && item ? (
-                  // A project's title opens its tech doc; everything else unfolds in place.
-                  <button id="now-title" type="button" aria-haspopup="dialog" onClick={() => setDoc({ id: item.refId, block: nowBlock.id, from: 'now' })} className="-my-2 flex min-h-11 w-full items-center py-1 text-left text-[22px] font-black">
-                    <span className="line-clamp-2">{headline}</span>
-                  </button>
-                ) : (
-                  <button id="now-title" type="button" aria-expanded={expanded} onClick={() => setExpanded((v) => !v)} className="-my-2 flex min-h-11 w-full items-center py-1 text-left text-[22px] font-black">
-                    <span className="line-clamp-2">{headline}</span>
-                  </button>
-                )}
-              </h2>
-            </span>
-            {isToday && (
-              <Link to={'/focus?block=' + nowBlock.id} aria-label={'Focus music' + (mix ? ' · ' + categoryLabel(mix) : '') + ' for ' + blockShort(nowBlock.def.name)} className={'lane-tile lane-' + nowLane + ' flex min-h-11 shrink-0 items-center gap-1.5 rounded-pill px-3 text-label font-semibold'}>
-                <Icon name="headphones" size={16} />
-                {mix ? categoryLabel(mix) : 'Focus'}
-              </Link>
-            )}
+        <section aria-labelledby="now-title" className={'flex flex-col gap-3 p-5' + (taken && item?.refId === taken.id ? ' taken' : '')}>
+          {/* When, with the Focus mix beside it; the block's name has the full width under them. */}
+          <div className="flex flex-col gap-1">
+            <div className="flex min-h-11 items-center gap-2.5">
+              <IconTile icon={blockIconName(nowBlock.id)} size={36} lane={nowLane} />
+              <span className={'section-label mb-0 min-w-0 flex-1 truncate text-[var(--x' + nowLane + ')]'}>{(isToday ? 'Now · ' : '') + (windowOf(nowBlock.id) ? windowText(nowBlock.id) : blockShort(nowBlock.def.name))}</span>
+              {isToday && (
+                <Link to={'/focus?block=' + nowBlock.id} aria-label={'Focus music' + (mix ? ' · ' + categoryLabel(mix) : '') + ' for ' + blockShort(nowBlock.def.name)} className="press knob flex min-h-11 shrink-0 items-center gap-1.5 px-3 text-meta font-semibold">
+                  <Icon name="headphones" size={16} />
+                  {mix ? categoryLabel(mix) : 'Focus'}
+                </Link>
+              )}
+            </div>
+            <h2 className="text-card font-black">
+              {isProject && item ? (
+                // A project's title opens its tech doc; everything else unfolds in place.
+                <button id="now-title" type="button" aria-haspopup="dialog" onClick={() => setDoc({ id: item.refId, block: nowBlock.id, from: 'now' })} className="flex min-h-11 w-full items-center justify-between gap-2 text-left text-card font-black">
+                  <span className="line-clamp-2">{headline}</span>
+                </button>
+              ) : (
+                <button id="now-title" type="button" aria-expanded={expanded} onClick={() => setExpanded((v) => !v)} className="flex min-h-11 w-full items-center justify-between gap-2 text-left text-card font-black">
+                  <span className="line-clamp-2">{headline}</span>
+                  <Icon name="chevronDown" size={20} className={'text-ink2 transition-transform duration-150 ' + (expanded ? 'rotate-180' : '')} />
+                </button>
+              )}
+            </h2>
           </div>
           {lessonCounts && item ? (
             <ProgressLine value={lessonCounts.hours > 0 ? lessonCounts.hoursDone / lessonCounts.hours : 0} label={'Progress on ' + nameOf(item)} lane={nowLane} />
@@ -1132,10 +1066,9 @@ export function Today() {
             </div>
           )}
 
-          {/* Start (the one filled button, in the first lane's colour) and the raised secondary: the course, the tech doc
-              or the lesson's video; Done is the knob at the end. Each keeps its width; on the narrowest phones the
-              secondary keeps only its icon. */}
-          <div className="flex items-center gap-2.5 [&>*]:min-w-0 [&>*]:flex-1">
+          {/* Start, the one filled button, takes the width; then the course, the tech doc or the lesson's video, and Done.
+              On the narrowest phones the secondary keeps only its icon, and a fourth button wraps to its own line. */}
+          <div className="flex flex-wrap items-stretch gap-2.5 [&>*]:flex-none [&>*:first-child]:min-w-[128px] [&>*:first-child]:flex-1">
             {primary}
             {otherName && (
               <Button size="sm" icon="stop" className="!flex-none" name={'Stop ' + otherName} onClick={stop}>
@@ -1158,7 +1091,7 @@ export function Today() {
             <Button
               variant="icon"
               icon="check"
-              className={'knob !size-12 !flex-none !rounded-knob ' + (nowDone ? 'text-[var(--x0)]' : 'text-ink2')}
+              className={'knob !min-h-14 !w-14 !flex-none !rounded-knob ' + (nowDone ? 'text-[var(--x0)]' : 'text-ink2')}
               label={nowDone ? 'Mark not done' : 'Mark done'}
               aria-pressed={nowDone}
               onClick={() => {
@@ -1168,56 +1101,187 @@ export function Today() {
               }}
             />
           </div>
-          {extrasFor(nowBlock.id).length > 0 && <ul className="rows border-t-[1.5px] border-dashed border-[var(--sd)]">{extrasFor(nowBlock.id).map(extraRow)}</ul>}
+          {extrasFor(nowBlock.id).length > 0 && <ul className="rows border-t border-[var(--rule)]">{extrasFor(nowBlock.id).map(extraRow)}</ul>}
         </section>
+      )}
+        {hoursPart}
+      </div>
+
+      {outside && <p className="mt-2 text-meta text-ink2">{outside}</p>}
+
+      {checkInCard}
+
+      {/* A rest day, or a day with nothing to come, has no route to carry Change: it stands alone. */}
+      {canChange && !routeShown && (
+        <div className="mt-4">
+          <Button icon="sliders" aria-haspopup="dialog" onClick={() => setSheet('change')}>
+            {isToday ? 'Change today' : 'Change ' + dateTitle(date)}
+          </Button>
+        </div>
       )}
 
-      {/* What is left today (the mockup's NEXT tile): the blocks still to come, the first one marked Next; a tap makes a
-          block Now. The sessions' breaks and headings stay as rows between them. */}
-      {!nothingPlanned && layout.later && (upcoming.length > 0 || leadingExtras.length > 0) && (
-        <section className="tile mt-4 px-[18px] py-1" aria-label="Later today">
-          <h2 className="sr-only">Later today</h2>
-          <span className="sr-only">{blocks.filter(done).length + ' of ' + blocks.length + ' done'}</span>
-          <ul className="rows">
-            {leadingExtras.map(extraRow)}
-            {groups.sessions.flatMap((session, k) => {
-              if (session.upcoming.length === 0) return [];
-              const pause = groups.breaks.find((b) => b.before === session.number);
-              const firstUpcoming = upcoming[0];
-              return [
-                // The quiet break between the sessions, while it is still ahead.
-                pause && (
-                  <li key={'break-' + session.number} className="flex min-h-11 items-center gap-3 py-2 text-meta font-semibold text-ink2">
-                    <span className="grid w-[42px] place-items-center">
-                      <Icon name="moon" size={18} />
-                    </span>
-                    {'Break · ' + formatWindow(pause.from, pause.until - pause.from)}
-                  </li>
-                ),
-                groups.sessions.length > 1 && k > 0 && (
-                  <li key={'session-' + session.number} className="flex min-h-11 items-end pb-1 pt-2">
-                    <h3 className="section-label mb-0">{'Session ' + session.number + ' · ' + formatWindow(session.from, session.until - session.from)}</h3>
-                  </li>
-                ),
-                ...session.upcoming.map((id) => blockRow(blockOf(id), false, id === firstUpcoming && leadingExtras.length === 0)),
-              ];
-            })}
-            {unplaced.map((block) => blockRow(block, false, upcoming[0] === block.id && leadingExtras.length === 0))}
-          </ul>
-        </section>
+      {/* The day's route: what is done (folded), what its time passed by, Now, and what is still to come, with the
+          breaks between the sessions. A tap makes a block Now. */}
+      {routeShown && (
+        <div className="tile mt-4 px-4 pb-3 pt-4">
+          <div className="flex min-h-11 items-center justify-between gap-3">
+            <p className="text-lead font-semibold">{isToday ? 'Your day' : 'The day'}</p>
+            {canChange && (
+              <Button size="sm" icon="sliders" name={isToday ? 'Change today' : 'Change ' + dateTitle(date)} aria-haspopup="dialog" onClick={() => setSheet('change')}>
+                Change
+              </Button>
+            )}
+          </div>
+
+          {groups.done.length > 0 && (
+            <details className="group">
+              <summary className="list-none">
+                <RouteStop state="done" first last={groups.earlier.length === 0 && !nowStop && upcoming.length === 0}>
+                  <span className="flex min-h-11 items-center justify-between gap-2 text-meta font-semibold text-ink2">
+                    {'Done today (' + groups.done.length + ')'}
+                    <Icon name="chevronDown" size={18} className="transition-transform duration-150 group-open:rotate-180" />
+                  </span>
+                </RouteStop>
+              </summary>
+              <ul>{groups.done.map((id) => blockStop(blockOf(id), 'done'))}</ul>
+            </details>
+          )}
+
+          {groups.earlier.length > 0 && (
+            <section aria-labelledby="earlier-title">
+              <h2 id="earlier-title" className="section-label mb-0 pl-[calc(44px+12px+26px+12px)] pt-2">
+                Earlier · not finished
+              </h2>
+              <ul>{groups.earlier.map((id, k) => blockStop(blockOf(id), 'missed', { first: k === 0 && groups.done.length === 0, last: k === groups.earlier.length - 1 && !nowStop && upcoming.length === 0 }))}</ul>
+            </section>
+          )}
+
+          {nowStop && nowBlock && (
+            <RouteStop time={windowOf(nowBlock.id) ? windowText(nowBlock.id).split('–')[0] : undefined} state="now" first={groups.done.length === 0 && groups.earlier.length === 0} last={upcoming.length === 0}>
+              <p aria-hidden="true" className="flex min-h-14 flex-col justify-center py-1">
+                <span className="text-body font-black leading-tight">{blockShort(nowBlock.def.name)}</span>
+                <span className="text-meta font-semibold text-[var(--x0)]">{nowRunning ? 'Running now' : 'Now'}</span>
+              </p>
+            </RouteStop>
+          )}
+
+          {(upcoming.length > 0 || leadingExtras.length > 0) && (
+            <section aria-label="Later today">
+              <h2 className="sr-only">Later today</h2>
+              <span className="sr-only">{blocks.filter(done).length + ' of ' + blocks.length + ' done'}</span>
+              <ul>
+                {leadingExtras.map(extraRow)}
+                {groups.sessions.flatMap((session, k) => {
+                  if (session.upcoming.length === 0) return [];
+                  const pause = groups.breaks.find((b) => b.before === session.number);
+                  return [
+                    // The quiet break between the sessions, while it is still ahead.
+                    pause && (
+                      <li key={'break-' + session.number}>
+                        <RouteStop state="break">
+                          <span className="flex min-h-11 items-center gap-2 text-meta text-ink2">
+                            <Icon name="moon" size={16} />
+                            {'Break · ' + formatWindow(pause.from, pause.until - pause.from)}
+                          </span>
+                        </RouteStop>
+                      </li>
+                    ),
+                    groups.sessions.length > 1 && k > 0 && (
+                      <li key={'session-' + session.number}>
+                        <h3 className="sr-only">{'Session ' + session.number + ' · ' + formatWindow(session.from, session.until - session.from)}</h3>
+                      </li>
+                    ),
+                    ...session.upcoming.map((id) => blockStop(blockOf(id), 'ahead', endsOf(id))),
+                  ];
+                })}
+                {unplaced.map((block) => blockStop(block, 'ahead', endsOf(block.id)))}
+              </ul>
+            </section>
+          )}
+        </div>
       )}
+
+      <div>
+        {finish && (
+          <ArtPanel slot={finish.slot} aspect="5 / 2" className="mt-4" alt={finish.alt} bottom={<p className="text-body font-semibold">{finish.line}</p>} />
+        )}
+        {/* The two small tiles (the mockup's): last night's sleep, and today's log. */}
+        <div className="mt-4 grid grid-cols-2 gap-3.5">
+          <Link to={sleepTo} className="tile flex flex-col gap-1 px-4 py-3.5">
+            <span className="flex items-center gap-1.5 text-[var(--x1)]">
+              <Icon name="moon" size={16} />
+              <span className="section-label mb-0 text-[var(--x1)]">Sleep</span>
+            </span>
+            <span className="text-lead font-black tabular-nums">{slept ? lengthText(slept.minutes) : 'Not logged'}</span>
+            <span className="text-meta text-ink2">{slept ? timeOf(slept.bed) + ' → ' + timeOf(slept.wake) + (isToday ? ' · log tonight' : '') : isToday ? 'Log last night' : 'Nothing logged'}</span>
+          </Link>
+          {showBlogRow || isToday ? (
+            <Link to={blogTo} className="tile flex flex-col gap-1 px-4 py-3.5">
+              <span className="flex items-center gap-1.5 text-[var(--x2)]">
+                <Icon name="doc" size={16} />
+                <span className="section-label mb-0 text-[var(--x2)]">{isToday ? 'Today’s log' : 'The day’s log'}</span>
+              </span>
+              <span className="text-lead font-black">{blogPosted ? 'Posted ✓' : 'Not written yet'}</span>
+              <span className="text-meta text-ink2">{blogPosted ? 'Written in your blog' : blogDue ? 'The day’s outline is ready' : topics > 0 ? topics + (topics === 1 ? ' topic' : ' topics') + ' to write about' : 'Nothing to write about yet'}</span>
+            </Link>
+          ) : (
+            <div className="tile flex flex-col gap-1 px-4 py-3.5">
+              <span className="section-label mb-0 text-[var(--x2)]">Log</span>
+              <span className="text-lead font-black">A day ahead</span>
+            </div>
+          )}
+        </div>
+        {isToday && quizAccess.state === 'yes' && quizzes && (
+          <RowList className="mt-4">
+            <Row
+              icon={<IconTile icon="hint" tone="neutral" />}
+              title="Daily quiz"
+              meta={quizScore === null ? 'Five questions on what you are studying' : quizScore.answered < quizScore.total ? quizScore.answered + ' of ' + quizScore.total + ' answered' : quizScore.right + ' of ' + quizScore.total + ' right today'}
+              to="/quiz"
+              chevron
+            />
+          </RowList>
+        )}
+        {/* The week so far (the mockup's strip): each day shaded by its share of its plan, today a ring. */}
+        <nav aria-label="This week: a day is shaded by its share of its plan, today is a ring" className="tile mt-4 flex justify-between px-1.5 py-3.5">
+          {weekDays.map((d) => (
+            <button
+              key={d.date}
+              type="button"
+              onClick={() => setDate(d.date)}
+              aria-current={d.date === date ? 'date' : undefined}
+              className={'flex min-w-11 flex-col items-center gap-1.5 text-small font-semibold ' + (d.date === now ? 'text-[var(--x0)]' : 'text-ink2')}
+            >
+              {/* The visible "Sat 10" starts the name; the full date and whether it counted follow for screen readers. */}
+              <span>{dayName(d.date, true)}</span>
+              <span
+                className={
+                  'grid size-[34px] place-items-center rounded-pill text-label font-semibold ' +
+                  (d.date === now ? 'day-ring' : 'day-' + d.level) +
+                  (d.date === date && date !== now ? ' outline outline-2 outline-dashed outline-offset-2 outline-[var(--x0)]' : '')
+                }
+              >
+                {Number(d.date.slice(8, 10))}
+              </span>
+              <span className="sr-only">
+                {', ' + dateTitle(d.date) + (d.date === now ? ', today' : '') + (d.minutes > 0 ? ', ' + span(d.minutes) + ' logged' : ', nothing logged') + (d.met ? ', plan met' : d.counted ? ', streak kept' : '')}
+              </span>
+            </button>
+          ))}
+        </nav>
+      </div>
 
       {/* Internships (INTERNSHIPS): while a target has an upcoming apply date, the next role, the gate, the phase and the one thing for today. */}
       {isToday && internCard && (
-        <section aria-labelledby="intern-card-title" className="tile mt-4 flex flex-col gap-1.5 p-[18px]">
-          <p className="section-label mb-0 uppercase text-[var(--x1)]">{'Internships · ' + internCard.name}</p>
-          <p id="intern-card-title" className="text-[22px] font-black leading-tight">
+        <section aria-labelledby="intern-card-title" className="tile mt-4 flex flex-col gap-1.5 p-5">
+          <p className="section-label mb-0 text-[var(--x1)]">{'Internships · ' + internCard.name}</p>
+          <p id="intern-card-title" className="text-card font-black">
             {roleName(internCard.card.target) + ' · ' + (internCard.card.days === 0 ? 'apply today' : 'apply in ' + internCard.card.days + (internCard.card.days === 1 ? ' day' : ' days'))}
           </p>
           <p className="text-meta text-ink2">{'Gate ticked ' + internCard.card.gate.done + ' of ' + internCard.card.gate.total + ' · Phase ' + internCard.card.phase.n + ', ' + internCard.card.week}</p>
           {internCard.card.line && (
             <>
-              <p className="section-label mb-0 mt-1 uppercase">{'Today in ' + internCard.card.block}</p>
+              <p className="section-label mb-0 mt-1">{'Today in ' + internCard.card.block}</p>
               <p className="text-body">{internCard.card.line}</p>
             </>
           )}
@@ -1229,28 +1293,6 @@ export function Today() {
               Checklist
             </Button>
           </div>
-        </section>
-      )}
-
-      {/* Blocks whose window has passed and that are not done: still there to start, but no longer "later". */}
-      {!nothingPlanned && layout.later && groups.earlier.length > 0 && (
-        <section className="tile mt-4 px-[18px] py-1" aria-labelledby="earlier-title">
-          <h2 id="earlier-title" className="section-label mb-0 pt-3">
-            Earlier · not finished
-          </h2>
-          <ul className="rows">{groups.earlier.map((id) => blockRow(blockOf(id), true))}</ul>
-        </section>
-      )}
-
-      {!nothingPlanned && layout.later && groups.done.length > 0 && (
-        <section className="tile mt-4 px-[18px] py-1">
-          <details>
-            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-meta font-semibold text-ink2">
-              {'Done today (' + groups.done.length + ')'}
-              <Icon name="chevronDown" size={18} />
-            </summary>
-            <ul className="rows">{groups.done.map((id) => blockRow(blockOf(id), true))}</ul>
-          </details>
         </section>
       )}
 
@@ -1267,6 +1309,21 @@ export function Today() {
         </RowList>
       )}
 
+
+      {/* The day's photo by name, with a look at the days around it: the whole screen takes that day's colours. */}
+      {current.scene && sceneShown && (
+        <section aria-label="The day's photo" className="tile mt-4 flex items-center gap-3 p-3">
+          <Link to="/scenes" aria-label={sceneShown.name + ', ' + sceneLine + '. All photos'} className="flex min-h-14 min-w-0 flex-1 items-center gap-3 rounded-knob">
+            <ScenePanel slot="today-thumb" scene={sceneShown} thumb bare decorative className="size-14 shrink-0 rounded-knob" />
+            <span className="min-w-0">
+              <span className="block text-body font-medium leading-tight">{sceneShown.name}</span>
+              <span className="block text-meta text-ink2">{sceneLine}</span>
+            </span>
+          </Link>
+          <Button variant="icon" icon="chevronLeft" className="!size-11" label="Preview the previous day's photo" onClick={() => setSceneShift((n) => n - 1)} />
+          <Button variant="icon" icon="chevronRight" className="!size-11" label="Preview the next day's photo" onClick={() => setSceneShift((n) => n + 1)} />
+        </section>
+      )}
 
       {layout.footer && syncLine && (
         <Link to="/settings?section=sync" className="mt-2 flex min-h-11 items-center px-1 text-meta text-ink2">

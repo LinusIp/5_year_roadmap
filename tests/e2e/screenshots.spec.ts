@@ -46,7 +46,7 @@ const DESKTOP = [...PHONE, ['map', './#/plan/map']] as const;
 async function importDemo(page: Page, theme: 'light' | 'dark'): Promise<void> {
   // A fixed time: the clock reads the same in every run, and timers still run.
   await page.clock.setFixedTime(new Date(DEMO_TIME));
-  await open(page, './#/settings');
+  await open(page, './#/settings?section=backup');
   await page.getByLabel('Backup file to import').setInputFiles({ name: 'atlas-backup-demo.json', mimeType: 'application/json', buffer: Buffer.from(demoBackupText(theme)) });
   await page.getByRole('button', { name: 'Replace', exact: true }).click();
   await expect(page.getByText(/Restored \d+ records/)).toBeVisible();
@@ -102,6 +102,7 @@ test('the Sync section in Settings, off and connected, matches the committed scr
   const fake = new FakeGithub({ owner: 'octo-learner', repo: 'atlas-data', token: 'github_pat_screenshot', userId: 4242, name: 'Octo Learner' });
   await serveGithub(page, fake);
   await importDemo(page, 'light');
+  await open(page, './#/settings?section=sync');
   // A picture of the section alone: the fixed tab bar would sit over its lower part.
   await page.addStyleTag({ content: 'nav[aria-label="Main"] { display: none !important; }' });
   const section = page.locator('section#sync');
@@ -115,7 +116,7 @@ test('the Sync section in Settings, off and connected, matches the committed scr
   const expiry = section.getByRole('textbox', { name: 'Token expires on' });
   await expiry.fill('2027-01-06');
   await expiry.blur();
-  await page.getByRole('heading', { level: 1, name: 'Settings' }).click();
+  await page.getByRole('heading', { level: 1, name: 'Account and sync' }).click();
   await expect(section).toHaveScreenshot('settings-sync-on-light.png', { animations: 'disabled', maxDiffPixelRatio: 0.002 });
 });
 
@@ -218,11 +219,11 @@ for (const theme of ['light', 'dark'] as const) {
 }
 
 for (const theme of ['light', 'dark'] as const) {
-  test('the Papers shelf on a phone, in the plan\'s years with the level chips, matches the committed screenshot, ' + theme + ' theme', async ({ page }) => {
+  test('the Papers shelf on a phone, in the plan\'s years, matches the committed screenshot, ' + theme + ' theme', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await importDemo(page, theme);
     await open(page, './#/library?type=paper');
-    await expect(page.getByRole('group', { name: 'Level and roadmap' })).toBeVisible();
+    await expect(page.getByRole('button', { name: /^Filters/ })).toBeVisible();
     await expect(page.locator('main ul.rows > *').nth(1)).toContainText('Year 1');
     await expect(page).toHaveScreenshot('library-papers-' + theme + '.png', { animations: 'disabled', maxDiffPixelRatio: 0.002 });
   });
@@ -233,7 +234,7 @@ for (const theme of ['light', 'dark'] as const) {
     await page.setViewportSize({ width: 390, height: 844 });
     await importDemo(page, theme);
     await open(page, './#/library?type=course');
-    await expect(page.getByRole('radiogroup', { name: 'Minimum rating' })).toBeVisible();
+    await expect(page.getByRole('button', { name: /^Filters/ })).toBeVisible();
     await expect(page.locator('main ul.rows [data-type-tile]').first()).toBeVisible();
     await expect(page).toHaveScreenshot('library-rating-shelf-' + theme + '.png', { animations: 'disabled', maxDiffPixelRatio: 0.002 });
     await open(page, './#/library/stanford-cs229');
@@ -429,7 +430,7 @@ for (const theme of ['light', 'dark'] as const) {
     await importDemo(page, theme);
     for (const [id, name] of THREE_SCENES) {
       await open(page, './#/scenes');
-      await page.getByRole('button', { name: new RegExp('^Preview scene ' + name) }).click();
+      await page.getByRole('button', { name: new RegExp('^Preview photo ' + name) }).click();
       await page.getByRole('button', { name: 'Pin', exact: true }).click();
       await expect(page.getByRole('button', { name: 'Pinned', exact: true })).toBeVisible();
       for (const [screen, path] of [['today', './'], ['plan', './#/plan'], ['library', './#/library']] as const) {

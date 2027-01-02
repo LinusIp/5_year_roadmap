@@ -7,14 +7,14 @@ import { seed } from '../../seed/index.ts';
 import type { BlockDef, DayTemplate, SettingsDefaults, TrackId } from '../../seed/schema.ts';
 import { Button } from '../../ui/Button.tsx';
 import { Chips } from '../../ui/Chips.tsx';
-import { NumberField } from '../../ui/NumberField.tsx';
+import { Icon } from '../../ui/Icon.tsx';
 import { Row, RowList } from '../../ui/Row.tsx';
 import { Sheet } from '../../ui/Sheet.tsx';
-import { TextField } from '../../ui/TextField.tsx';
 import { PickerSheet } from '../parts/PickerSheet.tsx';
 import { blockShort, span } from '../parts/text.ts';
-import { DATE_OF_DAY, DAY_LONG, DAY_SHORT, Problem, Section, describeDays, parseDateInput, saveCore, saveFocusPrefs, saveSettings } from './shared.tsx';
+import { Card, DATE_OF_DAY, DAY_LONG, DAY_SHORT, Field, NumberField, Problem, Section, describeDays, parseDateInput, saveCore, saveFocusPrefs, saveSettings } from './shared.tsx';
 import { categoryLabel, FOCUS_CATEGORIES } from '../../seed/focus.ts';
+import { announceEdit } from '../../lib/edit-events.ts';
 
 function templateMinutes(t: DayTemplate, blocks: BlockDef[]): number {
   return t.blocks.reduce((sum, b) => sum + (b.minutes ?? blocks.find((d) => d.id === b.block)?.minutes ?? 0), 0);
@@ -58,7 +58,7 @@ function TemplateSheet({ settings, id, onClose, onOpen }: { settings: StoredSett
     <Sheet open={template !== undefined} title={template?.name ?? ''} onClose={close}>
       {template && (
         <div className="space-y-4">
-          <TextField
+          <Field
             label="Name"
             value={name ?? template.name}
             onChange={setName}
@@ -99,7 +99,7 @@ function TemplateSheet({ settings, id, onClose, onOpen }: { settings: StoredSett
                         }
                       />
                       <label className="mt-3 flex flex-col gap-1.5">
-                        <span className="text-meta font-semibold text-ink2">{'Starts at (' + blockShort(def.name) + ')'}</span>
+                        <span className="text-label font-semibold text-ink2">{'Starts at (' + blockShort(def.name) + ')'}</span>
                         <input
                           type="time"
                           step={900}
@@ -112,7 +112,7 @@ function TemplateSheet({ settings, id, onClose, onOpen }: { settings: StoredSett
                               else delete b.start;
                             })
                           }
-                          className="well h-12 rounded-pill px-4 text-body text-ink"
+                          className="well h-12 rounded-knob border border-[var(--outline)] px-4 text-body text-ink"
                         />
                         <span className="text-meta text-ink2">Empty: after the block before it, from 08:00 with 15-minute breaks.</span>
                       </label>
@@ -136,10 +136,18 @@ function TemplateSheet({ settings, id, onClose, onOpen }: { settings: StoredSett
               aria-disabled={usedOn.length > 0 || usedBy.length > 0 || settings.core.templates.length === 1 || undefined}
               onClick={() => {
                 if (usedOn.length > 0 || usedBy.length > 0 || settings.core.templates.length === 1) return;
-                void run((core) => ((core.templates = core.templates.filter((t) => t.id !== template.id)), core)).then(close);
+                const at = settings.core.templates.indexOf(template);
+                void run((core) => ((core.templates = core.templates.filter((t) => t.id !== template.id)), core)).then(() => {
+                  close();
+                  announceEdit({
+                    group: 'settings:template',
+                    label: 'Deleted the template ' + template.name,
+                    undo: async () => (await saveCore((core) => (core.templates.splice(at, 0, structuredClone(template)), core))) === null,
+                  });
+                });
               }}
             >
-              Delete
+              Delete template
             </Button>
           </div>
           {(usedOn.length > 0 || usedBy.length > 0) && (
@@ -177,7 +185,14 @@ function OverrideSheet({ settings, override, onClose }: { settings: StoredSettin
   };
   const remove = (): void => {
     if (!existing) return;
-    void saveSettings((s) => ({ ...s, schedule: { ...s.schedule, overrides: s.schedule.overrides.filter((o) => o.id !== existing.id) } })).then(onClose);
+    void saveSettings((s) => ({ ...s, schedule: { ...s.schedule, overrides: s.schedule.overrides.filter((o) => o.id !== existing.id) } })).then(() => {
+      onClose();
+      announceEdit({
+        group: 'settings:dates',
+        label: 'Deleted ' + (existing.label || 'the date range'),
+        undo: async () => (await saveSettings((s) => ({ ...s, schedule: { ...s.schedule, overrides: [...s.schedule.overrides, existing].sort((a, b) => a.from.localeCompare(b.from)) } })), true),
+      });
+    });
   };
 
   return (
@@ -191,18 +206,18 @@ function OverrideSheet({ settings, override, onClose }: { settings: StoredSettin
             <Button variant="filled" onClick={save}>
               Save
             </Button>
-            {existing && <Button onClick={remove}>Delete</Button>}
+            {existing && <Button onClick={remove}>Delete date range</Button>}
           </div>
         }
       >
         <div className="space-y-3">
-          <TextField label="Name" value={label} onChange={setLabel} hint="Optional: “Exam week”, “Holiday”." />
+          <Field label="Name" value={label} onChange={setLabel} hint="Optional: “Exam week”, “Holiday”." />
           <div className="grid grid-cols-2 gap-3">
-            <TextField label="First day" value={from} onChange={setFrom} hint="YYYY-MM-DD" />
-            <TextField label="Last day" value={to} onChange={setTo} hint="YYYY-MM-DD" />
+            <Field label="First day" value={from} onChange={setFrom} hint="YYYY-MM-DD" />
+            <Field label="Last day" value={to} onChange={setTo} hint="YYYY-MM-DD" />
           </div>
           <RowList plain>
-            <Row title="Template" trailing={settings.core.templates.find((t) => t.id === template)?.name ?? template} onClick={() => setPicking(true)} />
+            <Row title="Template" trailing={settings.core.templates.find((t) => t.id === template)?.name ?? template} onClick={() => setPicking(true)} chevron />
           </RowList>
           <Problem text={problem} />
           <p className="text-meta text-ink2">These days use this template instead of the weekly pattern. A change made on Today still beats it.</p>
@@ -225,39 +240,40 @@ function OverrideSheet({ settings, override, onClose }: { settings: StoredSettin
 export function Schedule({ settings }: { settings: StoredSettings }) {
   const [template, setTemplate] = useState<string | null>(null);
   const [override, setOverride] = useState<DateOverride | 'new' | null>(null);
+  // Each opening is a fresh form. It stays mounted while it closes, so the sheet can give focus back to its row.
+  const [openings, setOpenings] = useState(0);
+  const openRange = (range: DateOverride | 'new'): void => {
+    setOpenings((n) => n + 1);
+    setOverride(range);
+  };
   const [weekday, setWeekday] = useState<number | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
+  const [restored, setRestored] = useState(false);
   const core = settings.core;
   const days = core.weekStartsOn === 1 ? [1, 2, 3, 4, 5, 6, 0] : [0, 1, 2, 3, 4, 5, 6];
   const nameOf = (id: string): string => core.templates.find((t) => t.id === id)?.name ?? id;
   const upcoming = settings.schedule.overrides.filter((o) => o.to >= today());
-  const reset = (): void =>
-    void saveCore((c) => ({ ...c, templates: structuredClone(seed.settings.templates), pattern: [...seed.settings.pattern] })).then((p) => {
+  const reset = (): Promise<void> =>
+    saveCore((c) => ({ ...c, templates: structuredClone(seed.settings.templates), pattern: [...seed.settings.pattern] })).then(async (p) => {
       setProblem(p);
-      if (!p) void saveSettings((s) => ({ ...s, schedule: { ...s.schedule, overrides: [] } }));
+      if (!p) await saveSettings((s) => ({ ...s, schedule: { ...s.schedule, overrides: [] } }));
     });
 
   return (
-    <Section id="schedule" title={'Schedule · ' + span(weeklyTargetMinutes(settings)) + ' this week'} onReset={reset}>
-      <RowList>
-        <Row
-          title="Reset to the daily schedule"
-          meta="ML Zoomcamp, GameDevHQ and Hugging Face from 06:00, Coding lessons and Math and physics from 18:00: 10 h every day. Days before today keep theirs."
-          onClick={() => void saveSettings((s) => resetToDailySchedule(s, seed.settings, today()))}
-        />
-      </RowList>
-      <RowList className="mt-4" label="Weekly pattern">
+    <Section id="schedule" title={'Schedule · ' + span(weeklyTargetMinutes(settings)) + ' this week'} resets={['core', 'schedule']} onReset={reset}>
+      <RowList label="Weekly pattern">
         {days.map((d) => (
-          <Row key={d} title={DAY_LONG[d]!} trailing={nameOf(core.pattern[d]!) + (d === core.review.day ? ' · review' : '')} onClick={() => setWeekday(d)} />
+          <Row key={d} title={DAY_LONG[d]!} trailing={nameOf(core.pattern[d]!) + (d === core.review.day ? ' · review' : '')} onClick={() => setWeekday(d)} chevron />
         ))}
       </RowList>
 
       <RowList className="mt-4" label="Day templates">
         {core.templates.map((t) => (
-          <Row key={t.id} title={t.name} meta={describeTemplate(t, core.blocks)} trailing={span(templateMinutes(t, core.blocks))} onClick={() => setTemplate(t.id)} />
+          <Row key={t.id} title={t.name} meta={describeTemplate(t, core.blocks)} trailing={span(templateMinutes(t, core.blocks))} onClick={() => setTemplate(t.id)} chevron />
         ))}
         <Row
           title="Add a template"
+          icon={<Icon name="plus" className="text-[var(--x0)]" />}
           onClick={() => {
             const id = newTemplateId('My day', new Set(core.templates.map((t) => t.id)));
             void saveCore((c) => ((c.templates = [...c.templates, { id, name: 'My day', blocks: [] }]), c)).then((p) => {
@@ -270,14 +286,30 @@ export function Schedule({ settings }: { settings: StoredSettings }) {
 
       <RowList className="mt-4" label="Date ranges">
         {upcoming.map((o) => (
-          <Row key={o.id} title={o.label || nameOf(o.template)} meta={formatRange(o.from, o.to) + (o.label ? ' · ' + nameOf(o.template) : '')} onClick={() => setOverride(o)} />
+          <Row key={o.id} title={o.label || nameOf(o.template)} meta={formatRange(o.from, o.to) + (o.label ? ' · ' + nameOf(o.template) : '')} onClick={() => openRange(o)} chevron />
         ))}
-        <Row title="Give a date or a range another template" meta="An exam week, a holiday, a rest day" onClick={() => setOverride('new')} />
+        <Row icon={<Icon name="plus" className="text-[var(--x0)]" />} title="Give a date or a range another template" meta="An exam week, a holiday, a rest day" onClick={() => openRange('new')} />
       </RowList>
+
+      <Card className="mt-4">
+        <p className="text-body font-medium">The daily schedule</p>
+        <p className="mt-0.5 text-meta text-ink2">ML Zoomcamp, GameDevHQ and Hugging Face from 06:00, Coding lessons and Math and physics from 18:00: 10 h every day. Days before today keep theirs.</p>
+        <Button
+          className="mt-3"
+          onClick={() => void saveSettings((s) => resetToDailySchedule(s, seed.settings, today())).then(() => setRestored(true))}
+        >
+          Reset to the daily schedule
+        </Button>
+        {restored && (
+          <p role="status" className="mt-3 text-meta text-ink">
+            Done. Every day from today follows the daily schedule.
+          </p>
+        )}
+      </Card>
       <Problem text={problem} />
 
       <TemplateSheet settings={settings} id={template} onClose={() => setTemplate(null)} onOpen={setTemplate} />
-      {override !== null && <OverrideSheet key={override === 'new' ? 'new' : override.id} settings={settings} override={override} onClose={() => setOverride(null)} />}
+      <OverrideSheet key={openings} settings={settings} override={override} onClose={() => setOverride(null)} />
       <PickerSheet
         open={weekday !== null}
         title={weekday !== null ? DAY_LONG[weekday]! : ''}
@@ -317,7 +349,7 @@ function BlockSheet({ settings, id, onClose }: { settings: StoredSettings; id: s
       <Sheet open={block !== undefined && !pickingTrack} title={block ? 'Block ' + block.id : ''} onClose={close}>
         {block && (
           <div className="space-y-4">
-            <TextField
+            <Field
               label="Name"
               value={name ?? block.name}
               onChange={setName}
@@ -346,7 +378,7 @@ function BlockSheet({ settings, id, onClose }: { settings: StoredSettings; id: s
               })}
             />
             <RowList plain>
-              <Row title="Track" meta="Time in this block counts toward it when its item has none" trailing={seed.tracks.find((t) => t.id === block.track)?.name ?? 'None'} onClick={() => setPickingTrack(true)} />
+              <Row title="Track" meta="Time in this block counts toward it when its item has none" trailing={seed.tracks.find((t) => t.id === block.track)?.name ?? 'None'} onClick={() => setPickingTrack(true)} metaWraps chevron />
             </RowList>
             <Problem text={problem} />
             {isLane ? (
@@ -401,14 +433,14 @@ export function Blocks({ settings }: { settings: StoredSettings }) {
       core.blocks.splice(to, 0, b!);
       return core;
     }).then(setProblem);
-  const reset = (): void =>
-    void saveCore((core) => {
+  const reset = (): Promise<void> =>
+    saveCore((core) => {
       const extra = core.blocks.filter((b) => !seed.settings.blocks.some((d) => d.id === b.id));
       return { ...core, blocks: structuredClone(seed.settings.blocks), templates: core.templates.map((t) => ({ ...t, blocks: t.blocks.filter((b) => !extra.some((x) => x.id === b.block)) })), review: { ...seed.settings.review } };
     }).then(setProblem);
 
   return (
-    <Section id="blocks" title="Blocks" onReset={reset}>
+    <Section id="blocks" title="Blocks" resets={['core', 'schedule']} onReset={reset}>
       <RowList>
         {blocks.map((block, index) => (
           <Row
@@ -416,9 +448,10 @@ export function Blocks({ settings }: { settings: StoredSettings }) {
             title={'Block ' + block.id + ' · ' + blockShort(block.name)}
             meta={span(block.minutes) + ' · ' + describeDays(block.days)}
             onClick={ordering ? undefined : () => setOpen(block.id)}
+            chevron={!ordering}
             action={
               ordering ? (
-                <span className="flex shrink-0">
+                <span className="flex shrink-0 gap-2">
                   <Button variant="icon" icon="arrowUp" label={'Move block ' + block.id + ' up'} aria-disabled={index === 0 || undefined} onClick={() => index > 0 && move(index, index - 1)} />
                   <Button variant="icon" icon="arrowDown" label={'Move block ' + block.id + ' down'} aria-disabled={index === blocks.length - 1 || undefined} onClick={() => index < blocks.length - 1 && move(index, index + 1)} />
                 </span>
@@ -426,7 +459,7 @@ export function Blocks({ settings }: { settings: StoredSettings }) {
             }
           />
         ))}
-        <Row title="Weekly review" trailing={dayName(DATE_OF_DAY[settings.core.review.day]!)} onClick={() => setPickingDay(true)} />
+        <Row title="Weekly review" trailing={dayName(DATE_OF_DAY[settings.core.review.day]!)} onClick={() => setPickingDay(true)} chevron />
       </RowList>
       {/* Each block's default mix (ATLAS-FOCUS-MUSIC): offered once when its timer starts, and Today's music action opens it. */}
       <RowList className="mt-4" label="Focus music" aside="offered when the block starts">
@@ -470,6 +503,7 @@ export function Blocks({ settings }: { settings: StoredSettings }) {
       <div className="mt-3 flex flex-wrap gap-2">
         <Button
           icon="plus"
+          variant="ice"
           onClick={() => {
             const id = nextBlockId(blocks);
             void saveCore((core) => {

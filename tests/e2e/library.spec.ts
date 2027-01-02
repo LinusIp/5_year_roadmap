@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { FIRST_DAY, open, pickStatus, reload } from './helpers.ts';
+import { FIRST_DAY, open, pickFilter, pickStatus, reload } from './helpers.ts';
 
 test.use({ timezoneId: 'Asia/Tashkent' });
 
@@ -21,8 +21,7 @@ test.describe('library', () => {
     await page.getByRole('button', { name: /^Browse all/ }).click();
     await page.getByRole('button', { name: /^[\d,]+ Courses$/ }).click();
     await expect(page).toHaveURL(/type=course/);
-    await page.getByRole('button', { name: 'Track', exact: true }).click();
-    await page.getByRole('dialog', { name: 'Track' }).getByRole('button', { name: 'Embedded' }).click();
+    await pickFilter(page, 'Track', 'Embedded');
     await expect(page).toHaveURL(/track=embedded/);
     await expect(page.getByRole('button', { name: /^18\.06/ })).toBeHidden();
     await expect(page.getByText(/^[\d,]+ of [\d,]+$/)).toBeVisible();

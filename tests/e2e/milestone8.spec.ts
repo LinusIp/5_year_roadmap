@@ -29,6 +29,8 @@ test.describe('reviews', () => {
     await sheet.getByRole('button', { name: 'Mark this week reviewed' }).click();
     await expect(sheet.getByText('Reviewed on 21 September.')).toBeVisible();
     await expect(sheet.getByRole('link', { name: /Next week's build/ })).toHaveAttribute('href', /plan\/pick\?week=next/);
+    // The button that had the focus is gone: the focus stays in the sheet.
+    await expect(sheet.getByRole('button', { name: 'Close' })).toBeFocused();
 
     await reload(page);
     await expect(sheet.getByRole('textbox', { name: 'What changes next week' })).toHaveValue('Hugging Face first.');
@@ -73,19 +75,20 @@ test.describe('settings', () => {
   });
 
   test('block minutes drive Today, and a bad threshold is refused', async ({ page }) => {
-    await open(page, './#/settings');
+    await open(page, './#/settings?section=blocks');
     await page.getByRole('button', { name: /^Block A · GameDevHQ/ }).click();
     const sheet = page.getByRole('dialog', { name: 'Block A' });
     await sheet.getByRole('textbox', { name: 'Minutes a day' }).fill('180');
     await sheet.getByRole('textbox', { name: 'Minutes a day' }).blur();
     await sheet.getByRole('button', { name: 'Close' }).click();
+    await open(page, './#/settings?section=schedule');
     await expect(page.getByText('Schedule · 77 h this week')).toBeVisible();
 
     await open(page, './');
-    await expect(page.getByText(/^0 m of 11 h today/)).toBeVisible();
+    await expect(page.getByText('Planned today: 11 h.')).toBeVisible();
     await expect(nowCard(page).getByText(/0 m of 3 h/)).toBeVisible();
 
-    await open(page, './#/settings');
+    await open(page, './#/settings?section=streak');
     const level2 = page.getByRole('textbox', { name: 'Level 2 from, min' });
     await level2.fill('500');
     await level2.blur();
@@ -103,7 +106,7 @@ test.describe('settings', () => {
     await page.getByRole('dialog', { name: 'How was today?' }).getByRole('textbox', { name: 'One line about today' }).fill('A good first day.');
     await page.getByRole('dialog', { name: 'How was today?' }).getByRole('textbox', { name: 'One line about today' }).blur();
 
-    await open(page, './#/settings');
+    await open(page, './#/settings?section=backup');
     const [firstDownload] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export everything' }).click()]);
     expect(firstDownload.suggestedFilename()).toBe('atlas-backup-2026-09-21.json');
     const first = readFileSync((await firstDownload.path())!, 'utf8');
@@ -116,7 +119,7 @@ test.describe('settings', () => {
     await open(page, './');
     await expect(page.getByText(/^0 m of 10 h today/)).toBeVisible();
 
-    await open(page, './#/settings');
+    await open(page, './#/settings?section=backup');
     await page.getByLabel('Backup file to import').setInputFiles((await firstDownload.path())!);
     await page.getByRole('button', { name: 'Replace', exact: true }).click();
     await expect(page.getByText(/Restored \d+ records/)).toBeVisible();
@@ -131,7 +134,7 @@ test.describe('settings', () => {
   });
 
   test('a file that is not a backup changes nothing', async ({ page }) => {
-    await open(page, './#/settings');
+    await open(page, './#/settings?section=backup');
     await page.getByLabel('Backup file to import').setInputFiles({ name: 'notes.json', mimeType: 'application/json', buffer: Buffer.from('{"hello":"world"}') });
     await page.getByRole('button', { name: 'Replace', exact: true }).click();
     await expect(page.getByText(/Nothing was changed\. This JSON file is not an Atlas backup\./)).toBeVisible();

@@ -118,7 +118,7 @@ for (const theme of ['light', 'dark'] as const) {
     await page.clock.install({ time: MORNING });
     await zoomcampFirstInLaneC(page);
     if (theme === 'dark') {
-      await open(page, './#/settings');
+      await open(page, './#/settings?section=theme');
       await page.getByRole('radio', { name: 'Dark' }).click();
       await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     }

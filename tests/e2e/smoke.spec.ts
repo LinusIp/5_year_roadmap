@@ -21,7 +21,7 @@ for (const theme of ['light', 'dark'] as const) {
   test('every screen passes an automated accessibility audit, ' + theme + ' theme', async ({ page }) => {
     test.setTimeout(150_000);
     if (theme === 'dark') {
-      await open(page, './#/settings');
+      await open(page, './#/settings?section=theme');
       await page.getByRole('radio', { name: 'Dark' }).click();
       await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     }
@@ -90,13 +90,13 @@ test.describe('keyboard shortcuts', () => {
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
 
-    await open(page, './#/settings');
+    await open(page, './#/settings?section=keyboard');
     const toggle = page.getByRole('switch', { name: 'Use single-key shortcuts' });
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-checked', 'false');
     await page.locator('main').focus();
     await page.keyboard.press('r');
-    await expect(page.getByRole('heading', { level: 1, name: 'Settings' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Backup and about' })).toBeVisible();
     await reload(page);
     await expect(page.getByRole('switch', { name: 'Use single-key shortcuts' })).toHaveAttribute('aria-checked', 'false');
   });
@@ -124,8 +124,14 @@ test('the heatmap is one tab stop, and the arrow keys move through the days', as
 
 test('an empty search offers a way back', async ({ page }) => {
   await open(page, './#/library?q=zzzqqq');
-  await expect(page.getByText('No matches. Clear filters.')).toBeVisible();
-  await page.getByRole('button', { name: 'Clear filters' }).click();
-  await expect(page.getByText('No matches. Clear filters.')).toHaveCount(0);
+  await expect(page.getByText('No results for “zzzqqq”.')).toBeVisible();
+  // It can also be added by hand, the form starting with what was searched for.
+  await page.getByRole('button', { name: 'Add it yourself' }).click();
+  const form = page.getByRole('dialog', { name: 'Add a resource' });
+  await expect(form.getByRole('textbox', { name: 'Title' })).toHaveValue('zzzqqq');
+  await page.keyboard.press('Escape');
+  await expect(form).toHaveCount(0);
+  await page.getByRole('button', { name: 'Clear search' }).click();
+  await expect(page.getByText(/^No results/)).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Your paths' })).toBeVisible();
 });

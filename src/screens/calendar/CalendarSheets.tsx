@@ -34,15 +34,16 @@ import { blockShort, dateTitle, nameOf, span } from '../parts/text.ts';
 import { calendarEdit } from './edit.ts';
 import { itemOf } from './model.ts';
 import { formatWindow } from '../../lib/clock-plan.ts';
+import { useFocusInvalid } from '../../hooks/useFocusInvalid.ts';
 
 const LENGTHS = Array.from({ length: 48 }, (_, i) => (i + 1) * 15);
 
 /** A time field: the device's own time picker, in 15-minute steps. */
 function TimeInput({ label, value, onChange }: { label: string; value: number; onChange: (minutes: number) => void }) {
   return (
-    <label className="flex flex-col gap-1.5">
+    <label className="flex min-w-0 flex-col gap-1.5">
       <span className="text-meta font-semibold text-ink2">{label}</span>
-      <input type="time" step={900} value={hm(value)} onChange={(e) => e.target.value && onChange(parseHm(e.target.value))} className="well h-12 rounded-pill px-4 text-body text-ink" />
+      <input type="time" step={900} value={hm(value)} onChange={(e) => e.target.value && onChange(parseHm(e.target.value))} className="well h-12 w-full min-w-0 rounded-knob border border-[var(--outline)] px-4 text-body text-ink" />
     </label>
   );
 }
@@ -50,9 +51,9 @@ function TimeInput({ label, value, onChange }: { label: string; value: number; o
 function LengthSelect({ label, value, onChange }: { label: string; value: number; onChange: (minutes: number) => void }) {
   const options = LENGTHS.includes(value) ? LENGTHS : [...LENGTHS, value].sort((a, b) => a - b);
   return (
-    <label className="flex flex-col gap-1.5">
+    <label className="flex min-w-0 flex-col gap-1.5">
       <span className="text-meta font-semibold text-ink2">{label}</span>
-      <select value={value} onChange={(e) => onChange(Number(e.target.value))} className="well h-12 rounded-pill px-4 text-body text-ink">
+      <select value={value} onChange={(e) => onChange(Number(e.target.value))} className="well h-12 w-full min-w-0 rounded-knob border border-[var(--outline)] px-4 text-body text-ink">
         {options.map((m) => (
           <option key={m} value={m}>
             {span(m)}
@@ -126,7 +127,6 @@ export function BlockSheet({ atlas, ctx, sheet, today, onClose }: { atlas: Atlas
       <Sheet
         open={sheet !== null && !pickingItem && !editingLog}
         title={name}
-        aside={dateTitle(date) + (placed ? ' · ' + formatWindow(placed.start, placed.minutes) : '')}
         onClose={onClose}
         footer={
           <Button variant="filled" className="w-full" onClick={save}>
@@ -134,6 +134,7 @@ export function BlockSheet({ atlas, ctx, sheet, today, onClose }: { atlas: Atlas
           </Button>
         }
       >
+        <p className="text-meta text-ink2">{dateTitle(date) + (placed ? ' · ' + formatWindow(placed.start, placed.minutes) : '')}</p>
         <div className="grid grid-cols-2 gap-3">
           <TimeInput label="Starts" value={start} onChange={setStart} />
           <LengthSelect label="Length" value={minutes} onChange={setMinutes} />
@@ -145,6 +146,7 @@ export function BlockSheet({ atlas, ctx, sheet, today, onClose }: { atlas: Atlas
           <Row
             title={'Apply to every ' + everyLabel}
             meta={daily ? 'Saves the time and length in the daily schedule, from today on' : 'Saves the time and length in the day’s template, from today on'}
+            metaWraps
             toggle={{ on: every, onChange: setEvery }}
           />
         </RowList>
@@ -162,7 +164,7 @@ export function BlockSheet({ atlas, ctx, sheet, today, onClose }: { atlas: Atlas
         <div className="flex items-end gap-3">
           <label className="flex min-w-0 flex-1 flex-col gap-1.5">
             <span className="text-meta font-semibold text-ink2">Move to another date</span>
-            <input type="date" value={moveTo} onChange={(e) => setMoveTo(e.target.value)} className="well h-12 rounded-pill px-4 text-body text-ink" />
+            <input type="date" value={moveTo} onChange={(e) => setMoveTo(e.target.value)} className="well h-12 w-full min-w-0 rounded-knob border border-[var(--outline)] px-4 text-body text-ink" />
           </label>
           <Button
             disabled={!moveTo || moveTo === date}
@@ -199,6 +201,8 @@ export function AddSheet({ atlas, sheet, onClose }: { atlas: Atlas; sheet: { dat
   const [start, setStart] = useState(sheet?.minute ?? 9 * 60);
   const [minutes, setMinutes] = useState(60);
   const [title, setTitle] = useState('');
+  const [problem, setProblem] = useState<{ text: string } | null>(null);
+  useFocusInvalid(problem);
   const [weekly, setWeekly] = useState(false);
   useEffect(() => {
     setStart(sheet?.minute ?? 9 * 60);
@@ -210,7 +214,8 @@ export function AddSheet({ atlas, sheet, onClose }: { atlas: Atlas; sheet: { dat
   const free = core.blocks.filter((b) => !planned.has(b.id));
 
   return (
-    <Sheet open title={'Add at ' + hm(start)} aside={dateTitle(date)} onClose={onClose}>
+    <Sheet open title={'Add at ' + hm(start)} onClose={onClose}>
+      <p className="text-meta text-ink2">{dateTitle(date)}</p>
       <SegmentedControl
         label="What to add"
         value={kind}
@@ -247,15 +252,15 @@ export function AddSheet({ atlas, sheet, onClose }: { atlas: Atlas; sheet: { dat
         ))}
       {kind === 'busy' && (
         <>
-          <TextField label="What" value={title} onChange={setTitle} hint="A class, work, an appointment. Blocks move out of its way." />
+          <TextField label="What" value={title} onChange={(v) => { setTitle(v); setProblem(null); }} error={problem?.text ?? null} hint="A class, work, an appointment. Blocks move out of its way." />
           <RowList>
             <Row title={'Every ' + dayName(date)} meta="Repeats weekly from this date" toggle={{ on: weekly, onChange: setWeekly }} />
           </RowList>
           <Button
             variant="filled"
             className="w-full"
-            disabled={!title.trim()}
             onClick={() => {
+              if (!title.trim()) return setProblem({ text: 'Say what you are busy with.' });
               const event: BusyEvent = weekly
                 ? { id: 'busy-' + Date.now().toString(36), title: title.trim(), start: hm(start), minutes, weekday: weekday(date), from: date }
                 : { id: 'busy-' + Date.now().toString(36), title: title.trim(), start: hm(start), minutes, date };

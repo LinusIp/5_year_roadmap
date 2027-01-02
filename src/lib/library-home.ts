@@ -43,6 +43,11 @@ export const PATHS: readonly PathDef[] = [
   { id: 'robotics', name: 'Robotics', tracks: ['robotics'] },
   { id: 'hardware', name: 'Hardware and chip design', tracks: ['hardware'] },
   { id: 'quantum', name: 'Quantum computing', tracks: ['quantum'] },
+  { id: 'business', name: 'Business and finance', tracks: ['business'] },
+  { id: 'society', name: 'Society, law and education', tracks: ['society'] },
+  { id: 'world-languages', name: 'World languages', tracks: ['world-languages'] },
+  { id: 'arts', name: 'Design, music and arts', tracks: ['arts'] },
+  { id: 'trades', name: 'Skilled trades and safety', tracks: ['trades'] },
 ];
 
 /** Paths that became part of another: "Electrical and embedded" and "Mechanical" are the `engineering` path (ATLAS-LIBRARY). */

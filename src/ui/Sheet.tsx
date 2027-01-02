@@ -99,19 +99,19 @@ export function Sheet({ open, title, onClose, children, footer, aside, scrollKey
         // A tap on the backdrop lands on the dialog element itself.
         if (e.target === ref.current) close();
       }}
-      className="mx-auto mb-0 mt-auto max-h-[90dvh] w-full max-w-[640px] rounded-t-[32px] bg-bg p-0 text-ink sm:mb-6 sm:rounded-[32px]"
+      className="mx-auto mb-0 mt-auto max-h-[90dvh] w-full max-w-[640px] rounded-t-tile bg-bg p-0 text-ink sm:mb-6 sm:rounded-tile"
     >
       {open && (
         <div className="flex max-h-[90dvh] flex-col">
-          <div aria-hidden="true" className="well mx-auto mt-2.5 h-[5px] w-10 rounded-pill" />
+          <div aria-hidden="true" className="mx-auto mt-2.5 bg-[var(--rule)] h-[5px] w-10 rounded-pill" />
           <header className="flex items-start justify-between gap-3 px-5 pb-2 pt-3">
-            <h2 id={titleId} className="min-w-0 flex-1 pt-2 text-[1.375rem] font-semibold leading-tight">
+            <h2 id={titleId} className="min-w-0 flex-1 pt-2 text-card font-black">
               {title}
             </h2>
-            {aside && <span className="shrink-0 self-center">{aside}</span>}
+            {aside && <span className="max-w-[45%] self-center text-right">{aside}</span>}
             <Button variant="icon" icon="x" label="Close" onClick={close} />
           </header>
-          <div ref={body} className="min-h-0 flex-1 overflow-y-auto px-5 pb-6 pt-2 [overflow-anchor:none] [&>*+*]:mt-[18px]" onScroll={scrollKey ? (e) => saveScroll(scrollKey, e.currentTarget.scrollTop) : undefined}>
+          <div ref={body} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-6 pt-2 [overflow-anchor:none] [&>*+*]:mt-[18px]" onScroll={scrollKey ? (e) => saveScroll(scrollKey, e.currentTarget.scrollTop) : undefined}>
             <InSheet.Provider value={true}>{children}</InSheet.Provider>
             <UndoToast inSheet />
           </div>

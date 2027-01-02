@@ -185,7 +185,7 @@ export function FocusPlayer() {
   const style = docked ? undefined : { top: box.top, left: box.left, width: box.width, height: box.height };
   return (
     <div
-      className={docked ? 'fixed bottom-[calc(1.5rem+68px+12px+env(safe-area-inset-bottom))] right-5 z-20 flex w-[min(100vw-2.5rem,20rem)] flex-col gap-2 sm:right-6' : 'absolute z-10'}
+      className={docked ? 'fixed bottom-[calc(var(--tab-bar)+12px)] right-5 z-20 flex w-[min(100vw-2.5rem,20rem)] flex-col gap-2 sm:right-6' : 'absolute z-10'}
       style={style}
       data-focus-player={docked ? 'docked' : 'tile'}
       aria-label={'Now playing: ' + player.session!.title + ' by ' + player.session!.channel}

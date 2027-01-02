@@ -11,7 +11,7 @@ const CANVAS = { dark: '#2B2F36', light: '#E6EAE7' } as const;
 const SCENE_TOKENS = [
   '--paper', '--sd', '--dbg', '--dsf', '--dtx', '--dtx2', '--dac',
   '--l0', '--l1', '--l2', '--l3', '--l4', '--t0', '--t1', '--t2', '--t3', '--t4', '--x0', '--x1', '--x2', '--x3', '--x4', '--d0', '--d1', '--d2', '--d3', '--d4',
-  '--bg', '--hi', '--lo', '--edge', '--ink', '--ink2', '--ink3', '--blue', '--blue-deep', '--blue-soft', '--ice', '--ice-top', '--ice-deep', '--ice-soft', '--on-blue', '--on-ice',
+  '--bg', '--card', '--sunk', '--rule', '--outline', '--hi', '--lo', '--edge', '--ink', '--ink2', '--ink3', '--blue', '--blue-deep', '--blue-soft', '--ice', '--ice-top', '--ice-deep', '--ice-soft', '--on-blue', '--on-ice',
   '--deco', '--dash', '--ramp-0', '--ramp-1', '--ramp-2', '--ramp-3', '--ramp-4', '--gloss', '--scrim',
 ];
 

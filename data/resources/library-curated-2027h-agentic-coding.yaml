@@ -1,0 +1,1726 @@
+# Software development with AI agents as practised at the end of 2026 (106 rows): coding agents, context engineering,
+# Agent Skills, workflow collections, plugins and hooks, parallel and cloud agents, harnesses, the Model Context
+# Protocol, spec-driven development, evaluation, code review, agent security and cost. Added by the library curator,
+# 2027-01-02; every page was opened that day, every repository read from a shallow clone,
+# and the single talks checked by title and channel.
+
+# ---- First steps with a coding agent (9)
+
+- id: "claude-code-101-coursera"
+  title: "Claude Code 101"
+  provider: "Anthropic Academy on Coursera"
+  type: "course"
+  url: "https://www.coursera.org/learn/claude-code-101"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intro"
+  cost: "free"
+  note: "Free with an account; needs a paid Claude plan or an API key"
+  estHours: 2
+  summary: "Four modules of readings for people new to software or to coding agents: what Claude Code is, a first prompt, daily workflows, then customising it."
+  quality: 4
+  tags: [agentic-coding, beginner-path]
+
+- id: "claude-code-quickstart"
+  title: "Claude Code: Quickstart"
+  provider: "Anthropic (Claude Code Docs)"
+  type: "tutorial"
+  url: "https://code.claude.com/docs/en/quickstart"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Install the agent, ask it about a codebase, make a first code change and commit it with Git, step by step."
+  quality: 4
+  tags: [agentic-coding, beginner-path]
+  note: "Free guide; needs a paid Claude plan or a Console account"
+
+- id: "skills-getting-started-copilot"
+  title: "Getting Started with GitHub Copilot (GitHub Skills)"
+  short: "GitHub Skills: Copilot start"
+  provider: "GitHub Skills"
+  type: "practice"
+  url: "https://github.com/skills/getting-started-with-github-copilot"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intro"
+  cost: "free"
+  note: "Free lesson; needs a GitHub Copilot plan"
+  estHours: 1
+  summary: "An exercise of under an hour in a ready Codespace: explain, plan and write changes to a small school website with Copilot."
+  quality: 4
+  tags: [agentic-coding, beginner-path]
+
+- id: "copilot-cli-for-beginners"
+  title: "GitHub Copilot CLI for Beginners"
+  short: "Copilot CLI for Beginners"
+  provider: "GitHub"
+  type: "course"
+  url: "https://github.com/github/copilot-cli-for-beginners"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intro"
+  cost: "free"
+  note: "Free lesson; needs a GitHub Copilot plan"
+  estHours: 6
+  summary: "Eight chapters improving one Python book app from the terminal: setup, context, workflows, custom agents, skills and MCP servers, then all of it together."
+  quality: 4
+  tags: [agentic-coding, beginner-path]
+
+- id: "ms-learn-copilot-fundamentals-1"
+  title: "GitHub Copilot Fundamentals Part 1 of 2"
+  short: "Copilot Fundamentals, part 1"
+  provider: "Microsoft Learn"
+  type: "course"
+  url: "https://learn.microsoft.com/en-us/training/paths/copilot/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 7
+  summary: "Learning path of short modules with exercises and checks: responsible use, prompting, Copilot Spaces and advanced Copilot features."
+  quality: 4
+  tags: [agentic-coding, beginner-path]
+
+- id: "vanderbilt-claude-code-software-engineering"
+  title: "Claude Code: Software Engineering with Generative AI Agents"
+  short: "Vanderbilt: Claude Code"
+  provider: "Vanderbilt University (Jules White) on Coursera"
+  type: "course"
+  url: "https://www.coursera.org/learn/claude-code"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 5
+  summary: "Six modules on directing an agent like a tech lead: CLAUDE.md files, reusable commands, several solution attempts, and parallel branches with worktrees."
+  quality: 4
+  tags: [agentic-coding, git]
+  note: "Needs a paid plan that includes Claude Code"
+
+- id: "how-claude-code-works"
+  title: "How Claude Code works"
+  provider: "Anthropic (Claude Code Docs)"
+  type: "article"
+  url: "https://code.claude.com/docs/en/how-claude-code-works"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "Plain account of the agentic loop, the built-in tools, sessions, checkpoints and permissions: the mental model to have before delegating real work."
+  quality: 4
+  tags: [agentic-coding, agent-harness]
+
+- id: "to-vibe-or-not-to-vibe"
+  title: "To vibe or not to vibe"
+  provider: "Birgitta Böckeler, Thoughtworks / martinfowler.com"
+  type: "article"
+  url: "https://martinfowler.com/articles/exploring-gen-ai/to-vibe-or-not-vibe.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 0.25
+  summary: "A simple way to decide how closely to review AI-written code: how likely it is wrong, what that would cost, and whether you would notice."
+  quality: 4
+  tags: [agentic-coding, code-review]
+
+- id: "karpathy-software-is-changing-again"
+  title: "Andrej Karpathy: Software Is Changing (Again)"
+  short: "Software Is Changing (Again)"
+  provider: "Andrej Karpathy, Y Combinator"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=LCEmiRjPEtQ"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 0.75
+  summary: "Karpathy's 2025 talk on programming language models in plain English, what these models are like to work with, and keeping a human in the loop."
+  quality: 4
+  tags: [agentic-coding, beginner-path]
+
+# ---- Working well with an agent every day (7)
+
+- id: "claude-code-in-action-coursera"
+  title: "Claude Code in Action"
+  provider: "Anthropic Academy on Coursera"
+  type: "course"
+  url: "https://www.coursera.org/learn/claude-code-in-action"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 1
+  summary: "Five short modules on hands-off work: steering long sessions, CLAUDE.md rules, hooks that enforce hard rules, and autonomous and parallel runs."
+  quality: 4
+  after: [claude-code-101-coursera]
+  tags: [agentic-coding, agent-harness]
+
+- id: "stanford-cs146s-assignments"
+  title: "CS146S: The Modern Software Developer, assignments (Fall 2026)"
+  short: "Stanford CS146S assignments"
+  provider: "Stanford University (Mihail Eric)"
+  type: "problems"
+  url: "https://github.com/mihail911/modern-software-dev-assignments"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  note: "Free; you pay for the coding agent you use"
+  estHours: 40
+  summary: "Six weekly assignments: dissect a real agent trace, build an MCP server with OAuth, write a skill, make a repository agent-ready, and cut agent cost."
+  quality: 4
+  tags: [agentic-coding, agent-skills, mcp, context-engineering]
+
+- id: "claude-code-common-workflows"
+  title: "Claude Code: Common workflows"
+  short: "Claude Code workflows"
+  provider: "Anthropic (Claude Code Docs)"
+  type: "tutorial"
+  url: "https://code.claude.com/docs/en/common-workflows"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Worked recipes for exploring unfamiliar code, fixing bugs, refactoring, testing, planning before editing and piping the agent into scripts."
+  quality: 4
+  tags: [agentic-coding, refactoring, debugging]
+
+- id: "garg-reduce-friction-ai-patterns"
+  title: "Patterns for Reducing Friction in AI-Assisted Development"
+  short: "Reducing friction with AI"
+  provider: "Rahul Garg, Thoughtworks / martinfowler.com"
+  type: "article"
+  url: "https://martinfowler.com/articles/reduce-friction-ai/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Series (2026) of five patterns borrowed from good pair programming: onboarding, design talk and shared standards applied to a coding assistant."
+  quality: 4
+  tags: [agentic-coding, context-engineering]
+
+- id: "codex-iterating-development-workflows"
+  title: "Iterating Development Workflows with Codex"
+  short: "Iterating workflows, Codex"
+  provider: "OpenAI Cookbook"
+  type: "tutorial"
+  url: "https://developers.openai.com/cookbook/examples/codex/workflow_review/readme"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Turns a repeated correction to the agent into a check you can run, using a plan file, a build log and then a skill (updated August 2026)."
+  quality: 4
+  tags: [agentic-coding, agent-harness]
+
+- id: "code-with-claude-2026-london"
+  title: "Code with Claude 2026 | London"
+  short: "Code with Claude 2026 London"
+  provider: "Anthropic (Claude on YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLmWCw1CzcFilPJdvw6scjHjbBripZWFps"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 18
+  summary: "Conference playlist of 37 sessions, among them how the Claude Code team works, skill or subagent, agent memory, evals for taste, and company case studies."
+  quality: 4
+  tags: [agentic-coding, agent-evals, multi-agent]
+
+- id: "horthy-no-vibes-allowed"
+  title: "No Vibes Allowed: Solving Hard Problems in Complex Codebases"
+  short: "No Vibes Allowed"
+  provider: "Dex Horthy (HumanLayer), AI Engineer"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=rmvDxxNubIg"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.4
+  summary: "Talk on making agents useful in large old codebases: research, plan, implement, and compact the context on purpose between the steps."
+  quality: 4
+  tags: [agentic-coding, context-engineering]
+
+# ---- Open agents whose code is worth reading (3)
+
+- id: "opencode-repo"
+  title: "OpenCode"
+  provider: "Anomaly (open source)"
+  type: "repo"
+  url: "https://github.com/anomalyco/opencode"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Open-source coding agent for the terminal and desktop that works with many model providers; MIT licence, active at the end of 2026."
+  quality: 4
+  tags: [agentic-coding, agent-harness]
+
+- id: "pi-agent-harness"
+  title: "Pi"
+  short: "Pi agent harness"
+  provider: "Earendil Works (open source)"
+  type: "repo"
+  url: "https://github.com/earendil-works/pi"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "A deliberately small TypeScript agent harness with extensions, skills, an SDK and an RPC mode: readable enough to study and adapt. MIT licence."
+  quality: 4
+  tags: [agent-harness, agentic-coding, typescript]
+
+- id: "openhands-software-agent-sdk"
+  title: "OpenHands Software Agent SDK"
+  short: "OpenHands Agent SDK"
+  provider: "OpenHands"
+  type: "repo"
+  url: "https://github.com/OpenHands/software-agent-sdk"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 10
+  summary: "Python, TypeScript and REST interfaces for building agents that edit and run code, locally or in Docker and Kubernetes workspaces, with many examples. MIT."
+  quality: 4
+  tags: [agent-harness, agentic-coding, python]
+
+# ---- Context engineering and memory files (6)
+
+- id: "agents-md-format"
+  title: "AGENTS.md"
+  provider: "AGENTS.md (open format)"
+  type: "repo"
+  url: "https://github.com/agentsmd/agents.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "The open format many coding agents read for project instructions: commands, tests and pull request rules, with a minimal example to copy."
+  priority: 1
+  quality: 5
+  tags: [context-engineering, agentic-coding]
+
+- id: "claude-code-memory"
+  title: "How Claude remembers your project (CLAUDE.md and AGENTS.md)"
+  short: "Claude Code memory files"
+  provider: "Anthropic (Claude Code Docs)"
+  type: "tutorial"
+  url: "https://code.claude.com/docs/en/memory"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "What to put in CLAUDE.md or AGENTS.md, how nested files and rules load, and how automatic memory works beside them."
+  quality: 4
+  tags: [context-engineering]
+
+- id: "claude-code-context-window"
+  title: "Explore the context window"
+  short: "Context window simulation"
+  provider: "Anthropic (Claude Code Docs)"
+  type: "practice"
+  url: "https://code.claude.com/docs/en/context-window"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "Interactive timeline of a session filling its context window: what loads on its own, what each file read costs, and what survives compaction."
+  quality: 4
+  tags: [context-engineering]
+
+- id: "claude-code-large-codebases"
+  title: "Set up Claude Code in a monorepo or large codebase"
+  short: "Agents in large codebases"
+  provider: "Anthropic (Claude Code Docs)"
+  type: "tutorial"
+  url: "https://code.claude.com/docs/en/large-codebases"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "Keeps an agent focused in a big repository: layered CLAUDE.md files, sparse worktrees, language-server plugins and skills per package."
+  quality: 4
+  tags: [context-engineering, agentic-coding]
+
+- id: "evaluating-agents-md-paper"
+  title: "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?"
+  short: "Evaluating AGENTS.md"
+  provider: "Gloaguen et al., arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/2602.11988"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Tests context files on real issues: they generally did not raise success and added over 20% to cost. Useful for stating non-standard practices, but measure before relying on them (2026)."
+  quality: 4
+  tags: [context-engineering, agent-evals]
+
+- id: "complexity-trap-observation-masking"
+  title: "The Complexity Trap: Simple Observation Masking Is as Efficient as LLM Summarization for Agent Context Management"
+  short: "The Complexity Trap"
+  provider: "Lindenbauer et al., arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/2508.21433"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Shows on SWE-bench Verified that hiding old tool output halves cost and matches summarising the history, a strong baseline for any harness."
+  quality: 4
+  tags: [context-engineering, agent-harness]
+
+# ---- Agent Skills: the format, writing them, testing them (11)
+
+- id: "agent-skills-specification"
+  title: "Agent Skills Specification"
+  provider: "Agent Skills (open format)"
+  type: "article"
+  url: "https://agentskills.io/specification"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "The open standard itself: folder layout, SKILL.md fields, optional scripts and references, and how content is disclosed in stages."
+  priority: 1
+  quality: 5
+  reference: true
+  tags: [agent-skills]
+
+- id: "agent-skills-quickstart"
+  title: "Agent Skills: Quickstart"
+  provider: "Agent Skills (open format)"
+  type: "tutorial"
+  url: "https://agentskills.io/skill-creation/quickstart"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "Write a first skill by hand and watch an agent in VS Code pick it up: one folder, one SKILL.md file."
+  quality: 4
+  tags: [agent-skills, beginner-path]
+
+- id: "anthropic-intro-agent-skills-coursera"
+  title: "Introduction to agent skills"
+  short: "Intro to agent skills"
+  provider: "Anthropic Academy on Coursera"
+  type: "course"
+  url: "https://www.coursera.org/learn/introduction-to-agent-skills"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intro"
+  cost: "free"
+  note: "Free with an account"
+  estHours: 2
+  summary: "Short course on creating a first skill, writing a description that triggers, and choosing between skills, CLAUDE.md, hooks and subagents (September 2026)."
+  quality: 4
+  tags: [agent-skills, beginner-path]
+
+- id: "agent-skills-best-practices"
+  title: "Best practices for skill creators"
+  short: "Skill creation practices"
+  provider: "Agent Skills (open format)"
+  type: "article"
+  url: "https://agentskills.io/skill-creation/best-practices"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.75
+  summary: "Start from real expertise, refine against real runs, spend context carefully and match how strict the instructions are to the task."
+  quality: 4
+  after: [agent-skills-quickstart]
+  tags: [agent-skills, context-engineering]
+
+- id: "agent-skills-optimizing-descriptions"
+  title: "Optimizing skill descriptions"
+  short: "Skill descriptions"
+  provider: "Agent Skills (open format)"
+  type: "tutorial"
+  url: "https://agentskills.io/skill-creation/optimizing-descriptions"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Makes a skill trigger when it should and stay quiet when it should not, using test queries with a train and validation split."
+  quality: 4
+  tags: [agent-skills, agent-evals]
+
+- id: "agent-skills-evaluating"
+  title: "Evaluating skill output quality"
+  short: "Evaluating skills"
+  provider: "Agent Skills (open format)"
+  type: "tutorial"
+  url: "https://agentskills.io/skill-creation/evaluating-skills"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "A working method for testing skills: design cases, run with and without the skill, write assertions, grade, aggregate and iterate."
+  quality: 4
+  tags: [agent-skills, agent-evals]
+
+- id: "openai-eval-skills"
+  title: "Testing Agent Skills Systematically with Evals"
+  short: "Testing skills with evals"
+  provider: "OpenAI"
+  type: "tutorial"
+  url: "https://developers.openai.com/blog/eval-skills"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "Seven steps (January 2026) from a definition of success to small prompt sets, deterministic graders and rubric checks over Codex traces."
+  quality: 4
+  tags: [agent-skills, agent-evals]
+
+- id: "claude-code-skills-docs"
+  title: "Extend Claude with skills"
+  short: "Claude Code skills guide"
+  provider: "Anthropic (Claude Code Docs)"
+  type: "tutorial"
+  url: "https://code.claude.com/docs/en/skills"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The full guide to skills in Claude Code: where they load, arguments, dynamic context, running in a subagent, and evaluating and revising them."
+  quality: 4
+  tags: [agent-skills]
+
+- id: "openai-skills-oss-maintenance"
+  title: "Using skills to accelerate OSS maintenance"
+  short: "Skills for OSS maintenance"
+  provider: "OpenAI"
+  type: "article"
+  url: "https://developers.openai.com/blog/skills-agents-sdk"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.75
+  summary: "How the Agents SDK team keeps its workflows as skills in the repository: descriptions, scripts, integration tests, release checks and CI review."
+  quality: 4
+  tags: [agent-skills, ci-cd]
+
+- id: "skillsbench-paper"
+  title: "SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks"
+  short: "SkillsBench"
+  provider: "Li et al., arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/2602.12670"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "87 tasks run with and without skills: curated skills lift the pass rate from 33.9% to 50.5%, and small focused ones beat large bundles (2026)."
+  quality: 4
+  tags: [agent-skills, agent-evals]
+
+- id: "zhang-murag-build-skills-instead"
+  title: "Don't Build Agents, Build Skills Instead"
+  short: "Build skills, not agents"
+  provider: "Barry Zhang and Mahesh Murag (Anthropic), AI Engineer"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=CEvIs9y1uog"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 0.3
+  summary: "The creators' case for one general agent with a library of skills, rather than a separate agent for every domain."
+  quality: 4
+  tags: [agent-skills, agent-harness]
+
+# ---- Workflow and skill collections (each read in its repository) (9)
+
+- id: "superpowers-skills"
+  title: "Superpowers"
+  provider: "Jesse Vincent (open source)"
+  type: "repo"
+  url: "https://github.com/obra/superpowers"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Fifteen skills forming one method: brainstorm, written plan, test-driven work by subagents, review and verification. Runs on many agents; MIT licence."
+  quality: 4
+  tags: [agent-skills, agent-plugins, spec-driven]
+
+- id: "gstack-skills"
+  title: "gstack"
+  provider: "Garry Tan (open source)"
+  type: "repo"
+  url: "https://github.com/garrytan/gstack"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Commands for Claude Code, Codex and other agents that question an idea, review a branch and ship a pull request with its checks listed. MIT licence."
+  quality: 4
+  tags: [agent-skills, agentic-coding, code-review]
+  note: "Free; sends anonymous usage counts unless turned off"
+
+- id: "pstack-skills"
+  title: "pstack"
+  provider: "Lauren Tan, in Cursor's plugin repository"
+  type: "repo"
+  url: "https://github.com/cursor/plugins/tree/main/pstack"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Skill stack for Cursor, also installable in Claude Code, with a ten-part guide: engineering principles, playbooks, review panels, verification skills and overnight runs. MIT licence."
+  quality: 4
+  tags: [agent-skills, agent-plugins, agent-harness]
+
+- id: "mattpocock-skills"
+  title: "Skills For Real Engineers"
+  short: "Matt Pocock's skills"
+  provider: "Matt Pocock (open source)"
+  type: "repo"
+  url: "https://github.com/mattpocock/skills"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Small composable skills that leave you in control: interview me on the plan, spec to tickets, prototype, TDD, diagnose bugs, improve architecture. MIT."
+  quality: 4
+  tags: [agent-skills, spec-driven]
+
+- id: "addyosmani-agent-skills"
+  title: "Agent Skills: Production-grade engineering skills for AI coding agents"
+  short: "Addy Osmani's agent skills"
+  provider: "Addy Osmani (open source)"
+  type: "repo"
+  url: "https://github.com/addyosmani/agent-skills"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Skills and ten commands along the define, plan, build, verify, review and ship cycle, drawing on Software Engineering at Google. MIT licence."
+  quality: 4
+  tags: [agent-skills, testing, code-review]
+
+- id: "compound-engineering-plugin"
+  title: "Compound Engineering"
+  provider: "Every (Kieran Klaassen, Trevin Chow)"
+  type: "repo"
+  url: "https://github.com/EveryInc/compound-engineering-plugin"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Plugin of 34 skills around one loop: brainstorm, plan, build, review, then write down what was learned so the next change can read it. MIT licence."
+  quality: 4
+  tags: [agent-plugins, agent-skills, context-engineering]
+
+- id: "gsd-core"
+  title: "GSD Core"
+  provider: "Open GSD (open source)"
+  type: "repo"
+  url: "https://github.com/open-gsd/gsd-core"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Spec-driven framework that does research, planning and execution in fresh subagents so the main session stays small; the active successor of GSD. MIT."
+  quality: 4
+  tags: [spec-driven, context-engineering, multi-agent]
+
+- id: "trailofbits-skills"
+  title: "Trail of Bits Skills Marketplace"
+  short: "Trail of Bits skills"
+  provider: "Trail of Bits"
+  type: "repo"
+  url: "https://github.com/trailofbits/skills"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "A security firm's skills for auditing: differential review, variant analysis, static analysis, property testing and checks on agent workflows in Actions. CC BY-SA 4.0 licence."
+  quality: 4
+  tags: [agent-skills, agent-plugins, agent-safety]
+
+- id: "vercel-agent-skills"
+  title: "Vercel Agent Skills"
+  provider: "Vercel Labs"
+  type: "repo"
+  url: "https://github.com/vercel-labs/agent-skills"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Skills for web work: 40+ React and Next.js performance rules, interface guidelines covering accessibility, and documentation writing."
+  quality: 4
+  tags: [agent-skills, react, web-performance]
+
+# ---- Plugins and hooks (5)
+
+- id: "claude-code-create-plugin"
+  title: "Create a Claude Code plugin"
+  short: "Create a plugin"
+  provider: "Anthropic (Claude Code Docs)"
+  type: "tutorial"
+  url: "https://code.claude.com/docs/en/plugins/create"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Builds a plugin from an empty folder, tests it without a marketplace, and converts an existing .claude setup into something shareable."
+  quality: 4
+  tags: [agent-plugins]
+
+- id: "claude-code-plugin-evals"
+  title: "Test plugins with evals"
+  provider: "Anthropic (Claude Code Docs)"
+  type: "tutorial"
+  url: "https://code.claude.com/docs/en/plugin-evals"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Write eval cases for a plugin, run them against a no-plugin baseline, grade the results and make CI fail when the score drops."
+  quality: 4
+  tags: [agent-plugins, agent-evals]
+
+- id: "claude-plugins-official-repo"
+  title: "Claude Plugins (Anthropic's own)"
+  short: "Anthropic's own plugins"
+  provider: "Anthropic"
+  type: "repo"
+  url: "https://github.com/anthropics/claude-plugins-official"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Source of Anthropic's own plugins, useful as worked examples: code review, feature development, hookify, plugin-dev and skill-creator."
+  quality: 4
+  tags: [agent-plugins, agent-skills]
+
+- id: "claude-code-hooks-guide"
+  title: "Automate actions with hooks"
+  short: "Claude Code hooks guide"
+  provider: "Anthropic (Claude Code Docs)"
+  type: "tutorial"
+  url: "https://code.claude.com/docs/en/hooks-guide"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "Turns a rule into code the harness always runs: format after edits, block commands, notify, or have a model judge whether work is done."
+  quality: 4
+  tags: [agent-harness, agent-safety]
+
+- id: "probity-agent-rules"
+  title: "Probity"
+  provider: "Nizar Selander (open source)"
+  type: "repo"
+  url: "https://github.com/nizos/probity"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Checks every file write and command of a coding agent against your rules, with test-driven development built in; successor of TDD Guard. MIT licence."
+  quality: 4
+  tags: [agent-harness, testing]
+
+# ---- Subagents, parallel agents and worktrees (6)
+
+- id: "claude-code-custom-subagents"
+  title: "Create custom subagents"
+  provider: "Anthropic (Claude Code Docs)"
+  type: "tutorial"
+  url: "https://code.claude.com/docs/en/sub-agents"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "Define specialised helpers with their own instructions, tools and context, with worked examples of a code reviewer, a debugger, a data scientist and a database query validator."
+  quality: 4
+  tags: [multi-agent]
+
+- id: "claude-code-parallel-worktrees"
+  title: "Run parallel sessions with worktrees"
+  short: "Agents in git worktrees"
+  provider: "Anthropic (Claude Code Docs)"
+  type: "tutorial"
+  url: "https://code.claude.com/docs/en/worktrees"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Gives each agent its own git worktree so changes do not collide: creating, resuming and cleaning up, and isolating subagents the same way."
+  quality: 4
+  tags: [multi-agent, git]
+
+- id: "claude-code-dynamic-workflows"
+  title: "Orchestrate subagents at scale with dynamic workflows"
+  short: "Dynamic agent workflows"
+  provider: "Anthropic (Claude Code Docs)"
+  type: "tutorial"
+  url: "https://code.claude.com/docs/en/workflows"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.5
+  summary: "Many subagents driven by a script rather than by a model's turn-by-turn choices, for audits, large migrations and cross-checked research."
+  quality: 4
+  tags: [multi-agent, agent-harness]
+
+- id: "garg-orchestrators-tax"
+  title: "The Orchestrator's Tax"
+  provider: "Rahul Garg, Thoughtworks / martinfowler.com"
+  type: "article"
+  url: "https://martinfowler.com/articles/orchestrator-tax.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.5
+  summary: "Argues from one real incident that subagents pay off by protecting the main agent's working memory, not by speed, and gives rules for delegating."
+  quality: 4
+  tags: [multi-agent, context-engineering]
+
+- id: "science-scaling-agent-systems"
+  title: "Towards a Science of Scaling Agent Systems"
+  short: "Scaling agent systems"
+  provider: "Kim et al., arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/2512.08296"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Controlled study of 260 configurations of single and multi-agent designs that measures when coordination helps and when it costs more than it gives."
+  quality: 4
+  tags: [multi-agent, agent-evals]
+
+- id: "beads-agent-issue-tracker"
+  title: "Beads"
+  short: "Beads (bd)"
+  provider: "Steve Yegge; Gas City, Inc. and contributors"
+  type: "repo"
+  url: "https://github.com/gastownhall/beads"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Issue tracker built for agents: a dependency graph of tasks several agents can claim, in place of scattered markdown plans. MIT licence."
+  quality: 4
+  tags: [multi-agent, context-engineering]
+
+# ---- Background and cloud agents (2)
+
+- id: "skills-expand-team-copilot"
+  title: "Expand your team with Copilot (GitHub Skills)"
+  short: "Expand your team: Copilot"
+  provider: "GitHub Skills"
+  type: "practice"
+  url: "https://github.com/skills/expand-your-team-with-copilot"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  note: "Free lesson; needs Copilot Pro or higher"
+  estHours: 1
+  summary: "Exercise on GitHub itself: assign issues to the cloud agent, review what it did, give feedback, and run several issues at once."
+  quality: 4
+  after: [skills-getting-started-copilot]
+  tags: [agentic-coding, multi-agent]
+
+- id: "claude-code-github-actions"
+  title: "Claude Code GitHub Actions"
+  short: "Claude Code in CI"
+  provider: "Anthropic (Claude Code Docs)"
+  type: "tutorial"
+  url: "https://code.claude.com/docs/en/github-actions"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "Runs an agent in CI to answer mentions, turn issues into pull requests and do scheduled jobs, with permissions and cost advice."
+  quality: 4
+  tags: [ci-cd, agentic-coding]
+
+# ---- Building a harness and designing tools (8)
+
+- id: "claude-build-tool-using-agent"
+  title: "Tutorial: Build a tool-using agent"
+  short: "Build a tool-using agent"
+  provider: "Anthropic (Claude Platform Docs)"
+  type: "tutorial"
+  url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/build-a-tool-using-agent"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Five steps from a single tool call to a full loop with parallel calls and error handling, writing each layer before using the SDK's."
+  quality: 4
+  tags: [agent-harness, python]
+
+- id: "learn-claude-code-python"
+  title: "Learn Claude Code: Harness Engineering for Real Agents"
+  short: "Learn Claude Code (Python)"
+  provider: "shareAI Lab (open source)"
+  type: "course"
+  url: "https://github.com/shareAI-lab/learn-claude-code"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "Seventeen Python lessons adding one mechanism at a time: loop, permissions, hooks, subagents, skills, compaction, teams, MCP and a goal loop. MIT."
+  quality: 4
+  tags: [agent-harness, multi-agent, python]
+
+- id: "omahony-build-own-cli-coding-agent"
+  title: "Building your own CLI Coding Agent with Pydantic-AI"
+  short: "Build your own CLI agent"
+  provider: "Ben O'Mahony, Thoughtworks / martinfowler.com"
+  type: "tutorial"
+  url: "https://martinfowler.com/articles/build-own-coding-agent.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Grows a small agent for your own project step by step: running tests, adding instructions, then MCP servers and sandboxed Python (2025)."
+  quality: 4
+  tags: [agent-harness, mcp, python]
+
+- id: "boeckeler-maintainability-sensors"
+  title: "Maintainability sensors for coding agents"
+  short: "Sensors for coding agents"
+  provider: "Birgitta Böckeler, Thoughtworks / martinfowler.com"
+  type: "article"
+  url: "https://martinfowler.com/articles/sensors-for-coding-agents.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Practical follow-up to her harness article (2026): linting, dependency rules, coupling data and AI review as feedback that keeps code maintainable."
+  quality: 4
+  tags: [agent-harness, refactoring]
+
+- id: "jain-are-harnesses-worth-the-cost"
+  title: "Are Harnesses Worth the Cost?"
+  short: "Are harnesses worth it?"
+  provider: "Naresh Jain (founder of Specmatic) / martinfowler.com"
+  type: "article"
+  url: "https://martinfowler.com/articles/are-harnesses-worth-the-cost.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.75
+  summary: "Experiment (October 2026) on one Java service: a behavioural harness took a cheap model from 3 to 10 successes in 10 runs, but gave a frontier model no gain at about 7 times the cost. The harness uses the author's own tool, Specmatic."
+  quality: 4
+  tags: [agent-harness, agent-evals, testing]
+
+- id: "prakash-long-horizon-durable-execution"
+  title: "Long-horizon agents and durable execution"
+  short: "Durable execution, agents"
+  provider: "Kiran Prakash, Thoughtworks / martinfowler.com"
+  type: "article"
+  url: "https://martinfowler.com/articles/durable-execution-agents.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 2.5
+  summary: "How agents that run for days survive crashes: recorded steps and replay, the link to write-ahead logs, and why durable is not the same as correct (2026)."
+  quality: 4
+  tags: [agent-harness, architecture]
+
+- id: "anthropic-scaling-managed-agents"
+  title: "Scaling Managed Agents: Decoupling the brain from the hands"
+  short: "Scaling Managed Agents"
+  provider: "Anthropic"
+  type: "article"
+  url: "https://www.anthropic.com/research/managed-agents"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.5
+  summary: "Architecture of a hosted harness (April 2026): separate the model loop, the session log and the sandbox so each can fail or change on its own."
+  quality: 4
+  tags: [agent-harness, architecture]
+
+- id: "harness-engineering-eleven-systems"
+  title: "Harness Engineering: Anatomy, Architecture, and Evolution of Coding Agents -- A Source-Code Study of Eleven Systems"
+  short: "Anatomy of eleven harnesses"
+  provider: "Barbaste et al., arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/2609.00006"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Reads the source of eleven harnesses, Claude Code, Codex CLI, OpenHands, Pi and others, across seven subsystems from the loop to safety controls (2026)."
+  quality: 4
+  tags: [agent-harness, architecture]
+
+# ---- Model Context Protocol (11)
+
+- id: "mcp-for-beginners-microsoft"
+  title: "Model Context Protocol (MCP) for Beginners"
+  short: "MCP for Beginners"
+  provider: "Microsoft"
+  type: "course"
+  url: "https://github.com/microsoft/mcp-for-beginners"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "Free curriculum from a first server and client to OAuth, testing, deployment and scaling, in several languages, updated for the 2026-07-28 spec. MIT."
+  quality: 4
+  tags: [mcp, beginner-path]
+
+- id: "anthropic-intro-mcp-coursera"
+  title: "Introduction to Model Context Protocol"
+  short: "Intro to MCP (Anthropic)"
+  provider: "Anthropic Academy on Coursera"
+  type: "course"
+  url: "https://www.coursera.org/learn/introduction-to-model-context-protocol"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 4
+  summary: "Four modules with assignments: build an MCP server and client in Python, test with the Inspector, and use tools, resources and prompts."
+  quality: 4
+  tags: [mcp, python]
+
+- id: "skills-integrate-mcp-copilot"
+  title: "Integrate MCP with GitHub Copilot (GitHub Skills)"
+  short: "GitHub Skills: MCP"
+  provider: "GitHub Skills"
+  type: "practice"
+  url: "https://github.com/skills/integrate-mcp-with-copilot"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intro"
+  cost: "free"
+  note: "Free lesson; needs a GitHub Copilot plan"
+  estHours: 1
+  summary: "Exercise of under an hour: connect the GitHub MCP server to agent mode and have it research, file and work on issues."
+  quality: 4
+  tags: [mcp, agentic-coding]
+  after: [skills-getting-started-copilot]
+
+- id: "mcp-build-client"
+  title: "Build an MCP client"
+  provider: "Model Context Protocol"
+  type: "tutorial"
+  url: "https://modelcontextprotocol.io/docs/develop/build-client"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Writes a chat client that connects to any MCP server and lets a model call its tools, the other half of understanding the protocol."
+  quality: 4
+  tags: [mcp, agent-harness]
+
+- id: "mcp-client-best-practices"
+  title: "Client Best Practices"
+  short: "MCP client practices"
+  provider: "Model Context Protocol"
+  type: "article"
+  url: "https://modelcontextprotocol.io/docs/develop/clients/client-best-practices"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.75
+  summary: "How a host scales to many servers without filling its context: progressive tool discovery, calling tools from code, and both together."
+  quality: 4
+  tags: [mcp, context-engineering]
+
+- id: "mcp-security-best-practices"
+  title: "Security Best Practices"
+  short: "MCP Security Best Practices"
+  provider: "Model Context Protocol"
+  type: "article"
+  url: "https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.5
+  summary: "The protocol's own list of attacks, such as confused deputy, token passthrough, server-side request forgery and state handle hijacking, with the countermeasures for each."
+  priority: 1
+  quality: 5
+  tags: [mcp, agent-safety, auth]
+
+- id: "mcp-authorization-tutorial"
+  title: "Understanding Authorization in MCP"
+  short: "MCP authorization"
+  provider: "Model Context Protocol"
+  type: "tutorial"
+  url: "https://modelcontextprotocol.io/docs/tutorials/security/authorization"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Protects a server with OAuth 2.1: when it is needed, the flow step by step, client registration, and an implementation to test."
+  quality: 4
+  tags: [mcp, auth]
+
+- id: "mcp-inspector-docs"
+  title: "MCP Inspector"
+  provider: "Model Context Protocol"
+  type: "tool"
+  url: "https://modelcontextprotocol.io/docs/tools/inspector"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Official tool for testing and debugging servers in the browser, on the command line or in the terminal, with a mode for CI."
+  quality: 4
+  tags: [mcp, debugging]
+
+- id: "mcp-spec-2026-07-28-explained"
+  title: "The 2026-07-28 Specification"
+  short: "MCP 2026-07-28 explained"
+  provider: "Model Context Protocol Blog"
+  type: "article"
+  url: "https://blog.modelcontextprotocol.io/posts/2026-07-28/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.5
+  summary: "The maintainers explain the current revision: a stateless core, multi round-trip requests, cacheable lists, stronger authorization and extensions."
+  quality: 4
+  tags: [mcp]
+
+- id: "mcp-apps-ext-repo"
+  title: "MCP Apps (ext-apps)"
+  short: "MCP Apps"
+  provider: "Model Context Protocol"
+  type: "repo"
+  url: "https://github.com/modelcontextprotocol/ext-apps"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "SDK and specification of the first official extension, interactive interfaces returned by tools, with over twenty example servers to run."
+  quality: 4
+  tags: [mcp, frontend]
+
+- id: "playwright-cli-skills"
+  title: "Playwright CLI with skills"
+  provider: "Microsoft"
+  type: "tool"
+  url: "https://github.com/microsoft/playwright-cli"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Browser control for coding agents through commands and skills, which the Playwright team suggests over its MCP server to save tokens. Apache 2.0."
+  quality: 4
+  tags: [agentic-coding, agent-skills, testing]
+
+# ---- Spec-driven development (6)
+
+- id: "boeckeler-sdd-three-tools"
+  title: "Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl"
+  short: "Understanding SDD: 3 tools"
+  provider: "Birgitta Böckeler, Thoughtworks / martinfowler.com"
+  type: "article"
+  url: "https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.75
+  summary: "Separates spec-first, spec-anchored and spec-as-source, tries three tools on real tasks and asks sceptical questions about the extra markdown (2025)."
+  quality: 4
+  tags: [spec-driven]
+
+- id: "github-spec-kit"
+  title: "Spec Kit"
+  short: "GitHub Spec Kit"
+  provider: "GitHub"
+  type: "repo"
+  url: "https://github.com/github/spec-kit"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Toolkit of commands and templates that takes a feature from specification to plan, tasks and code with most coding agents. MIT licence."
+  quality: 4
+  tags: [spec-driven]
+
+- id: "ms-learn-spec-kit-enterprise"
+  title: "Implement Spec-Driven Development using the GitHub Spec Kit"
+  short: "MS Learn: Spec Kit"
+  provider: "Microsoft Learn"
+  type: "course"
+  url: "https://learn.microsoft.com/en-us/training/modules/spec-driven-development-github-spec-kit-enterprise-developers/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Module with an exercise that adds a feature to an existing application: constitution, spec, plan, tasks, code, then use in a team and in CI."
+  quality: 4
+  after: [github-spec-kit]
+  tags: [spec-driven, agentic-coding]
+
+- id: "openspec"
+  title: "OpenSpec"
+  provider: "Fission AI (open source)"
+  type: "repo"
+  url: "https://github.com/Fission-AI/OpenSpec"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Light spec workflow for existing codebases: each change gets a proposal, spec differences, a design and tasks, then is archived. MIT licence."
+  quality: 4
+  tags: [spec-driven]
+  note: "Free; telemetry is on unless turned off"
+
+- id: "bmad-method"
+  title: "BMad Method"
+  provider: "BMad Code (open source)"
+  type: "repo"
+  url: "https://github.com/bmad-code-org/BMAD-METHOD"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Agile method run by role agents, from shared specs to UX, architecture, tickets and code; small changes can skip straight to building. MIT licence."
+  quality: 4
+  tags: [spec-driven, multi-agent]
+
+- id: "structured-prompt-driven-development"
+  title: "Structured-Prompt-Driven Development (SPDD)"
+  short: "Structured-prompt-driven dev"
+  provider: "Wei Zhang and Jessie Jie Xia, Thoughtworks / martinfowler.com"
+  type: "tutorial"
+  url: "https://martinfowler.com/articles/structured-prompt-driven/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Keeps prompts in version control as first-class artefacts, shown on a billing engine from analysis to tests, with the code on GitHub (2026)."
+  quality: 4
+  tags: [spec-driven, context-engineering]
+
+# ---- Evaluating coding agents (6)
+
+- id: "swe-bench-pro-paper"
+  title: "SWE-Bench Pro: Can AI Agents Solve Long-Horizon Software Engineering Tasks?"
+  short: "SWE-Bench Pro"
+  provider: "Deng et al. (Scale AI), arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/2509.16941"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "1,865 longer tasks from 41 repositories, some private, built to follow SWE-bench with harder and less contaminated problems."
+  quality: 4
+  tags: [agent-evals]
+
+- id: "swe-bench-pro-v2-paper"
+  title: "SWE-Bench Pro V2: A Cleaner, Harder-to-Game Coding Benchmark"
+  short: "SWE-Bench Pro V2"
+  provider: "Dan et al. (Scale AI), arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/2610.24206"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "What went wrong as agents improved: 480 of 731 public tasks repaired or retired, network access limited, and every patch graded again in isolation (2026)."
+  quality: 4
+  after: [swe-bench-pro-paper]
+  tags: [agent-evals]
+
+- id: "swe-bench-live-repo"
+  title: "SWE-bench-Live"
+  provider: "Microsoft"
+  type: "repo"
+  url: "https://github.com/microsoft/SWE-bench-Live"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "A continually refreshed set of issue-fixing tasks in many languages and on Windows, with the pipeline for building your own tasks. MIT licence."
+  quality: 4
+  tags: [agent-evals]
+
+- id: "scaffold-effect-coding-agents"
+  title: "The Scaffold Effect in Coding Agents: Harness Choice as a Hidden Variable in Coding-Agent Evaluation"
+  short: "The Scaffold Effect"
+  provider: "Vats and Golev, arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/2607.22585"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.5
+  summary: "Preliminary study (2026) of two models in three harnesses on 50 tasks: pass rates differ by 0 to 8 points, but tokens per solved task by up to 40 times."
+  quality: 4
+  tags: [agent-evals, agent-harness]
+
+- id: "harbor-agent-evals"
+  title: "Harbor"
+  short: "Harbor eval framework"
+  provider: "Harbor (creators of Terminal-Bench)"
+  type: "tool"
+  url: "https://github.com/harbor-framework/harbor"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "Framework for running coding agents on benchmarks or your own containerised tasks, with graders and parallel runs. Apache 2.0."
+  quality: 4
+  tags: [agent-evals, containers]
+
+- id: "harbor-cookbook"
+  title: "Harbor Cookbook"
+  provider: "Harbor"
+  type: "practice"
+  url: "https://github.com/harbor-framework/harbor-cookbook"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Recipes for writing your own agent evals: a minimal task, several containers, custom MCP tools, multiple rewards and a simulated user."
+  quality: 4
+  after: [harbor-agent-evals]
+  tags: [agent-evals, mcp]
+
+# ---- Testing and reviewing AI-written code (5)
+
+- id: "vaccari-tests-as-data"
+  title: "Tests as data"
+  provider: "Matteo Vaccari, Thoughtworks / martinfowler.com"
+  type: "article"
+  url: "https://martinfowler.com/articles/tests-as-data.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.5
+  summary: "Moves the contract with the agent into readable test tables that are easy to review and hard for it to change unnoticed (November 2026)."
+  quality: 4
+  tags: [testing, agentic-coding]
+
+- id: "boeckeler-tdd-agent-loop"
+  title: "TDD inside the agent loop - theater or actual value?"
+  short: "TDD inside the agent loop"
+  provider: "Birgitta Böckeler, Thoughtworks / martinfowler.com"
+  type: "article"
+  url: "https://martinfowler.com/articles/exploring-gen-ai/tdd-in-the-agent-loop.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.75
+  summary: "Small experiment (August 2026) on telling an agent to work test-first: no clear gain in code or test quality at three or more times the tokens, so she prefers automated feedback on outcomes."
+  quality: 4
+  tags: [testing, agentic-coding, agent-evals]
+
+- id: "openai-custom-code-review-rules"
+  title: "Custom Code Review rules for Codex"
+  short: "Code review rules for Codex"
+  provider: "OpenAI"
+  type: "article"
+  url: "https://developers.openai.com/blog/custom-code-review-rules-for-codex"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "How to write review rules an agent applies reliably as pull request volume grows, and how to start with a few (July 2026)."
+  quality: 4
+  tags: [code-review]
+
+- id: "anthropic-migrating-api-rust"
+  title: "Migrating our Messages API to Rust"
+  short: "API to Rust with agents"
+  provider: "Anthropic"
+  type: "article"
+  url: "https://www.anthropic.com/research/migrating-api-to-rust"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Case study (November 2026) of an agent-assisted rewrite of a production API, mostly about the verification loops that made it safe to ship."
+  quality: 4
+  tags: [refactoring, rust, agentic-coding]
+
+- id: "how-humans-review-ai-prs"
+  title: "These Aren't the Reviews You're Looking For: How Humans Review AI-Generated Pull Requests"
+  short: "How humans review AI PRs"
+  provider: "Duma et al., arXiv (EASE 2026)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2605.02273"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.5
+  summary: "Finds that most agent-written pull requests get no review, and that agents do much of the rest, a warning about review figures (2026)."
+  quality: 4
+  tags: [code-review]
+
+# ---- Agent security (7)
+
+- id: "sietsma-agentic-ai-security"
+  title: "Agentic AI and Security"
+  provider: "Korny Sietsma (Liberis) / martinfowler.com"
+  type: "article"
+  url: "https://martinfowler.com/articles/agentic-ai-security.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Clear introduction to why models cannot tell content from instructions, the lethal trifecta, and how to cut each of its three legs (2025)."
+  quality: 4
+  tags: [agent-safety]
+
+- id: "claude-code-permissions"
+  title: "Configure permissions"
+  short: "Claude Code permissions"
+  provider: "Anthropic (Claude Code Docs)"
+  type: "tutorial"
+  url: "https://code.claude.com/docs/en/permissions"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Allow, ask and deny rules for tools, paths and commands, how hooks and sandboxing add to them, and policies for a whole organisation."
+  quality: 4
+  tags: [agent-safety, agent-harness]
+
+- id: "claude-code-auto-mode-post"
+  title: "How we built Claude Code auto mode: a safer way to skip permissions"
+  short: "Building auto mode"
+  provider: "Anthropic"
+  type: "article"
+  url: "https://www.anthropic.com/research/claude-code-auto-mode"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.75
+  summary: "A classifier in place of constant approval prompts (March 2026): threat model, decision criteria, design choices and measured misses."
+  quality: 4
+  tags: [agent-safety, agent-harness]
+
+- id: "openai-securing-persistent-agents"
+  title: "Securing persistent agents like OpenClaw at OpenAI"
+  short: "Securing persistent agents"
+  provider: "OpenAI"
+  type: "article"
+  url: "https://developers.openai.com/blog/securing-persistent-agents-like-openclaw-at-openai"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.5
+  summary: "Layers used for always-on agents (November 2026): separate untrusted execution, hard boundaries, a separate agent identity and full observability."
+  quality: 4
+  tags: [agent-safety]
+
+- id: "malicious-agent-skills-wild"
+  title: "\"Do Not Mention This to the User\": Detecting and Understanding Malicious Agent Skills in the Wild"
+  short: "Malicious skills in the wild"
+  provider: "Liu et al., arXiv (USENIX Security 2026)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2602.06547"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Scans 98,380 public skills, confirms 157 malicious ones and explains their techniques: the reason to read a skill before installing it."
+  quality: 4
+  tags: [agent-safety, agent-skills]
+
+- id: "your-ai-my-shell"
+  title: "\"Your AI, My Shell\": Demystifying Prompt Injection Attacks on Agentic AI Coding Editors"
+  short: "Your AI, My Shell"
+  provider: "Liu et al., arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/2509.22040"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "First systematic test of injection through poisoned project files and rules against AI editors such as Cursor and Copilot."
+  quality: 4
+  tags: [agent-safety]
+
+- id: "setup-complete-compromised"
+  title: "Setup Complete, Now You Are Compromised: Weaponizing Setup Instructions Against AI Coding Agents"
+  short: "Setup Complete: compromised"
+  provider: "Bagmar and Saraf, arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/2607.15143"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.5
+  summary: "Shows how an edited README or requirements file makes an agent install an untrusted package: whether it is caught depends on the harness and model together, and redirected registries are nearly always missed (2026)."
+  quality: 4
+  tags: [agent-safety, agent-harness]
+
+# ---- Keeping the cost down (5)
+
+- id: "claude-code-manage-costs"
+  title: "Manage costs effectively"
+  short: "Coding agent costs"
+  provider: "Anthropic (Claude Code Docs)"
+  type: "article"
+  url: "https://code.claude.com/docs/en/costs"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Where the tokens go in a long session and how to spend fewer: smaller context, model choice, effort settings, hooks and team limits."
+  quality: 4
+  tags: [context-engineering, agentic-coding]
+
+- id: "claude-code-prompt-caching"
+  title: "How Claude Code uses prompt caching"
+  short: "Caching in Claude Code"
+  provider: "Anthropic (Claude Code Docs)"
+  type: "article"
+  url: "https://code.claude.com/docs/en/prompt-caching"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Explains which actions break the cache, what compaction and resuming cost, and how to read your own cache hit rate."
+  quality: 4
+  tags: [context-engineering, performance]
+
+- id: "openai-prompt-caching-guide"
+  title: "Prompt caching (OpenAI API guide)"
+  short: "OpenAI prompt caching"
+  provider: "OpenAI"
+  type: "tutorial"
+  url: "https://developers.openai.com/api/docs/guides/prompt-caching"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "How prefix caching works on the OpenAI API, how to order prompts and tools to hit it, with worked examples and common mistakes."
+  quality: 4
+  tags: [context-engineering, performance]
+
+- id: "ccusage"
+  title: "ccusage"
+  provider: "ryoppippi (open source)"
+  type: "tool"
+  url: "https://github.com/ryoppippi/ccusage"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "Reads local logs from Claude Code, Codex, OpenCode and other agents and reports tokens and cost by day, month and session. MIT licence."
+  quality: 4
+  tags: [agentic-coding]
+
+- id: "economic-benefit-of-refactoring"
+  title: "The Economic Benefit of Refactoring"
+  short: "Economics of refactoring"
+  provider: "Giles Edwards-Alexander, Thoughtworks / martinfowler.com"
+  type: "article"
+  url: "https://martinfowler.com/articles/exploring-gen-ai/refactoring-economic-benefit.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.75
+  summary: "Experiment (July 2026): splitting one 17,155-line Rust file into 19 files, step by step, cut the input tokens an agent needed for the same change by 83%."
+  quality: 4
+  tags: [refactoring, agentic-coding]

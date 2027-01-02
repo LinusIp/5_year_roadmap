@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { FIRST_DAY, open, showMoreUntil } from './helpers.ts';
+import { FIRST_DAY, open, showMoreUntil, toggleFilter } from './helpers.ts';
 
 /**
  * The 507 more resources (MORE-RESOURCES): the Papers shelf in the plan's years with a level filter, search across
@@ -25,14 +25,13 @@ test('the Papers shelf lists Attention Is All You Need, year 1 first, and filter
   await expect(attention).toBeVisible();
   await expect(attention).toContainText('Year 2');
   await search.fill('');
-  const levels = page.getByRole('group', { name: 'Level and roadmap' });
-  await levels.getByRole('button', { name: 'Advanced' }).click();
+  await toggleFilter(page, 'Level', 'Advanced');
   await expect(page).toHaveURL(/lvl=advanced/);
   await search.fill('Attention Is All You Need');
-  // The paper is intermediate, so the Advanced chip hides it (other papers carry its words: "Tensor Product
+  // The paper is intermediate, so the Advanced filter hides it (other papers carry its words: "Tensor Product
   // Attention Is All You Need" came with the whole Atlas Library).
   await expect(attention).toHaveCount(0);
-  await levels.getByRole('button', { name: 'Intermediate' }).click();
+  await toggleFilter(page, 'Level', 'Intermediate');
   await expect(page).toHaveURL(/lvl=intermediate/);
   await expect(attention).toBeVisible();
   await attention.click();

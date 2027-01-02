@@ -1,0 +1,1377 @@
+# Official health and life-science sites: WHO, FDA, MedlinePlus, the Merck Manuals, genome.gov, EMBL-EBI Training, PubChem
+# and the RCSB PDB, with university courses and open textbooks for the gaps (parasitology, clinical genetics, embryology,
+# public health). For learning, not for treating anyone. Added by the library curator on 2027-01-02; every link opened
+# with curl that day, except the one YouTube playlist, which was checked through YouTube's oEmbed service.
+
+
+# ---- Medical language, health information and whole reference sites (7)
+
+- id: "medlineplus-medical-words"
+  title: "Understanding Medical Words: A Tutorial from the National Library of Medicine"
+  short: "Understanding Medical Words"
+  provider: "National Library of Medicine (MedlinePlus)"
+  type: "tutorial"
+  url: "https://medlineplus.gov/medwords/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Breaks medical words into roots, beginnings and endings, then covers abbreviations, with short quizzes; also offered as a 25-page PDF."
+  quality: 4
+  tags: [medical-terminology, foundations]
+
+- id: "medlineplus-evaluating-health-information"
+  title: "Evaluating Internet Health Information: A Tutorial from the National Library of Medicine"
+  short: "Evaluating Health Websites"
+  provider: "National Library of Medicine (MedlinePlus)"
+  type: "tutorial"
+  url: "https://medlineplus.gov/webeval/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Compares two invented health websites to show how to judge the provider, purpose, information quality and privacy; comes with a checklist."
+  quality: 4
+  tags: [health-literacy]
+
+- id: "medlineplus-health-videos"
+  title: "Health Videos (MedlinePlus)"
+  short: "MedlinePlus Health Videos"
+  provider: "National Library of Medicine (MedlinePlus)"
+  type: "lectures"
+  url: "https://medlineplus.gov/anatomyvideos.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Short animations of organs and body systems at work, from blood clotting and nerve conduction to gas exchange, and of what common diseases change."
+  quality: 4
+  tags: [anatomy, physiology]
+
+- id: "medlineplus-understand-lab-results"
+  title: "How to Understand Your Lab Results"
+  provider: "National Library of Medicine (MedlinePlus)"
+  type: "article"
+  url: "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Explains what a laboratory test measures, why results are compared with a reference range, and what can affect a result."
+  quality: 4
+  tags: [laboratory-medicine]
+
+- id: "medlineplus-site"
+  title: "MedlinePlus"
+  provider: "National Library of Medicine (MedlinePlus)"
+  type: "article"
+  url: "https://medlineplus.gov/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "Plain-language reference with over 1,000 health topics, a 4,000-article illustrated encyclopedia, and pages on medicines and medical tests."
+  quality: 5
+  priority: 1
+  reference: true
+  tags: [reference, health-literacy]
+
+- id: "merck-manual-consumer"
+  title: "Merck Manual Consumer Version"
+  provider: "Merck Manuals"
+  type: "book"
+  url: "https://www.merckmanuals.com/home"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "Free home medical reference arranged by body system, from blood and hormones to infections and mental health, written for non-specialists."
+  quality: 4
+  reference: true
+  tags: [reference, clinical-medicine]
+
+- id: "merck-manual-professional"
+  title: "Merck Manual Professional Edition"
+  provider: "Merck Manuals"
+  type: "book"
+  url: "https://www.merckmanuals.com/professional"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "Free clinical reference for doctors and students: causes, mechanisms, signs, diagnosis and treatment in every major specialty."
+  quality: 5
+  priority: 1
+  reference: true
+  tags: [reference, clinical-medicine]
+
+
+# ---- Clinical reasoning, endocrinology, pathology and pharmacology (7)
+
+- id: "merck-clinical-decision-making"
+  title: "Clinical Decision Making (Merck Manual Professional Edition)"
+  short: "Clinical Decision Making"
+  provider: "Merck Manuals"
+  type: "tutorial"
+  url: "https://www.merckmanuals.com/professional/special-subjects/clinical-decision-making"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Covers evidence-based medicine, forming and testing diagnostic hypotheses, probability and testing thresholds, and common cognitive errors."
+  quality: 4
+  tags: [clinical-reasoning, evidence-based-medicine]
+
+- id: "merck-endocrinology"
+  title: "Endocrinology (Merck Manual Professional Edition)"
+  short: "Merck: Endocrinology"
+  provider: "Merck Manuals"
+  type: "book"
+  url: "https://www.merckmanuals.com/professional/endocrine-and-metabolic-disorders"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "advanced"
+  cost: "free"
+  estHours: 30
+  summary: "Starts with principles of endocrinology, then the pituitary, thyroid, parathyroid and adrenal disorders, diabetes and lipid disorders."
+  quality: 4
+  tags: [endocrinology]
+
+- id: "pdb101-diabetes-mellitus"
+  title: "Diabetes Mellitus (PDB-101 Global Health)"
+  short: "PDB-101: Diabetes Mellitus"
+  provider: "RCSB PDB (PDB-101)"
+  type: "tutorial"
+  url: "https://pdb101.rcsb.org/global-health/diabetes-mellitus/about/what-is-diabetes"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 5
+  summary: "Explains insulin, the causes and types of diabetes, how it is monitored and how its drugs act, tied to the 3D structures of the molecules."
+  quality: 4
+  tags: [endocrinology, structural-biology]
+
+- id: "merck-overview-of-cancer"
+  title: "Overview of Cancer (Merck Manual Professional Edition)"
+  short: "Merck: Overview of Cancer"
+  provider: "Merck Manuals"
+  type: "tutorial"
+  url: "https://www.merckmanuals.com/professional/oncology/overview-of-cancer"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "The cell and molecular basis of cancer: growth and metastasis, oncogenes and tumor suppressor genes, environmental causes, diagnosis and staging."
+  quality: 4
+  tags: [pathology, cancer-biology]
+
+- id: "merck-clinical-pharmacology"
+  title: "Clinical Pharmacology (Merck Manual Professional Edition)"
+  short: "Merck: Clinical Pharmacology"
+  provider: "Merck Manuals"
+  type: "book"
+  url: "https://www.merckmanuals.com/professional/clinical-pharmacology"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "How drugs move through the body and act on it: absorption, distribution, metabolism, excretion, and what the body and the drug do to each other."
+  quality: 4
+  tags: [pharmacology]
+
+- id: "who-aware-antibiotic-book"
+  title: "The WHO AWaRe (Access, Watch, Reserve) antibiotic book"
+  short: "WHO AWaRe Antibiotic Book"
+  provider: "World Health Organization"
+  type: "book"
+  url: "https://www.who.int/publications/i/item/9789240062382"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "Explains, infection by infection, how WHO chooses antibiotics for more than 30 common infections in primary and hospital care; December 2022."
+  quality: 4
+  reference: true
+  tags: [pharmacology, antimicrobial-resistance]
+
+- id: "who-essential-medicines-lists"
+  title: "WHO Model Lists of Essential Medicines"
+  short: "WHO Essential Medicines"
+  provider: "World Health Organization"
+  type: "article"
+  url: "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "The medicines WHO considers essential for a health system, for adults and for children, revised every two years; current lists are from September 2025."
+  quality: 5
+  priority: 1
+  reference: true
+  tags: [pharmacology, reference]
+
+
+# ---- Embryology and reproduction (3)
+
+- id: "medlineplus-fetal-development"
+  title: "Fetal development (Medical Encyclopedia)"
+  provider: "National Library of Medicine (MedlinePlus)"
+  type: "article"
+  url: "https://medlineplus.gov/ency/article/002398.htm"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Plain-language account of development from conception to birth, listing what forms at each stage; a first read before an embryology text."
+  quality: 4
+  tags: [embryology]
+
+- id: "libretexts-human-reproduction-bastawros"
+  title: "Human Reproduction: A Clinical Approach (Bastawros)"
+  short: "Human Reproduction"
+  provider: "Iowa State University Digital Press (Medicine LibreTexts)"
+  type: "book"
+  url: "https://med.libretexts.org/Bookshelves/Basic_Science/Human_Reproduction%3A_A_Clinical_Approach_(Bastawros)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 35
+  summary: "Thirteen chapters on reproductive anatomy and hormones, gamete formation, fertilization, implantation, genetic disorders, pregnancy and birth."
+  quality: 4
+  tags: [embryology, reproduction, endocrinology]
+
+- id: "cambridge-textbook-clinical-embryology"
+  title: "A Textbook of Clinical Embryology"
+  short: "Clinical Embryology"
+  provider: "Cambridge University Press"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/textbook-of-clinical-embryology/3A2CB1C75CA707B3D1A395D87757EE6D"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 40
+  summary: "Introductory text for trainee embryologists on reproductive physiology, assisted reproduction and embryo laboratory practice; 254 pages, 2021."
+  quality: 4
+  tags: [embryology, reproduction]
+
+
+# ---- Genetics, genomics and clinical genetics (13)
+
+- id: "medlineplus-help-me-understand-genetics"
+  title: "Help Me Understand Genetics"
+  provider: "National Library of Medicine (MedlinePlus)"
+  type: "tutorial"
+  url: "https://medlineplus.gov/genetics/understanding/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio, med]
+  level: "intro"
+  cost: "free"
+  estHours: 8
+  summary: "Illustrated answers to basic questions on DNA, genes, inheritance, genetic testing, gene therapy and precision medicine, in eleven short sections."
+  quality: 4
+  tags: [genetics, clinical-genetics]
+
+- id: "nhgri-introduction-to-genomics"
+  title: "Introduction to Genomics"
+  provider: "National Human Genome Research Institute"
+  type: "tutorial"
+  url: "https://www.genome.gov/About-Genomics/Introduction-to-Genomics"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio, med]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "One-page primer on what a genome is, how it works, what causes genetic diseases and what genetic testing can show; last updated October 2019."
+  quality: 4
+  tags: [genomics]
+
+- id: "merck-consumer-genetics"
+  title: "Genetics (Merck Manual Consumer Version)"
+  short: "Merck: Genetics"
+  provider: "Merck Manuals"
+  type: "tutorial"
+  url: "https://www.merckmanuals.com/home/special-subjects/genetics"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio, med]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Plain-language chapter on genes, chromosomes, inheritance patterns, diagnostic technology and gene therapy; read it before the professional version."
+  quality: 4
+  tags: [genetics, clinical-genetics]
+
+- id: "nhgri-genomics-fact-sheets"
+  title: "Fact Sheets about Genomics"
+  provider: "National Human Genome Research Institute"
+  type: "article"
+  url: "https://www.genome.gov/about-genomics/fact-sheets"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 8
+  summary: "Short illustrated explainers for a non-scientific audience on sequencing, chromosomes, epigenomics, transcriptomes, newborn screening and more."
+  quality: 4
+  tags: [genomics]
+
+- id: "nhgri-genomics-teaching-tools"
+  title: "Genomics Teaching Tools"
+  provider: "National Human Genome Research Institute"
+  type: "practice"
+  url: "https://www.genome.gov/about-genomics/teaching-tools"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "Hands-on school activities: extracting DNA from a strawberry, folding DNA and tRNA paper models, and lesson plans on genetics and the microbiome."
+  quality: 4
+  tags: [genetics, teaching]
+
+- id: "nhgri-talking-glossary"
+  title: "Talking Glossary of Genomic and Genetic Terms"
+  short: "Talking Genetics Glossary"
+  provider: "National Human Genome Research Institute"
+  type: "article"
+  url: "https://www.genome.gov/genetics-glossary"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "Nearly 250 genetics terms, each explained in plain language by institute scientists; useful beside any genetics course."
+  quality: 4
+  reference: true
+  tags: [genetics, reference]
+
+- id: "nhgri-human-genome-project"
+  title: "The Human Genome Project"
+  provider: "National Human Genome Research Institute"
+  type: "article"
+  url: "https://www.genome.gov/human-genome-project"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "How the first human genome was sequenced between 1990 and 2003: fact sheet, timeline, videos, and a virtual exhibit on the 1990 letter campaign against the project."
+  quality: 4
+  tags: [genomics, history-of-science]
+
+- id: "nhgri-polygenic-risk-scores"
+  title: "Polygenic Risk Scores"
+  provider: "National Human Genome Research Institute"
+  type: "article"
+  url: "https://www.genome.gov/Health/Genomics-and-Medicine/Polygenic-risk-scores"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio, med]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Explains genomic variants, single-gene versus complex disease, and what a risk score can and cannot tell a person; last updated August 2020."
+  quality: 4
+  tags: [clinical-genetics, genomics]
+
+- id: "lewis-human-genetics"
+  title: "Human Genetics, 14th Edition (Ricki Lewis)"
+  short: "Human Genetics (Lewis)"
+  provider: "McGraw Hill"
+  type: "book"
+  url: "https://www.mheducation.com/highered/product/human-genetics-lewis.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio, med]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 80
+  summary: "College text by a genetic counselor on inheritance, chromosomes, population genetics, cancer genetics, genetic testing and reproductive technologies."
+  quality: 4
+  tags: [genetics, clinical-genetics]
+
+- id: "merck-medical-genetics-principles"
+  title: "General Principles of Medical Genetics (Merck Manual Professional Edition)"
+  short: "Principles: Medical Genetics"
+  provider: "Merck Manuals"
+  type: "tutorial"
+  url: "https://www.merckmanuals.com/professional/special-subjects/general-principles-of-medical-genetics"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Pedigrees, single-gene and complex inheritance, penetrance, imprinting, mitochondrial disease and diagnostic technology, as used in the clinic."
+  quality: 4
+  tags: [clinical-genetics]
+
+- id: "geneva-precision-medicine"
+  title: "Precision Medicine"
+  provider: "University of Geneva (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/precision-medicine"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 29
+  summary: "Single-gene disease, cancer biomarkers, pharmacogenomics, genetic counseling and data ethics, in six modules with 59 assignments."
+  quality: 4
+  tags: [clinical-genetics, genomics]
+
+- id: "medlineplus-genetics"
+  title: "MedlinePlus Genetics"
+  provider: "National Library of Medicine (MedlinePlus)"
+  type: "article"
+  url: "https://medlineplus.gov/genetics/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio, med]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "Reference to more than 1,300 genetic conditions, 1,400 genes and every human chromosome; it replaced Genetics Home Reference."
+  quality: 4
+  reference: true
+  tags: [clinical-genetics, reference]
+
+- id: "nhgri-current-topics-genome-analysis"
+  title: "Current Topics in Genome Analysis 2016"
+  short: "Genome Analysis Lectures"
+  provider: "National Human Genome Research Institute"
+  type: "lectures"
+  url: "https://www.genome.gov/event-calendar/Current-Topics-in-Genome-Analysis"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 20
+  summary: "Fourteen lectures at first-year graduate level on sequence analysis, population genetics, pharmacogenomics and sequencing; from 2016."
+  quality: 4
+  tags: [genomics, bioinformatics]
+
+
+# ---- Bioinformatics and quantitative biology (11)
+
+- id: "ebi-introductory-bioinformatics"
+  title: "Introductory bioinformatics: a curated set of EMBL-EBI online courses"
+  short: "Introductory Bioinformatics"
+  provider: "EMBL-EBI Training"
+  type: "course"
+  url: "https://www.ebi.ac.uk/training/online/courses/introductory-bioinformatics-pathway/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "Ordered set of tutorials and recorded webinars on what bioinformatics is and how to use Ensembl, UniProt and Expression Atlas; no prior skills needed."
+  quality: 4
+  tags: [bioinformatics]
+
+- id: "ebi-human-genetic-variation"
+  title: "Human genetic variation: An introduction"
+  short: "Human Genetic Variation"
+  provider: "EMBL-EBI Training"
+  type: "tutorial"
+  url: "https://www.ebi.ac.uk/training/online/courses/human-genetic-variation-introduction/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio, med]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Types of genetic variant, what they do and how studies find them, with quizzes; some undergraduate biology helps."
+  quality: 4
+  tags: [genetics, bioinformatics]
+
+- id: "ebi-phylogenetics"
+  title: "Phylogenetics: An introduction"
+  provider: "EMBL-EBI Training"
+  type: "tutorial"
+  url: "https://www.ebi.ac.uk/training/online/courses/introduction-to-phylogenetics/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "How to read and interpret a phylogenetic tree and what trees are used for, with activities and quizzes; some undergraduate biology helps."
+  quality: 4
+  tags: [evolution, bioinformatics]
+
+- id: "ebi-biostatistics"
+  title: "Biostatistics: A practical introduction"
+  provider: "EMBL-EBI Training"
+  type: "course"
+  url: "https://www.ebi.ac.uk/training/online/courses/biostatistics-introduction/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 10
+  summary: "Statistics for biological data by EMBL data analysts, with interactive R tutorials on visualizing and testing data; no prior skills needed."
+  quality: 4
+  tags: [biostatistics]
+
+- id: "ebi-linear-models"
+  title: "Getting started with linear models"
+  provider: "EMBL-EBI Training"
+  type: "tutorial"
+  url: "https://www.ebi.ac.uk/training/online/courses/getting-started-linear-models/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Builds linear models on real biological data, testing hypotheses and comparing groups, with the mathematics explained alongside exercises."
+  quality: 4
+  after: ["ebi-biostatistics"]
+  tags: [biostatistics]
+
+- id: "ebi-mathematical-modelling"
+  title: "Mathematical modelling for biologists"
+  provider: "EMBL-EBI Training"
+  type: "tutorial"
+  url: "https://www.ebi.ac.uk/training/online/courses/mathematical-modelling-biologists/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "For biologists with little or no modelling experience: what a model is, how one is built, and how to work with models from molecules to ecosystems."
+  quality: 4
+  tags: [systems-biology]
+
+- id: "ebi-functional-genomics-1"
+  title: "Functional genomics I: Introduction and designing experiments"
+  short: "Functional Genomics I"
+  provider: "EMBL-EBI Training"
+  type: "tutorial"
+  url: "https://www.ebi.ac.uk/training/online/courses/functional-genomics-i-introduction-and-design/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "What functional genomics studies measure and how to design one well, with examples from drug discovery and plant science."
+  quality: 4
+  tags: [genomics]
+
+- id: "ebi-functional-genomics-2"
+  title: "Functional genomics II: Common technologies and data analysis methods"
+  short: "Functional Genomics II"
+  provider: "EMBL-EBI Training"
+  type: "tutorial"
+  url: "https://www.ebi.ac.uk/training/online/courses/functional-genomics-ii-common-technologies-and-data-analysis-methods/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Compares microarrays and next-generation sequencing, with most attention to designing and analysing RNA-seq experiments."
+  quality: 4
+  after: ["ebi-functional-genomics-1"]
+  tags: [genomics, transcriptomics]
+
+- id: "ebi-ensembl-browsing-genomes"
+  title: "Ensembl: Browsing genomes"
+  provider: "EMBL-EBI Training"
+  type: "practice"
+  url: "https://www.ebi.ac.uk/training/online/courses/ensembl-browsing-genomes/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Guided activities and videos for finding genes, transcripts and variants in the Ensembl genome browser; some genomics knowledge required."
+  quality: 4
+  tags: [genomics, bioinformatics]
+
+- id: "ebi-polygenic-scores"
+  title: "Polygenic scores and the PGS Catalog"
+  provider: "EMBL-EBI Training"
+  type: "tutorial"
+  url: "https://www.ebi.ac.uk/training/online/courses/polygenic-scores-pgs-catalog/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio, med]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "How polygenic scores are developed, validated and applied, and how to find and reuse published ones, with quizzes; reviewed March 2026."
+  quality: 4
+  after: ["nhgri-polygenic-risk-scores"]
+  tags: [genomics, clinical-genetics]
+
+- id: "ebi-antimicrobial-resistance"
+  title: "Investigating antimicrobial resistance with EMBL-EBI resources"
+  short: "Investigating Resistance"
+  provider: "EMBL-EBI Training"
+  type: "tutorial"
+  url: "https://www.ebi.ac.uk/training/online/courses/investigating-antimicrobial-resistance/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio, med]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "The main ideas of antimicrobial resistance, then practical use of public data and tools to study it, mostly with bacterial examples."
+  quality: 4
+  tags: [antimicrobial-resistance, microbiology]
+
+
+# ---- Molecules: protein structure, chemical biology and cheminformatics (10)
+
+- id: "pdb101-box-of-lessons"
+  title: "Box of Lessons (PDB-101)"
+  provider: "RCSB PDB (PDB-101)"
+  type: "practice"
+  url: "https://pdb101.rcsb.org/teach/box-of-lessons/topics/biological-macromolecules"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio, chem]
+  level: "intro"
+  cost: "free"
+  estHours: 15
+  summary: "Lessons with exercises on atoms and bonds, water, proteins, nucleic acids, carbohydrates and lipids, worked on real structures from the PDB."
+  quality: 4
+  tags: [biochemistry, structural-biology]
+
+- id: "ebi-foundations-protein-structure"
+  title: "Foundations of protein structure"
+  provider: "EMBL-EBI Training"
+  type: "course"
+  url: "https://www.ebi.ac.uk/training/online/courses/foundations-protein-structure/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio, chem]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "From the chemistry of amino acids to multi-subunit complexes, with activities and quizzes, for students who want to use protein structures."
+  quality: 4
+  tags: [structural-biology, biochemistry]
+
+- id: "ebi-alphafold"
+  title: "AlphaFold: A practical guide"
+  provider: "EMBL-EBI Training"
+  type: "tutorial"
+  url: "https://www.ebi.ac.uk/training/online/courses/alphafold/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "How AlphaFold predicts protein structure, how to run or look up a prediction, and how to judge its confidence; needs structural biology basics."
+  quality: 4
+  after: ["ebi-foundations-protein-structure"]
+  tags: [structural-biology, bioinformatics]
+
+- id: "ebi-cryoem-learning-pathway"
+  title: "Structural biology learning pathway"
+  provider: "EMBL-EBI Training"
+  type: "course"
+  url: "https://www.ebi.ac.uk/training/online/courses/structural-biology-learning-pathway/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "Follows the single-particle cryo-EM workflow using eBIC and CCP-EM training material, through to validation and deposition; November 2026."
+  quality: 4
+  tags: [structural-biology, cryo-em]
+
+- id: "rcsb-pdb"
+  title: "RCSB Protein Data Bank"
+  provider: "RCSB PDB"
+  type: "tool"
+  url: "https://www.rcsb.org/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio, chem]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "The public archive of 3D structures of proteins and nucleic acids, with search by sequence, shape and motif and viewing in the browser."
+  quality: 5
+  priority: 1
+  reference: true
+  tags: [structural-biology, reference]
+
+- id: "ebi-metabolomics"
+  title: "Metabolomics: An introduction"
+  provider: "EMBL-EBI Training"
+  type: "tutorial"
+  url: "https://www.ebi.ac.uk/training/online/courses/metabolomics-introduction/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio, chem]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "What metabolomics studies, where it is used and how a study works, with quizzes; undergraduate biology is an advantage, not a requirement."
+  quality: 4
+  tags: [metabolomics, biochemistry]
+
+- id: "ebi-chemical-biology"
+  title: "Chemical biology: a curated set of EMBL-EBI online courses"
+  short: "Chemical Biology Collection"
+  provider: "EMBL-EBI Training"
+  type: "course"
+  url: "https://www.ebi.ac.uk/training/online/courses/chemical-biology-collection/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "Tutorials and webinars on what chemical biology covers and how to search ChEMBL, Reactome and MetaboLights; no prior skills needed."
+  quality: 4
+  tags: [chemical-biology]
+
+- id: "ebi-machine-learning-drug-discovery"
+  title: "Machine learning in drug discovery: A practical introduction"
+  short: "ML in Drug Discovery"
+  provider: "EMBL-EBI Training"
+  type: "tutorial"
+  url: "https://www.ebi.ac.uk/training/online/courses/machine-learning-drug-discovery/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Builds and interprets models for choosing drug targets in WEKA, without programming; assumes a science background but no machine learning."
+  quality: 4
+  tags: [drug-discovery]
+
+- id: "libretexts-cheminformatics-olcc"
+  title: "Cheminformatics (Intercollegiate OLCC course)"
+  short: "Cheminformatics OLCC"
+  provider: "ACS Division of Chemical Education (LibreTexts)"
+  type: "course"
+  url: "https://chem.libretexts.org/Courses/Intercollegiate_Courses/Cheminformatics"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem]
+  level: "advanced"
+  cost: "free"
+  estHours: 60
+  summary: "Upper-division and graduate course on molecular representation, PubChem searching, QSAR, similarity and virtual screening, with Python and R assignments; written for Fall 2019."
+  quality: 4
+  tags: [cheminformatics]
+
+- id: "pubchem"
+  title: "PubChem"
+  provider: "National Library of Medicine (NCBI)"
+  type: "tool"
+  url: "https://pubchem.ncbi.nlm.nih.gov/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Open database of chemical substances, used to look up structures, properties, safety data and biological activity by name or structure."
+  quality: 5
+  priority: 1
+  reference: true
+  tags: [cheminformatics, reference]
+
+
+# ---- Parasitology, infection and the health laboratory (9)
+
+- id: "pdb101-antimicrobial-resistance"
+  title: "Antimicrobial Resistance (PDB-101 Global Health)"
+  short: "PDB-101: Resistance"
+  provider: "RCSB PDB (PDB-101)"
+  type: "tutorial"
+  url: "https://pdb101.rcsb.org/global-health/antimicrobial-resistance/about/bacteria-and-antibiotics"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio, med]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "Starts from what bacteria and antibiotics are, then shows resistance mechanisms and ways around them through protein structures."
+  quality: 4
+  tags: [antimicrobial-resistance, microbiology]
+
+- id: "merck-biology-of-infectious-disease"
+  title: "Biology of Infectious Disease (Merck Manual Professional Edition)"
+  short: "Biology: Infectious Disease"
+  provider: "Merck Manuals"
+  type: "tutorial"
+  url: "https://www.merckmanuals.com/professional/infectious-diseases/biology-of-infectious-disease"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Host defenses, virulence factors and how microbes invade and cause disease; a groundwork chapter before the individual infections."
+  quality: 4
+  tags: [infectious-disease, pathology]
+
+- id: "duke-tropical-parasitology"
+  title: "Tropical Parasitology: Protozoans, Worms, Vectors and Human Diseases"
+  short: "Tropical Parasitology"
+  provider: "Duke University and KCMUCo (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/parasitology"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 20
+  summary: "Life cycles, vectors, disease, treatment and control of human parasites in nine modules, taught mainly by faculty in Moshi, Tanzania."
+  quality: 4
+  tags: [parasitology]
+
+- id: "pwb-parasitic-diseases-lectures"
+  title: "Parasitic Diseases Lectures"
+  provider: "Parasites Without Borders (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLEHrkt_63aeOim8zwQY19xi9r8pG_zHbU"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 25
+  summary: "Lecture series of 47 videos by Dickson Despommier and Daniel Griffin on the protozoa and worms that infect people."
+  quality: 4
+  tags: [parasitology]
+
+- id: "who-basic-malaria-microscopy"
+  title: "Basic malaria microscopy – Part I: Learner's guide, 2nd edition"
+  short: "Basic Malaria Microscopy"
+  provider: "World Health Organization"
+  type: "book"
+  url: "https://www.who.int/publications/i/item/9241547820"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intro"
+  cost: "free"
+  estHours: 150
+  summary: "Trains people with elementary science to prepare, stain and read blood films; written for a 4 to 5 week taught course. Handling blood needs a supervised laboratory with biosafety precautions. Published 2010."
+  quality: 4
+  tags: [parasitology, laboratory-medicine]
+
+- id: "who-bench-aids-intestinal-parasites"
+  title: "Bench Aids for the diagnosis of intestinal parasites, 2nd edition"
+  short: "Intestinal Parasite Aids"
+  provider: "World Health Organization"
+  type: "book"
+  url: "https://www.who.int/publications/i/item/9789241515344"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Microphotograph plates for identifying eggs, larvae and cysts in stool, with the preparation and staining methods on the back; published 2019."
+  quality: 4
+  reference: true
+  tags: [parasitology, laboratory-medicine, reference]
+
+- id: "who-basic-techniques-health-laboratory"
+  title: "Manual of basic techniques for a health laboratory, 2nd edition"
+  short: "Health Laboratory Techniques"
+  provider: "World Health Organization"
+  type: "book"
+  url: "https://www.who.int/publications/i/item/9241545305"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "Simply worded guide to microscope-based tests on stool, blood, sputum and urine for small laboratories where a technician works alone. Published 2003: follow the 2020 WHO biosafety manual when handling specimens."
+  quality: 4
+  tags: [laboratory-medicine, parasitology]
+
+- id: "who-laboratory-biosafety-manual"
+  title: "Laboratory biosafety manual, 4th edition"
+  short: "WHO Lab Biosafety Manual"
+  provider: "World Health Organization"
+  type: "book"
+  url: "https://www.who.int/publications/i/item/9789240011311"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "The international baseline for working safely with biological agents, built on risk assessment; fourth edition, December 2020."
+  quality: 5
+  priority: 1
+  tags: [biosafety, laboratory-medicine]
+
+- id: "who-ipc-training-resources"
+  title: "Infection prevention and control: training resources"
+  short: "WHO Infection Control Kit"
+  provider: "World Health Organization"
+  type: "course"
+  url: "https://www.who.int/teams/integrated-health-services/infection-prevention-control/ipc-training-resources"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "Curricula, manuals and slide packages by topic: hand hygiene, injection safety, surgical site infection, environmental cleaning and resistance."
+  quality: 4
+  tags: [infection-control]
+
+
+# ---- Public health and epidemiology (14)
+
+- id: "who-fact-sheets"
+  title: "WHO fact sheets"
+  provider: "World Health Organization"
+  type: "article"
+  url: "https://www.who.int/news-room/fact-sheets"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "Short referenced summaries of more than 200 diseases and health topics: key facts, who is at risk, prevention and the WHO response."
+  quality: 4
+  reference: true
+  tags: [public-health, reference]
+
+- id: "libretexts-introduction-public-health-morales"
+  title: "Introduction to Public Health (Morales)"
+  short: "Public Health (Morales)"
+  provider: "Medicine LibreTexts"
+  type: "book"
+  url: "https://med.libretexts.org/Bookshelves/Public_Health/Introduction_to_Public_Health_(Morales)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intro"
+  cost: "free"
+  estHours: 45
+  summary: "Free online textbook in twelve chapters: evidence-based practice, program planning, behavior, disease control, environmental health, law and institutions."
+  quality: 4
+  tags: [public-health]
+
+- id: "libretexts-public-health-introduction-skinner"
+  title: "Public Health Introduction (Skinner)"
+  short: "Public Health (Skinner)"
+  provider: "Medicine LibreTexts"
+  type: "book"
+  url: "https://med.libretexts.org/Bookshelves/Public_Health/Public_Health_Introduction_(Skinner)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "Open textbook on community health in the United States: social determinants, epidemiology, prevention, health promotion, injuries and health policy."
+  quality: 4
+  tags: [public-health]
+
+- id: "unc-epidemiology"
+  title: "Epidemiology: The Basic Science of Public Health"
+  short: "Epidemiology (UNC)"
+  provider: "University of North Carolina at Chapel Hill (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/epidemiology"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 7
+  summary: "Six-module first course on measuring disease, study design and causes, with five assignments."
+  quality: 4
+  tags: [epidemiology]
+
+- id: "jhu-disease-clusters"
+  title: "Disease Clusters"
+  provider: "Johns Hopkins University (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/disease-clusters"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 7
+  summary: "What a disease cluster is, how health departments investigate a suspected one, and why the results are so often inconclusive."
+  quality: 4
+  tags: [epidemiology]
+
+- id: "imperial-foundations-public-health-practice"
+  title: "Foundations of Public Health Practice"
+  provider: "Imperial College London (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/foundations-public-health-practice"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 53
+  summary: "Four courses on the public health approach, its toolkit, behaviour change and health protection, for people new to the discipline."
+  quality: 4
+  tags: [public-health]
+
+- id: "jhu-professional-epidemiology"
+  title: "Epidemiology in Public Health Practice"
+  short: "Epidemiology in Practice"
+  provider: "Johns Hopkins University (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/professional-epidemiology"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 27
+  summary: "Five courses for current or future public health staff: epidemiologic tools, health indicators, surveillance systems and outbreak investigation."
+  quality: 4
+  tags: [epidemiology, public-health]
+
+- id: "jhu-systems-thinking-public-health"
+  title: "Systems Thinking In Public Health"
+  short: "Systems Thinking"
+  provider: "Johns Hopkins University (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/systems-thinking"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intro"
+  cost: "free"
+  estHours: 14
+  summary: "Causal loop thinking and systems models applied to health problems whose parts affect each other; all material is free, without a certificate."
+  quality: 4
+  tags: [public-health]
+
+- id: "who-managing-epidemics"
+  title: "Managing epidemics: key facts about major deadly diseases, 2nd edition"
+  short: "Managing Epidemics"
+  provider: "World Health Organization"
+  type: "book"
+  url: "https://www.who.int/publications/i/item/9789240083196"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "Concise guide to the main epidemic diseases and the response each one needs, for people who must act quickly; 352 pages, November 2023."
+  quality: 4
+  tags: [epidemiology, infectious-disease]
+
+- id: "who-outbreak-toolkit"
+  title: "WHO Outbreak Toolkit"
+  provider: "World Health Organization"
+  type: "tool"
+  url: "https://www.who.int/emergencies/outbreak-toolkit"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "Standard forms and disease-specific toolboxes for field teams investigating an outbreak, from data collection to reporting."
+  quality: 4
+  reference: true
+  tags: [epidemiology, reference]
+
+- id: "who-immunization-in-practice"
+  title: "Immunization in practice: a practical guide for health staff"
+  short: "Immunization in Practice"
+  provider: "World Health Organization"
+  type: "book"
+  url: "https://www.who.int/publications/i/item/9789240113275"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intermediate"
+  cost: "free"
+  estHours: 25
+  summary: "Modular manual on planning and giving vaccines at district and facility level, updated in December 2025 to replace the 2015 edition."
+  quality: 4
+  tags: [immunization, public-health]
+
+- id: "who-health-promotion-glossary"
+  title: "Health Promotion Glossary of Terms 2021"
+  short: "Health Promotion Glossary"
+  provider: "World Health Organization"
+  type: "book"
+  url: "https://www.who.int/publications/i/item/9789240038349"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Forty-four pages defining the working vocabulary of health promotion, with a short note and source for each term; December 2021."
+  quality: 4
+  tags: [public-health]
+
+- id: "who-international-classification-diseases"
+  title: "International Classification of Diseases (ICD)"
+  short: "WHO ICD"
+  provider: "World Health Organization"
+  type: "article"
+  url: "https://www.who.int/standards/classifications/classification-of-diseases"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "The standard system for coding diseases and causes of death, with ICD-11, its implementation material and the older ICD-10."
+  quality: 5
+  priority: 1
+  reference: true
+  tags: [health-data, reference]
+
+- id: "who-global-health-observatory"
+  title: "Global Health Observatory"
+  provider: "World Health Organization"
+  type: "tool"
+  url: "https://www.who.int/data/gho"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "WHO data by country and by indicator, with maps, publications and an open API, for comparing health between populations."
+  quality: 4
+  reference: true
+  tags: [health-data, reference]
+
+
+# ---- Patient care training from WHO (2)
+
+- id: "who-basic-emergency-care"
+  title: "Basic Emergency Care: approach to the acutely ill and injured"
+  short: "Basic Emergency Care"
+  provider: "WHO and ICRC"
+  type: "course"
+  url: "https://www.who.int/publications/i/item/9789241513081"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "Open course for first-contact health workers on a systematic first assessment with limited resources; published 2018, slides updated December 2025."
+  quality: 4
+  tags: [emergency-medicine]
+
+- id: "who-patient-safety-curriculum"
+  title: "Patient safety curriculum guide: multi-professional edition"
+  short: "Patient Safety Curriculum"
+  provider: "World Health Organization"
+  type: "course"
+  url: "https://www.who.int/publications/i/item/9789241501958"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "Ready-to-teach patient safety topics for students of medicine, nursing, dentistry, midwifery and pharmacy, with a teachers' guide; from 2011."
+  quality: 4
+  tags: [patient-safety]
+
+
+# ---- Drug and device regulation and clinical trials (8)
+
+- id: "fda-drug-development-process"
+  title: "The Drug Development Process"
+  provider: "US Food and Drug Administration"
+  type: "tutorial"
+  url: "https://www.fda.gov/patients/learn-about-drug-and-device-approvals/drug-development-process"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Five linked steps from discovery through preclinical and clinical research to FDA review and safety monitoring; dated January 2018."
+  quality: 4
+  tags: [drug-development, regulation]
+
+- id: "fda-device-development-process"
+  title: "The Device Development Process"
+  provider: "US Food and Drug Administration"
+  type: "tutorial"
+  url: "https://www.fda.gov/patients/learn-about-drug-and-device-approvals/device-development-process"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Five linked steps from concept and prototype to the approval routes, FDA review and safety monitoring of medical devices; dated January 2018."
+  quality: 4
+  tags: [medical-devices, regulation]
+
+- id: "fda-vaccine-development-101"
+  title: "Vaccine Development – 101"
+  provider: "US Food and Drug Administration"
+  type: "article"
+  url: "https://www.fda.gov/vaccines-blood-biologics/development-approval-process-cber/vaccine-development-101"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "How a vaccine moves from laboratory work through the trial phases to licensing and monitoring in the United States; dated December 2020."
+  quality: 4
+  tags: [immunization, regulation]
+
+- id: "fda-cdrh-learn"
+  title: "CDRH Learn"
+  provider: "US Food and Drug Administration"
+  type: "course"
+  url: "https://www.fda.gov/training-and-continuing-education/cdrh-learn"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "The FDA device center's library of modules, webinars, slides and transcripts on United States medical device law, premarket routes, clinical studies and postmarket duties."
+  quality: 4
+  tags: [medical-devices, regulation]
+
+- id: "fda-device-advice"
+  title: "Device Advice: Comprehensive Regulatory Assistance"
+  short: "FDA Device Advice"
+  provider: "US Food and Drug Administration"
+  type: "article"
+  url: "https://www.fda.gov/medical-devices/device-advice-comprehensive-regulatory-assistance"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "The written companion to CDRH Learn on United States rules: what counts as a medical device, how to study, market and register one; current as of May 2026."
+  quality: 4
+  reference: true
+  tags: [medical-devices, regulation, reference]
+
+- id: "jhu-design-interpretation-clinical-trials"
+  title: "Design and Interpretation of Clinical Trials"
+  short: "Clinical Trials Design"
+  provider: "Johns Hopkins University (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/clinical-trials"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 11
+  summary: "How clinical trials are designed, run, analysed and reported, and how to judge a published one, in six modules with assignments."
+  quality: 4
+  tags: [clinical-trials]
+
+- id: "jhu-clinical-trials-operations"
+  title: "Clinical Trials Operations"
+  provider: "Johns Hopkins University (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/clinical-trials-operations"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 21
+  summary: "Four courses for people who will run trials, covering design, recruitment, data management, monitoring and quality assurance."
+  quality: 4
+  tags: [clinical-trials]
+
+- id: "who-best-practices-clinical-trials"
+  title: "Guidance for best practices for clinical trials"
+  short: "WHO Trials Guidance"
+  provider: "World Health Organization"
+  type: "book"
+  url: "https://www.who.int/publications/i/item/9789240097711"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "WHO principles for trials that are well designed, well run and useful to the populations studied, in 76 pages; September 2024."
+  quality: 4
+  tags: [clinical-trials, research-ethics]

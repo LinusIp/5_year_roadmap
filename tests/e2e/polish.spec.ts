@@ -51,7 +51,7 @@ test('the tab bar names its tabs, and Plan\'s segments are never clipped at 390 
   await page.clock.install({ time: new Date(FIRST_DAY) });
   await open(page, './#/plan');
   const bar = page.getByRole('navigation', { name: 'Main' });
-  for (const name of ['Today', 'Plan', 'Calendar', 'Library', 'Stats']) {
+  for (const name of ['Today', 'Plan', 'Calendar', 'Library', 'More']) {
     const link = bar.getByRole('link', { name, exact: true });
     await expect(link).toBeVisible();
     // The name is drawn, not only read: the label's box has a height.
@@ -74,7 +74,7 @@ test('the tab bar names its tabs, and Plan\'s segments are never clipped at 390 
 test('Today\'s numbers agree: blocks under way are counted, the hours sit on the tile, Open is one word', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.clock.setFixedTime(new Date(DEMO_TIME));
-  await open(page, './#/settings');
+  await open(page, './#/settings?section=backup');
   await page.getByLabel('Backup file to import').setInputFiles({ name: 'atlas-backup-demo.json', mimeType: 'application/json', buffer: Buffer.from(demoBackupText('light')) });
   await page.getByRole('button', { name: 'Replace', exact: true }).click();
   await expect(page.getByText(/Restored \d+ records/)).toBeVisible();

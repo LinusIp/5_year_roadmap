@@ -15,10 +15,13 @@ test('shuffle slows down and lands, skip moves on, take it makes it this week’
   await open(page, './#/plan/pick?from=today');
   await expect(page.getByRole('heading', { level: 1, name: 'Pick a project' })).toBeVisible();
   await expect(page.getByText(/^\d+ weekly projects? fit this phase$/)).toBeVisible();
-  // Shuffle is the only filled button on the screen.
+  // Take it is the only filled button on the screen; Shuffle and Skip are quiet.
   await expect(page.locator('[data-variant="filled"]')).toHaveCount(1);
+  await expect(page.locator('[data-variant="filled"]')).toHaveText('Take it');
+  await expect(page.getByRole('button', { name: 'Skip', exact: true })).toHaveAttribute('data-variant', 'quiet');
 
-  const shuffle = page.locator('[data-variant="filled"]');
+  const shuffle = page.getByRole('button', { name: /^Shuffl/ });
+  await expect(shuffle).toHaveAttribute('data-variant', 'quiet');
   await expect(shuffle).toHaveText('Shuffle');
   await shuffle.click();
   await expect(shuffle).toHaveText('Shuffling');
@@ -47,7 +50,7 @@ test('shuffle slows down and lands, skip moves on, take it makes it this week’
 test('with reduced motion the shuffle lands at once', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page, './#/plan/pick');
-  const shuffle = page.locator('[data-variant="filled"]');
+  const shuffle = page.getByRole('button', { name: /^Shuffl/ });
   await shuffle.click();
   await expect(shuffle).toHaveText('Shuffle again');
 });

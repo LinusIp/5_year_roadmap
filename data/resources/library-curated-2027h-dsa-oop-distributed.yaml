@@ -1,0 +1,1305 @@
+# Data structures and algorithms topic by topic, object-oriented programming and design, concurrency for application
+# programmers, system design and distributed systems, from a first read to graduate notes and labs. Made for the clickable
+# software roadmap: it fills topics the Library had nothing for. Added by the library curator on 2027-01-02; every page was
+# opened, every repository read and every video checked through YouTube's oEmbed that day.
+
+# ---- whole courses in data structures and algorithms (5)
+- id: "nptel-python-dsa-mukund"
+  title: "Programming, Data Structures And Algorithms Using Python"
+  short: "Python DSA (NPTEL)"
+  provider: "NPTEL (Chennai Mathematical Institute, Madhavan Mukund)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/106106145"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 50
+  summary: "Eight weeks and 45 lessons that assume no programming, from Euclid's gcd to searching, sorting, backtracking, dynamic programming, linked lists and search trees in Python."
+  quality: 4
+  tags: [beginner-path, data-structures, algorithms, python]
+
+- id: "cmu-15122-imperative-computation"
+  title: "15-122: Principles of Imperative Computation"
+  short: "CMU 15-122"
+  provider: "Carnegie Mellon University (Cervesato, Pfenning, Simmons)"
+  type: "course"
+  url: "https://www.cs.cmu.edu/~15122/handouts.shtml"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 130
+  summary: "CMU's first data structures course: 26 sets of lecture notes from contracts and arrays to graphs and heaps, with exercises, practice exams and a move from a safe C subset to C."
+  quality: 4
+  tags: [beginner-path, data-structures, algorithms, c]
+
+- id: "princeton-cos226-assignments-s24"
+  title: "COS 226 programming assignments (Spring 2024)"
+  short: "COS 226 assignments"
+  provider: "Princeton University (COS 226)"
+  type: "practice"
+  url: "https://www.cs.princeton.edu/courses/archive/spring24/cos226/assignments.php"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 80
+  summary: "Seven projects with checklists and starter files, from percolation and queues to k-d trees, WordNet, seam carving and fraud detection; the online grader is for Princeton students only."
+  quality: 4
+  tags: [data-structures, algorithms, projects]
+
+- id: "cmu-15451-s25-algorithms"
+  title: "15-451/651: Algorithm Design and Analysis (Spring 2025)"
+  short: "CMU 15-451 (2025)"
+  provider: "Carnegie Mellon University"
+  type: "course"
+  url: "https://www.cs.cmu.edu/~15451-s25/schedule.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 150
+  summary: "A full upper-level algorithms course in the open: 25 lectures with notes and slides, homework, programming problems and recitations, and one 289-page PDF of all the notes."
+  quality: 4
+  tags: [algorithms, flows, linear-programming]
+
+- id: "princeton-coursera-analysis-of-algorithms"
+  title: "Analysis of Algorithms"
+  provider: "Princeton University (Robert Sedgewick)"
+  type: "course"
+  url: "https://www.coursera.org/learn/analysis-of-algorithms"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 20
+  summary: "Recurrences, generating functions and asymptotics for predicting an algorithm's exact running cost, applied to permutations, trees, strings and mappings."
+  note: "All features free; no certificate is awarded"
+  quality: 4
+  tags: [algorithms, complexity]
+
+# ---- complexity, arrays, searching and sorting (6)
+- id: "fcc-big-o-explained"
+  title: "What is Big O Notation Explained: Space and Time Complexity"
+  short: "Big O explained"
+  provider: "freeCodeCamp (Shen Huang)"
+  type: "article"
+  url: "https://www.freecodecamp.org/news/big-o-notation-why-it-matters-and-why-it-doesnt-1674cfa8a23c/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "A first explanation of growth rates for someone who can already write a little code, with examples of each class and a section on when constant factors matter more."
+  quality: 4
+  tags: [beginner-path, algorithms, complexity]
+
+- id: "cmu-15122-big-o-selection-sort"
+  title: "15-122 Lecture 5: Sorting (Big-O)"
+  short: "15-122: Big-O"
+  provider: "Carnegie Mellon University (Pfenning, Simmons)"
+  type: "article"
+  url: "https://www.cs.cmu.edu/~15122/handouts/lectures/05-bigo.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "19 pages that define Big-O, use it to cost selection sort and prove the sort correct with loop invariants, ending in exercises with sample solutions."
+  quality: 4
+  tags: [algorithms, complexity, sorting]
+
+- id: "cmu-15122-binary-search"
+  title: "15-122 Lecture 6: Binary Search"
+  short: "15-122: Binary Search"
+  provider: "Carnegie Mellon University (Frank Pfenning)"
+  type: "article"
+  url: "https://www.cs.cmu.edu/~15122/handouts/lectures/06-binsearch.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "Builds binary search line by line from its invariants, the surest way to stop getting the bounds wrong, with exercises and sample solutions."
+  quality: 4
+  tags: [algorithms, searching]
+
+- id: "cmu-15122-quicksort"
+  title: "15-122 Lecture 7: Quicksort"
+  short: "15-122: Quicksort"
+  provider: "Carnegie Mellon University (Frank Pfenning)"
+  type: "article"
+  url: "https://www.cs.cmu.edu/~15122/handouts/lectures/07-quicksort.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Divide and conquer through mergesort and quicksort: the partition step derived from its invariant, the cost argued level by level, and exercises with sample solutions."
+  quality: 4
+  tags: [algorithms, sorting, divide-and-conquer]
+
+- id: "cmu-15122-unbounded-arrays"
+  title: "15-122 Lecture 11: Unbounded Arrays"
+  short: "15-122: Unbounded Arrays"
+  provider: "Carnegie Mellon University (Simmons, Pfenning)"
+  type: "article"
+  url: "https://www.cs.cmu.edu/~15122/handouts/lectures/11-uba.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "How a growable array gives constant-time access and cheap appends: doubling, and a first careful use of amortised cost, with exercises and sample solutions."
+  quality: 4
+  tags: [data-structures, arrays, amortised-analysis]
+
+- id: "paper-timsort-worst-case"
+  title: "On the Worst-Case Complexity of TimSort"
+  short: "TimSort worst case"
+  provider: "Auger, Jugé, Nicaud, Pivoteau"
+  type: "paper"
+  url: "https://arxiv.org/abs/1805.08612"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Proves that the sort designed for Python in 2002 runs in O(n log n), and finds a bug in Java's version that could make sorting fail: a real algorithm read closely."
+  quality: 4
+  tags: [algorithms, sorting, complexity]
+
+# ---- recursion, lists, stacks and queues (6)
+- id: "mit-6005-reading-recursion"
+  title: "Reading 10: Recursion"
+  short: "MIT: Recursion"
+  provider: "MIT OpenCourseWare (6.005, Spring 2016)"
+  type: "tutorial"
+  url: "https://ocw.mit.edu/ans7870/6/6.005/s16/classes/10-recursion/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "How to split a problem into a base case and a recursive step, when a helper method is needed, and how recursion compares with a loop, with questions along the way."
+  quality: 4
+  tags: [beginner-path, algorithms, recursion]
+
+- id: "cmu-15122-stacks-queues"
+  title: "15-122 Lecture 9: Stacks and Queues"
+  short: "15-122: Stacks and Queues"
+  provider: "Carnegie Mellon University (Pfenning, Platzer, Simmons)"
+  type: "article"
+  url: "https://www.cs.cmu.edu/~15122/handouts/lectures/09-stackqueue.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Treats stacks and queues as interfaces first: what each promises, how to use one without knowing its insides, and exercises with sample solutions."
+  quality: 4
+  tags: [data-structures, stacks-queues]
+
+- id: "cmu-15122-linked-lists"
+  title: "15-122 Lecture 10: Linked Lists"
+  short: "15-122: Linked Lists"
+  provider: "Carnegie Mellon University (Pfenning, Simmons, Platzer, Cervesato)"
+  type: "article"
+  url: "https://www.cs.cmu.edu/~15122/handouts/lectures/10-linkedlist.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 5
+  summary: "Pointers, list segments and why they make good stacks and queues, drawn box by box, including finding a cycle; about fifteen exercises, nearly all with sample solutions."
+  quality: 4
+  tags: [data-structures, linked-lists]
+
+- id: "princeton-cos226-queues"
+  title: "Programming assignment: Queues"
+  short: "Queues assignment"
+  provider: "Princeton University (COS 226)"
+  type: "practice"
+  url: "https://www.cs.princeton.edu/courses/archive/spring24/cos226/assignments/queues/specification.php"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Write a double-ended queue and a randomised queue from scratch, one linked and one on a resizing array, to strict time and memory limits, with generics and iterators."
+  quality: 4
+  tags: [data-structures, stacks-queues, linked-lists, projects]
+
+- id: "gtx-data-structures-algorithms-1"
+  title: "GTx: Data Structures & Algorithms I: ArrayLists, LinkedLists, Stacks and Queues"
+  short: "Georgia Tech DSA I"
+  provider: "Georgia Tech (edX)"
+  type: "course"
+  url: "https://www.edx.org/learn/data-structures/the-georgia-institute-of-technology-data-structures-algorithms-i-arraylists-linkedlists-stacks-and-queues"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 48
+  summary: "Array lists, singly and doubly linked lists, stacks, queues and deques, each implemented by hand with edge cases and explored in a visualiser."
+  note: "Free to audit; the certificate is paid"
+  quality: 4
+  tags: [data-structures, algorithms, linked-lists, stacks-queues]
+
+- id: "gtx-data-structures-algorithms-2"
+  title: "GTx: Data Structures & Algorithms II: Binary Trees, Heaps, SkipLists and HashMaps"
+  short: "Georgia Tech DSA II"
+  provider: "Georgia Tech (edX)"
+  type: "course"
+  url: "https://www.edx.org/learn/data-structures/the-georgia-institute-of-technology-data-structures-algorithms-ii-binary-trees-heaps-skiplists-and-hashmaps"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 48
+  summary: "Binary trees, search trees, heaps, hash maps and skip lists: their operations, costs and implementations, with visual tools that show each step."
+  note: "Free to audit; the certificate is paid"
+  quality: 4
+  tags: [data-structures, algorithms, trees, heaps]
+
+# ---- hashing, trees and heaps (6)
+- id: "go-maps-in-action"
+  title: "Go maps in action"
+  provider: "The Go Blog (Andrew Gerrand)"
+  type: "article"
+  url: "https://go.dev/blog/maps"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "A hash table used well: declaring, testing for a key, composite keys, zero values, iteration order and why concurrent access needs a lock."
+  quality: 4
+  tags: [beginner-path, data-structures, hashing, go]
+
+- id: "cmu-15122-hash-tables"
+  title: "15-122 Lecture 12: Hash Tables"
+  short: "15-122: Hash Tables"
+  provider: "Carnegie Mellon University (Pfenning, Simmons)"
+  type: "article"
+  url: "https://www.cs.cmu.edu/~15122/handouts/lectures/12-hashing.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Why a dictionary can answer in constant time on average: hash functions, separate chaining, load factor and the role of randomness, with solved exercises."
+  quality: 4
+  tags: [data-structures, hashing]
+
+- id: "cmu-15451-universal-hashing"
+  title: "15-451 Lecture 4: Universal and Perfect Hashing"
+  short: "15-451: Hashing"
+  provider: "Carnegie Mellon University"
+  type: "article"
+  url: "https://www.cs.cmu.edu/~15451-s25/notes/lecture04.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "13 pages that prove what ordinary hashing only promises: universal families, expected cost for any input, and a static table with no bad lookups at all."
+  quality: 4
+  tags: [data-structures, hashing, randomised-algorithms]
+
+- id: "cmu-15122-avl-trees"
+  title: "15-122 Lecture 16: AVL Trees"
+  short: "15-122: AVL Trees"
+  provider: "Carnegie Mellon University (Frank Pfenning)"
+  type: "article"
+  url: "https://www.cs.cmu.edu/~15122/handouts/lectures/16-avl.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Shows how a search tree degrades to a list, then repairs it with rotations and a height invariant; eleven exercises with sample solutions."
+  quality: 4
+  tags: [data-structures, trees]
+
+- id: "cmu-15122-heaps"
+  title: "15-122 Lecture 26: Restoring Invariants (heaps)"
+  short: "15-122: Heaps"
+  provider: "Carnegie Mellon University (Frank Pfenning)"
+  type: "article"
+  url: "https://www.cs.cmu.edu/~15122/handouts/lectures/26-heap.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Implements a binary heap in an array and proves insertion and removal correct while its invariant is broken for a moment, with solved exercises."
+  quality: 4
+  tags: [data-structures, heaps]
+
+- id: "ucsd-data-structures-performance-java"
+  title: "Data Structures and Performance"
+  short: "Data Structures (UCSD)"
+  provider: "University of California San Diego (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/data-structures-optimizing-performance"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 42
+  summary: "Write a text editor's spelling, flow and autocomplete features in Java while learning to measure speed: strings, linked lists, search trees, tries and hash tables."
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+  quality: 4
+  tags: [data-structures, tries, performance, java]
+
+# ---- graphs, union-find and range queries (8)
+- id: "fcc-graph-algorithms-alvin"
+  title: "Graph Algorithms for Technical Interviews - Full Course"
+  short: "Graph algorithms (video)"
+  provider: "freeCodeCamp.org (Alvin Zablan)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=tWVWeAqZ0WU"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "A two-hour beginner's video on graphs as adjacency lists, with depth-first and breadth-first search solved first on a drawing and then in code."
+  quality: 4
+  tags: [beginner-path, algorithms, graphs]
+
+- id: "cmu-15122-graph-search"
+  title: "15-122 Lecture 22: Search in Graphs"
+  short: "15-122: Graph Search"
+  provider: "Carnegie Mellon University"
+  type: "article"
+  url: "https://www.cs.cmu.edu/~15122/handouts/lectures/22-dfs.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Reachability by depth-first and breadth-first search: one loop with a stack or a queue, its correctness and cost, and four solved exercises."
+  quality: 4
+  tags: [algorithms, graphs]
+
+- id: "cuboulder-trees-graphs-basics"
+  title: "Trees and Graphs: Basics"
+  short: "Trees and Graphs (Boulder)"
+  provider: "University of Colorado Boulder (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/trees-graphs-basics"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "audit-free"
+  estHours: 34
+  summary: "Search trees and self-balancing trees, graph traversal, union-find with spanning trees, and shortest paths, in four modules with programming and problem sets."
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+  quality: 4
+  tags: [data-structures, algorithms, graphs, trees]
+
+- id: "princeton-cos226-percolation"
+  title: "Programming assignment: Percolation"
+  short: "Percolation assignment"
+  provider: "Princeton University (COS 226)"
+  type: "practice"
+  url: "https://www.cs.princeton.edu/courses/archive/spring24/cos226/assignments/percolation/specification.php"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Estimate a physical threshold no formula gives, by random simulation on a grid and a union-find structure that says when top meets bottom."
+  quality: 4
+  tags: [data-structures, union-find, projects]
+
+- id: "cmu-15122-union-find"
+  title: "15-122 Lecture 24: Union-Find"
+  short: "15-122: Union-Find"
+  provider: "Carnegie Mellon University (Pfenning, Cervesato)"
+  type: "article"
+  url: "https://www.cs.cmu.edu/~15122/handouts/lectures/24-unionfind.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "11 pages on the structure behind Kruskal's spanning tree: representatives, union by height and path compression, with three exercises (no solutions)."
+  quality: 4
+  tags: [data-structures, union-find]
+
+- id: "cmu-15451-union-find"
+  title: "15-451 Lecture 8: Union-Find (amortised)"
+  short: "15-451: Union-Find"
+  provider: "Carnegie Mellon University"
+  type: "article"
+  url: "https://www.cs.cmu.edu/~15451-s25/notes/lecture08.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Takes union-find from a working idea to a proof: several variants and potential-function arguments for their near-constant amortised cost."
+  quality: 4
+  tags: [data-structures, union-find, amortised-analysis]
+
+- id: "cmu-15451-amortised-analysis"
+  title: "15-451 Lecture 7: Amortized Analysis"
+  short: "15-451: Amortised Analysis"
+  provider: "Carnegie Mellon University"
+  type: "article"
+  url: "https://www.cs.cmu.edu/~15451-s25/notes/lecture07.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "The banker's view and the potential method explained on counters and growing arrays, with problems to try."
+  quality: 4
+  tags: [algorithms, amortised-analysis]
+
+- id: "cmu-15451-range-queries"
+  title: "15-451 Lecture 9: Range Query Data Structures"
+  short: "15-451: Segment Trees"
+  provider: "Carnegie Mellon University"
+  type: "article"
+  url: "https://www.cs.cmu.edu/~15451-s25/notes/lecture09.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Designs a segment tree from the question it must answer, generalises it to any associative operation, and uses it to speed up other algorithms."
+  quality: 4
+  tags: [data-structures, segment-trees]
+
+# ---- greedy, divide and conquer, dynamic programming and strings (6)
+- id: "fcc-dynamic-programming-alvin"
+  title: "Dynamic Programming - Learn to Solve Algorithmic Problems & Coding Challenges"
+  short: "Dynamic programming (video)"
+  provider: "freeCodeCamp.org (Alvin Zablan)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=oBt53YbR9Kk"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 8
+  summary: "A five-hour beginner's video that solves each problem twice, first with memoised recursion and then with a table, always drawing the tree before coding."
+  quality: 4
+  tags: [beginner-path, algorithms, dynamic-programming]
+
+- id: "cuboulder-dp-greedy"
+  title: "Dynamic Programming, Greedy Algorithms"
+  short: "DP and Greedy (Boulder)"
+  provider: "University of Colorado Boulder (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/dynamic-programming-greedy-algorithms"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "audit-free"
+  estHours: 39
+  summary: "Divide and conquer, dynamic programming and greedy proofs, then NP-completeness and how to hand a hard problem to an integer programming solver."
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+  quality: 4
+  tags: [algorithms, dynamic-programming, greedy, divide-and-conquer]
+
+- id: "cmu-15451-dynamic-programming-1"
+  title: "15-451 Lecture 10: Dynamic Programming I"
+  short: "15-451: DP I"
+  provider: "Carnegie Mellon University"
+  type: "article"
+  url: "https://www.cs.cmu.edu/~15451-s25/notes/lecture10.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "A method for finding the subproblems, shown on knapsack, independent sets in trees and other examples, followed by practice problems."
+  quality: 4
+  tags: [algorithms, dynamic-programming]
+
+- id: "princeton-cos226-seam-carving"
+  title: "Programming assignment: Seam Carving"
+  short: "Seam carving assignment"
+  provider: "Princeton University (COS 226)"
+  type: "practice"
+  url: "https://www.cs.princeton.edu/courses/archive/spring24/cos226/assignments/seam/specification.php"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "Shrink a photo without squashing it: repeatedly find and remove the path of least important pixels, a shortest-path problem you can see."
+  quality: 4
+  tags: [algorithms, dynamic-programming, graphs, projects]
+
+- id: "ucsd-algorithms-on-strings"
+  title: "Algorithms on Strings"
+  provider: "University of California San Diego (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/algorithms-on-strings"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 20
+  summary: "Suffix trees, the Burrows-Wheeler transform, Knuth-Morris-Pratt and fast suffix array construction, with programming assignments in each week."
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+  quality: 4
+  tags: [algorithms, string-algorithms, tries]
+
+- id: "princeton-cos226-burrows-wheeler"
+  title: "Programming assignment: Burrows-Wheeler"
+  short: "Burrows-Wheeler assignment"
+  provider: "Princeton University (COS 226)"
+  type: "practice"
+  url: "https://www.cs.princeton.edu/courses/archive/spring24/cos226/assignments/burrows/specification.php"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 12
+  summary: "Build a real compressor in three parts, a circular suffix array, the reversible transform and move-to-front coding, the idea behind bzip2."
+  quality: 4
+  tags: [algorithms, string-algorithms, compression, projects]
+
+# ---- randomised and approximation algorithms, contests, code to read (4)
+- id: "stanford-cs265-randomized-algorithms"
+  title: "CS265: Randomized Algorithms and Probabilistic Analysis (Autumn 2026)"
+  short: "Stanford CS265"
+  provider: "Stanford University (Greg Valiant)"
+  type: "course"
+  url: "https://web.stanford.edu/class/cs265/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "A flipped graduate course with notes, mini-lectures, in-class problems and six problem sets: Karger's min-cut, tail bounds, the probabilistic method, Markov chains and martingales."
+  quality: 4
+  tags: [algorithms, randomised-algorithms]
+
+- id: "ens-approximation-algorithms-1"
+  title: "Approximation Algorithms Part I"
+  short: "Approximation Algorithms I"
+  provider: "École normale supérieure (Coursera, Claire Mathieu)"
+  type: "course"
+  url: "https://www.coursera.org/learn/approximation-algorithms-part-1"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 37
+  summary: "What to do when a problem is NP-hard: vertex cover, knapsack, bin packing, set cover and multiway cut solved nearly optimally by rounding linear programs."
+  note: "All features free; no certificate is awarded"
+  quality: 4
+  tags: [algorithms, approximation-algorithms]
+
+- id: "stanford-cs97si-programming-contests"
+  title: "CS 97SI: Introduction to Programming Contests"
+  short: "Stanford CS 97SI"
+  provider: "Stanford University (Jaehyun Park)"
+  type: "problems"
+  url: "https://web.stanford.edu/class/cs97si/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 80
+  summary: "Ten sets of problems rated by difficulty, from data structures and dynamic programming to flows, geometry and strings, with the slides for each; a 2012 course whose problems are judged on Peking Online Judge."
+  quality: 4
+  tags: [competitive-programming, algorithms, data-structures]
+
+- id: "opendsa-interactive-textbook"
+  title: "OpenDSA"
+  provider: "Virginia Tech and contributors"
+  type: "repo"
+  url: "https://github.com/OpenDSA/OpenDSA"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "Source of an open textbook that puts step-by-step visualisations and auto-marked exercises inside the text, from lists, recursion and sorting to hashing and NP-completeness."
+  note: "Runs on your own computer with Docker"
+  quality: 4
+  tags: [beginner-path, data-structures, algorithms, visualiser]
+
+# ---- object-oriented programming: first steps (3)
+- id: "fcc-oop-python-plain-english"
+  title: "Object-Oriented Programming in Python - Explained in Plain English"
+  short: "OOP in Python explained"
+  provider: "freeCodeCamp (Tiago Capelo Monteiro)"
+  type: "article"
+  url: "https://www.freecodecamp.org/news/object-oriented-programming-python/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Starts from what an object is and works through classes, encapsulation, inheritance, polymorphism and abstraction with short Python examples."
+  quality: 4
+  tags: [beginner-path, oop, python]
+
+- id: "csharp-oop-tutorial"
+  title: "Object-Oriented programming (C#)"
+  short: "C# OOP tutorial"
+  provider: "Microsoft Learn"
+  type: "tutorial"
+  url: "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/tutorials/oop"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Builds a family of bank accounts that share a base class and differ in month-end behaviour, so that abstraction, inheritance and polymorphism each have a job."
+  quality: 4
+  tags: [oop, csharp]
+
+- id: "ucsd-object-oriented-java"
+  title: "Object Oriented Programming in Java"
+  short: "OOP in Java (UCSD)"
+  provider: "University of California San Diego (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/object-oriented-java"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 40
+  summary: "Learn classes, memory models, inheritance, polymorphism and event-driven interfaces by building an interactive map of real-world data in Java."
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+  quality: 4
+  tags: [oop, java, projects]
+
+# ---- object-oriented design, patterns and limits (10)
+- id: "fcc-solid-plain-english"
+  title: "The SOLID Principles of Object-Oriented Programming Explained in Plain English"
+  short: "SOLID in plain English"
+  provider: "freeCodeCamp (Yiğit Kemal Erinç)"
+  type: "article"
+  url: "https://www.freecodecamp.org/news/solid-principles-explained-in-plain-english/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Takes one bookshop invoice program and improves it a principle at a time, so each of the five rules answers a problem you have just seen."
+  quality: 4
+  tags: [beginner-path, oop, solid]
+
+- id: "mit-6005-reading-abstract-data-types"
+  title: "Reading 12: Abstract Data Types"
+  short: "MIT: Abstract Data Types"
+  provider: "MIT OpenCourseWare (6.005, Spring 2016)"
+  type: "tutorial"
+  url: "https://ocw.mit.edu/ans7870/6/6.005/s16/classes/12-abstract-data-types/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Why clients must not know how a type stores its data: creators, producers, observers and mutators, and tests that hold whatever the representation."
+  quality: 4
+  tags: [oop, testing, java]
+
+- id: "mit-6005-reading-interfaces"
+  title: "Reading 14: Interfaces"
+  short: "MIT: Interfaces"
+  provider: "MIT OpenCourseWare (6.005, Spring 2016)"
+  type: "tutorial"
+  url: "https://ocw.mit.edu/ans7870/6/6.005/s16/classes/14-interfaces/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Separating what a type promises from how it works, with Java interfaces, subtypes, generics and the mistakes that let the implementation leak out."
+  quality: 4
+  tags: [oop, interfaces, java]
+
+- id: "ualberta-object-oriented-design"
+  title: "Object-Oriented Design (Java, University of Alberta)"
+  short: "OO Design (Alberta)"
+  provider: "University of Alberta (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/object-oriented-design"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 17
+  summary: "From requirements to classes with CRC cards and UML, then coupling, cohesion and design principles, practised by reworking an Android app's Java code."
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+  quality: 4
+  tags: [oop, modelling, uml, java]
+
+- id: "book-gang-of-four-design-patterns"
+  title: "Design Patterns: Elements of Reusable Object-Oriented Software"
+  short: "Design Patterns (GoF)"
+  provider: "Gamma, Helm, Johnson, Vlissides (Addison-Wesley)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/design-patterns-elements-of-reusable-object-oriented-software/P200000009480"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "advanced"
+  cost: "paid"
+  estHours: 40
+  summary: "The 1994 catalogue that gave 23 recurring designs their names, and the source of the advice to favour composition over inheritance; best read after you have met the problems."
+  note: "Paid"
+  quality: 5
+  priority: 1
+  tags: [design-patterns, oop]
+
+- id: "iluwatar-java-design-patterns"
+  title: "Design Patterns Implemented in Java"
+  short: "Java design patterns"
+  provider: "Ilkka Seppälä and contributors"
+  type: "repo"
+  url: "https://github.com/iluwatar/java-design-patterns"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "More than 150 patterns, each a small runnable Java program with a page on intent, use and trade-offs; its own advice is to start simple and add a pattern only when needed."
+  reference: true
+  quality: 4
+  tags: [design-patterns, oop, java]
+
+- id: "bache-parrot-refactoring-kata"
+  title: "Parrot Refactoring Kata"
+  provider: "Emily Bache"
+  type: "practice"
+  url: "https://github.com/emilybache/Parrot-Refactoring-Kata"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Replace a switch on type with polymorphism in small tested steps; starter code in more than two dozen languages and worked videos for C#, Java and Python."
+  quality: 4
+  tags: [oop, refactoring, testing]
+
+- id: "fowler-dependency-injection"
+  title: "Inversion of Control Containers and the Dependency Injection pattern"
+  short: "Dependency Injection"
+  provider: "Martin Fowler"
+  type: "article"
+  url: "https://martinfowler.com/articles/injection.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The article that named dependency injection: constructor, setter and interface injection against a service locator, and why separating wiring from use matters more than the choice."
+  quality: 5
+  priority: 1
+  tags: [design-patterns, oop, dependency-injection]
+
+- id: "fowler-tell-dont-ask"
+  title: "Tell Dont Ask"
+  provider: "Martin Fowler"
+  type: "article"
+  url: "https://martinfowler.com/bliki/TellDontAsk.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "A page with one worked example of moving a decision into the object that owns the data, and the author's own doubts about following the rule too far."
+  blog: true
+  quality: 4
+  tags: [oop]
+
+- id: "paper-liskov-wing-subtyping"
+  title: "A Behavioral Notion of Subtyping"
+  short: "Behavioral Subtyping"
+  provider: "Barbara Liskov, Jeannette Wing"
+  type: "paper"
+  url: "https://www.cs.cmu.edu/~wing/publications/LiskovWing94.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "The exact statement behind the L in SOLID: what a subtype must preserve in its methods, invariants and history so that callers of the supertype are never surprised."
+  quality: 5
+  priority: 1
+  tags: [oop, solid, specification]
+
+# ---- concurrency for application programmers (7)
+- id: "mit-6005-reading-concurrency"
+  title: "Reading 19: Concurrency"
+  short: "MIT: Concurrency"
+  provider: "MIT OpenCourseWare (6.005, Spring 2016)"
+  type: "tutorial"
+  url: "https://ocw.mit.edu/ans7870/6/6.005/s16/classes/19-concurrency/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "The two models of concurrency, shared memory and message passing, and a cash machine that loses money: race conditions and why they are so hard to reproduce."
+  quality: 4
+  tags: [beginner-path, concurrency, java]
+
+- id: "mit-6005-reading-thread-safety"
+  title: "Reading 20: Thread Safety"
+  short: "MIT: Thread Safety"
+  provider: "MIT OpenCourseWare (6.005, Spring 2016)"
+  type: "tutorial"
+  url: "https://ocw.mit.edu/ans7870/6/6.005/s16/classes/20-thread-safety/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Three ways to be safe without writing a lock, confinement, immutability and ready-made thread-safe types, and how to argue in a comment that your class is safe."
+  quality: 4
+  tags: [concurrency, oop, java]
+
+- id: "mit-6005-reading-locks"
+  title: "Reading 23: Locks and Synchronization"
+  short: "MIT: Locks"
+  provider: "MIT OpenCourseWare (6.005, Spring 2016)"
+  type: "tutorial"
+  url: "https://ocw.mit.edu/ans7870/6/6.005/s16/classes/23-locks/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Locks done properly: the monitor pattern on a shared text buffer, atomic operations, how deadlock forms between wizards and friends, and lock ordering to prevent it."
+  quality: 4
+  tags: [concurrency, oop, java]
+
+- id: "csharp-async-programming"
+  title: "Asynchronous programming (C#)"
+  short: "C# async breakfast"
+  provider: "Microsoft Learn"
+  type: "tutorial"
+  url: "https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Makes breakfast one dish at a time and then all at once, turning blocking code into tasks with async and await and showing where exceptions go."
+  quality: 4
+  tags: [beginner-path, concurrency, csharp, async]
+
+- id: "go-share-memory-by-communicating"
+  title: "Share Memory By Communicating"
+  provider: "The Go Blog (Andrew Gerrand)"
+  type: "article"
+  url: "https://go.dev/blog/codelab-share"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "One program, a URL poller, written first with a shared locked map and then with channels: the shortest way to see what Go's slogan means."
+  quality: 4
+  tags: [concurrency, beginner-path, go]
+
+- id: "deadlock-empire-game"
+  title: "The Deadlock Empire"
+  provider: "Petr Hudeček and Michal Pokorný"
+  type: "practice"
+  url: "https://github.com/deadlockempire/deadlockempire.github.io"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "A browser game in which you are the scheduler: step two threads through C# code in the worst possible order until you break the lock."
+  note: "Play at deadlockempire.github.io, or open index.html from the repository"
+  quality: 4
+  tags: [concurrency, testing, csharp]
+
+- id: "microsoft-coyote"
+  title: "Coyote"
+  provider: "Microsoft"
+  type: "tool"
+  url: "https://github.com/microsoft/coyote"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "Library and tool that runs a C# concurrency test under many schedules and replays the one that fails, with tutorials that hunt bugs in actors, tasks and a small Raft."
+  quality: 4
+  tags: [concurrency, testing, csharp]
+
+# ---- system design from first principles (3)
+- id: "fcc-system-design-handbook"
+  title: "System Design Interview Question Handbook - Concepts You Should Know"
+  short: "System design handbook"
+  provider: "freeCodeCamp (Zubin Pratap)"
+  type: "article"
+  url: "https://www.freecodecamp.org/news/systems-design-for-interviews/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "A long first read that defines each idea before using it: latency, throughput, availability, caching, proxies, load balancing, hashing, databases, polling and messaging."
+  quality: 4
+  tags: [beginner-path, system-design]
+
+- id: "azure-failure-mode-analysis"
+  title: "Architecture strategies for performing failure mode analysis"
+  short: "Failure mode analysis"
+  provider: "Microsoft Learn (Azure Well-Architected Framework)"
+  type: "article"
+  url: "https://learn.microsoft.com/en-us/azure/well-architected/reliability/failure-mode-analysis"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "A repeatable way to ask what breaks: list the flows, the dependencies and their failure points, rate the damage, and plan detection and response."
+  quality: 4
+  tags: [system-design, reliability]
+
+- id: "azure-handle-transient-faults"
+  title: "Recommendations for handling transient faults"
+  short: "Handling transient faults"
+  provider: "Microsoft Learn (Azure Well-Architected Framework)"
+  type: "article"
+  url: "https://learn.microsoft.com/en-us/azure/well-architected/design-guides/handle-transient-faults"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "When to retry, how long to wait and when to stop: backoff, idempotent operations, retry storms and testing the strategy, useful on any cloud."
+  quality: 4
+  tags: [system-design, distributed-systems, reliability]
+
+# ---- distributed systems: foundations, time and consistency (5)
+- id: "fcc-intro-distributed-systems"
+  title: "A Thorough Introduction to Distributed Systems"
+  short: "Distributed systems intro"
+  provider: "freeCodeCamp (Stanislav Kozlovski)"
+  type: "article"
+  url: "https://www.freecodecamp.org/news/a-thorough-introduction-to-distributed-systems-3b91562c9b3c/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Grows one web application's database step by step, through replicas and shards, and then tours the kinds of distributed system: stores, computing, files, messaging and ledgers."
+  quality: 4
+  tags: [beginner-path, distributed-systems, system-design]
+
+- id: "berglund-distributed-systems-one-lesson"
+  title: "Distributed Systems in One Lesson"
+  provider: "Tim Berglund (Devoxx Poland)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=Y6Ev8GIlbxc"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "One talk that runs a coffee shop as its example and shows how storage, computation and messaging each get harder when one machine becomes many."
+  quality: 4
+  tags: [beginner-path, distributed-systems]
+
+- id: "paper-terry-baseball-consistency"
+  title: "Replicated Data Consistency Explained Through Baseball"
+  short: "Consistency and baseball"
+  provider: "Doug Terry (Microsoft Research)"
+  type: "paper"
+  url: "https://www.microsoft.com/en-us/research/publication/replicated-data-consistency-explained-through-baseball/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Who in a ballpark needs the exact score and who can live with an old one? Six read guarantees explained by the scorekeeper, the umpire and the radio reporter."
+  quality: 4
+  tags: [distributed-systems, consistency]
+
+- id: "mit-65840-linearizability-faq"
+  title: "Linearizability FAQ (6.5840)"
+  short: "Linearizability FAQ"
+  provider: "MIT PDOS"
+  type: "article"
+  url: "https://pdos.csail.mit.edu/6.824/papers/linearizability-faq.txt"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The questions students really ask, answered plainly: what linearizability is, why services want it, how they provide it, and how checkers test a recorded history."
+  quality: 4
+  tags: [distributed-systems, consistency, testing]
+
+- id: "paper-viotti-vukolic-consistency-survey"
+  title: "Consistency in Non-Transactional Distributed Storage Systems"
+  short: "Consistency survey"
+  provider: "Paolo Viotti, Marko Vukolić"
+  type: "paper"
+  url: "https://arxiv.org/abs/1512.00168"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "A map of more than 50 meanings of the word consistency over four decades, each defined in one framework and ordered by strength."
+  quality: 4
+  tags: [distributed-systems, consistency]
+
+# ---- distributed systems: labs, transactions, partitioning, messaging and faults (11)
+- id: "mit-65840-lab1-mapreduce"
+  title: "6.5840 Lab 1: MapReduce"
+  short: "6.5840 Lab 1: MapReduce"
+  provider: "MIT PDOS"
+  type: "practice"
+  url: "https://pdos.csail.mit.edu/6.824/labs/lab-mr.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "A first distributed program in Go: a coordinator that hands map and reduce tasks to workers and copes when a worker dies, checked by supplied tests."
+  quality: 4
+  tags: [distributed-systems, projects, go]
+
+- id: "mit-65840-lab2-kv-server"
+  title: "6.5840 Lab 2: Key/Value Server"
+  short: "6.5840 Lab 2: KV Server"
+  provider: "MIT PDOS"
+  type: "practice"
+  url: "https://pdos.csail.mit.edu/6.824/labs/lab-kvsrv1.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "One server, an unreliable network: make puts happen at most once with version numbers, keep the history linearizable, and build a lock on top."
+  quality: 4
+  tags: [distributed-systems, consistency, projects, go]
+
+- id: "mit-65840-lab4-fault-tolerant-kv"
+  title: "6.5840 Lab 4: Fault-tolerant Key/Value Service"
+  short: "6.5840 Lab 4: KV on Raft"
+  provider: "MIT PDOS"
+  type: "practice"
+  url: "https://pdos.csail.mit.edu/6.824/labs/lab-kvraft1.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 25
+  summary: "Put your Raft library to work: a replicated state machine, a key/value service that survives crashes and partitions, and snapshots to keep the log short."
+  after: [mit-65840-lab-raft]
+  quality: 4
+  tags: [distributed-systems, replication, projects, go]
+
+- id: "mit-65840-lab5-sharded-kv"
+  title: "6.5840 Lab 5: Sharded Key/Value Service"
+  short: "6.5840 Lab 5: Shards"
+  provider: "MIT PDOS"
+  type: "practice"
+  url: "https://pdos.csail.mit.edu/6.824/labs/lab-shard1.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 35
+  summary: "Split the keys over several Raft groups and move shards between them while clients keep writing, including when the controller itself crashes halfway."
+  quality: 4
+  tags: [distributed-systems, partitioning, projects, go]
+
+- id: "pingcap-tinykv-course"
+  title: "The TinyKV Course"
+  short: "TinyKV"
+  provider: "PingCAP"
+  type: "practice"
+  url: "https://github.com/pingcap-incubator/tinykv"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "Skeleton of a horizontally scalable store to finish in four projects: a storage engine, Raft, many Raft groups with region splits, and multi-version transactions."
+  quality: 4
+  tags: [distributed-systems, transactions, replication, projects]
+
+- id: "mit-6852j-distributed-algorithms"
+  title: "6.852J Distributed Algorithms (Fall 2009)"
+  short: "MIT 6.852J"
+  provider: "MIT OpenCourseWare (Nancy Lynch)"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/6-852j-distributed-algorithms-fall-2009/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 150
+  summary: "The theory behind the systems, by the author of the standard book: basic algorithms and impossibility results, self-stabilisation, failure detectors and wait-free computing, with notes."
+  quality: 4
+  tags: [distributed-systems, algorithms, consensus]
+
+- id: "azure-data-partitioning-guide"
+  title: "Data partitioning recommendations for reliability"
+  short: "Data partitioning guide"
+  provider: "Microsoft Learn (Azure Well-Architected Framework)"
+  type: "article"
+  url: "https://learn.microsoft.com/en-us/azure/well-architected/design-guides/partition-data"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Horizontal, vertical and functional partitioning, how to pick a shard key that avoids hot spots, and what rebalancing and cross-partition queries cost."
+  quality: 4
+  tags: [distributed-systems, partitioning, system-design]
+
+- id: "azure-competing-consumers"
+  title: "Competing Consumers Pattern"
+  short: "Competing consumers"
+  provider: "Microsoft Learn (Azure Architecture Center)"
+  type: "article"
+  url: "https://learn.microsoft.com/en-us/azure/architecture/patterns/competing-consumers"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Many workers on one queue: how it smooths load and survives crashes, and why handlers must be idempotent and must not assume order."
+  quality: 4
+  tags: [distributed-systems, messaging, design-patterns]
+
+- id: "paper-chaos-engineering-netflix"
+  title: "Chaos Engineering"
+  provider: "Basiri and colleagues (Netflix)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1702.05843"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The short paper that set out chaos engineering as a method in four principles: form a hypothesis about steady state, vary real-world events, run the experiment in production and automate it."
+  quality: 4
+  tags: [distributed-systems, fault-injection, testing]
+
+- id: "aws-fis-tutorials"
+  title: "Tutorials for AWS Fault Injection Service"
+  short: "AWS fault injection"
+  provider: "Amazon Web Services"
+  type: "tutorial"
+  url: "https://docs.aws.amazon.com/fis/latest/userguide/fis-tutorials.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Five guided experiments: stop instances, load a CPU, interrupt spot capacity, cut connectivity and run on a schedule, each with its template and clean-up."
+  note: "Instructions free; running them on AWS costs money"
+  quality: 4
+  tags: [distributed-systems, fault-injection, testing]
+
+- id: "chaos-mesh"
+  title: "Chaos Mesh"
+  provider: "Chaos Mesh (CNCF incubating project)"
+  type: "tool"
+  url: "https://github.com/chaos-mesh/chaos-mesh"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "Open-source fault injection for Kubernetes: kill pods, delay or split the network, skew clocks and break disks, described as resources and run from a dashboard."
+  quality: 4
+  tags: [distributed-systems, fault-injection, kubernetes]

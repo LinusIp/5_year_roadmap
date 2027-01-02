@@ -11,6 +11,7 @@ import { Sheet } from '../../ui/Sheet.tsx';
 import { DayFields } from './DayFields.tsx';
 import { LogTimeSheet } from './LogTimeSheet.tsx';
 import { blockShort, shortTitle, span } from './text.ts';
+import { announceEdit } from '../../lib/edit-events.ts';
 
 /** Titles come from the curriculum with the user's edits, so items they added show their names. */
 export function titleOf(refId: string, seed: AppSeed): string {
@@ -32,7 +33,7 @@ export function DaySheet({ date, title, onClose, seed, blocks, editable = false 
     <>
       <Sheet open={date !== null && !logging} title={title} onClose={onClose}>
         {date && (
-          <div className="space-y-6">
+          <div className="space-y-4">
             <RowList label="Logged" flat>
               {(log?.entries ?? []).length === 0 && <li className="py-2.5 text-meta text-ink2">Nothing logged.</li>}
               {(log?.entries ?? []).map((entry, index) => {
@@ -44,7 +45,15 @@ export function DaySheet({ date, title, onClose, seed, blocks, editable = false 
                     title={name}
                     meta={'Block ' + entry.block + (RETIRED_BLOCKS[entry.block] && !blocks.some((b) => b.id === entry.block) ? ' (' + RETIRED_BLOCKS[entry.block] + ')' : '') + ' · ' + trackName(entry.track)}
                     trailing={span(entry.minutes)}
-                    action={editable ? <Button variant="icon" icon="x" label={'Remove ' + span(entry.minutes) + ' of ' + name} onClick={() => void editLog(date, (current) => removeEntry(current, index))} /> : undefined}
+                    action={editable ? <Button variant="icon" icon="x" label={'Remove ' + span(entry.minutes) + ' of ' + name} onClick={() => {
+                      void editLog(date, (current) => removeEntry(current, index)).then(() =>
+                        announceEdit({
+                          group: 'log:' + date,
+                          label: 'Removed ' + span(entry.minutes) + ' of ' + name,
+                          undo: async () => (await editLog(date, (current) => ({ ...current, entries: [...current.entries.slice(0, index), entry, ...current.entries.slice(index)] })), true),
+                        }),
+                      );
+                    }} /> : undefined}
                   />
                 );
               })}

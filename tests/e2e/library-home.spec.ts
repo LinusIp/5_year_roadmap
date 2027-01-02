@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import type { Browser, Page } from '@playwright/test';
 import { FakeGithub } from '../fake-github.ts';
 import { serveGithub } from './github-route.ts';
-import { FIRST_DAY, open, pickStatus, reload, writesSettled } from './helpers.ts';
+import { filterOption, FIRST_DAY, open, openFilters, pickStatus, reload, toggleFilter, writesSettled } from './helpers.ts';
 
 /**
  * The Library organised (LIBRARY-ORGANISE): a home of what is in progress, the plan's paths, the next three steps
@@ -66,12 +66,19 @@ test('a shelf filters by status, in the URL, and says when nothing matches', asy
   await page.getByRole('button', { name: /^[\d,]+ Courses$/ }).click();
   await expect(page).toHaveURL(/type=course/);
   await expect(page.getByRole('heading', { level: 1, name: 'Courses' })).toBeVisible();
-  await page.getByRole('button', { name: 'Active', exact: true }).click();
+  await toggleFilter(page, 'Your progress', 'In progress');
   await expect(page).toHaveURL(/status=active/);
   await expect(page.getByText(/^1 of [\d,]+$/)).toBeVisible();
   await expect(page.getByRole('button', { name: /ML Zoomcamp/ })).toBeVisible();
   await page.getByRole('searchbox').fill('no such course anywhere');
-  await expect(page.getByText('No matches. Clear filters.')).toBeVisible();
+  await expect(page.getByText('No results for “no such course anywhere” with these filters.')).toBeVisible();
+  // Each way on does what it says: the filter goes, then the search.
+  await page.getByRole('button', { name: 'Clear filters' }).click();
+  await expect(page).not.toHaveURL(/status=/);
+  await expect(page.getByText('No results for “no such course anywhere”.')).toBeVisible();
+  await page.getByRole('button', { name: 'Clear search' }).click();
+  await expect(page.getByRole('heading', { name: /^([\d,]+) of \1$/ })).toBeVisible();
+  await expect(page).toHaveURL(/type=course/);
 });
 
 test('search groups by shelf, three of each, and Show all opens the shelf', async ({ page }) => {
@@ -124,4 +131,18 @@ test('marking done in the Library survives a reload and reaches a second device'
   await open(b, './#/library?path=ai');
   await expect(b.getByText(/ · 1 done$/)).toBeVisible();
   await expect(b.getByRole('button', { name: /^Zero to Hero/ })).toContainText('Done');
+});
+
+test('going to another page, or back, closes the Filters sheet; setting a filter keeps it open', async ({ page }) => {
+  await open(page, './#/library');
+  await page.getByRole('button', { name: /^Browse all/ }).click();
+  await page.getByRole('button', { name: /^[\d,]+ Courses$/ }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Courses' })).toBeVisible();
+  const sheet = await openFilters(page);
+  await filterOption(page, 'Level', 'Beginner').click();
+  await expect(page).toHaveURL(/lvl=intro/);
+  await expect(sheet).toBeVisible();
+  await page.goBack();
+  await expect(page.getByRole('heading', { level: 1, name: 'Library' })).toBeVisible();
+  await expect(sheet).toHaveCount(0);
 });

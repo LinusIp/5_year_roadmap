@@ -52,7 +52,7 @@ function fakeFetch(gemini?: (url: string, init: RequestInit) => Promise<Response
   }) as typeof fetch;
 }
 
-const env = (extra: Partial<Env> = {}): Env => ({ DB: undefined as never, FIREBASE_PROJECT_ID: PROJECT, ALLOWED_ORIGINS: ORIGIN, ...extra });
+const env = (extra: Partial<Env> = {}): Env => ({ DB: undefined as never, FIREBASE_PROJECT_ID: PROJECT, ALLOWED_ORIGINS: ORIGIN, ASSISTANT_PUBLIC: '1', ...extra });
 
 beforeEach(() => {
   resetKeyCache();

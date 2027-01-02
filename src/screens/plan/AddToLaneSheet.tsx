@@ -115,7 +115,7 @@ export function AddToLaneSheet({ open, onClose, seed, phaseId, block, title }: {
         title={title}
         onClose={close}
         footer={
-          <Button variant="filled" onClick={() => void submit()}>
+          <Button variant="filled" className="flex-1" onClick={() => void submit()}>
             Add to the lane
           </Button>
         }
@@ -137,7 +137,7 @@ export function AddToLaneSheet({ open, onClose, seed, phaseId, block, title }: {
                 {candidates.map((c) => (
                   <Row key={c.id} title={c.title} meta={c.sub} selected={picked === c.id} onClick={() => setPicked(c.id)} />
                 ))}
-                {candidates.length === 0 && <li className="py-3 text-meta text-ink2">Nothing matches that is not already planned.</li>}
+                {candidates.length === 0 && <li className="py-3 text-meta text-ink2">Nothing matches that is not already planned. Try another word, or add it under Something new.</li>}
               </RowList>
             </>
           ) : (
@@ -147,7 +147,7 @@ export function AddToLaneSheet({ open, onClose, seed, phaseId, block, title }: {
               <TextField label="Estimated hours" type="numeric" value={hours} onChange={setHours} />
               <TextField label="Link" type="url" value={url} onChange={setUrl} hint="Leave it empty if you do not have one yet." />
               <RowList plain>
-                <Row title="Track" trailing={seed.tracks.find((t) => t.id === track)?.name ?? track} onClick={() => setPickingTrack(true)} />
+                <Row title="Track" trailing={seed.tracks.find((t) => t.id === track)?.name ?? track} chevron onClick={() => setPickingTrack(true)} />
               </RowList>
             </div>
           )}

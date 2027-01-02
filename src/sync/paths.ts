@@ -11,13 +11,16 @@
  *   reviews/2026-W41.md, reviews/2026-10.md, reviews/2027-Q1.md
  *   projects/<project id>.md      a project's write-up, links and checklist, generated
  *   blog/2026-10-18.json          whether the day's blog post was written (the post is in the user's own blog)
+ *   quiz/2027-01-02.json          the day's quiz, with the answers given
+ *   maps/my-robotics.json         a roadmap the assistant made for the person
+ *   memory/about-me.json          what the assistant remembers about the person
  *   sleep/2026-10-18.json         the night that ended that morning: bedtime, wake time, minutes
  *   portfolio/nanoserve.json      a portfolio project's progress: ticks, status, repository, notes (ATLAS-PORTFOLIO)
  *
  * state/practice.json (practice answers) may still be there from before Practice was removed (pull request #6). It is
  * archived: Atlas no longer reads it, writes it or deletes it.
  */
-import type { BlogPost, PortfolioState, Review, SleepNight } from '../db/types.ts';
+import type { BlogPost, OwnMap, PortfolioState, QuizDay, Review, SleepNight } from '../db/types.ts';
 import { addDays } from '../lib/dates.ts';
 
 export const README_PATH = 'README.md';
@@ -29,7 +32,7 @@ export const CHALLENGES_PATH = 'state/challenges.json';
 /** The tables whose records go to the data repository. `meta` (timer, shortcuts) stays on the device. */
 export const SYNCED_TABLES = [
   'dayLogs', 'itemStates', 'paperStates', 'certStates', 'milestoneStates', 'customEntities', 'overrides',
-  'reviews', 'weekPicks', 'replans', 'planPatches', 'challenges', 'blogPosts', 'sleep', 'portfolio', 'settings',
+  'reviews', 'weekPicks', 'replans', 'planPatches', 'challenges', 'blogPosts', 'sleep', 'quizzes', 'maps', 'memory', 'portfolio', 'settings',
 ] as const;
 export type SyncedTable = (typeof SYNCED_TABLES)[number];
 
@@ -94,6 +97,28 @@ export function dateOfSleepPath(path: string): string | null {
   return m ? m[1]! : null;
 }
 
+export function quizPath(date: string): string {
+  return 'quiz/' + date + '.json';
+}
+
+/** The day a quiz path is for, or null. */
+export function dateOfQuizPath(path: string): string | null {
+  const m = /^quiz\/(\d{4}-\d{2}-\d{2})\.json$/.exec(path);
+  return m ? m[1]! : null;
+}
+
+export const MEMORY_PATH = 'memory/about-me.json';
+
+export function mapPath(id: string): string {
+  return 'maps/' + id + '.json';
+}
+
+/** The roadmap of one's own a path is for, or null. */
+export function idOfMapPath(path: string): string | null {
+  const m = /^maps\/(my-[a-z0-9-]+)\.json$/.exec(path);
+  return m ? m[1]! : null;
+}
+
 export function portfolioPath(id: string): string {
   return 'portfolio/' + id + '.json';
 }
@@ -112,7 +137,7 @@ export function dateOfLogPath(path: string): string | null {
 
 /** Files the app reads back on a pull. Markdown twins and project pages are generated, so they are only written. */
 export function isPulledPath(path: string): boolean {
-  return path === ITEMS_PATH || path === PLAN_PATH || path === SETTINGS_PATH || path === CHALLENGES_PATH || dateOfLogPath(path) !== null || dateOfBlogPath(path) !== null || dateOfSleepPath(path) !== null || idOfPortfolioPath(path) !== null || /^reviews\/[^/]+\.md$/.test(path);
+  return path === ITEMS_PATH || path === PLAN_PATH || path === SETTINGS_PATH || path === CHALLENGES_PATH || path === MEMORY_PATH || dateOfLogPath(path) !== null || dateOfBlogPath(path) !== null || dateOfSleepPath(path) !== null || dateOfQuizPath(path) !== null || idOfMapPath(path) !== null || idOfPortfolioPath(path) !== null || /^reviews\/[^/]+\.md$/.test(path);
 }
 
 /**
@@ -145,6 +170,12 @@ export function pathsForRecord(table: SyncedTable, key: unknown, record: unknown
       return [blogPath((record as BlogPost | undefined)?.date ?? String(key))];
     case 'sleep':
       return [sleepPath((record as SleepNight | undefined)?.date ?? String(key))];
+    case 'quizzes':
+      return [quizPath((record as QuizDay | undefined)?.date ?? String(key))];
+    case 'maps':
+      return [mapPath((record as OwnMap | undefined)?.id ?? String(key))];
+    case 'memory':
+      return [MEMORY_PATH];
     case 'portfolio':
       return [portfolioPath((record as PortfolioState | undefined)?.id ?? String(key))];
     case 'reviews': {

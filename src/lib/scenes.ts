@@ -161,6 +161,11 @@ export function sceneTokens(scene: Scene, theme: SceneTheme): Record<string, str
   vars['--deco'] = scene.deco[0]!;
   vars['--gloss'] = dark ? 'rgba(255, 255, 255, .18)' : 'rgba(255, 255, 255, .35)';
   if (!dark) {
+    // Cards are white on the photo's paper; a field is set a little into it, as far as its quiet text stays at 4.5:1.
+    vars['--card'] = '#FFFFFF';
+    vars['--sunk'] = fitHex(mix(scene.paper, scene.shadowDark, 0.35), ink2, 4.5, true);
+    vars['--rule'] = mix(scene.shadowDark, scene.paper, 0.25);
+    vars['--outline'] = mix(ink2, scene.paper, 0.22);
     vars['--hi'] = scene.shadowLight;
     vars['--lo'] = scene.shadowDark;
     vars['--edge'] = 'rgba(255, 255, 255, .6)';
@@ -182,6 +187,10 @@ export function sceneTokens(scene: Scene, theme: SceneTheme): Record<string, str
     vars['--ramp-4'] = scene.tintText[0]!;
     vars['--scrim'] = withAlpha(scene.ink, 0.35);
   } else {
+    vars['--card'] = surface;
+    vars['--sunk'] = mix(bg, '#000000', 0.22);
+    vars['--rule'] = mix(surface, ink2, 0.24);
+    vars['--outline'] = mix(ink2, bg, 0.3);
     vars['--hi'] = mix(surface, '#FFFFFF', 0.06);
     vars['--lo'] = mix(bg, '#000000', 0.45);
     vars['--edge'] = 'rgba(255, 255, 255, .05)';
@@ -221,6 +230,17 @@ export function tokenPairs(vars: Record<string, string>): { pair: string; ratio:
   const pairs: [string, string][] = [
     ['--ink', '--bg'],
     ['--ink2', '--bg'],
+    ['--ink', '--card'],
+    ['--ink2', '--card'],
+    ['--blue-deep', '--card'],
+    ['--ice-deep', '--card'],
+    ['--x0', '--card'],
+    ['--x1', '--card'],
+    ['--x2', '--card'],
+    ['--x3', '--card'],
+    ['--x4', '--card'],
+    ['--ink', '--sunk'],
+    ['--ink2', '--sunk'],
     ['--blue-deep', '--bg'],
     ['--ice-deep', '--bg'],
     ['--on-blue', '--blue'],

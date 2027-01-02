@@ -94,7 +94,7 @@ export function PathView({ atlas, pathId, onOpen, onOpenPaper }: { atlas: Atlas;
       : [isCanon(entry.item.quality) ? 'Canon' : null, entry.item.fromYear ? 'Year ' + entry.item.fromYear : null, SHELF_LABEL[shelfOf(entry.item)], entry.item.estHours + ' h'].filter(Boolean).join(' · ');
   const rowOf = (entry: (typeof everything)[number]) =>
     entry.kind === 'paper' ? (
-      <Row key={entry.item.id} icon={<TypeTile icon="paper" tone="ice" quality={entry.item.quality} />} describe={tileDescription('Paper', entry.item.quality)} title={entry.item.short ?? entry.item.title} meta={metaOf(entry)} truncate onClick={() => onOpenPaper(entry.item.id)} />
+      <Row key={entry.item.id} icon={<TypeTile icon="paper" tone="ice" quality={entry.item.quality} />} describe={tileDescription('Paper', entry.item.quality)} title={entry.item.short ?? entry.item.title} meta={metaOf(entry)} onClick={() => onOpenPaper(entry.item.id)} />
     ) : (
       <Row
         key={entry.item.id}

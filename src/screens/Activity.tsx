@@ -7,14 +7,12 @@ import { activePhase } from '../lib/schedule.ts';
 import { dayLayout } from '../lib/calendar.ts';
 import { laneSlot } from '../lib/scenes.ts';
 import { minutesPerBlock } from '../lib/heatmap.ts';
-import { ScenePanel } from '../ui/ScenePanel.tsx';
-import { useCurrentScene } from '../hooks/useScenes.ts';
+import { WeekAndStreak } from './parts/WeekAndStreak.tsx';
 import { buildGrid, monthlyTotals, planYears } from '../lib/heatmap.ts';
 import type { HeatCell } from '../lib/heatmap.ts';
 import { isBlockDone, totalMinutes } from '../lib/logs.ts';
 import { isPortfolioRef, portfolioTime } from '../lib/portfolio.ts';
 import { plannedFor, resolveDay } from '../lib/day-plan.ts';
-import { freezesSpentInMonth, streak } from '../lib/streaks.ts';
 import { useQueryParam } from '../router/router.tsx';
 import type { TrackId } from '../seed/schema.ts';
 import { Button } from '../ui/Button.tsx';
@@ -26,6 +24,7 @@ import { Row, RowList } from '../ui/Row.tsx';
 import { Screen } from '../ui/Screen.tsx';
 import { DaySheet } from './parts/DaySheet.tsx';
 import { GithubCalendar } from './parts/GithubCalendar.tsx';
+import { Icon } from '../ui/Icon.tsx';
 import { IconTile } from '../ui/glyphs.tsx';
 import { longDate } from './parts/text.ts';
 import { PickerSheet } from './parts/PickerSheet.tsx';
@@ -56,11 +55,12 @@ function SleepTile({ nights, today }: { nights: SleepNight[] | undefined; today:
     (logged.length > 0 ? ', from ' + barHours(Math.min(...logged.map((b) => b.minutes!))) + ' to ' + barHours(Math.max(...logged.map((b) => b.minutes!))) + ' hours' : '');
   return (
     <Link to="/sleep" className="tile mt-4 flex flex-col gap-2.5 p-[18px]">
-      <span className="flex items-baseline justify-between gap-3">
+      <span className="flex items-center justify-between gap-3">
         <span className="section-label mb-0">Sleep</span>
-        <span className="text-meta text-ink2">
+        <span className="flex items-center gap-1 text-meta text-ink2">
           {average === null ? 'Log a night' : 'last 7 nights · average ' + lengthText(average)}
           <span className="sr-only">{strip30}</span>
+          <Icon name="chevronRight" size={18} className="shrink-0" />
         </span>
       </span>
       {/* A night with an entry is a bar (last night in ice); a night with none, a short faint dash on the baseline. */}
@@ -69,7 +69,7 @@ function SleepTile({ nights, today }: { nights: SleepNight[] | undefined; today:
           b.minutes === null ? (
             <span key={b.date} className="h-[3px] flex-1 rounded-pill bg-dash" />
           ) : (
-            <span key={b.date} className="flex-1 rounded-[3px]" style={{ height: Math.min(1, b.minutes / CHART_MINUTES) * 100 + '%', background: b.date === today ? 'var(--ice)' : 'var(--deco)' }} />
+            <span key={b.date} className="flex-1 rounded-cell" style={{ height: Math.min(1, b.minutes / CHART_MINUTES) * 100 + '%', background: b.date === today ? 'var(--ice)' : 'var(--deco)' }} />
           ),
         )}
       </span>
@@ -91,7 +91,7 @@ function AllYears({ years, logs, today, onOpen }: { years: number[]; logs: DayLo
   const busiest = Math.max(1, ...totals.flat());
   const thisMonth = today.slice(0, 7);
   return (
-    <section aria-labelledby="heatmap-all" className="tile mt-[18px] flex flex-col gap-1 p-[18px]">
+    <section aria-labelledby="heatmap-all" className="tile mt-4 flex flex-col gap-1 p-[18px]">
       <div className="flex items-center justify-between gap-2 pb-1">
         <h2 id="heatmap-all" className="section-label mb-0">
           All years
@@ -127,8 +127,8 @@ function AllYears({ years, logs, today, onOpen }: { years: number[]; logs: DayLo
 }
 
 /**
- * Activity: the year as a heatmap (year chips underneath, a track filter), the three numbers in one
- * sentence, and the last seven days. A day opens in a sheet to correct.
+ * Activity: the year as a heatmap (year chips underneath, a track filter), this week and
+ * the streak, and the last seven days. A day opens in a sheet to correct.
  */
 export function Activity() {
   const atlas = useAtlas();
@@ -140,7 +140,6 @@ export function Activity() {
   const reviews = useLiveQuery(() => db.reviews.where('kind').equals('week').toArray(), []);
   const anyChallenge = (useLiveQuery(() => db.challenges.count(), []) ?? 0) > 0;
   const nights = useSleep();
-  const { scene } = useCurrentScene();
   const logs = atlas?.logs;
   const atlasDates = useMemo(() => (logs ?? []).filter((log) => log.entries.some((e) => e.minutes > 0)).map((log) => log.date), [logs]);
 
@@ -148,6 +147,9 @@ export function Activity() {
     return (
       <Screen title="Stats">
         <Header title="Stats" />
+        <p className="mt-4 text-meta text-ink2" role="status">
+          Loading your hours…
+        </p>
       </Screen>
     );
   }
@@ -180,10 +182,7 @@ export function Activity() {
       planned,
     });
 
-  const rules = settings.core.streak;
   const planned = plannedFor(settings);
-  const streakState = streak(logs, rules, now, planned);
-  const freezesLeft = Math.max(0, rules.freezesPerMonth - freezesSpentInMonth(logs, rules, now, planned));
   const logged = logs.reduce((sum, log) => sum + totalMinutes(log), 0);
   const reviewedOn = new Set((reviews ?? []).map((r) => r.completedAt).filter(Boolean));
 
@@ -205,22 +204,14 @@ export function Activity() {
     return { title, meta, minutes: totalMinutes(log) };
   };
 
-  // This week against its plan, and against last week (the mockup's "+4 h on last week").
   const weekStart = startOfWeek(now, weekStartsOn);
-  const minutesBetween = (from: string, to: string): number => logs.filter((l) => l.date >= from && l.date <= to).reduce((sum, l) => sum + totalMinutes(l), 0);
-  const weekMinutes = minutesBetween(weekStart, now);
-  let weekPlanned = 0;
-  for (let d = weekStart; d <= endOfWeek(now, weekStartsOn); d = addDays(d, 1)) weekPlanned += planned(d);
-  const lastWeekMinutes = minutesBetween(addDays(weekStart, -7), addDays(weekStart, -1));
-  const deltaHours = Math.round((weekMinutes - lastWeekMinutes) / 60);
-  const nextMilestone = [7, 30, 100, 365, 1000].find((m) => m > streakState.current);
+  const weekReviewed = (reviews ?? []).some((r) => r.periodStart === weekStart && r.completedAt);
   // The recent weeks (the mockup's 22-week grid), ending this week, in a CSS grid of 10 px cells.
   const WEEKS = 22;
   const recentFrom = startOfWeek(addDays(now, -(WEEKS - 1) * 7), weekStartsOn);
   const recent = buildGrid({ from: recentFrom, to: endOfWeek(now, weekStartsOn), logs, thresholds: settings.core.heatmapThresholds, tracks: track ? [track.id as TrackId] : [], weekStartsOn, mode: settings.core.heatmapMode, planned });
-  const RAMP = ['var(--sd)', 'var(--t0)', 'var(--d0)', 'var(--l0)', 'var(--x0)'];
-  const recentLabel = monthName(Number(recentFrom.slice(5, 7)) - 1, true) + ' → ' + monthName(Number(now.slice(5, 7)) - 1, true);
-  // Hours by lane this phase (the mockup's): each block's minutes in the phase, the day's order first.
+  const recentLabel = monthName(Number(recentFrom.slice(5, 7)) - 1, true) + ' to ' + monthName(Number(now.slice(5, 7)) - 1, true);
+  // Hours by lane this phase: each block's minutes in the phase, the day's order first.
   const phase = activePhase(now, seed.phases);
   // A lane's hours leave out time logged to a portfolio project (ATLAS-PORTFOLIO), which has its own tile below.
   const laneLogs = logs.map((l) => (l.entries.some((e) => isPortfolioRef(e.refId)) ? { ...l, entries: l.entries.filter((e) => !isPortfolioRef(e.refId)) } : l));
@@ -231,37 +222,20 @@ export function Activity() {
 
   return (
     <Screen title="Stats">
-      <Header title="Stats" sub={hours(logged) + ' logged since ' + longDate(planStart)} />
+      <Header title="Stats" sub={logged === 0 ? 'The plan starts on ' + longDate(planStart) : hours(logged) + ' logged since ' + longDate(planStart)} />
 
-      {/* This week (the mockup's): the scene with a paper chip of the week's hours; the streak beside its picture. */}
-      <ScenePanel
-        slot="stats-week"
-        className="mt-4 h-[200px]"
-        focal="50% 20%"
-        decorative
-        fallback={
-          <section className="tile mt-4 flex flex-col px-[18px] py-4" aria-label="This week">
-            <span className="section-label mb-0 uppercase">This week</span>
-            <span className="text-[32px] font-black leading-[1.05]">{hours(weekMinutes)}</span>
-            <span className="text-label text-ink2">{'of ' + hours(weekPlanned) + ' planned · ' + (deltaHours >= 0 ? '+' : '−') + Math.abs(deltaHours) + ' h on last week'}</span>
-          </section>
-        }
-      >
-        <section className="absolute bottom-4 left-4 flex flex-col rounded-[18px] bg-bg/[.94] px-3.5 py-2.5" aria-label="This week">
-          <span className="section-label mb-0 uppercase">This week</span>
-          <span className="text-[32px] font-black leading-[1.05]">{hours(weekMinutes)}</span>
-          <span className="text-label text-ink2">{'of ' + hours(weekPlanned) + ' planned · ' + (deltaHours >= 0 ? '+' : '−') + Math.abs(deltaHours) + ' h on last week'}</span>
+      {logged === 0 ? (
+        <section className="tile mt-4 px-5" aria-label="This week">
+          <EmptyState art={false} action={<Button variant="filled" size="lg" to="/">Go to Today</Button>}>Nothing logged yet. Log an hour on Today and the first square lights up.</EmptyState>
         </section>
-      </ScenePanel>
-      <section className="tile mt-4 flex min-h-[140px] overflow-hidden !p-0" aria-label="Streak">
-        {scene && <ScenePanel slot="stats-streak" focal="80% 70%" decorative bare className="w-[118px] shrink-0" />}
-        <div className="flex flex-col justify-center gap-0.5 px-[18px] py-4">
-          <h2 className="section-label mb-0 uppercase text-[var(--x4)]">Streak</h2>
-          <span className="text-[30px] font-black leading-[1.05]">{plural(streakState.current, 'day')}</span>
-          <span className="text-label text-ink2">{(nextMilestone ? nextMilestone - streakState.current + ' more to ' + nextMilestone + '. ' : '') + 'Longest so far: ' + streakState.longest + '.'}</span>
-          <span className="text-label text-ink2">{plural(freezesLeft, 'freeze') + ' left this month'}</span>
-        </div>
-      </section>
+      ) : (
+        <>
+          <WeekAndStreak logs={logs} settings={settings} today={now} />
+          <Button variant={weekReviewed ? 'quiet' : 'filled'} size="lg" icon="reviews" className="mt-4 w-full" to={'/reviews?open=week:' + weekStart}>
+            {weekReviewed ? 'Open this week’s review' : 'Review this week'}
+          </Button>
+        </>
+      )}
 
       <SleepTile nights={nights} today={now} />
 
@@ -290,9 +264,9 @@ export function Activity() {
             (() => {
               const grid = gridFor(year);
               return (
-                <section aria-labelledby={'heatmap-' + year} className="tile mt-[18px] flex flex-col gap-3 p-[18px]">
+                <section aria-labelledby={'heatmap-' + year} className="tile mt-4 flex flex-col gap-3 p-[18px]">
                   <div className="flex items-center justify-between gap-2">
-                    <h2 id={'heatmap-' + year} className="section-label mb-0 uppercase">
+                    <h2 id={'heatmap-' + year} className="section-label mb-0">
                       {'Study time · ' + year}
                       {track ? ' · ' + track.name : ''}
                     </h2>
@@ -312,58 +286,26 @@ export function Activity() {
               );
             })()
           ) : (
-            // The mockup's grid: the last 22 weeks, 7 rows, the ramp from the shadow colour to the first lane's text.
-            <section aria-labelledby="heatmap-recent" className="tile mt-[18px] flex flex-col gap-2.5 p-[18px]">
+            // The mockup's grid: the last 22 weeks, 7 rows, the heatmap's ramp.
+            <section aria-labelledby="heatmap-recent" className="tile mt-4 flex flex-col gap-2.5 p-[18px]">
               <div className="flex items-baseline justify-between gap-2">
-                <h2 id="heatmap-recent" className="section-label mb-0 uppercase">
+                <h2 id="heatmap-recent" className="section-label mb-0">
                   {'Study time · ' + WEEKS + ' weeks' + (track ? ' · ' + track.name : '')}
                 </h2>
                 <span className="text-small text-ink2">{recentLabel}</span>
               </div>
               <div role="img" aria-label={'Heatmap of study time over the last ' + WEEKS + ' weeks: ' + hours(recent.totalMinutes) + ' on ' + plural(recent.daysWithActivity, 'day')} className="grid gap-[3px]" style={{ gridTemplateColumns: 'repeat(' + recent.columns + ', minmax(0, 1fr))', gridTemplateRows: 'repeat(7, 10px)', gridAutoFlow: 'column' }}>
                 {recent.cells.map((cell) => (
-                  <i key={cell.date} title={cell.outside ? undefined : cellLabel(cell)} className={'block rounded-[3px] ' + (cell.outside ? 'opacity-0' : cell.date > now ? 'heat-bg-future' : '')} style={cell.outside || cell.date > now ? undefined : { background: RAMP[cell.level] }} />
+                  <i key={cell.date} title={cell.outside ? undefined : cellLabel(cell)} className={'block rounded-cell ' + (cell.outside ? 'opacity-0' : cell.date > now ? 'heat-bg-future' : 'heat-swatch-' + cell.level)} />
                 ))}
               </div>
-              <div className="flex items-center justify-end gap-1.5 text-[11px] font-semibold text-ink2" aria-hidden="true">
-                Less
-                {RAMP.map((c) => (
-                  <i key={c} className="size-2.5 rounded-[3px]" style={{ background: c }} />
-                ))}
-                More
+              <div className="flex justify-end">
+                <HeatLegend />
               </div>
             </section>
           )}
 
-          <section aria-labelledby="by-lane" className="tile mt-[18px] flex flex-col gap-3.5 p-[18px]">
-            <h2 id="by-lane" className="section-label mb-0 uppercase">
-              {'Hours by lane · ' + (phase ? 'this phase' : 'all time')}
-            </h2>
-            {laneOrder.map((id) => {
-              const m = phaseMinutes[id] ?? 0;
-              return (
-                <div key={id} className="flex flex-col gap-1.5">
-                  <div className="flex justify-between gap-3">
-                    <span className="text-meta font-medium">{blockShort(settings.core.blocks.find((b) => b.id === id)?.name ?? id)}</span>
-                    <span className="text-label text-ink2">{hours(m)}</span>
-                  </div>
-                  <div className="flex h-3 overflow-hidden rounded-pill bg-[var(--sd)]" role="img" aria-label={blockShort(settings.core.blocks.find((b) => b.id === id)?.name ?? id) + ': ' + hours(m)}>
-                    <span className={'lane-fill lane-' + laneSlot(id) + ' block h-full rounded-pill'} style={{ width: (m / laneMax) * 100 + '%' }} />
-                  </div>
-                </div>
-              );
-            })}
-          </section>
-
-          {portfolioMinutes.length > 0 && (
-            <RowList label={'Portfolio time · ' + (phase ? 'this phase' : 'all time')} className="mt-[18px]">
-              {portfolioMinutes.map((p) => (
-                <Row key={p.label} title={p.label} icon={<IconTile icon="trophy" lane={2} />} trailing={span(p.minutes)} to="/portfolio" />
-              ))}
-            </RowList>
-          )}
-
-          <div className="mt-[18px]">
+          <div className="mt-4">
             <Chips
               label="Year and track"
               items={[
@@ -374,28 +316,56 @@ export function Activity() {
             />
           </div>
 
+          {logged > 0 && (
+            <section aria-labelledby="by-lane" className="tile mt-4 flex flex-col gap-3.5 p-[18px]">
+              <h2 id="by-lane" className="section-label mb-0">
+                {'Hours by lane · ' + (phase ? 'this phase' : 'all time')}
+              </h2>
+              {laneOrder.map((id) => {
+                const m = phaseMinutes[id] ?? 0;
+                return (
+                  <div key={id} className="flex flex-col gap-1.5">
+                    <div className="flex justify-between gap-3">
+                      <span className="text-meta font-medium">{blockShort(settings.core.blocks.find((b) => b.id === id)?.name ?? id)}</span>
+                      <span className="text-label text-ink2">{hours(m)}</span>
+                    </div>
+                    <div className="well flex h-3 !rounded-pill p-[3px]" role="img" aria-label={blockShort(settings.core.blocks.find((b) => b.id === id)?.name ?? id) + ': ' + hours(m)}>
+                      <span className={'lane-fill lane-' + laneSlot(id) + ' block h-full rounded-pill'} style={{ width: (m / laneMax) * 100 + '%' }} />
+                    </div>
+                  </div>
+                );
+              })}
+            </section>
+          )}
+
+          {portfolioMinutes.length > 0 && (
+            <RowList label={'Portfolio time · ' + (phase ? 'this phase' : 'all time')} className="mt-4">
+              {portfolioMinutes.map((p) => (
+                <Row key={p.label} title={p.label} icon={<IconTile icon="trophy" lane={2} />} trailing={span(p.minutes)} to="/portfolio" chevron />
+              ))}
+            </RowList>
+          )}
+
           {settings.github.showCalendar && !allYears && (
             <div className="mt-4">
               <GithubCalendar from={range.from} to={range.to} year={String(year)} weekStartsOn={weekStartsOn} username={settings.github.username} atlasDates={atlasDates} clock={settings.layout.general.clock} />
             </div>
           )}
 
-          {logged === 0 ? (
-            <EmptyState action={<Button to="/">Go to Today</Button>}>Nothing logged yet. Log an hour on Today and the first square lights up.</EmptyState>
-          ) : (
-            <RowList flat label="Last 7 days" className="mt-[18px]">
+          {logged > 0 && (
+            <RowList flat label="Last 7 days" className="mt-4">
               {lastWeek.map((date) => {
                 const row = dayRow(date);
-                return <Row key={date} height={48} icon={<IconTile icon="clock" tone={date === now ? 'ice' : 'blue'} />} title={row.title} meta={row.meta} trailing={span(row.minutes)} onClick={() => setOpen(date)} />;
+                return <Row key={date} height={48} icon={<IconTile icon="clock" tone={date === now ? 'ice' : 'blue'} />} title={row.title} meta={row.meta} trailing={span(row.minutes)} onClick={() => setOpen(date)} chevron />;
               })}
             </RowList>
           )}
         </>
       )}
 
-      <RowList flat label="More" className="mt-[18px]">
-        <Row height={48} icon={<IconTile icon="reviews" tone="ice" />} title="Weekly reviews" meta="What worked, what didn't, what changes" to="/reviews" chevron />
-        <Row height={48} icon={<IconTile icon="stats" />} title="Charts" meta="Hours per track and block, pace against the plan" to="/stats" chevron />
+      <RowList flat label="More" className="mt-4">
+        <Row height={48} icon={<IconTile icon="reviews" tone="ice" />} title="Weekly reviews" meta="What worked and what to change" to="/reviews" chevron />
+        <Row height={48} icon={<IconTile icon="stats" />} title="Charts" meta="Hours per track and pace" to="/stats" chevron />
       </RowList>
 
       <DaySheet date={open} title={open ? dateTitle(open) : ''} onClose={() => setOpen(null)} seed={seed} blocks={settings.core.blocks} />

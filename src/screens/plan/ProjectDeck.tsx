@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
-import { Icon } from './Icon.tsx';
-import { Button } from './Button.tsx';
-import { DifficultyDots, KindIcon } from './glyphs.tsx';
-import type { Difficulty } from '../seed/catalogue.ts';
+import { Icon } from '../../ui/Icon.tsx';
+import { Button } from '../../ui/Button.tsx';
+import { DifficultyDots, KindIcon } from '../../ui/glyphs.tsx';
+import type { Difficulty } from '../../seed/catalogue.ts';
 
 export interface DeckCard {
   id: string;
@@ -44,15 +44,15 @@ function reducedMotion(): boolean {
 }
 
 /**
- * The project deck, the one orchestrated motion in Atlas (section 4.0, Motion). Up to four cards; each one
- * behind steps down 10 px and scales by 4 %. Shuffle makes 7 to 10 swaps that slow down and land on one card;
+ * The project deck, the one orchestrated motion in Atlas (section 4.0, Motion), with Take it as the one filled button
+ * and Shuffle and Skip quiet under it. Up to four cards; each one behind steps down 10 px and scales by 4 %. Shuffle makes 7 to 10 swaps that slow down and land on one card;
  * Skip flies the top card left and the next one rises; Take it hands the card to the caller. A swipe does the
  * same as Skip (left) and Take it (right); a tap opens the card's tech doc. With reduced motion every change is instant.
  *
  * `top` counts up without wrapping, and each visible card is keyed by its position in that count, so the card
  * that rises keeps its element (and its transition) while the one that left is gone.
  */
-export function Deck({ cards, onTake, hint, onOpen }: DeckProps) {
+export function ProjectDeck({ cards, onTake, hint, onOpen }: DeckProps) {
   const [top, setTop] = useState(0);
   const [shuffling, setShuffling] = useState(false);
   const [shuffled, setShuffled] = useState(false);
@@ -159,7 +159,7 @@ export function Deck({ cards, onTake, hint, onOpen }: DeckProps) {
 
   return (
     <div>
-      <div className={'relative h-[340px]' + (n > 1 ? ' touch-pan-y' : '')}>
+      <div className={'relative h-[328px] [@media(max-height:700px)]:h-[270px]' + (n > 1 ? ' touch-pan-y' : '')}>
         {stack.map((position) => {
           const i = position - top;
           const card = current(position);
@@ -188,20 +188,20 @@ export function Deck({ cards, onTake, hint, onOpen }: DeckProps) {
               onPointerMove={isTop ? onPointerMove : undefined}
               onPointerUp={isTop ? onPointerUp : undefined}
               onPointerCancel={isTop ? () => ((dragStart.current = null), setDrag(null)) : undefined}
-              className="tile absolute inset-x-0 top-0 flex h-[300px] flex-col gap-2 p-[22px] select-none"
+              className="tile absolute inset-x-0 shadow-[0_0_0_1px_var(--rule)] top-0 flex h-[300px] flex-col gap-2 p-5 [@media(max-height:700px)]:h-[256px] [@media(max-height:700px)]:p-4 select-none"
               style={{ zIndex: VISIBLE - i, transform, opacity, transition, willChange: 'transform' }}
             >
-              <p className="flex items-center gap-2.5 text-label text-ink2">
+              <p className="flex items-center gap-2.5 text-meta text-ink2">
                 {card.type && <KindIcon kind={card.type} />}
-                <span className="min-w-0 truncate">{card.kind}</span>
+                <span className="line-clamp-2 min-w-0">{card.kind}</span>
                 {card.difficulty && <DifficultyDots difficulty={card.difficulty} />}
               </p>
-              <h2 id={isTop ? 'deck-top-title' : undefined} className="mt-2 line-clamp-2 text-card font-semibold">
+              <h2 id={isTop ? 'deck-top-title' : undefined} className="mt-1 line-clamp-2 text-card font-black">
                 {isTop && onOpen ? (
                   <button
                     type="button"
                     aria-haspopup="dialog"
-                    className="-my-1 py-1 text-left"
+                    className="-my-2 min-h-11 py-2 text-left"
                     // A pointer tap is handled on the card (it has the pointer captured); this is Enter and Space.
                     onClick={(e) => e.detail === 0 && topEl.current && onOpen(card, topEl.current)}
                   >
@@ -211,12 +211,12 @@ export function Deck({ cards, onTake, hint, onOpen }: DeckProps) {
                   card.title
                 )}
               </h2>
-              <p className="line-clamp-4 text-body text-ink2">{card.brief}</p>
+              <p className="line-clamp-3 text-body [@media(max-height:700px)]:line-clamp-2 text-ink2">{card.brief}</p>
               <div className="mt-auto flex items-center justify-between gap-3">
-                <p className="min-w-0 truncate text-meta text-ink2">{card.footer}</p>
+                <p className="line-clamp-2 min-w-0 text-meta text-ink2">{card.footer}</p>
                 {/* The whole card opens the tech doc; the pill only says so. */}
                 {onOpen && (
-                  <span aria-hidden="true" className="knob inline-flex h-11 shrink-0 items-center gap-1.5 rounded-pill px-4 text-meta font-semibold">
+                  <span aria-hidden="true" className="knob inline-flex h-11 shrink-0 items-center gap-1.5 px-3.5 text-meta font-semibold">
                     <Icon name="doc" size={16} />
                     Tech doc
                   </span>
@@ -227,18 +227,18 @@ export function Deck({ cards, onTake, hint, onOpen }: DeckProps) {
         })}
       </div>
 
-      <div className="mt-6 flex items-center gap-3">
-        <Button variant="filled" size="lg" icon="shuffle" onClick={shuffle} aria-disabled={n < 2 || undefined}>
-          {shuffling ? 'Shuffling' : shuffled ? 'Shuffle again' : 'Shuffle'}
-        </Button>
-        <Button size="lg" onClick={skip} aria-disabled={busy || n < 2 || undefined}>
-          Skip
-        </Button>
-        <Button variant="ice" size="lg" icon="check" className="ml-auto" onClick={take} aria-disabled={busy || undefined}>
+      <div className="mt-3 grid grid-cols-2 gap-3">
+        <Button variant="filled" size="lg" icon="check" className="col-span-2" onClick={take} aria-disabled={busy || undefined}>
           Take it
         </Button>
+        <Button icon="shuffle" onClick={shuffle} aria-disabled={n < 2 || undefined}>
+          {shuffling ? 'Shuffling' : shuffled ? 'Shuffle again' : 'Shuffle'}
+        </Button>
+        <Button onClick={skip} aria-disabled={busy || n < 2 || undefined}>
+          Skip
+        </Button>
       </div>
-      <p className="mt-5 text-meta text-ink2">{hint}</p>
+      <p className="mt-4 px-1 text-meta text-ink2">{hint}</p>
       <p className="sr-only" aria-live="polite">
         {announce}
       </p>

@@ -6,6 +6,7 @@
  * flat, self-describing JSON document so that another app ("Horizon") can read an export.
  */
 import { z } from 'zod';
+import { MapSchema } from '../seed/maps.ts';
 import { BlockIdSchema, ClockTime, DayTemplateSchema, GoalSchema, HttpUrl, IsoDate, PlanItemSchema, Slug, StoredCoreSchema, Text, TrackIdSchema } from '../seed/schema.ts';
 import type { SettingsDefaults } from '../seed/schema.ts';
 
@@ -290,6 +291,65 @@ export const BlogPostSchema = z.strictObject({
   ...Stamp,
 });
 export type BlogPost = z.infer<typeof BlogPostSchema>;
+
+/* ------------------------------------------------------------------ the daily quiz */
+
+/** One question of a day's quiz. `topic` names what it tests; `refId` the Library item it belongs to, when one does. */
+export const QuizQuestionSchema = z.strictObject({
+  id: z.string().min(1).max(80),
+  topic: z.string().min(1).max(120),
+  refId: Slug.optional(),
+  question: z.string().min(1).max(600),
+  options: z.array(z.string().min(1).max(300)).length(4),
+  /** The index of the right option. */
+  answer: z.number().int().min(0).max(3),
+  why: z.string().min(1).max(800),
+  /** The option the person picked; absent until they answer. */
+  picked: z.number().int().min(0).max(3).optional(),
+  /** Set when this is an earlier question coming back: that question's id. */
+  reviewOf: z.string().optional(),
+  /** "This question is wrong": left out of the score and never asked again. */
+  flagged: z.boolean().optional(),
+});
+export type QuizQuestion = z.infer<typeof QuizQuestionSchema>;
+
+/** A day's quiz: one per date, synced as quiz/<date>.json. */
+export const QuizDaySchema = z.strictObject({
+  date: IsoDate,
+  questions: z.array(QuizQuestionSchema).min(1).max(40),
+  ...Stamp,
+});
+export type QuizDay = z.infer<typeof QuizDaySchema>;
+
+/* ------------------------------------------------------------------ roadmaps of one's own */
+
+/** A roadmap the assistant made for the person, synced as maps/<id>.json. Its shape is src/seed/maps.ts's. */
+export const OwnMapSchema = MapSchema.extend({ id: z.string().regex(/^my-[a-z0-9-]{1,70}$/), createdAt: IsoDate, ...Stamp });
+export type OwnMap = z.infer<typeof OwnMapSchema>;
+
+/* ------------------------------------------------------------------ what the assistant remembers */
+
+export const MEMORY_KINDS = ['goal', 'background', 'preference', 'schedule', 'learning', 'other'] as const;
+export const MAX_MEMORIES = 200;
+
+/** One thing the assistant knows about the person, in a sentence. */
+export const MemorySchema = z.strictObject({
+  id: z.string().regex(/^m[a-z0-9]{1,20}$/),
+  kind: z.enum(MEMORY_KINDS),
+  text: z.string().min(1).max(400),
+  at: IsoDate,
+});
+export type Memory = z.infer<typeof MemorySchema>;
+
+/** The memory file, synced as memory/about-me.json: one record, so it can be read, edited and deleted as a whole. */
+export const MemoryFileSchema = z.strictObject({
+  id: z.literal('about-me'),
+  /** Off: the assistant neither reads nor adds to it. */
+  on: z.boolean(),
+  items: z.array(MemorySchema).max(MAX_MEMORIES),
+  ...Stamp,
+});
+export type MemoryFile = z.infer<typeof MemoryFileSchema>;
 
 /* ------------------------------------------------------------------ the sleep log */
 
@@ -708,6 +768,11 @@ export const BackupDataSchema = z.strictObject({
   blogPosts: z.array(BlogPostSchema).default([]),
   /** Nights of sleep (sleep log brief). Absent from backups made before it. */
   sleep: z.array(SleepNightSchema).default([]),
+  /** Daily quizzes and roadmaps of one's own. Absent from backups made before them. */
+  quizzes: z.array(QuizDaySchema).default([]),
+  maps: z.array(OwnMapSchema).default([]),
+  /** What the assistant remembers about the person. */
+  memory: z.array(MemoryFileSchema).default([]),
   portfolio: z.array(PortfolioStateSchema).default([]),
   settings: z.array(StoredSettingsSchema),
   meta: z.array(MetaSchema),

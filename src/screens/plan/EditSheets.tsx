@@ -15,6 +15,7 @@ import { TextField } from '../../ui/TextField.tsx';
 import { PickerSheet } from '../parts/PickerSheet.tsx';
 import { blockShort, shortTitle } from '../parts/text.ts';
 import { parseDateInput } from '../settings/shared.tsx';
+import { useReturnFocus } from './useReturnFocus.ts';
 
 function titleOf(atlas: Atlas, refId: string): string {
   return atlas.seed.resources.find((r) => r.id === refId)?.title ?? atlas.seed.projects.find((p) => p.id === refId)?.title ?? refId;
@@ -52,6 +53,7 @@ export function AddToPlanSheet({ atlas, refId, open, onClose }: { atlas: Atlas; 
   const [index, setIndex] = useState<number | null>(null);
   const position = index ?? lane.length;
   const [picking, setPicking] = useState<AddPick>(null);
+  useReturnFocus(open);
   const isDone = (id: string): boolean => atlas.states.get(id)?.status === 'done';
   const conflicts = prerequisiteConflicts(seed, refId, phaseId, isDone);
   const title = shortTitle(titleOf(atlas, refId));
@@ -87,9 +89,9 @@ export function AddToPlanSheet({ atlas, refId, open, onClose }: { atlas: Atlas; 
         }
       >
         <RowList plain>
-          <Row title="Phase" trailing={phaseLabel(phase)} onClick={() => setPicking('phase')} />
-          <Row title="Lane" trailing={'Block ' + block + ' · ' + blockName} onClick={() => setPicking('lane')} />
-          <Row title="Position" trailing={position >= lane.length ? 'At the end' : 'Before ' + shortTitle(titleOf(atlas, lane[position]!.resourceId ?? lane[position]!.projectId!))} onClick={() => setPicking('position')} />
+          <Row title="Phase" trailing={phaseLabel(phase)} chevron onClick={() => setPicking('phase')} />
+          <Row title="Lane" trailing={'Block ' + block + ' · ' + blockName} chevron onClick={() => setPicking('lane')} />
+          <Row title="Position" trailing={position >= lane.length ? 'At the end' : 'Before ' + shortTitle(titleOf(atlas, lane[position]!.resourceId ?? lane[position]!.projectId!))} chevron onClick={() => setPicking('position')} />
         </RowList>
         <div className="mt-3">
           <Conflict atlas={atlas} conflicts={conflicts} />
@@ -225,11 +227,12 @@ export function PhaseSheet({ atlas, phase, onClose }: { atlas: Atlas; phase: Pha
             <div className="mt-3">
               <RowList label="What moves">
                 {preview.shifts.map((s) => (
-                  <Row key={s.phaseId} title={s.title} meta={formatRange(s.from.start, s.from.end) + ' → ' + formatRange(s.to.start, s.to.end)} />
+                  <Row key={s.phaseId} title={s.title} meta={formatRange(s.from.start, s.from.end) + ' → ' + formatRange(s.to.start, s.to.end)} metaWraps />
                 ))}
               </RowList>
               <div className="mt-2 flex gap-2">
                 <Button
+                  variant="filled"
                   onClick={() => {
                     const stretch = endDate! > phase.end ? 'Stretched ' : 'Compressed ';
                     void save(preview.patches, stretch + phase.title + ' to ' + formatLong(endDate!)).then(() => setEnd(null));
@@ -316,6 +319,7 @@ export function GoalSheet({ atlas, goal, onClose }: { atlas: Atlas; goal: Goal |
   const [date, setDate] = useState(existing?.date ?? '');
   const [links, setLinks] = useState<string[]>(existing?.links ?? []);
   const [picking, setPicking] = useState(false);
+  useReturnFocus(goal !== null);
   const [problem, setProblem] = useState<string | null>(null);
   const status = existing ? goalStatus(existing, atlas.seed, atlas.settings, atlas.states, atlas.logs, today()) : null;
   const nodes = atlas.seed.roadmaps.flatMap((r) => r.sections.flatMap((s) => s.nodes.map((n) => ({ value: r.id + '/' + n.id, label: n.label, meta: r.title }))));
@@ -346,7 +350,7 @@ export function GoalSheet({ atlas, goal, onClose }: { atlas: Atlas; goal: Goal |
           <TextField label="Goal" value={title} onChange={setTitle} hint="“Ship my inference server”" />
           <TextField label="By" value={date} onChange={setDate} hint="YYYY-MM-DD" />
           <RowList plain>
-            <Row title="What it depends on" meta={links.length === 0 ? 'Items or roadmap nodes' : links.map((l) => (l.includes('/') ? (nodes.find((n) => n.value === l)?.label ?? l) : shortTitle(titleOf(atlas, l)))).join(', ')} onClick={() => setPicking(true)} />
+            <Row title="What it depends on" meta={links.length === 0 ? 'Items or roadmap nodes' : links.map((l) => (l.includes('/') ? (nodes.find((n) => n.value === l)?.label ?? l) : shortTitle(titleOf(atlas, l)))).join(', ')} metaWraps chevron onClick={() => setPicking(true)} />
           </RowList>
           {status && (
             <p className="text-meta text-ink2">
@@ -385,20 +389,21 @@ type Open = { kind: 'phase'; phase: Phase } | { kind: 'goal'; goal: Goal | 'new'
 /** Plan > Edit plan: the plan's phases, goals and the last 50 edits with Undo. */
 export function EditPlanSheet({ atlas, open, onClose }: { atlas: Atlas; open: boolean; onClose: () => void }) {
   const [sub, setSub] = useState<Open>(null);
+  useReturnFocus(open);
   const groups = undoableGroups(atlas.patches);
   return (
     <>
       <Sheet open={open && sub === null} title="Edit the plan" onClose={onClose}>
         <RowList label="Phases">
           {atlas.seed.phases.map((p) => (
-            <Row key={p.id} title={p.title} meta={'Year ' + p.year + ' · ' + formatRange(p.start, p.end)} onClick={() => setSub({ kind: 'phase', phase: p })} />
+            <Row key={p.id} title={p.title} meta={'Year ' + p.year + ' · ' + formatRange(p.start, p.end)} metaWraps chevron onClick={() => setSub({ kind: 'phase', phase: p })} />
           ))}
         </RowList>
         <RowList className="mt-4" label="Goals">
           {(atlas.seed.goals ?? []).map((g) => (
-            <Row key={g.id} title={g.title} meta={'By ' + formatLong(g.date)} onClick={() => setSub({ kind: 'goal', goal: g })} />
+            <Row key={g.id} title={g.title} meta={'By ' + formatLong(g.date)} chevron onClick={() => setSub({ kind: 'goal', goal: g })} />
           ))}
-          <Row title="Add a goal" meta="A date, and what it depends on" onClick={() => setSub({ kind: 'goal', goal: 'new' })} />
+          <Row title="Add a goal" meta="A date, and what it depends on" chevron onClick={() => setSub({ kind: 'goal', goal: 'new' })} />
         </RowList>
         <RowList className="mt-4" label={groups.length > 0 ? 'Recent edits' : 'No edits yet'}>
           {groups.map((g) => (

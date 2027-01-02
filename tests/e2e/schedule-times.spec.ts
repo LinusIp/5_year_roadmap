@@ -17,7 +17,7 @@ test('at 09:00 the Now label and every row show their window, in two sessions ar
   await page.clock.install({ time: at('09:00') });
   await open(page, './');
   await expect(nowCard(page).getByText('Now · 08:00–10:00')).toBeVisible();
-  await expect(nowCard(page).getByText('Now · 08:00–10:00')).toHaveCSS('text-transform', 'uppercase');
+  await expect(nowCard(page).getByText('Now · 08:00–10:00')).toHaveCSS('text-transform', 'none');
   const later = section(page, 'Later today');
   await expect(later.locator('h2 + span')).toHaveText('0 of 5 done');
   // The redesign's NEXT tile: the blocks still to come, the first marked Next; the break and the second session's
