@@ -15,6 +15,7 @@ import { TextField } from '../../ui/TextField.tsx';
 import { PickerSheet } from '../parts/PickerSheet.tsx';
 import { blockShort, shortTitle } from '../parts/text.ts';
 import { parseDateInput } from '../settings/shared.tsx';
+import { useReturnFocus } from './useReturnFocus.ts';
 
 function titleOf(atlas: Atlas, refId: string): string {
   return atlas.seed.resources.find((r) => r.id === refId)?.title ?? atlas.seed.projects.find((p) => p.id === refId)?.title ?? refId;
@@ -52,6 +53,7 @@ export function AddToPlanSheet({ atlas, refId, open, onClose }: { atlas: Atlas; 
   const [index, setIndex] = useState<number | null>(null);
   const position = index ?? lane.length;
   const [picking, setPicking] = useState<AddPick>(null);
+  useReturnFocus(open);
   const isDone = (id: string): boolean => atlas.states.get(id)?.status === 'done';
   const conflicts = prerequisiteConflicts(seed, refId, phaseId, isDone);
   const title = shortTitle(titleOf(atlas, refId));
@@ -317,6 +319,7 @@ export function GoalSheet({ atlas, goal, onClose }: { atlas: Atlas; goal: Goal |
   const [date, setDate] = useState(existing?.date ?? '');
   const [links, setLinks] = useState<string[]>(existing?.links ?? []);
   const [picking, setPicking] = useState(false);
+  useReturnFocus(goal !== null);
   const [problem, setProblem] = useState<string | null>(null);
   const status = existing ? goalStatus(existing, atlas.seed, atlas.settings, atlas.states, atlas.logs, today()) : null;
   const nodes = atlas.seed.roadmaps.flatMap((r) => r.sections.flatMap((s) => s.nodes.map((n) => ({ value: r.id + '/' + n.id, label: n.label, meta: r.title }))));
@@ -386,6 +389,7 @@ type Open = { kind: 'phase'; phase: Phase } | { kind: 'goal'; goal: Goal | 'new'
 /** Plan > Edit plan: the plan's phases, goals and the last 50 edits with Undo. */
 export function EditPlanSheet({ atlas, open, onClose }: { atlas: Atlas; open: boolean; onClose: () => void }) {
   const [sub, setSub] = useState<Open>(null);
+  useReturnFocus(open);
   const groups = undoableGroups(atlas.patches);
   return (
     <>

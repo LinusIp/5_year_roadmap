@@ -147,3 +147,30 @@ test('taking an item off the plan keeps it in the library', async ({ page }) => 
   await add.getByRole('searchbox', { name: 'Search' }).fill('Automate the Boring');
   await expect(add.getByRole('button', { name: /^Automate the Boring Stuff/ })).toBeVisible();
 });
+
+test('focus returns to the lane after its Pace sheet and the lane itself are closed', async ({ page }) => {
+  await open(page, './#/plan');
+  const lane = page.getByRole('main').getByRole('button', { name: /^Hugging Face/ });
+  await lane.click();
+  const sheet = page.getByRole('dialog');
+  await sheet.getByRole('button', { name: /^Pace/ }).click();
+  await expect(sheet.getByRole('heading', { level: 2, name: /^Pace · / })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(sheet.getByRole('button', { name: 'Add to this lane' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(sheet).toHaveCount(0);
+  await expect(lane).toBeFocused();
+});
+
+test('the five-year map keeps every card inside the gutter and apart from the next, on a small phone', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await open(page, './#/plan/map');
+  await expect(page.getByRole('heading', { level: 1, name: 'Five-year map' })).toBeVisible();
+  const cards = await page.locator('main ol .tile').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON() as DOMRect));
+  expect(cards.length).toBeGreaterThan(4);
+  cards.forEach((card, i) => {
+    expect(card.left).toBeGreaterThanOrEqual(19.5);
+    expect(card.right).toBeLessThanOrEqual(340.5);
+    if (i > 0) expect(card.top).toBeGreaterThan(cards[i - 1]!.bottom);
+  });
+});

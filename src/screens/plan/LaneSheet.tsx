@@ -1,4 +1,3 @@
-import { RatedMeta } from '../../ui/RatedMeta.tsx';
 import { useEffect, useState } from 'react';
 import { addPlanEdit, removePlanItem, restorePlanItem } from '../../db/edits.ts';
 import type { Atlas } from '../../hooks/useAtlas.ts';
@@ -13,6 +12,7 @@ import { paceSummary } from './LanePace.tsx';
 import { ProgressLine } from '../../ui/ProgressLine.tsx';
 import { Row, RowList } from '../../ui/Row.tsx';
 import { Sheet } from '../../ui/Sheet.tsx';
+import { StarRating } from '../../ui/StarRating.tsx';
 import { ItemStatusPill } from '../parts/ItemSheet.tsx';
 import { blockShort, nameOf, shortTitle } from '../parts/text.ts';
 import { AddToLaneSheet } from './AddToLaneSheet.tsx';
@@ -21,6 +21,21 @@ import { LanePace } from './LanePace.tsx';
 import { useDragReorder } from '../../ui/useDragReorder.ts';
 import type { PlanItem } from '../../seed/schema.ts';
 import { itemDetail } from './model.ts';
+import { useReturnFocus } from './useReturnFocus.ts';
+
+/** An item's line and its stars after the last word, so a long line wraps instead of being cut before the stars. */
+function LaneMeta({ text, quality }: { text: string; quality: number | undefined }) {
+  return (
+    <>
+      {text}
+      {quality !== undefined && (
+        <span className="ml-1.5 inline-block align-middle">
+          <StarRating value={quality} size="sm" />
+        </span>
+      )}
+    </>
+  );
+}
 
 /**
  * One lane of one phase: its focus, its hours against what the phase gives it, and its items in order. Each
@@ -57,6 +72,7 @@ export function LaneSheet({
   }, [laneKey]);
   const def = lane ? atlas.settings.core.blocks.find((b) => b.id === lane.block) : undefined;
   const open = Boolean(phase && lane && def);
+  useReturnFocus(open);
   const name = def ? 'Block ' + def.id + ' · ' + blockShort(def.name) : '';
   const overBudget = lane ? lane.totalHours > lane.budgetHours * 1.05 : false;
   const titleOf = (refId: string): string => atlas.seed.resources.find((r) => r.id === refId)?.title ?? atlas.seed.projects.find((p) => p.id === refId)?.title ?? refId;
@@ -141,7 +157,8 @@ export function LaneSheet({
                       dragRow
                       className={drag?.over === index && drag.from !== index ? 'shadow-[inset_0_2px_0_var(--blue)]' : drag?.from === index ? 'opacity-60' : ''}
                       title={nameOf(item)}
-                      meta={<RatedMeta text={meta} quality={atlas.seed.resources.find((r) => r.id === item.refId)?.quality} />}
+                      meta={<LaneMeta text={meta} quality={atlas.seed.resources.find((r) => r.id === item.refId)?.quality} />}
+                      metaWraps
                       onClick={editing ? undefined : () => onOpenItem(item.refId)}
                       action={
                         editing ? (
