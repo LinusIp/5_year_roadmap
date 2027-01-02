@@ -35,6 +35,7 @@ export const PATHS: readonly PathDef[] = [
   { id: 'graphics', name: 'Graphics', tracks: ['graphics', 'gamedev'], roadmaps: ['game-developer'] },
   { id: 'simulation', name: 'Simulation', tracks: ['simulation'] },
   { id: 'math', name: 'Math and science', tracks: ['math', 'physics', 'chem', 'bio'] },
+  { id: 'medicine', name: 'Medicine and health', tracks: ['med'] },
   { id: 'systems', name: 'Systems', tracks: ['swe', 'systems'] },
   { id: 'architecture', name: 'Software architecture', tracks: ['architecture'], roadmaps: ['software-architect'] },
   { id: 'devops', name: 'DevOps', tracks: ['devops'] },

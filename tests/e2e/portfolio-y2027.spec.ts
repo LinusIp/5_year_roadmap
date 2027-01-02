@@ -4,7 +4,7 @@ import { open } from './helpers.ts';
 
 /**
  * The portfolio's fifth set: 2027 Capstones, twelve projects, one per month of 2027, on a dated path.
- * #/portfolio/y2027 deep-links, the switcher fits five labels at 390 px, a project page opens with its tech doc and
+ * #/portfolio/y2027 deep-links, the switcher fits six labels at 390 px, a project page opens with its tech doc and
  * diagram, and the projects stay out of the other project lists.
  */
 test.use({ timezoneId: 'Asia/Tashkent', serviceWorkers: 'block', viewport: { width: 390, height: 844 } });
@@ -12,11 +12,11 @@ test.use({ timezoneId: 'Asia/Tashkent', serviceWorkers: 'block', viewport: { wid
 const DECEMBER = new Date('2026-12-30T02:00:00+05:00');
 const cards = (page: import('@playwright/test').Page) => page.locator('[data-portfolio-card]');
 
-test('#/portfolio/y2027 lists the twelve monthly capstones, and the five-set switcher fits at 390 px', async ({ page }) => {
+test('#/portfolio/y2027 lists the twelve monthly capstones, and the six-set switcher fits at 390 px', async ({ page }) => {
   await page.clock.install({ time: DECEMBER });
   await open(page, './#/portfolio/y2027');
   const radios = page.getByRole('radiogroup', { name: 'Portfolio set' }).getByRole('radio');
-  await expect(radios).toHaveCount(5);
+  await expect(radios).toHaveCount(6);
   await expect(page.getByRole('radiogroup', { name: 'Portfolio set' }).getByRole('radio', { name: '2027 Capstones' })).toHaveAttribute('aria-checked', 'true');
   const clipped = await radios.evaluateAll((els) => els.filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => el.textContent));
   expect(clipped).toEqual([]);

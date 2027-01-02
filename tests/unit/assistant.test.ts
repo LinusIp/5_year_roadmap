@@ -49,6 +49,29 @@ describe('what the assistant can see', () => {
   });
 });
 
+describe('the Library search, for people of every field', () => {
+  const whole: AssistantContext = { ...ctx(), library: loadSeedOrThrow().resources as AssistantContext['library'] };
+  const find = (query: string, more: object = {}) => searchLibrary(whole, { query, kind: 'resource', ...more }) as { results: { title: string; tracks: string[]; level?: string }[]; note?: string };
+
+  it('understands a job or a field, not only the words in a title', () => {
+    for (const query of ['I want to become a doctor', 'nursing', 'pharmacology', 'medicine']) {
+      expect(find(query).results.slice(0, 3).every((r) => r.tracks.includes('med')), query).toBe(true);
+    }
+    expect(find('biologist').results.slice(0, 3).every((r) => r.tracks.includes('bio'))).toBe(true);
+  });
+
+  it('takes "for beginners" as a level, not as a subject', () => {
+    const top = find('biology for beginners').results.slice(0, 4);
+    expect(top.every((r) => /biology/i.test(r.title))).toBe(true);
+    expect(top.every((r) => r.level !== 'advanced')).toBe(true);
+  });
+
+  it('says so when nothing covers the words', () => {
+    expect(find('underwater basket weaving').note).toMatch(/Few or no items/);
+    expect(find('linear algebra').note).toBeUndefined();
+  });
+});
+
 describe('proposals', () => {
   it('turns adds, drops and a block change into plan patches and a schedule, each described', () => {
     const target = lane(seed, firstPhase, 'E')[0]!;
@@ -151,6 +174,18 @@ describe('a conversation', () => {
     expect(await undoLastPlanEdit()).toBe('Assistant: Start with statistics');
   });
 
+  it('tries a step once more when Gemini was only slow or busy, and no more than once', async () => {
+    let calls = 0;
+    const chat = new Conversation(async () => (++calls === 1 ? { ok: false, message: 'timed out', passing: true } : { ok: true, candidates: [{ content: { role: 'model', parts: [{ text: 'Hi' }] } }] }));
+    await chat.send('Hello', ctx());
+    expect(chat.entries.map((e) => e.kind)).toEqual(['person', 'assistant']);
+    calls = 0;
+    const down = new Conversation(async () => (calls++, { ok: false, message: 'timed out', passing: true }));
+    await down.send('Hello', ctx());
+    expect(calls).toBe(2);
+    expect(down.entries.map((e) => e.kind)).toEqual(['person', 'error']);
+  });
+
   it('shows a relay failure and keeps the conversation well-formed for the next try', async () => {
     const { relay } = scripted([]);
     const chat = new Conversation(relay);
@@ -204,6 +239,19 @@ describe('a complete plan of their own', () => {
       expect(phase.topics).toBeUndefined();
       expect(phase.focus).toEqual({});
     }
+  });
+
+  it('gives the coding extras (daily challenge in B, weekly build in D) only to lanes about code', () => {
+    const lanesOf = (...names: string[]) => {
+      const built = buildFullPlan(ctx(), { ...spec, lanes: names.map((name) => ({ name, minutes: 30 })), phases: [{ ...spec.phases[0]!, items: [] }] });
+      if (!built.ok) throw new Error(built.errors.join('; '));
+      return Object.fromEntries(built.proposal.core!.templates[0]!.blocks.map((b) => [built.proposal.core!.blocks.find((x) => x.id === b.block)!.name, b.block]));
+    };
+    const medical = lanesOf('Anatomy', 'Physiology', 'Biochemistry', 'Clinical skills', 'Research project');
+    expect(Object.values(medical)).not.toContain('B');
+    expect(Object.values(medical)).not.toContain('D');
+    expect(new Set(Object.values(medical)).size).toBe(5);
+    expect(lanesOf('Maths', 'Python', 'Projects')).toMatchObject({ Python: 'B', Projects: 'D' });
   });
 
   it('sends back a lane whose items do not fit its time', () => {

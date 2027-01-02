@@ -1,0 +1,75 @@
+overview: 'A small particle-in-cell code: many charged particles on a line, moved by the electric field they make together.
+  Two beams passing through each other become unstable and roll up, at a rate the textbook predicts and the code checks.'
+learn:
+- name: First plasma textbook
+  ref: book-chen-plasma-physics-controlled-fusion
+- name: Free lecture notes
+  ref: notes-hutchinson-intro-plasma-physics
+- name: A first particle-in-cell code
+  ref: repo-pic-python
+- name: Adding collisions later
+  ref: edupic-introductory-pic-code
+stats:
+- value: 10%
+  label: agreement with the theoretical growth rate
+- value: 1D
+  label: one line, periodic ends
+components:
+- id: dep
+  name: Charge deposit
+  role: Spreads each particle’s charge onto nearby grid points.
+  tech: NumPy
+  talksTo: []
+  kind: core
+- id: poisson
+  name: Field solver
+  role: Solves for the electric field from the charge.
+  tech: NumPy FFT
+  talksTo:
+  - dep
+  kind: core
+- id: push
+  name: Particle push
+  role: Moves particles with the field at their position.
+  tech: NumPy
+  talksTo:
+  - poisson
+  kind: core
+- id: diag
+  name: Diagnostics
+  role: Tracks energy and fits the growth rate.
+  tech: NumPy · Matplotlib
+  talksTo:
+  - push
+  kind: core
+- id: ref
+  name: pic-python
+  role: A short published code to compare results with.
+  tech: Python
+  talksTo: []
+  kind: external
+flow:
+- component: dep
+  text: Particles deposit their **charge** on the grid.
+- component: poisson
+  text: The grid charge gives the **electric field**.
+- component: push
+  text: Each particle is pushed by the field where it sits.
+- component: diag
+  text: Field energy is fitted for the **growth rate**.
+interface:
+  lang: python
+  code: 'def deposit(x, q, nx, L): ...   # charge density on the grid
+
+    def solve_field(rho, L): ...    # electric field from Poisson
+
+    def growth_rate(t, field_energy): ...'
+decisions:
+- choice: One dimension, electrostatic
+  instead: A two-dimensional electromagnetic code
+  why: It shows the full method in a few hundred lines and has an exact theory to check against.
+- choice: Write your own after reading one
+  instead: Modify an existing code
+  why: Rebuilding it from memory shows which part you had not understood.
+watchOut: Cells much larger than the Debye length heat the plasma by themselves. If the energy climbs with no instability,
+  look at the grid before the physics.

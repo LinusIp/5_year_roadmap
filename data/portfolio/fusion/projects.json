@@ -1,0 +1,534 @@
+{
+ "version": 1,
+ "updated": "2027-01-02",
+ "title": "Fusion path",
+ "intro": "Five steps from computer science to fusion: get the picture, learn the physics and maths it rests on, take a first real plasma course, use AI on fusion data, then study the theory of the machines. Each step is mostly study from the Library and ends with one small program that checks you understood it.",
+ "focus_note": "Take the steps in order, with one exception: step 4 uses what you already know, so it can start while you are still on step 2. There are no dates, because your main plan already fills the week. Give this path a few steady hours, and let it replace something if you want to go faster.",
+ "specs": [
+  {
+   "id": "start",
+   "title": "Start here",
+   "blurb": "The big picture, then the electromagnetism and differential equations everything else needs."
+  },
+  {
+   "id": "plasma",
+   "title": "Plasma and AI",
+   "blurb": "A first plasma textbook, and machine learning on fusion problems."
+  },
+  {
+   "id": "later",
+   "title": "Later",
+   "blurb": "Graduate theory of magnetic fusion machines, once the first steps feel comfortable."
+  }
+ ],
+ "levels": [
+  {
+   "level": 1,
+   "title": "Foundation",
+   "note": "Starts from school physics and first-year maths."
+  },
+  {
+   "level": 2,
+   "title": "Core",
+   "note": "Needs electromagnetism, differential equations and Python."
+  },
+  {
+   "level": 3,
+   "title": "Advanced",
+   "note": "Graduate material: take it after the plasma course."
+  }
+ ],
+ "rules": [
+  {
+   "id": "fus-rule-1",
+   "title": "Solve problems, not only watch",
+   "detail": "For every lecture or chapter, do some of its problems with pen and paper."
+  },
+  {
+   "id": "fus-rule-2",
+   "title": "Check against theory",
+   "detail": "Every program is compared with a formula or an exact solution, and the error is written down."
+  },
+  {
+   "id": "fus-rule-3",
+   "title": "Explain it in plain words",
+   "detail": "End each step with one page a friend outside physics could follow."
+  },
+  {
+   "id": "fus-rule-4",
+   "title": "Keep the code public",
+   "detail": "One repository for the path, with a short README for each step."
+  }
+ ],
+ "habits": "Keep a page of symbols and units, because plasma texts mix SI and older units. When you get stuck, go back one step instead of pushing on: most trouble in plasma physics is really trouble with electromagnetism or vector calculus.",
+ "overrun_rule": "If a step runs well over its hours, finish its small program, write down what is still unclear and move on. You will meet it again in the next step.",
+ "time_note": "estHours are estimates of real study: 586 h across the five steps. weeks assumes about 10 h a week, so the whole path takes a bit over a year at that pace, and longer beside a full plan.",
+ "events": [],
+ "roles": [],
+ "projects": [
+  {
+   "id": "fus-picture",
+   "number": 1,
+   "code": "Fusion 1",
+   "spec": "start",
+   "level": 1,
+   "title": "Step 1: the big picture of fusion",
+   "table_title": "The big picture",
+   "summary": "Two talks, one set of slides and one short paper that show what a fusion machine has to do, then a small notebook that works out how hot, dense and well insulated a plasma must be.",
+   "proves": "You can explain in plain words why fusion is hard, and back it with one calculation of your own.",
+   "why": "Everything later answers one question: how do you keep a plasma hot enough for long enough? If you can draw that balance yourself, the textbooks stop feeling like a list of unrelated topics. Prerequisites: school physics and a little Python.",
+   "stack": [
+    "Python",
+    "NumPy",
+    "Matplotlib"
+   ],
+   "weeks": 1,
+   "estHours": 14,
+   "core": false,
+   "track": "simulation",
+   "areas": [
+    "Start here",
+    "Fusion basics"
+   ],
+   "schedule": [],
+   "milestones": [
+    {
+     "id": "fus-picture-m1",
+     "title": "Two talks",
+     "detail": "Watch Ian Chapman's talk, then Dennis Whyte's. Write half a page on what confines a plasma and why size and magnetic field matter. Whyte's talk is about ten years old, so its dates have moved.",
+     "hours": 3,
+     "stretch": false
+    },
+    {
+     "id": "fus-picture-m2",
+     "title": "The Lawson criterion",
+     "detail": "Read Wurzel's student slides on the Lawson criterion and fusion gain, and write down what each symbol in the power balance means.",
+     "hours": 3,
+     "stretch": false
+    },
+    {
+     "id": "fus-picture-m3",
+     "title": "Power-balance notebook",
+     "detail": "Plot the density times confinement time that deuterium-tritium fuel needs at each temperature, from fusion heating against bremsstrahlung and conduction losses. Use a published reactivity fit.",
+     "hours": 5,
+     "stretch": false
+    },
+    {
+     "id": "fus-picture-m4",
+     "title": "What is still open",
+     "detail": "Read Hawryluk and Zohm on burning plasmas and list the three open questions you find most interesting. Skip the terms you do not know yet; step 3 covers them.",
+     "hours": 3,
+     "stretch": false
+    }
+   ],
+   "done_when": [
+    {
+     "id": "fus-picture-d1",
+     "text": "You can explain the Lawson criterion to a friend in two minutes without notes."
+    },
+    {
+     "id": "fus-picture-d2",
+     "text": "Your notebook's minimum triple product for deuterium-tritium ignition is near 3×10²¹ keV s per cubic metre at roughly 14 keV, and you can say why it has a minimum."
+    }
+   ],
+   "hardware_note": null,
+   "read_first": [
+    {
+     "title": "Fusion: How to Put the Sun in a Magnetic Bottle - with Ian Chapman",
+     "url": "https://www.youtube.com/watch?v=zn1SJOPgewo",
+     "library_id": "chapman-sun-in-a-magnetic-bottle"
+    },
+    {
+     "title": "Breakthrough in Nuclear Fusion? - Prof. Dennis Whyte",
+     "url": "https://www.youtube.com/watch?v=KkpqA8yG9T4",
+     "library_id": "whyte-breakthrough-in-nuclear-fusion"
+    },
+    {
+     "title": "Fusion and the Lawson Criterion (SULI 2024 lecture slides)",
+     "url": "https://suli.pppl.gov/2024/course/Wurzel%202024-06-21%20SULI%20Fusion%20Lawson%20talk.pdf",
+     "library_id": "article-wurzel-suli-lawson-talk"
+    },
+    {
+     "title": "The challenge and promise of studying burning plasmas",
+     "url": "https://www.osti.gov/biblio/1668415",
+     "library_id": "hawryluk-zohm-burning-plasmas"
+    }
+   ],
+   "tech_doc": null
+  },
+  {
+   "id": "fus-fields",
+   "number": 2,
+   "code": "Fusion 2",
+   "spec": "start",
+   "level": 1,
+   "title": "Step 2: electromagnetism and differential equations",
+   "table_title": "Fields and equations",
+   "summary": "Learn differential equations and electromagnetism side by side from MIT lectures and Fleisch's short book, then write a program that traces a charged particle through a magnetic field.",
+   "proves": "You can read Maxwell's equations as sentences, solve the equations of motion they lead to, and show a particle gyrating, drifting and bouncing in your own simulation.",
+   "why": "A plasma is charged particles moving in fields they partly make themselves. Chen's book assumes both subjects from its first chapter, so this step decides whether step 3 feels hard or impossible. Prerequisites: single-variable calculus, with multivariable calculus from your main plan alongside. You can start step 4 while you are still here.",
+   "stack": [
+    "Python",
+    "NumPy",
+    "Matplotlib"
+   ],
+   "weeks": 14,
+   "estHours": 142,
+   "core": false,
+   "track": "math",
+   "areas": [
+    "Start here",
+    "Mathematics",
+    "Electromagnetism"
+   ],
+   "schedule": [],
+   "milestones": [
+    {
+     "id": "fus-fields-m1",
+     "title": "Differential equations",
+     "detail": "Watch the MIT 18.03 lectures and solve problems from the course for first-order equations, second-order oscillators, Laplace transforms and systems.",
+     "hours": 60,
+     "stretch": false
+    },
+    {
+     "id": "fus-fields-m2",
+     "title": "Electricity and magnetism",
+     "detail": "Work through the MIT 8.02 lectures. Start with the two short videos on divergence and curl and on Maxwell's laws for the pictures.",
+     "hours": 52,
+     "stretch": false
+    },
+    {
+     "id": "fus-fields-m3",
+     "title": "Maxwell's equations",
+     "detail": "Read Fleisch's guide slowly and explain each of the four equations in your own words, in integral and differential form. The book is paid; 8.02 covers the same equations if you skip it.",
+     "hours": 15,
+     "stretch": false
+    },
+    {
+     "id": "fus-fields-m4",
+     "title": "Particle tracer",
+     "detail": "Write a Boris integrator and follow one particle in a uniform field, in crossed electric and magnetic fields, and in a dipole field, using Ozturk's exercises as the guide.",
+     "hours": 15,
+     "stretch": false
+    }
+   ],
+   "done_when": [
+    {
+     "id": "fus-fields-d1",
+     "text": "You can state what each of Maxwell's equations says without looking it up."
+    },
+    {
+     "id": "fus-fields-d2",
+     "text": "In a uniform magnetic field your particle keeps its energy and its gyroradius over 10,000 gyrations, and your measured E x B drift matches E/B."
+    }
+   ],
+   "hardware_note": null,
+   "read_first": [
+    {
+     "title": "MIT 18.03 Differential Equations, Spring 2006 (lecture videos)",
+     "url": "https://www.youtube.com/playlist?list=PLEC88901EBADDD980",
+     "library_id": "mit-18-03-spring-2006-videos"
+    },
+    {
+     "title": "MIT 8.02 Physics II: Electricity and Magnetism (Spring 2007)",
+     "url": "https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/",
+     "library_id": "mit-802-electricity-magnetism"
+    },
+    {
+     "title": "Divergence and curl: The language of Maxwell's equations, fluid flow, and more",
+     "url": "https://www.youtube.com/watch?v=rB83DpBJQsE",
+     "library_id": "3b1b-divergence-and-curl"
+    },
+    {
+     "title": "Electromagnetism - Maxwell's Laws",
+     "url": "https://www.youtube.com/watch?v=9Tm2c6NJH4Y",
+     "library_id": "khutoryansky-maxwells-laws"
+    },
+    {
+     "title": "A Student's Guide to Maxwell's Equations",
+     "url": "https://www.cambridge.org/highereducation/books/a-students-guide-to-maxwells-equations/CB8D80B70E695AB8553D1F1117085AE3",
+     "library_id": "fleisch-students-guide-maxwell"
+    },
+    {
+     "title": "Trajectories of charged particles trapped in Earth's magnetic field",
+     "url": "https://arxiv.org/abs/1112.3487",
+     "library_id": "ozturk-trapped-particle-trajectories"
+    }
+   ],
+   "tech_doc": null
+  },
+  {
+   "id": "fus-plasma",
+   "number": 3,
+   "code": "Fusion 3",
+   "spec": "plasma",
+   "level": 2,
+   "title": "Step 3: a first real plasma course",
+   "table_title": "First plasma course",
+   "summary": "Read Chen's Introduction to Plasma Physics and Controlled Fusion with its problems, using free MIT notes beside it, then write a one-dimensional particle-in-cell code that shows the two-stream instability.",
+   "proves": "You can move between the particle, fluid and kinetic pictures of a plasma, and reproduce a textbook instability with your own code.",
+   "why": "This is the step where plasma physics starts. Chen is the usual first book because it explains the picture before the algebra. A particle-in-cell code is also where your programming gives you an edge over most students meeting this material. Prerequisites: step 2.",
+   "stack": [
+    "Python",
+    "NumPy",
+    "Matplotlib"
+   ],
+   "weeks": 14,
+   "estHours": 140,
+   "core": false,
+   "track": "simulation",
+   "areas": [
+    "Plasma physics",
+    "Particle-in-cell"
+   ],
+   "schedule": [],
+   "milestones": [
+    {
+     "id": "fus-plasma-m1",
+     "title": "Single-particle motion and fluids",
+     "detail": "Chen's chapters on particle drifts and on plasma as a fluid, with a selection of the problems. Rerun your step 2 tracer for each drift.",
+     "hours": 40,
+     "stretch": false
+    },
+    {
+     "id": "fus-plasma-m2",
+     "title": "Waves, diffusion and resistivity",
+     "detail": "The chapters on waves and on collisions and diffusion, with problems. Use Hutchinson's MIT notes when a derivation does not land.",
+     "hours": 40,
+     "stretch": false
+    },
+    {
+     "id": "fus-plasma-m3",
+     "title": "Stability and kinetic theory",
+     "detail": "The chapters on equilibrium and stability, kinetic theory and Landau damping, with problems.",
+     "hours": 40,
+     "stretch": false
+    },
+    {
+     "id": "fus-plasma-m4",
+     "title": "One-dimensional particle-in-cell",
+     "detail": "Read the short pic-python code, close it, and write your own: deposit charge, solve for the field, push particles. Run two counter-streaming beams.",
+     "hours": 20,
+     "stretch": false
+    }
+   ],
+   "done_when": [
+    {
+     "id": "fus-plasma-d1",
+     "text": "You can derive the plasma frequency and the Debye length from scratch."
+    },
+    {
+     "id": "fus-plasma-d2",
+     "text": "Your code's two-stream growth rate is within about 10% of cold-beam theory, and the total energy stays steady when the time step is halved."
+    }
+   ],
+   "hardware_note": null,
+   "read_first": [
+    {
+     "title": "Introduction to Plasma Physics and Controlled Fusion",
+     "url": "https://link.springer.com/book/10.1007/978-3-319-22309-4",
+     "library_id": "book-chen-plasma-physics-controlled-fusion"
+    },
+    {
+     "title": "Introduction to Plasma Physics I: Lecture Notes (MIT 22.611J, Fall 2003)",
+     "url": "https://ocw.mit.edu/courses/22-611j-introduction-to-plasma-physics-i-fall-2003/pages/lecture-notes/",
+     "library_id": "notes-hutchinson-intro-plasma-physics"
+    },
+    {
+     "title": "pmocz/pic-python",
+     "url": "https://github.com/pmocz/pic-python",
+     "library_id": "repo-pic-python"
+    },
+    {
+     "title": "eduPIC: an introductory particle based code for radio-frequency plasma simulation",
+     "url": "https://arxiv.org/abs/2103.09642",
+     "library_id": "edupic-introductory-pic-code"
+    }
+   ],
+   "tech_doc": null
+  },
+  {
+   "id": "fus-ml",
+   "number": 4,
+   "code": "Fusion 4",
+   "spec": "plasma",
+   "level": 2,
+   "title": "Step 4: AI for fusion",
+   "table_title": "AI for fusion",
+   "summary": "Take Steve Brunton's Physics Informed Machine Learning, build small physics-informed networks up to a plasma equilibrium problem, then study TokaMark and try one of its tasks on real tokamak data.",
+   "proves": "You can put physics into a model, tell when that helps and when it does not, and judge a model on real tokamak measurements against a fair baseline.",
+   "why": "This is where your computer science counts most. Fusion labs have decades of data and few people who know both machine learning and plasmas. You can begin it during step 2; the last milestone makes more sense after step 3. Prerequisites: Python, PyTorch and the deep-learning work in your main plan.",
+   "stack": [
+    "Python",
+    "PyTorch",
+    "NumPy"
+   ],
+   "weeks": 7,
+   "estHours": 70,
+   "core": false,
+   "track": "ai",
+   "areas": [
+    "AI for fusion",
+    "Physics-informed learning"
+   ],
+   "schedule": [],
+   "milestones": [
+    {
+     "id": "fus-ml-m1",
+     "title": "Physics-informed machine learning",
+     "detail": "Watch Steve Brunton's series and note, for each method, where the physics enters: data, architecture, loss or optimiser.",
+     "hours": 18,
+     "stretch": false
+    },
+    {
+     "id": "fus-ml-m2",
+     "title": "First physics-informed networks",
+     "detail": "Work through Moseley's oscillator workshop, then change the damping until training fails and explain why.",
+     "hours": 6,
+     "stretch": false
+    },
+    {
+     "id": "fus-ml-m3",
+     "title": "A plasma equilibrium problem",
+     "detail": "Follow Baty's tutorial to a Grad-Shafranov problem and compare soft with hard boundary conditions. Check your answer against a known solution.",
+     "hours": 14,
+     "stretch": false
+    },
+    {
+     "id": "fus-ml-m4",
+     "title": "TokaMark",
+     "detail": "Read the TokaMark paper, pick one of its 14 tasks and write down its inputs, metric and baselines. Then use the authors' open data and tools to beat a naive baseline and compare with theirs.",
+     "hours": 32,
+     "stretch": false
+    }
+   ],
+   "done_when": [
+    {
+     "id": "fus-ml-d1",
+     "text": "You can say, with an example you ran, when a physics-informed loss helps and when a plain solver is the better tool."
+    },
+    {
+     "id": "fus-ml-d2",
+     "text": "One TokaMark task has your result beside a naive baseline and the published one, on the benchmark's own evaluation protocol."
+    }
+   ],
+   "hardware_note": null,
+   "read_first": [
+    {
+     "title": "Physics Informed Machine Learning",
+     "url": "https://www.youtube.com/playlist?list=PLMrJAkhIeNNQ0BaKuBKY43k4xMo6NSbBa",
+     "library_id": "brunton-physics-informed-ml"
+    },
+    {
+     "title": "Physics-informed neural networks (PINNs): an introductory crash-course",
+     "url": "https://github.com/benmoseley/harmonic-oscillator-pinn-workshop",
+     "library_id": "moseley-pinn-oscillator-workshop"
+    },
+    {
+     "title": "A hands-on introduction to Physics-Informed Neural Networks for solving partial differential equations with benchmark tests taken from astrophysics and plasma physics",
+     "url": "https://arxiv.org/abs/2403.00599",
+     "library_id": "baty-pinn-pde-plasma-introduction"
+    },
+    {
+     "title": "TokaMark: A Comprehensive Benchmark for MAST Tokamak Plasma Models",
+     "url": "https://arxiv.org/abs/2602.10132",
+     "library_id": "tokamark-mast-benchmark"
+    }
+   ],
+   "tech_doc": null
+  },
+  {
+   "id": "fus-mhd",
+   "number": 5,
+   "code": "Fusion 5",
+   "spec": "later",
+   "level": 3,
+   "title": "Step 5: the theory of fusion machines",
+   "table_title": "Fusion machine theory",
+   "summary": "Work through Freidberg's MIT course on the MHD theory of fusion systems, use his book Ideal MHD beside it, and write a solver for the equilibrium of a tokamak plasma.",
+   "proves": "You can explain why a tokamak has the shape and limits it has, and compute its magnetic equilibrium with a code checked against an exact solution.",
+   "why": "Magnetohydrodynamics treats the plasma as one conducting fluid. It sets the hard limits on pressure and current that every magnetic fusion machine lives within. This is graduate material, so leave it until steps 2 and 3 feel comfortable. Prerequisites: step 3, vector calculus and partial differential equations.",
+   "stack": [
+    "Python",
+    "NumPy",
+    "SciPy",
+    "Matplotlib"
+   ],
+   "weeks": 22,
+   "estHours": 220,
+   "core": false,
+   "track": "simulation",
+   "areas": [
+    "MHD",
+    "Tokamak equilibrium"
+   ],
+   "schedule": [],
+   "milestones": [
+    {
+     "id": "fus-mhd-m1",
+     "title": "The MHD model and equilibrium",
+     "detail": "The first part of MIT 22.615: where the model comes from, when it holds, and equilibrium in one and two dimensions, with problem sets.",
+     "hours": 50,
+     "stretch": false
+    },
+    {
+     "id": "fus-mhd-m2",
+     "title": "Stability",
+     "detail": "The stability lectures and problem sets: the energy principle, kinks, ballooning modes and the limits they set.",
+     "hours": 50,
+     "stretch": false
+    },
+    {
+     "id": "fus-mhd-m3",
+     "title": "Exams and review",
+     "detail": "Sit the course exams under time, then go back to the topics you missed.",
+     "hours": 30,
+     "stretch": false
+    },
+    {
+     "id": "fus-mhd-m4",
+     "title": "Ideal MHD, selected chapters",
+     "detail": "Read the chapters of Freidberg's book that match the course, for the full derivations. The book is paid, and the course notes alone are enough to finish this step.",
+     "hours": 50,
+     "stretch": false
+    },
+    {
+     "id": "fus-mhd-m5",
+     "title": "Grad-Shafranov solver",
+     "detail": "Write a fixed-boundary solver, check it against a Solov'ev exact solution, then compare an equilibrium with FreeGS.",
+     "hours": 40,
+     "stretch": false
+    }
+   ],
+   "done_when": [
+    {
+     "id": "fus-mhd-d1",
+     "text": "You can explain the kink and ballooning limits with a sketch and no notes."
+    },
+    {
+     "id": "fus-mhd-d2",
+     "text": "Your solver matches a Solov'ev solution with an error that falls by about four each time the grid spacing is halved."
+    }
+   ],
+   "hardware_note": null,
+   "read_first": [
+    {
+     "title": "MHD Theory of Fusion Systems (MIT 22.615, Spring 2007)",
+     "url": "https://ocw.mit.edu/courses/22-615-mhd-theory-of-fusion-systems-spring-2007/",
+     "library_id": "mit-22-615-mhd-fusion-systems"
+    },
+    {
+     "title": "Ideal MHD",
+     "url": "https://www.cambridge.org/core/books/ideal-mhd/EB82D616B5CBE1748E8D85C9F2ED2ACD",
+     "library_id": "freidberg-ideal-mhd"
+    },
+    {
+     "title": "freegs-plasma/freegs",
+     "url": "https://github.com/freegs-plasma/freegs",
+     "library_id": "repo-freegs"
+    }
+   ],
+   "tech_doc": null
+  }
+ ]
+}

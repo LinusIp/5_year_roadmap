@@ -1,0 +1,73 @@
+overview: A code that finds how a tokamak plasma sits in balance between its own pressure and the magnetic field. It solves
+  the Grad-Shafranov equation on a grid, repeats until the answer settles, and is checked against an exact solution.
+learn:
+- name: MHD for fusion
+  ref: mit-22-615-mhd-fusion-systems
+- name: Full derivations
+  ref: freidberg-ideal-mhd
+- name: An equilibrium code to compare
+  ref: repo-freegs
+stats:
+- value: 2nd
+  label: order convergence on the exact solution
+- value: 130 h
+  label: of course study before the code
+components:
+- id: op
+  name: Operator
+  role: Builds the Grad-Shafranov operator as a sparse matrix.
+  tech: SciPy sparse
+  talksTo: []
+  kind: core
+- id: prof
+  name: Profiles
+  role: Supplies pressure and current as functions of flux.
+  tech: NumPy
+  talksTo: []
+  kind: core
+- id: loop
+  name: Picard loop
+  role: Solves, updates the source and repeats to convergence.
+  tech: SciPy
+  talksTo:
+  - op
+  - prof
+  kind: core
+- id: check
+  name: Checker
+  role: Measures the error against an exact solution.
+  tech: NumPy
+  talksTo:
+  - loop
+  kind: core
+- id: freegs
+  name: FreeGS
+  role: An open equilibrium code for a second comparison.
+  tech: Python
+  talksTo: []
+  kind: external
+flow:
+- component: op
+  text: The grid becomes a **sparse matrix**.
+- component: prof
+  text: Pressure and current profiles give the source term.
+- component: loop
+  text: The flux is solved and the source updated until it **stops changing**.
+- component: check
+  text: The result is measured against the **exact solution** on finer and finer grids.
+interface:
+  lang: python
+  code: 'def gs_operator(R, Z): ...          # sparse matrix
+
+    def solve_equilibrium(profiles, boundary, tol=1e-8): ...
+
+    def solovev(R, Z, params): ...      # exact solution'
+decisions:
+- choice: A fixed plasma boundary
+  instead: A free boundary with coils
+  why: It has exact solutions to check against; FreeGS already shows the free-boundary case.
+- choice: Finite differences on a grid
+  instead: A finite-element library
+  why: You see every term of the equation, and the error is easy to predict.
+watchOut: The Grad-Shafranov operator looks like a Laplacian but one term has the opposite sign. Get it wrong and the picture
+  still looks like a tokamak, so trust only the error against the exact solution.

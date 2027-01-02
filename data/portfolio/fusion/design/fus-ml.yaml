@@ -1,0 +1,82 @@
+overview: 'A small physics-informed solver for a plasma equilibrium, followed by a benchmark harness for one task on real
+  tokamak data. Both are judged the same way: against a simple method that needs no machine learning.'
+learn:
+- name: Where physics enters a model
+  ref: brunton-physics-informed-ml
+- name: A first physics-informed network
+  ref: moseley-pinn-oscillator-workshop
+- name: Plasma equilibrium problems
+  ref: baty-pinn-pde-plasma-introduction
+- name: Real tokamak tasks
+  ref: tokamark-mast-benchmark
+stats:
+- value: '14'
+  label: tasks in the TokaMark benchmark
+- value: '3'
+  label: random seeds behind each result
+components:
+- id: pinn
+  name: Physics-informed solver
+  role: Trains a network on an equation and its boundary.
+  tech: PyTorch
+  talksTo:
+  - exact
+  kind: core
+- id: exact
+  name: Known solution
+  role: Gives the reference answer for the error.
+  tech: NumPy
+  talksTo: []
+  kind: offline
+- id: load
+  name: Data loader
+  role: Reads the task with the paper’s own split.
+  tech: Python
+  talksTo:
+  - mast
+  kind: core
+- id: mast
+  name: TokaMark data
+  role: Real measurements from the MAST tokamak.
+  tech: Public benchmark
+  talksTo: []
+  kind: external
+- id: model
+  name: Models
+  role: A naive baseline and your model behind one interface.
+  tech: PyTorch
+  talksTo:
+  - load
+  kind: core
+- id: score
+  name: Scoring
+  role: Applies one metric to every model over three seeds.
+  tech: NumPy
+  talksTo:
+  - model
+  kind: core
+flow:
+- component: pinn
+  text: The network learns an equilibrium from its **equation**, then is compared with the known solution.
+- component: load
+  text: One TokaMark task is loaded with its **published split**.
+- component: model
+  text: The naive baseline runs first, then your model.
+- component: score
+  text: One metric scores both, next to the **published result**.
+interface:
+  lang: python
+  code: 'def residual_loss(net, points): ...
+
+    def load_task(name, split): ...
+
+    def score(model, task, seeds=(0, 1, 2)): ...'
+decisions:
+- choice: A naive baseline first
+  instead: Starting with a large model
+  why: On slowly changing signals, repeating the last value can be hard to beat.
+- choice: One task done properly
+  instead: A shallow try at all fourteen
+  why: A result you can defend teaches more than a table you cannot explain.
+watchOut: Slices from the same plasma shot are nearly copies of each other. Split by shot, as a benchmark does, or your
+  score will look brilliant and mean nothing.

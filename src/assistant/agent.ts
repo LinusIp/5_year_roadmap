@@ -30,7 +30,7 @@ export type ChatEntry =
   | { kind: 'activity'; text: string };
 
 /** The relay call: the Atlas API with a fresh sign-in token. Injected, so tests can stand in for Gemini. */
-export type Relay = (body: unknown) => Promise<{ ok: true; candidates: { content?: Content; finishReason?: string }[]; usage?: { today: number; limit: number } } | { ok: false; message: string }>;
+export type Relay = (body: unknown) => Promise<{ ok: true; candidates: { content?: Content; finishReason?: string }[]; usage?: { today: number; limit: number } } | { ok: false; message: string; /** A passing failure (Gemini slow or busy): the same step is worth one more try. */ passing?: boolean }>;
 
 const MAX_STEPS = 14;
 
@@ -62,15 +62,31 @@ export function systemPrompt(ctx: AssistantContext): string {
     '3. For a new plan, call build_plan ONCE with the complete plan: their own lanes (what they study each day, with',
     '   minutes and weekdays that fit their real time), phases that cover the WHOLE span they asked for (start to end,',
     "   no gaps, each with a title and goal; 3 to 8 phases is typical), each phase's Library items per lane in study",
-    '   order (every phase gets items: 2 to 8 per lane), and their goals with dates. It replaces the example plan',
+    '   order (2 to 8 per lane, fewer only where the Library has nothing that fits), and their goals with dates. It replaces the example plan',
     "   entirely: none of Abdulloh's courses, lanes or phases stay. Plans start from today's date.",
-    '   Fit their time exactly: when they say weekdays, give each lane days [1,2,3,4,5]; a lane\'s items in a phase',
+    '   Fit their time exactly: "a day" or "every day" means all seven days (leave days out); only when they say weekdays,',
+    '   give each lane days [1,2,3,4,5]. A lane\'s items in a phase',
     '   must fit its hours there (search results show hours), so spread long courses over later phases.',
     '   For small edits to a plan that is already theirs, use propose_changes instead.',
     '4. Then reply in a few short lines: what you built and why, and "tap Apply to make it your Atlas".',
     ctx.guest
       ? '5. They are a guest (no account yet). After they apply, tell them to sign in or create a free account to keep their plan on every device; a "Keep your Atlas" button appears for that.'
       : '5. They are signed in: their plan syncs to their account by itself.',
+    '',
+    'Any field: Atlas serves people from every field, not only computer science: medicine, nursing, biology, chemistry,',
+    '   physics, maths, and civil, mechanical, electrical, chemical, aerospace, energy or software engineering; school',
+    '   pupils, students, and people changing career.',
+    '- Build around THEIR field: name the lanes for its subjects (a medical student: Anatomy, Physiology, Biochemistry,',
+    '  Clinical skills), search each subject by itself, and go from foundations to core to practice. Leave programming',
+    '  and AI out unless they ask for them or their work clearly needs them.',
+    '- Use the words of their exams, degree and job. If they follow a university or exam syllabus, ask for it and fit it.',
+    '- If the Library holds little or nothing for a field (law, business, languages, art: search results say so), tell them',
+    '  plainly. NEVER fill such a plan with items about something else: general talks on research, careers or study skills',
+    '  do not count as their subject. Still build it: lanes, phases and goals with an EMPTY items list, and write the',
+    "  topics to study, in order, in each phase's goal. Then say they can add their own books and courses with",
+    '  Library > Add a resource.',
+    '- Regulated work (medicine, nursing, pharmacy, structural or electrical safety): the plan supports study, it does not',
+    '  replace the degree, supervised training or licence; say so once, briefly. Do not diagnose or advise on treatment.',
     '',
     'Rules:',
     '- Only use ids from the overview, get_phase or search_library. Never invent a course, an id or a feature.',
@@ -111,7 +127,7 @@ const TOOLS = [
       {
         name: 'build_plan',
         description:
-          "Builds the person's complete plan, replacing the example plan entirely (its items go under Dropped, restorable): their daily lanes become the schedule, the phases cover the whole time span, and each phase's lanes are filled with Library items. Shown as one preview with an Apply button; changes nothing by itself.",
+          "Builds the person's complete plan, replacing the example plan entirely (its items go under Dropped, restorable): their daily lanes become the schedule, the phases cover the whole time span, and each phase's lanes are filled with Library items that are truly about their subject (items may be an empty list when the Library has none). Shown as one preview with an Apply button; changes nothing by itself.",
         parameters: {
           type: 'OBJECT',
           properties: {
@@ -243,7 +259,10 @@ export class Conversation {
     onUpdate();
 
     for (let step = 0; step < MAX_STEPS; step++) {
-      const result = await this.relay({ systemInstruction: { parts: [{ text: systemPrompt(ctx) }] }, contents: this.history, tools: TOOLS });
+      const ask = () => this.relay({ systemInstruction: { parts: [{ text: systemPrompt(ctx) }] }, contents: this.history, tools: TOOLS });
+      let result = await ask();
+      // A plan takes ten steps or so: one slow answer must not throw the whole conversation away.
+      if (!result.ok && result.passing) result = await ask();
       if (!result.ok) {
         this.entries.push({ kind: 'error', text: result.message });
         // The person's message stays visible; it is taken out of what Gemini sees so a retry starts clean.

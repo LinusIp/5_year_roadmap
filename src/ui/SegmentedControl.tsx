@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useEdgeFade } from './edgeFade.ts';
 
 export interface Segment<T extends string> {
@@ -19,6 +19,18 @@ export function SegmentedControl<T extends string>({ label, options, value, onCh
   const strip = useRef<HTMLDivElement>(null);
   useEdgeFade(strip, 'current');
   const index = Math.max(0, options.findIndex((o) => o.value === value));
+
+  // The selected segment is always in view, e.g. the last set opened from a link on a phone. Only the strip scrolls:
+  // scrollIntoView would move the page too.
+  useEffect(() => {
+    const el = strip.current;
+    const chosen = refs.current[index];
+    if (!el || !chosen) return;
+    const left = chosen.offsetLeft - el.offsetLeft;
+    if (left < el.scrollLeft || left + chosen.offsetWidth > el.scrollLeft + el.clientWidth) {
+      el.scrollLeft = left - (el.clientWidth - chosen.offsetWidth) / 2;
+    }
+  }, [index, options.length]);
 
   const move = (to: number): void => {
     const next = (to + options.length) % options.length;

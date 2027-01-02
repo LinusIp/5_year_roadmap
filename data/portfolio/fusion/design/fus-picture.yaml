@@ -1,0 +1,69 @@
+overview: A short notebook that balances fusion heating against heat losses in a deuterium-tritium plasma. It finds how
+  dense and well insulated the plasma must be at each temperature, and checks the answer against published slides.
+learn:
+- name: What a fusion machine does
+  ref: chapman-sun-in-a-magnetic-bottle
+- name: Why size and field matter
+  ref: whyte-breakthrough-in-nuclear-fusion
+- name: The Lawson criterion
+  ref: article-wurzel-suli-lawson-talk
+- name: Burning plasmas
+  ref: hawryluk-zohm-burning-plasmas
+stats:
+- value: 3×10²¹
+  label: keV s per cubic metre, the target triple product
+- value: 20%
+  label: of fusion energy heats the plasma
+components:
+- id: data
+  name: Reactivity fit
+  role: Gives the fusion rate at each temperature from a published fit.
+  tech: Python
+  talksTo: []
+  kind: core
+- id: power
+  name: Power terms
+  role: Computes alpha heating, bremsstrahlung and conduction losses.
+  tech: NumPy
+  talksTo:
+  - data
+  kind: core
+- id: solve
+  name: Balance solver
+  role: Finds the density times confinement time where heating covers losses.
+  tech: NumPy
+  talksTo:
+  - power
+  kind: core
+- id: plot
+  name: Plots
+  role: Draws the curves and marks the minimum.
+  tech: Matplotlib
+  talksTo:
+  - solve
+  kind: core
+flow:
+- component: data
+  text: A temperature in keV goes in and a **reaction rate** comes out.
+- component: power
+  text: The rate becomes alpha heating, set against **bremsstrahlung** and conduction.
+- component: solve
+  text: The balance is solved for density times confinement time.
+- component: plot
+  text: The curve is drawn and its **minimum** compared with the slides.
+interface:
+  lang: python
+  code: 'def alpha_power(n, T): ...      # W per cubic metre
+
+    def brems_power(n, T): ...
+
+    def n_tau_required(T_keV): ...  # s per cubic metre'
+decisions:
+- choice: A published reactivity fit
+  instead: Deriving the cross-section
+  why: The nuclear physics is a long detour, and the fit is what the field itself uses.
+- choice: One temperature for the whole plasma
+  instead: Radial profiles
+  why: It gives the right picture in an afternoon; profiles belong to a later step.
+watchOut: Only the alpha particles heat the plasma. Count the neutrons' energy as heating and your plasma will look about
+  five times easier to ignite than it is.
