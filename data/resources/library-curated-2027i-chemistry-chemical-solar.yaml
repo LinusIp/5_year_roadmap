@@ -1,0 +1,1794 @@
+# Chemistry, chemical engineering, and solar and renewable energy (2027i), added by the library curator on 2027-01-02.
+# The Library was already deep in chemistry, so these rows fill the thinner parts: balances, separations, control, plant design,
+# process safety, petroleum, polymers, bioprocess and medicine manufacture, batteries, hydrogen, and PV design and safety.
+# Pages were opened with curl, repositories read with a shallow git clone, and videos matched by title and channel.
+
+# ---- Chemistry: start here, general chemistry and virtual practice (7)
+
+- id: "libretexts-ck12-introductory-chemistry"
+  title: "Introductory Chemistry (CK-12)"
+  provider: "Chemistry LibreTexts"
+  type: "book"
+  url: "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "Beginner text that starts at what matter is and builds through the mole, stoichiometry, gases and equilibrium to electrochemistry."
+  quality: 4
+  tags: [general-chemistry, chemistry]
+
+- id: "libretexts-allied-health-chemistry"
+  title: "Chemistry for Allied Health (Soult)"
+  provider: "Chemistry LibreTexts"
+  type: "book"
+  url: "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Chemistry_for_Allied_Health_(Soult)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem, med]
+  level: "intro"
+  cost: "free"
+  estHours: 50
+  summary: "One-semester text for health students: measurement, compounds, solutions and equilibrium, then organic reactions, proteins and metabolic cycles."
+  quality: 4
+  tags: [general-chemistry, biochemistry]
+
+- id: "libretexts-video-textbook-general-chemistry"
+  title: "The Video Textbook of General Chemistry (Farmer)"
+  short: "Video Textbook of Gen Chem"
+  provider: "Chemistry LibreTexts"
+  type: "lectures"
+  url: "https://chem.libretexts.org/Bookshelves/General_Chemistry/The_Video_Textbook_of_General_Chemistry_(Farmer)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "More than 260 short videos arranged as a two-semester general chemistry textbook, from units and atoms to buffers, electrochemistry and free energy."
+  quality: 4
+  tags: [general-chemistry, chemistry]
+
+- id: "libretexts-chemistry-labs-trufan"
+  title: "Chemistry Labs (Trufan and Bouhoutsos-Brown)"
+  short: "General chemistry labs"
+  provider: "Chemistry LibreTexts"
+  type: "practice"
+  url: "https://chem.libretexts.org/Bookshelves/General_Chemistry/Chemistry_Labs_(Trufan_and_Bouhoutsos-Brown)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem]
+  level: "intro"
+  cost: "free"
+  estHours: 25
+  summary: "First-course lab manual on density, crystal growth, separations, gas laws and gravimetric analysis, several with an online version."
+  quality: 4
+  tags: [general-chemistry, chemistry]
+
+- id: "phet-balancing-chemical-equations"
+  title: "Balancing Chemical Equations (PhET simulation)"
+  provider: "PhET, University of Colorado Boulder"
+  type: "practice"
+  url: "https://phet.colorado.edu/en/simulations/balancing-chemical-equations"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Simulation with a game mode for balancing reactions by counting atoms and molecules on each side."
+  quality: 4
+  tags: [general-chemistry, chemistry]
+
+- id: "phet-build-an-atom"
+  title: "Build an Atom (PhET simulation)"
+  provider: "PhET, University of Colorado Boulder"
+  type: "practice"
+  url: "https://phet.colorado.edu/en/simulations/build-an-atom"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Simulation for building atoms from protons, neutrons and electrons and reading off the element, charge and mass."
+  quality: 4
+  tags: [general-chemistry, chemistry]
+
+- id: "phet-acid-base-solutions"
+  title: "Acid-Base Solutions (PhET simulation)"
+  provider: "PhET, University of Colorado Boulder"
+  type: "practice"
+  url: "https://phet.colorado.edu/en/simulations/acid-base-solutions"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Simulation comparing strong and weak acids and bases at different concentrations with a pH meter, paper and conductivity."
+  quality: 4
+  tags: [general-chemistry, chemistry]
+
+# ---- Chemistry: organic, biological and medicinal (6)
+
+- id: "libretexts-schaller-structure-reactivity"
+  title: "Structure & Reactivity in Organic, Biological and Inorganic Chemistry (Schaller)"
+  short: "Structure & Reactivity"
+  provider: "Chemistry LibreTexts"
+  type: "book"
+  url: "https://chem.libretexts.org/Bookshelves/General_Chemistry/Book%3A_Structure_and_Reactivity_in_Organic_Biological_and_Inorganic_Chemistry_(Schaller)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem]
+  level: "intermediate"
+  cost: "free"
+  estHours: 120
+  summary: "Multi-part text that teaches organic, biological and inorganic chemistry together through structure and mechanism."
+  quality: 4
+  tags: [organic-chemistry, inorganic-chemistry, biochemistry]
+
+- id: "nptel-stereochemistry"
+  title: "Stereochemistry"
+  provider: "NPTEL (Prof. Amit Basak, IIT Kharagpur)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/104105086"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem]
+  level: "intermediate"
+  cost: "free"
+  note: "Free to watch; the certificate exam is paid."
+  estHours: 21
+  summary: "Forty lectures on stereochemistry for students who have finished a first organic course, with assignments."
+  quality: 4
+  tags: [organic-chemistry, chemistry]
+
+- id: "nptel-organic-chemistry-biology-drug-development"
+  title: "Organic Chemistry in Biology and Drug Development"
+  short: "Organic chem in drug design"
+  provider: "NPTEL (Prof. Amit Basak, IIT Kharagpur)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/104105120"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem, med]
+  level: "intermediate"
+  cost: "free"
+  note: "Free to watch; the certificate exam is paid."
+  estHours: 32
+  summary: "Links organic mechanisms to proteins, nucleic acids and drug action over 63 lessons; needs a basic organic course first."
+  quality: 4
+  tags: [organic-chemistry, biochemistry, pharmacology]
+
+- id: "libretexts-molecular-therapeutics"
+  title: "Pharmaceutical Chemistry of Molecular Therapeutics (de Araujo, Saqib, Keillor, and Gunning)"
+  short: "Molecular Therapeutics"
+  provider: "Chemistry LibreTexts"
+  type: "book"
+  url: "https://chem.libretexts.org/Bookshelves/Biological_Chemistry/Pharmaceutical_Chemistry_of_Molecular_Therapeutics_(de_Araujo_Saqib_Keillor_and_Gunning)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem, med]
+  level: "advanced"
+  cost: "free"
+  note: "For study, not for treating yourself or others."
+  estHours: 20
+  summary: "Explains how drugs for clotting, high lipids, diabetes, pain and inflammation were designed and how their structures work."
+  quality: 4
+  tags: [pharmacology, organic-chemistry, biochemistry]
+
+- id: "repo-chemprop"
+  title: "Chemprop"
+  provider: "Chemprop developers"
+  type: "repo"
+  url: "https://github.com/chemprop/chemprop"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem, ai]
+  level: "advanced"
+  cost: "free"
+  note: "Needs Python and basic machine learning."
+  estHours: 12
+  summary: "Message-passing neural networks for predicting molecular properties, with 24 example notebooks on training, prediction and uncertainty."
+  quality: 4
+  tags: [machine-learning, chemistry, python]
+
+# ---- Chemistry: inorganic, physical and computational (7)
+
+- id: "libretexts-inorganic-chemistry-saito"
+  title: "Inorganic Chemistry (Saito)"
+  provider: "Chemistry LibreTexts"
+  type: "book"
+  url: "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Chemistry_(Saito)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Compact text on bonding, non-metals, transition metals and lanthanoids, with a chapter of worked problem solutions."
+  quality: 4
+  tags: [inorganic-chemistry, chemistry]
+
+- id: "nptel-solid-state-chemistry"
+  title: "Solid State Chemistry"
+  provider: "NPTEL (Prof. Madhav Ranganathan, IIT Kanpur)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/104104101"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem, physics]
+  level: "intermediate"
+  cost: "free"
+  note: "Free to watch; the certificate exam is paid."
+  estHours: 30
+  summary: "Sixty lectures on crystal structure, symmetry and properties of solids, with practice problems each week."
+  quality: 4
+  tags: [inorganic-chemistry, physical-chemistry]
+
+- id: "libretexts-physical-chemistry-biosciences"
+  title: "Physical Chemistry for the Biosciences (LibreTexts)"
+  short: "P Chem for Biosciences"
+  provider: "Chemistry LibreTexts"
+  type: "book"
+  url: "https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Physical_Chemistry_for_the_Biosciences_(LibreTexts)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem, bio]
+  level: "intermediate"
+  cost: "free"
+  note: "A LibreTexts map that follows the outline of Raymond Chang's book; it does not contain that book's text, figures or problem sets."
+  estHours: 60
+  summary: "Physical chemistry for life scientists: thermodynamics, electrochemistry, enzyme kinetics, spectroscopy and macromolecules."
+  quality: 4
+  tags: [physical-chemistry, biochemistry, thermodynamics]
+
+- id: "libretexts-thermodynamics-equilibrium-ellgen"
+  title: "Thermodynamics and Chemical Equilibrium (Ellgen)"
+  short: "Thermo & Equilibrium"
+  provider: "Chemistry LibreTexts"
+  type: "book"
+  url: "https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Thermodynamics_and_Chemical_Equilibrium_(Ellgen)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem]
+  level: "intermediate"
+  cost: "free"
+  estHours: 80
+  summary: "Full text that derives gas laws, kinetics, the laws of thermodynamics and equilibrium, then connects them to statistical mechanics."
+  quality: 4
+  tags: [physical-chemistry, thermodynamics]
+
+- id: "libretexts-advanced-theoretical-chemistry"
+  title: "Advanced Theoretical Chemistry (Simons)"
+  short: "Theoretical Chemistry"
+  provider: "Chemistry LibreTexts"
+  type: "book"
+  url: "https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Advanced_Theoretical_Chemistry_(Simons)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "Jack Simons' introduction to theoretical chemistry for college science majors and working chemists: quantum mechanics, electronic structure, statistical mechanics and dynamics, with a chapter of exercises."
+  quality: 4
+  tags: [physical-chemistry, chemistry]
+
+- id: "scicomp-for-chemists"
+  title: "Scientific Computing for Chemists with Python"
+  short: "SciComp for Chemists"
+  provider: "Charles J. Weiss"
+  type: "book"
+  url: "https://github.com/weisscharlesj/SciCompforChemists"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem]
+  level: "intermediate"
+  cost: "free"
+  note: "No coding needed, but at least a year of college chemistry; answer keys are for instructors only."
+  estHours: 50
+  summary: "Open textbook of notebooks from first Python steps to plotting, spectra, NMR processing, RDKit and machine learning, with exercises."
+  quality: 4
+  tags: [python, chemistry, numerical-methods]
+
+- id: "molssi-mm-tools"
+  title: "MolSSI molecular mechanics tools workshop"
+  short: "MolSSI MM tools"
+  provider: "Molecular Sciences Software Institute"
+  type: "practice"
+  url: "https://github.com/MolSSI-Education/mm-tools"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Five-part workshop: run and analyse molecular dynamics of small alkanes and a protein with OpenMM and MDTraj, then add a feature and share it through GitHub."
+  quality: 4
+  tags: [simulation, python, physical-chemistry]
+
+# ---- Chemistry: analytical, environmental and laboratory safety (7)
+
+- id: "nptel-fundamentals-of-spectroscopy"
+  title: "Fundamentals of Spectroscopy"
+  provider: "NPTEL (Prof. Sayan Bagchi and Prof. Anirban Hazra, IISER Pune)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/104106122"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem, physics]
+  level: "intermediate"
+  cost: "free"
+  note: "Free to watch; the certificate exam is paid."
+  estHours: 29
+  summary: "Sixty-one lectures that build rotational, vibrational, electronic and magnetic resonance spectroscopy from quantum mechanics."
+  quality: 4
+  tags: [spectroscopy, physical-chemistry]
+
+- id: "nptel-modern-instrumental-methods-analysis"
+  title: "Modern Instrumental Methods of Analysis"
+  short: "Instrumental analysis"
+  provider: "NPTEL (Dr. J. R. Mudakavi, IISc Bangalore)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/103108100"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem]
+  level: "intermediate"
+  cost: "free"
+  note: "Free to watch; no certificate exam is listed for this course."
+  estHours: 41
+  summary: "Forty-three lectures on instrumental analysis, beginning with atomic structure and UV-visible spectrophotometry."
+  quality: 4
+  tags: [analytical-chemistry, spectroscopy]
+
+- id: "libretexts-qualitative-analysis-cations"
+  title: "Qualitative Analysis of Common Cations in Water (Malik)"
+  short: "Cation analysis lab"
+  provider: "Chemistry LibreTexts"
+  type: "practice"
+  url: "https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Qualitative_Analysis_of_Common_Cations_in_Water_(Malik)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem]
+  level: "intro"
+  cost: "free"
+  estHours: 12
+  summary: "Lab text on identifying metal ions in water group by group, with the chemistry and bench technique behind each test."
+  quality: 4
+  tags: [analytical-chemistry, chemistry]
+
+- id: "nptel-nmr-chemists-biologists"
+  title: "NMR Spectroscopy for Chemists and Biologists"
+  short: "NMR for chemists"
+  provider: "NPTEL (Prof. Ashutosh Kumar and Prof. Ramkrishna V. Hosur, IIT Bombay)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/104101117"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem, bio]
+  level: "advanced"
+  cost: "free"
+  note: "Free to watch; the certificate exam is paid."
+  estHours: 30
+  summary: "Twelve-week MSc and PhD level course from NMR basics to multidimensional methods for molecules and proteins."
+  quality: 4
+  tags: [spectroscopy, analytical-chemistry, biochemistry]
+
+- id: "libretexts-quantitative-nmr"
+  title: "Quantitative NMR (Larive and Korir)"
+  provider: "Chemistry LibreTexts"
+  type: "practice"
+  url: "https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantitative_NMR_(Larive_and_Korir)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "Module on quantitative NMR covering theory and practice, with a virtual experiment, a lab experiment and applications."
+  quality: 4
+  tags: [analytical-chemistry, spectroscopy]
+
+- id: "epa-sw-846"
+  title: "Hazardous Waste Test Methods / SW-846"
+  short: "EPA SW-846 methods"
+  provider: "US Environmental Protection Agency"
+  type: "article"
+  url: "https://www.epa.gov/hw-sw846"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "The official EPA collection of laboratory methods for sampling and testing waste, with quality-control guidance."
+  quality: 4
+  tags: [analytical-chemistry, chemistry]
+  reference: true
+
+- id: "pubchem-lcss"
+  title: "Laboratory Chemical Safety Summary (LCSS)"
+  short: "PubChem lab safety sheets"
+  provider: "PubChem, US National Library of Medicine"
+  type: "article"
+  url: "https://pubchem.ncbi.nlm.nih.gov/docs/lcss"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "Explains the PubChem safety sheet that gathers hazard, handling, storage and first-aid data for a compound before lab work."
+  quality: 4
+  tags: [safety, chemistry, general-chemistry]
+  reference: true
+
+# ---- Polymers and materials (6)
+
+- id: "libretexts-polymer-physics-steimel"
+  title: "Polymer Physics (Steimel)"
+  provider: "Engineering LibreTexts"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Materials_Science/Polymer_Physics_(Steimel)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 45
+  summary: "Sixteen chapters from chain models and Flory-Huggins to light scattering, elasticity, viscoelasticity and gels."
+  quality: 4
+  tags: [physical-chemistry, chemistry]
+
+- id: "mit-10-467-polymer-science-laboratory"
+  title: "Polymer Science Laboratory (MIT 10.467, Fall 2005)"
+  short: "MIT Polymer Science Lab"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/10-467-polymer-science-laboratory-fall-2005/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Undergraduate lab course in which students make and characterise polymers, with lab pages, readings and a calendar."
+  quality: 4
+  tags: [chemistry, chemical-engineering]
+
+- id: "nptel-processing-polymers-composites"
+  title: "Processing of Polymers and Polymer Composites"
+  short: "Polymer processing"
+  provider: "NPTEL (Prof. Inderdeep Singh, IIT Roorkee)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/112107221"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  note: "Free to watch; the certificate exam is paid."
+  estHours: 21
+  summary: "Forty lectures on thermoforming, extrusion, compression and injection moulding, and composite manufacturing."
+  quality: 4
+  tags: [chemical-engineering]
+
+- id: "nptel-polymer-reaction-engineering"
+  title: "Polymer Reaction Engineering"
+  provider: "NPTEL (Prof. Shishir Sinha, IIT Roorkee)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/103107206"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  note: "Free to watch; the certificate exam is paid."
+  estHours: 31
+  summary: "Sixty lectures on polymerisation kinetics and the reactors used to make polymers."
+  quality: 4
+  tags: [chemical-engineering, reactor-design]
+
+- id: "nptel-rubber-science-technology-manufacturing"
+  title: "Foundations on Rubber Science, Technology and Manufacturing"
+  short: "Rubber science"
+  provider: "NPTEL (Prof. Santanu Chattopadhyay, IIT Kharagpur)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/103105795"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intro"
+  cost: "free"
+  note: "Free to watch; the certificate exam is paid."
+  estHours: 30
+  summary: "Twelve-week course on rubber materials, compounding and manufacturing that asks only for high-school science."
+  quality: 4
+  tags: [chemical-engineering, chemistry]
+
+- id: "libretexts-doitpoms-tlp-library-i"
+  title: "TLP Library I (DoITPoMS teaching and learning packages)"
+  short: "DoITPoMS Library I"
+  provider: "University of Cambridge DoITPoMS (LibreTexts)"
+  type: "tutorial"
+  url: "https://eng.libretexts.org/Bookshelves/Materials_Science/TLP_Library_I"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, chem]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Cambridge interactive packages on batteries, casting, creep, crystallography, diffusion and dislocations, each a short lesson."
+  quality: 4
+  tags: [materials, physical-chemistry]
+
+# ---- Chemical engineering: balances, thermodynamics and transport (8)
+
+- id: "nptel-material-energy-balance-computations"
+  title: "Material & Energy Balance Computations"
+  short: "Mass & energy balances"
+  provider: "NPTEL (Prof. Arnab Atta and Prof. Rabibrata Mukherjee, IIT Kharagpur)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/103105209"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intro"
+  cost: "free"
+  note: "Free to watch; the certificate exam is paid."
+  estHours: 30
+  summary: "First chemical engineering course: units, process variables, material balances and energy balances over 60 lessons."
+  quality: 4
+  tags: [chemical-engineering]
+
+- id: "book-himmelblau-basic-principles"
+  title: "Basic Principles and Calculations in Chemical Engineering, 9th edition"
+  short: "Himmelblau & Riggs"
+  provider: "David M. Himmelblau and James B. Riggs (Pearson)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/basic-principles-and-calculations-in-chemical-engineering/P200000000323/9780137327232"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 120
+  summary: "Standard first textbook on material and energy balances, with self-assessment questions and homework in every chapter."
+  quality: 5
+  priority: 1
+  tags: [chemical-engineering]
+
+- id: "book-smith-van-ness-thermodynamics"
+  title: "Introduction to Chemical Engineering Thermodynamics, 9th edition"
+  short: "Smith & Van Ness Thermo"
+  provider: "Smith, Van Ness, Abbott and Swihart (McGraw Hill)"
+  type: "book"
+  url: "https://www.mheducation.com/highered/product/introduction-to-chemical-engineering-thermodynamics-smith.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 150
+  summary: "Standard undergraduate text on the laws of thermodynamics, fluid properties, phase equilibrium and reaction equilibrium."
+  quality: 5
+  priority: 1
+  tags: [chemical-engineering, thermodynamics]
+
+- id: "coursera-chemical-engineering-thermodynamics-2"
+  title: "Chemical Engineering Thermodynamics 2"
+  short: "KAIST Thermodynamics 2"
+  provider: "KAIST"
+  type: "course"
+  url: "https://www.coursera.org/learn/chemtherm2"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "audit-free"
+  note: "Free option varies by course; certificate paid"
+  estHours: 30
+  summary: "Dong-Yeun Koh covers non-ideal systems and solution thermodynamics, the basis for distillation, extraction and membranes."
+  quality: 4
+  tags: [chemical-engineering, thermodynamics]
+
+- id: "mit-10-40-chemical-engineering-thermodynamics"
+  title: "Chemical Engineering Thermodynamics (MIT 10.40, Fall 2003)"
+  short: "MIT 10.40 Thermodynamics"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "Graduate course linking classical and statistical thermodynamics to real fluids and phase equilibria, with eleven problem sets, exams, readings and study materials."
+  quality: 4
+  tags: [chemical-engineering, thermodynamics]
+
+- id: "tudelft-ocw-basics-transport-phenomena"
+  title: "The Basics of Transport Phenomena"
+  short: "Delft Transport Basics"
+  provider: "TU Delft OpenCourseWare"
+  type: "course"
+  url: "https://ocw.tudelft.nl/courses/basics-transport-phenomena/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  note: "TU Delft is replacing this site in February 2027: the link may change or the course may go. Download what you need first."
+  estHours: 56
+  summary: "Uses balances to solve everyday and industrial problems in heat, mass and momentum transfer."
+  quality: 4
+  tags: [chemical-engineering, heat-transfer, fluid-mechanics]
+
+- id: "tudelft-ocw-advanced-transport-phenomena"
+  title: "Advanced Transport Phenomena"
+  provider: "TU Delft OpenCourseWare"
+  type: "course"
+  url: "https://ocw.tudelft.nl/courses/advanced-transport-phenomena/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  note: "TU Delft is replacing this site in February 2027: the link may change or the course may go. Download what you need first."
+  estHours: 60
+  summary: "Microbalances, conduction, diffusion, convection, pipe pressure loss, non-Newtonian flow and radiation."
+  quality: 4
+  tags: [chemical-engineering, heat-transfer, fluid-mechanics]
+
+- id: "book-geankoplis-transport-processes"
+  title: "Transport Processes and Separation Process Principles, 5th edition"
+  short: "Geankoplis"
+  provider: "Geankoplis, Hersel and Lepek (Pearson)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/Geankoplis-Transport-Processes-and-Separation-Process-Principles-5th-Edition/P200000000274/9780134181585"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 180
+  summary: "Standard undergraduate text covering momentum, heat and mass transfer and then the main separation processes."
+  quality: 5
+  priority: 1
+  tags: [chemical-engineering, heat-transfer, fluid-mechanics]
+
+# ---- Chemical engineering: reactions, particles and separations (8)
+
+- id: "nptel-reaction-engineering-2-heterogeneous"
+  title: "Chemical Reaction Engineering 2 (Heterogeneous Reactors)"
+  short: "Reaction Engineering 2"
+  provider: "NPTEL (Prof. K. Krishnaiah, IIT Madras)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/103106117"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  note: "Free to watch; no certificate exam is listed for this course."
+  estHours: 34
+  summary: "Forty-three lectures on gas-solid and other multiphase reactors, to follow a first reaction engineering course."
+  quality: 4
+  tags: [chemical-engineering, reactor-design]
+
+- id: "nptel-heterogeneous-catalysis"
+  title: "Heterogeneous Catalysis and Catalytic Processes"
+  short: "Heterogeneous catalysis"
+  provider: "NPTEL (Prof. K. K. Pant, IIT Delhi)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/103102012"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, chem]
+  level: "advanced"
+  cost: "free"
+  note: "Free to watch; no certificate exam is listed for this course."
+  estHours: 39
+  summary: "Forty lectures on solid catalysts, surface reaction kinetics and the steps of a catalytic reaction."
+  quality: 4
+  tags: [chemical-engineering, reactor-design]
+
+- id: "nptel-mechanical-unit-operations"
+  title: "Mechanical Unit Operations"
+  provider: "NPTEL (Prof. Nanda Kishore, IIT Guwahati)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/103103155"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  note: "Free to watch; the certificate exam is paid."
+  estHours: 28
+  summary: "Twelve-week course on particle size and shape, screening, size reduction and solid-fluid separation, with assignments."
+  quality: 4
+  tags: [chemical-engineering]
+
+- id: "mit-10-32-separation-processes"
+  title: "Separation Processes (MIT 10.32, Spring 2005)"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/10-32-separation-processes-spring-2005/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 80
+  summary: "Undergraduate separations course on staged cascades, distillation, absorption, adsorption and membranes, with five problem sets, exams and readings."
+  quality: 4
+  tags: [chemical-engineering]
+
+- id: "book-wankat-separation-process-engineering"
+  title: "Separation Process Engineering: Includes Mass Transfer Analysis, 5th edition"
+  short: "Wankat Separations"
+  provider: "Phillip C. Wankat (Pearson)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/separation-process-engineering/P200000000670/9780137468041"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 150
+  summary: "Standard separations text on flash, column and batch distillation and other methods, with spreadsheet and simulation exercises."
+  quality: 5
+  priority: 1
+  tags: [chemical-engineering]
+
+- id: "nptel-membrane-technology"
+  title: "Membrane Technology"
+  provider: "NPTEL (Prof. Kaustubha Mohanty, IIT Guwahati)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/103103163"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  note: "Free to watch; the certificate exam is paid."
+  estHours: 24
+  summary: "Thirty-six lessons on membrane materials, preparation and transport, then reverse osmosis, ultrafiltration, dialysis and pervaporation."
+  quality: 4
+  tags: [chemical-engineering]
+
+- id: "libretexts-distillation-science-coleman"
+  title: "Distillation Science (Coleman)"
+  provider: "Engineering LibreTexts"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Chemical_Engineering/Distillation_Science_(Coleman)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 12
+  summary: "Ten articles by a practising engineer on vapour pressure, equations of state and activity coefficients for industrial columns, using chlorosilane examples and the author's own vapour pressure equation."
+  quality: 4
+  tags: [chemical-engineering, thermodynamics]
+
+- id: "tudelft-ocw-process-intensification"
+  title: "Process Intensification"
+  provider: "TU Delft OpenCourseWare"
+  type: "course"
+  url: "https://ocw.tudelft.nl/courses/process-intensification/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  note: "TU Delft is replacing this site in February 2027: the link may change or the course may go. Download what you need first."
+  estHours: 84
+  summary: "Master-level course on smaller, safer and more efficient plants, including dividing-wall columns and a Bhopal case study."
+  quality: 4
+  tags: [chemical-engineering, reactor-design]
+
+# ---- Chemical engineering: control, simulation and plant design (12)
+
+- id: "nptel-chemical-process-instrumentation"
+  title: "Chemical Process Instrumentation"
+  short: "Process instrumentation"
+  provider: "NPTEL (Prof. Debasis Sarkar, IIT Kharagpur)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/103105130"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, controls]
+  level: "intermediate"
+  cost: "free"
+  note: "Free to watch; the certificate exam is paid."
+  estHours: 33
+  summary: "Sixty lectures on measuring temperature, pressure, flow, level and composition in process plants."
+  quality: 4
+  tags: [chemical-engineering]
+
+- id: "mit-10-450-process-dynamics-control"
+  title: "Process Dynamics, Operations, and Control (MIT 10.450, Spring 2006)"
+  short: "MIT 10.450 Process Control"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/10-450-process-dynamics-operations-and-control-spring-2006/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, controls]
+  level: "intermediate"
+  cost: "free"
+  estHours: 80
+  summary: "Undergraduate control course with lecture notes, problem sets and written assignments."
+  quality: 4
+  tags: [chemical-engineering]
+
+- id: "nptel-process-control-design-analysis-assessment"
+  title: "Process Control - Design Analysis and Assessment"
+  short: "Process control design"
+  provider: "NPTEL (Prof. Raghunathan Rengaswamy, IIT Madras)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/103106148"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, controls]
+  level: "advanced"
+  cost: "free"
+  note: "Free to watch; the certificate exam is paid."
+  estHours: 26
+  summary: "Fifty-two lectures on controller design and performance assessment, including multivariable systems."
+  quality: 4
+  tags: [chemical-engineering]
+
+- id: "nptel-aspen-plus-beginners"
+  title: "Aspen Plus Simulation Software - A Basic Course for Beginners"
+  short: "Aspen Plus for beginners"
+  provider: "NPTEL (Prof. Prabirkumar Saha, IIT Guwahati)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/103103209"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, simulation]
+  level: "intermediate"
+  cost: "free"
+  note: "Free to watch; the certificate exam is paid. Aspen Plus itself is licensed software."
+  estHours: 18
+  summary: "Thirty-five lessons on building and solving flowsheets of common unit operations in Aspen Plus."
+  quality: 4
+  tags: [chemical-engineering, simulation-tools]
+
+- id: "idaes-examples"
+  title: "IDAES Examples"
+  provider: "IDAES, US Department of Energy laboratories"
+  type: "practice"
+  url: "https://github.com/IDAES/examples"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, simulation]
+  level: "advanced"
+  cost: "free"
+  note: "Needs Python and process modelling basics."
+  estHours: 25
+  summary: "Tested notebooks on flowsheeting, parameter estimation, costing and dynamics in IDAES, many with exercise and solution versions."
+  quality: 4
+  tags: [chemical-engineering, simulation-tools, python]
+
+- id: "repo-neqsim"
+  title: "NeqSim"
+  provider: "Equinor"
+  type: "repo"
+  url: "https://github.com/equinor/neqsim"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "Open library for fluid thermodynamics, oil and gas process simulation and relief sizing, with Python example notebooks."
+  quality: 4
+  tags: [chemical-engineering, simulation-tools, thermodynamics]
+  reference: true
+
+- id: "yt-cambridge-chemical-process-design"
+  title: "Chemical Process Design (Cambridge CET IIA lectures)"
+  short: "Cambridge Process Design"
+  provider: "Dr Bart Hallmark, University of Cambridge (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLWvv1lbecE5Ikz8WXFc1vdWRqlRdSqSij"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  note: "Eight of the twelve lectures of the course are public."
+  estHours: 8
+  summary: "Third-year Cambridge lectures on taking a chemical process from idea to flowsheet: eight lectures in 30 short videos."
+  quality: 4
+  tags: [chemical-engineering]
+
+- id: "book-turton-analysis-synthesis-design"
+  title: "Analysis, Synthesis, and Design of Chemical Processes, 5th edition"
+  short: "Turton Process Design"
+  provider: "Turton, Shaeiwitz, Bhattacharyya and Whiting (Pearson)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/analysis-synthesis-and-design-of-chemical-processes/P200000000651/9780137459483"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 200
+  summary: "Standard capstone design text on flowsheets, equipment cost, profitability, synthesis and performance of chemical plants."
+  quality: 5
+  priority: 1
+  tags: [chemical-engineering]
+
+- id: "nptel-plant-design-economics"
+  title: "Plant Design and Economics"
+  provider: "NPTEL (Prof. Debasis Sarkar, IIT Kharagpur)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/103105166"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  note: "Free to watch; the certificate exam is paid."
+  estHours: 39
+  summary: "Sixty lectures on plant design, cost estimation and profitability, with assignments."
+  quality: 4
+  tags: [chemical-engineering]
+
+- id: "nptel-process-integration"
+  title: "Process Integration"
+  provider: "NPTEL (Prof. Bikash Mohanty, IIT Roorkee)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/103107093"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  note: "Free to watch; no certificate exam is listed for this course."
+  estHours: 34
+  summary: "Forty-three lectures on pinch analysis and designing heat exchanger networks to cut plant energy use."
+  quality: 4
+  tags: [chemical-engineering, heat-transfer]
+
+- id: "mit-10-491-plant-design"
+  title: "Integrated Chemical Engineering II (MIT 10.491, Spring 2006)"
+  short: "MIT 10.491 Plant Design"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/10-491-integrated-chemical-engineering-ii-spring-2006/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 80
+  summary: "Capstone plant design course from 2006 on cutting emissions from coal processes. Posts one of its six problem sets, readings and 13 team design projects; no lecture notes."
+  quality: 4
+  tags: [chemical-engineering, simulation-tools]
+
+- id: "ncees-fe-chemical-specifications"
+  title: "Fundamentals of Engineering (FE) Chemical CBT Exam Specifications"
+  short: "FE Chemical topic list"
+  provider: "NCEES"
+  type: "article"
+  url: "https://ncees.org/wp-content/uploads/FE-Che-CBT-specs.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, career]
+  level: "intermediate"
+  cost: "free"
+  note: "Free PDF; the exam itself is paid. Check NCEES for a newer version before booking."
+  estHours: 0
+  summary: "Official topic list and question counts for the 110-question FE Chemical exam, effective from July 2020."
+  quality: 4
+  tags: [chemical-engineering]
+  reference: true
+
+# ---- Process safety (2)
+
+- id: "nptel-chemical-process-safety"
+  title: "Chemical Process Safety"
+  provider: "NPTEL (Prof. Shishir Sinha, IIT Roorkee)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/103107156"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  note: "Free to watch; the certificate exam is paid."
+  estHours: 30
+  summary: "Sixty lessons from accident causes and loss statistics to toxicology and plant hazards; needs thermodynamics and chemical technology."
+  quality: 4
+  tags: [safety, chemical-engineering]
+
+- id: "book-crowl-louvar-process-safety"
+  title: "Chemical Process Safety: Fundamentals with Applications, 4th edition"
+  short: "Crowl & Louvar"
+  provider: "Daniel A. Crowl and Joseph F. Louvar (Pearson)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/chemical-process-safety-fundamentals-with-applications/P200000000201/9780137459490"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 120
+  summary: "Standard university text on preventing chemical plant accidents, from hazard identification to relief design and risk assessment."
+  quality: 5
+  priority: 1
+  tags: [safety, chemical-engineering]
+
+# ---- Petroleum, gas and process industries (5)
+
+- id: "coursera-oil-gas-industry-operations-markets"
+  title: "Oil & Gas Industry Operations and Markets"
+  short: "Oil & Gas (Duke)"
+  provider: "Duke University"
+  type: "course"
+  url: "https://www.coursera.org/learn/oilandgas"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, business]
+  level: "intro"
+  cost: "audit-free"
+  note: "Free option varies by course; certificate paid"
+  estHours: 8
+  summary: "Lincoln Pratson covers production from exploration to transport, then the markets that set oil and gas prices."
+  quality: 4
+  tags: [chemical-engineering]
+
+- id: "nptel-petroleum-technology"
+  title: "Petroleum Technology"
+  provider: "NPTEL (Prof. Sonali Sengupta, IIT Kharagpur)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/103105221"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  note: "Free to watch; the certificate exam is paid."
+  estHours: 20
+  summary: "Forty lessons on crude oil, refinery processes and petroleum products."
+  quality: 4
+  tags: [chemical-engineering]
+
+- id: "nptel-petroleum-reservoir-engineering"
+  title: "Petroleum Reservoir Engineering"
+  short: "Reservoir engineering"
+  provider: "NPTEL (Prof. Pankaj Tiwari, IIT Guwahati)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/103103223"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  note: "Free to watch; the certificate exam is paid."
+  estHours: 21
+  summary: "Twenty-one lectures on rock and fluid properties, flow in reservoirs and recovery."
+  quality: 4
+  tags: [chemical-engineering, fluid-mechanics]
+
+- id: "libretexts-phase-relations-reservoir"
+  title: "Phase Relations in Reservoir Engineering (Adewumi)"
+  short: "Reservoir phase relations"
+  provider: "Engineering LibreTexts"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Chemical_Engineering/Phase_Relations_in_Reservoir_Engineering_(Adewumi)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "Twenty-one modules on hydrocarbon phase diagrams, cubic equations of state and vapour-liquid equilibrium for gas and condensate."
+  quality: 4
+  tags: [chemical-engineering, thermodynamics]
+
+- id: "nptel-carbon-capture-utilization-storage"
+  title: "Fundamental of Carbon Capture, Utilization and Storage"
+  short: "Carbon capture (CCUS)"
+  provider: "NPTEL (Prof. Archana, IIT-ISM Dhanbad)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/103105837"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  note: "Free to watch; the certificate exam is paid."
+  estHours: 31
+  summary: "Sixty lectures on capturing carbon dioxide, storing it underground, using it in oil and gas production, and estimating cost."
+  quality: 4
+  tags: [chemical-engineering, climate]
+
+# ---- Biochemical, pharmaceutical and electrochemical engineering (8)
+
+- id: "tudelft-ocw-industrial-biotechnology"
+  title: "Industrial Biotechnology"
+  provider: "TU Delft OpenCourseWare"
+  type: "course"
+  url: "https://ocw.tudelft.nl/courses/industrial-biotechnology/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, bio]
+  level: "intermediate"
+  cost: "free"
+  note: "TU Delft is replacing this site in February 2027: the link may change or the course may go. Download what you need first."
+  estHours: 64
+  summary: "Design your own biotechnology process using balances, microbial rates, the black box model and fermentation design."
+  quality: 4
+  tags: [chemical-engineering, bioengineering]
+
+- id: "nptel-biochemical-engineering"
+  title: "Biochemical Engineering"
+  provider: "NPTEL (Prof. Saikat Chakraborty, IIT Kharagpur)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/103105054"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, bio]
+  level: "intermediate"
+  cost: "free"
+  note: "Free to watch; no certificate exam is listed for this course."
+  estHours: 38
+  summary: "Forty lectures on enzyme kinetics, immobilised enzymes, metabolism, microbial growth and bioreactors."
+  quality: 4
+  tags: [chemical-engineering, bioengineering, reactor-design]
+
+- id: "nptel-pharmaceutical-dosage-forms"
+  title: "Pharmaceutical Dosage Forms"
+  short: "Dosage forms"
+  provider: "NPTEL (Prof. Ruchi Chawla, IIT BHU)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/103106783"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, med]
+  level: "intermediate"
+  cost: "free"
+  note: "Free to watch; the certificate exam is paid. For study, not for treating yourself or others."
+  estHours: 30
+  summary: "Basic course on the dosage forms used to treat disease, opening with unit operations such as milling, mixing and drying."
+  quality: 4
+  tags: [pharmacology, chemical-engineering]
+
+- id: "fda-cgmp-facts"
+  title: "Facts About the Current Good Manufacturing Practice (CGMP)"
+  short: "FDA: CGMP facts"
+  provider: "US Food and Drug Administration"
+  type: "article"
+  url: "https://www.fda.gov/drugs/pharmaceutical-quality-resources/facts-about-current-good-manufacturing-practice-cgmp"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, med]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "Short official explanation of what CGMP asks of medicine makers and why testing alone cannot assure quality."
+  quality: 4
+  tags: [pharmacology, chemical-engineering]
+
+- id: "fda-ich-q7-api-gmp"
+  title: "Q7 Good Manufacturing Practice Guidance for Active Pharmaceutical Ingredients"
+  short: "ICH Q7: GMP for APIs"
+  provider: "US Food and Drug Administration and ICH"
+  type: "article"
+  url: "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q7-good-manufacturing-practice-guidance-active-pharmaceutical-ingredients-guidance-industry"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, med]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "International quality guidance for plants that make active pharmaceutical ingredients."
+  quality: 4
+  tags: [pharmacology, chemical-engineering]
+  reference: true
+
+- id: "fda-process-validation"
+  title: "Process Validation: General Principles and Practices"
+  short: "FDA process validation"
+  provider: "US Food and Drug Administration"
+  type: "article"
+  url: "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/process-validation-general-principles-and-practices"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, med]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "FDA guidance on showing that a drug manufacturing process reliably makes a quality product."
+  quality: 4
+  tags: [pharmacology, chemical-engineering]
+
+- id: "coursera-spec-battery-technologies"
+  title: "Battery Technologies Specialization"
+  short: "Battery Technologies"
+  provider: "Arizona State University"
+  type: "course"
+  url: "https://www.coursera.org/specializations/battery-technologies"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intro"
+  cost: "audit-free"
+  note: "Free option varies by course; certificate paid"
+  estHours: 40
+  summary: "Five beginner courses on electric-vehicle batteries: cell design, lithium chemistry, manufacturing, packs and management systems."
+  quality: 4
+  tags: [batteries, chemical-engineering]
+
+- id: "nptel-electrochemical-impedance-spectroscopy"
+  title: "Electrochemical impedance Spectroscopy"
+  short: "Impedance spectroscopy"
+  provider: "NPTEL (Prof. S. Ramanathan, IIT Madras)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/104106105"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem, engineering]
+  level: "advanced"
+  cost: "free"
+  note: "Free to watch; the certificate exam is paid."
+  estHours: 30
+  summary: "Fifty-three lectures, with tutorials, on measuring impedance data and fitting models to electrochemical systems."
+  quality: 4
+  tags: [electrochemistry, spectroscopy, physical-chemistry]
+
+# ---- Solar: start here, resource and cells (6)
+
+- id: "nptel-renewable-energy-sources-fundamentals"
+  title: "Renewable Energy Sources: Fundamentals and Technologies"
+  short: "Renewable energy sources"
+  provider: "NPTEL (Prof. Sonal Thengane, IIT Roorkee)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/127107001"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intro"
+  cost: "free"
+  note: "Free to watch; the certificate exam is paid."
+  estHours: 20
+  summary: "Forty lessons surveying solar, wind, hydro, biomass and other sources from Class 12 science and maths."
+  quality: 4
+  tags: [solar-energy, wind]
+
+- id: "doe-solar-radiation-basics"
+  title: "Solar Radiation Basics"
+  provider: "US Department of Energy"
+  type: "article"
+  url: "https://www.energy.gov/cmei/systems/solar-radiation-basics"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "Explains direct and diffuse sunlight, why it varies by place and season, and how it is measured."
+  quality: 4
+  tags: [solar-energy]
+
+- id: "nptel-solar-pv-fundamentals"
+  title: "Solar Photovoltaics Fundamentals, Technology And Applications"
+  short: "Solar PV fundamentals"
+  provider: "NPTEL (Prof. Soumitra Satapathi, IIT Roorkee)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/115107116"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, ee]
+  level: "intro"
+  cost: "free"
+  note: "Free to watch; the certificate exam is paid."
+  estHours: 20
+  summary: "Forty lessons from how a solar cell works to cell technologies and uses; school physics is enough."
+  quality: 4
+  tags: [photovoltaics, solar-energy]
+
+- id: "nptel-solar-pv-principles-materials"
+  title: "Solar Photovoltaics: Principles, Technologies & Materials"
+  short: "PV principles & materials"
+  provider: "NPTEL (Prof. Ashish Garg, IIT Kanpur)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/113104084"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, physics]
+  level: "intermediate"
+  cost: "free"
+  note: "Free to watch; the certificate exam is paid."
+  estHours: 22
+  summary: "Forty-one lectures on solar radiation, semiconductor junctions, and silicon, thin-film and newer cells."
+  quality: 4
+  tags: [photovoltaics, solar-energy]
+
+- id: "book-roy-bose-photovoltaic-science"
+  title: "Photovoltaic Science and Technology"
+  provider: "J. N. Roy and D. N. Bose (Cambridge University Press)"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/photovoltaic-science-and-technology/113A19DAEB825636D9BDEB9462BDFA33"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, physics]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 80
+  summary: "Text on silicon, thin-film, III-V and organic cells, with module manufacturing, testing and system design."
+  quality: 4
+  tags: [photovoltaics, solar-energy]
+
+- id: "nlr-best-cell-efficiency-chart"
+  title: "Best Research-Cell Efficiency Chart"
+  short: "Cell efficiency records"
+  provider: "National Laboratory of the Rockies (formerly NREL)"
+  type: "article"
+  url: "https://www.nlr.gov/pv/cell-efficiency"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "The chart the field cites for record solar cell efficiencies by technology, from 1976 to the present."
+  quality: 5
+  priority: 1
+  tags: [photovoltaics, solar-energy]
+  reference: true
+
+# ---- Solar: system design, tools, installation and safety (14)
+
+- id: "coursera-solar-energy-system-design"
+  title: "Solar Energy System Design"
+  provider: "The State University of New York"
+  type: "course"
+  url: "https://www.coursera.org/learn/solar-energy-system-design"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, trades]
+  level: "intermediate"
+  cost: "audit-free"
+  note: "Free option varies by course; certificate paid"
+  estHours: 20
+  summary: "Neal Abrams on shading, orientation and losses, matching panels to inverters, and sizing a PV system with PVWatts."
+  quality: 4
+  tags: [solar-energy, photovoltaics]
+
+- id: "nptel-solar-pv-system-design"
+  title: "Solar Photovoltaic System Design"
+  short: "PV system design"
+  provider: "NPTEL (Prof. Rhythm Singh, IIT Roorkee)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/115107001"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, ee]
+  level: "intermediate"
+  cost: "free"
+  note: "Free to watch; the certificate exam is paid."
+  estHours: 20
+  summary: "Forty lessons on PV system design from solar resource assessment to power output, with assignments."
+  quality: 4
+  tags: [photovoltaics, solar-energy]
+
+- id: "coursera-photovoltaic-systems-dtu"
+  title: "Photovoltaic Systems"
+  short: "Photovoltaic Systems (DTU)"
+  provider: "Technical University of Denmark (DTU)"
+  type: "course"
+  url: "https://www.coursera.org/learn/photovoltaic-systems"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, ee]
+  level: "intermediate"
+  cost: "audit-free"
+  note: "Free option varies by course; certificate paid"
+  estHours: 10
+  summary: "Rasmus Nielsen goes from the solar resource to cell and module types, system components, plant design and energy yield simulation."
+  quality: 4
+  tags: [photovoltaics, solar-energy]
+
+- id: "pvlib-pvpmc-2022-tutorial"
+  title: "pvlib python tutorial (PVPMC 2022)"
+  short: "pvlib tutorial"
+  provider: "PVSC Python Tutorials"
+  type: "practice"
+  url: "https://github.com/PVSC-Python-Tutorials/PVPMC_2022"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, simulation]
+  level: "intermediate"
+  cost: "free"
+  note: "Made in 2022; some library calls may have changed."
+  estHours: 5
+  summary: "Problem-based notebooks that go from weather data to plane-of-array irradiance and array power with pvlib, with solutions."
+  quality: 4
+  tags: [photovoltaics, python, solar-energy]
+
+- id: "repo-pysam"
+  title: "PySAM"
+  provider: "National Laboratory of the Rockies (formerly NREL)"
+  type: "repo"
+  url: "https://github.com/NatLabRockies/pysam"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, simulation]
+  level: "advanced"
+  cost: "free"
+  note: "Needs Python and some practice with SAM."
+  estHours: 10
+  summary: "Python interface to the System Advisor Model, with a workshop notebook and PV, battery and wind examples."
+  quality: 4
+  tags: [solar-energy, simulation-tools, python]
+
+- id: "repo-rdtools"
+  title: "RdTools"
+  provider: "National Laboratory of the Rockies (formerly NREL)"
+  type: "repo"
+  url: "https://github.com/NatLabRockies/rdtools"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "Python tools and notebooks for finding degradation, soiling and availability losses in PV production data."
+  quality: 4
+  tags: [photovoltaics, python, statistics]
+
+- id: "nptel-solar-energy-engineering-technology"
+  title: "Solar Energy Engineering And Technology"
+  short: "Solar engineering"
+  provider: "NPTEL (Prof. Pankaj Kalita, IIT Guwahati)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/115103123"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  note: "Free to watch; the certificate exam is paid."
+  estHours: 25
+  summary: "Thirty-four lessons on solar geometry, thermal collectors, PV systems and storage in one course."
+  quality: 4
+  tags: [solar-energy, photovoltaics, heat-transfer]
+
+- id: "sandia-pv-array-performance-model"
+  title: "Photovoltaic array performance model"
+  short: "Sandia PV array model"
+  provider: "Sandia National Laboratories (King, Boyson and Kratochvil)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/919131"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "The 2004 report defining the Sandia model that predicts array output from irradiance, temperature and measured coefficients."
+  quality: 4
+  tags: [photovoltaics, solar-energy]
+
+- id: "paper-pv-degradation-rates"
+  title: "Photovoltaic Degradation Rates -- An Analytical Review"
+  short: "PV degradation rates"
+  provider: "D. C. Jordan and S. R. Kurtz (NREL)"
+  type: "paper"
+  url: "https://www.osti.gov/biblio/1045052"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  note: "Published in 2012; newer modules may differ."
+  estHours: 2
+  summary: "Review of nearly 2,000 measured degradation rates from 40 years of field tests, with a median of 0.5% a year."
+  quality: 4
+  tags: [photovoltaics, solar-energy]
+
+- id: "pv-ground-fault-field-guide"
+  title: "Field Guide for Testing Existing Photovoltaic Systems for Ground Faults and Installing Equipment to Mitigate Fire Hazards"
+  short: "PV ground-fault guide"
+  provider: "US Department of Energy, OSTI"
+  type: "article"
+  url: "https://www.osti.gov/biblio/1225963"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades, ee]
+  level: "advanced"
+  cost: "free"
+  note: "Work on live PV arrays is for qualified people. Written in 2015: check the current electrical code."
+  estHours: 3
+  summary: "Field procedures for testing PV arrays for ground faults and fitting ground-fault and arc-fault detectors to reduce fires."
+  quality: 4
+  tags: [photovoltaics, electrical]
+
+- id: "doe-solar-fire-safety"
+  title: "A Guide to Fire Safety with Solar Systems"
+  short: "Solar fire safety"
+  provider: "US Department of Energy"
+  type: "article"
+  url: "https://www.energy.gov/cmei/systems/guide-fire-safety-solar-systems"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "Answers common questions from homeowners and firefighters about fire risk in rooftop PV systems, including insurance, licensed installers and hazards during a fire."
+  quality: 4
+  tags: [solar-energy, electrical]
+
+- id: "edx-mm-solar-energy-engineering"
+  title: "Solar Energy Engineering MicroMasters"
+  short: "Solar MicroMasters"
+  provider: "TU Delft (edX)"
+  type: "cert"
+  url: "https://www.edx.org/masters/micromasters/delftx-solar-energy-engineering"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 300
+  summary: "Self-paced credential of four advanced courses, each with its own exam, on solar cells, PV technologies, PV systems and microgrids; listed at 51 weeks."
+  quality: 4
+  tags: [solar-energy, photovoltaics]
+
+# ---- Solar thermal, wind, storage, hydrogen, grid and economics (14)
+
+- id: "nlr-soltrace"
+  title: "SolTrace"
+  provider: "National Laboratory of the Rockies (formerly NREL)"
+  type: "tool"
+  url: "https://www.nlr.gov/csp/soltrace"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "Free ray-tracing software for modelling mirrors and receivers in concentrating solar power systems."
+  quality: 4
+  tags: [solar-energy, simulation-tools]
+  reference: true
+
+- id: "csp-best-practices-study"
+  title: "Concentrating Solar Power Best Practices Study"
+  short: "CSP best practices"
+  provider: "Mark Mehos and others (NREL, Solar Dynamics)"
+  type: "article"
+  url: "https://www.osti.gov/biblio/1665767"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "Lessons from building and running parabolic trough and power tower plants, gathered from the industry in 2020."
+  quality: 4
+  tags: [solar-energy, heat-transfer]
+
+- id: "repo-windpowerlib"
+  title: "windpowerlib"
+  provider: "wind-python developers"
+  type: "repo"
+  url: "https://github.com/wind-python/windpowerlib"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, simulation]
+  level: "intermediate"
+  cost: "free"
+  note: "Needs basic Python."
+  estHours: 5
+  summary: "Python library that turns wind data and turbine curves into power output, with two worked example notebooks."
+  quality: 4
+  tags: [wind, python, simulation-tools]
+
+- id: "edx-delft-battery-technology"
+  title: "Battery Technology"
+  short: "Delft Battery Technology"
+  provider: "TU Delft (edX)"
+  type: "course"
+  url: "https://www.edx.org/learn/chemistry/delft-university-of-technology-battery-technology"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, chem]
+  level: "intro"
+  cost: "audit-free"
+  note: "Audit option listed; certificate is paid"
+  estHours: 27
+  summary: "Introductory course on how batteries work, the main chemistries and what limits them."
+  quality: 4
+  tags: [batteries, chemistry]
+
+- id: "nptel-hydrogen-energy-technology-economics"
+  title: "Hydrogen Energy: Technology and Economics"
+  short: "Hydrogen energy"
+  provider: "NPTEL (Prof. Pratham Arora and Prof. Amit Bhosale, IIT Roorkee)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/127107729"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  note: "Free to watch; the certificate exam is paid."
+  estHours: 30
+  summary: "Twelve-week course on producing, storing, moving and using hydrogen, and what each step costs."
+  quality: 4
+  tags: [hydrogen, chemical-engineering, solar-energy]
+
+- id: "coursera-hydrogen-green-technologies"
+  title: "Hydrogen: Key Concepts and Use in Green Technologies"
+  short: "Hydrogen (DTU)"
+  provider: "Technical University of Denmark (DTU)"
+  type: "course"
+  url: "https://www.coursera.org/learn/hydrogen-key-concepts-and-use-in-green-technologies"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "audit-free"
+  note: "Free option varies by course; certificate paid"
+  estHours: 80
+  summary: "Pernille Gøtz leads eight weeks on electrolysis, fuel cells, electrochemistry, modelling and the economics of hydrogen projects."
+  quality: 4
+  tags: [hydrogen, electrochemistry, chemical-engineering, solar-energy]
+
+- id: "fuel-cell-handbook-7e"
+  title: "Fuel Cell Handbook, Seventh Edition"
+  short: "Fuel Cell Handbook"
+  provider: "National Energy Technology Laboratory"
+  type: "book"
+  url: "https://www.osti.gov/biblio/834188"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, chem]
+  level: "advanced"
+  cost: "free"
+  note: "Published in 2004: the principles hold, but costs and status are dated."
+  estHours: 0
+  summary: "Reference on how each main type of fuel cell works, its performance and its systems."
+  quality: 4
+  tags: [fuel-cells, electrochemistry, chemical-engineering]
+  reference: true
+
+- id: "nlr-h2a-production-models"
+  title: "H2A: Hydrogen Analysis Production Models"
+  short: "H2A hydrogen cost models"
+  provider: "National Laboratory of the Rockies (formerly NREL)"
+  type: "tool"
+  url: "https://www.nlr.gov/hydrogen/h2a-production-models"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "Spreadsheet models and published case studies for the cost of making hydrogen by different routes."
+  quality: 4
+  tags: [hydrogen, energy-economics, chemical-engineering, solar-energy]
+  reference: true
+
+- id: "tudelft-ocw-pv-microgrids"
+  title: "Solar Energy: Integration of Photovoltaic Systems in Microgrids"
+  short: "PV in microgrids"
+  provider: "TU Delft OpenCourseWare"
+  type: "course"
+  url: "https://ocw.tudelft.nl/courses/solar-energy-integration-photovoltaic-systems-microgrids/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, ee]
+  level: "advanced"
+  cost: "free"
+  note: "TU Delft is replacing this site in February 2027: the link may change or the course may go. Download what you need first."
+  estHours: 100
+  summary: "DC and AC microgrids: modelling, control, power electronics, protection and a simulation exercise on real pilot sites."
+  quality: 4
+  tags: [solar-energy, power-electronics, electrical]
+
+- id: "nptel-smart-grid"
+  title: "Smart Grid: Basics to Advanced Technologies"
+  short: "Smart grid"
+  provider: "NPTEL (Prof. N. P. Padhy and Prof. Premalata Jena, IIT Roorkee)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/108107113"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, engineering]
+  level: "intermediate"
+  cost: "free"
+  note: "Free to watch; the certificate exam is paid."
+  estHours: 32
+  summary: "Fifty-nine lectures on distributed generation, storage, microgrids, electric vehicles and phasor measurement."
+  quality: 4
+  tags: [electrical, solar-energy]
+
+- id: "nlr-ieee-1547-guidance"
+  title: "IEEE 1547-2018 Standard Guidance"
+  short: "IEEE 1547 guidance"
+  provider: "National Laboratory of the Rockies (formerly NREL)"
+  type: "article"
+  url: "https://www.nlr.gov/grid/ieee-standard-1547"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, engineering]
+  level: "advanced"
+  cost: "free"
+  note: "The standard itself is sold by IEEE."
+  estHours: 0
+  summary: "Educational material on the US standard for connecting solar, storage and other local generation to the grid."
+  quality: 4
+  tags: [electrical, solar-energy, power-electronics]
+  reference: true
+
+- id: "repo-reopt"
+  title: "REopt.jl"
+  provider: "National Laboratory of the Rockies (formerly NREL)"
+  type: "repo"
+  url: "https://github.com/NatLabRockies/REopt.jl"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, simulation]
+  level: "advanced"
+  cost: "free"
+  note: "Needs Julia and optimisation basics."
+  estHours: 10
+  summary: "Julia package that finds the lowest-cost mix and dispatch of PV, wind, storage and generators for a site."
+  quality: 4
+  tags: [solar-energy, batteries, simulation-tools]
+
+- id: "nrel-economic-evaluation-manual"
+  title: "A manual for the economic evaluation of energy efficiency and renewable energy technologies"
+  short: "Energy economics manual"
+  provider: "W. Short, D. J. Packey and T. Holt (NREL)"
+  type: "book"
+  url: "https://www.osti.gov/biblio/35391"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, business]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "NREL manual from 1995 on choosing and calculating economic measures for energy projects, with formulas and examples. The methods hold, but tax rules and figures are dated."
+  quality: 4
+  tags: [solar-energy, wind]
+
+- id: "mit-15-031j-energy-decisions-markets"
+  title: "Energy Decisions, Markets, and Policies (MIT 15.031J, Spring 2012)"
+  short: "MIT Energy Decisions"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/15-031j-energy-decisions-markets-and-policies-spring-2012/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [business, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "How energy choices, prices and regulation interact, with lecture videos, notes and assignments."
+  quality: 4
+  tags: [climate, solar-energy]

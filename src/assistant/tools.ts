@@ -164,12 +164,14 @@ export function searchLibrary(ctx: AssistantContext, args: { query?: string; tra
   for (const h of all) score.set(h, { points: 0, covered: 0 });
   for (const word of words) {
     const own = wordPattern(word);
+    const exact = new RegExp('(?<![\\p{L}\\p{N}])' + word + 's?(?![\\p{L}\\p{N}])', 'iu');
     const related = RELATED.filter((g) => g.ask.includes(word)).map((g) => ({ tracks: g.tracks, words: new RegExp('(?<![\\p{L}\\p{N}])(?:' + g.find.join('|') + ')(?![\\p{L}\\p{N}])', 'iu') }));
     // A job ("biologist", "doctor") stands for its field: its own letters also sit in "biological" and "doctoral".
     const job = related.length > 0 && /(?:ist|ian|er|or|eon|ot)$/.test(word);
     const strength = all.map((h) => {
       const near = related.filter((g) => g.tracks.includes(h.tracks[0] ?? ''));
-      if (!job && own.test(h.title)) return 3;
+      // The word itself ("biology") says more about an item than another form of it ("biological").
+      if (!job && own.test(h.title)) return exact.test(h.title) ? 3 : 2.5;
       if (near.some((g) => g.words.test(h.title))) return 2;
       return !job && own.test(h.text) ? 1 : near.some((g) => g.words.test(h.text)) ? 0.5 : 0;
     });
