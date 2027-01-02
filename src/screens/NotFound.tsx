@@ -7,7 +7,7 @@ export function NotFound({ path }: { path: string }) {
   return (
     <Screen title="Not found">
       <Header title="Not found" />
-      <EmptyState action={<Button to="/">Go to Today</Button>}>Nothing lives at {path}.</EmptyState>
+      <EmptyState action={<Button variant="filled" size="lg" to="/">Go to Today</Button>}><span className="[overflow-wrap:anywhere]">{'Nothing lives at ' + path + '. The link may be old or cut short.'}</span></EmptyState>
     </Screen>
   );
 }
