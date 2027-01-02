@@ -37,7 +37,7 @@ import { BlogSettings } from './settings/BlogSettings.tsx';
 import { SleepSettings } from './settings/SleepSettings.tsx';
 import { ProjectSettings } from './settings/ProjectSettings.tsx';
 import { About, QualityNote } from './settings/About.tsx';
-import { Card, Choice, Field, NumberField, Problem, Section, saveCore } from './settings/shared.tsx';
+import { Card, Choice, FIELD_GRID, Field, NumberField, Problem, Section, saveCore } from './settings/shared.tsx';
 import { SETTINGS_PAGES, settingsPath, settingsTarget } from './settings/pages.ts';
 import type { SettingsPageId } from './settings/pages.ts';
 import { exportBackup } from './parts/backupActions.ts';
@@ -64,15 +64,15 @@ function HeatAndStreak({ settings }: { settings: StoredSettings }) {
         <p className="mb-3 mt-2 text-meta text-ink2">
           {settings.core.heatmapMode === 'relative' ? 'A day lights up by how much of its plan it did: under 25 %, under 60 %, under 100 %, then all of it. Days that plan nothing use the minutes below.' : 'A day lights up by its minutes, at the levels below.'}
         </p>
-        <div className="grid grid-cols-2 items-end gap-3">
+        <div className={FIELD_GRID}>
           {([0, 1, 2, 3] as const).map((i) => (
             <NumberField key={i} label={'Level ' + (i + 1) + ' from, min'} value={t[i]} min={1} max={1440} onCommit={(n) => void run((core) => ((core.heatmapThresholds[i] = n), core))} />
           ))}
         </div>
-        <p className="mt-3 text-meta text-ink2">{([1, 2, 3, 4] as const).map((l) => 'Level ' + l + ': ' + heatLabel(l, t)).join(' · ')}</p>
+        <p className="text-meta text-ink2">{([1, 2, 3, 4] as const).map((l) => 'Level ' + l + ': ' + heatLabel(l, t)).join(' · ')}</p>
       </Card>
-      <Card className="mt-4">
-        <div className="grid grid-cols-2 items-end gap-3">
+      <Card className="mt-4 !pb-1">
+        <div className={FIELD_GRID}>
           <NumberField label="A day counts from, min" value={settings.core.streak.minMinutes} min={1} max={1440} onCommit={(n) => void run((core) => ((core.streak.minMinutes = n), core))} />
           <NumberField label="Or from, % of its plan" value={settings.core.streak.percent} min={1} max={100} onCommit={(n) => void run((core) => ((core.streak.percent = n), core))} />
           <NumberField label="Freeze days a month" value={settings.core.streak.freezesPerMonth} min={0} max={31} onCommit={(n) => void run((core) => ((core.streak.freezesPerMonth = n), core))} />
@@ -305,7 +305,7 @@ function Sync({ settings }: { settings: StoredSettings }) {
           <p role="status" className="text-body font-medium">
             {statusText(view, now)}
           </p>
-          {view.account && <p className="mt-1 text-meta text-ink2">Your plan, log and settings are saved to your Atlas account.</p>}
+          {view.account && <p className="mt-1 text-meta text-ink2">Account Sync keeps your plan, log and settings in your Atlas account.</p>}
           {days !== null && days <= 14 && (
             <p className="mt-1 text-meta text-ink">{days < 0 ? 'The token expired on ' + config.tokenExpiresAt + '.' : 'The token expires in ' + days + (days === 1 ? ' day' : ' days') + '. Create a new one and reconnect.'}</p>
           )}
@@ -395,7 +395,7 @@ function Sync({ settings }: { settings: StoredSettings }) {
         >
           <Field label="Repository" hint="Owner and name, like your-name/atlas-data." value={repo} onChange={setRepo} autoComplete="off" />
           <Field label="Personal access token" type="password" autoComplete="off" value={token} onChange={setToken} />
-          <Button variant="filled" size="lg" className="w-full" aria-disabled={!repo.trim() || !token.trim() || busy || undefined} onClick={() => void connect()}>
+          <Button type="submit" variant="filled" size="lg" className="w-full" aria-disabled={!repo.trim() || !token.trim() || busy || undefined}>
             {busy ? 'Connecting' : 'Connect'}
           </Button>
         </form>
@@ -469,7 +469,7 @@ function PageList({ lines }: { lines: Record<SettingsPageId, string> }) {
   return (
     <RowList className="mt-4">
       {SETTINGS_PAGES.map((p) => (
-        <Row key={p.id} icon={<IconTile icon={p.icon} lane={0} />} title={p.title} meta={lines[p.id]} to={settingsPath(p)} chevron />
+        <Row key={p.id} icon={<IconTile icon={p.icon} lane={0} />} title={p.title} meta={lines[p.id]} metaWraps to={settingsPath(p)} chevron />
       ))}
     </RowList>
   );
@@ -575,7 +575,12 @@ export function Settings() {
     document.getElementById('main')?.focus({ preventScroll: true });
   }, [page?.id]);
   useEffect(() => {
-    if (!ready || !section || section === page?.sections[0] || !sections.current) return undefined;
+    if (!ready || !section || !sections.current) return undefined;
+    // The first section is the top of the page, title included.
+    if (section === page?.sections[0]) {
+      window.scrollTo(0, 0);
+      return undefined;
+    }
     return showSection(section, sections.current);
   }, [ready, section, page]);
 

@@ -224,6 +224,12 @@ function OverrideSheet({ settings, override, onClose }: { settings: StoredSettin
 export function Schedule({ settings }: { settings: StoredSettings }) {
   const [template, setTemplate] = useState<string | null>(null);
   const [override, setOverride] = useState<DateOverride | 'new' | null>(null);
+  // Each opening is a fresh form. It stays mounted while it closes, so the sheet can give focus back to its row.
+  const [openings, setOpenings] = useState(0);
+  const openRange = (range: DateOverride | 'new'): void => {
+    setOpenings((n) => n + 1);
+    setOverride(range);
+  };
   const [weekday, setWeekday] = useState<number | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [restored, setRestored] = useState(false);
@@ -264,9 +270,9 @@ export function Schedule({ settings }: { settings: StoredSettings }) {
 
       <RowList className="mt-4" label="Date ranges">
         {upcoming.map((o) => (
-          <Row key={o.id} title={o.label || nameOf(o.template)} meta={formatRange(o.from, o.to) + (o.label ? ' · ' + nameOf(o.template) : '')} onClick={() => setOverride(o)} chevron />
+          <Row key={o.id} title={o.label || nameOf(o.template)} meta={formatRange(o.from, o.to) + (o.label ? ' · ' + nameOf(o.template) : '')} onClick={() => openRange(o)} chevron />
         ))}
-        <Row icon={<Icon name="plus" className="text-[var(--x0)]" />} title="Give a date or a range another template" meta="An exam week, a holiday, a rest day" onClick={() => setOverride('new')} />
+        <Row icon={<Icon name="plus" className="text-[var(--x0)]" />} title="Give a date or a range another template" meta="An exam week, a holiday, a rest day" onClick={() => openRange('new')} />
       </RowList>
 
       <Card className="mt-4">
@@ -287,7 +293,7 @@ export function Schedule({ settings }: { settings: StoredSettings }) {
       <Problem text={problem} />
 
       <TemplateSheet settings={settings} id={template} onClose={() => setTemplate(null)} onOpen={setTemplate} />
-      {override !== null && <OverrideSheet key={override === 'new' ? 'new' : override.id} settings={settings} override={override} onClose={() => setOverride(null)} />}
+      <OverrideSheet key={openings} settings={settings} override={override} onClose={() => setOverride(null)} />
       <PickerSheet
         open={weekday !== null}
         title={weekday !== null ? DAY_LONG[weekday]! : ''}

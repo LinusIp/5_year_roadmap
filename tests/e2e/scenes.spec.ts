@@ -175,6 +175,8 @@ test('with the daily scene off the fixed theme and the illustrations come back',
   await expect(page.locator('[data-art-slot]').first()).toHaveAttribute('data-art-slot', 'today-morning');
   await open(page, './#/scenes');
   await expect(page.getByText(/^Daily photos are off\./)).toBeVisible();
+  await page.getByRole('link', { name: 'Open the photo settings' }).click();
+  await expect(page.getByRole('switch', { name: 'Daily photo' })).toHaveAttribute('aria-checked', 'false');
 });
 
 for (const theme of ['light', 'dark'] as const) {

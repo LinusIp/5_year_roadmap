@@ -215,7 +215,7 @@ function SignedIn({ name, email }: { name: string; email: string }) {
       </Section>
       <Section title="Account">
         <Card>
-          {confirming && <p className="mb-3 text-meta text-ink">This deletes your account and everything stored with it on the server. What is on this device stays, and you can still export it in Settings.</p>}
+          {confirming && <p role="alert" className="mb-3 text-meta text-ink">This deletes your account and everything stored with it on the server. What is on this device stays, and you can still export it in Settings.</p>}
           <div className="flex flex-wrap gap-2">
             {confirming ? (
               <>

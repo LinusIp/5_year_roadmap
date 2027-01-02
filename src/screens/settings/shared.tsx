@@ -57,7 +57,7 @@ export function Section({ id, title, children, onReset }: { id?: string; title: 
       <div className="mb-2 flex items-center justify-between gap-3">
         <h2 className="section-label mb-0">{title}</h2>
         {onReset && (
-          <Button size="sm" variant="icon" className="-my-2 text-meta" onClick={onReset}>
+          <Button size="sm" variant="icon" className="-my-2 -mr-3.5 text-meta !text-blue-deep" onClick={onReset}>
             Reset to default
           </Button>
         )}
@@ -84,6 +84,12 @@ export function Choice<T extends string>({ label, ...rest }: { label: string; op
     </div>
   );
 }
+
+/**
+ * Fields side by side. Each pair shares three lines (label, box, note), so a label of two lines or an error under one
+ * field never puts the boxes out of line.
+ */
+export const FIELD_GRID = 'grid grid-cols-2 gap-x-3 [&>*]:row-span-3 [&>*]:grid [&>*]:grid-rows-subgrid [&>*]:pb-3 [&_label]:self-end';
 
 /** A text field with its label above it, so an empty field still says what it is for while it is being filled in. */
 export function Field({

@@ -113,8 +113,16 @@ test('an exam-week date range shifts the forecast', async ({ page }) => {
   expect(before).toBeGreaterThan(0);
 
   await open(page, './#/settings?section=schedule');
-  await page.getByRole('button', { name: /^Give a date or a range another template/ }).click();
+  const opener = page.getByRole('button', { name: /^Give a date or a range another template/ });
   const sheet = page.getByRole('dialog', { name: 'Give dates another template' });
+  // Closing the sheet gives focus back to the row that opened it, and the next opening is a fresh form.
+  await opener.click();
+  await sheet.getByRole('textbox', { name: 'Name' }).fill('Not kept');
+  await page.keyboard.press('Escape');
+  await expect(sheet).toBeHidden();
+  await expect(opener).toBeFocused();
+  await opener.click();
+  await expect(sheet.getByRole('textbox', { name: 'Name' })).toHaveValue('');
   await sheet.getByRole('textbox', { name: 'Name' }).fill('Exam week');
   await sheet.getByRole('textbox', { name: 'First day' }).fill('2026-10-06');
   await sheet.getByRole('textbox', { name: 'Last day' }).fill('2026-10-19');

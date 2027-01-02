@@ -140,7 +140,8 @@ test('a token or repository GitHub refuses is not saved, and nothing is written'
 
   await section.getByRole('textbox', { name: 'Repository' }).fill('octo-learner/no-such-repo');
   await section.getByLabel('Personal access token').fill(TOKEN);
-  await section.getByRole('button', { name: 'Connect' }).click();
+  // Enter in a field connects too, like the phone keyboard's Go.
+  await section.getByLabel('Personal access token').press('Enter');
   await expect(section.getByRole('alert')).toHaveText(
     'GitHub found no repository octo-learner/no-such-repo that this token can see. Check the name, and that the token was given access to it. The token was not saved.',
   );

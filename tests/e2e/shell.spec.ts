@@ -63,6 +63,9 @@ test.describe('app shell', () => {
       await open(page, './#/settings?section=' + section);
       await expect(page.locator('section#' + section).getByRole('heading').first()).toBeInViewport();
     }
+    // A link to the first section, from further down the same page, goes back to the top.
+    await page.evaluate(() => (location.hash = '#/settings?section=backup'));
+    await expect(page.getByRole('heading', { level: 1, name: 'Backup and about' })).toBeInViewport();
     // The GitHub calendar's "Settings" links say github: that is Sync.
     await open(page, './#/settings?section=github');
     await expect(page.locator('section#sync').getByRole('heading').first()).toBeInViewport();
