@@ -1,0 +1,1308 @@
+# Software engineering (requirements, design, testing, refactoring, legacy code, version control, review, CI,
+# observability, human factors) and hardware engineering (digital logic, architecture, FPGA, chip design,
+# verification, boards, packaging, firmware, fabrication). Added by the library curator, 2027-01-02.
+
+# ---- Software engineering: whole-subject courses (5)
+- id: "nptel-software-engineering-mall"
+  title: "NPTEL Software Engineering (Mall)"
+  short: "NPTEL Software Engineering"
+  provider: "NPTEL / Rajib Mall, IIT Kharagpur"
+  type: "course"
+  url: "https://nptel.ac.in/courses/106105182"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "60 lessons from life cycle models through requirements, design and testing of large programs, with weekly assignments. Needs C and some Java or C++."
+  quality: 4
+  tags: [software-process, requirements, design]
+- id: "cmu-17-313-foundations-se"
+  title: "17-313 Foundations of Software Engineering (course materials)"
+  short: "CMU 17-313 Foundations of SE"
+  provider: "Carnegie Mellon University / GitHub"
+  type: "course"
+  url: "https://github.com/CMU-313/cmu-313.github.io"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "Slides, recitations and project handouts that put teams to work on an existing codebase: estimates, CI, static analysis and open source. Needs solid programming."
+  quality: 4
+  tags: [teamwork, open-source, ci]
+- id: "edx-ubc-software-engineering-introduction"
+  title: "Software Engineering: Introduction"
+  short: "UBCx Software Engineering"
+  provider: "UBCx (edX)"
+  type: "course"
+  url: "https://www.edx.org/learn/software-engineering/university-of-british-columbia-software-engineering-introduction"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "audit-free"
+  estHours: 72
+  summary: "Specify, design, test and refactor a non-trivial system in an agile team or pair; 8 weeks at 8 to 10 hours. edX rates it advanced, so bring real programming experience."
+  quality: 4
+  tags: [agile, specification, project]
+- id: "mit-16-355j-software-engineering-concepts"
+  title: "Software Engineering Concepts (MIT 16.355J, Fall 2005)"
+  short: "MIT 16.355J SE Concepts"
+  provider: "MIT OpenCourseWare / Nancy Leveson"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/16-355j-software-engineering-concepts-fall-2005/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "Lecture notes and readings for a graduate class on why large software projects fail: requirements, design, reuse, metrics, teams and system safety. From 2005, so tools are dated."
+  quality: 4
+  tags: [requirements, software-safety, process]
+- id: "mit-6-170-software-studio-2013"
+  title: "Software Studio (MIT 6.170, Spring 2013)"
+  short: "MIT 6.170 Software Studio"
+  provider: "MIT OpenCourseWare / Daniel Jackson"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 100
+  summary: "Lecture notes and projects on designing and building web applications around clear concepts and data models. The 2013 frameworks are old; the design method is not."
+  quality: 4
+  tags: [software-design, web, projects]
+
+# ---- Requirements and project practice (5)
+- id: "penzenstadler-requirements-engineering"
+  title: "Requirements Engineering (Birgit Penzenstadler)"
+  short: "Requirements Engineering"
+  provider: "Birgit Penzenstadler (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLUgFMzuE8lQDeixpbP3s6EyQx8PiNdeQL"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 5
+  summary: "26 short lectures that follow a requirement from stakeholders and goals through elicitation, quality requirements, traceability and change."
+  quality: 4
+  tags: [requirements, stakeholders]
+- id: "coursera-alberta-client-needs-requirements"
+  title: "Client Needs and Software Requirements"
+  short: "Client Needs & Requirements"
+  provider: "University of Alberta (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/client-needs-and-software-requirements"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 10
+  summary: "Four modules on drawing out what a client needs and writing it as user stories and testable requirements. A good first course before any project with real users."
+  quality: 4
+  tags: [requirements, user-stories]
+- id: "nptel-software-project-management"
+  title: "NPTEL Software Project Management (Mall and Mohapatra)"
+  short: "NPTEL Software Project Mgmt"
+  provider: "NPTEL / Rajib Mall and Durga Prasad Mohapatra"
+  type: "course"
+  url: "https://nptel.ac.in/courses/106105218"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, career]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "60 lessons on choosing a project approach, estimating effort, scheduling, risk, team structure and tracking. Needs only basic programming."
+  quality: 4
+  tags: [project-management, estimation]
+- id: "coursera-uva-agile-development"
+  title: "Agile Development specialization"
+  short: "UVA Agile Development"
+  provider: "University of Virginia (Coursera) / Alex Cowan"
+  type: "course"
+  url: "https://www.coursera.org/specializations/agile-development"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 46
+  summary: "Four beginner courses: user stories and design thinking, testing product ideas as hypotheses, product analytics, and running an agile team. Aimed at product work more than at coding."
+  quality: 4
+  tags: [agile, user-stories]
+- id: "microsoft-engineering-fundamentals-playbook"
+  title: "Engineering Fundamentals Playbook"
+  short: "Microsoft eng playbook"
+  provider: "Microsoft ISE / GitHub"
+  type: "repo"
+  url: "https://github.com/microsoft/code-with-engineering-playbook"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Working checklists for reviews, test types, source control, CI/CD, observability and sprint practice. Maintained, and easy to lift into a small team's own rules."
+  quality: 4
+  tags: [checklists, code-review, ci]
+  reference: true
+
+# ---- Design and architecture (6)
+- id: "design-patterns-for-humans"
+  title: "Design Patterns for Humans"
+  provider: "Kamran Ahmed / GitHub"
+  type: "tutorial"
+  url: "https://github.com/kamranahmedse/design-patterns-for-humans"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, architecture]
+  level: "intro"
+  cost: "free"
+  estHours: 5
+  summary: "Each classic design pattern explained with an everyday example and a few lines of code. Read it for the idea before a longer text."
+  quality: 4
+  tags: [design-patterns]
+- id: "nptel-uml-java-patterns-mall"
+  title: "NPTEL Object Oriented System Development Using UML, Java and Patterns (Mall)"
+  short: "NPTEL UML, Java and Patterns"
+  provider: "NPTEL / Rajib Mall, IIT Kharagpur"
+  type: "course"
+  url: "https://nptel.ac.in/courses/106105224"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 28
+  summary: "60 lessons that turn requirements into UML models, skeleton Java and then pattern-based designs, with assignments. Needs Java and a first software engineering course."
+  quality: 4
+  tags: [uml, design-patterns, java]
+- id: "cmu-principles-software-construction-2026"
+  title: "CMU Principles of Software Construction (Spring 2026)"
+  short: "CMU Software Construction"
+  provider: "CS Learn at Carnegie Mellon (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLBDTyW_Uan_k"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "Class recordings on objects, responsibility assignment, patterns, refactoring, specifications and unit testing. Nine were out on 2 January 2027; two more, on test design and testability, were due by 12 January. No homework in the playlist."
+  quality: 4
+  tags: [object-oriented-design, testing]
+- id: "cmu-software-architectures-2026"
+  title: "CMU Software Architectures (Spring 2026)"
+  short: "CMU Software Architectures"
+  provider: "CS Learn at Carnegie Mellon (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLBXWgYnejeLU"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 13
+  summary: "Class recordings on architectural requirements, structures, modifiability, performance, availability and scalability. Nine were out on 2 January 2027; two more, on documentation and design process, were due by 13 January. Best after building one real system."
+  quality: 4
+  tags: [quality-attributes, scalability]
+- id: "arc42-template"
+  title: "arc42 architecture documentation template"
+  short: "arc42 template"
+  provider: "arc42 (Gernot Starke and Peter Hruschka) / GitHub"
+  type: "repo"
+  url: "https://github.com/arc42/arc42-template"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "A plain outline for describing a system: context, building blocks, runtime, deployment, decisions, risks. Fill in only the sections your readers need."
+  quality: 4
+  tags: [documentation, architecture]
+  reference: true
+- id: "liskov-turing-lecture-abstraction"
+  title: "The Power of Abstraction (Barbara Liskov, Turing Award lecture)"
+  short: "Liskov: Power of Abstraction"
+  provider: "Association for Computing Machinery (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=qAKrMdUycb8"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.3
+  summary: "Liskov traces how abstract data types, CLU and substitutability came about, and which papers led her there. A history that explains why modules look as they do."
+  quality: 4
+  tags: [abstraction, history]
+
+# ---- Testing (5)
+- id: "nptel-software-testing-mall"
+  title: "NPTEL Software Testing (Mall)"
+  short: "NPTEL Software Testing intro"
+  provider: "NPTEL / Rajib Mall, IIT Kharagpur"
+  type: "course"
+  url: "https://nptel.ac.in/courses/106105150"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 10
+  summary: "A 4-week first course on black-box and white-box test design, then integration, system and regression testing."
+  quality: 4
+  tags: [testing, coverage]
+- id: "edx-delft-automated-testing-unit"
+  title: "Automated Software Testing: Unit Testing, Coverage Criteria and Design for Testability"
+  short: "DelftX Unit Testing"
+  provider: "DelftX (edX)"
+  type: "course"
+  url: "https://www.edx.org/learn/software-testing/delft-university-of-technology-automated-software-testing-unit-testing-coverage-criteria-and-design-for-testability"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 20
+  summary: "Derive boundary and corner cases, read coverage honestly and restructure code so it can be tested. Archived: materials are open but no new run is announced."
+  quality: 4
+  tags: [unit-testing, coverage, testability]
+- id: "nptel-software-testing-dsouza"
+  title: "NPTEL Software Testing (D'Souza)"
+  short: "NPTEL Testing (D'Souza)"
+  provider: "NPTEL / Meenakshi D'Souza, IIIT Bangalore"
+  type: "course"
+  url: "https://nptel.ac.in/courses/106101163"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 29
+  summary: "57 lessons on designing tests from graphs, logic, grammars and input domains, ending with symbolic and concolic testing. Needs algorithms and discrete math."
+  quality: 4
+  tags: [test-design, symbolic-execution]
+- id: "ammann-offutt-introduction-software-testing-2e"
+  title: "Introduction to Software Testing, 2nd Edition (Ammann and Offutt)"
+  short: "Ammann & Offutt Testing"
+  provider: "Cambridge University Press"
+  type: "book"
+  url: "https://www.cambridge.org/highereducation/books/introduction-to-software-testing/95E57CCADEA697EC8594F03729F47311"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 80
+  summary: "The standard university testing text: test automation first, then coverage criteria built on four structures, with many exercises. Use this edition, not the 2008 first."
+  quality: 5
+  priority: 1
+  tags: [testing, coverage]
+- id: "pact-js-workshop"
+  title: "Pact JS workshop"
+  provider: "Pact Foundation / GitHub"
+  type: "practice"
+  url: "https://github.com/pact-foundation/pact-workshop-js"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Step by step, break and repair the contract between two services to see what consumer-driven contract tests catch that unit tests miss. Needs Node.js."
+  quality: 4
+  tags: [contract-testing, microservices]
+
+# ---- Refactoring and legacy code (8)
+- id: "gilded-rose-kata"
+  title: "Gilded Rose Refactoring Kata"
+  short: "Gilded Rose Kata"
+  provider: "Emily Bache / GitHub"
+  type: "practice"
+  url: "https://github.com/emilybache/GildedRose-Refactoring-Kata"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "A tangled shop-inventory function in dozens of languages: get it under test, clean it up, then add one feature. The usual first refactoring exercise."
+  quality: 4
+  tags: [refactoring, kata]
+- id: "bache-gilded-rose-hands-on"
+  title: "Gilded Rose Kata, Hands-on with Approval Testing (Emily Bache)"
+  short: "Gilded Rose, hands-on"
+  provider: "Emily Bache (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=OdnV8hc9L7I"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 0.4
+  summary: "A worked solution in Java: pin down behaviour with approval tests and coverage, then refactor in small safe steps. Try the kata yourself first."
+  quality: 4
+  tags: [refactoring, approval-testing]
+  after: [gilded-rose-kata]
+- id: "tennis-refactoring-kata"
+  title: "Tennis Refactoring Kata"
+  provider: "Emily Bache / GitHub"
+  type: "practice"
+  url: "https://github.com/emilybache/Tennis-Refactoring-Kata"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Several ugly but fully tested tennis scorers to tidy, so you can practise renaming and extracting without writing tests first."
+  quality: 4
+  tags: [refactoring, kata]
+- id: "fowler-workflows-of-refactoring"
+  title: "Workflows of Refactoring (Martin Fowler, OOP 2014)"
+  short: "Workflows of Refactoring"
+  provider: "heise conferences (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=vqEg37e4Mkw"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Fowler separates the moments when refactoring fits into daily work, from test-driven cycles to preparatory and planned clean-ups, and argues it on cost."
+  quality: 4
+  tags: [refactoring]
+- id: "trip-service-kata"
+  title: "Trip Service Kata"
+  provider: "Sandro Mancuso / GitHub"
+  type: "practice"
+  url: "https://github.com/sandromancuso/trip-service-kata"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Bring an untested class with hard-wired dependencies under full test without editing untested code, then refactor. Links a long worked solution on video."
+  quality: 4
+  tags: [legacy-code, dependency-breaking]
+- id: "feathers-clausen-legacy-code-2023"
+  title: "Working Effectively with Legacy Code (Michael Feathers and Christian Clausen, GOTO 2023)"
+  short: "Feathers on legacy code"
+  provider: "GOTO Conferences (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=P_6eDL1aqtA"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.8
+  summary: "The author of the legacy-code book talks through seams, characterization tests and what has changed since 2004. A conversation, not a tutorial."
+  quality: 4
+  tags: [legacy-code]
+- id: "object-oriented-reengineering-patterns"
+  title: "Object-Oriented Reengineering Patterns (Demeyer, Ducasse, Nierstrasz)"
+  short: "OO Reengineering Patterns"
+  provider: "LibreTexts"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Computer_Science/Programming_and_Computation_Fundamentals/Book%3A_Object-Oriented_Reengineering_Patterns_(Demeyer_Ducasse_and_Nierstrasz)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, architecture]
+  level: "advanced"
+  cost: "free"
+  estHours: 25
+  summary: "An open book of patterns for taking over a large old system: first contact, tests as insurance, migration, duplicated code and splitting god classes."
+  quality: 4
+  tags: [legacy-code, reengineering]
+- id: "code-maat"
+  title: "Code Maat"
+  provider: "Adam Tornhill / GitHub"
+  type: "tool"
+  url: "https://github.com/adamtornhill/code-maat"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "Mines a repository's history for hotspots, files that change together and ownership, to show where refactoring would pay off. Runs from the command line."
+  quality: 4
+  tags: [version-control, technical-debt]
+  reference: true
+
+# ---- Version control and code review (5)
+- id: "github-skills-introduction"
+  title: "Introduction to GitHub"
+  provider: "GitHub Skills"
+  type: "practice"
+  url: "https://github.com/skills/introduction-to-github"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  note: "Free with an account"
+  estHours: 1
+  summary: "A guided exercise inside your own repository: branch, commit, open a pull request and merge it. No prerequisites."
+  quality: 4
+  tags: [git, pull-requests]
+- id: "github-skills-resolve-merge-conflicts"
+  title: "Resolve Merge Conflicts"
+  provider: "GitHub Skills"
+  type: "practice"
+  url: "https://github.com/skills/resolve-merge-conflicts"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  note: "Free with an account"
+  estHours: 0.5
+  summary: "A half-hour exercise that gives you a real conflict to resolve in the browser. Do Introduction to GitHub first."
+  quality: 4
+  tags: [git, merging]
+  after: [github-skills-introduction]
+- id: "software-carpentry-git-novice"
+  title: "Version Control with Git (Software Carpentry)"
+  short: "Git for novices"
+  provider: "The Carpentries / GitHub"
+  type: "tutorial"
+  url: "https://github.com/swcarpentry/git-novice"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 5
+  summary: "Lesson source for a workshop on commits, history, ignoring files, remotes, collaboration and conflicts, with exercises. Aimed at scientists with little shell practice."
+  quality: 4
+  tags: [git, research-software]
+- id: "git-katas"
+  title: "Git Katas"
+  provider: "Eficode Academy / GitHub"
+  type: "practice"
+  url: "https://github.com/eficode-academy/git-katas"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 10
+  summary: "Scripted local exercises from first commits to rebasing, reflog rescue, bisect and hooks, in a suggested order. Start with the basic set."
+  quality: 4
+  tags: [git, rebase]
+- id: "bacchelli-bird-modern-code-review"
+  title: "Expectations, Outcomes, and Challenges of Modern Code Review (Bacchelli and Bird)"
+  short: "Modern Code Review study"
+  provider: "Microsoft Research"
+  type: "paper"
+  url: "https://www.microsoft.com/en-us/research/publication/expectations-outcomes-and-challenges-of-modern-code-review/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "A study of reviewers at Microsoft: finding defects is the main motive, but reviews yield fewer than expected and also spread knowledge, team awareness and alternative solutions. Understanding the change is the hard part."
+  quality: 4
+  tags: [code-review, empirical]
+
+# ---- CI, operations and observability (4)
+- id: "github-skills-hello-actions"
+  title: "Hello GitHub Actions"
+  provider: "GitHub Skills"
+  type: "practice"
+  url: "https://github.com/skills/hello-github-actions"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, swe]
+  level: "intro"
+  cost: "free"
+  note: "Free with an account"
+  estHours: 0.5
+  summary: "Write a first workflow that comments on a pull request, watch it run and merge. Takes about 30 minutes after Introduction to GitHub."
+  quality: 4
+  tags: [ci, github-actions]
+  after: [github-skills-introduction]
+- id: "edx-lf-devops-sre-introduction"
+  title: "Introduction to DevOps and Site Reliability Engineering"
+  short: "Intro to DevOps and SRE"
+  provider: "LinuxFoundationX (edX)"
+  type: "course"
+  url: "https://www.edx.org/learn/devops/the-linux-foundation-introduction-to-devops-and-site-reliability-engineering"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 15
+  summary: "An overview of cloud, containers, infrastructure as code, delivery pipelines and SRE for people who already know Linux administration, networking and basic scripting. 10 weeks at 1 to 2 hours."
+  quality: 4
+  tags: [ci, sre]
+- id: "linkedin-school-of-sre"
+  title: "School of SRE"
+  provider: "LinkedIn / GitHub"
+  type: "course"
+  url: "https://github.com/linkedin/school-of-sre"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, systems]
+  level: "intro"
+  cost: "free"
+  estHours: 50
+  summary: "The onboarding course for new site reliability engineers: Linux, networking, Git, databases, monitoring, CI/CD and troubleshooting, in two levels of text modules."
+  quality: 4
+  tags: [sre, linux, monitoring]
+- id: "majors-observability-ndc"
+  title: "Observability: It's Not Just an Ops Thing (Charity Majors)"
+  short: "Majors on observability"
+  provider: "NDC Conferences (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=ACHr-qwHS8Y"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 0.9
+  summary: "Why developers should watch their own code in production, and how wide structured events differ from dashboards. The speaker co-founded an observability vendor."
+  quality: 4
+  tags: [observability, production]
+
+# ---- Human factors and user interfaces (6)
+- id: "nptel-hci-ponnurangam"
+  title: "NPTEL Human Computer Interactions (Ponnurangam Kumaraguru)"
+  short: "NPTEL HCI (Ponnurangam)"
+  provider: "NPTEL / IIIT Hyderabad"
+  type: "course"
+  url: "https://nptel.ac.in/courses/106106177"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 10
+  summary: "28 short lessons on designing, prototyping and evaluating interfaces around people. Recorded for the 2019 run."
+  quality: 4
+  tags: [hci, prototyping]
+- id: "mit-6-831-user-interface-design"
+  title: "User Interface Design and Implementation (MIT 6.831, Spring 2011)"
+  short: "MIT 6.831 UI Design"
+  provider: "MIT OpenCourseWare / Rob Miller"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 100
+  summary: "Full written notes from learnability and error handling to input, user testing and accessibility, with a term project. Toolkit examples are from 2011."
+  quality: 4
+  tags: [hci, usability, user-testing]
+- id: "coursera-ucsd-interaction-design"
+  title: "Interaction Design specialization"
+  short: "UCSD Interaction Design"
+  provider: "UC San Diego (Coursera) / Scott Klemmer"
+  type: "course"
+  url: "https://www.coursera.org/specializations/interaction-design"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 120
+  summary: "Eight courses on needfinding, prototyping, information design and running controlled experiments on interfaces, ending in a capstone."
+  quality: 4
+  tags: [hci, user-research]
+- id: "edx-hec-ux-research"
+  title: "UX Research"
+  short: "HEC UX Research"
+  provider: "HECMontrealX (edX)"
+  type: "course"
+  url: "https://www.edx.org/learn/user-experience-ux/hec-montreal-ux-research"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 45
+  summary: "How to plan interviews, observation, surveys, card sorting, user tests and A/B tests, and what each can and cannot tell you. 6 weeks at 6 to 9 hours."
+  quality: 4
+  tags: [user-research, ab-testing]
+- id: "nptel-ergonomics-beginners"
+  title: "NPTEL Ergonomics for Beginners: Industrial Design Perspective (Chakrabarti)"
+  short: "NPTEL Ergonomics"
+  provider: "NPTEL / Debkumar Chakrabarti, IIT Guwahati"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/107103004"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, mech]
+  level: "intro"
+  cost: "free"
+  estHours: 32
+  summary: "40 lectures on body dimensions, posture, movement, vision and environment, and how to feed them into the design of products and workplaces."
+  quality: 4
+  tags: [ergonomics, human-factors]
+- id: "means-three-mile-island"
+  title: "Who Destroyed Three Mile Island? (Nickolas Means)"
+  short: "Who Destroyed TMI?"
+  provider: "LeadDev (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=1xQeXOz0Ncs"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 0.6
+  summary: "Retells the 1979 accident from the control room to show why blaming an operator hides the real causes, then applies that to incident reviews."
+  quality: 4
+  tags: [human-factors, incident-review]
+
+# ---- Digital logic and computer architecture (5)
+- id: "nptel-digital-circuits-chattopadhyay"
+  title: "NPTEL Digital Circuits (Chattopadhyay)"
+  short: "NPTEL Digital Circuits"
+  provider: "NPTEL / Santanu Chattopadhyay, IIT Kharagpur"
+  type: "course"
+  url: "https://nptel.ac.in/courses/108105113"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, hardware]
+  level: "intro"
+  cost: "free"
+  estHours: 31
+  summary: "65 lessons from number systems and Boolean algebra to state machines, data converters and memories, with weekly assignments. Needs basic electronics."
+  quality: 4
+  tags: [digital-logic, sequential-circuits]
+- id: "nptel-computer-architecture-sarangi"
+  title: "NPTEL Computer Architecture (Sarangi)"
+  short: "NPTEL Comp Arch (Sarangi)"
+  provider: "NPTEL / Smruti Ranjan Sarangi, IIT Delhi"
+  type: "course"
+  url: "https://nptel.ac.in/courses/106102157"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, hardware]
+  level: "intro"
+  cost: "free"
+  estHours: 17
+  summary: "A first architecture course: binary numbers, assembly, computer arithmetic, a simple processor, pipelining and memory. Needs only C."
+  quality: 4
+  tags: [computer-architecture, pipelining]
+- id: "kann-mips-assembly"
+  title: "Introduction to MIPS Assembly Language Programming (Kann)"
+  short: "Kann MIPS Assembly"
+  provider: "Open Textbook Library / Charles W. Kann"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/introduction-to-mips-assembly-language-programming"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, hardware]
+  level: "intro"
+  cost: "free"
+  estHours: 35
+  summary: "Shows how variables, loops, calls and arrays from C or Java become machine instructions, with problems after every chapter. MIPS is dated but still clear to learn on."
+  quality: 4
+  tags: [assembly, mips]
+- id: "even-medina-digital-logic-design"
+  title: "Digital Logic Design: A Rigorous Approach (Even and Medina)"
+  short: "Even & Medina Logic Design"
+  provider: "Cambridge University Press"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/digital-logic-design/34FA3C7990B538F46E899CB421D6A250"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [hardware, math]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 80
+  summary: "A one-semester text that specifies every circuit formally, proves it correct and counts its cost and delay. Supplies the discrete math it needs."
+  quality: 4
+  tags: [digital-logic, correctness]
+- id: "edx-rvfpga-computer-architecture"
+  title: "Computer Architecture with an Industrial RISC-V Core [RVfpga]"
+  short: "RVfpga RISC-V course"
+  provider: "LinuxFoundationX (edX)"
+  type: "course"
+  url: "https://www.edx.org/learn/computer-programming/the-linux-foundation-computer-architecture-with-an-industrial-risc-v-core"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [hardware, systems]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 30
+  summary: "Program, extend and measure a commercial-grade RISC-V core with performance counters. The FPGA board is optional because simulators cover the labs. Needs digital logic, C, RISC-V assembly and basic processor design."
+  quality: 4
+  tags: [risc-v, fpga]
+
+# ---- FPGA and hardware design languages (3)
+- id: "fomu-fpga-workshop"
+  title: "Fomu FPGA workshop"
+  short: "Fomu FPGA workshop"
+  provider: "Fomu project (im-tomu) / GitHub"
+  type: "practice"
+  url: "https://github.com/im-tomu/fomu-workshop"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [hardware, embedded]
+  level: "intro"
+  cost: "free"
+  estHours: 8
+  summary: "Start with Python on an FPGA that fits inside a USB port, then peel back layers to C, Verilog, VHDL and your own registers. Needs the board for most steps."
+  quality: 4
+  tags: [fpga, risc-v, verilog]
+- id: "coursera-colorado-fpga-design"
+  title: "FPGA Design for Embedded Systems specialization"
+  short: "Colorado FPGA Design"
+  provider: "University of Colorado Boulder (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/fpga-design"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [hardware, embedded]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 97
+  summary: "Four courses on FPGA architecture, Verilog and VHDL, soft processors and a hardware project. Needs logic design and C; the capstone runs on a DE10-Lite board, which is an extra cost."
+  quality: 4
+  tags: [fpga, verilog, vhdl]
+- id: "nikhil-learn-bluespec-riscv"
+  title: "Learn Bluespec and RISC-V Design (Nikhil)"
+  short: "Learn Bluespec and RISC-V"
+  provider: "Rishiyur Nikhil, Bluespec / GitHub"
+  type: "book"
+  url: "https://github.com/rsnikhil/Learn_Bluespec_and_RISCV_Design"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [hardware]
+  level: "advanced"
+  cost: "free"
+  estHours: 80
+  summary: "A 300-page open book, slides, exercises and full source for two RISC-V processors, one of them pipelined, in a high-level hardware language. Marked pre-release."
+  quality: 4
+  tags: [bluespec, risc-v, pipelining]
+
+# ---- Chip design and open silicon (6)
+- id: "nptel-cmos-digital-vlsi-dasgupta"
+  title: "NPTEL CMOS Digital VLSI Design (Dasgupta)"
+  short: "NPTEL CMOS Digital VLSI"
+  provider: "NPTEL / Sudeb Dasgupta, IIT Roorkee"
+  type: "course"
+  url: "https://nptel.ac.in/courses/108107129"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [hardware, ee]
+  level: "intermediate"
+  cost: "free"
+  estHours: 21
+  summary: "40 lessons from MOS device basics through inverters, logic styles and sequential cells to system blocks, with eight assignments."
+  quality: 4
+  tags: [cmos, vlsi]
+- id: "teman-digital-integrated-circuits"
+  title: "Digital Integrated Circuits (2020-21) (Adi Teman)"
+  short: "Teman Digital ICs"
+  provider: "Adi Teman, Bar-Ilan University (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLZU5hLL_713yF0Lkwjj9O3ttVIuhPV-me"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [hardware, ee]
+  level: "intermediate"
+  cost: "free"
+  estHours: 27
+  summary: "66 recorded segments on the transistor side of digital chips, the companion to his RTL-to-GDS course. Needs circuits and basic logic."
+  quality: 4
+  tags: [cmos, digital-ic]
+- id: "mit-6-374-digital-integrated-circuits"
+  title: "Analysis and Design of Digital Integrated Circuits (MIT 6.374, Fall 2003)"
+  short: "MIT 6.374 Digital ICs"
+  provider: "MIT OpenCourseWare / Anantha Chandrakasan"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/6-374-analysis-and-design-of-digital-integrated-circuits-fall-2003/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [hardware, ee]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "Graduate course on fast, low-energy CMOS logic, memory and clocking: five problem sets with solutions, design projects and two quizzes without answers. Process numbers are from 2003."
+  quality: 4
+  tags: [cmos, low-power, problem-sets]
+- id: "nptel-c-based-vlsi-design"
+  title: "NPTEL C-Based VLSI Design (Karfa)"
+  short: "NPTEL C-Based VLSI (HLS)"
+  provider: "NPTEL / Chandan Karfa, IIT Guwahati"
+  type: "course"
+  url: "https://nptel.ac.in/courses/106103229"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [hardware]
+  level: "advanced"
+  cost: "free"
+  estHours: 22
+  summary: "How high-level synthesis turns C into register-transfer logic, and how to write C that makes good hardware. Needs digital design, algorithms and Verilog."
+  quality: 4
+  tags: [hls, eda]
+- id: "jku-analog-circuit-design"
+  title: "Analog Circuit Design (JKU Linz)"
+  short: "JKU Analog Circuit Design"
+  provider: "Harald Pretl and co-authors, JKU Linz / GitHub"
+  type: "course"
+  url: "https://github.com/iic-jku/analog-circuit-design"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [hardware, ee]
+  level: "intermediate"
+  cost: "free"
+  estHours: 50
+  summary: "Course notes and ready schematics that size and simulate transistor amplifiers in Xschem and ngspice on an open 130 nm process. Needs circuit theory."
+  quality: 4
+  tags: [analog-ic, open-silicon, ngspice]
+- id: "iic-osic-tools"
+  title: "IIC-OSIC-TOOLS"
+  provider: "Johannes Kepler University Linz / GitHub"
+  type: "tool"
+  url: "https://github.com/iic-jku/IIC-OSIC-TOOLS"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [hardware]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "One container holding the open chip-design tools and several manufacturable process kits, so a layout project starts without days of installing."
+  quality: 4
+  tags: [open-silicon, eda]
+  reference: true
+  after: [jku-analog-circuit-design]
+
+# ---- Verification and test (4)
+- id: "learn-cocotb-tutorial"
+  title: "cocotb tutorial"
+  short: "cocotb video tutorial"
+  provider: "learn cocotb (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL3Z0z1uoFF-CElbEpGoRa5ph-TJUzuKnm"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [hardware]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Eight videos that build a Python testbench step by step: drivers, monitors, scoreboards and coverage. From 2022, so some API calls have since changed."
+  quality: 4
+  tags: [cocotb, testbench, python]
+- id: "nptel-vlsi-verification-test-deka"
+  title: "NPTEL Design Verification and Test of Digital VLSI Circuits (Deka and Biswas)"
+  short: "NPTEL VLSI Verify and Test"
+  provider: "NPTEL / IIT Guwahati"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/106103116"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [hardware]
+  level: "advanced"
+  cost: "free"
+  estHours: 45
+  summary: "44 lectures in three parts: synthesis, formal verification with temporal logic and decision diagrams, then test generation, scan chains and self-test."
+  quality: 4
+  tags: [formal-verification, dft]
+- id: "nptel-digital-vlsi-testing"
+  title: "NPTEL Digital VLSI Testing (Chattopadhyay)"
+  short: "NPTEL VLSI Testing"
+  provider: "NPTEL / Santanu Chattopadhyay, IIT Kharagpur"
+  type: "course"
+  url: "https://nptel.ac.in/courses/117105137"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [hardware]
+  level: "advanced"
+  cost: "free"
+  estHours: 27
+  summary: "60 lessons on finding faulty chips after manufacture and designing for it, with weekly assignments. Needs digital circuits."
+  quality: 4
+  tags: [dft, fault-models]
+- id: "pyuvm"
+  title: "pyuvm"
+  provider: "Ray Salemi and contributors / GitHub"
+  type: "repo"
+  url: "https://github.com/pyuvm/pyuvm"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [hardware]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "The Universal Verification Methodology written in Python on top of cocotb, with examples. A way to learn UVM structure without a commercial simulator."
+  quality: 4
+  tags: [uvm, python]
+  reference: true
+
+# ---- Boards, packaging and products (5)
+- id: "digikey-kicad-9-getting-started"
+  title: "KiCad 9.0: Getting Started (DigiKey)"
+  short: "DigiKey KiCad 9 course"
+  provider: "DigiKey (YouTube)"
+  type: "tutorial"
+  url: "https://www.youtube.com/playlist?list=PLEBQazB0HUyQ5YJSdCBb79orXaR3Uk5vm"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, hardware]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Seven short videos that take one small board from schematic to manufacturing files. Made by a parts distributor, but the method needs nothing from it."
+  quality: 4
+  tags: [kicad, pcb]
+- id: "azonenberg-pcb-checklist"
+  title: "PCB design review checklist"
+  short: "PCB review checklist"
+  provider: "Andrew Zonenberg / GitHub"
+  type: "repo"
+  url: "https://github.com/azonenberg/pcb-checklist"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, hardware]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Two sign-off lists, for schematic and layout, where almost every line records a mistake the author once made. Run them before ordering a board."
+  quality: 4
+  tags: [pcb, design-review]
+  reference: true
+- id: "nptel-electronics-prototype-building"
+  title: "NPTEL Electronics Equipment Integration and Prototype Building"
+  short: "NPTEL Prototype Building"
+  provider: "NPTEL / N. V. Chalapathi Rao, IISc Bangalore"
+  type: "course"
+  url: "https://nptel.ac.in/courses/108108157"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 22
+  summary: "Takes a working breadboard to an enclosed product: part selection, layout, workshop drawings and assembly. Isolate power and learn workshop safety before building."
+  quality: 4
+  tags: [prototyping, enclosures]
+- id: "nptel-electronics-systems-packaging"
+  title: "NPTEL An Introduction to Electronics Systems Packaging (Mahesh)"
+  short: "NPTEL Systems Packaging"
+  provider: "NPTEL / G. V. Mahesh, IISc Bangalore"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/108108031"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, hardware]
+  level: "intermediate"
+  cost: "free"
+  estHours: 41
+  summary: "42 lectures on chip packages, board design and fabrication, surface mounting, heat and embedded parts. Package families shown predate chiplets."
+  quality: 4
+  tags: [packaging, pcb, thermal]
+- id: "coursera-asu-semiconductor-packaging"
+  title: "Semiconductor Packaging specialization"
+  short: "ASU Semiconductor Packaging"
+  provider: "Arizona State University (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/semiconductor-packaging"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [hardware]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 25
+  summary: "Three beginner courses on how finished dies are packaged, connected and checked, a stage most chip courses skip. Developed jointly with Intel."
+  quality: 4
+  tags: [packaging, manufacturing]
+
+# ---- Firmware and embedded systems (9)
+- id: "fiore-embedded-controllers-c-arduino"
+  title: "Embedded Controllers Using C and Arduino (Fiore)"
+  short: "Fiore Embedded Controllers"
+  provider: "James M. Fiore, Mohawk Valley CC / LibreTexts"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Embedded_Controllers_Using_C_and_Arduino_(Fiore)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [embedded, ee]
+  level: "intro"
+  cost: "free"
+  estHours: 45
+  summary: "Teaches C, then opens up pinMode and digitalWrite to show the registers and circuits below. Build at low voltage and unplug before rewiring."
+  quality: 4
+  tags: [arduino, c, avr]
+- id: "nptel-microprocessors-microcontrollers"
+  title: "NPTEL Microprocessors and Microcontrollers (Chattopadhyay)"
+  short: "NPTEL Microprocessors"
+  provider: "NPTEL / Santanu Chattopadhyay, IIT Kharagpur"
+  type: "course"
+  url: "https://nptel.ac.in/courses/108105102"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [embedded, ee]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "64 lessons on processor internals, assembly and interfacing, with weekly assignments. Needs digital circuits; the older chips are used for clarity."
+  quality: 4
+  tags: [microcontrollers, assembly]
+- id: "nptel-embedded-system-design-gadre"
+  title: "NPTEL Introduction to Embedded System Design (Gadre and Subudhi)"
+  short: "NPTEL Embedded Design"
+  provider: "NPTEL / NSUT Delhi and IIT Jammu"
+  type: "course"
+  url: "https://nptel.ac.in/courses/108102169"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [embedded]
+  level: "intro"
+  cost: "free"
+  estHours: 25
+  summary: "40 lessons that build an embedded product block by block around the MSP430 microcontroller. Work from a low-voltage supply when you follow along."
+  quality: 4
+  tags: [msp430, microcontrollers]
+- id: "raspi3-bare-metal-tutorial"
+  title: "Bare Metal Programming on Raspberry Pi 3"
+  short: "Raspberry Pi 3 bare metal"
+  provider: "bzt (bztsrc) / GitHub"
+  type: "tutorial"
+  url: "https://github.com/bztsrc/raspi3-tutorial"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [embedded, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 20
+  summary: "Numbered examples from an empty boot to serial ports, framebuffer, exceptions and a boot loader on 64-bit ARM. Needs C, Linux and some assembly."
+  quality: 4
+  tags: [bare-metal, arm]
+- id: "koopman-embedded-testing"
+  title: "L15 Embedded Software Testing (Phil Koopman)"
+  short: "Koopman Embedded Testing"
+  provider: "Phil Koopman, Carnegie Mellon (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL_DQiOR0jhbU3ZKyYIV9oxfcqXTpbK4Le"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [embedded, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.4
+  summary: "Nine very short videos on how much testing firmware needs and what coverage proves, from an expert in safety-critical embedded code."
+  quality: 4
+  tags: [firmware-testing, safety]
+- id: "unity-c-unit-testing"
+  title: "Unity: unit testing for C"
+  short: "Unity C test framework"
+  provider: "ThrowTheSwitch / GitHub"
+  type: "tool"
+  url: "https://github.com/ThrowTheSwitch/Unity"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [embedded, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "A one-file test framework that runs on a PC or a tiny microcontroller, with a getting-started guide and an assertion sheet. Not related to the game engine."
+  quality: 4
+  tags: [firmware-testing, c]
+  reference: true
+- id: "ceedling"
+  title: "Ceedling"
+  provider: "ThrowTheSwitch / GitHub"
+  type: "tool"
+  url: "https://github.com/ThrowTheSwitch/Ceedling"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [embedded, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Builds and runs C unit tests with generated mocks, so driver code can be tested without hardware. Ships example projects to copy."
+  quality: 4
+  tags: [firmware-testing, mocking]
+  reference: true
+  after: [unity-c-unit-testing]
+- id: "mcuboot"
+  title: "MCUboot"
+  provider: "MCUboot project / GitHub"
+  type: "repo"
+  url: "https://github.com/mcu-tools/mcuboot"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [embedded]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "A secure bootloader for 32-bit microcontrollers; its design document explains signed images, slots, swap and rollback. Read before planning field updates."
+  quality: 4
+  tags: [bootloader, secure-boot]
+  reference: true
+- id: "gomaa-real-time-software-design"
+  title: "Real-Time Software Design for Embedded Systems (Gomaa)"
+  short: "Gomaa Real-Time Design"
+  provider: "Cambridge University Press"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/realtime-software-design-for-embedded-systems/F80F80A999542243DE05459CC92CEDBB"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [embedded, architecture]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 70
+  summary: "From use cases to architecture and timing analysis for embedded systems in UML and SysML, with rail, microwave and toll-road case studies."
+  quality: 4
+  tags: [real-time, uml, scheduling]
+
+# ---- Semiconductor devices and fabrication (8)
+- id: "branch-education-how-microchips-made"
+  title: "How are Microchips Made? (Branch Education)"
+  short: "How are Microchips Made?"
+  provider: "Branch Education (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=dX9CGRZwD-w"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [hardware, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "A 3D animation that follows one wafer through deposition, lithography, etching, implantation and testing. No background needed."
+  quality: 4
+  tags: [fabrication, lithography]
+- id: "zeloof-fabrication-basics"
+  title: "Semiconductor Fabrication Basics (Sam Zeloof)"
+  short: "Zeloof Fabrication Basics"
+  provider: "Sam Zeloof (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=qCSIGejNT4M"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [hardware]
+  level: "intro"
+  cost: "free"
+  estHours: 0.8
+  summary: "A maker who built chips at home explains thin films, doping and photolithography. Watch to learn; the acids, furnace and gases need a trained lab."
+  quality: 4
+  tags: [fabrication, photolithography]
+- id: "coursera-duke-nanotechnology-maker"
+  title: "Nanotechnology: A Maker's Course"
+  short: "Duke Nanotechnology"
+  provider: "Duke University (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/nanotechnology"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [hardware, engineering]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 30
+  summary: "Nine modules with cleanroom demonstrations of deposition, lithography, etching and electron microscopy, so you see each tool before using one."
+  quality: 4
+  tags: [cleanroom, nanofabrication]
+- id: "nptel-semiconductor-devices-emani"
+  title: "NPTEL Introduction to Semiconductor Devices (Emani)"
+  short: "NPTEL Semiconductor Devices"
+  provider: "NPTEL / Naresh Kumar Emani, IIT Hyderabad"
+  type: "course"
+  url: "https://nptel.ac.in/courses/108106181"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [hardware, ee]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "78 short lessons from energy bands to pn junctions, MOSFETs, solar cells and LEDs, with weekly assignments. Open to any interested learner."
+  quality: 4
+  tags: [device-physics, mosfet]
+- id: "nptel-micro-nanofabrication-iisc"
+  title: "NPTEL Fundamentals of Micro and Nanofabrication"
+  short: "NPTEL Micro/Nanofabrication"
+  provider: "NPTEL / Shankar Selvaraja and Sushobhan Avasthi, IISc"
+  type: "course"
+  url: "https://nptel.ac.in/courses/102108078"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [hardware, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "61 lessons on each unit process, from crystal growth and cleaning to lithography, etching, polishing and packaging. Open to any science or engineering background."
+  quality: 4
+  tags: [fabrication, unit-processes]
+- id: "edx-epfl-micro-nanofabrication-mems"
+  title: "Micro and Nanofabrication (MEMS)"
+  short: "EPFL Micro/Nanofabrication"
+  provider: "EPFLx (edX)"
+  type: "course"
+  url: "https://www.edx.org/learn/engineering/ecole-polytechnique-federale-de-lausanne-micro-and-nanofabrication-mems"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [hardware, engineering]
+  level: "advanced"
+  cost: "audit-free"
+  estHours: 28
+  summary: "Choose and order cleanroom steps for a real microdevice, with the physics and chemistry that limit each. 7 weeks at 3 to 5 hours."
+  quality: 4
+  tags: [mems, cleanroom]
+- id: "mit-6-780-semiconductor-manufacturing"
+  title: "Semiconductor Manufacturing (MIT 6.780, Spring 2003)"
+  short: "MIT 6.780 Semi Mfg"
+  provider: "MIT OpenCourseWare / Duane Boning"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/6-780-semiconductor-manufacturing-spring-2003/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [hardware, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "Statistics applied to a chip factory: yield, control charts, designed experiments and run-to-run control, with notes, exams and solved problem sets."
+  quality: 4
+  tags: [yield, process-control, statistics]
+- id: "taur-ning-modern-vlsi-devices-3e"
+  title: "Fundamentals of Modern VLSI Devices, 3rd Edition (Taur and Ning)"
+  short: "Taur & Ning VLSI Devices"
+  provider: "Cambridge University Press"
+  type: "book"
+  url: "https://www.cambridge.org/highereducation/books/fundamentals-of-modern-vlsi-devices/48B506E794B86E51D1EA3042DFCCF748"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [hardware, ee]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 150
+  summary: "The standard graduate text on how MOSFETs behave as they shrink, now with FinFETs and high-k gates, and homework in each chapter. Replaces the 2009 second edition."
+  quality: 5
+  priority: 1
+  tags: [mosfet, finfet, device-physics]

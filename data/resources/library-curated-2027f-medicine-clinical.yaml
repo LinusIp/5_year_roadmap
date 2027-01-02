@@ -1,0 +1,1442 @@
+# Clinical medicine and treatment: history and examination, the main specialties, emergency care, medicines,
+# evidence, trials, epidemiology, biostatistics, public health and ethics. Added by the library curator, 2027-01-02.
+# For learning how medicine works, not for treating anyone: nothing here is medical advice. No medicine track
+# exists yet, so rows use bio (and math for statistics).
+
+# ---- General medicine and reference (4)
+
+- id: "libretexts-medical-terminology-openrn"
+  title: "Medical Terminology 2e"
+  provider: "OpenRN (LibreTexts)"
+  type: "book"
+  url: "https://med.libretexts.org/Bookshelves/Medicine/Medical_Terminology_2e_(OpenRN)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "Seventeen chapters that build the vocabulary of medicine body system by body system, a sensible first stop before any clinical course."
+  quality: 4
+  tags: [medical-terminology]
+
+- id: "openstax-medical-surgical-nursing"
+  title: "Medical-Surgical Nursing"
+  provider: "OpenStax (Rice University)"
+  type: "book"
+  url: "https://openstax.org/details/books/medical-surgical-nursing"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 150
+  summary: "Open textbook on caring for adults with common medical and surgical conditions, written for nursing students who know basic anatomy and physiology."
+  quality: 4
+  tags: [internal-medicine, surgery]
+
+- id: "book-stern-symptom-to-diagnosis-4e"
+  title: "Symptom to Diagnosis: An Evidence Based Guide, Fourth Edition"
+  provider: "McGraw Hill"
+  type: "book"
+  url: "https://www.mheducation.com/highered/mhp/product/symptom-diagnosis-evidence-based-guide-fourth-edition.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 80
+  summary: "Works from a symptom to a diagnosis with test accuracy at each step; published in 2019, and a fifth edition is announced for May 2027."
+  quality: 4
+  tags: [diagnosis, clinical-reasoning]
+
+- id: "book-harrisons-internal-medicine-22e"
+  title: "Harrison's Principles of Internal Medicine, Twenty-Second Edition"
+  short: "Harrison's Medicine 22e"
+  provider: "McGraw Hill"
+  type: "book"
+  url: "https://www.mheducation.com/highered/mhp/product/harrison-s-principles-internal-medicine-twenty-second-edition-vol-1-vol-2.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 0
+  summary: "The standard two-volume reference on adult medicine, from disease mechanisms to diagnosis and treatment, in its 2025 edition."
+  quality: 5
+  priority: 1
+  reference: true
+  tags: [internal-medicine]
+
+
+# ---- History, examination and clinical reasoning (6)
+
+- id: "otl-complete-subjective-health-assessment"
+  title: "The Complete Subjective Health Assessment"
+  provider: "Lapum et al. (Open Textbook Library)"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/the-complete-subjective-health-assessment-lapum"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 12
+  summary: "Takes a complete novice through the parts of a health history, with explanations and examples of what to ask; published in 2019."
+  quality: 4
+  tags: [history-taking]
+
+- id: "coursera-penn-vital-signs"
+  title: "Vital Signs: Understanding What the Body Is Telling Us"
+  provider: "University of Pennsylvania (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/vital-signs"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 13
+  summary: "Explains heart rate, blood pressure, temperature, breathing and pain as readings of physiology, for learners with no clinical background."
+  quality: 4
+  tags: [vital-signs, physical-examination]
+
+- id: "otl-openrn-nursing-skills"
+  title: "Nursing Skills"
+  provider: "OpenRN (Open Textbook Library)"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/nursing-skills"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "Health history and system-by-system assessment with learning activities, from 2021; hands-on skills need supervised practice, not self-teaching."
+  quality: 4
+  tags: [physical-examination, clinical-skills]
+
+- id: "strong-medicine-approach-to-symptoms"
+  title: "An Approach to Symptoms"
+  provider: "Strong Medicine (Eric Strong, Stanford)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLYojB5NEEakWaO3NbbgjPkSXarbJOUOnd"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "Thirty-five lectures, each giving a structured way to think through one symptom; suits students who already know basic pathophysiology."
+  quality: 4
+  tags: [diagnosis, clinical-reasoning]
+
+- id: "geeky-medics-clinical-examination-playlist"
+  title: "Clinical Examination | OSCE Guides"
+  provider: "Geeky Medics"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLECAB8AC760138082"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Thirty-three short films, mostly of examinations such as heart, lungs, abdomen, nerves and eyes, uploaded over about ten years; practise on consenting volunteers and learn technique under supervision."
+  quality: 4
+  tags: [physical-examination, osce]
+
+- id: "geeky-medics-communication-skills-playlist"
+  title: "Communication Skills for OSCEs"
+  provider: "Geeky Medics"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLwYICl63HBzle0SXTvAWEtE0dAcbNg-7G"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Thirty-two videos of consultations showing how a history is taken and how information is explained to a patient."
+  quality: 4
+  tags: [history-taking, communication]
+
+
+# ---- Imaging (1)
+
+- id: "otl-undergraduate-diagnostic-imaging"
+  title: "Undergraduate Diagnostic Imaging Fundamentals"
+  provider: "University of Saskatchewan (Open Textbook Library)"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/undergraduate-diagnostic-imaging-fundamentals"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "Medical-student primer on choosing and reading scans, with cases opened in an online image viewer; published in 2017."
+  quality: 4
+  tags: [radiology]
+
+
+# ---- Heart and circulation (4)
+
+- id: "libretexts-ekg-interpretation-primer"
+  title: "An EKG Interpretation Primer"
+  provider: "Christianson et al. (LibreTexts)"
+  type: "book"
+  url: "https://med.libretexts.org/Bookshelves/Nursing/An_EKG_Interpretation_Primer_(Christianson_et_al.)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 10
+  summary: "Six chapters from heart anatomy and basic waveforms to rhythm interpretation and twelve leads, for people new to the ECG."
+  quality: 4
+  tags: [cardiology, ecg]
+
+- id: "otl-cardiovascular-pathophysiology-preclinical"
+  title: "Cardiovascular Pathophysiology for Pre-Clinical Students"
+  short: "CV Pathophysiology"
+  provider: "Virginia Tech (Open Textbook Library)"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/cardiovascular-pathophysiology-for-pre-clinical-students"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "Concise 2022 text on common heart and vessel diseases for the pre-clinical years, aligned to the USMLE outline; needs physiology first."
+  quality: 4
+  tags: [cardiology]
+
+- id: "nptel-ecg-interpretation-clinical-practice"
+  title: "Electrocardiogram - Interpretation and application in clinical practice"
+  provider: "NPTEL (Chettinad Hospital and Research Institute)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/127106232"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 13
+  summary: "Four weeks and twenty lessons on how the ECG arises and how to interpret it in practice, for medical and allied health students."
+  quality: 4
+  tags: [cardiology, ecg]
+
+- id: "book-fuster-hursts-the-heart-15e"
+  title: "Fuster and Hurst's The Heart, 15th Edition"
+  provider: "McGraw Hill"
+  type: "book"
+  url: "https://www.mheducation.com/highered/mhp/product/fuster-hurst-s-heart-15th-edition.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 0
+  summary: "Large cardiology reference for trainees and specialists, covering mechanisms, diagnosis and treatment; 2022 edition."
+  quality: 4
+  reference: true
+  tags: [cardiology]
+
+
+# ---- Lungs and breathing (4)
+
+- id: "otl-pulmonary-physiology-preclinical"
+  title: "Pulmonary Physiology for Pre-Clinical Students"
+  provider: "Virginia Tech (Open Textbook Library)"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/pulmonary-physiology-for-pre-clinical-students"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "Short 2022 text on ventilation, gas exchange and control of breathing for first-year medical students, aligned to the USMLE outline."
+  quality: 4
+  tags: [respiratory]
+
+- id: "nptel-pulmonary-function-tests"
+  title: "Pulmonary Function tests - Interpretation and application in clinical practice"
+  provider: "NPTEL (Chettinad Hospital and Research Institute)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/127106384"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 13
+  summary: "Twenty-three lessons on what spirometry and related tests measure and how their results are read."
+  quality: 4
+  after: [otl-pulmonary-physiology-preclinical]
+  tags: [respiratory, diagnostic-tests]
+
+- id: "libretexts-breathe-easy-mechanical-ventilation"
+  title: "Breathe Easy: RT Student Resource for Mechanical Ventilation"
+  short: "Mechanical Ventilation"
+  provider: "Drasovean (LibreTexts)"
+  type: "book"
+  url: "https://med.libretexts.org/Bookshelves/Medicine/Breathe_Easy%3A_RT_Student_Resource_for_Mechanical_Ventilation_(Drasovean)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "Ten chapters on how ventilators work and are set, for respiratory therapy students; it teaches theory, not unsupervised use."
+  quality: 4
+  tags: [respiratory, critical-care]
+
+- id: "book-fishmans-pulmonary-diseases-6e"
+  title: "Fishman's Pulmonary Diseases and Disorders, 2-Volume Set, Sixth Edition"
+  provider: "McGraw Hill"
+  type: "book"
+  url: "https://www.mheducation.com/highered/mhp/product/fishman-s-pulmonary-diseases-disorders-2-volume-set-sixth-edition.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 0
+  summary: "Two-volume reference on lung biology, disease and respiratory failure for specialists in training; published in late 2022."
+  quality: 4
+  reference: true
+  tags: [respiratory]
+
+
+# ---- Kidney (2)
+
+- id: "strong-medicine-acute-kidney-injury"
+  title: "Acute Kidney Injury"
+  provider: "Strong Medicine (Eric Strong, Stanford)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLYojB5NEEakXTtMFJFqPm4kiWbP7NN3v8"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Three lectures on the causes and work-up of sudden kidney failure; recorded by 2017, so check current guidelines for details."
+  quality: 4
+  tags: [nephrology]
+
+- id: "coursera-leiden-kidney-transplantation"
+  title: "Clinical Kidney, Pancreas and Islet Transplantation"
+  provider: "Leiden University (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/clinical-kidney-transplantation"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 33
+  summary: "Follows a transplant from selecting patients and donors through surgery to long-term follow-up, for students and clinicians; running since at least 2017, so check current guidelines."
+  quality: 4
+  tags: [nephrology, transplantation]
+
+
+# ---- Hormones and metabolism (2)
+
+- id: "coursera-copenhagen-diabetes-essential-facts"
+  title: "Diabetes – the Essential Facts"
+  provider: "University of Copenhagen (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/diabetes-essential-facts"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 10
+  summary: "Plain introduction to what diabetes is, how it develops and how it is treated, from a university research centre."
+  quality: 4
+  tags: [endocrinology, diabetes]
+
+- id: "book-greenspans-endocrinology-10e"
+  title: "Greenspan's Basic and Clinical Endocrinology, Tenth Edition"
+  provider: "McGraw Hill"
+  type: "book"
+  url: "https://www.mheducation.com/highered/mhp/product/greenspan-s-basic-clinical-endocrinology-tenth-edition.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 80
+  summary: "Joins hormone biology to endocrine disease gland by gland; the science holds, but its treatment chapters date from 2017."
+  quality: 4
+  tags: [endocrinology]
+
+
+# ---- Digestive system and liver (2)
+
+- id: "coursera-copenhagen-fatty-liver"
+  title: "Non-Alcoholic Fatty Liver Disease – The Essentials"
+  provider: "University of Copenhagen (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/non-alcoholic-fatty-liver-disease--the-essentials"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 19
+  summary: "How fat builds up in the liver, how the disease is staged and what follows; the field now calls it MASLD."
+  quality: 4
+  tags: [gastroenterology, liver]
+
+- id: "book-greenbergers-current-gastroenterology-4e"
+  title: "Greenberger's CURRENT Diagnosis & Treatment Gastroenterology, Hepatology, & Endoscopy, Fourth Edition"
+  short: "CURRENT Gastroenterology 4e"
+  provider: "McGraw Hill"
+  type: "book"
+  url: "https://www.mheducation.com/highered/mhp/product/greenberger-s-current-diagnosis-treatment-gastroenterology-hepatology-endoscopy-fourth-edition.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 0
+  summary: "Reference on digestive and liver disease and endoscopy for trainees and clinicians, in its 2022 edition."
+  quality: 4
+  reference: true
+  tags: [gastroenterology, liver]
+
+
+# ---- Neurology (4)
+
+- id: "coursera-jhu-dementia-care"
+  title: "Living with Dementia: Impact on Individuals, Caregivers, Communities and Societies"
+  short: "Living with Dementia"
+  provider: "Johns Hopkins University (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/dementia-care"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 19
+  summary: "Introduces Alzheimer's disease and other dementias and what they ask of families and carers, with no prior experience needed; many readings date from 2009 to 2013, so check newer guidance on diagnosis."
+  quality: 4
+  tags: [neurology, dementia]
+
+- id: "aan-neurobytes-medical-students"
+  title: "NeuroBytes: Medical Students Series"
+  provider: "American Academy of Neurology"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLy-bkSSUuzAeR3jQd9b6SiKe-yWTLNT5Q"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Forty-four short talks from the specialist society on headache, dizziness, first seizures, stroke and other common problems."
+  quality: 4
+  tags: [neurology]
+
+- id: "book-berkowitz-clinical-neurology-2e"
+  title: "Clinical Neurology and Neuroanatomy: A Localization-Based Approach, Second Edition"
+  provider: "McGraw Hill"
+  type: "book"
+  url: "https://www.mheducation.com/highered/mhp/product/clinical-neurology-neuroanatomy-localization-based-approach-second-edition.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 60
+  summary: "Teaches neurology through one question, where the damage lies, linking anatomy to each group of diseases; 2022 edition."
+  quality: 4
+  tags: [neurology]
+
+- id: "book-adams-victor-neurology-12e"
+  title: "Adams and Victor's Principles of Neurology, Twelfth Edition"
+  provider: "McGraw Hill"
+  type: "book"
+  url: "https://www.mheducation.com/highered/mhp/product/adams-victor-s-principles-neurology-twelfth-edition.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 0
+  summary: "The standard single-work reference on neurology, moving from symptoms and signs to each category of disease; 2023 edition."
+  quality: 5
+  priority: 1
+  reference: true
+  tags: [neurology]
+
+
+# ---- Psychiatry and mental health (7)
+
+- id: "openstax-psychiatric-mental-health-nursing"
+  title: "Psychiatric-Mental Health Nursing"
+  provider: "OpenStax (Rice University)"
+  type: "book"
+  url: "https://openstax.org/details/books/psychiatric-mental-health"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 70
+  summary: "Open textbook on mental disorders, therapeutic communication and treatment settings, written for nursing students."
+  quality: 4
+  tags: [psychiatry]
+
+- id: "nptel-basics-mental-health-psychiatry"
+  title: "Basics of Mental Health & Clinical Psychiatry"
+  provider: "NPTEL (IIT Kharagpur)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/127105233"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 28
+  summary: "Eight weeks and forty lessons introducing the main mental disorders and how psychiatrists describe and assess them."
+  quality: 4
+  tags: [psychiatry]
+
+- id: "edx-queensland-clinical-psychology"
+  title: "Introduction to Clinical Psychology"
+  provider: "The University of Queensland (edX)"
+  type: "course"
+  url: "https://www.edx.org/learn/psychology/the-university-of-queensland-introduction-to-clinical-psychology"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 10
+  summary: "Seven light weeks on how clinical psychologists assess and treat common problems, with no prerequisites."
+  quality: 4
+  tags: [psychology, psychiatry]
+
+- id: "coursera-jhu-psychological-first-aid"
+  title: "Psychological First Aid"
+  provider: "Johns Hopkins University (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/psychological-first-aid"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 6
+  summary: "Teaches a structured way for non-specialists to support people after a disaster; it is not training in therapy."
+  quality: 4
+  tags: [mental-health, emergency]
+
+- id: "yale-addiction-treatment-lectures"
+  title: "Addiction Treatment: Clinical Skills for Healthcare Providers"
+  short: "Addiction Treatment"
+  provider: "YaleCourses"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLh9mgdi4rNex7nrAmvXkuU6oFkh0LLdl6"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Sixty-seven short videos on screening, talking with patients and the treatment options for addiction, for health professionals."
+  quality: 4
+  tags: [addiction, psychiatry]
+
+- id: "book-fishs-clinical-psychopathology-5e"
+  title: "Fish's Clinical Psychopathology: Signs and Symptoms in Psychiatry, 5th Edition"
+  short: "Fish's Psychopathology 5e"
+  provider: "Cambridge University Press"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/fishs-clinical-psychopathology/C2D7D4589C3F2FCD492232CAD642D3FA"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 25
+  summary: "Defines the signs and symptoms of mental illness precisely, with questions for eliciting them; the 2024 edition of a training classic."
+  quality: 4
+  tags: [psychiatry]
+
+- id: "otl-drug-use-and-misuse"
+  title: "Drug Use and Misuse: A Community Health Perspective"
+  provider: "University of Illinois Library (Open Textbook Library)"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/drug-use-and-misuse-a-community-health-perspective"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "Eight chapters on the biology, psychology and law of drug use and what it does to communities, written for an undergraduate survey course; 2022."
+  quality: 4
+  tags: [addiction, public-health]
+
+
+# ---- Infectious disease (4)
+
+- id: "yale-epidemics-western-society"
+  title: "Epidemics in Western Society Since 1600 (HIST 234)"
+  provider: "Open Yale Courses"
+  type: "lectures"
+  url: "https://oyc.yale.edu/history/hist-234"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 22
+  summary: "Plague, smallpox, cholera, tuberculosis and AIDS as history, showing how public health and germ theory came about."
+  quality: 4
+  tags: [infectious-disease, history-of-medicine]
+
+- id: "coursera-hku-epidemics"
+  title: "Epidemics"
+  provider: "The University of Hong Kong (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/hkuepidemics"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 45
+  summary: "Ten modules on where new pathogens come from, how their spread is analysed and which countermeasures control them."
+  quality: 4
+  tags: [infectious-disease, epidemiology]
+
+- id: "coursera-stanford-antibiotic-stewardship"
+  title: "Antibiotic Stewardship"
+  provider: "Stanford University (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/antibiotic-stewardship"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 6
+  summary: "Six modules for clinicians on prescribing antibiotics only when they help, starting from the estimate that half of their use is inappropriate; the page gives no date, so check current local guidelines."
+  quality: 4
+  tags: [infectious-disease, antibiotics]
+
+- id: "coursera-imperial-infectious-disease-modelling"
+  title: "Infectious Disease Modelling Specialization"
+  provider: "Imperial College London (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/infectious-disease-modelling"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio, math]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 65
+  summary: "Three courses building and fitting epidemic models in R; expects basic R and familiarity with ordinary differential equations."
+  quality: 4
+  tags: [infectious-disease, modelling]
+
+
+# ---- Cancer (3)
+
+- id: "coursera-jhu-cancer-biology"
+  title: "Cancer Biology Specialization"
+  provider: "Johns Hopkins University (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/cancer-biology"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 19
+  summary: "Three courses: how tumours arise and are staged and treated, how cancer spreads, and prostate cancer as a worked example; no prior experience required."
+  quality: 4
+  tags: [oncology]
+
+- id: "coursera-yale-breast-cancer"
+  title: "Introduction to Breast Cancer"
+  provider: "Yale University (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/breast-cancer-causes-prevention"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 13
+  summary: "One cancer followed from its biology and risk factors through prevention and treatment to survivorship, for a general audience; running since at least 2020, so check current treatment guidance."
+  quality: 4
+  tags: [oncology]
+
+- id: "book-md-anderson-medical-oncology-4e"
+  title: "The MD Anderson Manual of Medical Oncology, Fourth Edition"
+  short: "MD Anderson Oncology 4e"
+  provider: "McGraw Hill"
+  type: "book"
+  url: "https://www.mheducation.com/highered/mhp/product/md-anderson-manual-medical-oncology-fourth-edition.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 0
+  summary: "Cancer treatment by tumour type as practised at one large centre; from 2022, with a fifth edition announced for May 2027."
+  quality: 4
+  reference: true
+  tags: [oncology]
+
+
+# ---- Surgery and procedures (4)
+
+- id: "openstax-clinical-nursing-skills"
+  title: "Clinical Nursing Skills"
+  provider: "OpenStax (Rice University)"
+  type: "book"
+  url: "https://openstax.org/details/books/clinical-nursing-skills"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 80
+  summary: "Step-by-step instructions for bedside and technical procedures, for nursing students; practise them only under supervision."
+  quality: 4
+  tags: [clinical-skills, surgery]
+
+- id: "coursera-tum-trauma-surgery-basics"
+  title: "The Basics of Trauma Surgery"
+  provider: "Technical University of Munich (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/trauma-surgery-basics"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 13
+  summary: "Case-based lessons and quizzes on injury mechanisms and their standard surgical treatment, for learners with some medical background; reviewers report German audio with English subtitles. Not training to operate."
+  quality: 4
+  tags: [surgery, trauma]
+
+- id: "book-current-surgery-16e"
+  title: "CURRENT Diagnosis and Treatment Surgery, 16th Edition"
+  provider: "McGraw Hill"
+  type: "book"
+  url: "https://www.mheducation.com/highered/mhp/product/current-diagnosis-treatment-surgery-16th-edition.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 100
+  summary: "One-volume survey of surgical disease and its treatment for students and residents, in its 2025 edition."
+  quality: 4
+  tags: [surgery]
+
+- id: "book-schwartzs-surgery-11e"
+  title: "Schwartz's Principles of Surgery, 11th Edition"
+  provider: "McGraw Hill"
+  type: "book"
+  url: "https://www.mheducation.com/highered/mhp/product/schwartz-s-principles-surgery-2-volume-set-11th-edition.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 0
+  summary: "Two-volume reference used through surgical residency, from wound healing to every organ system; this edition is from 2019."
+  quality: 4
+  reference: true
+  tags: [surgery]
+
+
+# ---- Emergency care and first aid (4)
+
+- id: "british-red-cross-adult-first-aid"
+  title: "Adult first aid"
+  provider: "British Red Cross"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLZqB1U2YzcaZUw5IGSpfTnJ_kGdcSTRUE"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Short films on choking, burns, seizures, stroke and unresponsiveness; they prepare for, and do not replace, a hands-on course."
+  quality: 4
+  tags: [first-aid]
+
+- id: "coursera-colorado-emt-specialization"
+  title: "Become an EMT Specialization"
+  provider: "University of Colorado (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/become-an-emt"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 80
+  summary: "Six courses on the knowledge behind emergency medical technician work; certification and hands-on skills need an approved programme."
+  quality: 4
+  tags: [emergency, first-aid]
+
+- id: "coursera-colorado-wilderness-first-aid"
+  title: "Wilderness First Aid Specialization"
+  provider: "University of Colorado (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/wilderness-first-aid"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 33
+  summary: "Illness and injury when help is hours away, from assessment to evacuation; take a practical course before relying on it."
+  quality: 4
+  tags: [first-aid, emergency]
+
+- id: "book-tintinallis-emergency-medicine-9e"
+  title: "Tintinalli's Emergency Medicine: A Comprehensive Study Guide, 9th Edition"
+  short: "Tintinalli's Emergency 9e"
+  provider: "McGraw Hill"
+  type: "book"
+  url: "https://www.mheducation.com/highered/mhp/product/tintinalli-s-emergency-medicine-comprehensive-study-guide-9th-edition.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 0
+  summary: "The standard emergency medicine textbook, from prehospital care and resuscitation to medical, trauma and environmental emergencies at every age; the 2019 edition predates recent resuscitation guidance."
+  quality: 5
+  priority: 1
+  reference: true
+  tags: [emergency]
+
+
+# ---- Children (4)
+
+- id: "coursera-colorado-newborn-care"
+  title: "Guidance to Keep Newborn Babies Safe and Healthy"
+  provider: "University of Colorado (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/keeping-newborn-baby-safe-healthy"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 16
+  summary: "What parents need to know about feeding, safe sleep, car travel and crying; third in a newborn-care series, but readable alone."
+  quality: 4
+  tags: [paediatrics]
+
+- id: "nptel-common-childhood-diseases"
+  title: "An Integrated Approach to Common Childhood Diseases and Developmental Disorders in India"
+  short: "Childhood Diseases in India"
+  provider: "NPTEL (IIT Kharagpur)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/127105532"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 45
+  summary: "Twelve weeks on childhood illness and development in the Indian setting, for health students and workers."
+  quality: 4
+  tags: [paediatrics]
+
+- id: "openpediatrics-pediatrics-clerkship"
+  title: "Pediatrics Clerkship"
+  provider: "OPENPediatrics (Boston Children's Hospital)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLJmgkNI4ruzy7TGO4eh47fr5YSeuU3N79"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Twenty-two lectures for medical students starting their paediatric placement, from a large children's hospital."
+  quality: 4
+  tags: [paediatrics]
+
+- id: "book-rudolphs-pediatrics-24e"
+  title: "Rudolph's Pediatrics, 24th Edition"
+  provider: "McGraw Hill"
+  type: "book"
+  url: "https://www.mheducation.com/highered/mhp/product/rudolph-s-pediatrics-24th-edition.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 0
+  summary: "Full paediatric reference from newborn care to adolescent medicine, in a 2026 edition."
+  quality: 4
+  reference: true
+  tags: [paediatrics]
+
+
+# ---- Pregnancy, birth and women's health (4)
+
+- id: "otl-human-reproduction"
+  title: "Human Reproduction"
+  provider: "Iowa State University Digital Press (Open Textbook Library)"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/human-reproduction"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 25
+  summary: "Open 2023 text from reproductive anatomy and hormones to pregnancy, labour, contraception and infertility."
+  quality: 4
+  tags: [obstetrics, reproduction]
+
+- id: "openstax-maternal-newborn-nursing"
+  title: "Maternal-Newborn Nursing"
+  provider: "OpenStax (Rice University)"
+  type: "book"
+  url: "https://openstax.org/details/books/maternal-newborn-nursing"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 90
+  summary: "Open textbook on care before, during and after birth and of the newborn, written for nursing students."
+  quality: 4
+  tags: [obstetrics]
+
+- id: "nptel-maternal-health-antenatal-postnatal"
+  title: "An Overview on Maternal Health Antenatal, Intranatal and Postnatal Care"
+  short: "Maternal Health"
+  provider: "NPTEL (IIT Kharagpur)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/127105389"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 45
+  summary: "Sixty-eight lessons on healthy pregnancy, labour and the weeks after birth, for nursing and health students."
+  quality: 4
+  tags: [obstetrics]
+
+- id: "book-williams-obstetrics-27e"
+  title: "Williams Obstetrics, 27th Edition"
+  provider: "McGraw Hill"
+  type: "book"
+  url: "https://www.mheducation.com/highered/mhp/product/williams-obstetrics-27e.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 0
+  summary: "The standard obstetrics reference, from normal pregnancy to high-risk care; this edition came out in December 2026."
+  quality: 5
+  priority: 1
+  reference: true
+  tags: [obstetrics]
+
+
+# ---- Treatment with medicines (4)
+
+- id: "openstax-pharmacology-for-nurses"
+  title: "Pharmacology for Nurses"
+  provider: "OpenStax (Rice University)"
+  type: "book"
+  url: "https://openstax.org/details/books/pharmacology"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 80
+  summary: "Open textbook on drug classes by body system, what each does and what to watch for, written for beginning nursing students."
+  quality: 4
+  tags: [pharmacology]
+
+- id: "nptel-general-pharmacotherapeutics"
+  title: "General Pharmacotherapeutics"
+  provider: "NPTEL (IIT BHU)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/103106002"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 45
+  summary: "Fifty-nine lessons on how medicines are chosen and used in common diseases, from hypertension to infections and cancer, for pharmacy and biology learners; the page asks only for basic biology."
+  quality: 4
+  tags: [pharmacology, therapeutics]
+
+- id: "nih-principles-clinical-pharmacology"
+  title: "NIH Principles of Clinical Pharmacology"
+  short: "NIH Clinical Pharmacology"
+  provider: "NIH Clinical Center"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLokeFpXsus96lkVjFsQEMtT5a-yIJKDJt"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 57
+  summary: "Eighty lectures on pharmacokinetics, drug metabolism, trials and drug development from the US government's research hospital."
+  quality: 4
+  tags: [pharmacology, pharmacokinetics]
+
+- id: "book-goodman-gilman-14e"
+  title: "Goodman and Gilman's The Pharmacological Basis of Therapeutics, 14th Edition"
+  short: "Goodman & Gilman 14e"
+  provider: "McGraw Hill"
+  type: "book"
+  url: "https://www.mheducation.com/highered/mhp/product/goodman-gilman-s-pharmacological-basis-therapeutics-14th-edition.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 0
+  summary: "The standard reference linking drug mechanisms to treatment, used from medical school to research; 2022 edition."
+  quality: 5
+  priority: 1
+  reference: true
+  tags: [pharmacology, therapeutics]
+
+
+# ---- Palliative care (1)
+
+# ---- Evidence-based medicine (4)
+
+- id: "yale-understanding-medical-research"
+  title: "Understanding Medical Research: Your Facebook Friend is Wrong"
+  short: "Judging Medical Research"
+  provider: "YaleCourses"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLh9mgdi4rNewVyTec_MVGxIbNSEeMhEsZ"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 8
+  summary: "Thirty-five short talks on judging health news and studies, covering bias, confounding, chance and causation without equations."
+  quality: 4
+  tags: [evidence-based-medicine]
+
+- id: "book-newman-kohn-evidence-based-diagnosis-2e"
+  title: "Evidence-Based Diagnosis: An Introduction to Clinical Epidemiology, 2nd Edition"
+  short: "Evidence-Based Diagnosis 2e"
+  provider: "Cambridge University Press"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/evidencebased-diagnosis/2807345CA679EC723697ED9C6D98A1AA"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 50
+  summary: "How much to trust a diagnostic, screening or prognostic test, worked through real clinical examples, with the mathematics explained in plain language; 2020 edition."
+  quality: 4
+  tags: [evidence-based-medicine, diagnostic-tests]
+
+- id: "doing-meta-analysis-in-r"
+  title: "Doing Meta-Analysis with R: A Hands-On Guide"
+  provider: "Harrer, Cuijpers, Furukawa and Ebert (GitHub)"
+  type: "repo"
+  url: "https://github.com/MathiasHarrer/Doing-Meta-Analysis-in-R"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio, math]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "Source of an open book that pools studies, tests heterogeneity and checks publication bias in R, with the code for every step."
+  quality: 4
+  tags: [meta-analysis, biostatistics]
+
+- id: "book-users-guides-medical-literature-3e"
+  title: "Users' Guides to the Medical Literature: A Manual for Evidence-Based Clinical Practice, 3rd Edition"
+  short: "Users' Guides 3e"
+  provider: "McGraw Hill"
+  type: "book"
+  url: "https://www.mheducation.com/highered/mhp/product/users-guides-medical-literature-manual-evidence-based-clinical-practice-3e.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 80
+  summary: "The standard manual on appraising studies of therapy, harm, diagnosis and prognosis; published in December 2014."
+  quality: 5
+  priority: 1
+  tags: [evidence-based-medicine]
+
+
+# ---- Clinical trials and research (4)
+
+- id: "nptel-basic-biomedical-research"
+  title: "Basic Course in Biomedical Research"
+  provider: "NPTEL (ICMR National Institute of Epidemiology)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/127106134"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 15
+  summary: "How to frame a health research question, choose a design and plan the analysis, taught by India's national epidemiology institute."
+  quality: 4
+  tags: [research-methods]
+
+- id: "edx-imperial-navigating-clinical-research"
+  title: "Navigating Clinical Research"
+  provider: "Imperial College London (edX)"
+  type: "course"
+  url: "https://www.edx.org/learn/medicine/imperial-college-london-navigating-clinical-research"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 18
+  summary: "Five weeks on the research process, from finding a question and reviewing the literature to designing a study and presenting the data, for clinical and non-clinical beginners."
+  quality: 4
+  tags: [clinical-trials]
+
+- id: "nih-clinical-translational-summer-course"
+  title: "NIH Clinical and Translational Research Summer Course"
+  provider: "NIH Clinical Center"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLokeFpXsus95gtS1dNnH2Q903Gc1F5o4Y"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 14
+  summary: "Twenty 2023 lectures on designing, regulating and running studies in people, from the NIH research hospital."
+  quality: 4
+  tags: [clinical-trials, research-methods]
+
+- id: "otl-field-trials-toolbox"
+  title: "Field Trials of Health Interventions: A Toolbox"
+  short: "Field Trials Toolbox"
+  provider: "Oxford University Press (Open Textbook Library)"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/field-trials-of-health-interventions-a-toolbox"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 60
+  summary: "Open 2015 manual on trials in communities and low-income settings, from sample size and randomisation to field staff and budgets."
+  quality: 4
+  tags: [clinical-trials, global-health]
+
+
+# ---- Epidemiology (4)
+
+- id: "libretexts-foundations-epidemiology-bovbjerg"
+  title: "Foundations of Epidemiology"
+  provider: "Marit Bovbjerg (LibreTexts)"
+  type: "book"
+  url: "https://med.libretexts.org/Bookshelves/Medicine/Foundations_of_Epidemiology_(Bovbjerg)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 25
+  summary: "Friendly open text on study designs, rates, bias and confounding, written for a first undergraduate course."
+  quality: 4
+  tags: [epidemiology]
+
+- id: "otl-vt-epidemiology-medical-students"
+  title: "Epidemiology"
+  provider: "Virginia Tech (Open Textbook Library)"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/epidemiology"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "Epidemiology for medical students with no public health background, using sports injury examples and end-of-chapter questions; 2023."
+  quality: 4
+  tags: [epidemiology]
+
+- id: "coursera-utrecht-clinical-epidemiology"
+  title: "Clinical Epidemiology"
+  provider: "Utrecht University (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/clinical-epidemiology"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 13
+  summary: "How patient-based studies answer questions of diagnosis, prognosis and treatment, taught through real research."
+  quality: 4
+  after: [libretexts-foundations-epidemiology-bovbjerg]
+  tags: [epidemiology]
+
+- id: "book-webb-essential-epidemiology-5e"
+  title: "Essential Epidemiology: An Introduction for Students and Health Professionals, 5th Edition"
+  short: "Essential Epidemiology 5e"
+  provider: "Cambridge University Press"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/essential-epidemiology/BBE67BF0D28D483F59272860ECCDFAF6"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 60
+  summary: "A clear first textbook across health monitoring, study design and causation; the 2024 edition replaces four earlier ones."
+  quality: 4
+  tags: [epidemiology]
+
+
+# ---- Biostatistics (4)
+
+- id: "openintro-biostat-life-sciences"
+  title: "Introductory Statistics for the Life and Biomedical Sciences"
+  short: "OpenIntro Biostatistics"
+  provider: "Vu and Harrington (OpenIntro, GitHub)"
+  type: "repo"
+  url: "https://github.com/OI-Biostat/oi_biostat_text"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio, math]
+  level: "intro"
+  cost: "free"
+  estHours: 70
+  summary: "Open first statistics text built on medical and biological data, from summaries to regression; the repository includes the 2020 PDF."
+  quality: 4
+  tags: [biostatistics]
+
+- id: "nptel-iitb-introduction-biostatistics"
+  title: "Introduction to Biostatistics"
+  provider: "NPTEL (IIT Bombay)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/102101056"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio, math]
+  level: "intro"
+  cost: "free"
+  estHours: 28
+  summary: "Forty lessons from descriptive statistics, regression and probability to hypothesis tests and ANOVA, for bioscience and bioengineering students with school mathematics."
+  quality: 4
+  tags: [biostatistics]
+
+- id: "coursera-jhu-biostatistics-public-health"
+  title: "Biostatistics in Public Health Specialization"
+  provider: "Johns Hopkins University (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/biostatistics-public-health"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio, math]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 62
+  summary: "Four courses from summary measures to multiple regression, all read through published health studies rather than formulas."
+  quality: 4
+  tags: [biostatistics, public-health]
+
+- id: "epi-r-handbook"
+  title: "The Epidemiologist R Handbook"
+  provider: "Applied Epi (GitHub)"
+  type: "repo"
+  url: "https://github.com/appliedepi/epirhandbook_eng"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio, math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 50
+  summary: "Task-by-task R for outbreak and health data, including cleaning, epidemic curves, maps and survival analysis; still updated."
+  quality: 4
+  tags: [epidemiology, biostatistics]
+
+
+# ---- Public and global health (3)
+
+- id: "openstax-population-health-nurses"
+  title: "Population Health for Nurses"
+  provider: "OpenStax (Rice University)"
+  type: "book"
+  url: "https://openstax.org/details/books/population-health"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 70
+  summary: "Open textbook on health at the scale of communities: social causes, prevention and planning programmes."
+  quality: 4
+  tags: [public-health]
+
+- id: "yale-essentials-global-health"
+  title: "Essentials of Global Health"
+  provider: "YaleCourses"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLh9mgdi4rNex7lnSCJiCkXGtM8cmTwgfs"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 12
+  summary: "Thirty-six lectures on the burden of disease, health systems and what has worked in low-income countries."
+  quality: 4
+  tags: [global-health]
+
+- id: "book-essential-public-health-3e"
+  title: "Essential Public Health: Theory and Practice, 3rd Edition"
+  short: "Essential Public Health 3e"
+  provider: "Cambridge University Press"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/essential-public-health/1E83651EC682D8F0A4EA82B6B1D5C347"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 50
+  summary: "The methods of public health and then its main problems, from health protection to inequality; 2023 edition, UK in outlook."
+  quality: 4
+  tags: [public-health]
+
+
+# ---- Medical ethics (4)
+
+- id: "nptel-issues-in-bioethics"
+  title: "Issues in Bioethics"
+  provider: "NPTEL (IIT Madras)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/109106092"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 13
+  summary: "Twenty lectures on the history of bioethics, the main ethical theories, resource allocation, end-of-life care and genetic engineering, with attention to culture and religion; from 2015."
+  quality: 4
+  tags: [medical-ethics]
+
+- id: "mit-ocw-24-06j-bioethics"
+  title: "Bioethics (24.06J)"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/24-06j-bioethics-spring-2009/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "Philosophy course on genetics, end-of-life choices and fair access to care, with readings and written assignments; taught in 2009."
+  quality: 4
+  tags: [medical-ethics]
+
+- id: "otl-public-health-ethics-cases"
+  title: "Public Health Ethics: Global Cases, Practice, and Context"
+  short: "Public Health Ethics Cases"
+  provider: "Springer (Open Textbook Library)"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/public-health-ethics-global-cases-practice-and-context"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 25
+  summary: "Real cases from many countries on quarantine, vaccination and scarce resources, with discussion questions; published in 2016."
+  quality: 4
+  tags: [medical-ethics, public-health]
+
+- id: "book-jonsen-clinical-ethics-9e"
+  title: "Clinical Ethics: A Practical Approach to Ethical Decisions in Clinical Medicine, Ninth Edition"
+  short: "Clinical Ethics 9e"
+  provider: "McGraw Hill"
+  type: "book"
+  url: "https://www.mheducation.com/highered/mhp/product/clinical-ethics-practical-approach-ethical-decisions-clinical-medicine-ninth-edition.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 15
+  summary: "Source of the four-topics method hospitals use to analyse hard cases; this edition was published in December 2021."
+  quality: 5
+  priority: 1
+  tags: [medical-ethics]

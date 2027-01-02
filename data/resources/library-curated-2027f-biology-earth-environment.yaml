@@ -1,0 +1,1173 @@
+# Biology beyond medicine and the earth sciences: cells, genetics, evolution, ecology, plants, systems biology,
+# geology, oceans, climate, astronomy, and water and environmental engineering. Library curator, 2027-01-02.
+
+# ---- Cell and molecular biology (7)
+- id: "mit-pre-701-biology"
+  title: "Pre-7.01: Getting up to Speed in Biology (MIT RES.7-001)"
+  short: "Pre-7.01 Biology"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/res-7-001-pre-7-01-getting-up-to-speed-in-biology-summer-2019/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "Self-paced preparation for college biology: molecules, cells, information transfer, inheritance and DNA, with lecture videos, interactive exercises, problem sets and an exam."
+  quality: 4
+  tags: [cell-biology, genetics, foundations]
+- id: "wong-cells-molecules-mechanisms"
+  title: "Cells: Molecules and Mechanisms (Wong)"
+  short: "Cells (Wong)"
+  provider: "LibreTexts"
+  type: "book"
+  url: "https://bio.libretexts.org/Bookshelves/Cell_and_Molecular_Biology/Cells_-_Molecules_and_Mechanisms_(Wong)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 50
+  summary: "Sixteen short chapters on membranes, metabolism, gene expression, transport, the cytoskeleton, signalling and the cell cycle, for a first course in cell biology."
+  quality: 4
+  tags: [cell-biology, molecular-biology]
+- id: "dalton-young-cell-biology"
+  title: "Fundamentals of Cell Biology (Dalton and Young)"
+  short: "Cell Biology (Dalton)"
+  provider: "Oregon State University / LibreTexts"
+  type: "book"
+  url: "https://bio.libretexts.org/Bookshelves/Cell_and_Molecular_Biology/Fundamentals_of_Cell_Biology_(Dalton_and_Young)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 45
+  summary: "Eight-chapter university text that teaches cell biology together with how scientists study cells; take it after a first biology course."
+  quality: 4
+  after: [wong-cells-molecules-mechanisms]
+  tags: [cell-biology, microscopy]
+- id: "oconnor-molecular-cell-biology-lab"
+  title: "Investigations in Molecular Cell Biology (O'Connor)"
+  short: "Molecular Cell Lab"
+  provider: "LibreTexts"
+  type: "book"
+  url: "https://bio.libretexts.org/Bookshelves/Cell_and_Molecular_Biology/Investigations_in_Molecular_Cell_Biology_(O'Connor)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "Sixteen lab chapters that build one yeast research project. Needs a supervised teaching lab: it uses live cultures, hazardous reagents and electrophoresis."
+  quality: 4
+  tags: [molecular-biology, lab, yeast]
+- id: "mit-7-003-molecular-biology-lab"
+  title: "Applied Molecular Biology Lab (MIT 7.003, Spring 2022)"
+  short: "Molecular Bio Lab"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/7-003-applied-molecular-biology-lab-spring-2022/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 80
+  summary: "Lab manual, problem sets and writing tasks for yeast experiments from RNA expression to protein engineering. Do the bench work only in a supervised biology lab."
+  quality: 4
+  tags: [molecular-biology, lab, protein-engineering]
+- id: "ibiology-short-microscopy"
+  title: "iBiology Short Microscopy Series"
+  short: "Short Microscopy"
+  provider: "iBiology"
+  type: "lectures"
+  url: "https://www.ibiology.org/online-biology-courses/short-microscopy-series/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 7
+  summary: "Fourteen short lectures for undergraduates and newcomers on how light microscopes form images and what each common method shows."
+  quality: 4
+  tags: [microscopy, cell-biology]
+- id: "ibiology-bioimage-analysis"
+  title: "iBiology Bioimage Analysis Course"
+  short: "Bioimage Analysis"
+  provider: "iBiology"
+  type: "lectures"
+  url: "https://www.ibiology.org/online-biology-courses/bioimage-analysis-course/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Graduate-level introduction to turning microscope images into measurements; knowing how the images were taken helps."
+  quality: 4
+  after: [ibiology-short-microscopy]
+  tags: [microscopy, image-analysis]
+
+# ---- Genetics and genomics (5)
+- id: "singh-introduction-to-genetics"
+  title: "Introduction to Genetics (Singh)"
+  short: "Intro to Genetics"
+  provider: "LibreTexts"
+  type: "book"
+  url: "https://bio.libretexts.org/Bookshelves/Genetics/Introduction_to_Genetics_(Singh)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 35
+  summary: "Thirteen-chapter first genetics text that starts with Mendel and works up to linkage and gene mapping."
+  quality: 4
+  tags: [genetics, inheritance]
+- id: "duke-genetics-evolution"
+  title: "Introduction to Genetics and Evolution"
+  short: "Genetics & Evolution"
+  provider: "Duke University / Coursera"
+  type: "course"
+  url: "https://www.coursera.org/learn/genetics-evolution"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 25
+  summary: "Mohamed Noor teaches inheritance, gene mapping, population genetics and natural selection in one introductory college course."
+  quality: 4
+  tags: [genetics, evolution, population-genetics]
+  note: "The page sells a certificate and says some courses offer a free no-certificate option; check at enrolment."
+- id: "hardison-molecular-genetics"
+  title: "Working with Molecular Genetics (Hardison)"
+  short: "Molecular Genetics"
+  provider: "Penn State / LibreTexts"
+  type: "book"
+  url: "https://bio.libretexts.org/Bookshelves/Genetics/Working_with_Molecular_Genetics_(Hardison)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 80
+  summary: "Upper-level text on genome structure, replication, repair, transcription and gene regulation that teaches by having the reader work through problems."
+  quality: 4
+  after: [singh-introduction-to-genetics]
+  tags: [genetics, molecular-biology, problems]
+- id: "harvardx-functional-genomics-cases"
+  title: "Case Studies in Functional Genomics"
+  short: "Functional Genomics"
+  provider: "HarvardX"
+  type: "course"
+  url: "https://www.edx.org/learn/data-analysis/harvard-university-case-studies-in-functional-genomics"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "advanced"
+  cost: "audit-free"
+  estHours: 15
+  summary: "Five weeks of worked RNA-seq, ChIP-seq and DNA methylation analyses in R and Bioconductor; HarvardX asks for its PH525.3x and PH525.4x statistics courses first."
+  quality: 4
+  tags: [genomics, r, rna-seq]
+- id: "jhu-genomic-data-science"
+  title: "Genomic Data Science Specialization"
+  short: "Genomic Data Science"
+  provider: "Johns Hopkins University / Coursera"
+  type: "course"
+  url: "https://www.coursera.org/specializations/genomic-data-science"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 56
+  summary: "Six courses from sequencing technology to Python, command-line tools, Bioconductor and statistics for genomic data."
+  quality: 4
+  tags: [genomics, python, r]
+  note: "The page explains how to audit each course for free, without a certificate."
+
+# ---- Evolution and palaeontology (6)
+- id: "biointeractive-lizard-evolution-lab"
+  title: "Lizard Evolution Virtual Lab"
+  short: "Lizard Evolution Lab"
+  provider: "HHMI BioInteractive"
+  type: "practice"
+  url: "https://www.biointeractive.org/classroom-resources/lizard-evolution-virtual-lab"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "Four on-screen modules in which you measure anole lizards, build a tree from DNA and test why similar forms evolved on different islands."
+  quality: 4
+  tags: [evolution, virtual-lab, phylogenetics]
+- id: "biointeractive-phylogenetic-trees"
+  title: "Creating Phylogenetic Trees from DNA Sequences"
+  short: "Trees from DNA"
+  provider: "HHMI BioInteractive"
+  type: "tutorial"
+  url: "https://www.biointeractive.org/classroom-resources/creating-phylogenetic-trees-dna-sequences"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Interactive lesson of about 50 minutes on how DNA sequences are aligned and compared to draw an evolutionary tree."
+  quality: 4
+  tags: [evolution, phylogenetics]
+- id: "bergstrom-dugatkin-evolution"
+  title: "Evolution, 3rd edition (Bergstrom and Dugatkin)"
+  short: "Evolution (Bergstrom)"
+  provider: "W. W. Norton"
+  type: "book"
+  url: "https://wwnorton.com/books/9781324033714"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 90
+  summary: "Undergraduate evolution textbook covering selection, population genetics, phylogenetics and the history of life; read after a first biology course."
+  quality: 4
+  tags: [evolution, population-genetics]
+  note: "Paid"
+- id: "rivera-evo-devo"
+  title: "Evolutionary Developmental Biology (Rivera)"
+  short: "Evo-Devo (Rivera)"
+  provider: "LibreTexts"
+  type: "book"
+  url: "https://bio.libretexts.org/Bookshelves/Evolutionary_Developmental_Biology/Evolutionary_Developmental_Biology_(Rivera)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 25
+  summary: "Ten chapters on how changes in development, from gene networks to body plans, produce new animal forms; needs basic genetics and cell biology."
+  quality: 4
+  tags: [evolution, development]
+- id: "alberta-dino-101"
+  title: "Dino 101: Dinosaur Paleobiology"
+  short: "Dino 101"
+  provider: "University of Alberta / Coursera"
+  type: "course"
+  url: "https://www.coursera.org/learn/dino101"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio, physics]
+  level: "intro"
+  cost: "free"
+  estHours: 13
+  summary: "Philip Currie explains what fossils show about dinosaur anatomy, behaviour, evolution and extinction; no background needed."
+  quality: 4
+  tags: [palaeontology, evolution, fossils]
+  note: "The page says all features are free, with no certificate."
+- id: "nptel-principles-paleontology"
+  title: "Principles of Paleontology"
+  short: "Paleontology"
+  provider: "IISER Pune / NPTEL"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/ce_2573"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "Twelve-week university course by Devapriya Chattopadhyay on reading the fossil record and what it says about past life."
+  quality: 4
+  tags: [palaeontology, fossils, geology]
+
+# ---- Ecology and conservation (6)
+- id: "ha-schleiger-environmental-science"
+  title: "Environmental Science (Ha and Schleiger)"
+  short: "Environmental Science"
+  provider: "ASCCC OERI / LibreTexts"
+  type: "book"
+  url: "https://bio.libretexts.org/Bookshelves/Ecology/Environmental_Science_(Ha_and_Schleiger)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 50
+  summary: "First-year text in seven units: introduction, ecology, conservation, people and the environment, energy, environmental impacts and sustainability."
+  quality: 4
+  tags: [ecology, environmental-science]
+- id: "biointeractive-population-dynamics"
+  title: "Population Dynamics"
+  short: "Population Dynamics"
+  provider: "HHMI BioInteractive"
+  type: "practice"
+  url: "https://www.biointeractive.org/classroom-resources/population-dynamics"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Change growth rate and carrying capacity in a simulator of about 50 minutes and see exponential and logistic population models at work."
+  quality: 4
+  tags: [ecology, modeling]
+- id: "alberta-bugs-101"
+  title: "Bugs 101: Insect-Human Interactions"
+  short: "Bugs 101"
+  provider: "University of Alberta / Coursera"
+  type: "course"
+  url: "https://www.coursera.org/learn/bugs-101"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 49
+  summary: "Beginner entomology course on insect structure, diversity and behaviour, and on insects as pollinators, pests and disease carriers."
+  quality: 4
+  tags: [ecology, insects]
+  note: "The page says all features are free, with no certificate."
+- id: "amnh-ecology-conservation"
+  title: "Ecology: Ecosystem Dynamics and Conservation"
+  short: "Ecosystem Dynamics"
+  provider: "American Museum of Natural History / Coursera"
+  type: "course"
+  url: "https://www.coursera.org/learn/ecology-conservation"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 9
+  summary: "Short course that uses a real ecosystem to teach food webs, biodiversity, ecological models and conservation decisions."
+  quality: 4
+  tags: [ecology, conservation]
+  note: "The page sells a certificate and says some courses offer a free no-certificate option; check at enrolment."
+- id: "mit-1-020-ecology-ii"
+  title: "Ecology II: Engineering for Sustainability (MIT 1.020, Spring 2008)"
+  short: "Ecology II"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/1-020-ecology-ii-engineering-for-sustainability-spring-2008/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 100
+  summary: "Models mass, energy and populations in natural and managed systems, with lecture notes and problem sets; needs calculus."
+  quality: 4
+  tags: [ecology, modeling, sustainability]
+- id: "ethz-landscape-ecology"
+  title: "Landscape Ecology"
+  short: "Landscape Ecology"
+  provider: "ETH Zurich / edX"
+  type: "course"
+  url: "https://www.edx.org/learn/environmental-science/eth-zurich-landscape-ecology"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 42
+  summary: "Fourteen weeks on how landscape pattern shapes ecological processes and how it is measured and managed."
+  quality: 4
+  tags: [ecology, landscape, conservation]
+
+# ---- Plant biology (3)
+- id: "michaels-science-of-plants"
+  title: "The Science of Plants (Michaels et al.)"
+  short: "Science of Plants"
+  provider: "University of Minnesota / LibreTexts"
+  type: "book"
+  url: "https://bio.libretexts.org/Bookshelves/Botany/The_Science_of_Plants_-_Understanding_Plants_and_How_They_Grow_(Michaels_et_al.)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "Fifteen readable chapters for students and gardeners on how plants are built, grow and reproduce."
+  quality: 4
+  tags: [plants, horticulture]
+- id: "tau-what-a-plant-knows"
+  title: "Understanding Plants - Part I: What a Plant Knows"
+  short: "What a Plant Knows"
+  provider: "Tel Aviv University / Coursera"
+  type: "course"
+  url: "https://www.coursera.org/learn/plantknows"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 12
+  summary: "Daniel Chamovitz explains how plants sense light, smell, touch and position; for beginners."
+  quality: 4
+  tags: [plants, physiology]
+  note: "The page sells a certificate and says some courses offer a free no-certificate option; check at enrolment."
+- id: "ha-morrow-algiers-botany"
+  title: "Botany (Ha, Morrow and Algiers)"
+  short: "Botany (Ha)"
+  provider: "ASCCC OERI / LibreTexts"
+  type: "book"
+  url: "https://bio.libretexts.org/Bookshelves/Botany/Botany_(Ha_Morrow_and_Algiers)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 90
+  summary: "Full college botany text in five units: introduction, biodiversity, plant structure, physiology and ecology."
+  quality: 4
+  after: [michaels-science-of-plants]
+  tags: [plants, botany]
+
+# ---- Systems biology and biophysics (5)
+- id: "mount-sinai-dynamical-modeling"
+  title: "Dynamical Modeling Methods for Systems Biology"
+  short: "Dynamical Modeling"
+  provider: "Icahn School of Medicine at Mount Sinai / Coursera"
+  type: "course"
+  url: "https://www.coursera.org/learn/dynamical-modeling"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 18
+  summary: "Eric Sobie builds differential-equation models of cell processes in MATLAB; needs calculus and basic biology."
+  quality: 4
+  tags: [systems-biology, modeling, matlab]
+  note: "The page sells a certificate and says some courses offer a free no-certificate option; check at enrolment."
+- id: "mit-8-591j-systems-biology"
+  title: "Systems Biology (MIT 8.591J, Fall 2014)"
+  short: "Systems Biology"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/8-591j-systems-biology-fall-2014/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 110
+  summary: "Jeff Gore lectures on gene circuits, pattern formation and evolution, with weekly computational problem sets; expects biology, differential equations and probability."
+  quality: 4
+  tags: [systems-biology, synthetic-biology, evolution]
+- id: "mit-8-592j-statistical-physics-biology"
+  title: "Statistical Physics in Biology (MIT 8.592J, Spring 2011)"
+  short: "Stat Physics in Biology"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/8-592j-statistical-physics-in-biology-spring-2011/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "Kardar and Mirny apply statistical mechanics to biological sequences, molecules and evolution, with lecture notes, problem sets and projects."
+  quality: 4
+  tags: [biophysics, statistical-mechanics]
+- id: "mit-20-310j-biomechanics"
+  title: "Molecular, Cellular, and Tissue Biomechanics (MIT 20.310J, Spring 2015)"
+  short: "Cell & Tissue Mechanics"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/20-310j-molecular-cellular-and-tissue-biomechanics-spring-2015/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio, mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 110
+  summary: "Lecture slides and eight problem sets on forces in molecules, cells and tissues; needs differential equations, thermodynamics and introductory biology."
+  quality: 4
+  tags: [biophysics, biomechanics]
+- id: "mit-20-020-biological-engineering-design"
+  title: "Introduction to Biological Engineering Design (MIT 20.020, Spring 2009)"
+  short: "Bio Engineering Design"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/20-020-introduction-to-biological-engineering-design-spring-2009/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "First-year project course in synthetic biology by Kuldell and Endy on genetic parts, design, safety and ethics, with notes, tutorial videos and example projects."
+  quality: 4
+  tags: [synthetic-biology, design]
+
+# ---- Geology and geophysics (10)
+- id: "zentner-geology-washington"
+  title: "GEOL 101: Geology of Washington"
+  short: "GEOL 101 (Zentner)"
+  provider: "Nick Zentner, Central Washington University"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLcKUIuDhdLl-iF2WU-k6z6ESC8NnQ6wWd"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 48
+  summary: "Full first-year university geology course filmed in Winter 2021, with more than thirty long lectures that use Washington State as the example."
+  quality: 4
+  tags: [geology, plate-tectonics]
+- id: "illinois-planet-earth"
+  title: "Planet Earth... and You!"
+  short: "Planet Earth"
+  provider: "University of Illinois / Coursera"
+  type: "course"
+  url: "https://www.coursera.org/learn/planet-earth"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 40
+  summary: "Stephen Marshak and Eileen Herrstrom cover earthquakes, plate tectonics, volcanoes, rocks and mineral resources, and energy resources for complete beginners."
+  quality: 4
+  tags: [geology, natural-hazards]
+  note: "The page sells a certificate and says some courses offer a free no-certificate option; check at enrolment."
+- id: "biointeractive-earthviewer"
+  title: "EarthViewer"
+  short: "EarthViewer"
+  provider: "HHMI BioInteractive"
+  type: "tool"
+  url: "https://www.biointeractive.org/classroom-resources/earthviewer"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Move through 4.5 billion years of shifting continents while charting climate, atmosphere and biodiversity."
+  quality: 4
+  tags: [geology, climate, earth-history]
+- id: "marshak-earth-portrait"
+  title: "Earth: Portrait of a Planet, 8th edition (Marshak)"
+  short: "Earth (Marshak)"
+  provider: "W. W. Norton"
+  type: "book"
+  url: "https://wwnorton.com/books/Earth/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intro"
+  cost: "paid"
+  estHours: 100
+  summary: "Widely taught first geology textbook, built around plate tectonics and detailed drawings of Earth processes."
+  quality: 4
+  tags: [geology, plate-tectonics]
+  note: "Paid"
+- id: "digging-canadian-soils"
+  title: "Digging into Canadian Soils: An Introduction to Soil Science"
+  short: "Intro to Soil Science"
+  provider: "Canadian Society of Soil Science"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/digging-into-canadian-soils-an-introduction-to-soil-science"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 45
+  summary: "Seventeen chapters on how soils form, work, are classified and managed, written for a first soil science course."
+  quality: 4
+  tags: [soil, geology, agriculture]
+  note: "The link is the Open Textbook Library record, which leads to the free book."
+- id: "delft-geology-i"
+  title: "Geology I (TU Delft)"
+  short: "Geology I (Delft)"
+  provider: "TU Delft OpenCourseWare"
+  type: "course"
+  note: "TU Delft is replacing this site in February 2027; the link may change or the course may be withdrawn."
+  url: "https://ocw.tudelft.nl/courses/geology-i/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 140
+  summary: "Bachelor geology course for engineering students with lectures and readings; stated load 140 hours."
+  quality: 4
+  tags: [geology, engineering-geology]
+- id: "mit-12-109-petrology"
+  title: "Petrology (MIT 12.109, Fall 2005)"
+  short: "Petrology"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/12-109-petrology-fall-2005/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 110
+  summary: "How igneous and metamorphic rocks form, with lecture notes, lab handouts and three problem sets. Take a mineralogy course first; thermodynamics helps, and the labs need rock samples and a microscope."
+  quality: 4
+  tags: [geology, petrology, minerals]
+- id: "mit-12-110-sedimentary-geology"
+  title: "Sedimentary Geology (MIT 12.110, Spring 2007)"
+  short: "Sedimentary Geology"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/12-110-sedimentary-geology-spring-2007/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 50
+  summary: "John Southard's lecture notes on how sediment moves, settles and becomes rock, with two sample student field-trip reports; take introductory geology first."
+  quality: 4
+  tags: [geology, sediments]
+- id: "mit-12-201-geophysics"
+  title: "Essentials of Geophysics (MIT 12.201, Fall 2004)"
+  short: "Essentials of Geophysics"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 130
+  summary: "Core physics of the solid Earth, including gravity, magnetism and seismology, with lecture notes and problem sets; needs vector calculus and mechanics."
+  quality: 4
+  tags: [geophysics, seismology]
+- id: "mit-12-007-geobiology"
+  title: "Geobiology (MIT 12.007, Spring 2013)"
+  short: "Geobiology"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/12-007-geobiology-spring-2013/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 90
+  summary: "How life and Earth shaped each other over geologic time, with lecture notes and two solved problem sets. MIT lists no prerequisites, but some biology and chemistry helps."
+  quality: 4
+  tags: [geobiology, earth-history]
+
+# ---- Oceanography (5)
+- id: "webb-introduction-oceanography"
+  title: "Introduction to Oceanography (Webb)"
+  short: "Oceanography (Webb)"
+  provider: "Paul Webb / Rebus Community"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/introduction-to-oceanography"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 45
+  summary: "Fourteen-chapter first textbook on the sea floor, seawater, currents, waves, tides and ocean life; little mathematics."
+  quality: 4
+  tags: [oceanography]
+  note: "The link is the Open Textbook Library record, which leads to the free book."
+- id: "sdg-one-planet-one-ocean"
+  title: "One Planet, One Ocean"
+  short: "One Planet, One Ocean"
+  provider: "SDG Academy / edX"
+  type: "course"
+  url: "https://www.edx.org/learn/oceanography/sdg-academy-one-planet-one-ocean"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, bio]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 30
+  summary: "Six weeks on coasts, marine ecosystems, fisheries, deep-sea life and minerals, and ocean and climate, mixing ocean science with how people use and govern the sea; no formal prerequisites."
+  quality: 4
+  tags: [oceanography, climate, conservation]
+- id: "amnh-marine-biology"
+  title: "Marine Biology"
+  short: "Marine Biology"
+  provider: "American Museum of Natural History / Coursera"
+  type: "course"
+  url: "https://www.coursera.org/learn/marine-biology"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [bio]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 7
+  summary: "Short beginner course on ocean habitats, marine animals and how scientists study and protect them."
+  quality: 4
+  tags: [marine-biology, ecology]
+  note: "The page sells a certificate and says some courses offer a free no-certificate option; check at enrolment."
+- id: "stewart-physical-oceanography"
+  title: "Introduction to Physical Oceanography (Stewart)"
+  short: "Physical Oceanography"
+  provider: "Texas A&M University"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/introduction-to-physical-oceanography"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 90
+  summary: "Seventeen-chapter upper-level text on the forces, heat budget, currents, waves and tides of the ocean; needs differential equations and physics."
+  quality: 4
+  after: [webb-introduction-oceanography]
+  tags: [oceanography, fluid-dynamics]
+  note: "The link is the Open Textbook Library record, which leads to the free book. Edition of 2008."
+- id: "mit-12-742-marine-chemistry"
+  title: "Marine Chemistry (MIT 12.742, Fall 2006)"
+  short: "Marine Chemistry"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/12-742-marine-chemistry-fall-2006/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, chem]
+  level: "advanced"
+  cost: "free"
+  estHours: 110
+  summary: "Graduate course on the processes that control the chemistry of seawater, with lecture notes, eight problem sets and audio of twelve lectures."
+  quality: 4
+  tags: [oceanography, geochemistry, carbon-cycle]
+
+# ---- Atmosphere and climate (6)
+- id: "schmittner-climate-science"
+  title: "Introduction to Climate Science (Schmittner, 2021)"
+  short: "Climate Science"
+  provider: "Oregon State University / LibreTexts"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Environmental_Engineering_(Sustainability_and_Conservation)/Introduction_to_Climate_Science_(Schmittner_2021)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 35
+  summary: "First climate textbook on how the climate system works, how it has changed and how people affect it."
+  quality: 4
+  tags: [climate, atmosphere]
+  note: "Use this 2021 version; an earlier edition is still listed on the same site."
+- id: "nptel-introduction-atmospheric-science"
+  title: "Introduction to Atmospheric Science"
+  short: "Atmospheric Science"
+  provider: "IIT Madras / NPTEL"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/119106008"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Forty-one lectures by C. Balaji on the physics of the atmosphere; needs calculus and basic thermodynamics."
+  quality: 4
+  tags: [atmosphere, meteorology]
+- id: "climate-laboratory-rose"
+  title: "The Climate Laboratory (Brian Rose)"
+  short: "Climate Laboratory"
+  provider: "University at Albany"
+  type: "book"
+  url: "https://github.com/brian-rose/ClimateLaboratoryBook"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 70
+  summary: "About forty Jupyter notebooks, including assignments, that build climate models in Python step by step; some physics and Python needed."
+  quality: 4
+  tags: [climate, python, modeling]
+- id: "mit-1-84j-atmospheric-chemistry"
+  title: "Atmospheric Chemistry (MIT 1.84J, Fall 2013)"
+  short: "Atmospheric Chemistry"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/1-84j-atmospheric-chemistry-fall-2013/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 60
+  summary: "Jesse Kroll's lecture notes on the chemistry behind ozone, smog and aerosols, with one sample problem set; needs general chemistry and calculus."
+  quality: 4
+  tags: [atmosphere, air-pollution, chemistry]
+- id: "mit-12-810-atmosphere-dynamics"
+  title: "Dynamics of the Atmosphere (MIT 12.810, Spring 2023)"
+  short: "Atmospheric Dynamics"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/12-810-dynamics-of-the-atmosphere-spring-2023/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "Paul O'Gorman's graduate course on how the atmosphere moves, with lecture slides, notes, five problem sets and project topics; take MIT 12.800 (geophysical fluid dynamics) first."
+  quality: 4
+  tags: [atmosphere, fluid-dynamics]
+- id: "pierrehumbert-planetary-climate"
+  title: "Principles of Planetary Climate (Pierrehumbert)"
+  short: "Planetary Climate"
+  provider: "Cambridge University Press"
+  type: "book"
+  url: "https://www.cambridge.org/highereducation/books/principles-of-planetary-climate/5B5EEF0534CB6F69FB2E395DD21D3476"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "advanced"
+  cost: "paid"
+  estHours: 150
+  summary: "Climate of Earth and other planets from basic physics, with nearly 400 problems; for final-year undergraduates and new graduate students."
+  quality: 4
+  tags: [climate, planetary-science, radiation]
+  note: "Paid"
+
+# ---- Astronomy (7)
+- id: "arizona-astronomy-exploring"
+  title: "Astronomy: Exploring Time and Space"
+  short: "Exploring Time & Space"
+  provider: "University of Arizona / Coursera"
+  type: "course"
+  url: "https://www.coursera.org/learn/astro"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 49
+  summary: "Chris Impey surveys telescopes, planets, stars, galaxies and cosmology for people with no science background."
+  quality: 4
+  tags: [astronomy, cosmology]
+  note: "The page sells a certificate and says some courses offer a free no-certificate option; check at enrolment."
+- id: "big-ideas-in-cosmology"
+  title: "Big Ideas in Cosmology (Coble et al.)"
+  short: "Big Ideas in Cosmology"
+  provider: "LibreTexts"
+  type: "book"
+  url: "https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Big_Ideas_in_Cosmology_(Coble_et_al.)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 50
+  summary: "Seventeen chapters for beginners on how we know the size, contents and history of the universe, with a mathematics review."
+  quality: 4
+  tags: [cosmology, astronomy]
+- id: "harvardx-super-earths-life"
+  title: "Super-Earths and Life"
+  short: "Super-Earths and Life"
+  provider: "HarvardX"
+  type: "course"
+  url: "https://www.edx.org/learn/astronomy/harvard-university-super-earths-and-life"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, bio]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 60
+  summary: "Dimitar Sasselov links the search for planets around other stars to how life may have begun; needs only basic algebra."
+  quality: 4
+  tags: [exoplanets, astrobiology]
+- id: "caltech-science-solar-system"
+  title: "The Science of the Solar System"
+  short: "Solar System Science"
+  provider: "Caltech / Coursera"
+  type: "course"
+  url: "https://www.coursera.org/learn/solar-system"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 29
+  summary: "Mike Brown uses Mars, giant planets, small bodies and the search for life to show how planetary science works; parts assume university physics."
+  quality: 4
+  tags: [planetary-science, astronomy]
+  note: "The page says all features are free, with no certificate."
+- id: "epfl-introduction-astrophysics"
+  title: "Introduction to Astrophysics"
+  short: "Intro to Astrophysics"
+  provider: "EPFL / edX"
+  type: "course"
+  url: "https://www.edx.org/learn/astrophysics/ecole-polytechnique-federale-de-lausanne-introduction-to-astrophysics"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 25
+  summary: "Gravity, matter and light, and star formation in seven weeks; expects first-year university mathematics and physics."
+  quality: 4
+  tags: [astrophysics, stars]
+- id: "carroll-ostlie-modern-astrophysics"
+  title: "An Introduction to Modern Astrophysics, 2nd edition (Carroll and Ostlie)"
+  short: "Carroll & Ostlie"
+  provider: "Cambridge University Press"
+  type: "book"
+  url: "https://www.cambridge.org/highereducation/books/an-introduction-to-modern-astrophysics/140DDF8A480C3841DCCD76D66984D858"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 250
+  summary: "The standard undergraduate astrophysics text, from stellar structure to galaxies and cosmology; start after first-year calculus-based physics."
+  quality: 5
+  priority: 1
+  tags: [astrophysics, stars, galaxies]
+  note: "Paid"
+
+# ---- Water treatment and environmental engineering (15)
+- id: "usgs-water-science-school"
+  title: "Water Science School"
+  short: "Water Science School"
+  provider: "US Geological Survey"
+  type: "tutorial"
+  url: "https://www.usgs.gov/water-science-school"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "Plain-language reference on the water cycle, groundwater, rivers, water quality and water use, for readers of any age."
+  quality: 4
+  reference: true
+  tags: [water, hydrology]
+- id: "delft-intro-drinking-water"
+  title: "Introduction to Drinking Water Treatment"
+  short: "Drinking Water Intro"
+  provider: "TU Delft OpenCourseWare"
+  type: "course"
+  note: "TU Delft is replacing this site in February 2027; the link may change or the course may be withdrawn."
+  url: "https://ocw.tudelft.nl/courses/introduction-to-drinking-water-treatment/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 56
+  summary: "Lectures and readings on how groundwater and surface water become safe tap water; stated load 56 hours."
+  quality: 4
+  tags: [water-treatment, drinking-water]
+- id: "epfl-household-water-treatment"
+  title: "Introduction to Household Water Treatment and Safe Storage"
+  short: "Household Water"
+  provider: "EPFL and Eawag / Coursera"
+  type: "course"
+  url: "https://www.coursera.org/learn/water-treatment"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "How homes without safe piped water can treat and store it, which methods work, and how programmes are run."
+  quality: 4
+  tags: [water-treatment, public-health]
+  note: "The page says all features are free, with no certificate."
+- id: "epfl-planning-sanitation"
+  title: "Planning & Design of Sanitation Systems and Technologies"
+  short: "Sanitation Systems"
+  provider: "EPFL / Coursera"
+  type: "course"
+  url: "https://www.coursera.org/learn/sanitation"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "How to plan affordable sanitation for a whole city and compare sewers, treatment and on-site systems."
+  quality: 4
+  tags: [sanitation, wastewater]
+  note: "The page says all features are free, with no certificate."
+- id: "mit-ec-715-water-sanitation"
+  title: "D-Lab: Water, Sanitation and Hygiene (MIT EC.715, Fall 2019)"
+  short: "D-Lab WASH"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/ec-715-d-lab-water-sanitation-and-hygiene-fall-2019/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "Project course on clean water and sanitation with communities, with notes and written assignments. Handle dirty water samples with gloves and supervision."
+  quality: 4
+  tags: [sanitation, water-treatment, design]
+- id: "grafman-to-catch-the-rain"
+  title: "To Catch the Rain (Grafman)"
+  short: "To Catch the Rain"
+  provider: "Humboldt State University / LibreTexts"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Environmental_Engineering_(Sustainability_and_Conservation)/Book%3A_To_Catch_the_Rain_(Grafman)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 12
+  summary: "How to size and build rainwater systems, with calculations and problem sets. Roof work risks falls, and collected water needs treatment before drinking."
+  quality: 4
+  tags: [water, rainwater, design]
+- id: "nptel-environmental-engineering-science"
+  title: "Introduction to Environmental Engineering and Science - Fundamental and Sustainability Concepts"
+  short: "Env Engineering Intro"
+  provider: "IIT Kharagpur / NPTEL"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/127105018"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "Twelve-week lecture course by Brajesh Kumar Dubey on the basics of environmental engineering and sustainability."
+  quality: 4
+  tags: [environmental-engineering, sustainability]
+- id: "delft-sewage-treatment"
+  title: "Treatment of Urban Sewage"
+  short: "Urban Sewage"
+  provider: "TU Delft OpenCourseWare"
+  type: "course"
+  note: "TU Delft is replacing this site in February 2027; the link may change or the course may be withdrawn."
+  url: "https://ocw.tudelft.nl/courses/urban-sewage-treatment/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 56
+  summary: "Lectures and readings on how a city treatment plant cleans sewage; stated load 56 hours."
+  quality: 4
+  tags: [wastewater, water-treatment]
+- id: "mit-1-85-water-wastewater"
+  title: "Water and Wastewater Treatment Engineering (MIT 1.85, Spring 2006)"
+  short: "Water Treatment Eng"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/1-85-water-and-wastewater-treatment-engineering-spring-2006/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "Theory and design of drinking water and wastewater processes, with lecture notes, solved problem sets, solved exams and example projects."
+  quality: 4
+  after: [delft-intro-drinking-water]
+  tags: [water-treatment, wastewater, design]
+- id: "mit-1-76-aquatic-chemistry"
+  title: "Aquatic Chemistry (MIT 1.76, Fall 2005)"
+  short: "Aquatic Chemistry"
+  provider: "MIT OpenCourseWare"
+  type: "problems"
+  url: "https://ocw.mit.edu/courses/1-76-aquatic-chemistry-fall-2005/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 60
+  summary: "Graduate problem sets and solved exams on chemical equilibrium in natural water; the site has no lecture notes, so use a textbook beside it."
+  quality: 4
+  tags: [water, chemistry, equilibrium]
+- id: "mit-1-72-groundwater"
+  title: "Groundwater Hydrology (MIT 1.72, Fall 2005)"
+  short: "Groundwater Hydrology"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/1-72-groundwater-hydrology-fall-2005/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 110
+  summary: "Charles Harvey's graduate course on groundwater flow and transport, with lecture notes, problem sets and simulation videos."
+  quality: 4
+  tags: [hydrology, groundwater]
+- id: "usgs-modflow-6"
+  title: "MODFLOW 6: USGS Modular Hydrologic Model"
+  short: "MODFLOW 6"
+  provider: "US Geological Survey"
+  type: "tool"
+  url: "https://www.usgs.gov/software/modflow-6-usgs-modular-hydrologic-model"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "The standard open program for simulating groundwater flow; learn groundwater hydrology before using it."
+  quality: 5
+  priority: 1
+  reference: true
+  after: [mit-1-72-groundwater]
+  tags: [groundwater, modeling, software]
+- id: "epanet-toolkit"
+  title: "EPANET (OpenWaterAnalytics)"
+  short: "EPANET"
+  provider: "OpenWaterAnalytics"
+  type: "tool"
+  url: "https://github.com/OpenWaterAnalytics/EPANET"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, simulation]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Community-maintained engine and C toolkit for flow, pressure and water quality in pipe networks, with example networks. It has no graphical interface; the official release comes from the US EPA."
+  quality: 4
+  reference: true
+  tags: [water-distribution, modeling, software]
+- id: "nptel-air-pollution-control"
+  title: "Air Pollution and Control"
+  short: "Air Pollution Control"
+  provider: "IIT Roorkee / NPTEL"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/105107213"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "Twelve-week lecture course by Bhola Ram Gurjar on where air pollutants come from and how they are controlled."
+  quality: 4
+  tags: [air-pollution, environmental-engineering]
+- id: "metcalf-eddy-wastewater"
+  title: "Wastewater Engineering: Treatment and Resource Recovery, 5th edition (Metcalf & Eddy)"
+  short: "Metcalf & Eddy"
+  provider: "McGraw Hill"
+  type: "book"
+  url: "https://www.mheducation.com/highered/product/wastewater-engineering-treatment-and-resource-recovery-metcalf-and-eddy.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "advanced"
+  cost: "paid"
+  estHours: 0
+  summary: "The standard reference for choosing, sizing and designing wastewater treatment processes, used in practice and graduate courses."
+  quality: 5
+  priority: 1
+  reference: true
+  tags: [wastewater, design]
+  note: "Paid"

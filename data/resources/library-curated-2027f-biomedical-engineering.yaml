@@ -1,0 +1,1097 @@
+# Biomedical engineering: imaging, biosignals, medical devices and regulation, biomechanics, biomaterials, tissue
+# engineering, prosthetics, neural engineering, radiotherapy, drug delivery, synthetic biology, bioinformatics and AI in
+# medicine. For learning, not for treating anyone. Added by the library curator on 2027-01-02; every link opened that day.
+
+# ---- Biomedical engineering as a field (6)
+
+- id: "yale-beng100-frontiers-biomedical-engineering"
+  title: "Frontiers of Biomedical Engineering (Yale BENG 100)"
+  short: "Yale BENG 100: Biomed Eng"
+  provider: "Open Yale Courses"
+  type: "course"
+  url: "https://oyc.yale.edu/biomedical-engineering/beng-100"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 25
+  summary: "W. Mark Saltzman's 25 filmed lectures (2008) for science and non-science majors: how drugs and devices are made, from cell biology to FDA approval. Start here."
+  quality: 5
+  priority: 1
+  tags: [biomedical-engineering]
+
+- id: "edx-ucsd-biomedical-engineer"
+  title: "So You Want to Be a Biomedical Engineer"
+  provider: "UC San Diego (edX)"
+  type: "course"
+  url: "https://www.edx.org/learn/biomedical-engineering/the-university-of-california-san-diego-so-you-want-to-be-a-biomedical-engineer"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio, career]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 10
+  summary: "A short tour of two dozen areas of biomedical engineering and the work in each, needing only high-school maths and science. Archived: the materials stay open to view."
+  quality: 4
+  tags: [biomedical-engineering, careers]
+
+- id: "book-saltzman-biomedical-engineering-2e"
+  title: "Biomedical Engineering: Bridging Medicine and Technology, 2nd Edition"
+  short: "Biomedical Engineering (2e)"
+  provider: "Cambridge University Press"
+  type: "book"
+  url: "https://www.cambridge.org/highereducation/books/biomedical-engineering/B366AFA95A46F0994485107237F99EE2"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 120
+  summary: "Saltzman's first undergraduate textbook: the cell biology and physiology an engineer needs, then imaging, biosensors, drugs and nanomedicine, with worked applications."
+  quality: 4
+  tags: [biomedical-engineering, textbook]
+
+- id: "book-biomedical-engineering-global-health-cambridge"
+  title: "Biomedical Engineering for Global Health: Cancer, Inequity, and Technology"
+  short: "Biomed Eng for Global Health"
+  provider: "Cambridge University Press"
+  type: "book"
+  url: "https://www.cambridge.org/highereducation/books/biomedical-engineering-for-global-health/0E243633C780F7CA66CB51090C7FAB4D"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 50
+  summary: "Nirmala Ramanujam introduces medical technology through cancer care, asking how new devices reach clinics with few resources. Modular chapters for students from many fields."
+  quality: 4
+  tags: [global-health, medical-devices, textbook]
+
+- id: "nptel-102101068-bioengineering-interface"
+  title: "Bioengineering: An Interface with Biology and Medicine"
+  short: "Bioengineering Interface"
+  provider: "NPTEL (IIT Bombay)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/102101068"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "Basic biology taught to engineering students in 40 lessons by Sanjeeva Srivastava, with weekly assignments; a good bridge before any biomedical engineering course."
+  quality: 4
+  tags: [biomedical-engineering, biology]
+
+# ---- Medical imaging: X-ray, CT and the whole field (8)
+
+- id: "openlearn-medical-physics-playlist"
+  title: "Medical Physics (OpenLearn)"
+  provider: "The Open University"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL828A3A9A13671FA7"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, physics, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "38 short Open University films from about 2008 on how physics is used in hospitals, from scanners to linear accelerators for radiotherapy. An easy first look; the equipment and practice shown are dated."
+  quality: 4
+  tags: [medical-physics, medical-imaging]
+
+- id: "radiology-tutorials-xray-physics"
+  title: "X-ray Physics Course"
+  provider: "Radiology Tutorials"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLWfaNqiSdtzUs4NrA0RcQqzSddU3bHfrA"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, physics, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 8
+  summary: "33 short illustrated lessons on how an X-ray beam is made, filtered, absorbed and turned into an image, at the level of a radiology trainee."
+  quality: 4
+  tags: [medical-imaging, x-ray]
+
+- id: "radiology-tutorials-ct-physics"
+  title: "CT Physics Course"
+  provider: "Radiology Tutorials"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLWfaNqiSdtzW_muHrCkwJm9FyovAue-jN"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, physics, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 12
+  summary: "17 lessons, about seven hours, on CT: acquisition, reconstruction, image quality, dose and artefacts, up to photon-counting detectors."
+  quality: 4
+  tags: [medical-imaging, ct]
+  after: [radiology-tutorials-xray-physics]
+
+- id: "nptel-102105090-biomedical-imaging-systems"
+  title: "Introduction to Biomedical Imaging Systems"
+  provider: "NPTEL (IIT Madras)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/102105090"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio, ee]
+  level: "intermediate"
+  cost: "free"
+  estHours: 80
+  summary: "Arun Thittai's 54 lessons treat X-ray, CT, nuclear, ultrasound and MRI as linear systems, with weekly assignments. Needs signals and systems and linear algebra."
+  quality: 4
+  tags: [medical-imaging]
+
+- id: "book-smith-webb-medical-imaging"
+  title: "Introduction to Medical Imaging: Physics, Engineering and Clinical Applications"
+  short: "Intro to Medical Imaging"
+  provider: "Cambridge University Press"
+  type: "book"
+  url: "https://www.cambridge.org/highereducation/books/introduction-to-medical-imaging/8E9820F424B051B159BC52097994B968"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, physics, bio]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 120
+  summary: "Smith and Webb (2010) cover X-ray, CT, PET, ultrasound and MRI for senior undergraduates, with solved examples and more than 130 end-of-chapter exercises. Newer scanner types are not in it."
+  quality: 4
+  tags: [medical-imaging, textbook, problem-sets]
+
+- id: "coursera-epfl-biomedical-imaging-1"
+  title: "Fundamentals of Biomedical Imaging I"
+  short: "Biomedical Imaging I"
+  provider: "EPFL (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/biomedical-imaging-i"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, physics, bio]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 30
+  summary: "Rolf Gruetter derives ultrasound, X-ray, CT and PET from their physics, including how radiation interacts with tissue. Needs university physics and Fourier transforms."
+  quality: 4
+  tags: [medical-imaging, ct, pet]
+
+- id: "simpleitk-notebooks"
+  title: "SimpleITK Notebooks"
+  provider: "Insight Software Consortium"
+  type: "repo"
+  url: "https://github.com/InsightSoftwareConsortium/SimpleITK-Notebooks"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "Tested Jupyter notebooks that teach medical image handling in Python or R: resampling, filtering, segmentation and CT/MR registration on real scans."
+  quality: 4
+  tags: [medical-imaging, image-processing, python]
+
+# ---- Medical imaging: MRI and functional imaging (6)
+
+- id: "radiology-tutorials-mri-physics"
+  title: "MRI Physics Course"
+  provider: "Radiology Tutorials"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLWfaNqiSdtzVkfJW2gO-unAYjcDji7-9i"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, physics, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 16
+  summary: "28 lessons, about ten hours, that build MRI step by step with clear animation, from spin and relaxation to k-space and pulse sequences."
+  quality: 4
+  tags: [medical-imaging, mri]
+
+- id: "einstein-introducing-mri-lipton"
+  title: "Introducing MRI"
+  provider: "Albert Einstein College of Medicine"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLPcImQzEnTpz-5TzxyyoYSbiAa9xdd89l"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, physics, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 35
+  summary: "Michael Lipton's classroom course in 58 videos explains magnetic resonance with very little mathematics, for clinicians and newcomers who want real understanding."
+  quality: 4
+  tags: [medical-imaging, mri]
+
+- id: "coursera-epfl-biomedical-imaging-2"
+  title: "Fundamentals of Biomedical Imaging II"
+  short: "Biomedical Imaging II (MRI)"
+  provider: "EPFL (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/biomedical-imaging-ii"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, physics, bio]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 22
+  summary: "The magnetic resonance half of Rolf Gruetter's course, for learners with university physics who want the equations behind contrast and image formation."
+  quality: 4
+  tags: [medical-imaging, mri]
+  after: [coursera-epfl-biomedical-imaging-1]
+
+- id: "stanford-rad229-mri-signals-sequences"
+  title: "Rad229: MRI Signals and Sequences"
+  short: "Stanford Rad229 MRI"
+  provider: "Stanford Radiology"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL_f1QfEzcY41iJ_R0w2027igbVvIYOZR4"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, physics, bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "39 graduate lectures from 2020 on how MRI pulse sequences are designed and what signal they give; the step between an MRI primer and programming a scanner."
+  quality: 4
+  tags: [mri, pulse-sequences]
+
+- id: "mit-hst-583-fmri"
+  title: "Functional Magnetic Resonance Imaging: Data Acquisition and Analysis (MIT HST.583, Fall 2008)"
+  short: "MIT HST.583 fMRI"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/hst-583-functional-magnetic-resonance-imaging-data-acquisition-and-analysis-fall-2008/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "Graduate fMRI from scanner physics to statistics: slides for selected lectures, labs with data, four problem sets (three with solutions) and two solved exams. Software is from 2008; the method still holds."
+  quality: 4
+  tags: [mri, fmri, neuroscience]
+
+- id: "pypulseq-mri-sequences"
+  title: "PyPulseq: MRI Pulse Sequence Programming in Python"
+  short: "PyPulseq"
+  provider: "PyPulseq contributors"
+  type: "repo"
+  url: "https://github.com/imr-framework/pypulseq"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, physics, bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 12
+  summary: "Write real MRI sequences in Python and plot them: example scripts cover gradient echo, spin echo and EPI, without needing a scanner."
+  quality: 4
+  tags: [mri, pulse-sequences, python]
+  after: [stanford-rad229-mri-signals-sequences]
+
+# ---- Ultrasound and nuclear medicine (2)
+
+- id: "nptel-121108458-biomedical-ultrasound"
+  title: "Biomedical Ultrasound: Fundamentals of Imaging and Micromachined Transducers"
+  short: "Biomedical Ultrasound"
+  provider: "NPTEL (IIT Gandhinagar and IISc Bangalore)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/121108458"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, ee, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 70
+  summary: "62 lessons on ultrasound physics, instrumentation, signals and the micromachined transducers in new probes, with assignments. For third-year students and above."
+  quality: 4
+  tags: [medical-imaging, ultrasound, transducers]
+
+- id: "nuclear-medicine-physics-lecture-series"
+  title: "Nuclear Medicine Physics Lecture Series"
+  short: "Nuclear Medicine Physics"
+  provider: "Molecular Imaging & Therapy"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL0FpKQ-EgTObAsB7r1bGbdBdOkt5f1W-z"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, physics, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 35
+  summary: "49 lectures, 24 hours: decay, making radionuclides, detectors, SPECT and PET, reconstruction and internal dosimetry, in the order a medical physicist learns them."
+  quality: 4
+  tags: [nuclear-medicine, pet, medical-physics]
+
+# ---- Biosignals and instrumentation (6)
+
+- id: "bikson-biomedical-instrumentation-course"
+  title: "Biomedical Instrumentation Course (Marom Bikson)"
+  short: "Bikson: Instrumentation"
+  provider: "Marom Bikson"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLk8TyB9yibXA3FRooxEZNuaL9vz8vTe7S"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, ee, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "54 classroom videos by a biomedical engineering professor that begin with Ohm's law and a thermometer and build up to measuring signals from the body."
+  quality: 4
+  tags: [biomedical-instrumentation, sensors]
+
+- id: "nptel-102106669-biomedical-instrumentation"
+  title: "Biomedical Instrumentation"
+  provider: "NPTEL (IIT Madras)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/102106669"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, ee, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 110
+  summary: "109 lessons with assignments on sensors, ECG, EMG, EEG and blood pressure, then ventilators, pacemakers, defibrillators and safety standards. Needs basic electrical engineering."
+  quality: 4
+  tags: [biomedical-instrumentation, medical-devices]
+
+- id: "nptel-108105101-biomedical-signal-processing"
+  title: "Biomedical Signal Processing"
+  provider: "NPTEL (IIT Kharagpur)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/108105101"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, ee, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 70
+  summary: "Sudipta Mukhopadhyay's 67 lessons on removing artefacts, finding events and modelling ECG, EEG and similar signals, with assignments. Needs signals and systems."
+  quality: 4
+  tags: [biosignals, signal-processing]
+
+- id: "mit-hst-582j-biomedical-signal-image-processing"
+  title: "Biomedical Signal and Image Processing (MIT HST.582J, Spring 2007)"
+  short: "MIT HST.582J Biosignals"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/hst-582j-biomedical-signal-and-image-processing-spring-2007/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, ee, bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 150
+  summary: "The Harvard-MIT graduate course: notes, problem sets and MATLAB labs on heart signals, speech and brain MRI. Needs signals and systems."
+  quality: 4
+  tags: [biosignals, signal-processing, matlab]
+
+- id: "neurokit2-physiological-signals"
+  title: "NeuroKit2: Python Toolbox for Neurophysiological Signal Processing"
+  short: "NeuroKit2"
+  provider: "NeuroKit contributors"
+  type: "tool"
+  url: "https://github.com/neuropsychology/NeuroKit"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "Simulate, clean and analyse ECG, breathing, skin conductance, EMG and EEG in a few lines of Python; the worked examples show each processing step."
+  quality: 4
+  tags: [biosignals, python]
+
+- id: "mne-python-meg-eeg"
+  title: "MNE-Python: MEG and EEG Analysis"
+  short: "MNE-Python"
+  provider: "MNE developers"
+  type: "tool"
+  url: "https://github.com/mne-tools/mne-python"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 25
+  summary: "The open-source package for EEG and MEG, with tutorial scripts from loading and cleaning recordings to time-frequency analysis, statistics and decoding."
+  quality: 4
+  tags: [biosignals, eeg, python]
+
+# ---- Medical devices and their regulation (7)
+
+- id: "libretexts-qa-regulatory-affairs-biosciences"
+  title: "Quality Assurance and Regulatory Affairs for the Biosciences"
+  short: "QA & Regulatory Affairs"
+  provider: "LibreTexts (Austin Community College)"
+  type: "book"
+  url: "https://bio.libretexts.org/Bookshelves/Biotechnology/Quality_Assurance_and_Regulatory_Affairs_for_the_Biosciences"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 35
+  summary: "An open textbook on quality systems and US rules for drugs, biologics and devices, written for college students. Check current FDA pages before relying on a rule."
+  quality: 4
+  tags: [medical-devices, regulation, quality]
+
+- id: "edx-delft-medical-device-regulations"
+  title: "Medical Devices Regulation in Practice"
+  provider: "Delft University of Technology (edX)"
+  type: "course"
+  url: "https://www.edx.org/learn/medicine/delft-university-of-technology-medical-device-regulations-in-practice"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio, engineering]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 30
+  summary: "How a device gets to market under the EU Medical Device Regulation and ISO standards, in six weeks with no experience needed."
+  quality: 4
+  tags: [medical-devices, regulation]
+
+- id: "edx-delft-repairing-biomedical-equipment"
+  title: "Biomedical Equipment: Repairing and Maintaining Biomedical Devices"
+  short: "Repairing Biomedical Devices"
+  provider: "Delft University of Technology (edX)"
+  type: "course"
+  url: "https://www.edx.org/learn/biomedical-engineering/delft-university-of-technology-biomedical-equipment-repairing-and-maintaining-biomedical-devices"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, ee, bio]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 50
+  summary: "Ten weeks on how hospital equipment works, fails and is maintained. Needs basic undergraduate circuits. Caution: opening mains devices can kill; repair only under qualified supervision."
+  quality: 4
+  tags: [medical-devices, maintenance]
+
+- id: "edx-delft-healthcare-technology-management"
+  title: "Biomedical Equipment: A Practical Approach to Healthcare Technology Management"
+  short: "Healthcare Technology Mgmt"
+  provider: "Delft University of Technology (edX)"
+  type: "course"
+  url: "https://www.edx.org/learn/biomedical-engineering/delft-university-of-technology-biomedical-equipment-a-practical-approach-to-healthcare-technology-management"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 36
+  summary: "How a hospital plans, buys, runs, maintains and retires its equipment when resources are limited. Made for equipment managers and biomedical engineers; some familiarity with healthcare systems is expected."
+  quality: 4
+  tags: [medical-devices, hospital-engineering]
+
+- id: "book-biodesign-2e"
+  title: "Biodesign: The Process of Innovating Medical Technologies, 2nd Edition"
+  short: "Biodesign (2e)"
+  provider: "Cambridge University Press"
+  type: "book"
+  url: "https://www.cambridge.org/highereducation/books/biodesign/F71806C33C7BFA8C1B9A5660F68B2858"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio, career]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 80
+  summary: "The standard guide to inventing a medical technology: find a real clinical need, screen ideas, then handle patents, regulation and payment, with case studies."
+  quality: 5
+  priority: 1
+  tags: [medical-devices, design, textbook]
+
+- id: "coursera-yale-medical-software"
+  title: "Introduction to Medical Software"
+  provider: "Yale University (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/introduction-to-medical-software"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, swe, bio]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 39
+  summary: "Fourteen modules on writing software that may be a medical device: regulation, quality systems, risk, the software life cycle and machine learning."
+  quality: 4
+  tags: [medical-devices, regulation, software]
+
+- id: "mit-2-782j-medical-devices-implants-2025"
+  title: "Design of Medical Devices and Implants (MIT 2.782J, Spring 2025)"
+  short: "MIT 2.782J Medical Devices"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/2-782j-design-of-medical-devices-and-implants-spring-2025/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio, mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 120
+  summary: "A recent graduate course with lecture videos, notes and design projects: implants for bone, skin, nerve, heart and eye, tissue response and US device regulation."
+  quality: 4
+  tags: [medical-devices, implants, design]
+
+# ---- Biomechanics (5)
+
+- id: "nptel-102106098-biomechanics"
+  title: "Biomechanics"
+  provider: "NPTEL (IIT Madras)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/102106098"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, mech, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 70
+  summary: "Varadhan SKM starts from basic mechanics and body terms, then does statics, posture, gait and tissue mechanics in 84 lessons with practice problems and assignments."
+  quality: 4
+  tags: [biomechanics]
+
+- id: "nptel-127106001-neuroscience-human-movement"
+  title: "Neuroscience of Human Movements"
+  provider: "NPTEL (IIT Madras)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/127106001"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 70
+  summary: "Starts from the basics of neuroscience and builds to how the brain and spinal cord plan, control and learn movement; 93 lessons with no prerequisites."
+  quality: 4
+  tags: [motor-control, neuroscience, biomechanics]
+
+- id: "nptel-109105596-sports-biomechanics"
+  title: "Exercise and Sports Biomechanics"
+  provider: "NPTEL (Visva Bharati University)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/109105596"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio, mech]
+  level: "intro"
+  cost: "free"
+  estHours: 45
+  summary: "Sixty lessons from the basics of describing movement and force to the tools that measure them: timing devices, cameras, force platforms and electromyography."
+  quality: 4
+  tags: [biomechanics, sports]
+
+- id: "biomechanics-of-movement-lectures"
+  title: "Biomechanics of Movement (Delp and Uchida lectures)"
+  short: "Biomechanics of Movement"
+  provider: "Scott Delp and Thomas Uchida"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL_uk_kfAmFLrtzEfv6njXooOPae3jI1q6"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, mech, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 25
+  summary: "79 short videos by the authors of the textbook: walking and running, muscle and tendon, motion capture, inverse dynamics and muscle-driven simulation."
+  quality: 4
+  tags: [biomechanics, gait]
+
+- id: "opensim-musculoskeletal-simulation"
+  title: "OpenSim: Musculoskeletal Modelling and Simulation"
+  short: "OpenSim"
+  provider: "OpenSim project (Stanford)"
+  type: "tool"
+  url: "https://github.com/opensim-org/opensim-core"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, mech, simulation]
+  level: "advanced"
+  cost: "free"
+  estHours: 30
+  summary: "The open-source simulator used in movement research: build muscle and joint models and run dynamic simulations, with Python, MATLAB and C++ examples."
+  quality: 4
+  tags: [biomechanics, simulation]
+  after: [biomechanics-of-movement-lectures]
+
+# ---- Biomaterials and tissue engineering (6)
+
+- id: "edx-bayreuth-biomaterials-biofabrication"
+  title: "Biomaterials and Biofabrication: Design, Engineering and Innovation"
+  short: "Biomaterials, Biofabrication"
+  provider: "University of Bayreuth (edX)"
+  type: "course"
+  url: "https://www.edx.org/learn/biomaterials/university-of-bayreuth-biomaterials-and-biofabrication-design-engineering-and-innovation"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio, engineering]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 16
+  summary: "Eight light weeks on materials that work with the body and how they are made into tissue-like parts. No prerequisites."
+  quality: 4
+  tags: [biomaterials, biofabrication]
+
+- id: "book-introduction-to-biomaterials-2e"
+  title: "Introduction to Biomaterials: Basic Theory with Engineering Applications, 2nd Edition"
+  short: "Intro to Biomaterials (2e)"
+  provider: "Cambridge University Press"
+  type: "book"
+  url: "https://www.cambridge.org/highereducation/books/introduction-to-biomaterials/92AC7C27C8DF425A068DDDAA35E6FC26"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio, engineering]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 90
+  summary: "Agrawal and co-authors link metals, polymers, ceramics and natural materials to their medical uses, then cover biocompatibility, sterilisation and drug delivery."
+  quality: 4
+  tags: [biomaterials, textbook]
+
+- id: "nptel-102106057-medical-biomaterials"
+  title: "Medical Biomaterials"
+  provider: "NPTEL (IIT Madras)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/102106057"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 45
+  summary: "Mukesh Doble's 40 lessons with assignments on the materials in implants and devices and how the body reacts to them."
+  quality: 4
+  tags: [biomaterials, implants]
+
+- id: "mit-3-051j-biomedical-materials"
+  title: "Materials for Biomedical Applications (MIT 3.051J, Spring 2006)"
+  short: "MIT 3.051J Biomaterials"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/3-051j-materials-for-biomedical-applications-spring-2006/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 120
+  summary: "An undergraduate course in biomaterials with lecture notes, seven problem sets with solutions and one solved sample final: surface chemistry, cell behaviour, biosensors and the body's response to implants."
+  quality: 4
+  tags: [biomaterials, problem-sets]
+
+- id: "nptel-102106081-tissue-engineering"
+  title: "Tissue Engineering"
+  provider: "NPTEL (IIT Madras)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/102106081"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 50
+  summary: "Vignesh Muthuvijayan's 37 lessons with assignments introduce scaffolds, cells and signals for growing tissue. Basic cell biology helps."
+  quality: 4
+  tags: [tissue-engineering]
+
+- id: "mit-2-787j-tissue-engineering-2024"
+  title: "Tissue Engineering and Organ Regeneration (MIT 2.787J, Fall 2024)"
+  short: "MIT 2.787J Tissue Eng"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/2-787j-tissue-engineering-and-organ-regeneration-fall-2024/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio, mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 110
+  summary: "Recent graduate lectures on video by Spector and Yannas: wound healing, scaffolds, and regeneration of skin, nerve, bone, cartilage, retina and heart."
+  quality: 4
+  tags: [tissue-engineering, regeneration]
+  after: [nptel-102106081-tissue-engineering]
+
+# ---- Prosthetics, orthotics and rehabilitation (3)
+
+- id: "tudelft-bio-mechatronics"
+  title: "Bio Mechatronics (TU Delft OCW)"
+  short: "TU Delft: Bio Mechatronics"
+  provider: "TU Delft OpenCourseWare"
+  type: "course"
+  note: "TU Delft replaces this site in February 2027: the link may change and the course may not move"
+  url: "https://ocw.tudelft.nl/courses/bio-mechatronics/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, robotics, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Slides and book chapters from about 2004 on gait, human motion control, artificial legs and arms, exoskeletons and rehabilitation robots, with one past exam (no answers). The basics hold; the devices shown are old."
+  quality: 4
+  tags: [prosthetics, exoskeletons, rehabilitation]
+
+- id: "opensourceleg-prosthesis-sdk"
+  title: "opensourceleg: SDK for the Open-Source Leg"
+  short: "Open-Source Leg SDK"
+  provider: "University of Michigan Neurobionics Lab"
+  type: "repo"
+  url: "https://github.com/neurobionics/opensourceleg"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, robotics, bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 20
+  summary: "Python code and tutorials for the sensors, actuators and control of a research robotic leg. Caution: powered joints can injure; test on a bench, never on a person."
+  quality: 4
+  tags: [prosthetics, robotics, python]
+
+# ---- Neural engineering (4)
+
+- id: "nijboer-brain-computer-interfacing"
+  title: "Brain-Computer Interfacing (Femke Nijboer)"
+  short: "Nijboer: BCI lectures"
+  provider: "Femke Nijboer"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLyMxBpANwU_a3nbXYoMzDOLBJKKQkutHV"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Six short university lectures from 2020 on what a brain-computer interface is, which signals it reads and who it is for. A gentle start."
+  quality: 4
+  tags: [brain-computer-interface]
+
+- id: "ucsd-modern-bci-design-kothe"
+  title: "Introduction to Modern Brain-Computer Interface Design"
+  short: "Modern BCI Design"
+  provider: "Christian Kothe, UC San Diego"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLbbCsk7MUIGcO_lZMbyymWU2UezVHNaMq"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "65 videos from about 2013 on building an EEG interface: brain processes, signal processing and machine learning, with demos in the BCILAB toolbox. The methods hold; the tools are dated. Assumes linear algebra and programming."
+  quality: 4
+  tags: [brain-computer-interface, eeg]
+
+- id: "mit-9-40-neural-computation"
+  title: "Introduction to Neural Computation (MIT 9.40, Spring 2018)"
+  short: "MIT 9.40 Neural Computation"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/9-40-introduction-to-neural-computation-spring-2018/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio, math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 140
+  summary: "Michale Fee's 20 filmed lectures with notes, problem sets and exam guides: neuron models, spectral analysis, receptive fields and networks, in MATLAB."
+  quality: 4
+  tags: [computational-neuroscience, matlab]
+
+- id: "coursera-uw-computational-neuroscience"
+  title: "Computational Neuroscience"
+  provider: "University of Washington (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/computational-neuroscience"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio, math]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 24
+  summary: "Rao and Fairhall teach how neurons encode information and how to decode it, with programming exercises. Aimed at third-year students and above."
+  quality: 4
+  tags: [computational-neuroscience]
+
+# ---- Radiotherapy and medical physics (4)
+
+- id: "coursera-lund-medical-accelerators"
+  title: "Medical Applications of Particle Accelerators (NPAP MOOC)"
+  short: "Medical Accelerators (NPAP)"
+  provider: "Lund University (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/medical-applications-particle-accelerators"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, physics, bio]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 8
+  summary: "How accelerators treat cancer and make medical isotopes, explained at a beginner's level in about eight hours by a university consortium."
+  quality: 4
+  tags: [radiotherapy, accelerators]
+
+- id: "libretexts-radiation-therapy-stiles"
+  title: "Localization and Treatment Procedures in Radiation Therapy"
+  short: "Radiation Therapy Procedures"
+  provider: "LibreTexts (University of Iowa)"
+  type: "book"
+  url: "https://med.libretexts.org/Bookshelves/Allied_Health/Localization_and_Treatment_Procedures_in_Radiation_Therapy_(Stiles)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio, physics]
+  level: "intermediate"
+  cost: "free"
+  estHours: 35
+  summary: "Jared Stiles's open textbook for student therapists: simulation, planning and delivery for each body region. For study only; clinics follow their own protocols."
+  quality: 4
+  tags: [radiotherapy, textbook]
+
+- id: "ictp-medical-physics-radiotherapy-2015"
+  title: "School on Medical Physics for Radiation Therapy (ICTP, 2015)"
+  short: "ICTP Radiotherapy Physics"
+  provider: "ICTP"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL6S8U84PCLB0JdazGAqNbwnYbQF-RV9zc"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, physics, bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "30 filmed lectures for working medical physicists: dosimetry, image guidance, brachytherapy and preventing accidents. From 2015, so newer protocols are missing."
+  quality: 4
+  tags: [radiotherapy, dosimetry, medical-physics]
+
+- id: "matrad-treatment-planning"
+  title: "matRad: Open-Source Radiation Treatment Planning"
+  short: "matRad"
+  provider: "German Cancer Research Center (DKFZ)"
+  type: "tool"
+  url: "https://github.com/e0404/matRad"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, physics, bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 20
+  summary: "Plan photon, proton, carbon and brachytherapy treatments in MATLAB with 21 worked examples. For teaching and research only: its authors say it is not for clinical use."
+  quality: 4
+  tags: [radiotherapy, simulation, matlab]
+
+# ---- Drug delivery and development (2)
+
+- id: "coursera-ucsd-drug-development"
+  title: "Drug Development"
+  provider: "UC San Diego (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/drug-development"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio, chem]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 9
+  summary: "What happens between a promising molecule and a clinic: safety studies and clinical trial phases, explained for beginners."
+  quality: 4
+  tags: [drug-development, clinical-trials]
+
+- id: "nptel-102108077-drug-delivery"
+  title: "Drug Delivery: Principles and Engineering"
+  provider: "NPTEL (IISc Bangalore)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/102108077"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio, chem]
+  level: "intermediate"
+  cost: "free"
+  estHours: 80
+  summary: "Rachit Agarwal's 63 lessons with assignments on carrying medicines to where they are needed with polymers, gels and particles. Biochemistry is recommended first."
+  quality: 4
+  tags: [drug-delivery, biomaterials]
+
+# ---- Synthetic and systems biology (3)
+
+- id: "coursera-jhu-engineering-life"
+  title: "Engineering Life: Synbio, Bioethics & Public Policy"
+  short: "Engineering Life: Synbio"
+  provider: "Johns Hopkins University (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/synbioethics"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 15
+  summary: "Who should decide how synthetic biology is used: the history of recombinant DNA rules, then gain-of-function research, biofuels and human health as cases, ending with a project on governance. Some related experience is expected."
+  quality: 4
+  tags: [synthetic-biology, bioethics]
+
+- id: "embo-ibiology-synthetic-biology-course"
+  title: "EMBO Synthetic Biology Course (iBiology)"
+  short: "iBiology Synthetic Biology"
+  provider: "iBiology Techniques"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLQFc-Dxlf4pRO8Ts6kzIPaoJV9KbQT1U2"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "Twenty videos from 2016 to 2018 by leading researchers and student groups, on programming bacteria and building new pathways. Good on principles; newer methods are missing. Needs introductory molecular biology."
+  quality: 4
+  tags: [synthetic-biology, genetic-circuits]
+
+- id: "nptel-102106068-computational-systems-biology"
+  title: "Computational Systems Biology"
+  provider: "NPTEL (IIT Madras)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/102106068"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio, math]
+  level: "intermediate"
+  cost: "free"
+  estHours: 75
+  summary: "Karthik Raman models gene, signalling and metabolic networks over 103 lessons with MATLAB labs and assignments."
+  quality: 4
+  tags: [systems-biology, modelling, matlab]
+
+# ---- Bioinformatics and AI in medicine (8)
+
+- id: "coursera-toronto-bioinformatic-methods-1"
+  title: "Bioinformatic Methods I"
+  provider: "University of Toronto (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/bioinformatics-methods-1"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, bio]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 20
+  summary: "Hands-on use of public databases and web tools: sequence alignment, family trees of genes, gene expression and protein networks. No experience needed."
+  quality: 4
+  tags: [bioinformatics]
+
+- id: "coursera-stanford-ai-in-healthcare"
+  title: "AI in Healthcare Specialization"
+  provider: "Stanford University (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/ai-healthcare"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, ai, bio]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 60
+  summary: "Stanford's beginner series on clinical data, machine learning for health and how such systems are evaluated before use in care."
+  quality: 4
+  tags: [ai-in-medicine]
+
+- id: "coursera-deeplearning-ai-for-medicine"
+  title: "AI for Medicine Specialization"
+  provider: "DeepLearning.AI (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/ai-for-medicine"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, ai, bio]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 80
+  summary: "Three programming courses on diagnosis from images, prognosis models and treatment effect estimates. Needs Python and deep learning basics."
+  quality: 4
+  tags: [ai-in-medicine, medical-imaging]
+
+- id: "paper-maier-deep-learning-medical-image"
+  title: "A Gentle Introduction to Deep Learning in Medical Image Processing"
+  short: "Gentle DL for Medical Images"
+  provider: "arXiv (Maier et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1810.05401"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, ai, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "A readable 2018 tutorial paper that explains neural networks, then their use in detection, segmentation, registration and reconstruction. Newer models are not covered."
+  quality: 4
+  tags: [ai-in-medicine, medical-imaging]
+
+- id: "nptel-102106094-medical-image-analysis"
+  title: "Medical Image Analysis"
+  provider: "NPTEL (IIT Madras)"
+  type: "course"
+  url: "https://nptel.ac.in/courses/102106094"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, ai, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "Ganapathy Krishnamurthi's 51 lessons with assignments on processing and analysing X-ray, CT and MRI scans. Needs calculus and linear algebra."
+  quality: 4
+  tags: [medical-imaging, image-processing]
+
+- id: "monai-tutorials"
+  title: "MONAI Tutorials"
+  provider: "Project MONAI"
+  type: "repo"
+  url: "https://github.com/Project-MONAI/tutorials"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, ai, bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 30
+  summary: "Runnable notebooks for medical deep learning in PyTorch: 2D and 3D segmentation, registration, generation, federated learning and deployment."
+  quality: 4
+  tags: [ai-in-medicine, medical-imaging, pytorch]
+
+- id: "paper-metrics-reloaded"
+  title: "Metrics Reloaded: Recommendations for Image Analysis Validation"
+  short: "Metrics Reloaded"
+  provider: "arXiv (Maier-Hein et al.)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2206.01653"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, ai, bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "An international expert group shows how to choose metrics that match the clinical question, and how common choices mislead. Read before judging any medical imaging model."
+  quality: 4
+  tags: [ai-in-medicine, evaluation]
+
+- id: "mit-hst-953-clinical-data-2024"
+  title: "Clinical Data Learning, Visualization, and Deployments (MIT HST.953, Fall 2024)"
+  short: "MIT HST.953 Clinical Data"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/hst-953-clinical-data-learning-visualization-and-deployments-fall-2024/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [med, ai, bio]
+  level: "advanced"
+  cost: "free"
+  estHours: 100
+  summary: "Weekly readings, three problem sets, a project brief and two slide decks on learning from hospital data, with a focus on fairness and clinical use. Needs machine learning experience and approved access to the MIMIC-III and eICU data."
+  quality: 4
+  tags: [ai-in-medicine, health-data]
