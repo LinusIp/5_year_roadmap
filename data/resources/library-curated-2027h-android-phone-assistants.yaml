@@ -1,0 +1,1295 @@
+# Android from first app to expert, controlling phones you own or are authorised to test, and building an AI assistant
+# on a phone: Kotlin and Compose, coroutines and Flow, storage and background work, hardware, testing, performance,
+# release, internals, adb and UI automation, App Intents, managed devices, speech, on-device models and phone-use agents.
+# Every automation row is for devices you own or are authorised to control, within store policy.
+# The Android Basics and Compose courses, Room, WorkManager and notification guides, Now in Android, LiteRT, MediaPipe,
+# llama.cpp, WhisperKit and the AndroidWorld paper were already in the Library (library-curated-2027b-mobile.yaml).
+# Added by the library curator on 2027-01-02; web pages opened with curl (Apple documentation matched on its DocC data),
+# YouTube videos matched on title and channel through oEmbed, GitHub rows read from shallow clones.
+
+# ---- First app and Kotlin for Android (4)
+- id: "android-codelab-first-app"
+  title: "Create your first Android app"
+  provider: "Google (Android Developers)"
+  type: "tutorial"
+  url: "https://developer.android.com/codelabs/basic-android-kotlin-compose-first-app"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "From an Android Studio template to a running app you have changed yourself: project files, text, background colour and padding in Compose, with the solution code."
+  quality: 4
+  tags: [android, beginner-path, kotlin]
+  note: "Also a lesson in Android Basics with Compose, Unit 1"
+
+- id: "android-application-fundamentals"
+  title: "Application fundamentals"
+  provider: "Google (Android Developers)"
+  type: "article"
+  url: "https://developer.android.com/guide/components/fundamentals"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "The four app components, how intents start them, and what the manifest declares: the vocabulary every later Android page assumes."
+  quality: 5
+  priority: 1
+  tags: [android, mobile, beginner-path]
+
+- id: "kotlin-koans"
+  title: "Kotlin Koans"
+  provider: "JetBrains (kotlinlang.org)"
+  type: "problems"
+  url: "https://kotlinlang.org/docs/koans.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 10
+  summary: "Kotlin syntax learned by making failing unit tests pass, online or inside IntelliJ IDEA and Android Studio; written mainly for people who know Java."
+  quality: 4
+  tags: [kotlin, beginner-path]
+
+# ---- Compose, state and architecture (5)
+- id: "android-codelab-compose-state"
+  title: "State in Jetpack Compose"
+  short: "Codelab: state in Compose"
+  provider: "Google (Android Developers)"
+  type: "tutorial"
+  url: "https://developer.android.com/codelabs/jetpack-compose-state"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1.5
+  summary: "A guided build of a small water counter and task list that shows what triggers recomposition, when to remember, and how to hoist state to a ViewModel."
+  quality: 4
+  tags: [android, kotlin, beginner-path]
+  note: "Also a lesson in Jetpack Compose for Android Developers, pathway 1"
+
+- id: "android-codelab-compose-side-effects"
+  title: "Advanced State and Side Effects in Jetpack Compose"
+  short: "Codelab: side effects"
+  provider: "Google (Android Developers)"
+  type: "tutorial"
+  url: "https://developer.android.com/codelabs/jetpack-compose-advanced-state-side-effects"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "State holders, LaunchedEffect, rememberUpdatedState, DisposableEffect, produceState and derivedStateOf, each added to a working travel app."
+  quality: 4
+  tags: [android, kotlin]
+  note: "Also a lesson in Jetpack Compose for Android Developers, pathway 3"
+
+- id: "android-activity-lifecycle"
+  title: "The activity lifecycle"
+  provider: "Google (Android Developers)"
+  type: "article"
+  url: "https://developer.android.com/guide/components/activities/activity-lifecycle"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "What the system does before and after each lifecycle callback, when it kills a process, and how to save and restore UI state in Compose."
+  quality: 5
+  priority: 1
+  tags: [android, mobile]
+
+- id: "android-hilt-guide"
+  title: "Dependency injection with Hilt"
+  provider: "Google (Android Developers)"
+  type: "tutorial"
+  url: "https://developer.android.com/training/dependency-injection/hilt-android"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Hilt from set-up to scopes: injecting Android classes, binding interfaces, providing third-party types, qualifiers and the component hierarchy."
+  quality: 4
+  tags: [android, design-patterns, kotlin]
+
+- id: "github-android-architecture-samples"
+  title: "Android Architecture Samples"
+  provider: "Google (Android, GitHub)"
+  type: "repo"
+  url: "https://github.com/android/architecture-samples"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "One to-do app built with Compose, ViewModels, Flow, a Room-backed repository and Hilt, with unit, integration and end-to-end tests: small enough to read whole. Last updated in July 2025, so check library versions."
+  quality: 4
+  tags: [android, design-patterns, testing]
+
+
+# ---- Coroutines and Flow on Android (4)
+- id: "android-codelab-coroutines-playground"
+  title: "Introduction to Coroutines in Kotlin Playground"
+  short: "Codelab: first coroutines"
+  provider: "Google (Android Developers)"
+  type: "tutorial"
+  url: "https://developer.android.com/codelabs/basic-android-kotlin-compose-coroutines-kotlin-playground"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, languages]
+  level: "intro"
+  cost: "free"
+  estHours: 1.5
+  summary: "First coroutines in the browser: suspending functions, launch and async, parallel decomposition, exceptions, cancellation and dispatchers, with no phone needed."
+  quality: 4
+  tags: [kotlin, beginner-path]
+  note: "Also a lesson in Android Basics with Compose, Unit 5"
+
+- id: "android-coroutines-best-practices"
+  title: "Best practices for coroutines in Android"
+  short: "Coroutines best practices"
+  provider: "Google (Android Developers)"
+  type: "article"
+  url: "https://developer.android.com/kotlin/coroutines/coroutines-best-practices"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Rules with good and bad code side by side: inject dispatchers, make suspend functions main-safe, create coroutines in the ViewModel, stay cancellable, avoid GlobalScope."
+  quality: 4
+  tags: [android, kotlin]
+
+- id: "android-kotlin-flows"
+  title: "Kotlin flows on Android"
+  provider: "Google (Android Developers)"
+  type: "tutorial"
+  url: "https://developer.android.com/kotlin/flow"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Producing, transforming and collecting flows across the layers of an app, catching errors, switching context and wrapping callback APIs with callbackFlow."
+  quality: 4
+  tags: [android, kotlin]
+
+- id: "android-testing-coroutines"
+  title: "Testing Kotlin coroutines on Android"
+  short: "Testing coroutines"
+  provider: "Google (Android Developers)"
+  type: "tutorial"
+  url: "https://developer.android.com/kotlin/coroutines/test"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.5
+  summary: "runTest, standard and unconfined test dispatchers, injecting them, and replacing Dispatchers.Main: the details that stop coroutine tests from being flaky."
+  quality: 4
+  tags: [android, kotlin, testing]
+
+
+# ---- Storage, background work and services (5)
+- id: "android-codelab-room"
+  title: "Persist data with Room"
+  short: "Codelab: Room"
+  provider: "Google (Android Developers)"
+  type: "tutorial"
+  url: "https://developer.android.com/codelabs/basic-android-kotlin-compose-persisting-data-room"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Building the data layer of an inventory app: entity, DAO, database, repository and a screen that saves items, starting from supplied code."
+  quality: 4
+  tags: [android, kotlin, beginner-path]
+  note: "Also a lesson in Android Basics with Compose, Unit 6"
+
+- id: "android-codelab-workmanager"
+  title: "Background Work with WorkManager"
+  short: "Codelab: WorkManager"
+  provider: "Google (Android Developers)"
+  type: "tutorial"
+  url: "https://developer.android.com/codelabs/basic-android-kotlin-compose-workmanager"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "A photo-blurring app that runs its work as a WorkManager chain, passing data between workers and reporting progress to the user."
+  quality: 4
+  tags: [android, kotlin]
+  note: "Also a lesson in Android Basics with Compose, Unit 7"
+
+- id: "android-background-tasks-overview"
+  title: "Background tasks overview"
+  provider: "Google (Android Developers)"
+  type: "article"
+  url: "https://developer.android.com/develop/background-work/background-tasks"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Decision trees for picking between coroutines, WorkManager, a foreground service and purpose-built APIs, by who started the task and when it must run."
+  quality: 4
+  tags: [android, performance]
+
+- id: "android-services-overview"
+  title: "Services overview"
+  provider: "Google (Android Developers)"
+  type: "tutorial"
+  url: "https://developer.android.com/develop/background-work/services"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "Started and bound services, choosing between a service and a thread, handling restarts, and the lifecycle callbacks each kind receives."
+  quality: 4
+  tags: [android]
+
+- id: "android-foreground-service-types"
+  title: "Foreground service types"
+  provider: "Google (Android Developers)"
+  type: "article"
+  url: "https://developer.android.com/develop/background-work/services/fgs/service-types"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "Each allowed foreground service type with its manifest entry, permission and runtime conditions, including the microphone type an always-listening app needs."
+  quality: 4
+  reference: true
+  tags: [android, voice-assistant]
+
+
+# ---- Permissions, sensors, Bluetooth and NFC (4)
+- id: "android-request-runtime-permissions"
+  title: "Request runtime permissions"
+  provider: "Google (Android Developers)"
+  type: "tutorial"
+  url: "https://developer.android.com/training/permissions/requesting"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Asking at the right moment, explaining why, handling denial and one-time grants, and the separate rules for location, with Kotlin and Java code."
+  quality: 4
+  tags: [android, kotlin]
+
+- id: "android-sensors-overview"
+  title: "Sensors Overview"
+  provider: "Google (Android Developers)"
+  type: "tutorial"
+  url: "https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, embedded]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "Listing a phone's sensors, reading events at a sensible rate, the sensor coordinate system, and when to unregister so the battery lasts."
+  quality: 4
+  tags: [android, performance]
+
+- id: "android-ble-overview"
+  title: "Bluetooth Low Energy"
+  short: "Android BLE guide"
+  provider: "Google (Android Developers)"
+  type: "tutorial"
+  url: "https://developer.android.com/develop/connectivity/bluetooth/ble/ble-overview"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, embedded]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "GATT, services and characteristics explained, then linked guides to scan, connect through a bound service, read values and receive notifications."
+  quality: 4
+  tags: [android, mobile]
+
+- id: "android-nfc-basics"
+  title: "NFC basics"
+  provider: "Google (Android Developers)"
+  type: "tutorial"
+  url: "https://developer.android.com/develop/connectivity/nfc/nfc"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, embedded]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "How Android maps a scanned tag to an app, filtering for NDEF messages, and building the common record types."
+  quality: 4
+  tags: [android, mobile]
+
+
+# ---- Widgets (1)
+- id: "android-codelab-glance"
+  title: "Create a widget with Glance"
+  short: "Codelab: Glance widget"
+  provider: "Google (Android Developers)"
+  type: "tutorial"
+  url: "https://developer.android.com/codelabs/glance"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "Adding a home-screen widget to an existing app: layout, dynamic colour, an empty state, a configuration screen and updates when new data arrives."
+  quality: 4
+  tags: [android, kotlin]
+
+
+# ---- Testing and accessibility (3)
+- id: "android-codelab-compose-testing"
+  title: "Testing in Jetpack Compose"
+  short: "Codelab: Compose UI tests"
+  provider: "Google (Android Developers)"
+  type: "tutorial"
+  url: "https://developer.android.com/codelabs/jetpack-compose-testing"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "Compose UI tests on the Rally app: testing a composable alone, printing the semantics tree, merged and unmerged nodes, and synchronisation."
+  quality: 4
+  tags: [android, testing]
+  note: "Also a lesson in Jetpack Compose for Android Developers, pathway 4"
+
+- id: "android-codelab-compose-accessibility"
+  title: "Accessibility in Jetpack Compose"
+  short: "Codelab: accessible Compose"
+  provider: "Google (Android Developers)"
+  type: "tutorial"
+  url: "https://developer.android.com/codelabs/jetpack-compose-accessibility"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "Fixing a news app with TalkBack running: touch targets, click labels, custom actions, content descriptions, headings, merging and state descriptions."
+  quality: 4
+  tags: [android, accessibility, testing]
+  note: "Also a lesson in Jetpack Compose for Android Developers, pathway 4"
+
+- id: "maestro-mobile-testing"
+  title: "Maestro"
+  provider: "mobile.dev (GitHub)"
+  type: "tool"
+  url: "https://github.com/mobile-dev-inc/Maestro"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, devops]
+  level: "intro"
+  cost: "free"
+  estHours: 5
+  summary: "End-to-end tests for Android, iOS and web apps written as short YAML flows, with automatic waiting and an MCP server; for devices you own or are authorised to control."
+  quality: 4
+  tags: [testing, phone-automation, mcp, mobile]
+
+
+# ---- Performance, battery and heat (3)
+- id: "android-codelab-compose-performance"
+  title: "Practical performance problem solving in Jetpack Compose"
+  short: "Codelab: Compose performance"
+  provider: "Google (Android Developers)"
+  type: "tutorial"
+  url: "https://developer.android.com/codelabs/jetpack-compose-performance"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "A deliberately slow app repaired step by step from system traces: heavy composables, needless subcompositions, skipped frames and unstable list items."
+  quality: 4
+  tags: [android, performance]
+  note: "Also a lesson in Jetpack Compose for Android Developers, pathway 4"
+
+- id: "perfetto-docs"
+  title: "Perfetto documentation"
+  provider: "Google (Perfetto, GitHub)"
+  type: "tutorial"
+  url: "https://github.com/google/perfetto/tree/main/docs"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 15
+  summary: "From what tracing is to querying Android traces with SQL: recording, CPU scheduling, and a case study that hunts Java and native memory leaks."
+  quality: 5
+  priority: 1
+  tags: [android, performance]
+
+- id: "android-thermal-api"
+  title: "Thermal API"
+  provider: "Google (Android Developers)"
+  type: "tutorial"
+  url: "https://developer.android.com/games/optimize/adpf/thermal"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.5
+  summary: "Reading thermal headroom and lowering work before the phone throttles: written for games, and just as useful for apps that run models for minutes at a time."
+  quality: 4
+  tags: [android, performance, on-device-ai]
+
+
+# ---- Release, policy and security (3)
+- id: "android-publish-your-app"
+  title: "Publish your app"
+  provider: "Google (Android Developers)"
+  type: "article"
+  url: "https://developer.android.com/studio/publish"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, devops]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Getting a build ready for release (signing, cleaning, testing) and the ways to ship it: a store, a website or directly to users."
+  quality: 4
+  tags: [android, beginner-path]
+
+- id: "android-core-app-quality"
+  title: "Core app quality guidelines"
+  provider: "Google (Android Developers)"
+  type: "article"
+  url: "https://developer.android.com/docs/quality-guidelines/core-app-quality"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "A numbered checklist of what a good app does, with the matching test procedures: navigation, state, permissions, stability, security and Play policy."
+  quality: 4
+  reference: true
+  tags: [android, testing, accessibility]
+
+- id: "android-play-policy-timeline"
+  title: "Google Play Policies"
+  short: "Play policy timeline"
+  provider: "Google (Android Developers)"
+  type: "article"
+  url: "https://developer.android.com/distribute/play-policies"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Dated list of coming Google Play deadlines and recent policy updates: developer verification, foreground services, contacts, location, call logs, memory limits and AppFunctions. It does not cover accessibility-service rules."
+  quality: 4
+  reference: true
+  tags: [android, performance]
+
+
+# ---- Android internals (5)
+- id: "android-platform-architecture"
+  title: "Platform architecture"
+  provider: "Google (Android Developers)"
+  type: "article"
+  url: "https://developer.android.com/guide/platform"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "The Android stack from the Linux kernel through the HAL, ART and native libraries to the framework: the map to hold before reading platform source."
+  quality: 4
+  tags: [android, beginner-path]
+
+- id: "android-aidl-guide"
+  title: "Android Interface Definition Language (AIDL)"
+  short: "AIDL guide"
+  provider: "Google (Android Developers)"
+  type: "tutorial"
+  url: "https://developer.android.com/develop/background-work/services/aidl"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Writing a Binder interface between processes: the .aidl file, the generated stub, threading rules, passing Parcelables and calling a remote service."
+  quality: 4
+  tags: [android, distributed-systems]
+
+- id: "binder-deep-dive-abs-2013"
+  title: "Android Builders Summit 2013 - Deep Dive into Android IPC/Binder Framework"
+  short: "Binder deep dive (talk)"
+  provider: "The Linux Foundation (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=NWhyADzgoiI"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Aleksandar Gargenta's conference talk on how Binder carries calls between Android processes; from 2013, so check details against current source."
+  quality: 4
+  tags: [android, distributed-systems]
+
+- id: "aosp-init-readme"
+  title: "Android Init Language"
+  provider: "Android Open Source Project (GitHub mirror)"
+  type: "article"
+  url: "https://github.com/aosp-mirror/platform_system_core/blob/main/init/README.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "The platform's own description of init .rc files: actions, triggers, services and their options, boot stages and debugging, for anyone changing an AOSP build. This GitHub mirror stops at March 2025."
+  quality: 4
+  reference: true
+  tags: [android]
+
+- id: "arxiv-1904-05572"
+  title: "The Android Platform Security Model (2023)"
+  short: "Android security model"
+  provider: "Mayrhofer et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1904.05572"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "The engineers behind Android security set out its threat model and multi-party consent rule, and map sandboxing, permissions and verified boot onto them."
+  quality: 5
+  priority: 1
+  tags: [android]
+
+
+# ---- Controlling your own phone: adb, UI automation, accessibility services (5)
+- id: "android-adb-guide"
+  title: "Android Debug Bridge (adb)"
+  short: "adb guide"
+  provider: "Google (Android Developers)"
+  type: "tutorial"
+  url: "https://developer.android.com/tools/adb"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "The reference for adb: pairing over Wi-Fi, installing apps, copying files, and the am, pm and dpm shell commands, screenshots and recording; for devices you own or are authorised to control."
+  quality: 5
+  priority: 1
+  tags: [android, phone-automation]
+
+- id: "scrcpy"
+  title: "scrcpy"
+  provider: "Genymobile (GitHub)"
+  type: "tool"
+  url: "https://github.com/Genymobile/scrcpy"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Mirrors an Android phone to the computer over USB or Wi-Fi and controls it by mouse and keyboard, without root or an installed app; for devices you own or are authorised to control."
+  quality: 5
+  priority: 1
+  tags: [android, phone-automation]
+
+- id: "android-ui-automator"
+  title: "Write automated tests with UI Automator"
+  short: "UI Automator guide"
+  provider: "Google (Android Developers)"
+  type: "tutorial"
+  url: "https://developer.android.com/training/testing/other-components/ui-automator"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The Kotlin API that drives any app on screen: finding elements, waiting for stable UI, handling dialogs, several windows and screenshots; for devices you own or are authorised to control."
+  quality: 4
+  tags: [android, phone-automation, testing]
+
+- id: "appium"
+  title: "Appium"
+  provider: "Appium project (GitHub)"
+  type: "tool"
+  url: "https://github.com/appium/appium"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "The open WebDriver-based standard for automating native, hybrid and web apps on Android, iOS and more, in several languages; for devices you own or are authorised to control."
+  quality: 5
+  priority: 1
+  tags: [testing, phone-automation, mobile]
+
+- id: "android-accessibility-service-guide"
+  title: "Create an accessibility service"
+  short: "Accessibility service guide"
+  provider: "Google (Android Developers)"
+  type: "tutorial"
+  url: "https://developer.android.com/guide/topics/ui/accessibility/service"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "How an assistive service reads the screen, acts and performs gestures for a user who turned it on. Only for real assistive tools, for devices you own or are authorised to control."
+  quality: 4
+  tags: [android, accessibility, phone-automation]
+
+
+# ---- Intents, app actions and iOS Shortcuts (6)
+- id: "android-intents-filters"
+  title: "Intents and intent filters"
+  provider: "Google (Android Developers)"
+  type: "tutorial"
+  url: "https://developer.android.com/guide/components/intents-filters"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "Explicit and implicit intents, how filters are matched, pending intents, and detecting unsafe launches: the sanctioned way for one app to ask another to act."
+  quality: 5
+  priority: 1
+  tags: [android, mobile]
+
+- id: "android-app-shortcuts"
+  title: "App shortcuts overview"
+  provider: "Google (Android Developers)"
+  type: "article"
+  url: "https://developer.android.com/develop/ui/compose/system/shortcuts"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Static, dynamic and pinned launcher shortcuts, and declaring capabilities in shortcuts.xml so that an assistant can offer the same actions."
+  quality: 4
+  tags: [android, voice-assistant]
+
+- id: "apple-app-intents-docs"
+  title: "App Intents"
+  provider: "Apple (Apple Developer)"
+  type: "article"
+  url: "https://developer.apple.com/documentation/appintents"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "The framework that offers an app's actions and content to Siri, Spotlight, Shortcuts, widgets and Apple Intelligence; the supported route to automating iOS, for devices you own or are authorised to control."
+  quality: 5
+  priority: 1
+  reference: true
+  tags: [mobile, phone-automation, voice-assistant]
+
+- id: "wwdc25-get-to-know-app-intents"
+  title: "Get to know App Intents"
+  provider: "Apple (Apple Developer)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2025/244/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "A ground-up introduction to intents, entities, queries and App Shortcuts, adding each to a sample app until it works from Spotlight and the Action button."
+  quality: 4
+  tags: [mobile, voice-assistant]
+
+- id: "wwdc26-app-available-to-siri"
+  title: "Code-along: Make your app available to Siri"
+  short: "Code-along: app for Siri"
+  provider: "Apple (Apple Developer)"
+  type: "tutorial"
+  url: "https://developer.apple.com/videos/play/wwdc2026/344/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Adopting App Schemas in an Xcode calendar project so people can ask about events and schedule them by voice, with Spotlight indexing and on-screen context."
+  quality: 4
+  tags: [mobile, voice-assistant, on-device-ai]
+
+- id: "wwdc25-ui-automation-xcode"
+  title: "Record, replay, and review: UI automation with Xcode"
+  short: "UI automation with Xcode"
+  provider: "Apple (Apple Developer)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2025/344/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Recording an iOS interface test, replaying it across locales and devices with test plans, and reviewing the video; for devices you own or are authorised to control."
+  quality: 4
+  tags: [testing, phone-automation, mobile]
+
+
+# ---- Managed and dedicated devices (2)
+- id: "android-build-dpc"
+  title: "Build a device policy controller"
+  short: "Build a device policy app"
+  provider: "Google (Android Developers)"
+  type: "tutorial"
+  url: "https://developer.android.com/work/dpc/build-dpc"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Creating a work profile, setting policies and sending managed configurations from your own controller app. Google no longer registers new custom controllers with its Play EMM API, so use it to learn; for devices you own or are authorised to control."
+  quality: 4
+  tags: [android, phone-automation]
+
+- id: "github-android-testdpc"
+  title: "Test Device Policy Control (Test DPC) App"
+  short: "Test DPC"
+  provider: "Google (GitHub)"
+  type: "repo"
+  url: "https://github.com/googlesamples/android-testdpc"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "Google's sample device-owner app, for trying nearly every enterprise policy API on a factory-reset test phone; for devices you own or are authorised to control."
+  quality: 4
+  tags: [android, phone-automation, testing]
+
+
+# ---- Assistant APIs, app functions and system agents (5)
+- id: "android-assist-api"
+  title: "Optimizing Contextual Content for the Assistant"
+  short: "Android Assist API"
+  provider: "Google (Android Developers)"
+  type: "tutorial"
+  url: "https://developer.android.com/training/articles/assistant"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "How the user's chosen assistant app gets text, a screenshot and structured context from the screen, what a source app can add, and how to write your own assistant."
+  quality: 4
+  tags: [android, voice-assistant]
+
+- id: "android-voice-interaction-service"
+  title: "VoiceInteractionService"
+  provider: "Google (Android Developers)"
+  type: "article"
+  url: "https://developer.android.com/reference/android/service/voice/VoiceInteractionService"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "Reference for the service behind a phone's default assistant: kept running by the system for hotwords, while the heavy UI lives in a separate session process."
+  quality: 4
+  reference: true
+  tags: [android, voice-assistant]
+
+- id: "android-appfunctions-overview"
+  title: "Overview of AppFunctions"
+  short: "AppFunctions (Android MCP)"
+  provider: "Google (Android Developers)"
+  type: "article"
+  url: "https://developer.android.com/ai/appfunctions"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Android's on-device counterpart to MCP (Android 16 and later), still an experimental preview that may change: apps declare functions that authorised agents find and call, and callers need a permission."
+  quality: 4
+  tags: [android, mcp, on-device-ai]
+
+- id: "github-android-appfunctions-samples"
+  title: "AppFunctions Samples"
+  provider: "Google (Android, GitHub)"
+  type: "repo"
+  url: "https://github.com/android/appfunctions"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "A chat app that exposes sending, searching and calling as app functions, plus a testing agent to call them: both ends of tool use on one phone."
+  quality: 4
+  tags: [android, mcp]
+
+- id: "android-computer-control"
+  title: "Android Computer Control"
+  provider: "Google (Android Developers)"
+  type: "article"
+  url: "https://developer.android.com/ai/computer-control"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.5
+  summary: "Early look at the framework that lets a maker's preinstalled assistant operate other apps on a virtual display, with consent and hand-over. Ordinary apps cannot get the permission; for devices you own or are authorised to control."
+  quality: 4
+  tags: [android, phone-automation]
+
+
+# ---- Hearing and speaking: wake words, recognition, speech (7)
+- id: "openwakeword"
+  title: "openWakeWord"
+  provider: "David Scripka (GitHub)"
+  type: "tool"
+  url: "https://github.com/dscripka/openWakeWord"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Wake-word detection with pretrained phrases and a notebook that trains your own from synthetic speech; runs on small computers. The code is Apache 2.0, but the supplied models are for non-commercial use only."
+  quality: 4
+  tags: [voice-assistant, on-device-ai]
+
+- id: "arxiv-2005-06720"
+  title: "Streaming keyword spotting on mobile devices"
+  short: "Streaming keyword spotting"
+  provider: "Rybakov et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2005.06720"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Turns keyword-spotting networks into streaming ones and compares their latency and accuracy on phones: the engineering behind always-listening wake words."
+  quality: 4
+  tags: [voice-assistant, on-device-ai, performance]
+
+- id: "android-speech-recognizer"
+  title: "SpeechRecognizer"
+  provider: "Google (Android Developers)"
+  type: "article"
+  url: "https://developer.android.com/reference/android/speech/SpeechRecognizer"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Reference for Android's built-in speech recognition, including the on-device recognizer, language model downloads and every error code."
+  quality: 4
+  reference: true
+  tags: [android, voice-assistant, on-device-ai]
+
+- id: "android-text-to-speech"
+  title: "TextToSpeech"
+  provider: "Google (Android Developers)"
+  type: "article"
+  url: "https://developer.android.com/reference/android/speech/tts/TextToSpeech"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "Reference for speaking text with the phone's installed engine: initialising it, languages and voices, queueing, rate, and writing speech to a file."
+  quality: 4
+  reference: true
+  tags: [android, voice-assistant]
+
+- id: "apple-speech-analyzer-sample"
+  title: "Bringing advanced speech-to-text capabilities to your app"
+  short: "SpeechAnalyzer sample"
+  provider: "Apple (Apple Developer)"
+  type: "tutorial"
+  url: "https://developer.apple.com/documentation/speech/bringing-advanced-speech-to-text-capabilities-to-your-app"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "A sample app that adds live transcription on iOS with SpeechAnalyzer, Apple's newer speech-to-text API."
+  quality: 4
+  tags: [mobile, voice-assistant, on-device-ai]
+
+- id: "moonshine-voice"
+  title: "Moonshine Voice"
+  provider: "Moonshine AI (GitHub)"
+  type: "repo"
+  url: "https://github.com/moonshine-ai/moonshine"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "On-device toolkit for live voice agents on Android, iOS and desktop: small streaming recognition models and text to speech, with no account or API key."
+  quality: 4
+  tags: [voice-assistant, on-device-ai, mobile]
+
+- id: "github-dicio-android"
+  title: "Dicio assistant"
+  short: "Dicio (open assistant)"
+  provider: "Stypox (GitHub)"
+  type: "repo"
+  url: "https://github.com/Stypox/dicio-android"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 15
+  summary: "A working open-source Android voice assistant to read end to end: openWakeWord, Vosk recognition, skills for timers, calls and apps, and spoken replies."
+  quality: 4
+  tags: [android, voice-assistant, on-device-ai, kotlin]
+
+
+# ---- On-device models and tool calling (8)
+- id: "android-ai-solution-guide"
+  title: "Find the right AI/ML solution for your feature"
+  short: "Choosing AI on Android"
+  provider: "Google (Android Developers)"
+  type: "article"
+  url: "https://developer.android.com/ai/overview"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Decides between ML Kit, Gemini Nano, LiteRT, MediaPipe, cloud models and AppFunctions by where the feature runs and what it must produce."
+  quality: 4
+  tags: [android, on-device-ai, beginner-path]
+
+- id: "mlkit-genai-quickstart"
+  title: "ML Kit GenAI APIs Quickstart"
+  provider: "Google (ML Kit, GitHub)"
+  type: "repo"
+  url: "https://github.com/googlesamples/mlkit/tree/master/android/genai"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "A runnable Android app for the GenAI APIs: summarise, proofread, rewrite, describe an image and send a free-form prompt, all on the device."
+  quality: 4
+  tags: [android, on-device-ai, kotlin]
+
+- id: "github-android-ai-samples"
+  title: "Android AI Samples"
+  provider: "Google (Android, GitHub)"
+  type: "repo"
+  url: "https://github.com/android/ai-samples"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 12
+  summary: "JetPacker, a travel app with an on-device assistant that calls Room queries as tools, plus a catalogue of single-purpose Gemini, hybrid and ML Kit samples."
+  quality: 4
+  tags: [android, on-device-ai, kotlin]
+
+- id: "executorch-llm-android-demo"
+  title: "ExecuTorch LLM Android Demo App"
+  short: "ExecuTorch Android LLM app"
+  provider: "PyTorch (GitHub)"
+  type: "repo"
+  url: "https://github.com/meta-pytorch/executorch-examples/tree/main/llm/android/LlamaDemo"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "Export Llama, Qwen or Gemma, pick a CPU, Qualcomm or MediaTek delegate, push the model to a phone and chat with it through ExecuTorch's Java API."
+  quality: 4
+  tags: [android, on-device-ai, performance]
+
+- id: "apple-foundation-models-tool-calling"
+  title: "Expanding generation with tool calling"
+  short: "Foundation Models tools"
+  provider: "Apple (Apple Developer)"
+  type: "tutorial"
+  url: "https://developer.apple.com/documentation/foundationmodels/expanding-generation-with-tool-calling"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "Defining Swift tools with typed arguments that Apple's on-device model can call for data or actions, and handling the errors."
+  quality: 4
+  tags: [mobile, on-device-ai, voice-assistant]
+
+- id: "wwdc25-foundation-models-code-along"
+  title: "Code-along: Bring on-device AI to your app using the Foundation Models framework"
+  short: "Foundation Models code-along"
+  provider: "Apple (Apple Developer)"
+  type: "tutorial"
+  url: "https://developer.apple.com/videos/play/wwdc2025/259/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Adding Apple's on-device language model to a SwiftUI app step by step, starting from the basics of the Foundation Models framework."
+  quality: 4
+  tags: [mobile, on-device-ai]
+
+- id: "arxiv-2409-00608"
+  title: "TinyAgent: Function Calling at the Edge"
+  short: "TinyAgent"
+  provider: "Erdogan et al. (EMNLP 2024 demo)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2409.00608"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Trains small models to call functions reliably on a personal device, with generated data, tool retrieval and quantisation: a recipe for a local assistant."
+  quality: 4
+  tags: [on-device-ai, voice-assistant]
+
+- id: "arxiv-2403-12844"
+  title: "MELTing point: Mobile Evaluation of Language Transformers"
+  short: "MELT: LLMs on phones"
+  provider: "Laskaridis et al. (MobiCom 2024)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2403.12844"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Measures language models on real phones and edge boards: speed, memory, energy and heat, and what quantisation costs in accuracy."
+  quality: 4
+  tags: [on-device-ai, performance, mobile]
+
+
+# ---- Phone-use agents: systems, benchmarks, safety and privacy (10)
+- id: "github-android-world"
+  title: "AndroidWorld (environment and code)"
+  short: "AndroidWorld code"
+  provider: "Google Research (GitHub)"
+  type: "repo"
+  url: "https://github.com/google-research/android_world"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 12
+  summary: "The benchmark's runnable environment: 116 parameterised tasks in 20 apps on an emulator, with automatic scoring and a slot for your own agent; for devices you own or are authorised to control."
+  quality: 5
+  priority: 1
+  tags: [android, phone-automation, testing]
+
+- id: "mobile-mcp"
+  title: "Mobile Next MCP server"
+  short: "mobile-mcp"
+  provider: "Mobile Next (GitHub)"
+  type: "tool"
+  url: "https://github.com/mobile-next/mobile-mcp"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Lets an MCP client see and tap Android and iOS devices, simulators and emulators through the accessibility tree; for devices you own or are authorised to control."
+  quality: 4
+  tags: [mcp, phone-automation, mobile, agentic-coding]
+
+- id: "arxiv-2504-19838"
+  title: "LLM-Powered GUI Agents in Phone Automation: Surveying Progress and Prospects"
+  short: "Survey: phone GUI agents"
+  provider: "Liu et al. (TMLR 2025)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2504.19838"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "The way into the field: from scripts to language-model agents, with a taxonomy of frameworks, models, datasets and benchmarks, and the open problems; for devices you own or are authorised to control."
+  quality: 4
+  tags: [phone-automation, mobile]
+
+- id: "arxiv-2312-13771"
+  title: "AppAgent: Multimodal Agents as Smartphone Users"
+  short: "AppAgent"
+  provider: "Zhang et al. (CHI 2025)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2312.13771"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "An early agent that learns an app by exploring or watching a demonstration, writes its own notes, then taps and swipes from screenshots; for devices you own or are authorised to control."
+  quality: 4
+  tags: [phone-automation, mobile]
+
+- id: "arxiv-2512-19432"
+  title: "MobileWorld: Benchmarking Autonomous Mobile Agents in Agent-User Interactive and MCP-Augmented Environments"
+  short: "MobileWorld"
+  provider: "Kong et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2512.19432"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Agents pass 90% on AndroidWorld but reach at most 51.7% here: longer tasks across apps, vague requests that need a question, and MCP tools. Phone control is for devices you own or are authorised to control."
+  quality: 4
+  tags: [phone-automation, mcp, android]
+
+- id: "arxiv-2602-06075"
+  title: "MemGUI-Bench: Benchmarking Memory of Mobile GUI Agents in Dynamic Environments"
+  short: "MemGUI-Bench"
+  provider: "Liu et al. (ACM MM 2026)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2602.06075"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Tests what phone agents remember within a task and across sessions, which older benchmarks barely measure, and classifies how they fail; for devices you own or are authorised to control."
+  quality: 4
+  tags: [phone-automation, mobile]
+
+- id: "arxiv-2410-17520"
+  title: "MobileSafetyBench: Evaluating Safety of Autonomous Agents in Mobile Device Control"
+  short: "MobileSafetyBench"
+  provider: "Lee et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2410.17520"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Emulator tasks that check whether a phone agent avoids harmful or private actions, including instructions planted in messages it reads; for devices you own or are authorised to control."
+  quality: 4
+  tags: [phone-automation, android, testing]
+
+- id: "arxiv-2604-00986"
+  title: "Do Phone-Use Agents Respect Your Privacy?"
+  provider: "Tang et al. (arXiv, work in progress)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2604.00986"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "MyPhoneBench checks asking for permission, sharing the minimum and user-controlled memory by recording what an agent types into each form; for devices you own or are authorised to control."
+  quality: 4
+  tags: [phone-automation, mobile]
+
+- id: "arxiv-2401-05459"
+  title: "Personal LLM Agents: Insights and Survey about the Capability, Efficiency and Security"
+  short: "Survey: personal agents"
+  provider: "Li et al. (arXiv)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2401.05459"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "A survey of assistants tied to personal data and devices: what they can do, making them efficient enough for a phone, and keeping them safe."
+  quality: 4
+  tags: [voice-assistant, on-device-ai]
+
+- id: "wwdc26-secure-agentic-features"
+  title: "Secure your app: mitigate risks to agentic features"
+  short: "Securing agentic features"
+  provider: "Apple (Apple Developer)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2026/347/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Threat-modelling an assistant feature against indirect prompt injection, then adding confirmations, safer prompts and authentication in App Intents."
+  quality: 4
+  tags: [mobile, voice-assistant, on-device-ai]

@@ -1,0 +1,1377 @@
+# Shipping software and building for phones and desktops: Linux, containers, Kubernetes, CI/CD, infrastructure as code,
+# GitOps, platform engineering, observability and reliability, cloud fundamentals and cost, networking and DNS; then
+# Android and Kotlin Multiplatform, iOS with Swift and SwiftUI, React Native and Expo, Flutter, and desktop apps.
+# It fills gaps around library-curated-cloud-stack.yaml and the other mobile, CI/CD and packaging shelves; the Android
+# assistants shelf (library-curated-2027h-android-phone-assistants.yaml) holds the rest of Android.
+# Added by the library curator on 2027-01-02. Web pages were opened with curl (Apple documentation in its Markdown form),
+# GitHub rows read from shallow clones, YouTube videos matched on title and channel through oEmbed. Where a project's
+# documentation site is not reachable here, the row links the documentation source in the project's own repository.
+# 85 rows.
+
+# ---- Linux for developers (2)
+
+- id: "fcc-linux-handbook"
+  title: "Learn Linux for Beginners: From Basics to Advanced Techniques"
+  short: "Learn Linux for Beginners"
+  provider: "freeCodeCamp (Zaira Hira)"
+  type: "book"
+  url: "https://www.freecodecamp.org/news/learn-linux-for-beginners-book-basic-to-advanced/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 12
+  summary: "A free handbook from first shell commands to Vim, Bash scripting and system administration, with every example shown on Ubuntu 22.04."
+  quality: 4
+  tags: [operating-systems, beginner-path, linux]
+
+- id: "ubuntu-server-docs"
+  title: "Ubuntu OS documentation"
+  provider: "Canonical"
+  type: "tutorial"
+  url: "https://ubuntu.com/os/docs/latest/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Canonical's reference for running Ubuntu, servers included: networking, security, storage, services and backups. It took over from the separate Ubuntu Server documentation in December 2026, and the site is still being finished."
+  reference: true
+  quality: 4
+  tags: [operating-systems, linux]
+
+# ---- Containers and Docker (3)
+
+- id: "devops-directive-docker"
+  title: "Complete Docker Course - From BEGINNER to PRO! (Learn Containers)"
+  short: "Complete Docker Course"
+  provider: "DevOps Directive (Sid Palas)"
+  type: "course"
+  url: "https://www.youtube.com/watch?v=RqTEHSBrYFw"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 10
+  summary: "Containers from cgroups and namespaces to image building, registries, security and deployment, around one web app; the companion repository has a folder per lesson."
+  quality: 4
+  tags: [containers, beginner-path, docker]
+
+- id: "docker-build-attestations"
+  title: "Build attestations"
+  provider: "Docker"
+  type: "article"
+  url: "https://docs.docker.com/build/metadata/attestations/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "What BuildKit can record about an image as it is built, the software bill of materials and the provenance, and how to inspect both later."
+  quality: 4
+  tags: [containers, supply-chain]
+  after: [docker-build-best-practices]
+
+- id: "docker-awesome-compose"
+  title: "Awesome Compose"
+  provider: "Docker"
+  type: "repo"
+  url: "https://github.com/docker/awesome-compose"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Runnable Compose files for common stacks (React with Express and MySQL, Flask with Redis, Go with Nginx and MySQL) to study and adapt; for local development, not production."
+  quality: 4
+  tags: [containers, docker]
+
+# ---- Kubernetes (10)
+
+- id: "devops-directive-kubernetes"
+  title: "Complete Kubernetes Course - From BEGINNER to PRO"
+  short: "Complete Kubernetes Course"
+  provider: "DevOps Directive (Sid Palas)"
+  type: "course"
+  url: "https://www.youtube.com/watch?v=2T86xAtR6Fo"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "From the built-in resource types to Helm, deploying a three-tier demo app, operators and supporting tools; the companion repository holds the manifests for each section."
+  quality: 4
+  tags: [kubernetes, beginner-path]
+  after: [devops-directive-docker]
+
+- id: "k8s-config-good-practices"
+  title: "Kubernetes Configuration Good Practices"
+  provider: "Kubernetes blog"
+  type: "article"
+  url: "https://kubernetes.io/blog/2025/11/25/configuration-good-practices/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "The project's own advice (November 2025) on manifests: current API versions, files in version control, labels, Services before workloads, and avoiding bare Pods."
+  quality: 4
+  tags: [kubernetes]
+
+- id: "k8s-probes"
+  title: "Configure Liveness, Readiness and Startup Probes"
+  short: "Configure probes"
+  provider: "Kubernetes documentation"
+  type: "tutorial"
+  url: "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Hands-on manifests for command, HTTP, TCP and gRPC probes, and how the three kinds differ when an app is slow to start or stops answering."
+  quality: 4
+  tags: [kubernetes, debugging]
+
+- id: "k8s-resource-management"
+  title: "Resource Management for Pods and Containers"
+  provider: "Kubernetes documentation"
+  type: "article"
+  url: "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "How CPU and memory requests drive scheduling and limits are enforced on the node, with the units, and what to check when a container is killed or a Pod stays pending."
+  quality: 4
+  tags: [kubernetes, performance]
+
+- id: "k8s-hpa-walkthrough"
+  title: "HorizontalPodAutoscaler Walkthrough"
+  provider: "Kubernetes documentation"
+  type: "tutorial"
+  url: "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Deploy a small server, generate load and watch the replica count rise and fall, then autoscale on several and custom metrics."
+  quality: 4
+  tags: [kubernetes, performance]
+  after: [k8s-resource-management]
+
+- id: "k8s-kustomize-task"
+  title: "Declarative Management of Kubernetes Objects Using Kustomize"
+  short: "Kustomize in kubectl"
+  provider: "Kubernetes documentation"
+  type: "tutorial"
+  url: "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Bases, overlays, patches and generated ConfigMaps with the Kustomize built into kubectl: the usual way to vary one app across environments without templates."
+  quality: 4
+  tags: [kubernetes]
+
+- id: "k8s-gateway-api-concept"
+  title: "Gateway API"
+  provider: "Kubernetes documentation"
+  type: "article"
+  url: "https://kubernetes.io/docs/concepts/services-networking/gateway/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The successor to Ingress: GatewayClass, Gateway and HTTPRoute, who owns each, and how a request flows through them."
+  quality: 4
+  tags: [kubernetes, networking]
+
+- id: "gateway-api-migrate-ingress"
+  title: "Migrating from Ingress"
+  provider: "Kubernetes SIG Network (Gateway API)"
+  type: "tutorial"
+  url: "https://github.com/kubernetes-sigs/gateway-api/blob/main/site/content/en/guides/getting-started/migrating-from-ingress.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Maps Ingress features to Gateway API and converts one example by hand. It does not cover a live migration; users of Ingress NGINX, retired in March 2026, should also read the separate guide it links."
+  quality: 4
+  tags: [kubernetes, networking]
+  after: [k8s-gateway-api-concept]
+
+- id: "k8s-network-policy-recipes"
+  title: "Kubernetes Network Policy Recipes"
+  provider: "Ahmet Alp Balkan"
+  type: "practice"
+  url: "https://github.com/ahmetb/kubernetes-network-policy-recipes"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Short exercises with YAML you can copy and test: deny all traffic to an app, allow one namespace, restrict egress, each with the commands that prove it works."
+  quality: 4
+  tags: [kubernetes, networking]
+
+- id: "eks-workshop-v2"
+  title: "Amazon Elastic Kubernetes Service Workshop"
+  short: "Amazon EKS Workshop"
+  provider: "AWS"
+  type: "practice"
+  url: "https://github.com/aws-samples/eks-workshop-v2"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "advanced"
+  cost: "free"
+  note: "Free material; the AWS resources it creates are billed"
+  estHours: 25
+  summary: "Modular labs on one sample shop: autoscaling, GitOps, observability, storage, security and troubleshooting on EKS. Running it in your own AWS account costs money."
+  quality: 4
+  tags: [kubernetes, cloud]
+  after: [devops-directive-kubernetes]
+
+# ---- CI/CD and release (4)
+
+- id: "devops-directive-github-actions"
+  title: "Complete GitHub Actions Course - From BEGINNER to PRO"
+  short: "GitHub Actions course"
+  provider: "DevOps Directive (Sid Palas)"
+  type: "course"
+  url: "https://www.youtube.com/watch?v=Xwpi0ITkL3U"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 10
+  summary: "Workflows, events, secrets, caching, runners, authoring composite, JavaScript and container actions, and a capstone project; code in a maintained companion repository."
+  quality: 4
+  tags: [ci-cd, beginner-path, github-actions]
+
+- id: "nektos-act"
+  title: "act: run your GitHub Actions locally"
+  provider: "nektos"
+  type: "tool"
+  url: "https://github.com/nektos/act"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Runs workflow files on your own machine in Docker containers, so you can test a change to a pipeline without a commit and a push for each try."
+  quality: 4
+  tags: [ci-cd, github-actions]
+  after: [devops-directive-github-actions]
+
+- id: "fowler-canary-release"
+  title: "Canary Release"
+  provider: "Martin Fowler (Danilo Sato)"
+  type: "article"
+  url: "https://martinfowler.com/bliki/CanaryRelease.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Why and how to send a new version to a small share of users first, how it compares with blue-green, and the problem of running two versions against one database."
+  quality: 4
+  tags: [ci-cd, architecture]
+
+- id: "fastlane-docs"
+  title: "fastlane docs"
+  provider: "fastlane"
+  type: "tutorial"
+  url: "https://github.com/fastlane/docs/tree/master/docs"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Setup guides for automating iOS and Android releases: tests, screenshots, code signing, TestFlight and Play uploads, plus React Native and Flutter."
+  quality: 4
+  tags: [mobile, ci-cd]
+
+# ---- Infrastructure as code (7)
+
+- id: "devops-directive-terraform"
+  title: "Complete Terraform Course - From BEGINNER to PRO! (Learn Infrastructure as Code)"
+  short: "Complete Terraform Course"
+  provider: "DevOps Directive (Sid Palas)"
+  type: "course"
+  url: "https://www.youtube.com/watch?v=7xngnjfIlK4"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 8
+  summary: "Builds a web app on AWS in stages: remote state, variables, modules, several environments, testing and CI/CD. The ideas hold, but the code was last updated in January 2023 (AWS provider 3, DynamoDB state locking), so expect to adapt it."
+  quality: 4
+  tags: [infrastructure-as-code, beginner-path, terraform]
+
+- id: "terraform-best-practices-book"
+  title: "Terraform Best Practices"
+  provider: "Anton Babenko"
+  type: "book"
+  url: "https://github.com/antonbabenko/terraform-best-practices"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "A free short book by a maintainer of widely used AWS modules: code structure for small to large estates, naming and style, and which advice is settled and which is opinion."
+  quality: 4
+  tags: [infrastructure-as-code, terraform]
+  after: [devops-directive-terraform]
+
+- id: "opentofu-repo"
+  title: "OpenTofu"
+  provider: "OpenTofu (Linux Foundation)"
+  type: "tool"
+  url: "https://github.com/opentofu/opentofu"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "The open-source fork of Terraform with its own release line (1.13 stable at the end of 2026), its changelog and full language documentation in the repository."
+  quality: 4
+  tags: [infrastructure-as-code, opentofu]
+
+- id: "opentofu-migration-guide"
+  title: "OpenTofu Migration Guide"
+  provider: "OpenTofu (Linux Foundation)"
+  type: "tutorial"
+  url: "https://github.com/opentofu/opentofu/blob/main/website/docs/intro/migration/migration-guide.mdx"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "A reversible, step-by-step move of an existing Terraform configuration to OpenTofu: back up, initialise, plan, compare and roll back if needed."
+  quality: 4
+  tags: [infrastructure-as-code, opentofu]
+  after: [opentofu-repo]
+
+- id: "mslearn-bicep-fundamentals"
+  title: "Fundamentals of Bicep"
+  provider: "Microsoft Learn"
+  type: "course"
+  url: "https://learn.microsoft.com/en-us/training/paths/fundamentals-bicep/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Three modules with exercises on Azure's own infrastructure language: a first Bicep file split into modules, then parameters, then conditions and loops. Updated December 2026."
+  quality: 4
+  tags: [infrastructure-as-code, cloud]
+
+- id: "pulumi-examples"
+  title: "Pulumi Examples"
+  provider: "Pulumi"
+  type: "repo"
+  url: "https://github.com/pulumi/examples"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Working infrastructure programs in TypeScript, Python, Go, C# and more for AWS, Azure, Google Cloud and Kubernetes, to read and deploy as starting points."
+  quality: 4
+  tags: [infrastructure-as-code, cloud]
+
+- id: "hashicorp-agent-skills"
+  title: "HashiCorp Agent Skills"
+  provider: "HashiCorp"
+  type: "tool"
+  url: "https://github.com/hashicorp/agent-skills"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Twenty official skills that teach a coding agent Terraform and Packer practice: style, tests, module refactoring, policy and provider development."
+  quality: 4
+  tags: [infrastructure-as-code, agent-skills]
+  after: [terraform-best-practices-book]
+
+# ---- GitOps and platform engineering (4)
+
+- id: "flux-kustomize-helm-example"
+  title: "Flux Kustomize and Helm example"
+  provider: "Flux (CNCF)"
+  type: "practice"
+  url: "https://github.com/fluxcd/flux2-kustomize-helm-example"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Build a staging and production setup that Flux keeps in step with Git: shared bases, per-cluster overlays, Helm releases, and a local run on kind."
+  quality: 4
+  tags: [kubernetes, ci-cd, gitops]
+  after: [k8s-kustomize-task]
+
+- id: "cncf-platforms-whitepaper"
+  title: "CNCF Platforms White Paper"
+  provider: "CNCF TAG App Delivery"
+  type: "article"
+  url: "https://github.com/cncf/tag-app-delivery/blob/main/platforms-whitepaper/latest/index.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "CNCF's definition of an internal platform: why build one, what it should offer, how to run it as a product and how to measure it. The group that wrote it has since been archived, so the text is no longer revised."
+  quality: 4
+  tags: [staff-level, platform-engineering]
+
+- id: "cncf-platform-maturity-model"
+  title: "Platform Engineering Maturity Model"
+  provider: "CNCF TAG App Delivery"
+  type: "article"
+  url: "https://github.com/cncf/tag-app-delivery/blob/main/platforms-maturity-model/v1/index.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, architecture]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Four levels across investment, adoption, interfaces, operations and measurement, to place your own platform and decide what to improve next."
+  quality: 4
+  tags: [staff-level, platform-engineering]
+  after: [cncf-platforms-whitepaper]
+
+- id: "microsoft-platform-engineering"
+  title: "Platform engineering guide"
+  provider: "Microsoft"
+  type: "tutorial"
+  url: "https://learn.microsoft.com/en-us/platform-engineering/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Principles, a starting plan and a six-part capability model for platform teams, from investment and adoption to provisioning and feedback; dated January 2026."
+  quality: 4
+  tags: [staff-level, platform-engineering]
+
+# ---- Observability and reliability (7)
+
+- id: "otel-observability-primer"
+  title: "Observability primer"
+  provider: "OpenTelemetry (CNCF)"
+  type: "article"
+  url: "https://github.com/open-telemetry/opentelemetry.io/blob/main/content/en/docs/concepts/observability-primer.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "The vocabulary before the tools: telemetry, service level indicators and objectives, logs, spans and distributed traces, with a worked span and trace."
+  quality: 4
+  tags: [observability, beginner-path]
+
+- id: "otel-js-getting-started"
+  title: "OpenTelemetry Node.js: Getting Started"
+  provider: "OpenTelemetry (CNCF)"
+  type: "tutorial"
+  url: "https://github.com/open-telemetry/opentelemetry.io/blob/main/content/en/docs/languages/js/getting-started/nodejs.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Instrument a small Express app with traces and metrics printed to the console, with the code in TypeScript and JavaScript."
+  quality: 4
+  tags: [observability, javascript]
+  after: [otel-observability-primer]
+
+- id: "otel-sampling"
+  title: "Sampling"
+  provider: "OpenTelemetry (CNCF)"
+  type: "article"
+  url: "https://github.com/open-telemetry/opentelemetry.io/blob/main/content/en/docs/concepts/sampling/index.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "When to keep fewer traces, and the trade-offs between deciding at the start of a request (head sampling) and after it ends (tail sampling)."
+  quality: 4
+  tags: [observability, performance]
+  after: [otel-observability-primer]
+
+- id: "otel-blueprints"
+  title: "Blueprints and reference implementations"
+  provider: "OpenTelemetry (CNCF)"
+  type: "article"
+  url: "https://github.com/open-telemetry/opentelemetry.io/tree/main/content/en/docs/guidance"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, architecture]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Patterns for adopting OpenTelemetry across a company, on Kubernetes and off it, with accounts of how Adobe, Skyscanner, Mastodon and others run it."
+  quality: 4
+  tags: [observability, staff-level]
+  after: [otel-sampling]
+
+- id: "grafana-intro-mltp"
+  title: "Introduction to Metrics, Logs, Traces and Profiles in Grafana"
+  short: "Intro to MLTP in Grafana"
+  provider: "Grafana Labs"
+  type: "practice"
+  url: "https://github.com/grafana/intro-to-mltp"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "A Docker Compose lab that wires a small microservice app to Mimir, Loki, Tempo and Pyroscope, so you can follow one request across all four signals."
+  quality: 4
+  tags: [observability, containers]
+  after: [otel-observability-primer]
+
+- id: "mslearn-intro-sre"
+  title: "Introduction to Site Reliability Engineering (SRE)"
+  short: "Introduction to SRE"
+  provider: "Microsoft Learn"
+  type: "course"
+  url: "https://learn.microsoft.com/en-us/training/modules/intro-to-site-reliability-engineering/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "A short module for someone who has never met the term: what reliability work is, its virtuous cycles and human side, and how to begin; ends with a check."
+  quality: 4
+  tags: [observability, beginner-path]
+
+- id: "google-slo-risk-analysis"
+  title: "Are your SLOs realistic? How to analyze your risks like an SRE"
+  provider: "Google Cloud (Ayelet Sachto)"
+  type: "article"
+  url: "https://cloud.google.com/blog/products/devops-sre/how-sres-analyze-risks-to-evaluate-slos"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "How to brainstorm the risks to a service, estimate time to detect, time to repair, frequency and user impact for each, then judge whether the SLO is achievable and which risk to fix first. From May 2022."
+  quality: 4
+  tags: [observability, staff-level]
+
+# ---- Cloud fundamentals and cost (6)
+
+- id: "azure-cloud-concepts"
+  title: "Introduction to Cloud Infrastructure: Describe cloud concepts"
+  short: "Describe cloud concepts"
+  provider: "Microsoft Learn"
+  type: "course"
+  url: "https://learn.microsoft.com/en-us/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Three beginner modules: what cloud computing is, shared responsibility, the benefits, and infrastructure, platform and software services compared."
+  quality: 4
+  tags: [cloud, beginner-path]
+
+- id: "azure-architecture-services"
+  title: "Introduction to Cloud Infrastructure: Describe Azure architecture and services"
+  short: "Azure core services"
+  provider: "Microsoft Learn"
+  type: "course"
+  url: "https://learn.microsoft.com/en-us/training/paths/azure-fundamentals-describe-azure-architecture-services/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 5
+  summary: "Five modules on regions and resource groups, compute, networking, storage and identity in Azure, with guided exercises."
+  quality: 4
+  tags: [cloud]
+  after: [azure-cloud-concepts]
+
+- id: "google-cloud-fundamentals"
+  title: "Google Cloud Fundamentals: Core Infrastructure"
+  short: "Google Cloud Fundamentals"
+  provider: "Google Cloud (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/gcp-fundamentals"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 8
+  summary: "Eight modules and nine assignments on projects and IAM, virtual machines and networks, storage choices, Kubernetes Engine and serverless on Google Cloud."
+  quality: 4
+  tags: [cloud, beginner-path]
+
+- id: "aws-control-costs"
+  title: "Control Your AWS Costs"
+  provider: "AWS"
+  type: "tutorial"
+  url: "https://docs.aws.amazon.com/hands-on/latest/control-your-costs-free-tier-budgets/control-your-costs-free-tier-budgets.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Ten minutes worth spending before anything else in a new account: the credit-based Free Tier, where usage is shown, and a budget that sends an alert."
+  quality: 4
+  tags: [cloud, beginner-path, cost]
+
+- id: "aws-cost-optimization"
+  title: "Cost optimization - AWS Well-Architected Framework"
+  short: "AWS cost optimization"
+  provider: "AWS"
+  type: "article"
+  url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-optimization.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, architecture]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Questions and practices for spending deliberately: ownership and budgets, usage awareness, right-sized resources, pricing models and continuous review."
+  quality: 4
+  tags: [cloud, cost, staff-level]
+
+- id: "cloudflare-workers-best-practices"
+  title: "Workers Best Practices"
+  provider: "Cloudflare"
+  type: "article"
+  url: "https://github.com/cloudflare/cloudflare-docs/blob/production/src/content/docs/workers/best-practices.mdx"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Rules with code for production Workers: streaming, bindings over REST calls, queues, no request state in globals, awaited promises, structured logs and tests."
+  quality: 4
+  tags: [cloud, backend, typescript]
+
+# ---- Networking and DNS (2)
+
+- id: "mdn-domain-name"
+  title: "What is a Domain Name?"
+  provider: "MDN Web Docs"
+  type: "article"
+  url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "How names are structured, why you lease rather than buy one, and how a DNS lookup turns one into an address. Short and plain, but it expects you to know what the Internet and URLs are."
+  quality: 4
+  tags: [networking, beginner-path, web-basics]
+
+- id: "mslearn-network-fundamentals"
+  title: "Fundamentals of computer networking"
+  provider: "Microsoft Learn"
+  type: "course"
+  url: "https://learn.microsoft.com/en-us/training/modules/network-fundamentals/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, systems]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "A short module on network types, devices, protocols, IP addressing, ports and DNS, and how each maps to a cloud network; ends with a check."
+  quality: 4
+  tags: [networking, beginner-path]
+
+# ---- Android and Kotlin Multiplatform (11)
+
+- id: "compose-tutorial"
+  title: "Jetpack Compose Tutorial"
+  provider: "Google (Android Developers)"
+  type: "tutorial"
+  url: "https://developer.android.com/develop/ui/compose/tutorial"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Four short lessons that build a chat-message screen: composable functions, layouts, Material Design, then lists and animation."
+  quality: 4
+  tags: [android, mobile, beginner-path]
+
+- id: "android-30-days-project"
+  title: "Project: Create a 30 Days App"
+  provider: "Google (Android Developers)"
+  type: "practice"
+  url: "https://developer.android.com/codelabs/basic-android-kotlin-compose-30-days"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 5
+  summary: "The Unit 3 project of Android Basics with Compose, an open brief with no step-by-step answer: design and build a scrolling list of 30 tips on a theme you choose. Needs Kotlin and Compose basics first."
+  quality: 4
+  tags: [android, mobile, beginner-path]
+  after: [android-basics-with-compose]
+
+- id: "android-compose-samples"
+  title: "Jetpack Compose Samples"
+  provider: "Google (Android)"
+  type: "repo"
+  url: "https://github.com/android/compose-samples"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "Maintained apps of rising difficulty, from a chat screen to a podcast player and an adaptive mail client, to read for state, theming and architecture."
+  quality: 4
+  tags: [android, mobile]
+  after: [compose-tutorial]
+
+- id: "android-navigation-3"
+  title: "Navigation 3"
+  provider: "Google (Android Developers)"
+  type: "tutorial"
+  url: "https://developer.android.com/guide/navigation/navigation-3"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "The Compose-first navigation library in which you own the back stack as a list; covers scenes, saved state and showing two destinations at once."
+  quality: 4
+  tags: [android, mobile, architecture]
+
+- id: "android-adaptive-apps"
+  title: "Get started with adaptive apps"
+  provider: "Google (Android Developers)"
+  type: "tutorial"
+  url: "https://developer.android.com/develop/ui/compose/layouts/adaptive/get-started-with-adaptive-apps"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "How one Compose app should change on tablets, foldables and resizable windows, and the window size classes and panes that do it."
+  quality: 4
+  tags: [android, mobile]
+
+- id: "android-baseline-profiles-codelab"
+  title: "Improve app performance with Baseline Profiles"
+  provider: "Google (Android Developers)"
+  type: "tutorial"
+  url: "https://developer.android.com/codelabs/android-baseline-profiles-improve"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Generate a Baseline Profile for a sample app, then prove the gain in startup and scrolling with Macrobenchmark."
+  quality: 4
+  tags: [android, mobile, performance]
+
+- id: "android-r8-optimization"
+  title: "Enable app optimization with R8"
+  provider: "Google (Android Developers)"
+  type: "tutorial"
+  url: "https://developer.android.com/topic/performance/app-optimization/enable-app-optimization"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "How R8 shrinks and optimises a release build, how to turn it on properly, and where to go when keep rules are needed."
+  quality: 4
+  tags: [android, mobile, performance]
+
+- id: "android-agents-guide"
+  title: "Build Android apps with AI agents"
+  provider: "Google (Android Developers)"
+  type: "article"
+  url: "https://developer.android.com/tools/agents"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Google's explanation of how models, harnesses, tools and context work together in Android projects, and how to check an agent's output; December 2026."
+  quality: 4
+  tags: [android, agentic-coding, agent-harness]
+
+- id: "android-skills-repo"
+  title: "Android skills"
+  provider: "Google (Android)"
+  type: "tool"
+  url: "https://github.com/android/skills"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Official skills for coding agents where Google's evaluations found models weak: Navigation 3, R8 rules, edge-to-edge, ANR fixes and migrating Views to Compose."
+  quality: 4
+  tags: [android, agent-skills, mobile]
+  after: [android-agents-guide]
+
+- id: "kmp-quickstart"
+  title: "Kotlin Multiplatform quickstart"
+  provider: "JetBrains (kotlinlang.org)"
+  type: "tutorial"
+  url: "https://kotlinlang.org/docs/multiplatform/quickstart.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Set up the tools and run one shared-code app with a Compose Multiplatform interface on Android, iOS, desktop and web."
+  quality: 4
+  tags: [mobile, desktop, kotlin-multiplatform]
+
+- id: "kmp-ktor-sqldelight"
+  title: "Create a multiplatform app using Ktor and SQLDelight"
+  short: "KMP app: Ktor and SQLDelight"
+  provider: "JetBrains (kotlinlang.org)"
+  type: "tutorial"
+  url: "https://kotlinlang.org/docs/multiplatform/multiplatform-ktor-sqldelight.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "A rocket-launch list with shared networking and a local database, and native interfaces in Compose and SwiftUI: the classic shared-logic project."
+  quality: 4
+  tags: [mobile, kotlin-multiplatform]
+  after: [kmp-quickstart]
+
+# ---- iOS, Swift and SwiftUI (9)
+
+- id: "wwdc26-whats-new-swiftui"
+  title: "What's new in SwiftUI (WWDC26)"
+  provider: "Apple (WWDC)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2026/269/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The 2027-release SwiftUI additions, with code: a new document protocol, reordering in any container and toolbar control."
+  quality: 4
+  tags: [mobile, swiftui]
+
+- id: "wwdc26-swiftdata-codealong"
+  title: "Code-along: Add persistence with SwiftData (WWDC26)"
+  short: "SwiftData code-along"
+  provider: "Apple (WWDC)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2026/275/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Adds stored data to an existing SwiftUI app: define models, connect them to views and decide what state to keep."
+  quality: 4
+  tags: [mobile, databases, swiftui]
+
+- id: "wwdc24-swift-testing"
+  title: "Meet Swift Testing (WWDC24)"
+  provider: "Apple (WWDC)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2024/10179/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "The building blocks of the testing framework that replaces XCTest for new unit tests: test functions, expectations, traits, suites and parameterised tests."
+  quality: 4
+  tags: [mobile, testing, swift]
+
+- id: "wwdc26-migrate-swift-testing"
+  title: "Migrate to Swift Testing (WWDC26)"
+  provider: "Apple (WWDC)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2026/267/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "How to move a suite from XCTest a little at a time, using the new interoperability so both frameworks can share helpers."
+  quality: 4
+  tags: [mobile, testing, swift]
+  after: [wwdc24-swift-testing]
+
+- id: "wwdc25-swiftui-instruments"
+  title: "Optimize SwiftUI performance with Instruments (WWDC25)"
+  short: "SwiftUI with Instruments"
+  provider: "Apple (WWDC)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2025/306/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Uses the SwiftUI instrument and its cause-and-effect graph to find long and needless view updates in a sample app, then fixes them."
+  quality: 4
+  tags: [mobile, performance, debugging]
+
+- id: "wwdc26-responsiveness-instruments"
+  title: "Profile, fix, and verify: Improve app responsiveness with Instruments (WWDC26)"
+  short: "App responsiveness, WWDC26"
+  provider: "Apple (WWDC)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2026/268/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "A full measuring loop for hangs: the Swift Concurrency instrument, Time Profiler and System Trace, then run comparison to confirm the fix."
+  quality: 4
+  tags: [mobile, performance, debugging]
+  after: [wwdc25-swiftui-instruments]
+
+- id: "swift-concurrency-agent-skill"
+  title: "Swift Concurrency Agent Skill"
+  provider: "Antoine van der Lee (SwiftLee)"
+  type: "tool"
+  url: "https://github.com/AvdLee/Swift-Concurrency-Agent-Skill"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "A well-kept MIT-licensed skill that gives a coding agent safe defaults for Swift 6 migration, actors, Sendable and async tests; its references read well on their own."
+  quality: 4
+  tags: [mobile, agent-skills, swift]
+
+- id: "apple-app-review-guidelines"
+  title: "App Review Guidelines"
+  provider: "Apple"
+  type: "article"
+  url: "https://developer.apple.com/app-store/review/guidelines/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, business]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "The rules every App Store submission is judged by (safety, performance, business, design, legal); read before you design, and again before you submit."
+  reference: true
+  quality: 5
+  priority: 1
+  tags: [mobile, release]
+
+- id: "apple-beta-and-release"
+  title: "Distributing your app for beta testing and releases"
+  short: "iOS beta and release"
+  provider: "Apple"
+  type: "tutorial"
+  url: "https://developer.apple.com/documentation/xcode/distributing-your-app-for-beta-testing-and-releases"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  note: "Free to read; distribution needs a paid Apple Developer Program membership"
+  estHours: 2
+  summary: "Archive in Xcode, upload, share with testers through TestFlight and submit to App Review. The Apple Developer Program membership is paid."
+  quality: 4
+  tags: [mobile, release]
+
+# ---- React Native and Expo (9)
+
+- id: "expo-tutorial"
+  title: "Tutorial: Using React Native and Expo"
+  short: "Expo tutorial"
+  provider: "Expo"
+  type: "tutorial"
+  url: "https://github.com/expo/expo/blob/main/docs/pages/tutorial/introduction.mdx"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Eight chapters that build a photo-sticker app for Android, iOS and web: tabs, flexbox, image picker, gestures and a splash screen. It assumes you know React and TypeScript; Expo says up to two hours."
+  quality: 4
+  tags: [react, mobile, typescript]
+
+- id: "expo-services-tutorial"
+  title: "Expo Services Tutorial"
+  provider: "Expo"
+  type: "tutorial"
+  url: "https://github.com/expo/expo/blob/main/docs/pages/tutorial/eas/introduction.mdx"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "From a working app to development builds, team distribution, version management, store builds and over-the-air updates; about two hours of work by Expo's count."
+  quality: 4
+  tags: [react, mobile, release]
+  after: [expo-tutorial]
+  note: "Free to read; store builds need a paid Google Play or Apple developer account"
+
+- id: "expo-cicd-tutorial"
+  title: "CI/CD Tutorial (Expo Workflows)"
+  provider: "Expo"
+  type: "tutorial"
+  url: "https://github.com/expo/expo/blob/main/docs/pages/tutorial/cicd/introduction.mdx"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Makes every push build, test or ship: preview builds, end-to-end tests with Maestro, tag-based releases and production, all in YAML."
+  quality: 4
+  tags: [react, mobile, ci-cd]
+  after: [expo-services-tutorial]
+
+- id: "react-native-performance"
+  title: "React Native: Performance Overview"
+  provider: "Meta (React Native)"
+  type: "article"
+  url: "https://github.com/facebook/react-native-website/blob/main/docs/performance.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The JavaScript and UI frame rates, how to read them, and the usual causes of dropped frames with fixes; pairs with the profiling page."
+  quality: 4
+  tags: [react, mobile, performance]
+
+- id: "react-native-testing-overview"
+  title: "React Native: Testing"
+  provider: "Meta (React Native)"
+  type: "article"
+  url: "https://github.com/facebook/react-native-website/blob/main/docs/testing-overview.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Static analysis, unit, integration, component and end-to-end tests for a React Native app, and what each can and cannot tell you."
+  quality: 4
+  tags: [react, mobile, testing]
+
+- id: "react-native-render-pipeline"
+  title: "React Native: Render, Commit, and Mount"
+  provider: "Meta (React Native)"
+  type: "article"
+  url: "https://github.com/facebook/react-native-website/blob/main/website/architecture/render-pipeline.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "How the current renderer turns React elements into a shadow tree and then native views, on first render, updates and native state changes."
+  quality: 4
+  tags: [react, mobile, architecture]
+  after: [react-native-performance]
+
+- id: "react-native-turbo-modules"
+  title: "React Native: Native Modules"
+  provider: "Meta (React Native)"
+  type: "tutorial"
+  url: "https://github.com/facebook/react-native-website/blob/main/docs/turbo-native-modules.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Write a persistent-storage module in Kotlin or Java and Objective-C++ from one typed TypeScript or Flow specification, using Codegen."
+  quality: 4
+  tags: [react, mobile, typescript]
+  after: [react-native-render-pipeline]
+
+- id: "bluesky-app-source"
+  title: "Bluesky Social App"
+  provider: "Bluesky"
+  type: "repo"
+  url: "https://github.com/bluesky-social/social-app"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 15
+  summary: "The open source of a large React Native app on iOS, Android and web in one TypeScript codebase; good for studying navigation, state and releases at scale."
+  quality: 4
+  tags: [react, mobile, typescript]
+  after: [react-native-performance]
+
+- id: "expo-skills"
+  title: "Expo Skills"
+  provider: "Expo"
+  type: "tool"
+  url: "https://github.com/expo/skills"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Official skills that teach a coding agent Expo Router, native interface, modules, upgrades, updates and store submission."
+  quality: 4
+  tags: [mobile, agent-skills, react]
+  after: [expo-tutorial]
+
+# ---- Flutter (5)
+
+- id: "flutter-learning-pathway"
+  title: "Flutter learning pathway"
+  provider: "Google (Flutter)"
+  type: "course"
+  url: "https://github.com/flutter/website/blob/main/sites/docs/src/content/learn/pathway/index.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 15
+  summary: "The official start: install, learn Dart, then build three small apps covering layout, state, HTTP, navigation and adaptive design."
+  quality: 5
+  priority: 1
+  tags: [mobile, beginner-path, flutter]
+
+- id: "flutter-app-architecture"
+  title: "Architecting Flutter apps"
+  provider: "Google (Flutter)"
+  type: "tutorial"
+  url: "https://github.com/flutter/website/tree/main/sites/docs/src/content/app-architecture"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "The Flutter team's layered structure, a full case study (data layer, UI layer, dependency injection, tests), and patterns such as offline-first."
+  quality: 4
+  tags: [mobile, architecture, flutter]
+  after: [flutter-learning-pathway]
+
+- id: "flutter-testing-overview"
+  title: "Testing Flutter apps"
+  provider: "Google (Flutter)"
+  type: "article"
+  url: "https://github.com/flutter/website/blob/main/sites/docs/src/content/testing/overview.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Unit, widget and integration tests compared by confidence, cost and speed, with links to a recipe for each."
+  quality: 4
+  tags: [mobile, testing, flutter]
+
+- id: "flutter-performance-best-practices"
+  title: "Flutter: Performance best practices"
+  provider: "Google (Flutter)"
+  type: "article"
+  url: "https://github.com/flutter/website/blob/main/sites/docs/src/content/perf/best-practices.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The pitfalls that cost frames (heavy build methods, opacity and clipping, lists built all at once) and how to stay within the frame budget."
+  quality: 4
+  tags: [mobile, performance, flutter]
+
+- id: "flutter-release-ios"
+  title: "Flutter: Build and release an iOS app"
+  short: "Release a Flutter iOS app"
+  provider: "Google (Flutter)"
+  type: "tutorial"
+  url: "https://github.com/flutter/website/blob/main/sites/docs/src/content/deployment/ios.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "A full walk from bundle ID and signing to an archive, TestFlight and the App Store; the same folder has the Android, desktop and web versions."
+  quality: 4
+  tags: [mobile, release, flutter]
+  after: [flutter-learning-pathway]
+
+# ---- Desktop: Electron, Tauri and .NET MAUI (6)
+
+- id: "electron-tutorial-start"
+  title: "Electron Tutorial: Prerequisites and first app"
+  short: "Electron tutorial"
+  provider: "Electron (OpenJS Foundation)"
+  type: "tutorial"
+  url: "https://github.com/electron/electron/blob/main/docs/tutorial/tutorial-1-prerequisites.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "Part 1 of six, for people who know Node and basic front-end work: what you need, then a first window, preload scripts and added features, before the packaging and updating parts the Library already lists."
+  quality: 4
+  tags: [desktop, javascript]
+
+- id: "electron-security"
+  title: "Electron: Security"
+  provider: "Electron (OpenJS Foundation)"
+  type: "article"
+  url: "https://github.com/electron/electron/blob/main/docs/tutorial/security.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "The maintainers' 20-point checklist, each with the reason and the code: context isolation, sandboxing, content policy, navigation limits and checked IPC senders."
+  quality: 5
+  priority: 1
+  tags: [desktop, javascript, security]
+  after: [electron-tutorial-start]
+
+- id: "tauri-architecture"
+  title: "Tauri Architecture"
+  provider: "Tauri"
+  type: "article"
+  url: "https://github.com/tauri-apps/tauri-docs/blob/v2/src/content/docs/concept/architecture.mdx"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "How the Rust core, the system webview and the WRY and TAO libraries fit together, and why the finished apps are small."
+  quality: 4
+  tags: [desktop, rust, architecture]
+
+- id: "tauri-security"
+  title: "Tauri: Security"
+  provider: "Tauri"
+  type: "article"
+  url: "https://github.com/tauri-apps/tauri-docs/tree/v2/src/content/docs/security"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Trust boundaries, capabilities, permissions, command scopes and content policy in Tauri 2, and the threats across an app's life from upstream code to runtime."
+  quality: 4
+  tags: [desktop, rust, security]
+  after: [tauri-architecture]
+
+- id: "tauri-tests"
+  title: "Tauri: Tests"
+  provider: "Tauri"
+  type: "tutorial"
+  url: "https://github.com/tauri-apps/tauri-docs/tree/v2/src/content/docs/develop/Tests"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Mock the Tauri runtime for unit tests, then drive the real app end to end with WebdriverIO or Selenium examples."
+  quality: 4
+  tags: [desktop, rust, testing]
+  after: [tauri-architecture]
+
+- id: "maui-learning-path"
+  title: "Build mobile and desktop apps with .NET MAUI"
+  short: ".NET MAUI learning path"
+  provider: "Microsoft Learn"
+  type: "course"
+  url: "https://learn.microsoft.com/en-us/training/paths/build-apps-with-dotnet-maui/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 7
+  summary: "Eight modules on one C# codebase for phones and desktops: XAML layout, data binding, MVVM, shared styles, tab and flyout navigation, and local storage with SQLite. Assumes you already know C# and .NET."
+  quality: 4
+  tags: [mobile, desktop, csharp]

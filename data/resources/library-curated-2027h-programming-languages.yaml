@@ -1,0 +1,1576 @@
+# Programming from zero and the main languages (2027h shelf), added by the library curator on 2027-01-02: first
+# courses, computational thinking, algorithms, then Python, JavaScript, TypeScript, Java, Kotlin, C#, Go, Rust, C, C++,
+# Swift, Ruby, PHP, Elixir, Haskell, OCaml, Zig, Lua, shell and SQL. Where a book's or document's own site was blocked
+# here, the row links the authors' official repository, which was cloned and read. Every other link was opened.
+
+# ---- Starting from zero: first programs and computational thinking (5)
+
+- id: "game-blockly-games"
+  title: "Blockly Games"
+  provider: "Google"
+  type: "practice"
+  url: "https://github.com/google/blockly-games"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 5
+  summary: "Open-source educational games, played free at blockly.games, that lead from snapping blocks together in a puzzle and maze to writing real code in the Pond games."
+  quality: 4
+  tags: [beginner-path, javascript]
+
+- id: "paper-wing-computational-thinking"
+  title: "Computational Thinking"
+  provider: "Jeannette M. Wing (Communications of the ACM, 2006)"
+  type: "article"
+  url: "https://www.cs.cmu.edu/~15110-s13/Wing06-ct.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "The short 2006 essay that named computational thinking as a skill for everyone: abstraction, decomposition and reasoning about what can be computed."
+  quality: 4
+  tags: [beginner-path, foundations]
+
+- id: "coursera-computational-thinking-penn"
+  title: "Computational Thinking for Problem Solving"
+  provider: "University of Pennsylvania (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/computational-thinking-problem-solving"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 20
+  summary: "Four modules that go from breaking a problem down to expressing and analysing an algorithm, how a computer runs it, and a first taste of Python."
+  quality: 4
+  tags: [beginner-path, python]
+
+- id: "coursera-python-for-everybody"
+  title: "Python for Everybody Specialization"
+  short: "Python for Everybody"
+  provider: "University of Michigan (Coursera, Charles Severance)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/python"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, swe]
+  priority: 1
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 80
+  summary: "Five courses for people who have never programmed, from variables and loops to data structures, web data and databases, ending in a capstone."
+  quality: 5
+  tags: [beginner-path, python]
+
+- id: "course-cmu-15112"
+  title: "15-112: Fundamentals of Programming and Computer Science"
+  short: "CMU 15-112"
+  provider: "Carnegie Mellon University"
+  type: "course"
+  url: "https://www.cs.cmu.edu/~112/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, languages]
+  level: "intro"
+  cost: "free"
+  estHours: 180
+  summary: "Carnegie Mellon's fast first course in Python, with the Fall 2026 week-by-week plan from strings and lists to objects, recursion and a large term project."
+  quality: 4
+  tags: [beginner-path, python, projects]
+
+# ---- Algorithms (1)
+
+- id: "repo-javascript-algorithms"
+  title: "JavaScript Algorithms and Data Structures"
+  provider: "Oleksii Trekhleb"
+  type: "repo"
+  url: "https://github.com/trekhleb/javascript-algorithms"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Tested JavaScript implementations of the common structures and algorithms, each in its own folder with a README that explains the idea and links further reading."
+  quality: 4
+  tags: [javascript, algorithms, data-structures]
+
+# ---- Python (9)
+
+- id: "book-think-python-3e"
+  title: "Think Python, 3rd edition"
+  provider: "Allen B. Downey (Green Tea Press)"
+  type: "book"
+  url: "https://github.com/AllenDowney/ThinkPython"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, swe]
+  priority: 1
+  level: "intro"
+  cost: "free"
+  estHours: 50
+  summary: "A short first book on programming in 19 chapters, each a Jupyter notebook that runs in Colab, from variables and functions to recursion, classes and inheritance."
+  quality: 5
+  tags: [beginner-path, python]
+
+- id: "book-python-crash-course-3e"
+  title: "Python Crash Course, 3rd edition"
+  short: "Python Crash Course"
+  provider: "Eric Matthes (No Starch Press)"
+  type: "book"
+  url: "https://github.com/ehmatthes/pcc_3e"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 60
+  summary: "A project-based first book on Python; the author's page linked here holds the code for all twenty chapters, the cheat sheets and the online updates."
+  quality: 4
+  tags: [beginner-path, python, projects]
+
+- id: "talk-hettinger-idiomatic-python"
+  title: "Transforming Code into Beautiful, Idiomatic Python"
+  provider: "Raymond Hettinger (PyCon US 2013)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=OSGv2VnC0go"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "A Python core developer rewrites everyday loops, dictionary code and resource handling into the idioms the language was designed for."
+  quality: 4
+  tags: [python, refactoring, idioms]
+
+- id: "talk-powell-python-expert"
+  title: "James Powell: So you want to be a Python expert?"
+  provider: "James Powell (PyData Seattle 2017)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=cKPlPJyQrt4"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "A live-coded talk on how the features behind expert Python fit together: the data model, metaclasses, decorators, generators and context managers."
+  quality: 4
+  tags: [python, idioms]
+
+- id: "docs-python-functional-howto"
+  title: "Functional programming guide"
+  provider: "Python Software Foundation (A. M. Kuchling)"
+  type: "tutorial"
+  url: "https://docs.python.org/3/howto/functional.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The official guide to writing Python in a functional style with iterators, generators, comprehensions, itertools and functools."
+  quality: 4
+  tags: [python, functional]
+
+- id: "docs-python-typing-best-practices"
+  title: "Typing Best Practices (Python typing documentation)"
+  provider: "Python typing community"
+  type: "tutorial"
+  url: "https://github.com/python/typing/blob/main/docs/reference/best_practices.rst"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The typing community's recommendations on readable, useful type hints: argument and return types, object versus Any, and shorthand syntax. It still advises TypeAlias rather than the newer type statement."
+  quality: 4
+  tags: [python, type-systems]
+
+- id: "docs-python-315-whats-new"
+  title: "What's new in Python 3.15"
+  provider: "Python Software Foundation (Hugo van Kemenade, ed.)"
+  type: "article"
+  url: "https://docs.python.org/3/whatsnew/3.15.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The annotated changes in the October 2026 release: lazy imports, the frozendict and sentinel builtins, UTF-8 by default and the Tachyon sampling profiler."
+  quality: 4
+  tags: [python, release-notes]
+
+- id: "guide-python-free-threading"
+  title: "Python Free-Threading Guide"
+  provider: "Quansight Labs and contributors"
+  type: "tutorial"
+  url: "https://github.com/Quansight-Labs/free-threaded-compatibility"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "The community guide to running and porting code without the GIL: thread safety, C extensions, testing, ThreadSanitizer and the stable ABI for free-threaded builds."
+  quality: 4
+  tags: [python, performance, concurrency]
+
+- id: "pep-734-multiple-interpreters"
+  title: "PEP 734 – Multiple Interpreters in the Stdlib"
+  provider: "Eric Snow (Python Enhancement Proposals)"
+  type: "article"
+  url: "https://github.com/python/peps/blob/main/peps/pep-0734.rst"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "The design behind concurrent.interpreters in Python 3.14: isolated interpreters in one process, queues between them and a pool executor, compared with threads."
+  quality: 4
+  tags: [python, concurrency]
+
+# ---- JavaScript and TypeScript (14)
+
+- id: "course-mdn-core-scripting"
+  title: "Dynamic scripting with JavaScript (MDN Learn)"
+  short: "MDN: JavaScript basics"
+  provider: "MDN Web Docs"
+  type: "course"
+  url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "MDN's first JavaScript module, for people who know basic HTML and CSS: it starts with a guess-the-number game and works through variables, functions, events and the DOM with challenges."
+  quality: 4
+  tags: [beginner-path, javascript, web-basics]
+
+- id: "course-mdn-async-js"
+  title: "Asynchronous JavaScript (MDN Learn)"
+  provider: "MDN Web Docs"
+  type: "course"
+  url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "A short module on promises, async and await, writing a promise-based API and moving slow work to a worker, closing with a challenge."
+  quality: 4
+  tags: [javascript, concurrency]
+
+- id: "talk-archibald-in-the-loop"
+  title: "Jake Archibald on the web browser event loop, setTimeout, micro tasks, requestAnimationFrame, ..."
+  provider: "Jake Archibald (JSConf.Asia 2018)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=cCOL7MC4Pl0"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "An animated account of how the browser schedules tasks, microtasks, animation frames and rendering, by a browser engineer."
+  quality: 4
+  tags: [javascript, frontend, concurrency]
+
+- id: "talk-roberts-event-loop"
+  title: "What the heck is the event loop anyway?"
+  provider: "Philip Roberts (JSConf EU 2014)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=8aGhZQkoFbQ"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  priority: 1
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "The talk that taught a generation of developers the call stack, the callback queue and why slow code freezes a page, with a visual tool."
+  quality: 5
+  tags: [javascript, concurrency]
+
+- id: "docs-mdn-js-memory"
+  title: "Memory management (JavaScript, MDN)"
+  provider: "MDN Web Docs"
+  type: "tutorial"
+  url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "How JavaScript allocates values and reclaims them, why reachability replaced reference counting, and when WeakMap, WeakRef and FinalizationRegistry help."
+  quality: 4
+  tags: [javascript, performance]
+
+- id: "spec-ecma262"
+  title: "ECMAScript Language Specification (ECMA-262)"
+  short: "ECMAScript spec"
+  provider: "Ecma International TC39"
+  type: "tutorial"
+  url: "https://github.com/tc39/ecma262"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  priority: 1
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "The source of the living standard that defines JavaScript, the final word on coercion, scope, iteration and the memory model; the readable version is at tc39.es."
+  quality: 5
+  tags: [javascript, language-design]
+  reference: true
+
+- id: "repo-tc39-proposals"
+  title: "TC39 proposals"
+  provider: "Ecma International TC39"
+  type: "repo"
+  url: "https://github.com/tc39/proposals"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "The committee's tracker of every JavaScript proposal by stage, with the finished list showing what has just joined the language, such as Temporal and using."
+  quality: 4
+  tags: [javascript, language-design]
+  reference: true
+
+- id: "paper-js-relaxed-memory"
+  title: "Repairing and Mechanising the JavaScript Relaxed Memory Model"
+  provider: "Conrad Watt and others (PLDI 2020)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2005.10554"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "The paper that found flaws in how the standard defines shared-memory JavaScript, proposed fixes to the model and checked them by machine."
+  quality: 4
+  tags: [javascript, concurrency, memory-model]
+
+- id: "docs-ts-five-minutes"
+  title: "TypeScript for JavaScript Programmers"
+  provider: "Microsoft (TypeScript)"
+  type: "tutorial"
+  url: "https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "The official first page for someone who knows JavaScript: inference, interfaces, unions, generics and the structural type system in one sitting."
+  quality: 4
+  tags: [typescript, beginner-path]
+
+- id: "practice-total-typescript-beginners"
+  title: "Beginner's TypeScript Tutorial (exercises)"
+  provider: "Matt Pocock (Total TypeScript)"
+  type: "practice"
+  url: "https://github.com/total-typescript/beginners-typescript-tutorial"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "Small broken files to fix until the type checker accepts them, each paired with its solution and a short video lesson on the author's site."
+  quality: 4
+  tags: [typescript, beginner-path]
+
+- id: "docs-ts-types-from-types"
+  title: "Creating Types from Types (TypeScript Handbook)"
+  provider: "Microsoft (TypeScript)"
+  type: "tutorial"
+  url: "https://www.typescriptlang.org/docs/handbook/2/types-from-types.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "The Handbook section on computing types: generics, keyof, typeof, indexed access, conditional, mapped and template literal types."
+  quality: 4
+  tags: [typescript, type-systems]
+
+- id: "docs-ts-type-compatibility"
+  title: "Type Compatibility (TypeScript Handbook)"
+  provider: "Microsoft (TypeScript)"
+  type: "tutorial"
+  url: "https://www.typescriptlang.org/docs/handbook/type-compatibility.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "How structural assignability really works for objects, functions, enums, classes and generics, and the places where TypeScript is deliberately unsound."
+  quality: 4
+  tags: [typescript, type-systems]
+
+- id: "docs-ts-60-release"
+  title: "TypeScript 6.0 release notes"
+  provider: "Microsoft (TypeScript)"
+  type: "article"
+  url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The new inference rules, defaults and deprecations of 6.0, the last release on the JavaScript compiler and the bridge to the native TypeScript 7."
+  quality: 4
+  tags: [typescript, release-notes]
+
+- id: "talk-bailey-typescript-go-port"
+  title: "Porting the TypeScript Compiler to Go for a 10x Speedup"
+  provider: "Jake Bailey (GopherCon 2025)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=PZm_YbE3fcA"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "An engineer on the TypeScript team on moving the compiler to Go, the work that became TypeScript 7."
+  quality: 4
+  tags: [typescript, go, compilers, performance]
+
+# ---- Java and Kotlin (11)
+
+- id: "coursera-duke-java"
+  title: "Java Programming and Software Engineering Fundamentals Specialization"
+  short: "Duke: Java fundamentals"
+  provider: "Duke University (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/java-programming"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, swe]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 85
+  summary: "Five courses for learners with no experience: the first teaches programming with JavaScript, HTML and CSS, the next three teach Java from first programs to interfaces and design, and the last builds a recommendation system."
+  quality: 4
+  tags: [beginner-path, java]
+
+- id: "docs-dev-java-learn"
+  title: "Learn Java (dev.java tutorials)"
+  short: "Learn Java (dev.java)"
+  provider: "Oracle Java Platform Group"
+  type: "tutorial"
+  url: "https://github.com/java/devjava-content"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 10
+  summary: "The community-contributed tutorials of Oracle's Java site: a first program, variables and arrays, enums, refactoring loops to streams, virtual threads, modern file I/O, reflection and JavaFX. The full set is at dev.java/learn."
+  quality: 4
+  tags: [java, beginner-path]
+
+- id: "practice-exercism-java"
+  title: "Exercism Java Track"
+  short: "Exercism Java"
+  provider: "Exercism"
+  type: "practice"
+  url: "https://github.com/exercism/java"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "More than a hundred Java exercises with tests, plus concept exercises that introduce one language feature at a time."
+  quality: 4
+  tags: [java, testing, exercises]
+
+- id: "coursera-rice-pcdp-java"
+  title: "Parallel, Concurrent, and Distributed Programming in Java Specialization"
+  short: "Rice: parallel Java"
+  provider: "Rice University (Coursera, Vivek Sarkar)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/pcdp"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, systems]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 56
+  summary: "Three courses on task and loop parallelism, locks, actors and optimistic concurrency, and distributed programming on the JVM."
+  quality: 4
+  tags: [java, concurrency]
+
+- id: "talk-goetz-growing-java"
+  title: "Growing the Java Language"
+  provider: "Brian Goetz (JVM Language Summit)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=Gz7Or9C0TpM"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Java's language architect on how a mature language can take on new features without bloating, with examples from features under design."
+  quality: 4
+  tags: [java, language-design]
+
+- id: "repo-openjdk-jcstress"
+  title: "Java Concurrency Stress (jcstress)"
+  short: "jcstress"
+  provider: "OpenJDK"
+  type: "repo"
+  url: "https://github.com/openjdk/jcstress"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 15
+  summary: "Annotated samples that demonstrate the Java Memory Model one behaviour at a time, run on a harness that hunts for surprising thread interleavings."
+  quality: 4
+  tags: [java, testing, concurrency, memory-model]
+
+- id: "coursera-kotlin-java-developers"
+  title: "Kotlin for Java Developers"
+  provider: "JetBrains (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/kotlin-for-java-developers"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 30
+  summary: "Five modules by members of the Kotlin team on null safety, functional style, conventions and turning Java into idiomatic Kotlin, with programming tasks."
+  quality: 4
+  tags: [kotlin, java, idioms]
+
+- id: "docs-kotlin-idioms"
+  title: "Idioms (Kotlin documentation)"
+  provider: "JetBrains"
+  type: "tutorial"
+  url: "https://kotlinlang.org/docs/idioms.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "A page of short snippets for the everyday Kotlin way: data classes, safe calls, when expressions, scope functions and single-expression functions."
+  quality: 4
+  tags: [kotlin, refactoring, idioms]
+
+- id: "docs-kotlin-type-safe-builders"
+  title: "Type-safe builders (Kotlin documentation)"
+  provider: "JetBrains"
+  type: "tutorial"
+  url: "https://kotlinlang.org/docs/type-safe-builders.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "How function literals with receivers make statically checked DSLs possible, built up from a small HTML builder to scope control with @DslMarker."
+  quality: 4
+  tags: [kotlin, type-systems, api-design]
+
+- id: "docs-kotlin-24-whats-new"
+  title: "What's new in Kotlin 2.4.0"
+  provider: "JetBrains"
+  type: "article"
+  url: "https://kotlinlang.org/docs/whatsnew24.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The July 2026 release in detail: stable context parameters, explicit backing fields, Java 26 support and the Native, Wasm and JS changes."
+  quality: 4
+  tags: [kotlin, mobile, release-notes]
+
+# ---- C# and .NET (7)
+
+- id: "course-ms-csharp-part-1"
+  title: "Write your first code using C# (Get started with C#, Part 1)"
+  short: "Microsoft Learn: first C#"
+  provider: "Microsoft Learn"
+  type: "course"
+  url: "https://learn.microsoft.com/en-us/training/paths/get-started-c-sharp-part-1/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 5
+  summary: "Four modules for a complete beginner: writing a first line of C#, storing values, doing arithmetic and making decisions."
+  quality: 4
+  tags: [beginner-path, csharp]
+
+- id: "docs-csharp-linq"
+  title: "Language Integrated Query (LINQ)"
+  provider: "Microsoft Learn"
+  type: "tutorial"
+  url: "https://learn.microsoft.com/en-us/dotnet/csharp/linq/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "How query expressions work over any data source, from the anatomy of a query operation to method syntax, deferred execution and enabling LINQ on your own types."
+  quality: 4
+  tags: [csharp, functional]
+
+- id: "guide-fowler-async-guidance"
+  title: "Asynchronous Programming guidance for ASP.NET Core"
+  short: "Async guidance (Fowler)"
+  provider: "David Fowler (.NET architect)"
+  type: "article"
+  url: "https://github.com/davidfowl/AspNetCoreDiagnosticScenarios/blob/master/AsyncGuidance.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Bad and good code side by side for the async mistakes that hurt servers: async void, blocking on tasks, lost cancellation and misused timers."
+  quality: 4
+  tags: [csharp, backend, concurrency]
+
+- id: "docs-csharp-reduce-allocations"
+  title: "Reduce memory allocations using new C# features"
+  provider: "Microsoft Learn"
+  type: "tutorial"
+  url: "https://learn.microsoft.com/en-us/dotnet/csharp/advanced-topics/performance/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "How to measure a hot path, then remove its allocations and copies with structs, ref parameters and returns, ref safety and spans."
+  quality: 4
+  tags: [csharp, performance]
+
+- id: "docs-csharp-15-whats-new"
+  title: "What's new in C# 15"
+  provider: "Microsoft Learn"
+  type: "article"
+  url: "https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-15"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The language version that ships with .NET 11: union types, closed hierarchies, extension indexers, labelled break and the memory safety preview."
+  quality: 4
+  tags: [csharp, release-notes]
+
+- id: "docs-dotnet-botr"
+  title: "The Book of the Runtime"
+  provider: ".NET runtime team"
+  type: "book"
+  url: "https://github.com/dotnet/runtime/blob/main/docs/design/coreclr/botr/README.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "Design documents by the people who build the CLR: garbage collector, type loader, threading, virtual dispatch, exceptions, the JIT and the new runtime async."
+  quality: 4
+  tags: [csharp, operating-systems, compilers, runtimes]
+
+- id: "docs-dotnet-memory-model"
+  title: ".NET memory model"
+  provider: ".NET runtime team"
+  type: "article"
+  url: "https://github.com/dotnet/runtime/blob/main/docs/design/specs/Memory-model.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "What .NET really guarantees about atomicity, ordering, volatile access and object publication, stronger than the ECMA text and written for lock-free code."
+  quality: 4
+  tags: [csharp, concurrency, memory-model]
+
+# ---- Go (6)
+
+- id: "docs-go-tutorials"
+  title: "Tutorials (The Go Programming Language)"
+  provider: "Go project"
+  type: "tutorial"
+  url: "https://go.dev/doc/tutorial/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 12
+  summary: "The official set of short tutorials: a first module, workspaces, a database, a REST API, generics, fuzzing and finding vulnerable dependencies."
+  quality: 4
+  tags: [go, beginner-path]
+
+- id: "talk-mills-go-concurrency-patterns"
+  title: "Rethinking Classical Concurrency Patterns"
+  provider: "Bryan C. Mills (GopherCon 2018)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=5zXAHh5tJqQ"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "A Go team member replaces condition variables, worker pools and asynchronous callbacks with channels used for what they communicate."
+  quality: 4
+  tags: [go, concurrency, idioms]
+
+- id: "blog-go-range-over-func"
+  title: "Range Over Function Types"
+  provider: "Ian Lance Taylor (The Go Blog)"
+  type: "article"
+  url: "https://go.dev/blog/range-functions"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Why Go 1.23 added iterators, how push and pull forms work and how to give your own containers a standard All method."
+  quality: 4
+  tags: [go, language-design]
+
+- id: "blog-go-testing-time"
+  title: "Testing Time (and other asynchronicities)"
+  provider: "Damien Neil (The Go Blog)"
+  type: "article"
+  url: "https://go.dev/blog/testing-time"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "How to test timeouts and background goroutines without sleeping, using the testing/synctest package that became stable in Go 1.25."
+  quality: 4
+  tags: [go, testing, concurrency]
+
+- id: "blog-go-fix-modernize"
+  title: "Using go fix to modernize Go code"
+  provider: "Alan Donovan (The Go Blog)"
+  type: "article"
+  url: "https://go.dev/blog/gofix"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The rewritten go fix of Go 1.26: how to run its modernizers over a codebase, how conflicting fixes merge, and the analysis framework behind them."
+  quality: 4
+  tags: [go, refactoring]
+
+- id: "docs-go-127-release"
+  title: "Go 1.27 Release Notes"
+  provider: "Go project"
+  type: "article"
+  url: "https://go.dev/doc/go1.27"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The August 2026 release, which brings generic methods to the language along with toolchain, runtime and library changes."
+  quality: 4
+  tags: [go, release-notes]
+
+# ---- Rust (6)
+
+- id: "book-rust-brown-interactive"
+  title: "The Rust Programming Language, interactive edition"
+  short: "Rust Book with quizzes"
+  provider: "Brown University Cognitive Engineering Lab"
+  type: "book"
+  url: "https://github.com/cognitive-engineering-lab/rust-book"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "The official Rust book with quizzes added throughout, from a research group studying how people learn ownership; read it at rust-book.cs.brown.edu."
+  quality: 4
+  tags: [rust, beginner-path]
+
+- id: "practice-rust-100-exercises"
+  title: "100 Exercises To Learn Rust"
+  provider: "Mainmatter"
+  type: "practice"
+  url: "https://github.com/mainmatter/100-exercises-to-learn-rust"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "A course made of a hundred small exercises with a companion book and solutions, going from no Rust at all to writing your own programs."
+  quality: 4
+  tags: [rust, beginner-path, exercises]
+
+- id: "docs-rust-edition-guide"
+  title: "The Rust Edition Guide"
+  provider: "Rust project"
+  type: "tutorial"
+  url: "https://doc.rust-lang.org/edition-guide/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "What each Rust edition changed and how to migrate, including the 2024 edition's rules on temporaries, unsafe code and captured lifetimes."
+  quality: 4
+  tags: [rust, refactoring]
+
+- id: "book-rust-design-patterns"
+  title: "Rust Design Patterns"
+  provider: "rust-unofficial contributors"
+  type: "book"
+  url: "https://github.com/rust-unofficial/patterns"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "A catalogue of Rust idioms, patterns and anti-patterns, such as the newtype, RAII guards, borrowed argument types and cloning to please the borrow checker."
+  quality: 4
+  tags: [rust, refactoring, idioms]
+
+- id: "book-little-rust-macros"
+  title: "The Little Book of Rust Macros"
+  provider: "Lukas Wirth, continuing Daniel Keep's book"
+  type: "book"
+  url: "https://github.com/Veykril/tlborm"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 12
+  summary: "How declarative macros really expand, with hygiene, fragment rules and standard patterns such as the token-tree muncher. The part on procedural macros is shorter and unfinished."
+  quality: 4
+  tags: [rust, compilers, macros]
+
+- id: "practice-rust-quiz"
+  title: "Rust Quiz"
+  provider: "David Tolnay"
+  type: "practice"
+  url: "https://github.com/dtolnay/rust-quiz"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Short programs whose output is hard to predict, with explanations that teach drop order, method lookup, trait resolution and macro tokens."
+  quality: 4
+  tags: [rust, quiz]
+
+# ---- C and C++ (3)
+
+- id: "book-build-your-own-lisp"
+  title: "Build Your Own Lisp"
+  provider: "Daniel Holden"
+  type: "book"
+  url: "https://github.com/orangeduck/BuildYourOwnLisp"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "Learn C by writing a small programming language, chapter by chapter: a parser, evaluation, error handling, variables, functions and a standard library."
+  quality: 4
+  tags: [c-cpp, compilers, projects]
+
+- id: "course-stanford-cs106l"
+  title: "CS106L: Standard C++ Programming"
+  short: "Stanford CS106L"
+  provider: "Stanford University"
+  type: "course"
+  url: "https://web.stanford.edu/class/cs106l/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "Stanford's one-unit companion to CS106B on modern C++ up to C++26, with fourteen short in-class activities and two longer assignments (Fall 2026)."
+  quality: 4
+  tags: [c-cpp]
+
+- id: "talk-sutter-cpp26-reflection"
+  title: "Reflection: C++'s Decade-Defining Rocket Engine"
+  provider: "Herb Sutter (CppCon 2025)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=7z9NNrRDHQU"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "The CppCon 2025 keynote on compile-time reflection in C++26: what it makes possible today and what it will lead to next."
+  quality: 4
+  tags: [c-cpp, language-design]
+
+# ---- Swift (6)
+
+- id: "book-swift-programming-language"
+  title: "The Swift Programming Language"
+  short: "Swift language book"
+  provider: "Apple and the Swift project"
+  type: "book"
+  url: "https://github.com/swiftlang/swift-book"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  priority: 1
+  level: "intro"
+  cost: "free"
+  estHours: 50
+  summary: "The official book on Swift, from a guided tour to generics, macros, concurrency and memory safety; this is its source, published at docs.swift.org."
+  quality: 5
+  tags: [mobile, swift]
+
+- id: "practice-exercism-swift"
+  title: "Exercism Swift Track"
+  short: "Exercism Swift"
+  provider: "Exercism"
+  type: "practice"
+  url: "https://github.com/exercism/swift"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "A hundred practice exercises with tests and a set of concept exercises for learning Swift outside app development."
+  quality: 4
+  tags: [testing, swift, exercises]
+
+- id: "video-wwdc25-embracing-swift-concurrency"
+  title: "Embracing Swift concurrency"
+  provider: "Apple (WWDC25)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2025/268/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Takes an app from single-threaded code to async tasks, background work and actors, starting from the main actor by default."
+  quality: 4
+  tags: [mobile, swift, concurrency]
+
+- id: "video-wwdc24-explore-swift-performance"
+  title: "Explore Swift performance"
+  provider: "Apple (WWDC24)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2024/10217/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "The low-level cost of Swift: function calls, allocation, memory layout and copying, and how generics, closures and async functions compile."
+  quality: 4
+  tags: [performance, swift, runtimes]
+
+- id: "vision-swift-approachable-concurrency"
+  title: "Improving the approachability of data-race safety (Swift vision)"
+  short: "Approachable concurrency"
+  provider: "Swift Language Steering Group"
+  type: "article"
+  url: "https://github.com/swiftlang/swift-evolution/blob/main/visions/approachable-concurrency.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "The steering group's reasoning on why Swift 6 checking was hard to adopt and how default isolation should make simple programs simple again."
+  quality: 4
+  tags: [mobile, swift, concurrency]
+
+- id: "docs-swift-64-release"
+  title: "Swift 6.4 Released"
+  provider: "Swift project"
+  type: "article"
+  url: "https://www.swift.org/blog/swift-6.4-released/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The September 2026 release explained: Swift Build by default, Subprocess 1.0, Span bridging to C++, new array types and the Iterable protocol."
+  quality: 4
+  tags: [mobile, swift, release-notes]
+
+# ---- Ruby and PHP (9)
+
+- id: "docs-ruby-twenty-minutes"
+  title: "Ruby in Twenty Minutes"
+  provider: "Ruby project"
+  type: "tutorial"
+  url: "https://www.ruby-lang.org/en/documentation/quickstart/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "The official first look at Ruby: the interactive shell, methods, a small class and blocks."
+  quality: 4
+  tags: [beginner-path, ruby]
+
+- id: "course-odin-ruby"
+  title: "The Odin Project: Ruby course (curriculum source)"
+  short: "Odin Project: Ruby"
+  provider: "The Odin Project"
+  type: "course"
+  url: "https://github.com/TheOdinProject/curriculum/tree/main/ruby"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 150
+  summary: "A full Ruby course from variables to testing with RSpec, with projects such as tic-tac-toe, hangman, a hash map and a final game of chess."
+  quality: 4
+  tags: [beginner-path, testing, ruby, projects]
+
+- id: "docs-ruby-style-guide"
+  title: "Ruby Style Guide"
+  provider: "Bozhidar Batsov and contributors (RuboCop)"
+  type: "tutorial"
+  url: "https://github.com/rubocop/ruby-style-guide"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "The community's conventions for idiomatic Ruby with reasons and good and bad examples, the basis of the RuboCop linter."
+  quality: 4
+  tags: [code-review, ruby, style-guide]
+
+- id: "docs-ruby-ractor"
+  title: "Ractor: Ruby's actor-like concurrency abstraction"
+  provider: "Ruby project"
+  type: "tutorial"
+  url: "https://github.com/ruby/ruby/blob/master/doc/language/ractor.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "How Ruby runs code in parallel without sharing mutable objects, with the rules on isolation, messages and shareable values; the API is still experimental."
+  quality: 4
+  tags: [performance, ruby, concurrency]
+
+- id: "docs-ruby-yjit"
+  title: "YJIT: Yet Another Ruby JIT"
+  provider: "Ruby project (Shopify)"
+  type: "article"
+  url: "https://github.com/ruby/ruby/blob/master/doc/jit/yjit.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "The documentation of Ruby's production compiler, on lazy basic block versioning, tuning, and writing code it can optimise, with links to the papers."
+  quality: 4
+  tags: [compilers, performance, ruby]
+
+- id: "coursera-php-michigan"
+  title: "Building Web Applications in PHP"
+  provider: "University of Michigan (Coursera, Charles Severance)"
+  type: "course"
+  url: "https://www.coursera.org/learn/web-applications-php"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 30
+  summary: "Eight modules on how a web application works, with short HTML and CSS refreshers, then PHP's syntax, arrays, functions and form handling, with assignments."
+  quality: 4
+  tags: [backend, web-basics, php]
+
+- id: "practice-exercism-php"
+  title: "Exercism PHP Track"
+  short: "Exercism PHP"
+  provider: "Exercism"
+  type: "practice"
+  url: "https://github.com/exercism/php"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "More than a hundred PHP practice exercises with tests, from short string and array tasks to larger problems."
+  quality: 4
+  tags: [testing, backend, php, exercises]
+
+- id: "spec-php-per-coding-style"
+  title: "PER Coding Style"
+  provider: "PHP-FIG"
+  type: "tutorial"
+  url: "https://github.com/php-fig/per-coding-style"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The living successor to PSR-12, the shared formatting rules for modern PHP including enums, attributes and match, with migration notes per version."
+  quality: 4
+  tags: [code-review, php, style-guide]
+
+- id: "book-php-internals"
+  title: "PHP Internals Book"
+  provider: "Nikita Popov, Julien Pauli and others"
+  type: "book"
+  url: "https://github.com/phpinternalsbook/PHP-Internals-Book"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 30
+  summary: "How the PHP engine stores values, manages memory, runs code and loads C extensions, by core contributors. The main part covers PHP 7 with notes up to PHP 8.5; an older part covers PHP 5."
+  quality: 4
+  tags: [compilers, c-cpp, php, runtimes]
+
+# ---- Elixir and the BEAM (7)
+
+- id: "docs-elixir-getting-started"
+  title: "Elixir: Getting started guide"
+  provider: "Elixir project"
+  type: "tutorial"
+  url: "https://github.com/elixir-lang/elixir/tree/main/lib/elixir/pages/getting-started"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  priority: 1
+  level: "intro"
+  cost: "free"
+  estHours: 15
+  summary: "The official introduction to the language, from basic types and pattern matching to processes, protocols and structs; rendered at hexdocs.pm."
+  quality: 5
+  tags: [functional, elixir]
+
+- id: "docs-elixir-mix-otp"
+  title: "Mix and OTP guide (Elixir)"
+  provider: "Elixir project"
+  type: "tutorial"
+  url: "https://github.com/elixir-lang/elixir/tree/main/lib/elixir/pages/mix-and-otp"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "The official project guide, which builds a networked application with agents, GenServers, supervisors, tasks and a release."
+  quality: 4
+  tags: [functional, backend, elixir, projects]
+
+- id: "practice-elixir-koans"
+  title: "Elixir Koans"
+  provider: "Elixir Koans contributors"
+  type: "practice"
+  url: "https://github.com/elixirkoans/elixir-koans"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "Twenty-four sets of blanks to fill in from the terminal, from equality and lists to pattern matching, GenServers and protocols."
+  quality: 4
+  tags: [functional, testing, elixir, exercises]
+
+- id: "docs-elixir-anti-patterns"
+  title: "Anti-patterns (Elixir documentation)"
+  provider: "Elixir project"
+  type: "tutorial"
+  url: "https://github.com/elixir-lang/elixir/blob/main/lib/elixir/pages/anti-patterns/what-anti-patterns.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Named mistakes in code, design, processes and macros, each with the problem, an example and a refactoring."
+  quality: 4
+  tags: [functional, refactoring, code-review, elixir]
+
+- id: "talk-juric-soul-of-erlang"
+  title: "The Soul of Erlang and Elixir"
+  provider: "Saša Jurić (GOTO 2019)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=JvBT4XBdoUE"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "A live demonstration of what processes, isolation and preemptive scheduling buy a running server, by the author of Elixir in Action."
+  quality: 4
+  tags: [functional, backend, elixir, concurrency]
+
+- id: "docs-elixir-set-theoretic-types"
+  title: "Gradual set-theoretic types (Elixir documentation)"
+  provider: "Elixir project"
+  type: "tutorial"
+  url: "https://github.com/elixir-lang/elixir/blob/main/lib/elixir/pages/references/gradual-set-theoretic-types.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "The state of the type checker now being built into the compiler: unions, intersections, negation, dynamic() and what is inferred without annotations."
+  quality: 4
+  tags: [functional, elixir, type-systems]
+
+- id: "book-beam-book"
+  title: "The BEAM Book"
+  provider: "Erik Stenman"
+  type: "book"
+  url: "https://github.com/happi/theBeamBook"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  priority: 1
+  level: "advanced"
+  cost: "free"
+  estHours: 35
+  summary: "How the Erlang virtual machine works inside: processes, scheduling, memory, garbage collection, the loader, instructions and tracing. This is the free 2025 first edition; the second edition, for OTP 29, is sold separately."
+  quality: 5
+  tags: [compilers, performance, erlang, runtimes]
+
+# ---- Haskell, OCaml and functional programming (9)
+
+- id: "course-haskell-mooc"
+  title: "Haskell MOOC"
+  provider: "University of Helsinki"
+  type: "course"
+  url: "https://github.com/moocfi/haskell-mooc"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 100
+  summary: "A free two-part course on functional programming with sixteen sets of auto-tested exercises, from recursion and types to monads and a small web server."
+  quality: 4
+  tags: [functional, haskell, exercises]
+
+- id: "book-learn-you-a-haskell"
+  title: "Learn You a Haskell: A community version"
+  provider: "Miran Lipovača, maintained by the community"
+  type: "book"
+  url: "https://github.com/learnyouahaskell/learnyouahaskell.github.io"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "The illustrated introduction to Haskell for people from other languages, in an open edition maintained with the author's blessing; updating its older parts is still in progress."
+  quality: 4
+  tags: [functional, haskell]
+
+- id: "course-cmu-15150"
+  title: "15-150: Functional Programming"
+  short: "CMU 15-150"
+  provider: "Carnegie Mellon University"
+  type: "course"
+  url: "https://www.cs.cmu.edu/~15150/lect.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 50
+  summary: "The Fall 2026 lecture notes and sample code for Carnegie Mellon's course in Standard ML: induction, cost analysis, higher-order functions, modules and parallelism. The homework is not public."
+  quality: 4
+  tags: [functional, standard-ml]
+
+- id: "coursera-scala-functional-principles"
+  title: "Functional Programming Principles in Scala"
+  provider: "EPFL (Coursera, Martin Odersky)"
+  type: "course"
+  url: "https://www.coursera.org/learn/scala-functional-programming"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 60
+  summary: "Scala's designer teaches recursion, higher-order functions, immutable data and pattern matching in six modules with programming assignments."
+  quality: 4
+  tags: [functional, java, scala]
+
+- id: "docs-ocaml-tutorials"
+  title: "OCaml tutorials (OCaml.org)"
+  provider: "OCaml.org"
+  type: "tutorial"
+  url: "https://github.com/ocaml/ocaml.org/tree/main/data/tutorials"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 25
+  summary: "The official tutorials, from a tour and a first project to lists, modules, error handling, profiling and making code ready for multicore."
+  quality: 4
+  tags: [functional, ocaml]
+
+- id: "practice-ocaml-exercises"
+  title: "OCaml exercises (OCaml.org)"
+  provider: "OCaml.org"
+  type: "problems"
+  url: "https://github.com/ocaml/ocaml.org/tree/main/data/exercises"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "Over eighty short problems on lists, arithmetic, logic, trees and graphs, each stated with its expected result and a solution."
+  quality: 4
+  tags: [functional, ocaml, exercises]
+
+- id: "guide-ocaml-multicore"
+  title: "Parallel Programming in Multicore OCaml"
+  provider: "OCaml Multicore team"
+  type: "tutorial"
+  url: "https://github.com/ocaml-multicore/parallel-programming-in-multicore-ocaml"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "A worked tutorial on parallel OCaml with domains, task pools, parallel loops, channels and profiling with perf. Written just before OCaml 5.0 and last edited in 2024, so its Eventlog section is dated."
+  quality: 4
+  tags: [functional, performance, ocaml, concurrency]
+
+- id: "paper-ocaml-parallelism"
+  title: "Retrofitting Parallelism onto OCaml"
+  provider: "KC Sivaramakrishnan and others (ICFP 2020)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2004.11663"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "The design of the garbage collector that made OCaml 5 multicore while keeping old single-threaded programs fast and correct."
+  quality: 4
+  tags: [functional, performance, ocaml, runtimes]
+
+# ---- Zig and Lua (5)
+
+- id: "book-introduction-to-zig"
+  title: "Introduction to Zig: a project-based book"
+  short: "Introduction to Zig"
+  provider: "Pedro Duarte Faria"
+  type: "book"
+  url: "https://github.com/pedropark99/zig-book"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "An open book that teaches Zig through projects, a base64 encoder, an HTTP server, a stack and an image filter, with chapters on memory, threads and C interop."
+  quality: 4
+  tags: [c-cpp, zig, projects]
+
+- id: "practice-exercism-zig"
+  title: "Exercism Zig Track"
+  short: "Exercism Zig"
+  provider: "Exercism"
+  type: "practice"
+  url: "https://github.com/exercism/zig"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "About a hundred Zig exercises with tests, maintained as the language changes before its 1.0 release."
+  quality: 4
+  tags: [testing, zig, exercises]
+
+- id: "practice-exercism-lua"
+  title: "Exercism Lua Track"
+  short: "Exercism Lua"
+  provider: "Exercism"
+  type: "practice"
+  url: "https://github.com/exercism/lua"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "More than a hundred Lua exercises with tests, a good way to learn tables, metatables, closures and coroutines by use."
+  quality: 4
+  tags: [testing, lua, exercises]
+
+- id: "docs-luau"
+  title: "Luau documentation"
+  provider: "Luau project (Roblox)"
+  type: "tutorial"
+  url: "https://github.com/luau-lang/site"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, gamedev]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "The documentation of the typed Lua dialect behind Roblox: syntax, gradual types and refinements, and how the fast interpreter and sandbox work."
+  quality: 4
+  tags: [performance, lua, type-systems]
+
+# ---- Shell and SQL (5)
+
+- id: "book-pure-bash-bible"
+  title: "pure bash bible"
+  provider: "Dylan Araps"
+  type: "book"
+  url: "https://github.com/dylanaraps/pure-bash-bible"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "A reference of bash built-in replacements for external commands, on strings, arrays, files, loops and the terminal; a finished work, unchanged since 2020."
+  quality: 4
+  tags: [performance, bash]
+  reference: true
+
+- id: "guide-shellharden-safe-bash"
+  title: "Safe ways to do things in bash"
+  provider: "Andreas Nordal (Shellharden)"
+  type: "article"
+  url: "https://github.com/anordal/shellharden/blob/master/how_to_do_things_safely_in_bash.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "A reasoned guide to quoting, arrays, error handling and structure that makes a shell script safe on odd filenames and failing commands."
+  quality: 4
+  tags: [code-review, bash, idioms]
+
+- id: "tool-bats-core"
+  title: "bats-core: Bash Automated Testing System"
+  short: "bats-core"
+  provider: "bats-core maintainers"
+  type: "tool"
+  url: "https://github.com/bats-core/bats-core"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "The standard test runner for shell scripts and command-line programs, with documentation for writing a first suite."
+  quality: 4
+  tags: [testing, bash, ci-cd]
+
+- id: "book-powershell-101"
+  title: "PowerShell 101"
+  provider: "Mike F. Robbins (Microsoft Learn)"
+  type: "book"
+  url: "https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/00-introduction"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, devops]
+  level: "intro"
+  cost: "free"
+  estHours: 12
+  summary: "A short book for Windows administrators new to the shell, on discovering commands, objects and the pipeline, remoting, functions and modules. It is written for Windows PowerShell 5.1; the basics carry over to version 7."
+  quality: 4
+  tags: [beginner-path, powershell]
+
+- id: "docs-sql-style-guide"
+  title: "SQL style guide"
+  provider: "Simon Holywell"
+  type: "tutorial"
+  url: "https://github.com/treffynnon/sqlstyle.guide"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "A widely adopted set of rules for naming tables and columns and laying out queries so that they can be read and reviewed."
+  quality: 4
+  tags: [databases, code-review, sql, style-guide]

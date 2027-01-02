@@ -1,0 +1,1309 @@
+# The generative and world-model frontier, explained and built: diffusion and flow matching, diffusion language models,
+# world models, model-based RL, open-endedness, self-improving systems, continual learning and test-time training.
+# Added by the library curator, 2027-01-02. 85 rows; every link was opened (YouTube items through oEmbed, repositories by clone).
+
+# ---- Diffusion and flow matching: first explanations (4)
+- id: "3b1b-welch-labs-diffusion-video"
+  title: "But how do AI images and videos actually work? | Guest video by Welch Labs"
+  short: "3Blue1Brown: AI images"
+  provider: "3Blue1Brown with Welch Labs"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=iv-5mZ_9CPY"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "The picture to have before any equations: a 2025 animated lesson on how diffusion models and CLIP turn a text prompt into images and video."
+  quality: 4
+  tags: [diffusion, beginner-path]
+- id: "ari-seff-what-are-diffusion-models"
+  title: "What are Diffusion Models? (video by Ari Seff)"
+  short: "Diffusion models (Ari Seff)"
+  provider: "Ari Seff (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=fbLgFrlTnGU"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "A short narrated derivation of denoising diffusion: the forward noising process, the learned reverse process and the variational objective behind it."
+  quality: 4
+  tags: [diffusion]
+- id: "jia-bin-huang-flow-matching-video"
+  title: "How I Understand Flow Matching"
+  short: "Flow matching (Huang)"
+  provider: "Jia-Bin Huang (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=DDq_pIfHqLs"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "A professor builds flow matching up from normalizing flows and continuous flows, so the simple regression loss at the end makes sense."
+  quality: 4
+  tags: [diffusion]
+- id: "yang-song-score-based-talk"
+  title: "Diffusion and Score-Based Generative Models"
+  short: "Score-based models talk"
+  provider: "MIT Center for Brains, Minds and Machines (Yang Song)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=wMmqCMwuM2Q"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.5
+  summary: "The author of the score-based approach explains score matching, noise-level perturbation and the stochastic differential equation view in one talk."
+  quality: 4
+  tags: [diffusion]
+
+# ---- Diffusion: build it yourself (5)
+- id: "kaist-diffusion-assignment-ddpm"
+  title: "Diffusion Assignment 1: DDPM (KAIST CS492D)"
+  short: "KAIST DDPM assignment"
+  provider: "KAIST Visual AI Group (Minhyuk Sung)"
+  type: "problems"
+  url: "https://github.com/KAIST-Visual-AI-Group/Diffusion-Assignment1-DDPM"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "Fall 2024 assignment with marked gaps: write the noise network and DDPM steps on 2D toy data, then generate AFHQ animal images with a U-Net. It pins an old PyTorch (1.12); the Fall 2025 edition is a Colab notebook on toy data only."
+  quality: 4
+  tags: [diffusion, deep-learning]
+- id: "smalldiffusion-library"
+  title: "smalldiffusion"
+  provider: "Chenyang Yuan (GitHub)"
+  type: "repo"
+  url: "https://github.com/yuanchenyang/smalldiffusion"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "Training and sampling core in under 100 lines, with examples that grow from a Swiss roll to FashionMNIST, CIFAR-10 and a DiT on ImageNet with flow matching."
+  quality: 4
+  tags: [diffusion, deep-learning]
+- id: "photoroom-prx-part1-architectures"
+  title: "Text-to-image Architectural Experiments (PRX part 1)"
+  short: "PRX 1: architectures"
+  provider: "Photoroom (Hugging Face blog)"
+  type: "tutorial"
+  url: "https://huggingface.co/blog/Photoroom/prx-part1-architectures"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "A team training a text-to-image model in the open compares transformer backbones for quality, scale and efficiency (November 2025)."
+  quality: 4
+  tags: [diffusion, deep-learning]
+- id: "photoroom-prx-part2-training"
+  title: "Training Design for Text-to-Image Models: Lessons from Ablations (PRX part 2)"
+  short: "PRX 2: training ablations"
+  provider: "Photoroom (Hugging Face blog)"
+  type: "tutorial"
+  url: "https://huggingface.co/blog/Photoroom/prx-part2"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "A February 2026 logbook that tests recent training tricks one by one in the same setup and reports which helped, including a precision bug to avoid."
+  quality: 4
+  tags: [diffusion, deep-learning]
+  after: [photoroom-prx-part1-architectures]
+- id: "photoroom-prx-part3-24h"
+  title: "PRX Part 3 - Training a Text-to-Image Model in 24h!"
+  short: "PRX 3: 24-hour run"
+  provider: "Photoroom (Hugging Face blog)"
+  type: "tutorial"
+  url: "https://huggingface.co/blog/Photoroom/prx-part3"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Stacks the tricks that worked into one 24-hour run on 32 H200 GPUs, about $1,500 of compute, trained directly on pixels, with the code released (March 2026)."
+  quality: 4
+  tags: [diffusion, deep-learning]
+  after: [photoroom-prx-part2-training]
+
+# ---- Scores, theory and guidance (5)
+- id: "paper-train-energy-based-models"
+  title: "How to Train Your Energy-Based Models"
+  short: "Training EBMs"
+  provider: "arXiv (Song and Kingma, 2021)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2101.03288"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "A tutorial that derives maximum likelihood with MCMC, score matching and noise-contrastive estimation side by side: the groundwork under score-based diffusion."
+  quality: 4
+  tags: [diffusion, machine-learning]
+- id: "paper-cfg-predictor-corrector"
+  title: "Classifier-Free Guidance is a Predictor-Corrector"
+  short: "CFG: predictor-corrector"
+  provider: "arXiv (Bradley and Nakkiran, 2024)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2408.09000"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Proves that classifier-free guidance does not sample the sharpened distribution most explanations claim, and recasts it as alternating denoising and sharpening."
+  quality: 4
+  tags: [diffusion]
+- id: "paper-geometry-adaptive-harmonic"
+  title: "Generalization in diffusion models arises from geometry-adaptive harmonic representations"
+  short: "Why diffusion generalizes"
+  provider: "arXiv (Kadkhodaie et al., 2023)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2310.02557"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Two denoisers trained on separate halves of a dataset learn nearly the same density once there are enough images: evidence of generalization rather than memory."
+  quality: 4
+  tags: [diffusion]
+- id: "paper-analytic-creativity-diffusion"
+  title: "An analytic theory of creativity in convolutional diffusion models"
+  short: "Theory of creativity"
+  provider: "arXiv (Kamb and Ganguli, 2024)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2412.20292"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Locality and equivariance alone predict what small convolutional diffusion models will draw, as mosaics of training patches; the fit is weaker once attention is added."
+  quality: 4
+  tags: [diffusion, interpretability]
+- id: "paper-extracting-training-data-diffusion"
+  title: "Extracting Training Data from Diffusion Models"
+  short: "Extracting training data"
+  provider: "arXiv (Carlini et al., 2023)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2301.13188"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Recovers about a hundred training images from Stable Diffusion, a few dozen from Imagen and over a thousand from small CIFAR-10 models, and finds diffusion models leak more than GANs. The authors say fixing this may need new privacy-preserving training."
+  quality: 4
+  tags: [diffusion]
+
+# ---- Few-step generation: flow maps and one-step models (3)
+- id: "paper-flow-maps-self-distillation"
+  title: "How to build a consistency model: Learning flow maps via self-distillation"
+  short: "Flow maps, explained"
+  provider: "arXiv (Boffi et al., 2025)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2505.18825"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Puts consistency and related one-step methods into three families (Eulerian, Lagrangian, progressive), compares their training stability and releases the code."
+  quality: 4
+  tags: [diffusion]
+- id: "paper-improved-mean-flows"
+  title: "Improved Mean Flows: On the Challenges of Fastforward Generative Models"
+  short: "Improved MeanFlow (iMF)"
+  provider: "arXiv (Geng et al., 2025)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2512.02012"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Fixes the moving target in MeanFlow and reaches 1.72 FID on ImageNet 256 in one step, with no distillation; shown for class-conditional images only."
+  quality: 4
+  tags: [diffusion]
+- id: "paper-drifting-models"
+  title: "Generative Modeling via Drifting"
+  short: "Drifting models"
+  provider: "arXiv (Deng et al., 2026)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2602.04770"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Moves the iteration from sampling into training, and reports 1.54 FID in one step on ImageNet 256. A new idea, so wait for independent results at scale."
+  quality: 4
+  tags: [diffusion]
+
+# ---- Images, sound, video and 3D (7)
+- id: "paper-representation-autoencoders-dit"
+  title: "Diffusion Transformers with Representation Autoencoders"
+  short: "RAE"
+  provider: "arXiv (Zheng et al., 2025)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2510.11690"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Replaces the usual VAE with a frozen encoder such as DINOv2 and a trained decoder; training converges faster, once the transformer is adapted to wide latents."
+  quality: 4
+  tags: [diffusion, deep-learning]
+- id: "paper-z-image"
+  title: "Z-Image: An Efficient Image Generation Foundation Model with Single-Stream Diffusion Transformer"
+  short: "Z-Image"
+  provider: "arXiv (Z-Image Team, 2025)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2511.22699"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "A full account of data, curriculum and distillation for a 6B open-weights image model; the distilled Turbo version runs in under 16 GB of GPU memory. The comparisons are the authors' own."
+  quality: 4
+  tags: [diffusion]
+- id: "paper-flow-grpo"
+  title: "Flow-GRPO: Training Flow Matching Models via Online RL"
+  short: "Flow-GRPO"
+  provider: "arXiv (Liu et al., 2025)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2505.05470"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Turns the deterministic sampler into a stochastic one so policy gradients apply; lifts SD3.5 on GenEval from 63% to 95%, as far as the chosen reward measures quality."
+  quality: 4
+  tags: [diffusion, post-training, reinforcement-learning]
+- id: "paper-ltx-2"
+  title: "LTX-2: Efficient Joint Audio-Visual Foundation Model"
+  short: "LTX-2"
+  provider: "arXiv (Lightricks, 2026)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2601.03233"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Generates video and its sound together with a 14B video stream and a 5B audio stream joined by cross-attention; weights and code are public."
+  quality: 4
+  tags: [video-generation, diffusion, audio-generation]
+- id: "paper-stable-audio-open"
+  title: "Stable Audio Open"
+  provider: "arXiv (Stability AI, 2024)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2407.14358"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Architecture, data and training of an open text-to-audio diffusion model built only on Creative Commons recordings: a clean baseline to study and fine-tune."
+  quality: 4
+  tags: [diffusion, audio-generation]
+- id: "paper-f5-tts"
+  title: "F5-TTS: A Fairytaler that Fakes Fluent and Faithful Speech with Flow Matching"
+  short: "F5-TTS"
+  provider: "arXiv (Chen et al., 2024)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2410.06885"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Zero-shot speech from a flow-matching transformer with no duration model or phoneme alignment, and a sampling schedule you can reuse. Code is public."
+  quality: 4
+  tags: [diffusion, audio-generation]
+- id: "microsoft-trellis-2"
+  title: "TRELLIS.2: Native and Compact Structured Latents for 3D Generation"
+  short: "TRELLIS.2"
+  provider: "Microsoft (GitHub)"
+  type: "repo"
+  url: "https://github.com/microsoft/TRELLIS.2"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, graphics]
+  level: "advanced"
+  cost: "free"
+  estHours: 10
+  summary: "Open 4B image-to-3D model with code for inference, training and texturing: sparse voxel latents that decode to meshes with full materials. Needs Linux and a 24 GB NVIDIA GPU; the code is MIT, but some dependencies have their own licences."
+  quality: 4
+  tags: [diffusion, 3d-generation]
+
+# ---- Diffusion for language (3)
+- id: "paper-d3pm"
+  title: "Structured Denoising Diffusion Models in Discrete State-Spaces"
+  short: "D3PM"
+  provider: "arXiv (Austin et al., 2021)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2107.03006"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Extends diffusion to tokens with transition matrices, including the absorbing mask state that today's diffusion language models are built on."
+  quality: 5
+  priority: 1
+  tags: [diffusion]
+- id: "paper-build-modern-diffusion-lm"
+  title: "How To Build A Modern Diffusion Language Model"
+  short: "Modern diffusion LMs"
+  provider: "arXiv (Kuleshov et al., 2026)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2610.33391"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "An October 2026 introduction to how diffusion language models are built: the discrete diffusion basics, then the algorithms and architectures in current models."
+  quality: 4
+  tags: [diffusion, llm-training]
+- id: "dllm-diffusion-language-modeling"
+  title: "dLLM: Simple Diffusion Language Modeling"
+  short: "dLLM"
+  provider: "Zhanhui Zhou et al. (GitHub)"
+  type: "repo"
+  url: "https://github.com/ZHZisZZ/dllm"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 12
+  summary: "One pipeline to train, run and evaluate diffusion language models, with recipes that turn a small BERT or autoregressive model into one on modest hardware."
+  quality: 4
+  tags: [diffusion, llm-training]
+
+# ---- Model-based reinforcement learning (4)
+- id: "paper-model-based-rl-survey"
+  title: "Model-based Reinforcement Learning: A Survey"
+  short: "Model-based RL survey"
+  provider: "arXiv (Moerland et al., 2020)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2006.16712"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 10
+  summary: "The map of the field before reading Dreamer or MuZero: learning a dynamics model, then where, how long and how to plan with it."
+  quality: 4
+  tags: [world-models, reinforcement-learning]
+- id: "paper-simple-atari"
+  title: "Model-Based Reinforcement Learning for Atari"
+  short: "SimPLe"
+  provider: "arXiv (Kaiser et al., 2019)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1903.00374"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Trains a policy inside a learned video model and beats model-free methods in most games after two hours of play, a low-data result only."
+  quality: 4
+  tags: [world-models, reinforcement-learning]
+- id: "paper-daydreamer"
+  title: "DayDreamer: World Models for Physical Robot Learning"
+  short: "DayDreamer"
+  provider: "arXiv (Wu et al., 2022)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2206.14176"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, robotics]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Runs Dreamer on four real robots with no simulator: a quadruped learns to stand and walk in about an hour. Each robot learns one narrow task."
+  quality: 4
+  tags: [world-models, robot-learning]
+- id: "r2dreamer-pytorch"
+  title: "R2-Dreamer and an efficient PyTorch DreamerV3"
+  short: "R2-Dreamer (PyTorch)"
+  provider: "Naoki Morihira (GitHub)"
+  type: "repo"
+  url: "https://github.com/NM512/r2dreamer"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 15
+  summary: "The readable PyTorch way into Dreamer: a fast DreamerV3 reproduction with tensor shapes written in the code, beside the decoder-free ICLR 2026 variant."
+  quality: 4
+  tags: [world-models, reinforcement-learning]
+
+# ---- World models: small ones to build (4)
+- id: "tinyworlds-genie"
+  title: "TinyWorlds"
+  provider: "Anand Majmudar (GitHub)"
+  type: "repo"
+  url: "https://github.com/AlmondGod/tinyworlds"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "A minimal Genie-style model of small video games: video tokenizer, actions inferred without labels, and a dynamics model, each explained in the README."
+  quality: 4
+  tags: [world-models, video-generation]
+- id: "nano-world-model"
+  title: "Nano World Model"
+  provider: "Simchowitz Lab (GitHub)"
+  type: "repo"
+  url: "https://github.com/simchowitzlabpublic/nano-world-model"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 15
+  summary: "A compact 2026 codebase for diffusion-forcing video world models, with a Colab quickstart, checkpoints, and ablations on mazes, CSGO and real robot data."
+  quality: 4
+  tags: [world-models, video-generation]
+- id: "mmbench2-world-model-code"
+  title: "MMBench2: Hallucination in World Models (code)"
+  short: "MMBench2 code"
+  provider: "Nicklas Hansen and Xiaolong Wang, UC San Diego (GitHub)"
+  type: "repo"
+  url: "https://github.com/nicklashansen/mmbench2"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 15
+  summary: "A Dreamer 4-style world model you can steer in the browser on one small GPU, with released 350M checkpoints and a 427-hour dataset over 210 control tasks. Training it yourself needs about eight H100s and 8 TB of disk."
+  quality: 4
+  tags: [world-models, reinforcement-learning]
+- id: "eb-jepa-library"
+  title: "EB-JEPA: Energy-Based Joint-Embedding Predictive Architectures"
+  short: "EB-JEPA"
+  provider: "Meta AI, FAIR (GitHub)"
+  type: "repo"
+  url: "https://github.com/facebookresearch/eb_jepa"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "Three self-contained JEPA lessons in code, from images to video to planning with actions in a two-room world, each trained in hours on one GPU."
+  quality: 4
+  tags: [world-models, deep-learning]
+
+# ---- World models: JEPA and planning in latent space (4)
+- id: "lecun-world-models-dartmouth-keynote"
+  title: "AI at 70 Award Presentation & Keynote: World Models: Enabling the Next AI Revolution"
+  short: "LeCun world models keynote"
+  provider: "Dartmouth (Yann LeCun)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=7Yr62DCtIVs"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "LeCun's case for predicting in representation space rather than generating pixels or text. An argued position from its main advocate, so read the critics too."
+  quality: 4
+  tags: [world-models]
+- id: "paper-dino-wm"
+  title: "DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning"
+  short: "DINO-WM"
+  provider: "arXiv (Zhou et al., 2024)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2411.04983"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, robotics]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Predicts future DINOv2 patch features from offline data and plans to goals with no reward or demonstrations, in six simulated environments."
+  quality: 4
+  tags: [world-models]
+- id: "paper-lejepa"
+  title: "LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heuristics"
+  short: "LeJEPA"
+  provider: "arXiv (Balestriero and LeCun, 2025)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2511.08544"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "Replaces the stop-gradients and teacher networks of JEPA training with one Gaussian regularizer of about 50 lines, and tests it on over 60 architectures."
+  quality: 4
+  tags: [world-models, deep-learning]
+- id: "paper-leworldmodel"
+  title: "LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels"
+  short: "LeWorldModel"
+  provider: "arXiv (Maes et al., 2026)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2603.19312"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "A 15M-parameter JEPA trained from raw pixels with two losses in a few hours on one GPU, planning up to 48 times faster than larger models on small control tasks."
+  quality: 4
+  tags: [world-models]
+
+# ---- World models: video, interactive worlds and robots (3)
+- id: "skywork-matrix-game"
+  title: "Matrix-Game: open-source interactive world models"
+  short: "Matrix-Game"
+  provider: "Skywork AI (GitHub)"
+  type: "repo"
+  url: "https://github.com/SkyworkAI/Matrix-Game"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, gamedev]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "Four generations of playable world models in one repository (versions 1 and 2 under MIT, 3 and 4 under Apache 2.0). Version 4.0 (October 2026) lets a game engine keep the rules and uses the video model only to render."
+  quality: 4
+  tags: [world-models, video-generation]
+- id: "paper-dreamzero-world-action-models"
+  title: "World Action Models are Zero-shot Policies"
+  short: "DreamZero (WAM)"
+  provider: "arXiv (Ye et al., 2026)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2602.15922"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, robotics]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "A 14B video model that predicts frames and actions together controls a robot at 7 Hz and generalizes over twice as well as tested VLAs, at heavy compute cost."
+  quality: 4
+  tags: [world-models, video-generation, robot-learning]
+- id: "paper-veo-robot-policy-evaluation"
+  title: "Evaluating Gemini Robotics Policies in a Veo World Simulator"
+  short: "Veo as robot simulator"
+  provider: "arXiv (Gemini Robotics Team, 2025)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2512.10675"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, robotics]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "A video model ranks robot policies and finds unsafe ones, checked against 1,600 real trials; it predicts relative order, on one robot and five tasks."
+  quality: 4
+  tags: [world-models, robot-learning]
+
+# ---- World models: do they hold up? (4)
+- id: "paper-physics-iq"
+  title: "Do generative video models understand physical principles?"
+  short: "Physics-IQ"
+  provider: "arXiv (Motamed et al., 2025)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2501.09038"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Films real experiments and asks video models to continue them: physical understanding was poor and unrelated to how realistic the video looked, for models of early 2025."
+  quality: 4
+  tags: [world-models, video-generation]
+- id: "paper-inductive-bias-probe"
+  title: "What Has a Foundation Model Found? Using Inductive Bias to Probe for World Models"
+  short: "Inductive bias probe"
+  provider: "arXiv (Vafa et al., 2025)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2507.06952"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "A model that predicts orbits well still does not learn Newton's law when probed: accurate prediction is not proof of a world model."
+  quality: 4
+  tags: [world-models, interpretability]
+- id: "paper-implicit-world-model-evaluation"
+  title: "Evaluating the World Model Implicit in a Generative Model"
+  short: "Implicit world models"
+  provider: "arXiv (Vafa et al., 2024)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2406.03689"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Tests borrowed from automata theory show that models passing the usual checks on games, logic and navigation hold an incoherent map of the domain."
+  quality: 4
+  tags: [world-models, interpretability]
+- id: "paper-general-agents-world-models"
+  title: "General agents contain world models"
+  short: "Agents contain world models"
+  provider: "arXiv (Richens et al., 2025)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2506.01622"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Proves that an agent good at many multi-step goals must encode a predictive model that can be extracted from its policy, under formal assumptions about the world."
+  quality: 4
+  tags: [world-models]
+
+# ---- Open-endedness and automatic environment design (9)
+- id: "lilian-weng-curriculum-rl"
+  title: "Curriculum for Reinforcement Learning"
+  short: "Curriculum for RL"
+  provider: "Lilian Weng (Lil'Log)"
+  type: "article"
+  url: "https://lilianweng.github.io/posts/2020-01-29-curriculum-rl/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The starting point for automatic curricula: task-specific, teacher-guided, self-play, goal-generating and skill-based methods compared with their papers."
+  quality: 4
+  tags: [reinforcement-learning, open-endedness]
+  blog: true
+- id: "paper-map-elites"
+  title: "Illuminating search spaces by mapping elites"
+  short: "MAP-Elites"
+  provider: "arXiv (Mouret and Clune, 2015)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1504.04909"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Keeps the best solution in every cell of a feature map instead of one winner: the algorithm under quality-diversity search and today's code-evolving agents."
+  quality: 5
+  priority: 1
+  tags: [open-endedness, self-improvement]
+- id: "pyribs-quality-diversity"
+  title: "pyribs"
+  provider: "ICAROS Lab, USC (GitHub)"
+  type: "repo"
+  url: "https://github.com/icaros-usc/pyribs"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "A maintained Python library for MAP-Elites and its relatives, with a tutorials folder that goes from a first archive to larger quality-diversity experiments."
+  quality: 4
+  tags: [open-endedness, reinforcement-learning]
+- id: "paper-surprising-creativity-digital-evolution"
+  title: "The Surprising Creativity of Digital Evolution: A Collection of Anecdotes from the Evolutionary Computation and Artificial Life Research Communities"
+  short: "Creativity of evolution"
+  provider: "arXiv (Lehman et al., 2018)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1803.03453"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "True stories of evolved programs exploiting simulator bugs and badly written goals: the friendliest introduction to open-ended search and to reward hacking."
+  quality: 4
+  tags: [open-endedness, agent-safety]
+- id: "paper-poet"
+  title: "Paired Open-Ended Trailblazer (POET): Endlessly Generating Increasingly Complex and Diverse Learning Environments and Their Solutions"
+  short: "POET"
+  provider: "arXiv (Wang et al., 2019)"
+  type: "paper"
+  url: "https://arxiv.org/abs/1901.01753"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Grows environments and the agents that solve them together, moving solutions between problems; shown on a 2D walker with a hand-set space of terrains."
+  quality: 4
+  tags: [open-endedness, reinforcement-learning]
+- id: "paper-paired-ued"
+  title: "Emergent Complexity and Zero-shot Transfer via Unsupervised Environment Design"
+  short: "PAIRED"
+  provider: "arXiv (Dennis et al., 2020)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2012.02096"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Defines unsupervised environment design and generates levels that maximize regret between two agents, so they stay hard but solvable."
+  quality: 4
+  tags: [open-endedness, reinforcement-learning]
+- id: "paper-prioritized-level-replay"
+  title: "Prioritized Level Replay"
+  provider: "arXiv (Jiang et al., 2020)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2010.03934"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Simply replaying levels where the agent still has more to learn yields a curriculum and better generalization on Procgen: a strong, simple baseline."
+  quality: 4
+  tags: [open-endedness, reinforcement-learning]
+- id: "paper-no-regrets-ued"
+  title: "No Regrets: Investigating and Improving Regret Approximations for Curriculum Discovery"
+  short: "No Regrets (UED)"
+  provider: "arXiv (Rutherford et al., 2024)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2408.15099"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Finds that popular environment-design methods track success rate rather than regret and waste time on solved levels; a simpler learnability score does better."
+  quality: 4
+  tags: [open-endedness, reinforcement-learning]
+  after: [paper-paired-ued]
+- id: "rocktaschel-open-endedness-talk"
+  title: "Open-Endedness and General Intelligence - Tim Rocktaschel"
+  short: "Open-endedness talk"
+  provider: "Thinking About Thinking (Tim Rocktaschel, UCL and Google DeepMind)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=Ums_VKKf_s4"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "A leader of the field connects environment generation, world models and self-improving systems in one talk; a good overview before the papers."
+  quality: 4
+  tags: [open-endedness, world-models]
+
+# ---- Recursive and self-improving systems (10)
+- id: "paper-goedel-machines"
+  title: "Goedel Machines: Self-Referential Universal Problem Solvers Making Provably Optimal Self-Improvements"
+  short: "Goedel Machines"
+  provider: "arXiv (Schmidhuber, 2003)"
+  type: "paper"
+  url: "https://arxiv.org/abs/cs/0309048"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "The theory behind the name: a program that rewrites itself only after proving the change helps. Sound mathematics, but finding such proofs is not practical."
+  quality: 4
+  tags: [self-improvement]
+- id: "paper-stop-self-taught-optimizer"
+  title: "Self-Taught Optimizer (STOP): Recursively Self-Improving Code Generation"
+  short: "STOP"
+  provider: "arXiv (Zelikman et al., 2023)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2310.02304"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "A program that improves programs is run on itself, and sometimes bypasses its sandbox. The model never changes, so the authors say it is not full self-improvement."
+  quality: 4
+  tags: [self-improvement, agent-safety]
+- id: "paper-hyperagents"
+  title: "Hyperagents"
+  provider: "arXiv (Zhang et al., 2026)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2603.19461"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Extends the Darwin Goedel Machine so the procedure that edits the agent can itself be edited, beyond coding; gains are on benchmarks and the base model stays fixed."
+  quality: 4
+  tags: [self-improvement, multi-agent]
+- id: "shinka-evolve-framework"
+  title: "ShinkaEvolve"
+  provider: "Sakana AI (GitHub)"
+  type: "repo"
+  url: "https://github.com/SakanaAI/ShinkaEvolve"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 10
+  summary: "An open, active framework for evolving programs with language models: give it code and a scoring function, and begin with the bundled examples and docs."
+  quality: 4
+  tags: [self-improvement, agentic-coding]
+- id: "paper-alphaevolve-math-at-scale"
+  title: "Mathematical exploration and discovery at scale"
+  short: "AlphaEvolve: 67 problems"
+  provider: "arXiv (Georgiev et al., 2025)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2511.02864"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "AlphaEvolve on 67 open problems, with mathematicians among the authors: it mostly matches the best known answer and improves several. It needs a score to climb."
+  quality: 4
+  tags: [self-improvement]
+- id: "karpathy-autoresearch"
+  title: "autoresearch"
+  provider: "Andrej Karpathy (GitHub)"
+  type: "repo"
+  url: "https://github.com/karpathy/autoresearch"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "The smallest automated research loop to try: an agent edits one training file, runs five minutes and keeps what lowers the loss. Needs one NVIDIA GPU. The README has the agent run with all permissions off, so use a container. No commits since March 2026."
+  quality: 4
+  tags: [self-improvement, agent-harness]
+- id: "paper-ai-scientist-v2"
+  title: "The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search"
+  short: "AI Scientist-v2"
+  provider: "arXiv (Yamada et al., 2025)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2504.08066"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "One of three fully automated papers scored above a workshop's acceptance bar: a real first, at workshop level, and two of three did not."
+  quality: 4
+  tags: [self-improvement]
+- id: "paper-aide2-research-agents"
+  title: "Recursive self-improvement of AI research agents"
+  short: "AIDE^2"
+  provider: "arXiv (Srikanth et al., 2026)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2609.26457"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "In eight days an agent found seven successive upgrades to its own code that held on unseen benchmarks; it improved the scaffold, not the model, and the test is the authors'."
+  quality: 4
+  tags: [self-improvement, agent-evals]
+- id: "paper-shadow-evaluations-ai-research"
+  title: "Can AI agents conduct open-ended AI research? Early evidence from two case studies"
+  short: "Shadow evaluations"
+  provider: "arXiv (Kirgis et al., 2026)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2607.27191"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Given six days and real budgets, agents did all the engineering but made little progress on the research question, and both papers were rejected. Only two cases."
+  quality: 4
+  tags: [self-improvement, agent-evals]
+- id: "paper-rsi-survey-2026"
+  title: "Recursive Self-Improvement in AI: From Bounded Self-Refinement to Autonomous Research Loops"
+  short: "RSI survey (2026)"
+  provider: "arXiv (Chen et al., 2026)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2607.07663"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "Sorts 1,250 papers by what is improved and how closed the loop is, and finds that progress follows how well results can be verified. Read this before the headlines."
+  quality: 4
+  tags: [self-improvement, agent-safety]
+
+# ---- Self-play and recursive reasoning (7)
+- id: "paper-absolute-zero-reasoner"
+  title: "Absolute Zero: Reinforced Self-play Reasoning with Zero Data"
+  short: "Absolute Zero"
+  provider: "arXiv (Zhao et al., 2025)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2505.03335"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "A model writes its own code puzzles and learns from a code executor's verdict, with no outside questions; it still starts from a pretrained model and needs checkable tasks."
+  quality: 4
+  tags: [self-improvement, reinforcement-learning, post-training]
+- id: "paper-hierarchical-reasoning-model"
+  title: "Hierarchical Reasoning Model"
+  short: "HRM"
+  provider: "arXiv (Wang et al., 2025)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2506.21734"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "A 27M-parameter recurrent model reported to solve hard Sudoku and mazes from 1,000 examples. A striking claim, so read it with the 2026 analysis 'Are Your Reasoning Models Reasoning or Guessing?'."
+  quality: 4
+  tags: [recursive-reasoning, deep-learning]
+- id: "paper-hrm-reasoning-or-guessing"
+  title: "Are Your Reasoning Models Reasoning or Guessing? A Mechanistic Analysis of Hierarchical Reasoning Models"
+  short: "HRM: reasoning or guessing?"
+  provider: "arXiv (Ren and Liu, 2026)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2601.10679"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Opens up the hierarchical model and finds it can fail on a puzzle with one empty cell and often jumps between guesses: a model of how to check a striking claim."
+  quality: 4
+  tags: [recursive-reasoning, interpretability]
+  after: [paper-hierarchical-reasoning-model]
+- id: "paper-arc-prize-2025-report"
+  title: "ARC Prize 2025: Technical Report"
+  short: "ARC Prize 2025"
+  provider: "arXiv (Chollet et al., 2026)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2601.10904"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "What won in 2025 and why: refinement loops over programs or tiny networks. The top score was 24%, and the report warns of benchmark contamination."
+  quality: 4
+  tags: [recursive-reasoning, agent-evals]
+- id: "paper-recursive-language-models"
+  title: "Recursive Language Models"
+  short: "RLM"
+  provider: "arXiv (Zhang et al., 2025)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2512.24601"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "The model keeps a long prompt in a code environment and calls itself on pieces of it, handling inputs far past its window; the recursion is over context, not learning."
+  quality: 4
+  tags: [context-engineering, agent-harness]
+- id: "mit-csail-rlm-explained"
+  title: "MIT CSAIL Explains: Recursive Language Models"
+  short: "RLMs explained (MIT CSAIL)"
+  provider: "MIT CSAIL (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=umbtFGPzdAM"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "The lab behind recursive language models explains the idea in plain terms: watch it before the paper."
+  quality: 4
+  tags: [context-engineering, agent-harness]
+- id: "recursive-language-models-code"
+  title: "rlm: inference engine for Recursive Language Models"
+  short: "RLM code"
+  provider: "MIT OASYS Lab, Alex Zhang (GitHub)"
+  type: "repo"
+  url: "https://github.com/alexzhang13/rlm"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "The authors' maintained library, with examples, a trace viewer and a training environment; its default runs model-written code on your machine, so use a sandbox."
+  quality: 4
+  tags: [context-engineering, agent-harness]
+
+# ---- Continual learning (7)
+- id: "paper-continual-learning-forgetting-chapter"
+  title: "Continual Learning and Catastrophic Forgetting"
+  short: "Continual learning chapter"
+  provider: "arXiv (van de Ven et al., 2024)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2403.05175"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "The book chapter to begin with: why networks forget, the types of continual learning, how it is measured, and the main families of remedies."
+  quality: 4
+  tags: [continual-learning, deep-learning]
+- id: "paper-dark-experience-replay"
+  title: "Dark Experience for General Continual Learning: a Strong, Simple Baseline"
+  short: "Dark Experience Replay"
+  provider: "arXiv (Buzzega et al., 2020)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2004.07211"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Replays a few stored examples with the network's old outputs and beats more elaborate methods: the baseline to run first, if you may keep old data."
+  quality: 4
+  tags: [continual-learning, deep-learning]
+- id: "mammoth-continual-learning"
+  title: "Mammoth: A PyTorch Framework for Benchmarking Continual Learning"
+  short: "Mammoth"
+  provider: "AImageLab (GitHub)"
+  type: "repo"
+  url: "https://github.com/aimagelab/mammoth"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "More than 70 continual learning methods and 20 datasets behind one command line, still maintained: compare replay, regularization and prompts yourself."
+  quality: 4
+  tags: [continual-learning, deep-learning]
+- id: "paper-continual-learning-llm-stages"
+  title: "Beyond Static Models: An Evolving Framework for Continual Learning in Large Language Models across Training Stages"
+  short: "Continual learning for LLMs"
+  provider: "arXiv (Chen et al., 2026)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2603.12658"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "A 2026 survey arranged by stage (pre-training, fine-tuning, alignment), with the metrics and benchmarks; it concludes that lasting knowledge integration is unsolved."
+  quality: 4
+  tags: [continual-learning, llm-training]
+- id: "paper-when-continual-learning-requires-learning"
+  title: "When Does Continual Learning Require Learning"
+  short: "When is learning needed?"
+  provider: "arXiv (Harrington et al., 2026)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2607.07847"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Runs prompts, fine-tuning, RL and context compression under one protocol: prompts adapt fast but fade on later tasks, and no method wins everywhere."
+  quality: 4
+  tags: [continual-learning, agent-evals]
+- id: "paper-self-distillation-continual-learning"
+  title: "Self-Distillation Enables Continual Learning"
+  short: "SDFT"
+  provider: "arXiv (Shenfeld et al., 2026)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2601.19897"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Uses the same model, shown a demonstration, as its own teacher, which learns new skills with far less forgetting than ordinary fine-tuning. It needs good demonstrations."
+  quality: 4
+  tags: [continual-learning, post-training]
+- id: "era-of-experience-silver-sutton"
+  title: "Welcome to the Era of Experience"
+  short: "Era of Experience"
+  provider: "David Silver and Richard S. Sutton"
+  type: "article"
+  url: "https://storage.googleapis.com/deepmind-media/Era-of-Experience%20/The%20Era%20of%20Experience%20Paper.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Two leaders of modern reinforcement learning argue that agents must now learn from their own experience, not human data. An eleven-page essay, not evidence."
+  quality: 4
+  tags: [continual-learning, reinforcement-learning]
+
+# ---- Test-time training, meta-learning and memory (6)
+- id: "lilian-weng-meta-learning"
+  title: "Meta-Learning: Learning to Learn Fast"
+  short: "Meta-learning (Lil'Log)"
+  provider: "Lilian Weng (Lil'Log)"
+  type: "article"
+  url: "https://lilianweng.github.io/posts/2018-11-30-meta-learning/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The classic walk through learning to learn: metric-based, memory-based and optimization-based methods, with matching networks, MAML and Reptile worked out."
+  quality: 4
+  tags: [continual-learning, deep-learning, meta-learning]
+  blog: true
+- id: "nvidia-ttt-e2e-blog"
+  title: "Reimagining LLM Memory: Using Context as Training Data Unlocks Models That Learn at Test-Time"
+  short: "TTT-E2E explained"
+  provider: "NVIDIA Technical Blog"
+  type: "article"
+  url: "https://developer.nvidia.com/blog/reimagining-llm-memory-using-context-as-training-data-unlocks-models-that-learn-at-test-time"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The authors' short account (January 2026) of a model that compresses what it reads into its weights, with the cost: pre-training is several times slower."
+  quality: 4
+  tags: [continual-learning, llm-training]
+- id: "paper-ttt-e2e-long-context"
+  title: "End-to-End Test-Time Training for Long Context"
+  short: "TTT-E2E"
+  provider: "arXiv (Tandon et al., 2025)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2512.23675"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "A 3B model that trains on its context as it reads scales like full attention at constant latency, 2.7 times faster at 128K tokens. Results are at 3B only."
+  quality: 4
+  tags: [continual-learning, llm-training]
+- id: "paper-self-adapting-language-models"
+  title: "Self-Adapting Language Models"
+  short: "SEAL"
+  provider: "arXiv (Zweiger et al., 2025)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2506.10943"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Trains a model by reinforcement learning to write its own fine-tuning data and settings; tested on adding facts and few-shot puzzles, still far from open-ended use."
+  quality: 4
+  tags: [continual-learning, self-improvement]
+- id: "paper-ttt-discover"
+  title: "Learning to Discover at Test Time"
+  short: "TTT-Discover"
+  provider: "arXiv (Yuksekgonul et al., 2026)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2601.16175"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Keeps training an open model on one problem until it finds a better answer, for a few hundred dollars each; works where a continuous score exists."
+  quality: 4
+  tags: [self-improvement, continual-learning, reinforcement-learning]
+- id: "paper-nested-learning"
+  title: "Nested Learning: The Illusion of Deep Learning Architectures"
+  short: "Nested Learning (Hope)"
+  provider: "arXiv (Behrouz et al., 2025)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2512.24695"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "Treats a network as nested learners updating at different speeds and proposes the Hope module; an ambitious frame with promising early tests, not yet a standard."
+  quality: 4
+  tags: [continual-learning, deep-learning]

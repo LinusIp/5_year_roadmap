@@ -1,0 +1,1750 @@
+# Technology certifications: cloud, IT support, networking, Linux, Kubernetes, security, data, AI, programming, games,
+# design tools and office software. Each row of type cert is one credential, linked to the official page of the body that
+# awards it (for Google, IBM, Meta, Adobe and university course certificates that is their own Coursera page); official exam
+# guides and practice tests are separate rows. Added by the library curator on 2027-01-02, every page opened that day.
+# Prices, codes and retirement dates are as shown then. estHours is preparation time and an estimate, except the course
+# certificates (the sum of the listed course hours) and the Office Specialist rows (the page advises 150 hours).
+
+# ---- IT support, networking and Linux (7)
+
+- id: "cert-comptia-tech-plus"
+  title: "CompTIA Tech+ (FC0-U71)"
+  provider: "CompTIA"
+  type: "cert"
+  url: "https://www.comptia.org/en-us/certifications/tech/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 40
+  summary: "First IT exam for complete beginners: hardware, software, data, programming ideas and security basics; up to 70 multiple-choice questions in 60 minutes, no experience needed."
+  quality: 4
+  tags: [it-support, fundamentals]
+
+- id: "cert-comptia-a-plus"
+  title: "CompTIA A+ (220-1201 and 220-1202)"
+  short: "CompTIA A+"
+  provider: "CompTIA"
+  type: "cert"
+  url: "https://www.comptia.org/en-us/certifications/a/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 150
+  summary: "Entry credential for help-desk work, earned by two 90-minute exams of up to 90 questions: hardware and networking (Core 1), operating systems and security (Core 2); 12 months of experience advised."
+  priority: 1
+  quality: 5
+  tags: [it-support, hardware]
+
+- id: "cert-comptia-linux-plus"
+  title: "CompTIA Linux+ (XK0-006)"
+  provider: "CompTIA"
+  type: "cert"
+  url: "https://www.comptia.org/en-us/certifications/linux/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 90
+  summary: "Managing, securing, automating and troubleshooting Linux systems, with containers and scripting: up to 90 multiple-choice and performance-based questions in 90 minutes; 12 months on Linux servers advised."
+  quality: 4
+  tags: [linux, administration]
+
+- id: "cert-lf-lfca"
+  title: "Linux Foundation Certified IT Associate (LFCA)"
+  short: "LFCA"
+  provider: "The Linux Foundation"
+  type: "cert"
+  url: "https://training.linuxfoundation.org/certification/certified-it-associate/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 50
+  summary: "Pre-professional exam for people new to IT: Linux, system administration, cloud, security, DevOps and project basics; online, proctored, multiple choice, 90 minutes, no prerequisites, $250."
+  quality: 4
+  tags: [linux, it-support]
+
+- id: "cert-ms-windows-server-administrator"
+  title: "Microsoft Certified: Windows Server Administrator Associate (AZ-802)"
+  short: "Windows Server Administrator"
+  provider: "Microsoft"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/windows-server-administrator-associate/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 90
+  summary: "Active Directory, virtual machines, networking, storage and security on Windows Server, on premises and hybrid; one 120-minute exam, AZ-802, which replaced the retired AZ-800 and AZ-801."
+  quality: 4
+  tags: [windows-server, active-directory]
+
+- id: "cert-ms-endpoint-administrator"
+  title: "Microsoft 365 Certified: Endpoint Administrator Associate (MD-102)"
+  short: "Endpoint Administrator"
+  provider: "Microsoft"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/modern-desktop/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 70
+  summary: "Deploying, managing and protecting devices and client applications with Microsoft Intune, tested in a 100-minute exam for people who already look after devices in a Microsoft 365 tenant."
+  quality: 4
+  tags: [it-support, endpoints]
+
+- id: "cert-google-it-support"
+  title: "Google IT Support Professional Certificate"
+  short: "Google IT Support"
+  provider: "Google (Coursera)"
+  type: "cert"
+  url: "https://www.coursera.org/professional-certificates/google-it-support"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 123
+  summary: "Six courses for people with no experience: technical support, networking, operating systems, system administration and security. A course certificate that also prepares for CompTIA A+, not a proctored exam."
+  quality: 4
+  tags: [it-support, networking]
+
+# ---- Cloud: AWS (8)
+
+- id: "cert-aws-ai-practitioner"
+  title: "AWS Certified AI Practitioner (AIF-C01)"
+  short: "AWS AI Practitioner"
+  provider: "Amazon Web Services"
+  type: "cert"
+  url: "https://aws.amazon.com/certification/certified-ai-practitioner/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 35
+  summary: "Foundational exam on AI, machine learning and generative AI ideas and where AWS services fit: 65 questions, 90 minutes, 100 USD; meant for people who use AI services but need not build models."
+  quality: 4
+  tags: [cloud, ai-literacy]
+
+- id: "cert-aws-ai-business-strategist"
+  title: "AWS Certified AI Business Strategist (beta exam)"
+  short: "AWS AI Business Strategist"
+  provider: "Amazon Web Services"
+  type: "cert"
+  url: "https://aws.amazon.com/certification/certified-ai-business-strategist/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, business]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 25
+  summary: "Tests judging AI investments, business cases, governance and adoption, not AWS services: 85 questions in 170 minutes. Still in beta at 50 USD (standard price 100 USD); no coding required."
+  quality: 4
+  tags: [ai-literacy, strategy]
+
+- id: "cert-aws-data-engineer-associate"
+  title: "AWS Certified Data Engineer - Associate (DEA-C01)"
+  short: "AWS Data Engineer"
+  provider: "Amazon Web Services"
+  type: "cert"
+  url: "https://aws.amazon.com/certification/certified-data-engineer-associate/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, ai]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 100
+  summary: "Data ingestion, pipelines, data models, life cycles and quality on AWS: 65 questions, 130 minutes, 150 USD; aimed at people with 2 to 3 years in data engineering and 1 to 2 years of hands-on AWS work."
+  quality: 4
+  tags: [data-engineering, cloud]
+
+- id: "cert-aws-security-specialty"
+  title: "AWS Certified Security - Specialty (SCS-C03)"
+  short: "AWS Security Specialty"
+  provider: "Amazon Web Services"
+  type: "cert"
+  url: "https://aws.amazon.com/certification/certified-security-specialty/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, systems]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 120
+  summary: "Designing and running security on AWS, including data protection, encryption and secure protocols: 65 questions, 170 minutes, 300 USD; intended for five years of IT security and two securing AWS workloads."
+  quality: 4
+  tags: [cloud, security]
+
+- id: "aws-clf-c02-exam-guide"
+  title: "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide"
+  short: "CLF-C02 exam guide"
+  provider: "Amazon Web Services"
+  type: "article"
+  url: "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Official outline of the entry AWS exam: who it is for, four content domains, every task statement and the AWS services in and out of scope. Use it as the checklist for study."
+  quality: 4
+  tags: [cloud, exam-guide]
+
+- id: "aws-aif-c01-exam-guide"
+  title: "AWS Certified AI Practitioner (AIF-C01) Exam Guide"
+  short: "AIF-C01 exam guide"
+  provider: "Amazon Web Services"
+  type: "article"
+  url: "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Official outline of the AI Practitioner exam: five domains from AI fundamentals to responsible use and governance, with task statements and the services in and out of scope."
+  quality: 4
+  tags: [ai-literacy, exam-guide]
+
+- id: "aws-saa-c03-exam-guide"
+  title: "AWS Certified Solutions Architect - Associate (SAA-C03) Exam Guide"
+  short: "SAA-C03 exam guide"
+  provider: "Amazon Web Services"
+  type: "article"
+  url: "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Official content outline for the associate architect exam, with its domains, task statements, target candidate and the list of AWS services that can and cannot appear."
+  quality: 4
+  tags: [cloud, exam-guide]
+
+- id: "aws-certification-exam-prep"
+  title: "AWS Certification exam preparation"
+  provider: "Amazon Web Services"
+  type: "practice"
+  url: "https://aws.amazon.com/certification/certification-prep/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  note: "Full practice exams need a subscription"
+  estHours: 6
+  summary: "AWS page that gathers its own preparation: free 20-question Official Practice Question Sets with feedback, 2-hour exam prep courses, labs, and paid full-length practice exams."
+  quality: 4
+  tags: [cloud, practice-test]
+
+# ---- Cloud: Google Cloud (9)
+
+- id: "cert-gcp-cloud-digital-leader"
+  title: "Cloud Digital Leader"
+  short: "Google Cloud Digital Leader"
+  provider: "Google Cloud"
+  type: "cert"
+  url: "https://cloud.google.com/learn/certification/cloud-digital-leader"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 30
+  summary: "Cloud basics and what Google Cloud products do for an organisation, for anyone: 50-60 questions, 90 minutes, $99, no prerequisites, valid for three years."
+  quality: 4
+  tags: [cloud, fundamentals]
+
+- id: "cert-gcp-generative-ai-leader"
+  title: "Generative AI Leader"
+  short: "Google Generative AI Leader"
+  provider: "Google Cloud"
+  type: "cert"
+  url: "https://cloud.google.com/learn/certification/generative-ai-leader"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 20
+  summary: "Business-level exam on generative AI fundamentals, Google Cloud offerings, better model output and strategy, for any job role with or without technical experience: 50-60 questions, 90 minutes, $99."
+  quality: 4
+  tags: [ai-literacy, generative-ai]
+
+- id: "cert-gcp-associate-data-practitioner"
+  title: "Associate Data Practitioner"
+  short: "Google Data Practitioner"
+  provider: "Google Cloud"
+  type: "cert"
+  url: "https://cloud.google.com/learn/certification/data-practitioner"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 60
+  summary: "Preparing, analysing and presenting data, running pipelines and managing data on Google Cloud: 50-60 multiple-choice questions, two hours, $125; six months of data work on Google Cloud recommended."
+  quality: 4
+  tags: [data-analysis, cloud]
+
+- id: "cert-gcp-workspace-administrator"
+  title: "Associate Google Workspace Administrator"
+  short: "Google Workspace Admin"
+  provider: "Google Cloud"
+  type: "cert"
+  url: "https://cloud.google.com/learn/certification/associate-google-workspace-administrator"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 50
+  summary: "Running an organisation on Google Workspace: accounts, Gmail and Drive settings, data governance, security and devices. 50-60 questions, two hours, $125; six months as a super admin recommended."
+  quality: 4
+  tags: [it-support, administration]
+
+- id: "cert-gcp-professional-cloud-developer"
+  title: "Professional Cloud Developer"
+  short: "Google Cloud Developer"
+  provider: "Google Cloud"
+  type: "cert"
+  url: "https://cloud.google.com/learn/certification/cloud-developer"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, swe]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 100
+  summary: "Designing, building, testing and deploying cloud-native applications on Google Cloud, now with generative AI APIs: 50-60 questions, two hours, $200; three or more years in industry recommended."
+  quality: 4
+  tags: [cloud, software-development]
+
+- id: "cert-gcp-professional-devops-engineer"
+  title: "Professional Cloud DevOps Engineer"
+  short: "Google Cloud DevOps"
+  provider: "Google Cloud"
+  type: "cert"
+  url: "https://cloud.google.com/learn/certification/cloud-devops-engineer"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 100
+  summary: "Site reliability practice, CI/CD for applications, infrastructure and machine learning, observability and cost on Google Cloud: 50-60 questions, two hours, $200; three or more years recommended."
+  quality: 4
+  tags: [sre, ci-cd]
+
+- id: "cert-gcp-professional-data-engineer"
+  title: "Professional Data Engineer"
+  short: "Google Data Engineer"
+  provider: "Google Cloud"
+  type: "cert"
+  url: "https://cloud.google.com/learn/certification/data-engineer"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, devops]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 110
+  summary: "Designing data processing systems, then ingesting, storing, preparing and automating data on Google Cloud: 40-50 questions, two hours, $200; three or more years of industry experience recommended."
+  quality: 4
+  tags: [data-engineering, cloud]
+
+- id: "cert-gcp-professional-security-engineer"
+  title: "Professional Cloud Security Engineer"
+  short: "Google Cloud Security"
+  provider: "Google Cloud"
+  type: "cert"
+  url: "https://cloud.google.com/learn/certification/cloud-security-engineer"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, systems]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 100
+  summary: "Access control, network boundaries, data protection, operations and compliance on Google Cloud: 50-60 questions, two hours, $200, valid two years; three or more years of industry experience recommended."
+  quality: 4
+  tags: [cloud, security]
+
+- id: "cert-google-cloud-career-certificates"
+  title: "Google Cloud Certificates"
+  provider: "Google Cloud"
+  type: "cert"
+  url: "https://cloud.google.com/learn/certificates"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 90
+  summary: "Entry-level study certificates in cloud computing foundations, engineering, data analytics and cybersecurity: 40-90 hours each on Google Skills at $29 a month, finished by coursework rather than an exam."
+  quality: 4
+  tags: [cloud, career-entry]
+
+# ---- Cloud and DevOps: Microsoft, GitHub and CompTIA (10)
+
+- id: "cert-ms-azure-fundamentals"
+  title: "Microsoft Certified: Azure Fundamentals (AZ-900)"
+  short: "Azure Fundamentals"
+  provider: "Microsoft"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 25
+  summary: "Common first cloud exam: cloud concepts, Azure architecture and services, management and governance, in 45 minutes; some acquaintance with an area of IT is expected, no certification is required."
+  quality: 4
+  tags: [cloud, fundamentals]
+
+- id: "cert-ms-applied-azure-management"
+  title: "Microsoft Applied Skills: Get started with Azure management tasks"
+  short: "Applied Skills: Azure tasks"
+  provider: "Microsoft"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/applied-skills/get-started-with-azure-management-tasks/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  note: "Needs a Microsoft account; the page shows no price"
+  estHours: 8
+  summary: "Beginner assessment in an interactive lab: basic subscription, network, virtual machine and storage tasks, for people who have already met the main Azure services."
+  quality: 4
+  tags: [cloud, hands-on]
+  after: [cert-ms-azure-fundamentals]
+
+- id: "cert-ms-azure-administrator"
+  title: "Microsoft Certified: Azure Administrator Associate (AZ-104)"
+  short: "Azure Administrator"
+  provider: "Microsoft"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 100
+  summary: "The core Azure operations exam: identities and governance, storage, compute, virtual networks and monitoring, in 100 minutes; expects working knowledge of operating systems, networks and PowerShell."
+  quality: 4
+  tags: [cloud, administration]
+  after: [cert-ms-azure-fundamentals]
+
+- id: "cert-ms-azure-solutions-architect"
+  title: "Microsoft Certified: Azure Solutions Architect Expert (AZ-305)"
+  short: "Azure Solutions Architect"
+  provider: "Microsoft"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-solutions-architect/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, architecture]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 110
+  summary: "Designing identity, governance, data storage, business continuity and infrastructure on Azure. One exam, AZ-305, plus the Azure Administrator Associate certification, which must be earned to hold it."
+  quality: 4
+  tags: [cloud, architecture]
+  after: [cert-ms-azure-administrator]
+
+- id: "cert-ms-agentic-devops-engineer"
+  title: "Microsoft Certified: Agentic DevOps Engineer Expert (AZ-401)"
+  short: "Agentic DevOps Engineer"
+  provider: "Microsoft"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/agentic-devops-engineer-expert/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 100
+  summary: "Source control, pipelines, security and instrumentation with Azure DevOps, GitHub and AI tools; also needs GitHub Copilot or Azure Administrator. Take this, not AZ-400, which retires on 1 February 2027."
+  quality: 4
+  tags: [ci-cd, github]
+  after: [cert-ms-azure-administrator]
+
+- id: "cert-github-foundations"
+  title: "GitHub Foundations (GH-900)"
+  provider: "GitHub (Microsoft)"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/github-foundations/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, devops]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 20
+  summary: "Git and GitHub basics, repositories, collaboration, project boards and privacy, in a 100-minute exam written for non-developers as well as developers."
+  quality: 4
+  tags: [git, github]
+
+- id: "cert-github-actions"
+  title: "GitHub Actions (GH-200)"
+  provider: "GitHub (Microsoft)"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/github-actions/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 40
+  summary: "Writing, reusing and troubleshooting workflows and actions, running them across an enterprise and securing them; a 100-minute exam for people who already automate builds on GitHub."
+  quality: 4
+  tags: [ci-cd, github]
+  after: [cert-github-foundations]
+
+- id: "cert-github-copilot"
+  title: "GitHub Copilot (GH-300)"
+  provider: "GitHub (Microsoft)"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/github-copilot/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, ai]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 25
+  summary: "Using an AI coding assistant well: responsible use, prompts and context, how data is handled, productivity and content exclusions. 100 minutes; experience in at least one programming language expected."
+  quality: 4
+  tags: [ai-coding, github]
+  after: [cert-github-foundations]
+
+- id: "cert-comptia-cloud-plus"
+  title: "CompTIA Cloud+ (CV0-004)"
+  provider: "CompTIA"
+  type: "cert"
+  url: "https://www.comptia.org/en-us/certifications/cloud/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 90
+  summary: "Vendor-neutral cloud architecture, deployment, operations, security, DevOps and troubleshooting: up to 90 questions in 90 minutes; two to three years as a systems administrator or cloud engineer advised."
+  quality: 4
+  tags: [cloud, vendor-neutral]
+
+- id: "cert-ibm-devops-software-engineering"
+  title: "IBM DevOps and Software Engineering Professional Certificate"
+  short: "IBM DevOps certificate"
+  provider: "IBM (Coursera)"
+  type: "cert"
+  url: "https://www.coursera.org/professional-certificates/devops-and-software-engineering"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, swe]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 233
+  summary: "Fifteen courses from Git, Linux and Python to containers, microservices, testing, CI/CD and monitoring; needs only basic computer literacy. A course certificate, not a proctored exam."
+  quality: 4
+  tags: [ci-cd, containers]
+
+# ---- Kubernetes and cloud native (Linux Foundation and CNCF) (8)
+
+- id: "cert-lf-kcna"
+  title: "Kubernetes and Cloud Native Associate (KCNA)"
+  short: "KCNA"
+  provider: "The Linux Foundation and CNCF"
+  type: "cert"
+  url: "https://training.linuxfoundation.org/certification/kubernetes-cloud-native-associate/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 40
+  summary: "The entry exam for Kubernetes and its ecosystem: fundamentals, orchestration, application delivery and architecture. Online, proctored, multiple choice, 90 minutes, no prerequisites, $250 with two attempts."
+  quality: 4
+  tags: [kubernetes, cloud-native]
+
+- id: "cert-lf-cgoa"
+  title: "Certified GitOps Associate (CGOA)"
+  short: "CGOA"
+  provider: "The Linux Foundation and CNCF"
+  type: "cert"
+  url: "https://training.linuxfoundation.org/certification/certified-gitops-associate-cgoa/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 30
+  summary: "GitOps terms, principles, patterns and tools, and how they relate to infrastructure as code and CI/CD; a 90-minute online multiple-choice exam, $250, for people who already deploy software."
+  quality: 4
+  tags: [gitops, ci-cd]
+  after: [cert-lf-kcna]
+
+- id: "cert-lf-otca"
+  title: "OpenTelemetry Certified Associate (OTCA)"
+  short: "OTCA"
+  provider: "The Linux Foundation and CNCF"
+  type: "cert"
+  url: "https://training.linuxfoundation.org/certification/opentelemetry-certified-associate-otca/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 35
+  summary: "Tracing, metrics and logs with OpenTelemetry: observability basics, the API and SDK, the Collector and debugging pipelines, in a 90-minute online multiple-choice exam, $250."
+  quality: 4
+  tags: [observability, opentelemetry]
+
+- id: "cert-lf-cnpa"
+  title: "Certified Cloud Native Platform Engineering Associate (CNPA)"
+  short: "CNPA"
+  provider: "The Linux Foundation and CNCF"
+  type: "cert"
+  url: "https://training.linuxfoundation.org/certification/certified-cloud-native-platform-engineering-associate-cnpa/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 45
+  summary: "Platform engineering fundamentals: declarative resources, delivery, observability, security and self-service for developers; an online, proctored, multiple-choice exam, $250."
+  quality: 4
+  tags: [platform-engineering, kubernetes]
+  after: [cert-lf-kcna]
+
+- id: "cert-lf-ica"
+  title: "Istio Certified Associate (ICA)"
+  short: "ICA"
+  provider: "The Linux Foundation and CNCF"
+  type: "cert"
+  url: "https://training.linuxfoundation.org/certification/istio-certified-associate-ica/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, systems]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 45
+  summary: "Hands-on service mesh exam: install and upgrade Istio, manage traffic, secure workloads and troubleshoot in two hours of online, proctored, performance-based tasks; $250."
+  quality: 4
+  tags: [service-mesh, kubernetes]
+
+- id: "cert-lf-ckne"
+  title: "Certified Kubernetes Network Engineer (CKNE)"
+  short: "CKNE"
+  provider: "The Linux Foundation and CNCF"
+  type: "cert"
+  url: "https://training.linuxfoundation.org/certification/certified-kubernetes-network-engineer-ckne/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, systems]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 70
+  summary: "Two hours of command-line tasks on Kubernetes networking: CNI plugins, services and DNS, traffic routing, policy and troubleshooting. $445; assumes CKA-level skill but no certificate is required."
+  quality: 4
+  tags: [kubernetes, networking]
+
+- id: "cert-lf-cnpe"
+  title: "Certified Cloud Native Platform Engineer (CNPE)"
+  short: "CNPE"
+  provider: "The Linux Foundation and CNCF"
+  type: "cert"
+  url: "https://training.linuxfoundation.org/certification/certified-cloud-native-platform-engineer-cnpe/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 90
+  summary: "Two-hour performance exam on building platforms: architecture, GitOps and delivery, platform APIs and self-service, observability and security, solved on a remote Linux desktop; $445."
+  quality: 4
+  tags: [platform-engineering, kubernetes]
+  after: [cert-lf-cnpa]
+
+- id: "cncf-exam-curriculum"
+  title: "CNCF Certification Exam Curricula"
+  provider: "Cloud Native Computing Foundation"
+  type: "article"
+  url: "https://github.com/cncf/curriculum"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "The official PDF outline for every CNCF exam, from KCNA to CKA, CKAD and CKS: domains, weightings and competencies, with the older versions kept. Read yours before you plan study."
+  quality: 4
+  tags: [kubernetes, exam-guide]
+
+# ---- Security (18)
+
+- id: "cert-isc2-cc"
+  title: "Certified in Cybersecurity (CC)"
+  short: "ISC2 CC"
+  provider: "ISC2"
+  type: "cert"
+  url: "https://www.isc2.org/certifications/cc"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 40
+  summary: "Entry security exam that needs no work experience: principles, governance, access control, networks and cloud, operations and incidents. 100-125 questions in two hours, pass mark 700 of 1,000, U.S. $199."
+  quality: 4
+  tags: [security, fundamentals]
+
+- id: "isc2-cc-exam-outline"
+  title: "Certified in Cybersecurity (CC) Exam Outline"
+  short: "ISC2 CC outline"
+  provider: "ISC2"
+  type: "article"
+  url: "https://www.isc2.org/certifications/cc/cc-certification-exam-outline"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "The official CC outline in force since September 2026: five weighted domains with every subtopic listed, plus the length, format and pass mark of the exam."
+  quality: 4
+  tags: [security, exam-guide]
+
+- id: "cert-ms-security-fundamentals"
+  title: "Microsoft Certified: Security, Compliance, and Identity Fundamentals (SC-900)"
+  short: "Security Fundamentals SC-900"
+  provider: "Microsoft"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/security-compliance-and-identity-fundamentals/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 20
+  summary: "Security, compliance and identity concepts and how Microsoft Entra, Defender and Purview apply them, in a 45-minute fundamentals exam."
+  quality: 4
+  tags: [security, fundamentals]
+
+- id: "cert-ms-applied-entra-identity"
+  title: "Microsoft Applied Skills: Get started with identities and access using Microsoft Entra"
+  short: "Applied Skills: Entra"
+  provider: "Microsoft"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/applied-skills/get-started-with-identities-and-access-using-microsoft-entra/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intro"
+  cost: "free"
+  note: "Needs a Microsoft account; the page shows no price"
+  estHours: 8
+  summary: "Beginner lab assessment: manage users and groups, password protection, self-service reset, multifactor authentication and conditional access in Microsoft Entra, which you should have used a little first."
+  quality: 4
+  tags: [identity, hands-on]
+
+- id: "cert-google-cybersecurity"
+  title: "Google Cybersecurity Professional Certificate"
+  short: "Google Cybersecurity"
+  provider: "Google (Coursera)"
+  type: "cert"
+  url: "https://www.coursera.org/professional-certificates/google-cybersecurity"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 134
+  summary: "Nine courses for beginners: risk, networks, Linux, SQL, threats, detection and response with SIEM tools, and Python. A course certificate that helps prepare for Security+, not a proctored exam."
+  quality: 4
+  tags: [security, career-entry]
+
+- id: "cert-comptia-security-plus"
+  title: "CompTIA Security+ (SY0-801)"
+  short: "CompTIA Security+"
+  provider: "CompTIA"
+  type: "cert"
+  url: "https://www.comptia.org/en-us/certifications/security/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 90
+  summary: "The usual first professional security exam: threats, controls, identity, cryptography, operations and risk in up to 90 questions over 90 minutes. Take V8; the English V7 exam (SY0-701) retires on 11 June 2027."
+  priority: 1
+  quality: 5
+  tags: [security, vendor-neutral]
+
+- id: "cert-isc2-sscp"
+  title: "Systems Security Certified Practitioner (SSCP)"
+  short: "ISC2 SSCP"
+  provider: "ISC2"
+  type: "cert"
+  url: "https://www.isc2.org/certifications/sscp"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 80
+  summary: "For hands-on security administrators: access, monitoring, incident response, cryptography, network and system security. 100-125 questions, two hours, U.S. $249; one year of experience, or a related degree."
+  quality: 4
+  tags: [security, operations]
+
+- id: "cert-comptia-cysa-plus"
+  title: "CompTIA Cybersecurity Analyst (CySA+) (CS0-004)"
+  short: "CompTIA CySA+"
+  provider: "CompTIA"
+  type: "cert"
+  url: "https://www.comptia.org/en-us/certifications/cybersecurity-analyst/v4/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 90
+  summary: "Detecting, analysing and responding to threats and managing vulnerabilities with SIEM and EDR data: up to 85 questions in 165 minutes; some four years as a SOC or vulnerability analyst is recommended."
+  quality: 4
+  tags: [security, incident-response]
+  after: [cert-comptia-security-plus]
+
+- id: "cert-comptia-pentest-plus"
+  title: "CompTIA PenTest+ (PT0-003)"
+  provider: "CompTIA"
+  type: "cert"
+  url: "https://www.comptia.org/en-us/certifications/pentest/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 100
+  summary: "Every stage of an authorised penetration test across cloud, web, APIs and IoT, through to the report: up to 90 questions in 165 minutes; three to four years as a tester is recommended."
+  quality: 4
+  tags: [security, penetration-testing]
+  after: [cert-comptia-security-plus]
+
+- id: "cert-comptia-secai-plus"
+  title: "CompTIA SecAI+ (CY0-001)"
+  provider: "CompTIA"
+  type: "cert"
+  url: "https://www.comptia.org/en-us/certifications/secai/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, ai]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 50
+  summary: "Securing and governing AI systems and using AI in defence: up to 60 questions in 60 minutes, launched February 2026; three to four years in IT, two of them in security, are recommended."
+  quality: 4
+  tags: [security, ai-security]
+  after: [cert-comptia-security-plus]
+
+- id: "cert-comptia-secot-plus"
+  title: "CompTIA SecOT+ (SOT-001)"
+  provider: "CompTIA"
+  type: "cert"
+  url: "https://www.comptia.org/en-us/certifications/secot/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 80
+  summary: "Security for industrial control systems: safety, OT architecture, risk, monitoring and incident response. Up to 95 questions in 90 minutes, launched December 2026; three years in OT environments and two in OT security are recommended."
+  quality: 4
+  tags: [security, industrial-control]
+  after: [cert-comptia-security-plus]
+
+- id: "cert-ms-security-operations-analyst"
+  title: "Microsoft Certified: Security Operations Analyst Associate (SC-200)"
+  short: "Security Operations Analyst"
+  provider: "Microsoft"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 80
+  summary: "Running a security operations centre with Microsoft Defender XDR and Sentinel: triage, incident response and threat hunting in a 100-minute exam, whose content is updated on 19 January 2027."
+  quality: 4
+  tags: [security, incident-response]
+
+- id: "cert-ms-cloud-ai-security-engineer"
+  title: "Microsoft Certified: Cloud and AI Security Engineer Associate (SC-500)"
+  short: "Cloud and AI Security"
+  provider: "Microsoft"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/cloud-and-ai-security-engineer-associate/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, systems]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 90
+  summary: "Identity, storage, database, network and compute security and posture management across Azure and hybrid systems; a 120-minute exam that expects practical Azure administration."
+  quality: 4
+  tags: [cloud, security]
+  after: [cert-ms-azure-administrator]
+
+- id: "cert-isc2-ccsp"
+  title: "Certified Cloud Security Professional (CCSP)"
+  short: "ISC2 CCSP"
+  provider: "ISC2"
+  type: "cert"
+  url: "https://www.isc2.org/certifications/ccsp"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, devops]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 120
+  summary: "Cloud architecture, data, platform, application and operations security, and law and risk: 100-150 questions, three hours, U.S. $599. Needs five years in IT, three of them in security and one in a CCSP domain."
+  quality: 4
+  tags: [cloud, security]
+
+- id: "cert-isc2-csslp"
+  title: "Certified Secure Software Lifecycle Professional (CSSLP)"
+  short: "ISC2 CSSLP"
+  provider: "ISC2"
+  type: "cert"
+  url: "https://www.isc2.org/certifications/csslp"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, systems]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 110
+  summary: "Security through every phase of software development, from requirements to supply chain: 125 questions, three hours, U.S. $599; four years of relevant experience, one of which a related degree can replace."
+  quality: 4
+  tags: [application-security, software-development]
+
+- id: "cert-isc2-cissp"
+  title: "Certified Information Systems Security Professional (CISSP)"
+  short: "ISC2 CISSP"
+  provider: "ISC2"
+  type: "cert"
+  url: "https://www.isc2.org/certifications/cissp"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 150
+  summary: "The senior security standard: eight domains, 100-150 questions, three hours, U.S. $749. Needs five years of full-time experience in two or more domains (a related degree counts for one); new outline from 15 April 2027."
+  priority: 1
+  quality: 5
+  tags: [security, leadership]
+
+- id: "isc2-cissp-exam-outline"
+  title: "CISSP Certification Exam Outline"
+  provider: "ISC2"
+  type: "article"
+  url: "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Official outline of the eight CISSP domains with weights and subtopics, the experience rules and the exam format; this 2024 version applies until 15 April 2027, and the next one is linked from it."
+  quality: 4
+  tags: [security, exam-guide]
+
+- id: "cert-comptia-securityx"
+  title: "CompTIA SecurityX (CAS-005)"
+  provider: "CompTIA"
+  type: "cert"
+  url: "https://www.comptia.org/en-us/certifications/securityx/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 120
+  summary: "Security architecture and senior engineering across hybrid environments: up to 90 questions in 165 minutes, pass or fail only; ten years in IT with five hands-on in security is recommended."
+  quality: 4
+  tags: [security, architecture]
+  after: [cert-comptia-security-plus]
+
+# ---- Data and databases (10)
+
+- id: "cert-ms-azure-data-fundamentals"
+  title: "Microsoft Certified: Azure Data Fundamentals (DP-900)"
+  short: "Azure Data Fundamentals"
+  provider: "Microsoft"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-data-fundamentals/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, ai]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 20
+  summary: "Relational, non-relational and analytical data and the Azure services for each, for people starting to work with data; a 45-minute exam whose content is updated on 15 January 2027."
+  quality: 4
+  tags: [data, fundamentals]
+
+- id: "cert-google-data-analytics"
+  title: "Google Data Analytics Professional Certificate"
+  short: "Google Data Analytics"
+  provider: "Google (Coursera)"
+  type: "cert"
+  url: "https://www.coursera.org/professional-certificates/google-data-analytics"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, business]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 151
+  summary: "Nine beginner courses in cleaning, analysing and presenting data with spreadsheets, SQL, Python and Tableau, ending in a case study. A course certificate, not a proctored exam."
+  quality: 4
+  tags: [data-analysis, career-entry]
+
+- id: "cert-ibm-data-science"
+  title: "IBM Data Science Professional Certificate"
+  short: "IBM Data Science"
+  provider: "IBM (Coursera)"
+  type: "cert"
+  url: "https://www.coursera.org/professional-certificates/ibm-data-science"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, languages]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 179
+  summary: "Twelve courses for beginners in Python, SQL, data analysis, visualisation and machine learning, with a capstone project. A course certificate, not a proctored exam."
+  quality: 4
+  tags: [data-science, python]
+
+- id: "cert-microsoft-power-bi-certificate"
+  title: "Microsoft Power BI Data Analyst Professional Certificate"
+  short: "Power BI certificate"
+  provider: "Microsoft (Coursera)"
+  type: "cert"
+  url: "https://www.coursera.org/professional-certificates/microsoft-power-bi-data-analyst"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, business]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 188
+  summary: "Eight courses from Excel to Power BI: loading, modelling, visualising and sharing data, with a capstone and PL-300 exam practice; no experience required. A course certificate, not the exam itself."
+  quality: 4
+  tags: [power-bi, data-analysis]
+
+- id: "cert-meta-database-engineer"
+  title: "Meta Database Engineer Professional Certificate"
+  short: "Meta Database Engineer"
+  provider: "Meta (Coursera)"
+  type: "cert"
+  url: "https://www.coursera.org/professional-certificates/meta-database-engineer"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, languages]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 226
+  summary: "Nine beginner courses in SQL, MySQL administration, data modelling and database clients in Python, with a capstone. A course certificate, not a proctored exam."
+  quality: 4
+  tags: [sql, databases]
+
+- id: "cert-ibm-data-engineering"
+  title: "IBM Data Engineering Professional Certificate"
+  short: "IBM Data Engineering"
+  provider: "IBM (Coursera)"
+  type: "cert"
+  url: "https://www.coursera.org/professional-certificates/ibm-data-engineer"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, systems]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 261
+  summary: "Sixteen courses from Python and SQL to database administration, ETL with Airflow and Kafka, warehouses, NoSQL and Spark; basic IT literacy assumed. A course certificate, not a proctored exam."
+  quality: 4
+  tags: [data-engineering, sql]
+
+- id: "cert-comptia-data-plus"
+  title: "CompTIA Data+ (DA0-002)"
+  provider: "CompTIA"
+  type: "cert"
+  url: "https://www.comptia.org/en-us/certifications/data/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 70
+  summary: "Vendor-neutral data analysis: acquiring, preparing, analysing, visualising and governing data in up to 90 questions over 90 minutes; 18 to 24 months in an analyst role is recommended."
+  quality: 4
+  tags: [data-analysis, vendor-neutral]
+
+- id: "cert-ms-power-bi-data-analyst"
+  title: "Microsoft Certified: Power BI Data Analyst Associate (PL-300)"
+  short: "Power BI Data Analyst PL-300"
+  provider: "Microsoft"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, business]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 80
+  summary: "Preparing, modelling, visualising and securing data in Power BI, with skill in Power Query and DAX expected; a 100-minute exam."
+  quality: 4
+  tags: [power-bi, data-analysis]
+
+- id: "cert-ms-fabric-data-engineer"
+  title: "Microsoft Certified: Fabric Data Engineer Associate (DP-700)"
+  short: "Fabric Data Engineer"
+  provider: "Microsoft"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/fabric-data-engineer-associate/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, devops]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 90
+  summary: "Loading, transforming, securing, monitoring and tuning data in Microsoft Fabric, in a 100-minute exam for people who know data architectures and orchestration."
+  quality: 4
+  tags: [data-engineering, fabric]
+
+- id: "cert-comptia-datasys-plus"
+  title: "CompTIA DataSys+ (DS0-002)"
+  provider: "CompTIA"
+  type: "cert"
+  url: "https://www.comptia.org/en-us/certifications/datasys/v2/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 80
+  summary: "Database administration across platforms: design, deployment, tuning, security, backup and recovery. Up to 90 questions in 90 minutes, launched October 2026; two to three years as an administrator advised."
+  quality: 4
+  tags: [databases, administration]
+
+# ---- AI (6)
+
+- id: "cert-google-ai-essentials"
+  title: "Google AI Essentials"
+  provider: "Google (Coursera)"
+  type: "cert"
+  url: "https://www.coursera.org/specializations/ai-essentials-google"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 8
+  summary: "Five short courses, with no experience required, on using generative AI at work: writing prompts, checking output and using it responsibly. A course certificate, not a proctored exam."
+  quality: 4
+  tags: [ai-literacy, prompting]
+
+- id: "cert-ms-ai-business-professional"
+  title: "Microsoft Certified: AI Business Professional (AB-730)"
+  short: "AI Business Professional"
+  provider: "Microsoft"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/ai-business-professional/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, business]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 20
+  summary: "Using generative AI and Microsoft Copilot (formerly Microsoft 365 Copilot) for office work: prompts, content, collaboration and agents, with no coding. A 45-minute exam for regular Microsoft 365 users; the English version is updated on 11 January 2027."
+  quality: 4
+  tags: [ai-literacy, copilot]
+
+- id: "cert-ms-azure-ai-fundamentals"
+  title: "Microsoft Certified: Azure AI Fundamentals (AI-901)"
+  short: "Azure AI Fundamentals"
+  provider: "Microsoft"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 30
+  summary: "First technical AI exam: AI concepts and responsible use, then building simple solutions in Microsoft Foundry. Exam AI-901 now expects basic Python and some familiarity with Azure."
+  quality: 4
+  tags: [ai-fundamentals, cloud]
+
+- id: "cert-lf-pytorch-associate"
+  title: "PyTorch Certified Associate (PTCA)"
+  short: "PyTorch Associate"
+  provider: "The Linux Foundation"
+  type: "cert"
+  url: "https://training.linuxfoundation.org/certification/pytorch-certified-associate-ptca/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 60
+  summary: "PyTorch core concepts, neural network building blocks, and performance and optimisation: a 120-minute online multiple-choice exam, $250, for early practitioners with some Python and machine learning."
+  quality: 4
+  tags: [pytorch, deep-learning]
+
+- id: "cert-lf-mcp-associate"
+  title: "Model Context Protocol Associate (MCPA)"
+  short: "MCP Associate"
+  provider: "The Linux Foundation"
+  type: "cert"
+  url: "https://training.linuxfoundation.org/certification/model-context-protocol-associate-mcpa/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 30
+  summary: "How MCP connects AI applications to tools and data: clients, servers, tool calls, security and governance. 90 minutes, online multiple choice, $250; experience with model APIs and OAuth recommended."
+  quality: 4
+  tags: [mcp, ai-agents]
+
+- id: "cert-ms-mlops-engineer"
+  title: "Microsoft Certified: Machine Learning Operations Engineer Associate (AI-300)"
+  short: "MLOps Engineer"
+  provider: "Microsoft"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/operationalizing-machine-learning-and-generative-ai-solutions/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, devops]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 100
+  summary: "Running machine learning and generative AI in production on Azure: infrastructure, model lifecycle, quality and observability. A 120-minute exam that expects data science in Python and some DevOps."
+  quality: 4
+  tags: [mlops, cloud]
+
+# ---- Programming, mobile and games (12)
+
+- id: "cert-fcc-foundational-csharp"
+  title: "Foundational C# with Microsoft Certification"
+  provider: "freeCodeCamp and Microsoft"
+  type: "cert"
+  url: "https://www.freecodecamp.org/learn/foundational-c-sharp-with-microsoft/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  note: "Free with an account"
+  estHours: 35
+  summary: "Free certification for beginners: earn trophies for six C# modules on Microsoft Learn, from first lines of code to methods and debugging, then pass a final exam on freeCodeCamp."
+  quality: 4
+  tags: [csharp, programming]
+
+- id: "cert-ms-applied-csharp-classes"
+  title: "Microsoft Applied Skills: Get started with classes, properties, and methods in C#"
+  short: "Applied Skills: C# classes"
+  provider: "Microsoft"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/applied-skills/get-started-with-classes-properties-and-methods-in-c-sharp/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  note: "Needs a Microsoft account; the page shows no price"
+  estHours: 8
+  summary: "Beginner coding lab in which you write classes, properties and methods in C# and are marked on the result; expects basic C# and Visual Studio Code."
+  quality: 4
+  tags: [csharp, hands-on]
+  after: [cert-fcc-foundational-csharp]
+
+- id: "cert-google-it-automation-python"
+  title: "Google IT Automation with Python Professional Certificate"
+  short: "Google IT Automation"
+  provider: "Google (Coursera)"
+  type: "cert"
+  url: "https://www.coursera.org/professional-certificates/google-it-automation"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, devops]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 135
+  summary: "Seven courses in Python scripting, Git, debugging, configuration management and cloud automation for people with IT support skills; no coding needed at the start. A course certificate, not an exam."
+  quality: 4
+  tags: [python, automation]
+  after: [cert-google-it-support]
+
+- id: "cert-meta-front-end-developer"
+  title: "Meta Front-End Developer Professional Certificate"
+  short: "Meta Front-End Developer"
+  provider: "Meta (Coursera)"
+  type: "cert"
+  url: "https://www.coursera.org/professional-certificates/meta-front-end-developer"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, languages]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 227
+  summary: "Nine beginner courses in HTML, CSS, JavaScript, React, version control and interface design, with a capstone and interview practice. A course certificate, not a proctored exam."
+  quality: 4
+  tags: [front-end, javascript]
+
+- id: "cert-meta-back-end-developer"
+  title: "Meta Back-End Developer Professional Certificate"
+  short: "Meta Back-End Developer"
+  provider: "Meta (Coursera)"
+  type: "cert"
+  url: "https://www.coursera.org/professional-certificates/meta-back-end-developer"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, languages]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 225
+  summary: "Nine beginner courses in Python, databases, Django, APIs and version control, with a capstone project. A course certificate, not a proctored exam."
+  quality: 4
+  tags: [back-end, python]
+
+- id: "cert-ibm-full-stack-developer"
+  title: "IBM Full Stack Software Developer Professional Certificate"
+  short: "IBM Full Stack Developer"
+  provider: "IBM (Coursera)"
+  type: "cert"
+  url: "https://www.coursera.org/professional-certificates/ibm-full-stack-cloud-developer"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, devops]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 224
+  summary: "Fifteen courses for beginners: HTML, JavaScript, React, Node.js, Python, Django, containers and serverless deployment, with a capstone. A course certificate, not a proctored exam."
+  quality: 4
+  tags: [full-stack, cloud]
+
+- id: "cert-meta-android-developer"
+  title: "Meta Android Developer Professional Certificate"
+  short: "Meta Android Developer"
+  provider: "Meta (Coursera)"
+  type: "cert"
+  url: "https://www.coursera.org/professional-certificates/meta-android-developer"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, languages]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 296
+  summary: "Twelve beginner courses in Kotlin, Android Studio interfaces, data, testing and React Native, ending in an app. A course certificate, not a proctored exam."
+  quality: 4
+  tags: [android, kotlin]
+
+- id: "cert-meta-ios-developer"
+  title: "Meta iOS Developer Professional Certificate"
+  short: "Meta iOS Developer"
+  provider: "Meta (Coursera)"
+  type: "cert"
+  url: "https://www.coursera.org/professional-certificates/meta-ios-developer"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, languages]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 274
+  summary: "Twelve beginner courses in Swift, SwiftUI, data, version control and React Native, ending in an app. A course certificate, not a proctored exam."
+  quality: 4
+  tags: [ios, swift]
+
+- id: "cert-colorado-csharp-unity"
+  title: "C# Programming for Unity Game Development Specialization"
+  short: "C# for Unity"
+  provider: "University of Colorado System (Coursera)"
+  type: "cert"
+  url: "https://www.coursera.org/specializations/programming-unity-game-development"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [gamedev, languages]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 125
+  summary: "Four courses that teach C# from nothing by building Unity games, up to object-oriented design for larger ones. A university course certificate, not a Unity exam."
+  quality: 4
+  tags: [unity, csharp]
+
+- id: "cert-umn-software-testing"
+  title: "Software Testing and Automation Specialization"
+  short: "Software Testing (UMN)"
+  provider: "University of Minnesota (Coursera)"
+  type: "cert"
+  url: "https://www.coursera.org/specializations/software-testing-automation"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 95
+  summary: "Four courses in test design, black-box and white-box testing, automated analysis, and web and mobile tests with Selenium, with exercises in Java. A course certificate, not an exam."
+  quality: 4
+  tags: [testing, automation]
+
+- id: "cert-lf-riscv-associate"
+  title: "RISC-V Foundational Associate (RVFA)"
+  short: "RISC-V Associate"
+  provider: "The Linux Foundation"
+  type: "cert"
+  url: "https://training.linuxfoundation.org/certification/linux-foundation-risc-v-foundational-associate/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [hardware, languages]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 60
+  summary: "The RISC-V instruction set, assembly programming, toolchains and calling conventions: online, multiple choice, 90 minutes, $250; expects C, Git, a debugger and some computer architecture."
+  quality: 4
+  tags: [risc-v, assembly]
+
+- id: "lf-open-source-beginners-guide-lfd102"
+  title: "A Beginner's Guide to Open Source Software Development (LFD102)"
+  short: "LFD102 Open Source"
+  provider: "The Linux Foundation"
+  type: "course"
+  url: "https://training.linuxfoundation.org/training/beginners-guide-open-source-software-development/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Free course of 2-3 hours with a digital badge on how open source works: communities, governance, licences and contributing. Assumes a basic idea of how software is developed; no programming or legal background required."
+  quality: 4
+  tags: [open-source, digital-badge]
+
+# ---- Design tools, office software and low-code (5)
+
+- id: "cert-google-ux-design"
+  title: "Google UX Design Professional Certificate"
+  short: "Google UX Design"
+  provider: "Google (Coursera)"
+  type: "cert"
+  url: "https://www.coursera.org/professional-certificates/google-ux-design"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [arts]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 114
+  summary: "Eight beginner courses on user research, wireframes, prototypes in Figma, testing and responsive interfaces, building a portfolio. A course certificate, not a proctored exam."
+  quality: 4
+  tags: [ux-design, figma]
+
+- id: "cert-adobe-graphic-designer"
+  title: "Adobe Graphic Designer: Design that Demands Attention Professional Certificate"
+  short: "Adobe Graphic Designer"
+  provider: "Adobe (Coursera)"
+  type: "cert"
+  url: "https://www.coursera.org/professional-certificates/adobe-graphic-designer"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [arts]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 99
+  summary: "Five beginner courses in design fundamentals, image editing in Photoshop, graphics in Illustrator, documents and generative tools, building a portfolio. Not the Adobe Certified Professional exam."
+  quality: 4
+  tags: [graphic-design, photoshop]
+
+- id: "cert-mos-powerpoint-associate"
+  title: "Microsoft Office Specialist: PowerPoint Associate (MO-310)"
+  short: "MOS PowerPoint Associate"
+  provider: "Microsoft"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/mos-powerpoint-associate-m365-apps/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [business]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 150
+  summary: "A 50-minute exam on slides, text, images, charts, media, transitions and animation in PowerPoint for Microsoft 365. The page advises some 150 hours of instruction and practice."
+  quality: 4
+  tags: [office, powerpoint]
+
+- id: "cert-ms-power-platform-fundamentals"
+  title: "Microsoft Certified: Power Platform Fundamentals (PL-900)"
+  short: "Power Platform Fundamentals"
+  provider: "Microsoft"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/power-platform-fundamentals/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, business]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 20
+  summary: "Building apps and automating work with little code: what Power Apps, Power Automate and Copilot Studio agents can do, and how the environment is managed, in a 45-minute exam."
+  quality: 4
+  tags: [low-code, automation]
+
+- id: "cert-ms-applied-canvas-apps"
+  title: "Microsoft Applied Skills: Create and manage canvas apps with Power Apps"
+  short: "Applied Skills: canvas apps"
+  provider: "Microsoft"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/applied-skills/create-manage-canvas-apps-power-apps/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, business]
+  level: "intermediate"
+  cost: "free"
+  note: "Needs a Microsoft account; the page shows no price"
+  estHours: 12
+  summary: "Lab assessment in which you build a working business app: connect a data source, set up gallery, detail and input screens, then save and publish; expects Excel-style formulas."
+  quality: 4
+  tags: [low-code, hands-on]
+  after: [cert-ms-power-platform-fundamentals]
+
+# ---- Official study guides and practice tests: Microsoft and GitHub (9)
+
+- id: "ms-certification-practice-assessments"
+  title: "Practice Assessments for Microsoft Certifications"
+  short: "Microsoft practice tests"
+  provider: "Microsoft"
+  type: "practice"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/practice-assessments-for-microsoft-certifications"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, ai]
+  level: "intro"
+  cost: "free"
+  note: "Free with an account"
+  estHours: 4
+  summary: "Free practice tests, repeatable without limit, with answers and reasons, listed by certification from fundamentals to expert. Microsoft says they are written with AI help and are not as long or complex as the real exams; the new versions open on a separate Microsoft site."
+  quality: 4
+  tags: [practice-test, exam-prep]
+
+- id: "ms-study-guide-az-900"
+  title: "Study guide for Exam AZ-900: Microsoft Azure Fundamentals"
+  short: "AZ-900 study guide"
+  provider: "Microsoft"
+  type: "article"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Every skill the exam measures since July 2026, weighted across cloud concepts (25-30%), architecture and services (35-40%) and governance (30-35%), with links to training."
+  quality: 4
+  tags: [cloud, exam-guide]
+
+- id: "ms-study-guide-dp-900"
+  title: "Study guide for Exam DP-900: Microsoft Azure Data Fundamentals"
+  short: "DP-900 study guide"
+  provider: "Microsoft"
+  type: "article"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Skills list in force from 15 January 2027: core data concepts, relational and non-relational data, and analytics on Azure, each with its weight, and links to training."
+  quality: 4
+  tags: [data, exam-guide]
+
+- id: "ms-study-guide-sc-900"
+  title: "Study guide for Exam SC-900: Microsoft Security, Compliance, and Identity Fundamentals"
+  short: "SC-900 study guide"
+  provider: "Microsoft"
+  type: "article"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-900"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Every topic of the security fundamentals exam as of October 2026, led by Microsoft security solutions (35-40%) and Entra (25-30%), with links to training."
+  quality: 4
+  tags: [security, exam-guide]
+
+- id: "ms-study-guide-pl-900"
+  title: "Study guide for Exam PL-900: Microsoft Power Platform Fundamentals"
+  short: "PL-900 study guide"
+  provider: "Microsoft"
+  type: "article"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, business]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Skills measured since December 2026: environments, Power Apps, Power Automate and Copilot Studio agents at 20-25% each, plus business value, with study links."
+  quality: 4
+  tags: [low-code, exam-guide]
+
+- id: "ms-study-guide-ab-730"
+  title: "Study guide for Exam AB-730: AI Business Professional"
+  short: "AB-730 study guide"
+  provider: "Microsoft"
+  type: "article"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-730"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, business]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Skills list in force from 11 January 2027: generative AI fundamentals (25-30%), prompts and chats, content and collaboration, and agents, with links to training."
+  quality: 4
+  tags: [ai-literacy, exam-guide]
+
+- id: "ms-study-guide-gh-900"
+  title: "Study guide for Exam GH-900: GitHub Foundations"
+  short: "GH-900 study guide"
+  provider: "GitHub (Microsoft)"
+  type: "article"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-900"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Checklist for the GitHub exam: Git basics carry the most weight (25-30%), then repositories, collaboration, modern development, projects and security, with study links."
+  quality: 4
+  tags: [git, exam-guide]
+
+- id: "ms-study-guide-ai-901"
+  title: "Study guide for Exam AI-901: Microsoft Azure AI Fundamentals"
+  short: "AI-901 study guide"
+  provider: "Microsoft"
+  type: "article"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-901"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Skills list for the exam: AI concepts and responsible AI (40-45%) and building solutions in Microsoft Foundry (55-60%), with the background expected and study links."
+  quality: 4
+  tags: [ai-fundamentals, exam-guide]
+
+- id: "ms-study-guide-az-104"
+  title: "Study guide for Exam AZ-104: Microsoft Azure Administrator"
+  short: "AZ-104 study guide"
+  provider: "Microsoft"
+  type: "article"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Task-by-task list for the administrator exam as of April 2026, with weights for identity, storage, compute, networking and monitoring; useful as a lab checklist."
+  quality: 4
+  tags: [cloud, exam-guide]

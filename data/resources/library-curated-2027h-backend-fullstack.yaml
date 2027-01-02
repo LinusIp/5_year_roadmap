@@ -1,0 +1,1644 @@
+# Backend and full stack (2027h software shelf), added by the library curator on 2027-01-02: HTTP and APIs, Node.js, Bun and
+# Deno, Django and FastAPI, Spring, Go, .NET, Rails, Laravel and Phoenix, SQL and PostgreSQL in depth, Redis and other
+# databases, ORMs, migrations, caching, queues and events, sign-in and permissions, files, search, real-time, payments,
+# serverless and edge, local-first sync, multi-tenant SaaS, and whole projects to build or read.
+# The Library was searched first: Full Stack Open, CS50 SQL, DDIA, CMU 15-445, Use The Index Luke, PostgreSQL Exercises,
+# the FastAPI and SQLAlchemy tutorials, the OAuth and HTTP RFCs, Stripe's idempotency posts, Kafka, CRDT and sharding canon are there.
+# Web pages were opened with curl, repositories read with a shallow git clone (licence, last commit and the file linked),
+# videos matched by title and channel through YouTube's oEmbed. Where a documentation site is blocked here, the row links
+# the project's own source repository and the note names the rendered site.
+
+# ---- Start here: server-side programming and complete courses (6)
+
+- id: "mdn-server-side-first-steps"
+  title: "Server-side website programming first steps"
+  short: "MDN: server first steps"
+  provider: "MDN Web Docs"
+  type: "tutorial"
+  url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "Four-part start for someone who has never written a server: what servers do, how client and server talk, what frameworks give you, and basic security."
+  quality: 4
+  tags: [backend, web-basics, beginner-path]
+
+- id: "mdn-express-local-library"
+  title: "Express web framework (Node.js/JavaScript)"
+  short: "MDN Express tutorial"
+  provider: "MDN Web Docs"
+  type: "tutorial"
+  url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/Express_Nodejs"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "Builds a Local Library website in Express step by step: routes, controllers, database, templates, forms and deployment."
+  quality: 4
+  tags: [backend, javascript, full-stack]
+
+- id: "edx-cs50-web-programming"
+  title: "CS50's Web Programming with Python and JavaScript"
+  short: "CS50 Web Programming"
+  provider: "Harvard University (edX)"
+  type: "course"
+  url: "https://www.edx.org/learn/web-development/harvard-university-cs50-s-web-programming-with-python-and-javascript"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "audit-free"
+  note: "The page offers a 7-day trial; check for a free audit option at enrolment"
+  estHours: 90
+  summary: "Twelve weeks from HTML and Git to Django, SQL models, JavaScript interfaces, testing, CI/CD, scalability and security, taught through hands-on projects."
+  quality: 5
+  priority: 1
+  tags: [full-stack, python, javascript]
+
+- id: "odin-project-curriculum"
+  title: "The Odin Project Curriculum"
+  short: "The Odin Project"
+  provider: "The Odin Project"
+  type: "course"
+  url: "https://github.com/TheOdinProject/curriculum"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  note: "Take it as a course at theodinproject.com; this is its lesson source"
+  estHours: 800
+  summary: "Open full-stack curriculum with Node.js and Ruby on Rails paths; each course ends in projects, from a message board to a social network clone."
+  quality: 5
+  priority: 1
+  tags: [full-stack, javascript, beginner-path]
+
+- id: "freecodecamp-django-for-everybody-video"
+  title: "Django For Everybody - Full Python University Course"
+  short: "Django for Everybody"
+  provider: "Charles Severance (freeCodeCamp)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=o0XbHvKxw7Y"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "Dr Chuck's University of Michigan Django course as one free video, starting from how web requests and SQL work before the framework itself."
+  quality: 4
+  tags: [python, backend, full-stack]
+
+- id: "yt-bootdev-tcp-to-http"
+  title: "From TCP to HTTP | Full Course by @ThePrimeagen"
+  short: "From TCP to HTTP in Go"
+  provider: "Boot.dev"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=FknTw9bJsXM"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "Writes an HTTP/1.1 server in Go on top of raw TCP, so requests, headers and bodies stop being something the framework hides."
+  quality: 4
+  tags: [networking, go, backend]
+
+# ---- HTTP and API design: REST, OpenAPI, GraphQL, gRPC, webhooks (10)
+
+- id: "mdn-http-conditional-requests"
+  title: "HTTP conditional requests"
+  short: "Conditional requests"
+  provider: "MDN Web Docs"
+  type: "article"
+  url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Conditional_requests"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "How ETag, If-Match and If-None-Match save bandwidth, resume downloads and stop two clients overwriting each other's update."
+  quality: 4
+  tags: [api-design, backend, web-performance]
+
+- id: "fowler-richardson-maturity-model"
+  title: "Richardson Maturity Model"
+  provider: "Martin Fowler"
+  type: "article"
+  url: "https://martinfowler.com/articles/richardsonMaturityModel.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Walks one appointment-booking API through resources, HTTP verbs and hypermedia to show what each step towards REST buys."
+  quality: 4
+  tags: [api-design]
+
+- id: "azure-web-api-design"
+  title: "Web API Design Best Practices"
+  short: "Azure: web API design"
+  provider: "Microsoft (Azure Architecture Center)"
+  type: "tutorial"
+  url: "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Practical REST guide: resource naming, method semantics, status codes, paging and filtering, partial responses, asynchronous operations and versioning."
+  quality: 4
+  tags: [api-design, backend]
+
+- id: "freecodecamp-rest-api-handbook"
+  title: "REST API Design Best Practices Handbook – How to Build a REST API with JavaScript, Node.js, and Express.js"
+  short: "REST API handbook"
+  provider: "Jean-Marc Möckel (freeCodeCamp)"
+  type: "tutorial"
+  url: "https://www.freecodecamp.org/news/rest-api-design-best-practices-build-a-rest-api/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Follow-along build of a workout API in Express, adding versioning, layers, error handling, caching, authentication notes and documentation one practice at a time."
+  quality: 4
+  tags: [api-design, backend, javascript]
+
+- id: "openapi-initiative-learn"
+  title: "OpenAPI Initiative learning site"
+  short: "Learn OpenAPI"
+  provider: "OpenAPI Initiative"
+  type: "tutorial"
+  url: "https://github.com/OAI/learn.openapis.org"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  note: "Rendered at learn.openapis.org"
+  estHours: 8
+  summary: "The standard body's own guide to writing OpenAPI descriptions, with chapters on each part of the document, webhooks, best practices and examples up to version 3.2."
+  quality: 4
+  tags: [api-design]
+
+- id: "shopify-graphql-design-tutorial"
+  title: "Tutorial: Designing a GraphQL API"
+  short: "Shopify GraphQL design"
+  provider: "Shopify"
+  type: "tutorial"
+  url: "https://github.com/Shopify/graphql-design-tutorial/blob/master/TUTORIAL.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Redesigns a naive product-collection schema in steps, ending in a list of schema rules on IDs, lists, relationships, mutations and errors."
+  quality: 4
+  tags: [api-design]
+
+- id: "graphql-dataloader"
+  title: "DataLoader"
+  provider: "GraphQL Foundation"
+  type: "repo"
+  url: "https://github.com/graphql/dataloader"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Small JavaScript library whose README explains batching and per-request caching, the standard cure for N+1 queries behind a GraphQL server."
+  quality: 4
+  tags: [api-design, databases, javascript]
+
+- id: "grpc-go-basics-tutorial"
+  title: "gRPC Basics tutorial (Go)"
+  provider: "gRPC Authors"
+  type: "tutorial"
+  url: "https://github.com/grpc/grpc.io/blob/main/content/en/docs/languages/go/basics.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, languages]
+  level: "intermediate"
+  cost: "free"
+  note: "Rendered at grpc.io/docs/languages/go/basics"
+  estHours: 4
+  summary: "Defines a route-guide service in Protocol Buffers and implements unary, server-, client- and bidirectional-streaming calls in Go."
+  quality: 4
+  tags: [api-design, go, backend]
+
+- id: "grpc-production-guides"
+  title: "gRPC guides"
+  provider: "gRPC Authors"
+  type: "tutorial"
+  url: "https://github.com/grpc/grpc.io/tree/main/content/en/docs/guides"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, swe]
+  level: "advanced"
+  cost: "free"
+  note: "Rendered at grpc.io/docs/guides"
+  estHours: 10
+  summary: "Short official guides on deadlines, cancellation, retries, request hedging, keepalive, health checks and load balancing: what production gRPC needs."
+  quality: 4
+  tags: [api-design, performance, backend]
+
+- id: "standard-webhooks-spec"
+  title: "Standard Webhooks specification"
+  short: "Standard Webhooks"
+  provider: "Standard Webhooks"
+  type: "article"
+  url: "https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Concrete rules for sending webhooks: payload shape, signing, timestamps against replay, idempotency ids, retries and endpoint handling."
+  quality: 4
+  tags: [api-design, backend]
+
+# ---- Node.js, Bun, Deno and Hono (9)
+
+- id: "nodejs-learn-introduction"
+  title: "Introduction to Node.js"
+  provider: "OpenJS Foundation (Node.js)"
+  type: "tutorial"
+  url: "https://nodejs.org/learn/getting-started/introduction-to-nodejs"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, languages]
+  level: "intro"
+  cost: "free"
+  estHours: 10
+  summary: "First page of the official Learn section, which goes on through modules, asynchronous work, files, HTTP, testing and diagnostics."
+  quality: 4
+  tags: [backend, javascript, beginner-path]
+
+- id: "nodejs-anatomy-http-transaction"
+  title: "Anatomy of an HTTP Transaction"
+  short: "Node HTTP transaction"
+  provider: "OpenJS Foundation (Node.js)"
+  type: "tutorial"
+  url: "https://nodejs.org/learn/http/anatomy-of-an-http-transaction"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Handles a request and response with Node's http module alone: bodies as streams, errors, status codes and a small echo server."
+  quality: 4
+  tags: [backend, javascript]
+
+- id: "nodejs-dont-block-event-loop"
+  title: "Don't Block the Event Loop (or the Worker Pool)"
+  short: "Don't block the event loop"
+  provider: "OpenJS Foundation (Node.js)"
+  type: "article"
+  url: "https://nodejs.org/learn/asynchronous-work/dont-block-the-event-loop"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 2.5
+  summary: "Why one slow callback stalls every client, with worked cases on regular expressions, JSON and core modules, and how to partition or offload work."
+  quality: 4
+  tags: [performance, javascript, backend]
+
+- id: "nodejs-backpressuring-streams"
+  title: "Backpressuring in Streams"
+  provider: "OpenJS Foundation (Node.js)"
+  type: "article"
+  url: "https://nodejs.org/learn/modules/backpressuring-in-streams"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Shows the memory cost of ignoring backpressure, how pipe and pipeline handle it, and the rules for writing your own streams."
+  quality: 4
+  tags: [javascript, performance]
+
+- id: "goldbergyoni-node-best-practices"
+  title: "Node.js Best Practices"
+  provider: "Yoni Goldberg and contributors"
+  type: "repo"
+  url: "https://github.com/goldbergyoni/nodebestpractices"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "More than 80 practices on project structure, errors, testing, production, security and Docker, each with code and sources; revised as a 2026 edition."
+  quality: 4
+  tags: [backend, javascript, testing]
+
+- id: "nestjs-first-steps"
+  title: "First steps (NestJS documentation)"
+  short: "NestJS first steps"
+  provider: "NestJS"
+  type: "tutorial"
+  url: "https://github.com/nestjs/docs.nestjs.com/blob/master/content/first-steps.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  note: "Rendered at docs.nestjs.com"
+  estHours: 15
+  summary: "Entry to the NestJS docs, which continue through controllers, providers, modules, guards and testing for structured TypeScript servers."
+  quality: 4
+  tags: [backend, typescript, architecture]
+
+- id: "bun-documentation"
+  title: "Bun documentation"
+  provider: "Oven (Bun)"
+  type: "tutorial"
+  url: "https://github.com/oven-sh/bun/tree/main/docs"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, languages]
+  level: "intermediate"
+  cost: "free"
+  note: "Rendered at bun.com/docs"
+  estHours: 8
+  summary: "Official docs for the runtime, package manager, bundler and test runner in one binary, including its HTTP server, SQL and SQLite clients."
+  quality: 4
+  tags: [backend, typescript, javascript]
+
+- id: "deno-get-started"
+  title: "Get started with Deno"
+  provider: "Deno"
+  type: "tutorial"
+  url: "https://github.com/denoland/docs/blob/main/runtime/index.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, languages]
+  level: "intermediate"
+  cost: "free"
+  note: "Rendered at docs.deno.com"
+  estHours: 6
+  summary: "Starting point of the Deno runtime docs: running TypeScript directly, the permission model, dependencies and built-in tooling."
+  quality: 4
+  tags: [backend, typescript]
+
+- id: "hono-documentation"
+  title: "Hono documentation"
+  provider: "Hono"
+  type: "tutorial"
+  url: "https://github.com/honojs/website/tree/main/docs"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  note: "Rendered at hono.dev/docs"
+  estHours: 8
+  summary: "Docs for the small Web-Standards framework that runs the same API code on Node.js, Bun, Deno, Cloudflare Workers and AWS Lambda."
+  quality: 4
+  tags: [backend, typescript, api-design]
+
+# ---- Python: Django and FastAPI (6)
+
+- id: "django-official-tutorial"
+  title: "Writing your first Django app"
+  provider: "Django Software Foundation"
+  type: "tutorial"
+  url: "https://github.com/django/django/tree/main/docs/intro"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  note: "Needs basic Python; read the released version at docs.djangoproject.com, as this link is the development branch"
+  estHours: 15
+  summary: "The official eight-part polls app: models and admin, views, templates, forms, automated tests, static files and third-party packages."
+  quality: 5
+  priority: 1
+  tags: [python, backend, beginner-path]
+
+- id: "django-girls-tutorial"
+  title: "Django Girls Tutorial"
+  provider: "Django Girls"
+  type: "tutorial"
+  url: "https://github.com/DjangoGirls/tutorial/tree/master/en"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  note: "Rendered at tutorial.djangogirls.org"
+  estHours: 12
+  summary: "For people who have never programmed: the command line, Python, Git and a blog in Django that ends up live on the web."
+  quality: 4
+  tags: [python, beginner-path, web-basics]
+
+- id: "django-database-optimization"
+  title: "Database access optimization"
+  provider: "Django Software Foundation"
+  type: "article"
+  url: "https://github.com/django/django/blob/main/docs/topics/db/optimization.txt"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  note: "Rendered at docs.djangoproject.com"
+  estHours: 2
+  summary: "How to measure queries and then fix them: lazy QuerySets, select_related and prefetch_related, doing work in the database, and bulk operations."
+  quality: 4
+  tags: [python, databases, performance]
+
+- id: "drf-tutorial"
+  title: "Django REST framework tutorial"
+  short: "DRF tutorial"
+  provider: "Encode"
+  type: "tutorial"
+  url: "https://github.com/encode/django-rest-framework/tree/main/docs/tutorial"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  note: "Rendered at django-rest-framework.org"
+  estHours: 8
+  summary: "Six parts that build a code-snippet API: serializers, class-based views, authentication and permissions, hyperlinked relations and viewsets."
+  quality: 4
+  tags: [python, api-design, backend]
+
+- id: "fastapi-best-practices-repo"
+  title: "FastAPI Best Practices"
+  provider: "zhanymkanov"
+  type: "repo"
+  url: "https://github.com/zhanymkanov/fastapi-best-practices"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Conventions from running FastAPI at start-ups: structure by domain, when async really helps, dependencies for validation, Alembic and testing."
+  quality: 4
+  tags: [python, backend, architecture]
+  note: "No licence file in the repository"
+
+- id: "full-stack-fastapi-template"
+  title: "Full Stack FastAPI Template"
+  provider: "FastAPI"
+  type: "repo"
+  url: "https://github.com/fastapi/full-stack-fastapi-template"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 25
+  summary: "Working app to read and extend: FastAPI, SQLModel and PostgreSQL behind a React and TypeScript front end, with auth, Playwright tests, Docker and CI."
+  quality: 4
+  tags: [full-stack, python, react]
+
+# ---- Java and Spring, Go, .NET, Rails, Laravel, Phoenix (16)
+
+- id: "spring-guide-rest-service"
+  title: "Building a RESTful Web Service"
+  short: "Spring: REST service"
+  provider: "Spring"
+  type: "tutorial"
+  url: "https://spring.io/guides/gs/rest-service"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Short official guide, about 15 minutes: generate a project, write one controller that returns a greeting as JSON, run it and call it."
+  quality: 4
+  tags: [java, backend, api-design]
+
+- id: "spring-petclinic-sample"
+  title: "Spring PetClinic Sample Application"
+  short: "Spring PetClinic"
+  provider: "Spring"
+  type: "repo"
+  url: "https://github.com/spring-projects/spring-petclinic"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "The reference Spring Boot application for reading and modifying: layers, JPA, validation, tests and a choice of H2, MySQL or PostgreSQL."
+  quality: 4
+  tags: [java, backend, databases]
+
+- id: "devoxx-spring-security-demystified"
+  title: "Spring Security, demystified"
+  provider: "Daniel Garnier-Moiroux (Devoxx)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=iJ2muJniikY"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "A Spring Security team member builds up filters, authentication objects and providers in live code, so the configuration stops being guesswork."
+  quality: 4
+  tags: [java, auth]
+
+- id: "spring-modulith-project"
+  title: "Spring Modulith"
+  provider: "Spring"
+  type: "tool"
+  url: "https://spring.io/projects/spring-modulith"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "Keeps a Spring Boot monolith modular: verifies module boundaries, tests modules alone, and documents and observes them (version 2.2 at the end of 2026)."
+  quality: 4
+  tags: [java, architecture]
+
+- id: "vladmihalcea-java-persistence-code"
+  title: "High-Performance Java Persistence (code examples)"
+  short: "Java persistence examples"
+  provider: "Vlad Mihalcea"
+  type: "repo"
+  url: "https://github.com/vladmihalcea/high-performance-java-persistence"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, systems]
+  level: "advanced"
+  cost: "free"
+  note: "The code is free; the book is paid"
+  estHours: 20
+  summary: "Runnable tests for the book: batching, fetching, caching, locking and pagination with JDBC, JPA, Hibernate and jOOQ on real databases."
+  quality: 4
+  tags: [java, databases, performance]
+
+- id: "go-tutorial-writing-web-applications"
+  title: "Writing Web Applications"
+  provider: "The Go Project"
+  type: "tutorial"
+  url: "https://go.dev/doc/articles/wiki/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Builds a small wiki with only the standard library: net/http handlers, templates, form input, validation and closures."
+  quality: 4
+  tags: [go, backend]
+
+- id: "go-accessing-relational-databases"
+  title: "Accessing relational databases"
+  short: "Go: relational databases"
+  provider: "The Go Project"
+  type: "tutorial"
+  url: "https://go.dev/doc/database/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Official guide to database/sql: queries, prepared statements, transactions, cancelling with context and managing the connection pool."
+  quality: 4
+  tags: [go, databases, backend]
+
+- id: "ardanlabs-service"
+  title: "Ultimate Software Design with Kubernetes (service starter kit)"
+  short: "Ardan Labs Go service"
+  provider: "Ardan Labs (Bill Kennedy)"
+  type: "repo"
+  url: "https://github.com/ardanlabs/service"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "Bill Kennedy's production-style Go service: domain-driven layers, minimal dependencies, auth, metrics, tests and a Kubernetes setup to run locally."
+  quality: 4
+  tags: [go, architecture, kubernetes]
+
+- id: "aspnetcore-minimal-api-tutorial"
+  title: "Tutorial: Create a Minimal API with ASP.NET Core"
+  short: "ASP.NET Core minimal API"
+  provider: "Microsoft Learn"
+  type: "tutorial"
+  url: "https://learn.microsoft.com/en-us/aspnet/core/tutorials/min-web-api"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Builds a to-do API with endpoints, a database context, DTOs to stop over-posting and testing with .http files; the steps use .NET 10, the long-term support release."
+  quality: 4
+  tags: [csharp, api-design, backend]
+
+- id: "aspnetcore-best-practices"
+  title: "ASP.NET Core Best Practices"
+  provider: "Microsoft Learn"
+  type: "article"
+  url: "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/best-practices"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Mike Rousos on performance and reliability: hot paths, blocking calls, large allocations, data access, pooling and safe use of HttpContext."
+  quality: 4
+  tags: [csharp, performance, backend]
+
+- id: "efcore-efficient-querying"
+  title: "Efficient Querying (EF Core)"
+  provider: "Microsoft Learn"
+  type: "article"
+  url: "https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Index use, projections, paging, cartesian explosion, split queries, tracking and raw SQL: how to keep an ORM's queries cheap."
+  quality: 4
+  tags: [csharp, databases, performance]
+
+- id: "rails-getting-started-guide"
+  title: "Getting Started with Rails"
+  provider: "Ruby on Rails"
+  type: "tutorial"
+  url: "https://github.com/rails/rails/blob/main/guides/source/getting_started.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  note: "Learn basic Ruby first; this is the source file, so read the guide at guides.rubyonrails.org"
+  estHours: 12
+  summary: "The official first guide: builds a small store with models, CRUD, authentication, caching, rich text, mail and tests, then deploys it with Kamal."
+  quality: 5
+  priority: 1
+  tags: [backend, full-stack, beginner-path]
+
+- id: "fizzy-source"
+  title: "Fizzy"
+  provider: "37signals"
+  type: "repo"
+  url: "https://github.com/basecamp/fizzy"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, swe]
+  level: "advanced"
+  cost: "free"
+  note: "Source-available O'Saasy licence, not open source"
+  estHours: 15
+  summary: "Source of a live Kanban product: URL-based multi-tenancy, UUIDv7 keys, sharded full-text search, webhooks and a documented API."
+  quality: 4
+  tags: [full-stack, architecture, databases]
+
+- id: "laravel-documentation"
+  title: "Laravel documentation"
+  provider: "Laravel"
+  type: "tutorial"
+  url: "https://github.com/laravel/docs/tree/13.x"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  note: "Rendered at laravel.com/docs"
+  estHours: 40
+  summary: "Official manual for Laravel 13, from installation and routing to Eloquent, queues, broadcasting, authentication, billing and testing."
+  quality: 4
+  tags: [backend, full-stack]
+
+- id: "php-the-right-way"
+  title: "PHP: The Right Way"
+  provider: "Josh Lockhart and contributors"
+  type: "book"
+  url: "https://github.com/codeguy/php-the-right-way"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, swe]
+  level: "intro"
+  cost: "free"
+  note: "Read it at phptherightway.com; this is its source"
+  estHours: 8
+  summary: "Quick reference to modern PHP practice: standards, Composer, dependency injection, PDO, security, testing and deployment."
+  quality: 4
+  tags: [backend]
+
+- id: "phoenix-guides"
+  title: "Phoenix guides"
+  provider: "Phoenix Framework"
+  type: "tutorial"
+  url: "https://github.com/phoenixframework/phoenix/tree/main/guides"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, languages]
+  level: "intermediate"
+  cost: "free"
+  note: "Rendered at hexdocs.pm/phoenix"
+  estHours: 20
+  summary: "Official Elixir guides: request life cycle, Ecto, contexts, generated authentication, channels and presence, testing and clustered deployment."
+  quality: 4
+  tags: [functional, backend, full-stack]
+
+# ---- SQL and PostgreSQL, from the first query to the internals (11)
+
+- id: "sql-murder-mystery"
+  title: "SQL Murder Mystery"
+  provider: "Northwestern University Knight Lab"
+  type: "practice"
+  url: "https://github.com/NUKnightLab/sql-mysteries"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  note: "Playable at mystery.knightlab.com"
+  estHours: 2
+  summary: "Solve a crime by querying a SQLite database; has a prompt for beginners, one for experienced users and a short SQL reference."
+  quality: 4
+  tags: [databases, beginner-path]
+
+- id: "select-star-sql"
+  title: "Select Star SQL"
+  provider: "Zi Chong Kao"
+  type: "book"
+  url: "https://github.com/zichongkao/selectstarsql"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  note: "Read it at selectstarsql.com; this is its source"
+  estHours: 5
+  summary: "Interactive book that teaches a mental model for writing queries, with exercises on a real dataset run in the browser."
+  quality: 4
+  tags: [databases, beginner-path]
+
+- id: "postgresql-official-tutorial"
+  title: "PostgreSQL Tutorial (official documentation, Part I)"
+  short: "PostgreSQL tutorial"
+  provider: "PostgreSQL Global Development Group"
+  type: "tutorial"
+  url: "https://www.postgresql.org/docs/current/tutorial.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "The manual's own start: tables, joins and aggregates, then views, foreign keys, transactions, window functions and inheritance."
+  quality: 4
+  tags: [databases, beginner-path]
+
+- id: "coursera-postgresql-for-everybody"
+  title: "PostgreSQL for Everybody Specialization"
+  short: "PostgreSQL for Everybody"
+  provider: "University of Michigan (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/postgresql-for-everybody"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "audit-free"
+  note: "Look for the free no-certificate option at enrolment; certificate paid"
+  estHours: 57
+  summary: "Four courses from basic SQL to stored procedures, JSON and text search in PostgreSQL, ending with a comparison of SQL and NoSQL design."
+  quality: 4
+  tags: [databases]
+
+- id: "postgresql-performance-tips"
+  title: "Chapter 14. Performance Tips"
+  short: "PostgreSQL perf. tips"
+  provider: "PostgreSQL Global Development Group"
+  type: "article"
+  url: "https://www.postgresql.org/docs/current/performance-tips.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "The manual's tuning chapter: reading EXPLAIN, the statistics the planner uses, steering joins and loading data fast."
+  quality: 4
+  tags: [databases, performance]
+
+- id: "postgresql-explicit-locking"
+  title: "13.3. Explicit Locking"
+  provider: "PostgreSQL Global Development Group"
+  type: "article"
+  url: "https://www.postgresql.org/docs/current/explicit-locking.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Every table- and row-level lock mode, the conflict tables, deadlocks and advisory locks: what you need before a migration on a busy table."
+  quality: 4
+  tags: [databases]
+
+- id: "postgresql-routine-vacuuming"
+  title: "24.1. Routine Vacuuming"
+  provider: "PostgreSQL Global Development Group"
+  type: "article"
+  url: "https://www.postgresql.org/docs/current/routine-vacuuming.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, devops]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Why dead rows pile up, how autovacuum decides to run, and how transaction id wraparound is prevented."
+  quality: 4
+  tags: [databases, performance]
+
+- id: "postgresql-high-availability"
+  title: "Chapter 26. High Availability, Load Balancing, and Replication"
+  short: "PostgreSQL replication & HA"
+  provider: "PostgreSQL Global Development Group"
+  type: "article"
+  url: "https://www.postgresql.org/docs/current/high-availability.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, devops]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Compares replication designs, then covers streaming replication, slots, synchronous standbys, failover and hot standby."
+  quality: 4
+  tags: [databases]
+
+- id: "postgresql-19-release-notes"
+  title: "PostgreSQL 19 release notes"
+  provider: "PostgreSQL Global Development Group"
+  type: "article"
+  url: "https://www.postgresql.org/docs/release/19.0/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.5
+  summary: "What changed on 2026-11-19: REPACK CONCURRENTLY, planner advice, WAIT for read-your-writes on standbys, parallel autovacuum and the incompatibilities."
+  quality: 4
+  tags: [databases]
+
+- id: "ssi-in-postgresql-paper"
+  title: "Serializable Snapshot Isolation in PostgreSQL"
+  short: "SSI in PostgreSQL"
+  provider: "Dan Ports, Kevin Grittner"
+  type: "paper"
+  url: "https://arxiv.org/abs/1208.4179"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "How PostgreSQL made SERIALIZABLE truly serializable on top of snapshots, by tracking dangerous read-write dependencies, with measured overhead."
+  quality: 4
+  tags: [databases]
+
+- id: "kleppmann-transactions-myths"
+  title: "\"Transactions: myths, surprises and opportunities\""
+  short: "Kleppmann: transactions"
+  provider: "Martin Kleppmann (Strange Loop)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=5ZjhNTM8XU8"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Pulls ACID apart, shows real anomalies under read committed and snapshot isolation, and asks what transactions mean across services."
+  quality: 4
+  tags: [databases, architecture]
+
+# ---- Redis, DynamoDB and other databases (4)
+
+- id: "redis-data-types-docs"
+  title: "Redis data types"
+  provider: "Redis"
+  type: "tutorial"
+  url: "https://github.com/redis/docs/tree/main/content/develop/data-types"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  note: "Rendered at redis.io/docs"
+  estHours: 6
+  summary: "Official tour of strings, hashes, lists, sets, sorted sets, streams and newer types, with what each is good for and its command costs."
+  quality: 4
+  tags: [databases, backend]
+
+- id: "redis-use-cases-docs"
+  title: "Redis use cases"
+  provider: "Redis"
+  type: "tutorial"
+  url: "https://github.com/redis/docs/tree/main/content/develop/use-cases"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, systems]
+  level: "intermediate"
+  cost: "free"
+  note: "Rendered at redis.io/docs"
+  estHours: 10
+  summary: "Reference implementations in several languages of cache-aside, sessions, a token-bucket rate limiter, leaderboards, job queues and streaming."
+  quality: 4
+  tags: [databases, backend, performance]
+
+- id: "debrie-single-vs-multi-table-dynamodb"
+  title: "Single-table vs. multi-table design in Amazon DynamoDB"
+  short: "Single vs. multi-table"
+  provider: "Alex DeBrie (AWS Database Blog)"
+  type: "article"
+  url: "https://aws.amazon.com/blogs/database/single-table-vs-multi-table-design-in-amazon-dynamodb/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.5
+  summary: "The author of The DynamoDB Book explains what single-table design buys, what it costs, and when several tables are the better choice."
+  quality: 4
+  tags: [databases, cloud]
+
+- id: "prisma-data-guide"
+  title: "Prisma's Data Guide"
+  provider: "Prisma"
+  type: "tutorial"
+  url: "https://github.com/prisma/dataguide"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  note: "Rendered at prisma.io/dataguide"
+  estHours: 15
+  summary: "Vendor-neutral articles on database types, data modelling, PostgreSQL, MySQL and SQLite basics, ORMs against query builders, and migration strategies."
+  quality: 4
+  tags: [databases]
+
+# ---- ORMs, migrations and caching (5)
+
+- id: "fowler-orm-hate"
+  title: "Orm Hate"
+  provider: "Martin Fowler"
+  type: "article"
+  url: "https://martinfowler.com/bliki/OrmHate.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Why mapping objects to tables is hard whatever tool you use, and when an ORM is worth its leaks."
+  quality: 4
+  tags: [databases, architecture]
+
+- id: "sqlc-postgresql-tutorial"
+  title: "Getting started with PostgreSQL (sqlc)"
+  short: "sqlc with PostgreSQL"
+  provider: "sqlc"
+  type: "tutorial"
+  url: "https://github.com/sqlc-dev/sqlc/blob/main/docs/tutorials/getting-started-postgresql.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  note: "Rendered at docs.sqlc.dev"
+  estHours: 2
+  summary: "The SQL-first alternative to an ORM: write queries, generate type-safe Go from them, and use the result in a small program."
+  quality: 4
+  tags: [databases, go]
+
+- id: "strong-migrations"
+  title: "Strong Migrations"
+  provider: "Andrew Kane"
+  type: "repo"
+  url: "https://github.com/ankane/strong_migrations"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, devops]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Rails gem whose README is a catalogue of dangerous schema changes on PostgreSQL, MySQL and MariaDB, each with the safe sequence of steps."
+  quality: 4
+  tags: [databases]
+
+- id: "pgroll-zero-downtime-migrations"
+  title: "pgroll: zero-downtime, reversible schema migrations for Postgres"
+  short: "pgroll"
+  provider: "Xata"
+  type: "tool"
+  url: "https://github.com/xataio/pgroll"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Serves old and new schema versions side by side through views and backfills columns, automating expand and contract; docs cover each operation."
+  quality: 4
+  tags: [databases, ci-cd]
+
+- id: "azure-caching-guidance"
+  title: "Caching Guidance"
+  provider: "Microsoft (Azure Architecture Center)"
+  type: "article"
+  url: "https://learn.microsoft.com/en-us/azure/architecture/best-practices/caching"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2.5
+  summary: "Private and shared caches, seeding, expiry, concurrency, consistency and high availability, with what should and should not be cached."
+  quality: 4
+  tags: [performance, databases, architecture]
+
+# ---- Queues, events and durable workflows (7)
+
+- id: "rabbitmq-tutorials-code"
+  title: "RabbitMQ Tutorials"
+  provider: "RabbitMQ (Broadcom)"
+  type: "repo"
+  url: "https://github.com/rabbitmq/rabbitmq-tutorials"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  note: "The matching text is at rabbitmq.com/tutorials"
+  estHours: 8
+  summary: "Official code for the tutorial series in more than a dozen languages: hello world, work queues, publish/subscribe, routing, topics and RPC."
+  quality: 4
+  tags: [backend, architecture]
+
+- id: "kafka-quickstart"
+  title: "Apache Kafka Quick Start"
+  provider: "Apache Kafka"
+  type: "tutorial"
+  url: "https://github.com/apache/kafka/blob/trunk/docs/getting-started/quickstart.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, systems]
+  level: "intro"
+  cost: "free"
+  note: "Rendered at kafka.apache.org"
+  estHours: 1.5
+  summary: "Start a broker, create a topic, write and read events, then import data with Connect and process it with Streams."
+  quality: 4
+  tags: [backend, architecture]
+
+- id: "river-postgres-job-queue"
+  title: "River"
+  provider: "River"
+  type: "tool"
+  url: "https://github.com/riverqueue/river"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Job queue kept in PostgreSQL or SQLite, for Go, Java, JavaScript, Ruby and Rust, so a job is enqueued in the same transaction as the data it is about."
+  quality: 4
+  tags: [go, databases, backend]
+
+- id: "fowler-event-driven-talk"
+  title: "The Many Meanings of Event-Driven Architecture"
+  short: "Event-driven, four meanings"
+  provider: "Martin Fowler (GOTO 2017)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=STKCRSUsyP0"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Separates four ideas that share one name: event notification, event-carried state transfer, event sourcing and CQRS, with the cost of each."
+  quality: 4
+  tags: [architecture]
+
+- id: "debezium-tutorial-example"
+  title: "Debezium Tutorial (example deployments)"
+  short: "Debezium CDC tutorial"
+  provider: "Debezium"
+  type: "practice"
+  url: "https://github.com/debezium/debezium-examples/tree/main/tutorial"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, architecture]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Docker Compose set-ups that stream row changes from MySQL, PostgreSQL, MongoDB and others into Kafka, to practise change data capture."
+  quality: 4
+  tags: [databases, architecture, containers]
+
+- id: "temporal-101-go-exercises"
+  title: "Temporal 101 exercises (Go)"
+  provider: "Temporal Technologies"
+  type: "practice"
+  url: "https://github.com/temporalio/edu-101-go-code"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, systems]
+  level: "intermediate"
+  cost: "free"
+  note: "Goes with the course at learn.temporal.io"
+  estHours: 5
+  summary: "Four exercises for the free Temporal 101 course: start a worker, inspect runs in the web UI, write an activity and mix Go with Java; an optional step stops a service to watch the activity retry."
+  quality: 4
+  tags: [go, backend, architecture]
+
+- id: "aws-lambda-durable-functions-post"
+  title: "Building fault-tolerant applications with AWS Lambda durable functions"
+  short: "Lambda durable functions"
+  provider: "AWS Compute Blog"
+  type: "tutorial"
+  url: "https://aws.amazon.com/blogs/compute/building-fault-tolerant-long-running-application-with-aws-lambda-durable-functions"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, devops]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "How checkpoint and replay let one Lambda handler run steps, wait for days without charge and resume after failure, with working code."
+  quality: 4
+  tags: [cloud, backend, architecture]
+
+# ---- Authentication and authorisation (4)
+
+- id: "mdn-web-authentication-guides"
+  title: "Authentication (MDN security guides)"
+  short: "MDN authentication guides"
+  provider: "MDN Web Docs"
+  type: "tutorial"
+  url: "https://developer.mozilla.org/en-US/docs/Web/Security/Authentication"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Set of guides on passwords, one-time passwords, federated identity, passkeys and session management, with good practice and weaknesses for each."
+  quality: 4
+  tags: [auth, backend]
+
+- id: "webdev-passkey-registration"
+  title: "Create a passkey for passwordless logins"
+  short: "Create a passkey"
+  provider: "web.dev (Google)"
+  type: "tutorial"
+  url: "https://web.dev/articles/passkey-registration"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Implements registration in code: the server's options, navigator.credentials.create, storing the public key and telling the user it worked."
+  quality: 4
+  tags: [auth, frontend]
+
+- id: "simplewebauthn"
+  title: "SimpleWebAuthn"
+  provider: "Matthew Miller"
+  type: "repo"
+  url: "https://github.com/MasterKale/SimpleWebAuthn"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "TypeScript server and browser libraries for WebAuthn with a runnable example site, the usual way to add passkeys to a Node, Deno or edge backend."
+  quality: 4
+  tags: [auth, typescript]
+
+- id: "owasp-oauth2-cheat-sheet"
+  title: "OAuth 2.0 Protocol Cheatsheet"
+  short: "OWASP OAuth cheat sheet"
+  provider: "OWASP Cheat Sheet Series"
+  type: "article"
+  url: "https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/OAuth2_Cheat_Sheet.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  note: "Rendered at cheatsheetseries.owasp.org"
+  estHours: 1.5
+  summary: "Current OAuth security practice in checklist form: terms, PKCE, token replay and privilege limits, and the grants no longer to use."
+  quality: 4
+  tags: [auth, api-design]
+
+# ---- File storage, search, real-time and payments (10)
+
+- id: "s3-presigned-urls"
+  title: "Download and upload objects with presigned URLs"
+  short: "S3 presigned URLs"
+  provider: "Amazon Web Services (S3)"
+  type: "tutorial"
+  url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "Lets a browser upload or fetch a private file without passing it through your server: who can sign, how long a URL lives and how to restrict it."
+  quality: 4
+  tags: [cloud, backend]
+
+- id: "owasp-file-upload-cheat-sheet"
+  title: "File Upload Cheat Sheet"
+  provider: "OWASP Cheat Sheet Series"
+  type: "article"
+  url: "https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/File_Upload_Cheat_Sheet.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  note: "Rendered at cheatsheetseries.owasp.org"
+  estHours: 1
+  summary: "The defences an upload endpoint needs: extension and type checks, renaming, storage outside the web root, size limits and scanning."
+  quality: 4
+  tags: [backend]
+
+- id: "postgresql-full-text-search"
+  title: "Chapter 12. Full Text Search"
+  short: "PostgreSQL full text search"
+  provider: "PostgreSQL Global Development Group"
+  type: "article"
+  url: "https://www.postgresql.org/docs/current/textsearch.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Search without a second system: documents and queries, parsing, ranking, highlighting, dictionaries and the indexes that make it fast."
+  quality: 4
+  tags: [databases]
+
+- id: "opensearch-getting-started"
+  title: "Getting started with OpenSearch"
+  short: "OpenSearch: first steps"
+  provider: "OpenSearch Project"
+  type: "tutorial"
+  url: "https://github.com/opensearch-project/documentation-website/tree/main/_getting-started"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, systems]
+  level: "intro"
+  cost: "free"
+  note: "Rendered at docs.opensearch.org"
+  estHours: 5
+  summary: "Installs the open-source search engine with Docker, then indexes documents, queries them and analyses a larger dataset."
+  quality: 4
+  tags: [databases, backend]
+
+- id: "mdn-server-sent-events"
+  title: "Using server-sent events"
+  provider: "MDN Web Docs"
+  type: "tutorial"
+  url: "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "One-way live updates over plain HTTP: the event stream format, named events, reconnection, error handling and the six-connection limit without HTTP/2."
+  quality: 4
+  tags: [backend, frontend]
+
+- id: "mdn-writing-websocket-servers"
+  title: "Writing WebSocket servers"
+  provider: "MDN Web Docs"
+  type: "tutorial"
+  url: "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API/Writing_WebSocket_servers"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "What a WebSocket library does for you: the upgrade handshake, decoding masked frames, pings and closing, in enough detail to write a server."
+  quality: 4
+  tags: [networking, backend]
+
+- id: "socketio-tutorial"
+  title: "Socket.IO tutorial"
+  provider: "Socket.IO"
+  type: "tutorial"
+  url: "https://github.com/socketio/socket.io-website/tree/main/docs/tutorial"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  note: "Rendered at socket.io/docs"
+  estHours: 5
+  summary: "Chat app in thirteen short steps that goes past the demo: missed messages, delivery guarantees in both directions and scaling to several servers."
+  quality: 4
+  tags: [backend, javascript]
+
+- id: "stripe-accept-a-payment-sample"
+  title: "Accept a payment (sample)"
+  provider: "Stripe"
+  type: "repo"
+  url: "https://github.com/stripe-samples/accept-a-payment"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Official sample in several server languages that compares Checkout Sessions with Payment Intents and says which to start with."
+  quality: 4
+  tags: [backend, full-stack]
+
+- id: "stripe-subscription-use-cases"
+  title: "Set up subscriptions with Stripe Billing (sample)"
+  short: "Stripe subscriptions"
+  provider: "Stripe"
+  type: "repo"
+  url: "https://github.com/stripe-samples/subscription-use-cases"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Fixed-price and usage-based subscriptions in several server languages: customers, prices and the payment form, with a signature-checked webhook whose event handlers are left for you to fill in."
+  quality: 4
+  tags: [backend, full-stack]
+
+- id: "tigerbeetle-financial-accounting"
+  title: "Financial Accounting for developers"
+  short: "Accounting for developers"
+  provider: "TigerBeetle"
+  type: "article"
+  url: "https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/coding/financial-accounting.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, business]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Debits, credits and double-entry explained for programmers, as a type system for accounts; read it before you store a balance in a column."
+  quality: 4
+  tags: [databases, architecture]
+
+# ---- Serverless, edge, local-first and sync (8)
+
+- id: "fowler-serverless-architectures"
+  title: "Serverless Architectures"
+  provider: "Mike Roberts (martinfowler.com)"
+  type: "article"
+  url: "https://martinfowler.com/articles/serverless.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2.5
+  summary: "Long introduction from 2018: what serverless does and does not mean, two worked designs, and lists of benefits and drawbacks. The ideas hold; check the platform limits against current docs."
+  quality: 4
+  tags: [cloud, architecture]
+
+- id: "cloudflare-workers-learning-path"
+  title: "Build applications with Cloudflare Workers (learning path)"
+  short: "Workers learning path"
+  provider: "Cloudflare"
+  type: "tutorial"
+  url: "https://github.com/cloudflare/cloudflare-docs/tree/production/src/content/docs/learning-paths/workers"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, swe]
+  level: "intro"
+  cost: "free"
+  note: "Rendered at developers.cloudflare.com"
+  estHours: 5
+  summary: "From serverless concepts to a first deployed Worker and a first application, then a tour of the storage and queue services around it."
+  quality: 4
+  tags: [cloud, backend, typescript]
+
+- id: "cloudflare-rules-of-durable-objects"
+  title: "Rules of Durable Objects"
+  provider: "Cloudflare"
+  type: "article"
+  url: "https://github.com/cloudflare/cloudflare-docs/blob/production/src/content/docs/durable-objects/best-practices/rules-of-durable-objects.mdx"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, architecture]
+  level: "advanced"
+  cost: "free"
+  note: "Rendered at developers.cloudflare.com"
+  estHours: 2.5
+  summary: "How to use single-threaded stateful objects at the edge: choosing the unit of coordination, storage, races, WebSockets, alarms and anti-patterns."
+  quality: 4
+  tags: [cloud, architecture, backend]
+
+- id: "kleppmann-local-first-unstable-world"
+  title: "Martin Kleppmann — Local-first in an unstable world"
+  short: "Local-first keynote 2026"
+  provider: "Martin Kleppmann (Local-First Conf)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=--Ru7cL22rI"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Opening keynote of Local-First Conf 2026 in Berlin: why dependence on distant cloud providers turned local-first from a preference into a strategic question."
+  quality: 4
+  tags: [architecture]
+
+- id: "reverse-engineering-linear-sync-engine"
+  title: "Reverse Engineering Linear's Sync Engine: A Detailed Study"
+  short: "Linear's sync engine"
+  provider: "Wenzhao Hu"
+  type: "article"
+  url: "https://github.com/wzhudev/reverse-linear-sync-engine"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Traces models, bootstrapping, transactions, deltas and undo through Linear's client code; Linear's CTO called the write-up correct."
+  quality: 4
+  tags: [architecture, typescript, databases]
+  note: "Written in 2025; no licence, and the repo includes an annotated copy of Linear's minified client code, so read it but do not reuse it"
+
+- id: "electric-write-patterns"
+  title: "Writes: patterns for local writes with Electric"
+  short: "Local write patterns"
+  provider: "Electric"
+  type: "tutorial"
+  url: "https://github.com/electric-sql/electric/blob/main/website/docs/sync/guides/writes.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Four designs for writing in a synced app, from plain online writes to shared optimistic state and through-the-database sync, each with code."
+  quality: 4
+  tags: [databases, typescript, react]
+
+- id: "yjs-crdt-framework"
+  title: "Yjs"
+  provider: "Kevin Jahns"
+  type: "repo"
+  url: "https://github.com/yjs/yjs"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "The CRDT library behind many collaborative editors; the README documents its shared types, providers, offline use and update format."
+  quality: 4
+  tags: [javascript, architecture]
+  note: "The default branch is the 14.0 release candidate; npm installs the stable 13.6"
+
+- id: "zero-sync-docs"
+  title: "Zero documentation"
+  provider: "Rocicorp"
+  type: "tutorial"
+  url: "https://github.com/rocicorp/zero-docs/tree/main/contents/docs"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, architecture]
+  level: "intermediate"
+  cost: "free"
+  note: "Rendered at zero.rocicorp.dev"
+  estHours: 8
+  summary: "Docs for a query-driven sync engine on PostgreSQL (1.x in 2026): write ordinary queries, sync only their results, and keep writes on your server."
+  quality: 4
+  tags: [databases, typescript, react]
+
+# ---- Multi-tenant SaaS design and full-stack projects (5)
+
+- id: "azure-multitenant-solutions-guide"
+  title: "Architect Multitenant Solutions on Azure"
+  short: "Azure multitenant guide"
+  provider: "Microsoft (Azure Architecture Center)"
+  type: "tutorial"
+  url: "https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/overview"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "advanced"
+  cost: "free"
+  estHours: 12
+  summary: "Series on designing and running multi-tenant systems: tenancy models, onboarding, pricing, updates and isolation. The first section covers general trade-offs; the rest is tied to Azure services."
+  quality: 4
+  tags: [architecture, cloud, staff-level]
+
+- id: "aws-postgres-rls-multitenant"
+  title: "Multi-tenant data isolation with PostgreSQL Row Level Security"
+  short: "Tenant isolation with RLS"
+  provider: "Michael Beardsley (AWS Database Blog)"
+  type: "tutorial"
+  url: "https://aws.amazon.com/blogs/database/multi-tenant-data-isolation-with-postgresql-row-level-security/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "Compares silo, bridge and pool, then enforces tenant isolation in the pool with row security policies and a session variable."
+  quality: 4
+  tags: [databases, architecture]
+
+- id: "postgresql-row-security-policies"
+  title: "5.10. Row Security Policies"
+  short: "Row security policies"
+  provider: "PostgreSQL Global Development Group"
+  type: "article"
+  url: "https://www.postgresql.org/docs/current/ddl-rowsecurity.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.5
+  summary: "The manual on row-level security: USING and WITH CHECK, permissive and restrictive policies, who bypasses them and the race to watch for."
+  quality: 4
+  tags: [databases, auth]
+
+- id: "owasp-multi-tenant-cheat-sheet"
+  title: "Multi-Tenant Application Security Cheat Sheet"
+  short: "OWASP multi-tenancy"
+  provider: "OWASP Cheat Sheet Series"
+  type: "article"
+  url: "https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, architecture]
+  level: "intermediate"
+  cost: "free"
+  note: "Rendered at cheatsheetseries.owasp.org"
+  estHours: 1.5
+  summary: "Checklist against cross-tenant leaks: tenant context, database isolation, caches, file storage, background jobs, APIs and how to test for them."
+  quality: 4
+  tags: [auth, databases, architecture]
+
+- id: "realworld-conduit-spec"
+  title: "RealWorld"
+  provider: "RealWorld"
+  type: "practice"
+  url: "https://github.com/realworld-apps/realworld"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "One Medium-style app specified for everyone to build: implement the API or the front end in your stack, run the spec tests, compare over 100 versions."
+  quality: 4
+  tags: [full-stack, api-design, testing]

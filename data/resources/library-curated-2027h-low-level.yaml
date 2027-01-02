@@ -1,0 +1,1249 @@
+# Low-level systems from zero to expert, as practised at the end of 2026: how a program runs, C and assembly,
+# processors and SIMD, linkers, the Linux kernel, Rust in kernels, eBPF and io_uring, file systems, virtualisation,
+# compilers and runtimes, storage engines, networking, profiling, debugging and defensive reverse engineering.
+# Added by the library curator on 2027-01-02: 74 rows, each page, repository or (for YouTube) oEmbed record opened that day.
+
+# ---- How a computer runs a program, and C from zero (6)
+
+- id: "putting-the-you-in-cpu"
+  title: "Putting the \"You\" in CPU"
+  short: "The \"You\" in CPU"
+  provider: "Lexi Mattick (Hack Club)"
+  type: "tutorial"
+  url: "https://github.com/hackclub/putting-the-you-in-cpu"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Seven short chapters on what happens when a program starts: fetch and execute, system calls, time slicing, ELF files, paging, fork and exec."
+  quality: 4
+  tags: [beginner-path, operating-systems]
+
+- id: "duke-introductory-c-programming"
+  title: "Introductory C Programming Specialization"
+  short: "Duke: Introductory C"
+  provider: "Duke University (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/c-programming"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 120
+  summary: "Four courses for people who have never programmed: planning an algorithm by hand, then C, pointers, recursion and memory, ending in a poker-odds simulator."
+  quality: 4
+  tags: [beginner-path, c-cpp]
+
+- id: "mit-6-087-practical-c"
+  title: "MIT 6.087 Practical Programming in C (January IAP 2010)"
+  short: "MIT 6.087 Practical C"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/6-087-practical-programming-in-c-january-iap-2010/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "Lecture notes and assignments with solutions on C syntax, pointers, linked lists, trees and hash tables, for readers who know a little programming."
+  quality: 4
+  tags: [beginner-path, c-cpp]
+
+- id: "exercism-c-track"
+  title: "Exercism C Track"
+  provider: "Exercism"
+  type: "practice"
+  url: "https://github.com/exercism/c"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 50
+  summary: "More than 80 small C problems, each with its own unit tests and a makefile, to solve locally or through the Exercism site."
+  quality: 4
+  after: ["mit-6-087-practical-c"]
+  tags: [beginner-path, c-cpp]
+
+- id: "mit-6-s096-effective-c-cpp"
+  title: "MIT 6.S096 Effective Programming in C and C++ (January IAP 2014)"
+  short: "MIT 6.S096 Effective C/C++"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "A fast second course in C and C++: memory management, object-oriented design and optimisation, with auto-testable problem sets and sample solutions."
+  quality: 4
+  after: ["mit-6-087-practical-c"]
+  tags: [c-cpp]
+
+- id: "uiuc-cs341-system-programming-coursebook"
+  title: "CS 341 System Programming Coursebook"
+  short: "UIUC CS 341 coursebook"
+  provider: "University of Illinois Urbana-Champaign"
+  type: "book"
+  url: "https://github.com/cs341-illinois/coursebook"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "The open textbook of Illinois’s systems course: C, processes, allocators, threads, synchronisation, deadlock, pipes, scheduling, networking and filesystems."
+  quality: 4
+  after: ["mit-6-087-practical-c"]
+  tags: [c-cpp, operating-systems]
+
+# ---- Assembly language (6)
+
+- id: "easy-risc-v"
+  title: "Easy RISC-V"
+  provider: "dram (dramforever)"
+  type: "tutorial"
+  url: "https://github.com/dramforever/easyriscv"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, hardware]
+  level: "intro"
+  cost: "free"
+  estHours: 5
+  summary: "An interactive introduction to RV32I assembly with a built-in emulator, from a first add instruction to traps, user mode and a very small operating system."
+  quality: 4
+  tags: [operating-systems]
+
+- id: "introduction-to-assembly-0xax"
+  title: "Assembly programming (x86-64 on Linux)"
+  short: "0xAX: x86-64 assembly"
+  provider: "Alexander Kuleshov (0xAX)"
+  type: "tutorial"
+  url: "https://github.com/0xAX/asm"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intro"
+  cost: "free"
+  estHours: 12
+  summary: "Seven chapters with runnable NASM examples: registers, system calls, the stack, macros, floating point and calling assembly from C; revised through 2026."
+  quality: 4
+  tags: [beginner-path, operating-systems]
+
+- id: "gentle-introduction-to-assembly-arm64"
+  title: "A Gentle Introduction to Assembly Language Programming"
+  short: "Gentle ARM64 assembly book"
+  provider: "Perry Kivolowitz"
+  type: "book"
+  url: "https://github.com/pkivolowitz/asm_book"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 30
+  summary: "A free AArch64 textbook that starts from C code the reader already knows and rebuilds it in assembly, for Linux and macOS, with sections on floating point and bits."
+  quality: 4
+  tags: [c-cpp]
+
+- id: "exercism-x86-64-assembly-track"
+  title: "Exercism x86-64 Assembly Track"
+  short: "Exercism x86-64 assembly"
+  provider: "Exercism"
+  type: "practice"
+  url: "https://github.com/exercism/x86-64-assembly"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 50
+  summary: "More than 20 concept lessons and 100 tested practice problems in NASM, from a first function that returns a number to arrays, strings and SIMD."
+  quality: 4
+  after: ["introduction-to-assembly-0xax"]
+  tags: [performance]
+
+- id: "riscv-assembly-programmers-manual"
+  title: "RISC-V Assembly Programmer’s Manual"
+  short: "RISC-V assembly manual"
+  provider: "RISC-V International"
+  type: "tutorial"
+  url: "https://github.com/riscv-non-isa/riscv-asm-manual"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, hardware]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "The community’s reference for writing RISC-V assembly: register names, pseudo-instructions, relocation functions, directives and addressing idioms."
+  quality: 4
+  reference: true
+  after: ["easy-risc-v"]
+  tags: [compilers]
+
+- id: "linux-foundation-intro-riscv-lfd110"
+  title: "Introduction to RISC-V (LFD110)"
+  short: "Intro to RISC-V (LFD110)"
+  provider: "Linux Foundation and RISC-V International"
+  type: "course"
+  url: "https://training.linuxfoundation.org/training/introduction-to-riscv-lfd110/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [hardware, systems]
+  level: "intro"
+  cost: "free"
+  estHours: 18
+  summary: "A self-paced course on the RISC-V instruction set and its specifications, with hands-on assembly in a simulator and a tour of the development tools."
+  quality: 4
+  tags: [beginner-path]
+  note: "Free with an account; 90 days of access"
+
+# ---- Processors, emulators and SIMD (6)
+
+- id: "rv32emu-riscv-emulator"
+  title: "rv32emu: RISC-V RV32I[MAFC] emulator"
+  short: "rv32emu"
+  provider: "National Cheng Kung University sysprog (Jim Huang)"
+  type: "repo"
+  url: "https://github.com/sysprog21/rv32emu"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, hardware]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "A readable C emulator for 32-bit RISC-V to study and extend, from plain instruction decoding to its tiered just-in-time compiler."
+  quality: 4
+  after: ["easy-risc-v"]
+  tags: [compilers, performance]
+
+- id: "semu-riscv-system-emulator"
+  title: "semu: a minimalist RISC-V system emulator"
+  short: "semu"
+  provider: "National Cheng Kung University sysprog (Jim Huang)"
+  type: "repo"
+  url: "https://github.com/sysprog21/semu"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 30
+  summary: "A C emulator that boots Linux on RV32IMA: the MMU, interrupt controllers, SBI and virtio devices of a RISC-V machine. The core is about 4,000 lines in main.c and riscv.c; the device models add many more."
+  quality: 4
+  after: ["rv32emu-riscv-emulator"]
+  tags: [operating-systems]
+
+- id: "ffmpeg-assembly-lessons"
+  title: "FFmpeg School of Assembly Language"
+  short: "FFmpeg assembly lessons"
+  provider: "FFmpeg project"
+  type: "tutorial"
+  url: "https://github.com/FFmpeg/asm-lessons"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Three lessons by FFmpeg developers on writing x86 SIMD by hand: registers and x86inc, loops and addressing, then shuffles and instruction-set choice."
+  quality: 4
+  after: ["introduction-to-assembly-0xax"]
+  tags: [performance]
+
+- id: "rust-portable-simd-beginners-guide"
+  title: "Beginner’s Guide to SIMD (Rust portable-simd)"
+  short: "Rust SIMD beginner’s guide"
+  provider: "Rust Project Portable SIMD group"
+  type: "article"
+  url: "https://github.com/rust-lang/portable-simd/blob/master/beginners-guide.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Explains vectors, lanes, vertical and reducing operations, target features and alignment in plain words, for programmers meeting SIMD for the first time."
+  quality: 4
+  tags: [rust, performance]
+
+- id: "go-platform-independent-simd"
+  title: "Platform-independent SIMD in Go"
+  short: "Portable SIMD in Go"
+  provider: "The Go team (David Chase, Junyang Shao)"
+  type: "article"
+  url: "https://go.dev/blog/simd-experiment"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "The designers of Go’s experimental simd package (Go 1.26 and 1.27) show how one vector API can cover fixed-width and scalable vector hardware."
+  quality: 4
+  tags: [go, performance]
+
+- id: "riscv-vector-intrinsics-spec"
+  title: "RISC-V Vector C Intrinsics Specification"
+  short: "RVV C intrinsics"
+  provider: "RISC-V International"
+  type: "repo"
+  url: "https://github.com/riscv-non-isa/rvv-intrinsic-doc"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [hardware, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "The ratified C interface to RISC-V vectors, with worked examples for memcpy, strlen, reductions and matrix multiply; GCC 14 and Clang 19 implement v1.0."
+  quality: 4
+  reference: true
+  tags: [c-cpp, performance]
+
+# ---- Linkers and memory allocators (2)
+
+- id: "wild-linker-design"
+  title: "Wild linker: design and source"
+  short: "Wild linker"
+  provider: "David Lattimore and contributors"
+  type: "repo"
+  url: "https://github.com/wild-linker/wild"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 20
+  summary: "A fast Linux linker in Rust whose DESIGN.md walks through the phases, symbol resolution, layout and relocation, so the source can be read in order."
+  quality: 4
+  tags: [rust, compilers]
+
+- id: "tcmalloc-design"
+  title: "TCMalloc: Thread-Caching Malloc (design document)"
+  short: "TCMalloc design"
+  provider: "Google"
+  type: "article"
+  url: "https://github.com/google/tcmalloc/blob/master/docs/design.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "How Google’s allocator works: per-CPU caches built on restartable sequences, size classes, the transfer cache, central free list and huge-page-aware back end."
+  quality: 4
+  tags: [performance, c-cpp]
+
+# ---- Operating systems and the Linux kernel (9)
+
+- id: "egos-2000-teaching-os"
+  title: "egos-2000: a teaching operating system in 2,000 lines"
+  short: "egos-2000"
+  provider: "Yunhao Zhang (Cornell)"
+  type: "repo"
+  url: "https://github.com/yhzhang0128/egos-2000"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "A complete RISC-V operating system in exactly 2,000 lines, with scheduler, memory protection, file system and shell, and nine course projects built on it."
+  quality: 4
+  after: ["easy-risc-v", "ostep-homework-simulators"]
+  tags: [operating-systems]
+
+- id: "linux-foundation-kernel-development-lfd103"
+  title: "A Beginner’s Guide to Linux Kernel Development (LFD103)"
+  short: "Kernel dev guide (LFD103)"
+  provider: "Linux Foundation"
+  type: "course"
+  url: "https://training.linuxfoundation.org/training/a-beginners-guide-to-linux-kernel-development-lfd103/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 14
+  summary: "A free course on becoming a kernel contributor: building and booting a kernel, writing and testing a patch, sending it and answering reviewers."
+  quality: 4
+  tags: [operating-systems, git]
+  note: "Free with an account; 90 days of access"
+
+- id: "linux-kernel-page-tables-doc"
+  title: "Page Tables (Linux kernel documentation)"
+  short: "Linux page tables"
+  provider: "Linux kernel community"
+  type: "article"
+  url: "https://github.com/torvalds/linux/blob/master/Documentation/mm/page_tables.rst"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "How Linux describes multi-level page tables from PGD to PTE, how unused levels are folded away, and what the MMU and TLB do on a page fault."
+  quality: 4
+  tags: [operating-systems]
+
+- id: "linux-kernel-process-addresses-doc"
+  title: "Process Addresses (Linux kernel documentation)"
+  short: "Linux VMA locking"
+  provider: "Linux kernel community"
+  type: "article"
+  url: "https://github.com/torvalds/linux/blob/master/Documentation/mm/process_addrs.rst"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "The memory maintainers’ account of VMA locking: the mmap lock, per-VMA locks, page-table locks, their ordering and what each one protects."
+  quality: 4
+  after: ["linux-kernel-page-tables-doc"]
+  tags: [operating-systems]
+
+- id: "linux-kernel-testing-guide"
+  title: "Kernel Testing Guide (Linux kernel documentation)"
+  short: "Linux kernel testing guide"
+  provider: "Linux kernel community"
+  type: "tutorial"
+  url: "https://github.com/torvalds/linux/blob/master/Documentation/dev-tools/testing-overview.rst"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Explains when to use KUnit, kselftest, KASAN, UBSAN, KCSAN, lockdep, Sparse and the other tools that find bugs in kernel code."
+  quality: 4
+  tags: [testing, operating-systems]
+
+- id: "linux-kunit-getting-started"
+  title: "KUnit: Getting Started (Linux kernel documentation)"
+  short: "KUnit getting started"
+  provider: "Linux kernel community"
+  type: "tutorial"
+  url: "https://github.com/torvalds/linux/blob/master/Documentation/dev-tools/kunit/start.rst"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Run the kernel’s own unit tests in seconds with kunit.py, without a test machine, then write, build and register a first test for your own driver."
+  quality: 4
+  after: ["linux-kernel-testing-guide"]
+  tags: [testing, operating-systems]
+
+- id: "linux-driver-debugging-guide"
+  title: "Debugging advice for driver development (Linux kernel documentation)"
+  short: "Linux driver debugging"
+  provider: "Linux kernel community"
+  type: "tutorial"
+  url: "https://github.com/torvalds/linux/blob/master/Documentation/process/debugging/driver_development_debugging_guide.rst"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Where to start when a Linux driver misbehaves: printk and trace_printk, custom tracepoints, DebugFS, KASAN, UBSAN, lockdep, pressure stall information and device coredumps."
+  quality: 4
+  tags: [debugging, operating-systems]
+
+- id: "hubris-reference"
+  title: "Hubris: microcontroller operating system and reference manual"
+  short: "Hubris"
+  provider: "Oxide Computer Company"
+  type: "repo"
+  url: "https://github.com/oxidecomputer/hubris"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, embedded]
+  level: "advanced"
+  cost: "free"
+  estHours: 15
+  summary: "A small memory-protected Rust kernel used in Oxide’s servers; the manual in doc/ sets out tasks, synchronous IPC, interrupts, supervision and driver design."
+  quality: 4
+  tags: [rust, operating-systems]
+
+- id: "cheriot-programmers-guide"
+  title: "CHERIoT Programmers’ Guide"
+  short: "CHERIoT guide"
+  provider: "David Chisnall"
+  type: "book"
+  url: "https://github.com/CHERIoT-Platform/book"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, embedded]
+  level: "advanced"
+  cost: "free"
+  estHours: 25
+  summary: "The open book on programming a RISC-V microcontroller whose pointers are hardware capabilities: memory safety in C and C++, compartments, threads and drivers. The repository holds the working draft of the next edition and warns of errors."
+  quality: 4
+  tags: [operating-systems, c-cpp]
+
+# ---- Rust in kernels (4)
+
+- id: "linux-rust-quick-start"
+  title: "Rust in the Linux kernel: Quick Start"
+  short: "Rust in Linux: quick start"
+  provider: "Rust for Linux"
+  type: "tutorial"
+  url: "https://github.com/torvalds/linux/blob/master/Documentation/rust/quick-start.rst"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "The official steps to build a Rust-enabled kernel: compiler, bindgen and Clang from distributions or rustup, configuration options and rust-analyzer."
+  quality: 4
+  tags: [rust, operating-systems]
+
+- id: "rust-out-of-tree-kernel-module"
+  title: "Rust out-of-tree kernel module template"
+  short: "Rust kernel module template"
+  provider: "Rust for Linux"
+  type: "repo"
+  url: "https://github.com/Rust-for-Linux/rust-out-of-tree-module"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "The Rust for Linux project’s minimal kernel module to build and load outside the tree, with the requirements on kernel, metadata and compiler spelled out."
+  quality: 4
+  after: ["linux-rust-quick-start"]
+  tags: [rust, operating-systems]
+
+- id: "kernel-recipes-2025-driver-in-rust"
+  title: "So you want to write a driver in Rust? (Kernel Recipes 2025)"
+  short: "Writing a driver in Rust"
+  provider: "Kernel Recipes"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=sGbNzu_5FUI"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "A 2025 conference talk for C driver authors on what writing a Linux driver in Rust involves and whether it suits their case."
+  quality: 4
+  after: ["linux-rust-quick-start"]
+  tags: [rust, operating-systems]
+
+- id: "asterinas-framekernel-paper"
+  title: "Asterinas: A Linux ABI-Compatible, Rust-Based Framekernel OS with a Small and Sound TCB"
+  short: "Asterinas framekernel"
+  provider: "Peng et al. (USENIX ATC 2025)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2506.03876"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Confines all unsafe Rust to a small framework so the rest of a Linux-compatible kernel is safe code: over 210 system calls with a trusted base of about 14%."
+  quality: 4
+  tags: [rust, operating-systems]
+
+# ---- eBPF, io_uring and schedulers (7)
+
+- id: "aya-ebpf-rust-book"
+  title: "Building eBPF Programs with Aya"
+  short: "The Aya book"
+  provider: "Aya project"
+  type: "book"
+  url: "https://github.com/aya-rs/book"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "Write both halves of an eBPF program in Rust: a first XDP program, parsing and dropping packets, maps, logging, CO-RE and the main program types."
+  quality: 4
+  tags: [rust, networking]
+
+- id: "ebpf-for-windows-tutorial"
+  title: "eBPF tutorial (eBPF for Windows)"
+  short: "eBPF on Windows tutorial"
+  provider: "Microsoft"
+  type: "tutorial"
+  url: "https://github.com/microsoft/ebpf-for-windows/blob/main/docs/tutorial.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Writes a tiny eBPF program, inspects its bytecode, makes the verifier reject and accept it, then adds hooks, helpers and maps on Windows."
+  quality: 4
+  tags: [networking, operating-systems]
+
+- id: "ebpf-runtime-linux-kernel-paper"
+  title: "The eBPF Runtime in the Linux Kernel"
+  short: "eBPF runtime paper"
+  provider: "Gbadamosi et al. (arXiv 2410.00026)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2410.00026"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "A 22-page description of the whole eBPF runtime, verifier, JIT, maps, helpers and hooks, with its production uses and open problems."
+  quality: 4
+  tags: [operating-systems]
+
+- id: "linux-bpf-signing-doc"
+  title: "BPF signing (Linux kernel documentation)"
+  short: "Signed BPF programs"
+  provider: "Linux kernel community"
+  type: "article"
+  url: "https://github.com/torvalds/linux/blob/master/Documentation/bpf/signing.rst"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "How recent kernels check signed BPF programs at load time, what the signature does and does not guarantee, and how BPF LSM policies use the verdict."
+  quality: 4
+  after: ["ebpf-runtime-linux-kernel-paper"]
+  tags: [operating-systems]
+
+- id: "linux-io-uring-zero-copy-receive"
+  title: "io_uring zero copy Rx (Linux kernel documentation)"
+  short: "io_uring zero-copy receive"
+  provider: "Linux kernel community"
+  type: "article"
+  url: "https://github.com/torvalds/linux/blob/master/Documentation/networking/iou-zcrx.rst"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Receive network data straight into user memory without leaving the kernel TCP stack: NIC setup, registering queues and areas, and recycling buffers."
+  quality: 4
+  tags: [networking, performance]
+
+- id: "sched-ext-overview"
+  title: "sched_ext Overview (motivation and design)"
+  short: "sched_ext overview"
+  provider: "sched_ext project"
+  type: "article"
+  url: "https://github.com/sched-ext/scx/blob/main/OVERVIEW.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Why Linux lets BPF programs act as the CPU scheduler, and how dispatch queues and the scheduling cycle work, by the people who built it."
+  quality: 4
+  tags: [operating-systems, performance]
+
+- id: "kernel-recipes-2025-schedule-recipes"
+  title: "Schedule Recipes (Kernel Recipes 2025)"
+  short: "Schedule Recipes"
+  provider: "Kernel Recipes, Andrea Righi"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=NEwCs7EqAbU"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Andrea Righi presents a collection of minimal CPU schedulers written with sched_ext, a practical start for writing one of your own."
+  quality: 4
+  after: ["sched-ext-overview"]
+  tags: [operating-systems, performance]
+
+# ---- File systems (2)
+
+- id: "linux-ext4-data-structures"
+  title: "ext4 Data Structures and Algorithms (Linux kernel documentation)"
+  short: "ext4 on-disk format"
+  provider: "Linux kernel community"
+  type: "book"
+  url: "https://github.com/torvalds/linux/tree/master/Documentation/filesystems/ext4"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "The on-disk format of ext4 field by field: block groups, inodes, extents, hashed directories, checksums and the jbd2 journal, enough to write a reader."
+  quality: 4
+  after: ["ostep-homework-simulators"]
+  tags: [operating-systems]
+
+- id: "linux-iomap-design"
+  title: "iomap Library Design (Linux kernel documentation)"
+  short: "iomap design"
+  provider: "Linux kernel community"
+  type: "article"
+  url: "https://github.com/torvalds/linux/blob/master/Documentation/filesystems/iomap/design.rst"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "The shared layer modern Linux filesystems use for buffered, direct and DAX I/O: how a filesystem maps file ranges to storage and which locks it must hold."
+  quality: 4
+  after: ["linux-ext4-data-structures"]
+  tags: [operating-systems]
+
+# ---- Virtualisation from scratch (1)
+
+- id: "hypervisor-in-1000-lines"
+  title: "Writing a Hypervisor in 1,000 Lines"
+  short: "Hypervisor in 1,000 lines"
+  provider: "Seiya Nuta"
+  type: "tutorial"
+  url: "https://github.com/nuta/hypervisor-in-1000-lines"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 25
+  summary: "Thirteen short chapters that build a RISC-V hypervisor in Rust, from boot and guest page tables to MMIO, interrupt injection and booting Linux."
+  quality: 4
+  after: ["easy-risc-v", "egos-2000-teaching-os"]
+  tags: [rust, operating-systems]
+
+# ---- Compilers, JITs and runtimes (9)
+
+- id: "shecc-self-hosting-c-compiler"
+  title: "shecc: self-hosting and educational C optimizing compiler"
+  short: "shecc"
+  provider: "National Cheng Kung University sysprog (Jim Huang)"
+  type: "repo"
+  url: "https://github.com/sysprog21/shecc"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "A compiler for a subset of C that builds itself, emits ELF files without an assembler or linker, and runs SSA optimisations for Arm, RISC-V and x86-64."
+  quality: 4
+  tags: [compilers, c-cpp]
+
+- id: "llvm-writing-a-backend"
+  title: "Writing an LLVM Backend"
+  short: "Writing an LLVM backend"
+  provider: "LLVM Project"
+  type: "tutorial"
+  url: "https://github.com/llvm/llvm-project/blob/main/llvm/docs/WritingAnLLVMBackend.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, hardware]
+  level: "advanced"
+  cost: "free"
+  estHours: 15
+  summary: "The official guide to adding a target to LLVM: registers and instructions in TableGen, SelectionDAG instruction selection, calling conventions and the assembly printer. Skip its JIT section, which describes removed classes, and note it does not cover GlobalISel."
+  quality: 4
+  tags: [compilers]
+
+- id: "lbd-llvm-backend-cpu0-tutorial"
+  title: "Tutorial: Creating an LLVM Backend for the Cpu0 Architecture"
+  short: "Cpu0 LLVM backend book"
+  provider: "Chen Chung-Shu"
+  type: "book"
+  url: "https://github.com/Jonathan2251/lbd"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, hardware]
+  level: "advanced"
+  cost: "free"
+  estHours: 80
+  summary: "A chapter-by-chapter book with code that grows an LLVM backend for a small teaching CPU, through object files and ELF to running it on a Verilog model. The code is pinned to LLVM 12 (2021), so expect API differences in current releases."
+  quality: 4
+  after: ["llvm-writing-a-backend"]
+  tags: [compilers]
+
+- id: "llvm-ir-undefined-behavior-manual"
+  title: "LLVM IR Undefined Behavior (UB) Manual"
+  short: "LLVM IR UB manual"
+  provider: "LLVM Project"
+  type: "article"
+  url: "https://github.com/llvm/llvm-project/blob/main/llvm/docs/UndefinedBehavior.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Explains immediate and deferred undefined behaviour, undef, poison and freeze, and which one a compiler pass or frontend should use."
+  quality: 4
+  tags: [compilers]
+
+- id: "mlir-opt-tutorial"
+  title: "Using mlir-opt"
+  short: "Using mlir-opt"
+  provider: "MLIR (LLVM Project)"
+  type: "tutorial"
+  url: "https://github.com/llvm/llvm-project/blob/main/mlir/docs/Tutorials/MlirOpt.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "A first hour with MLIR from the command line: run one lowering, pass options, chain a pipeline and inspect the IR between passes."
+  quality: 4
+  tags: [compilers]
+
+- id: "tpde-compiler-backend-paper"
+  title: "TPDE: A Fast Adaptable Compiler Back-End Framework"
+  short: "TPDE back end"
+  provider: "Schwarz, Kamm and Engelke (TU Munich)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2505.22610"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Selects instructions, allocates registers and encodes in a single pass, compiling LLVM IR 8 to 24 times faster than LLVM -O0 at similar run-time speed."
+  quality: 4
+  tags: [compilers, performance]
+
+- id: "ruby-zjit-documentation"
+  title: "ZJIT: Ruby’s method-based JIT compiler (documentation)"
+  short: "ZJIT docs"
+  provider: "Ruby core team"
+  type: "article"
+  url: "https://github.com/ruby/ruby/blob/master/doc/jit/zjit.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "How to build, trace and profile the new method JIT in the Ruby source tree, with its optimisation tests and the statistics that show why code exits."
+  quality: 4
+  tags: [compilers, performance]
+
+- id: "go-green-tea-garbage-collector"
+  title: "The Green Tea Garbage Collector"
+  short: "Green Tea GC"
+  provider: "The Go team (Michael Knyszek, Austin Clements)"
+  type: "article"
+  url: "https://go.dev/blog/greenteagc"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "From mark and sweep basics to why scanning whole pages suits modern CPUs: the collector tried in Go 1.25 and made the default in Go 1.26."
+  quality: 4
+  tags: [go, performance]
+
+- id: "lxr-garbage-collector-paper"
+  title: "Low-Latency, High-Throughput Garbage Collection (LXR, extended version)"
+  short: "LXR collector"
+  provider: "Zhao, Blackburn and McKinley (PLDI 2022)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2210.17175"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Combines reference counting, an Immix heap and brief stop-the-world copying; on the Lucene search engine with a generous heap it reports 6 times the throughput and 30 times lower 99.9th-percentile latency than default Shenandoah."
+  quality: 4
+  after: ["go-green-tea-garbage-collector"]
+  tags: [performance]
+
+# ---- Database and storage-engine internals (6)
+
+- id: "postgresql-internals-overview"
+  title: "Overview of PostgreSQL Internals (PostgreSQL documentation)"
+  short: "PostgreSQL internals"
+  provider: "PostgreSQL Global Development Group"
+  type: "article"
+  url: "https://www.postgresql.org/docs/current/overview.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Follows one query through the server: connection, parser, rewriter, planner and executor. The chapter to read before opening the source."
+  quality: 4
+  tags: [databases]
+
+- id: "postgresql-physical-storage"
+  title: "Database Physical Storage (PostgreSQL documentation)"
+  short: "PostgreSQL storage format"
+  provider: "PostgreSQL Global Development Group"
+  type: "article"
+  url: "https://www.postgresql.org/docs/current/storage.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "How tables live on disk: file layout, TOAST, the free-space and visibility maps, the page and row format, and heap-only tuples."
+  quality: 4
+  after: ["postgresql-internals-overview"]
+  tags: [databases]
+
+- id: "postgresql-transaction-system-readme"
+  title: "The Transaction System (PostgreSQL source README)"
+  short: "PostgreSQL transactions"
+  provider: "PostgreSQL Global Development Group"
+  type: "article"
+  url: "https://github.com/postgres/postgres/blob/master/src/backend/access/transam/README"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "The developers’ own notes on transaction states, snapshots, write-ahead logging rules, hint bits, asynchronous commit and recovery."
+  quality: 4
+  after: ["postgresql-physical-storage"]
+  tags: [databases]
+
+- id: "postgresql-asynchronous-io-readme"
+  title: "Asynchronous & Direct IO (PostgreSQL source README)"
+  short: "PostgreSQL async I/O"
+  provider: "PostgreSQL Global Development Group"
+  type: "article"
+  url: "https://github.com/postgres/postgres/blob/master/src/backend/storage/aio/README.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Design of the asynchronous I/O subsystem that arrived in PostgreSQL 18: worker and io_uring methods, handles, callbacks and how deadlocks are avoided."
+  quality: 4
+  after: ["postgresql-transaction-system-readme"]
+  tags: [databases, performance]
+
+- id: "redb-design-document"
+  title: "redb design document"
+  short: "redb design"
+  provider: "Christopher Berner"
+  type: "article"
+  url: "https://github.com/cberner/redb/blob/master/docs/design.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "The full design of an embedded key-value store in Rust: byte-level file format, copy-on-write B+trees, commit strategies, MVCC, savepoints and repair."
+  quality: 4
+  tags: [databases, rust]
+
+- id: "how-to-write-to-ssds-paper"
+  title: "How to Write to SSDs"
+  provider: "Lee, Ziegler and Leis (PVLDB 2026)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2603.09927"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Shows why B-tree engines should write out of place on flash: a reworked LeanStore gains 1.65 to 2.45 times throughput while cutting flash wear several-fold."
+  quality: 4
+  after: ["redb-design-document"]
+  tags: [databases, performance]
+
+# ---- Networking and concurrency (3)
+
+- id: "ben-eater-networking-tutorial"
+  title: "Networking tutorial (Ben Eater)"
+  provider: "Ben Eater"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLowKtXNTBypH19whXTVoG3oKSuOcw_XeW"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Thirteen short videos that build a network from the wire up: signals, clocks, Ethernet frames, ARP, IP routing and a TCP connection packet by packet, plus a 30-minute video on the 2021 Facebook outage."
+  quality: 4
+  tags: [beginner-path, networking]
+
+- id: "linux-in-kernel-quic"
+  title: "QUIC in Linux Kernel"
+  short: "In-kernel QUIC"
+  provider: "Xin Long and contributors"
+  type: "repo"
+  url: "https://github.com/lxin/quic"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 10
+  summary: "The fuller development tree for QUIC in the Linux kernel, parts of which are now in mainline as the experimental net/quic: the kernel carries the transport, user space does the TLS handshake, and ordinary sockets expose streams."
+  quality: 4
+  after: ["ben-eater-networking-tutorial"]
+  tags: [networking, operating-systems]
+
+- id: "rigtorp-spsc-queue"
+  title: "SPSCQueue: a wait-free single-producer single-consumer queue"
+  short: "SPSCQueue"
+  provider: "Erik Rigtorp"
+  type: "repo"
+  url: "https://github.com/rigtorp/SPSCQueue"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "One short C++ header that shows acquire and release ordering, cached indices and false-sharing padding in a ring buffer, with GenMC checks of the memory ordering."
+  quality: 4
+  tags: [c-cpp, performance]
+
+# ---- Profiling and performance engineering (5)
+
+- id: "perfetto-cpu-profiling-guide"
+  title: "Recording performance counters and CPU profiling with Perfetto"
+  short: "Perfetto CPU profiling"
+  provider: "Google"
+  type: "tutorial"
+  url: "https://github.com/google/perfetto/blob/main/docs/getting-started/cpu-profiling.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Sample hardware counters and call stacks on Linux or Android, see them beside the scheduler trace, and query the result with SQL."
+  quality: 4
+  tags: [performance, observability]
+
+- id: "one-billion-row-challenge"
+  title: "The One Billion Row Challenge"
+  short: "1BRC"
+  provider: "Gunnar Morling"
+  type: "practice"
+  url: "https://github.com/gunnarmorling/1brc"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 30
+  summary: "Aggregate a billion temperature readings as fast as you can, then study the ranked Java entries: memory mapping, branch-free parsing, SWAR and custom hash maps."
+  quality: 4
+  tags: [java, performance]
+
+- id: "jmh-samples"
+  title: "JMH and its annotated samples"
+  short: "JMH samples"
+  provider: "OpenJDK"
+  type: "repo"
+  url: "https://github.com/openjdk/jmh/tree/master/jmh-samples/src/main/java/org/openjdk/jmh/samples"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "The JVM’s standard benchmark harness taught through more than 30 commented programs on dead code, constant folding, forking, false sharing and branch prediction."
+  quality: 5
+  priority: 1
+  tags: [java, performance]
+
+- id: "python-tachyon-sampling-profiler"
+  title: "profiling.sampling: the Tachyon statistical profiler (Python 3.15)"
+  short: "Python 3.15 Tachyon"
+  provider: "Python Software Foundation"
+  type: "article"
+  url: "https://docs.python.org/3.15/library/profiling.sampling.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The sampling profiler built into Python 3.15: how sampling works, attaching to a live process, and reading its flame graph, GIL and async views."
+  quality: 4
+  tags: [python, performance]
+
+- id: "wwdc25-optimize-cpu-performance-instruments"
+  title: "Optimize CPU performance with Instruments (WWDC25)"
+  short: "WWDC25: CPU performance"
+  provider: "Apple"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2025/308/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "An Apple kernel engineer speeds up a binary search step by step with the CPU Profiler, Processor Trace and CPU Counters on Apple silicon."
+  quality: 4
+  tags: [performance, debugging]
+
+# ---- Debugging tools (6)
+
+- id: "stanford-cs107-gdb-guide"
+  title: "CS107 GDB and Debugging"
+  short: "Stanford GDB guide"
+  provider: "Stanford University"
+  type: "tutorial"
+  url: "https://web.stanford.edu/class/cs107/resources/gdb"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "A first guide to GDB for students coming from graphical debuggers: compiling for it, breakpoints, stepping, backtraces and printing variables, with links to go further."
+  quality: 4
+  tags: [beginner-path, debugging]
+
+- id: "lldb-tutorial"
+  title: "LLDB Tutorial"
+  provider: "LLVM Project"
+  type: "tutorial"
+  url: "https://github.com/llvm/llvm-project/blob/main/lldb/docs/use/tutorial.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The official tour of LLDB for people who know GDB: command structure, breakpoints with scripts, watchpoints, threads and stack frames."
+  quality: 4
+  after: ["stanford-cs107-gdb-guide"]
+  tags: [debugging]
+
+- id: "windbg-get-started"
+  title: "Get started with Windows debugging (WinDbg)"
+  short: "WinDbg: getting started"
+  provider: "Microsoft"
+  type: "tutorial"
+  url: "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/getting-started-with-windows-debugging"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Sets up WinDbg with a host and target machine, symbols and source, then points to step-by-step user-mode and kernel-mode sessions."
+  quality: 4
+  tags: [debugging, operating-systems]
+
+- id: "windbg-echo-kernel-lab"
+  title: "Debug Windows drivers step-by-step lab (echo kernel mode)"
+  short: "Windows driver debug lab"
+  provider: "Microsoft"
+  type: "practice"
+  url: "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/debug-universal-drivers---step-by-step-lab--echo-kernel-mode-"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "A guided lab on a live kernel connection: load the echo sample driver, set breakpoints, and inspect call stacks, the device tree, threads and IRQL. The page asks for two networked Windows 11 computers, Visual Studio and the WDK."
+  quality: 4
+  after: ["windbg-get-started"]
+  tags: [debugging, operating-systems]
+
+- id: "windbg-time-travel-debugging-walkthrough"
+  title: "Time Travel Debugging: Sample App Walkthrough"
+  short: "Time travel debugging lab"
+  provider: "Microsoft"
+  type: "practice"
+  url: "https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/time-travel-debugging-walkthrough"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Record a small C++ program that crashes, then run the trace backwards in WinDbg to the exact write that corrupted its stack."
+  quality: 4
+  after: ["windbg-get-started"]
+  tags: [debugging, c-cpp]
+
+- id: "pwndbg-debugger-plugin"
+  title: "pwndbg: GDB and LLDB plug-in for low-level debugging"
+  short: "pwndbg"
+  provider: "pwndbg project"
+  type: "tool"
+  url: "https://github.com/pwndbg/pwndbg"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Shows registers, stack, disassembly and heap state at every stop and adds commands for memory and kernel inspection; maintained, with a printed cheat sheet."
+  quality: 4
+  after: ["stanford-cs107-gdb-guide"]
+  tags: [debugging]
+
+# ---- Reverse engineering for defence (2)
+
+- id: "flare-learning-hub"
+  title: "FLARE Learning Hub"
+  provider: "Google Mandiant FLARE team"
+  type: "course"
+  url: "https://github.com/mandiant/flare-learning-hub"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "Free modules with lab binaries from a working malware-analysis team: reading Windows assembly, a Go reverse-engineering reference and time travel debugging. Open the lab files only in an isolated virtual machine, as the README asks."
+  quality: 4
+  after: ["introduction-to-assembly-0xax"]
+  tags: [debugging]
+
+- id: "mandiant-capa"
+  title: "capa: identify capabilities in executable files"
+  short: "capa"
+  provider: "Google Mandiant FLARE team"
+  type: "tool"
+  url: "https://github.com/mandiant/capa"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Reads a PE, ELF, .NET or shellcode file and reports in plain terms what it can do, with the rule and the address behind each finding."
+  quality: 4
+  after: ["flare-learning-hub"]
+  tags: [debugging]
