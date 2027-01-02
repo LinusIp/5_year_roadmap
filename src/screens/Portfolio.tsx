@@ -699,12 +699,21 @@ export function Portfolio({ id }: { id?: string }) {
   const path = hasPath ? listed.projects.filter((p) => p.core) : listed.projects;
   return (
     <Screen title={listed.key === 'nvidia' ? 'Portfolio' : setName(listed) + ' · Portfolio'}>
-      <Header title="Portfolio" backTo="/plan" backLabel="Back to Plan" sub={progressLine(path, states, today, hasPath ? 'path milestones' : 'milestones')} />
-      {listed.specs && (
-        <p className="mt-1 text-meta text-ink2" data-catalogue-line>
-          {plural(listed.projects.length, 'project') + ' · ' + listed.projects.reduce((n, p) => n + p.estHours, 0).toLocaleString('en-US') + ' h in the catalogue'}
-        </p>
-      )}
+      <Header
+        title="Portfolio"
+        backTo="/plan"
+        backLabel="Back to Plan"
+        sub={
+          <>
+            {progressLine(path, states, today, hasPath ? 'path milestones' : 'milestones')}
+            {listed.specs && (
+              <span className="block" data-catalogue-line>
+                {plural(listed.projects.length, 'project') + ' · ' + listed.projects.reduce((n, p) => n + p.estHours, 0).toLocaleString('en-US') + ' h in the catalogue'}
+              </span>
+            )}
+          </>
+        }
+      />
       <SetSwitcher sets={sets} current={listed} />
       <p className="mt-3 text-meta text-ink2">{intro}</p>
       <PortfolioList portfolio={listed} states={states} today={today} />
