@@ -303,7 +303,7 @@ export function BlogPost() {
         </Button>
       </div>
       <p className="mt-3 text-small text-ink2">
-        {publish ? 'Publish copies the post, opens ' + blog.editorLink.replace(/^https:\/\//, '') + ' in a new tab to paste it, and marks the day posted. Change the link in Settings › Blog.' : 'Only the draft is kept, on this device and in your sync.'}
+        {publish ? 'Publish copies the post, opens ' + blog.editorLink.replace(/^https:\/\//, '') + ' in a new tab to paste it, and marks the day posted. Change the link in Settings › Streak, sleep and log.' : 'Only the draft is kept, on this device and in your sync.'}
       </p>
 
       {/* The copy button lies over the end of the summary's row: a button inside a summary is two controls in one. */}

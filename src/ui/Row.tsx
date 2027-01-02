@@ -7,7 +7,7 @@ export interface RowProps {
   title: ReactNode;
   /** One line under the title, 14 px, ink2. */
   meta?: ReactNode;
-  /** Let the meta run to a second line instead of cutting it (a summary that has to be read whole). */
+  /** Let the meta wrap instead of cutting it (a summary that has to be read whole). */
   metaWraps?: boolean;
   /** Text at the end of the row (hours, a date): part of the row's tap target. */
   trailing?: ReactNode;
@@ -87,7 +87,7 @@ export function Switch({ on, onChange, labelledBy, label, disabled }: { on: bool
 }
 
 /**
- * The one list item of the system: an optional 40 px icon knob, a title (16/700, at most two lines), an optional meta
+ * The one list item of the system: an optional 40 px icon knob, a title (16/700, shown whole), an optional meta
  * line (14, ink2), optional trailing text, and at most one of a checkbox, a switch or a radio dot. Rows sit in a
  * list group with a hairline between them, never boxed one by one.
  */
@@ -98,7 +98,7 @@ export function Row({ title, meta, metaWraps, trailing, action, onClick, to, hre
   const describeId = useId();
   const describedBy = describe ? describeId : undefined;
   const titleClass =
-    'block text-body leading-[1.25] font-medium' + (check?.checked ? ' text-ink2 line-through' : '') + (truncate ? ' truncate' : ' line-clamp-2');
+    'block text-body leading-[1.25] font-medium' + (check?.checked ? ' text-ink2 line-through' : '') + (truncate ? ' truncate' : '');
   const body = (
     <>
       {selected !== undefined && <RadioDot selected={selected} />}
@@ -107,7 +107,7 @@ export function Row({ title, meta, metaWraps, trailing, action, onClick, to, hre
         <span id={titleId} className={titleClass}>
           {title}
         </span>
-        {meta && <span className={'block text-meta text-ink2 ' + (metaWraps ? 'line-clamp-2' : 'truncate')}>{meta}</span>}
+        {meta && <span className={'block text-meta text-ink2 ' + (metaWraps ? '' : 'truncate')}>{meta}</span>}
       </span>
       {trailing !== undefined && trailing !== null && <span className="flex shrink-0 items-center gap-1.5 text-meta text-ink2">{trailing}</span>}
       {chevron && <Icon name={expanded ? 'chevronDown' : 'chevronRight'} size={18} className="text-ink2" />}

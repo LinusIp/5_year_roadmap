@@ -450,7 +450,7 @@ export function ItemSheet({ atlas, id, onClose, onTake, footer, after }: { atlas
     onTake || footer ? (
       <>
         {onTake && (
-          <Button variant="filled" onClick={onTake}>
+          <Button variant="filled" size="lg" className="w-full" onClick={onTake}>
             Take it
           </Button>
         )}

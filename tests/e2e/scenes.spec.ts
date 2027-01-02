@@ -105,18 +105,18 @@ test('the preview buttons look at the next and previous day without saving anyth
   const header = page.locator('[data-scene-panel="today"]');
   const photo = page.getByRole('region', { name: "The day's photo" });
   const todays = (await header.getAttribute('data-scene'))!;
-  await photo.getByRole('button', { name: "Preview the next day's scene" }).click();
+  await photo.getByRole('button', { name: "Preview the next day's photo" }).click();
   await expect(photo.getByText('Tomorrow’s photo, a preview')).toBeVisible();
   const tomorrow = (await header.getAttribute('data-scene'))!;
   expect(tomorrow).not.toBe(todays);
   // The whole screen takes the preview's palette while it shows.
   await expect(page.locator('html')).toHaveAttribute('data-scene', tomorrow);
   expect(await token(page, '--bg')).toBe(byId(tomorrow).paper);
-  await photo.getByRole('button', { name: "Preview the previous day's scene" }).click();
+  await photo.getByRole('button', { name: "Preview the previous day's photo" }).click();
   await expect(photo.getByText('Today’s photo')).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('data-scene', todays);
   // Nothing was saved: a reload shows the day's scene.
-  await photo.getByRole('button', { name: "Preview the next day's scene" }).click();
+  await photo.getByRole('button', { name: "Preview the next day's photo" }).click();
   await expect(header).toHaveAttribute('data-scene', tomorrow);
   await reload(page);
   await open(page, './');

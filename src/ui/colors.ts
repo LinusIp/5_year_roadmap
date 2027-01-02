@@ -1,6 +1,6 @@
 /**
  * Colour in soft clay (CLAY-STYLE.md): only blue and ice. A block is told apart by its icon, not its colour; its
- * icon is blue or ice. Charts and the heatmap use the ramp.
+ * icon is blue or ice. The heatmap uses the ramp, a chart's series their own hues.
  */
 import type { BlockId } from '../seed/schema.ts';
 
@@ -18,8 +18,11 @@ export function toneInk(tone: Tone): string {
   return tone === 'ice' ? 'var(--ice-deep)' : 'var(--blue-deep)';
 }
 
-/** Categorical series in a chart (hours per track): the ramp's steps, darkest first, then blue and ice. */
-export const SERIES_COLOURS = ['var(--ramp-4)', 'var(--ice-deep)', 'var(--ramp-2)', 'var(--blue-deep)', 'var(--ice)', 'var(--ramp-3)', 'var(--deco)', 'var(--ramp-1)'] as const;
+/**
+ * Categorical series in a chart (hours per track): eight hues of their own, in a fixed order, told apart by colour-blind
+ * readers too. They do not follow the day's photo, whose palette has too few different colours for a legend.
+ */
+export const SERIES_COLOURS = ['var(--series-1)', 'var(--series-2)', 'var(--series-3)', 'var(--series-4)', 'var(--series-5)', 'var(--series-6)', 'var(--series-7)', 'var(--series-8)'] as const;
 
 export function seriesColour(index: number): string {
   return SERIES_COLOURS[index % SERIES_COLOURS.length]!;

@@ -30,8 +30,8 @@ const STARTERS = [
   'Make me a roadmap for a field I name, topic by topic.',
 ];
 
-/** The docked tab bar's height, as --tab-bar in src/index.css gives it. */
-const TAB_BAR = 'calc(60px + env(safe-area-inset-bottom))';
+/** The docked tab bar's height, as src/index.css gives it. */
+const TAB_BAR = 'var(--tab-bar-base)';
 
 /** How much of the window the on-screen keyboard covers, in px: 0 while it is away. Pinch-zoom does not count. */
 function useKeyboard(): number {

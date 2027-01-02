@@ -13,7 +13,7 @@ import type { StoredSettings } from '../db/types.ts';
 import { useAtlas } from '../hooks/useAtlas.ts';
 import type { Atlas } from '../hooks/useAtlas.ts';
 import { NEW_REPO_URL, NEW_TOKEN_URL } from '../lib/github.ts';
-import { SHORTCUTS_META_KEY } from '../lib/shortcuts.ts';
+import { SHORTCUTS_META_KEY, switchedOff } from '../lib/shortcuts.ts';
 import { DEFAULT_SCENE_PREFS } from '../lib/scenes.ts';
 import { weeklyTargetMinutes } from '../lib/schedule.ts';
 import { lengthText } from '../lib/sleep.ts';
@@ -112,6 +112,7 @@ function Keyboard() {
             disabled: stored === undefined,
             onChange: (on) => {
               setEnabled(on);
+              switchedOff.now = !on;
               void writeMeta(SHORTCUTS_META_KEY, on);
             },
           }}

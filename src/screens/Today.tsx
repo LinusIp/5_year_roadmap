@@ -834,7 +834,7 @@ export function Today() {
         <div className="relative -mx-5">
           {current.scene && sceneShown ? (
             <>
-              <ScenePanel slot="today" scene={sceneShown} focal="50% 42%" eager bare alt={(previewDay ? 'Scene for ' + shortDate(todayDate(previewDay)) : 'Today’s scene') + ': ' + sceneShown.name} className="!absolute inset-0 rounded-b-tile" />
+              <ScenePanel slot="today" scene={sceneShown} focal="50% 42%" eager bare alt={(previewDay ? 'Photo for ' + shortDate(todayDate(previewDay)) : 'Today’s photo') + ': ' + sceneShown.name} className="!absolute inset-0 rounded-b-tile" />
               <div aria-hidden="true" className="photo-shade absolute inset-0 rounded-b-tile" />
             </>
           ) : art.on ? (
@@ -1320,8 +1320,8 @@ export function Today() {
               <span className="block text-meta text-ink2">{sceneLine}</span>
             </span>
           </Link>
-          <Button variant="icon" icon="chevronLeft" className="!size-11" label="Preview the previous day's scene" onClick={() => setSceneShift((n) => n - 1)} />
-          <Button variant="icon" icon="chevronRight" className="!size-11" label="Preview the next day's scene" onClick={() => setSceneShift((n) => n + 1)} />
+          <Button variant="icon" icon="chevronLeft" className="!size-11" label="Preview the previous day's photo" onClick={() => setSceneShift((n) => n - 1)} />
+          <Button variant="icon" icon="chevronRight" className="!size-11" label="Preview the next day's photo" onClick={() => setSceneShift((n) => n + 1)} />
         </section>
       )}
 

@@ -4,9 +4,11 @@ import { StarRating } from './StarRating.tsx';
 export function RatedMeta({ text, quality }: { text: string; quality: number | undefined }) {
   if (quality === undefined) return <>{text}</>;
   return (
-    <span className="inline-flex max-w-full items-center gap-1.5 align-middle">
-      <span className="truncate">{text}</span>
-      <StarRating value={quality} size="sm" />
+    <span className="whitespace-normal">
+      {text}{' '}
+      <span className="inline-block align-middle">
+        <StarRating value={quality} size="sm" />
+      </span>
     </span>
   );
 }

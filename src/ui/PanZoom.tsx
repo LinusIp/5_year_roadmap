@@ -118,7 +118,7 @@ export function PanZoom({ width, height, label, children, className = '', focusO
         ref={box}
         role="group"
         aria-label={label}
-        className={'well size-full touch-none overflow-hidden rounded-[22px] ' + (moved.current && pointers.current.size > 0 ? 'cursor-grabbing' : 'cursor-grab')}
+        className={'well size-full touch-none overflow-hidden rounded-tile ' + (moved.current && pointers.current.size > 0 ? 'cursor-grabbing' : 'cursor-grab')}
         onPointerDown={down}
         onPointerMove={drag}
         onPointerUp={up}
@@ -140,6 +140,9 @@ export function PanZoom({ width, height, label, children, className = '', focusO
         onFocus={(e) => {
           const el = box.current;
           if (!el || e.target === el || !e.target.matches(':focus-visible')) return;
+          // The browser scrolls the clipped canvas to a box far down before this runs: taken back before measuring.
+          el.scrollTop = 0;
+          el.scrollLeft = 0;
           const r = el.getBoundingClientRect();
           const t = e.target.getBoundingClientRect();
           const dx = t.left < r.left + 12 ? r.left + 12 - t.left : t.right > r.right - 12 ? r.right - 12 - t.right : 0;

@@ -270,7 +270,7 @@ export function Focus() {
               <div className="min-w-0 sm:flex-1">
                 <TextField label="Paste a YouTube link to save it" type="url" value={link} onChange={setLink} error={problem} onKeyDown={(e) => e.key === 'Enter' && void add()} />
               </div>
-              <Button onClick={() => void add()} aria-disabled={adding || undefined}>
+              <Button className="sm:mt-[26px]" onClick={() => void add()} aria-disabled={adding || undefined}>
                 {adding ? 'Checking…' : 'Add'}
               </Button>
             </div>

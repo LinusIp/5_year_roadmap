@@ -18,6 +18,9 @@ export const SHORTCUTS: readonly { key: string; action: ShortcutAction; label: s
 /** The `meta` key for the on/off switch. On unless turned off. */
 export const SHORTCUTS_META_KEY = 'keyboardShortcuts';
 
+/** True from the moment they are switched off until that is saved: a letter pressed in between does nothing either. */
+export const switchedOff = { now: false };
+
 /** Inputs where a letter is not text: a shortcut is fine while one of these has focus. */
 const NON_TEXT_INPUTS = new Set(['checkbox', 'radio', 'button', 'submit', 'reset', 'range', 'color', 'file', 'image']);
 

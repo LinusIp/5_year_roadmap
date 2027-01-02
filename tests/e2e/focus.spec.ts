@@ -133,7 +133,7 @@ test('with the 12-hour clock the timer still fits at 360 px', async ({ page }) =
   await page.setViewportSize({ width: 360, height: 780 });
   await page.clock.install({ time: new Date('2026-09-21T10:30:00+05:00') });
   await serveYouTube(page);
-  await open(page, './#/settings?section=layout');
+  await open(page, './#/settings?section=theme');
   await page.getByRole('radio', { name: '12-hour' }).click();
   await writesSettled(page);
   await open(page, './#/focus');

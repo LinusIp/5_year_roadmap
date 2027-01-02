@@ -166,7 +166,7 @@ export class SyncEngine {
   async connectAccount(input: { apiBase: string; name: string; email: string }): Promise<ConnectResult> {
     const existing = await this.config();
     if (existing && existing.provider !== 'account') {
-      return { ok: false, message: 'GitHub Sync is on. Turn it off in Settings › GitHub Sync first: an account and a repository cannot both be the source of truth.' };
+      return { ok: false, message: 'GitHub Sync is on. Turn it off in Settings › Account and sync first: an account and a repository cannot both be the source of truth.' };
     }
     const config: SyncConfig = {
       id: 'config',

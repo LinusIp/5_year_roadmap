@@ -47,7 +47,7 @@ export function More() {
   const main = (['plan', 'calendar', 'library'] as const).map((id) => TAB_DEFS[id]).filter((t) => settings && !inBar.has(t.to));
   const first = [...main, ...spare.filter((t) => !main.includes(t) && ![...LEARN, ...PROGRESS].some((e) => e.to === t.to))];
   const rows = (entries: Entry[]) =>
-    entries.filter((e) => !inBar.has(e.to)).map((e) => <Row key={e.to} icon={<IconTile icon={e.icon} lane={0} />} title={e.title} meta={e.meta} to={e.to} chevron />);
+    entries.filter((e) => !inBar.has(e.to)).map((e) => <Row key={e.to} icon={<IconTile icon={e.icon} lane={0} />} title={e.title} metaWraps meta={e.meta} to={e.to} chevron />);
   const signedIn = account.phase === 'signed-in';
   return (
     <Screen title="More">
@@ -58,7 +58,7 @@ export function More() {
       <RowList className="mt-4" label="Progress">{rows(PROGRESS)}</RowList>
       <RowList className="mt-4" label="Atlas">
         <Row icon={<IconTile icon="gear" lane={0} />} title="Settings" meta="Schedule, appearance, backup" to="/settings" chevron />
-        <Row icon={<IconTile icon="shield" lane={0} />} title="Account" meta={signedIn ? 'Signed in' : 'Keep your data on every device'} to="/account" chevron />
+        <Row icon={<IconTile icon="shield" lane={0} />} title="Account" metaWraps meta={signedIn ? 'Signed in' : 'Keep your data on every device'} to="/account" chevron />
         <Row icon={<IconTile icon="image" lane={0} />} title="Daily photos" meta="Pin or star one" to="/scenes" chevron />
       </RowList>
     </Screen>

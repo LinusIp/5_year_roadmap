@@ -46,6 +46,8 @@
   --ramp-2: #AEBDE0;
   --ramp-3: #8FA3D3;
   --ramp-4: #6A82BC;
+  /* A chart's series: fixed hues, checked on the card in each theme (src/ui/colors.ts). */
+  --series-1: #257DE0; --series-2: #F47230; --series-3: #00B894; --series-4: #F2A600; --series-5: #EE7FAC; --series-6: #008A17; --series-7: #6A4CE2; --series-8: #EC4647;
   /* The filled button's inner top highlight. */
   --gloss: rgba(255, 255, 255, .35);
   --scrim: rgba(59, 64, 75, .35);
@@ -85,7 +87,9 @@
   --tab-on-bg: var(--t0);
   --tab-on-text: var(--x0);
   /* The docked tab bar's height with the phone's safe area: what floats above it starts here (src/ui/Screen.tsx). */
-  --tab-bar: calc(60px + env(safe-area-inset-bottom));
+  --tab-bar-base: calc(60px + env(safe-area-inset-bottom));
+  /* The same, until something docked above it takes more room (the Assistant's message box). */
+  --tab-bar: var(--tab-bar-base);
   /* The colour a fade or a ring blends into: the ground, or the card or track it sits in. */
   --under: var(--bg);
 }
@@ -119,6 +123,7 @@
   --ramp-2: #52638F;
   --ramp-3: #6E83B8;
   --ramp-4: #8EA3D6;
+  --series-1: #338CED; --series-2: #E76624; --series-3: #00A888; --series-4: #D28E05; --series-5: #E24D8B; --series-6: #0AAC23; --series-7: #9887EF; --series-8: #EB6263;
   --gloss: rgba(255, 255, 255, .18);
   --scrim: rgba(0, 0, 0, .45);
   --l0: #52638F; --t0: var(--blue-soft); --x0: var(--blue-deep); --d0: var(--deco);
@@ -488,14 +493,14 @@
     padding: 1rem;
     overflow-x: auto;
     font-family: var(--font-mono);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     font-weight: 500;
     line-height: 1.55;
   }
   /* A small sunken mono pill for a code term in running text. */
   .code-pill {
     font-family: var(--font-mono);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     font-weight: 500;
     padding: 1px 7px;
     border-radius: 8px;
@@ -584,10 +589,10 @@ html.scene-fade *::after {
 @media (prefers-reduced-motion: reduce) { .chat-in, .typing-dot { animation: none; } }
 
 /* The voice conversation's circle (src/screens/parts/VoiceTalk.tsx): --level follows the voice, 0 to 1. */
-.voice-orb { --level: 0; width: 176px; height: 176px; border-radius: 999px; background: var(--x0); box-shadow: 0 0 0 calc(10px + var(--level) * 34px) color-mix(in srgb, var(--x0) 16%, transparent); transform: scale(calc(1 + var(--level) * 0.12)); transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, opacity 0.2s; }
+.voice-orb { --level: 0; width: 176px; height: 176px; border-radius: 999px; background: var(--l0); box-shadow: 0 0 0 calc(10px + var(--level) * 34px) color-mix(in srgb, var(--l0) 16%, transparent); transform: scale(calc(1 + var(--level) * 0.12)); transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, opacity 0.2s; }
 .voice-orb[data-state='muted'], .voice-orb[data-state='starting'] { opacity: 0.35; }
 .voice-orb[data-state='thinking'] { animation: voice-think 1.4s infinite ease-in-out; }
 .voice-orb[data-state='speaking'] { animation: voice-speak 0.9s infinite ease-in-out; }
 @keyframes voice-think { 50% { opacity: 0.5; } }
-@keyframes voice-speak { 50% { transform: scale(1.06); box-shadow: 0 0 0 26px color-mix(in srgb, var(--x0) 16%, transparent); } }
+@keyframes voice-speak { 50% { transform: scale(1.06); box-shadow: 0 0 0 26px color-mix(in srgb, var(--l0) 16%, transparent); } }
 @media (prefers-reduced-motion: reduce) { .voice-orb, .voice-orb[data-state] { animation: none; transition: none; transform: none; } }

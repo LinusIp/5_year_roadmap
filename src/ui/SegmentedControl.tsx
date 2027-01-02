@@ -39,7 +39,7 @@ export function SegmentedControl<T extends string>({ label, options, value, onCh
   };
 
   return (
-    <div className={'well fade-strip rounded-pill p-[5px] lane-' + lane}>
+    <div className={'well fade-strip overflow-hidden rounded-pill p-[5px] lane-' + lane}>
       <div ref={strip} role="radiogroup" aria-label={label} className="flex gap-1 overflow-x-auto rounded-pill [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       {options.map((option, i) => {
         const checked = i === index;
