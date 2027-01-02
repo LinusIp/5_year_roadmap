@@ -1544,3 +1544,10 @@ papers), `-osti.yaml` (35 free Department of Energy reports, mostly pulsed power
 Springer and USPAS show automated visitors a human check, which was not bypassed, so the 15 canon rows carry no link: title
 and address were matched in search results, and the address is in a comment above each row. A second reviewer checked every
 row; 29 fields were corrected. Resources: 9,411 to 9,503.
+
+## The Fusion path: five undated steps from computer science to fusion
+
+A sixth project set (`data/portfolio/fusion/`, #/portfolio/fusion): the big picture, electromagnetism and differential
+equations, a first plasma course (Chen), AI for fusion, and the theory of fusion machines (MIT 22.615). 21 milestones, 586 h,
+all electives with no dates, because the main plan already fills the week. Each step links its Library items and ends with one
+small program checked against theory. The set switcher now keeps the selected set in view on a phone (six sets no longer fit).

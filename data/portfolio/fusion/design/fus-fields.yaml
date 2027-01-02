@@ -1,0 +1,71 @@
+overview: A program that follows one charged particle through electric and magnetic fields. It shows gyration, drift and
+  mirroring, the three motions behind magnetic confinement, and checks each against a formula from the lectures.
+learn:
+- name: Differential equations
+  ref: mit-18-03-spring-2006-videos
+- name: Electricity and magnetism
+  ref: mit-802-electricity-magnetism
+- name: Divergence and curl
+  ref: 3b1b-divergence-and-curl
+- name: Maxwell's equations
+  ref: fleisch-students-guide-maxwell
+- name: Orbits in a dipole field
+  ref: ozturk-trapped-particle-trajectories
+stats:
+- value: 10,000
+  label: gyrations with the energy conserved
+- value: '3'
+  label: field shapes checked against theory
+components:
+- id: field
+  name: Field models
+  role: Returns the electric and magnetic field at any point.
+  tech: NumPy
+  talksTo: []
+  kind: core
+- id: push
+  name: Boris pusher
+  role: Advances velocity and position by one time step.
+  tech: NumPy
+  talksTo:
+  - field
+  kind: core
+- id: diag
+  name: Diagnostics
+  role: Measures energy, gyroradius and drift from the orbit.
+  tech: NumPy
+  talksTo:
+  - push
+  kind: core
+- id: plot
+  name: Orbit plots
+  role: Draws the path with the predicted drift.
+  tech: Matplotlib
+  talksTo:
+  - diag
+  kind: core
+flow:
+- component: field
+  text: The field is read at the particle’s **position**.
+- component: push
+  text: Half the electric kick, a **rotation** about the magnetic field, then the other half.
+- component: diag
+  text: Energy and drift are measured from the saved orbit.
+- component: plot
+  text: The orbit is drawn next to the **predicted drift**.
+interface:
+  lang: python
+  code: 'def boris_push(x, v, q_m, E, B, dt): ...
+
+    def gyroradius(v_perp, q_m, B): ...
+
+    def drift_velocity(orbit): ...'
+decisions:
+- choice: The Boris pusher
+  instead: A general Runge-Kutta solver
+  why: It keeps the energy bounded over very long runs, and it is the one plasma codes use.
+- choice: Lectures and tracer together
+  instead: All the theory first
+  why: Seeing a drift on screen makes its formula stick.
+watchOut: A simple Euler step looks fine for a few turns, then the orbit slowly grows because it adds energy. Always plot
+  the energy next to the path.

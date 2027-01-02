@@ -217,7 +217,7 @@ describe('the SWE 2027–28 catalogue', () => {
   it('keeps every id apart from the NVIDIA set’s, and a project id in both sets fails', () => {
     const both = loadPortfolios({ seed, internships, aliases: aliases.aliases });
     expect(both.errors).toEqual([]);
-    expect(both.sets.map((s) => s.key)).toEqual(['nvidia', 'swe', 'science', 'llm', 'y2027']);
+    expect(both.sets.map((s) => s.key)).toEqual(['nvidia', 'swe', 'science', 'llm', 'y2027', 'fusion']);
     const dir = mkdtempSync(join(tmpdir(), 'atlas-portfolio-'));
     dirs.push(dir);
     cpSync(join(DATA_DIR, 'portfolio'), join(dir, 'portfolio'), { recursive: true });
@@ -268,6 +268,23 @@ describe('the SWE 2027–28 catalogue', () => {
     // An elective is named only while it is being built.
     expect(planRowMeta(swe.projects, new Map([['kernel', state({ id: 'kernel', status: 'building' })]]), '2026-12-02')).toBe('40 projects · building kernel');
     expect(progressLine(swe.projects.filter((p) => p.core), new Map(), '2026-12-02', 'path milestones')).toBe('0 of 55 path milestones · 0 building');
+  });
+});
+
+describe('the Fusion path set', () => {
+  const loaded = loadPortfolio({ seed, internships, aliases: aliases.aliases }, { key: 'fusion', dir: 'portfolio/fusion' });
+  const fusion = loaded.portfolio!;
+
+  it('loads with no errors: five undated steps in order, 21 milestones, 586 h', () => {
+    expect(loaded.errors).toEqual([]);
+    expect(loaded.warnings).toEqual([]);
+    expect(fusion.title).toBe('Fusion path');
+    expect(fusion.projects.map((p) => p.id)).toEqual(['fus-picture', 'fus-fields', 'fus-plasma', 'fus-ml', 'fus-mhd']);
+    expect(fusion.projects.every((p) => isElective(p) && !p.core)).toBe(true);
+    expect(fusion.projects.reduce((n, p) => n + p.milestones.length, 0)).toBe(21);
+    expect(fusion.projects.reduce((n, p) => n + p.estHours, 0)).toBe(586);
+    for (const p of fusion.projects) expect(p.milestones.reduce((n, m) => n + m.hours, 0), p.id).toBe(p.estHours);
+    expect(shortSetName(fusion.title!)).toBe('Fusion');
   });
 });
 
