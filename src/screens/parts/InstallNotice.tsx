@@ -78,7 +78,7 @@ export function InstallNotice() {
   };
 
   return (
-    <div role="status" aria-live="polite" className="fixed inset-x-0 bottom-[calc(6rem+env(safe-area-inset-bottom))] z-20 mx-auto max-w-[640px] px-5">
+    <div role="status" aria-live="polite" className="fixed inset-x-0 bottom-[calc(var(--tab-bar)+12px)] z-20 mx-auto max-w-[640px] px-5">
       <div className="knob flex flex-col gap-2 rounded-[22px] px-5 py-3.5 text-meta text-ink">
         <p>
           <span className="font-semibold">Install Atlas on your phone.</span>{' '}

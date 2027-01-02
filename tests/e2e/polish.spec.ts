@@ -51,7 +51,7 @@ test('the tab bar names its tabs, and Plan\'s segments are never clipped at 390 
   await page.clock.install({ time: new Date(FIRST_DAY) });
   await open(page, './#/plan');
   const bar = page.getByRole('navigation', { name: 'Main' });
-  for (const name of ['Today', 'Plan', 'Calendar', 'Library', 'Stats']) {
+  for (const name of ['Today', 'Plan', 'Calendar', 'Library', 'More']) {
     const link = bar.getByRole('link', { name, exact: true });
     await expect(link).toBeVisible();
     // The name is drawn, not only read: the label's box has a height.

@@ -83,14 +83,14 @@ async function fakeAudio(page: Page): Promise<void> {
   });
 }
 
-test('six labelled tabs fit at 360 px with 44 px targets, Focus among them', async ({ page }) => {
+test('five labelled tabs fit at 360 px with 44 px targets, and Focus is under More', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
   await open(page, './');
   const tabs = page.getByRole('navigation', { name: 'Main' }).getByRole('link');
-  await expect(tabs).toHaveCount(6);
-  await expect(tabs.nth(5)).toHaveText('Focus');
+  await expect(tabs).toHaveCount(5);
+  await expect(tabs.nth(4)).toHaveText('More');
   const bar = (await page.getByRole('navigation', { name: 'Main' }).locator('ul').boundingBox())!;
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 5; i++) {
     const box = (await tabs.nth(i).boundingBox())!;
     expect(box.width, 'tab ' + i).toBeGreaterThanOrEqual(44);
     expect(box.height, 'tab ' + i).toBeGreaterThanOrEqual(44);
@@ -100,7 +100,8 @@ test('six labelled tabs fit at 360 px with 44 px targets, Focus among them', asy
     const label = (await tabs.nth(i).locator('span').boundingBox())!;
     expect(label.width, 'label ' + i).toBeLessThanOrEqual(box.width + 0.5);
   }
-  await tabs.nth(5).click();
+  await tabs.nth(4).click();
+  await page.getByRole('link', { name: /^Focus/ }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Focus' })).toBeVisible();
 });
 

@@ -25,18 +25,17 @@ test('Today shows the art panel with the header on it, and hides it when the set
   const panel = page.locator('[data-art-slot]').first();
   await expect(panel).toHaveAttribute('data-art-slot', 'today-morning');
   await expect(panel).toHaveAttribute('data-art', 'placeholder');
-  // The greeting sits on the picture's fade (the redesign mockup); the header row and the hours tile are their own.
-  await expect(panel.getByText('Good morning')).toBeVisible();
+  // The greeting and the date lie over the picture (DESIGN.md); the hours are at the foot of the Now card.
+  await expect(page.getByText('Good morning')).toBeVisible();
   await expect(page.getByRole('button', { name: /pick a date/ })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Settings' })).toBeVisible();
-  await expect(page.getByText(/of 10 h today/)).toHaveCount(1);
+  await expect(page.getByRole('region', { name: "Today's hours" })).toHaveCount(1);
 
   await open(page, './#/settings?section=layout');
   await page.getByRole('switch', { name: 'Illustrations' }).click();
   await writesSettled(page);
   await open(page, './');
   await expect(page.locator('[data-art-slot]')).toHaveCount(0);
-  await expect(page.getByText(/of 10 h today/)).toBeVisible();
+  await expect(page.getByRole('region', { name: "Today's hours" })).toBeVisible();
   await expect(page.getByRole('button', { name: /pick a date/ })).toBeVisible();
 });
 
@@ -95,9 +94,10 @@ test('the panel reserves its space: nothing shifts while Today loads', async ({ 
   await page.waitForTimeout(800);
   const cls = await page.evaluate(() => (window as unknown as { __cls: number }).__cls);
   expect(cls).toBeLessThan(0.05);
-  // The panel's box is set by its aspect ratio, not by the picture: 2:1 at the column's width.
+  // The band's box is set by the layout, not by the picture: 150 px tall, or a little more when the date wraps.
   const box = await page.locator('[data-art-slot]').first().boundingBox();
-  expect(Math.abs(box!.width / box!.height - 2)).toBeLessThan(0.05);
+  expect(box!.height).toBeGreaterThanOrEqual(149);
+  expect(box!.height).toBeLessThanOrEqual(190);
 });
 
 test('the phases, the map, an empty search and a path show their art', async ({ page }) => {

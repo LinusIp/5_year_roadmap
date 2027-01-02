@@ -82,7 +82,7 @@ test.describe('settings', () => {
     await expect(page.getByText('Schedule · 77 h this week')).toBeVisible();
 
     await open(page, './');
-    await expect(page.getByText(/^0 m of 11 h today/)).toBeVisible();
+    await expect(page.getByText('Planned today: 11 h.')).toBeVisible();
     await expect(nowCard(page).getByText(/0 m of 3 h/)).toBeVisible();
 
     await open(page, './#/settings');

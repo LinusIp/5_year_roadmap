@@ -49,10 +49,10 @@ export interface RowProps {
   describe?: string;
 }
 
-/** The clay checkbox: a 24 px sunken square with 8 px corners; checked, a filled blue gradient with a white tick. */
+/** The checkbox: a 24 px square with 8 px corners and an ink outline; checked, filled with a tick. */
 function CheckBox({ checked }: { checked: boolean }) {
   return (
-    <span className={'grid size-6 place-items-center rounded-check ' + (checked ? 'fill-blue' : 'well rounded-check text-transparent')}>
+    <span className={'grid size-6 place-items-center rounded-check ' + (checked ? 'fill-blue' : 'rounded-check border-2 border-[var(--outline)] text-transparent')}>
       <Icon name="check" size={16} />
     </span>
   );
@@ -60,7 +60,7 @@ function CheckBox({ checked }: { checked: boolean }) {
 
 function RadioDot({ selected }: { selected: boolean }) {
   return (
-    <span aria-hidden="true" className="well grid size-6 shrink-0 place-items-center rounded-pill">
+    <span aria-hidden="true" className="grid size-6 shrink-0 place-items-center rounded-pill border-2 border-[var(--outline)]">
       {selected && <span className="fill-blue size-3 rounded-pill" />}
     </span>
   );
@@ -79,8 +79,8 @@ export function Switch({ on, onChange, labelledBy, label, disabled }: { on: bool
       onClick={() => onChange(!on)}
       className="-mr-1 grid h-11 w-14 shrink-0 place-items-center disabled:opacity-50"
     >
-      <span className={'relative h-7 w-12 rounded-pill ' + (on ? 'fill-blue' : 'well rounded-pill')}>
-        <span className={'knob absolute top-1 size-5 rounded-pill ' + (on ? 'left-6' : 'left-1')} />
+      <span className={'relative h-7 w-12 rounded-pill ' + (on ? 'fill-blue' : 'rounded-pill bg-[var(--outline)]')}>
+        <span className={'absolute top-1 size-5 rounded-pill bg-[var(--card)] transition-[left] duration-150 ' + (on ? 'left-6' : 'left-1')} />
       </span>
     </button>
   );
@@ -89,7 +89,7 @@ export function Switch({ on, onChange, labelledBy, label, disabled }: { on: bool
 /**
  * The one list item of the system: an optional 40 px icon knob, a title (16/700, at most two lines), an optional meta
  * line (14, ink2), optional trailing text, and at most one of a checkbox, a switch or a radio dot. Rows sit in a
- * list group, divided by dashed lines, never boxed one by one.
+ * list group with a hairline between them, never boxed one by one.
  */
 const HEIGHT = { 44: 'min-h-11', 48: 'min-h-16 py-2', 52: 'min-h-16 py-2', 56: 'min-h-16 py-2', 60: 'min-h-16 py-2' } as const;
 
@@ -170,7 +170,7 @@ export function Row({ title, meta, metaWraps, trailing, action, onClick, to, hre
 }
 
 /**
- * A list group: one raised tile, its section label inside at the top, rows divided by dashed lines. `plain` is the
+ * A list group: one card, its section label inside at the top, a hairline between rows. `plain` is the
  * bare list, for a list inside another tile. `flat` is kept for callers and now looks the same as the tile.
  */
 export function RowList({ label, children, className = '', flat: _flat, plain, ref, aside }: { label?: ReactNode; children: ReactNode; className?: string; flat?: boolean; plain?: boolean; ref?: Ref<HTMLElement>; aside?: ReactNode }) {

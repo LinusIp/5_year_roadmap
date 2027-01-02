@@ -36,9 +36,11 @@ test.describe('app shell', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Monday 21 September' })).toBeVisible();
   });
 
-  test('Settings sits behind the gear on Today', async ({ page }) => {
+  test('Settings is under More', async ({ page }) => {
     await open(page, './');
-    await page.getByRole('link', { name: 'Settings' }).click();
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'More' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'More' })).toBeVisible();
+    await page.getByRole('link', { name: /^Settings/ }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Settings' })).toBeVisible();
   });
 

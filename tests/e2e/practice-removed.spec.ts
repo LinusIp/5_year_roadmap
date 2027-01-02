@@ -45,7 +45,7 @@ async function expectNoPractice(page: Page): Promise<void> {
 test('a fresh install has no Practice anywhere, and plans the 10-hour day', async ({ page }) => {
   await page.clock.install({ time: new Date(PRACTICE_DAY) });
   await open(page, './');
-  await expect(page.getByText('0 m of 10 h today · no streak yet')).toBeVisible();
+  await expect(page.getByText('Planned today: 10 h.')).toBeVisible();
   await expectNoPractice(page);
 });
 

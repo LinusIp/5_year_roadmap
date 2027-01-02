@@ -312,7 +312,7 @@ export function BlogPost() {
         </pre>
       </details>
 
-      <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-[calc(7rem+env(safe-area-inset-bottom))] z-20 mx-auto max-w-[640px] px-5">
+      <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-[calc(var(--tab-bar)+12px)] z-20 mx-auto max-w-[640px] px-5">
         {(copied ?? saved) && <p className="pointer-events-auto flex min-h-11 items-center knob rounded-pill px-5 text-meta text-ink">{copied ?? saved}</p>}
       </div>
     </Screen>

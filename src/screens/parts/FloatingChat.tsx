@@ -29,8 +29,8 @@ export function FloatingChat() {
         className={
           "fixed right-4 z-20 grid size-14 place-items-center rounded-full bg-[var(--x0)] shadow-[0_10px_28px_-10px_var(--shadow,rgba(0,0,0,.35))] " +
           (docked
-            ? "bottom-[calc(68px+16px+16px+232px+env(safe-area-inset-bottom))]"
-            : "bottom-[calc(68px+16px+16px+env(safe-area-inset-bottom))]")
+            ? "bottom-[calc(var(--tab-bar)+16px+232px)]"
+            : "bottom-[calc(var(--tab-bar)+16px)]")
         }
         style={{ color: "var(--on-lane)" }}
       >

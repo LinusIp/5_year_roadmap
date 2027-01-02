@@ -8,7 +8,7 @@ import type { TodayBlock } from '../../lib/schedule.ts';
 import { seed } from '../../seed/index.ts';
 import { Button } from '../../ui/Button.tsx';
 import { Row, RowList } from '../../ui/Row.tsx';
-import { TAB_DEFS } from '../../ui/Screen.tsx';
+import { BAR_TABS, TAB_DEFS } from '../../ui/Screen.tsx';
 import { SegmentedControl } from '../../ui/SegmentedControl.tsx';
 import { blockShort, dateTitle, nameOf, span } from '../parts/text.ts';
 import { Section, saveCore, saveSettings } from './shared.tsx';
@@ -162,6 +162,7 @@ export function Layout({ atlas }: { atlas: Atlas }) {
             );
           })}
         </RowList>
+        <p className="mt-3 text-meta text-ink2">{'The first ' + BAR_TABS + ' are in the bar at the bottom. The rest are under More.'}</p>
         <div className="mt-3">
           <OrderList items={layout.tabs.filter((t) => t !== 'today')} label={(id) => TAB_DEFS[id].label} name="Order after Today" onChange={(next) => saveLayout((l) => ((l.tabs = ['today', ...next]), l))} />
         </div>

@@ -1,3 +1,5 @@
+> Replaced by [DESIGN.md](../DESIGN.md) in January 2027. Kept as the record of the look before it.
+
 # Atlas style guide: soft clay (include with every UI prompt)
 
 Atlas uses a **soft clay (neumorphic)** look. It replaces the earlier green, flat style, which felt overwhelming. The reference boards on the Atlas Mockups canvas are the source of truth: Today, Today dark, Today timer running, Plan, Activity, Library home, Library shelf, Tech doc, Pick a project, and the phase map.

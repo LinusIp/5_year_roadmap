@@ -25,7 +25,7 @@ test('at 06:10 LLMs from scratch is Now, and the day is 10 hours', async ({ page
   await expect(nowLabel(page)).toHaveText('Now · 06:00–08:00');
   await expect(page.locator('#now-title')).toHaveText('LLMs from scratch');
   await expect(nowCard(page)).toContainText('0 m of 2 h · Zero to Hero · video 1');
-  await expect(page.getByText('0 m of 10 h today · no streak yet')).toBeVisible();
+  await expect(page.getByText('Planned today: 10 h.')).toBeVisible();
   // Later today in the order of the day, with the break between the sessions.
   const later = page.locator('section:has(h2:text-is("Later today")) li');
   await expect(later).toHaveText([/^GameDevHQ.*08:00–10:00$/, /^Hugging Face.*10:00–12:00$/, 'Break · 12:00–18:00', 'Session 2 · 18:00–22:00', /^Coding lessons.*18:00–20:00$/, /^Math and physics.*20:00–22:00$/]);

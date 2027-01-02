@@ -24,14 +24,14 @@ export interface TextFieldProps {
 }
 
 /**
- * 44 px tall, a hairline border that turns accent on focus. The label sits in the field like a placeholder
+ * 48 px tall, an outline that turns to the accent on focus. The label sits in the field like a placeholder
  * and moves above the value once there is one, in 100 ms.
  */
 export function TextField({ label, value, onChange, type = 'text', multiline, rows = 3, onBlur, onKeyDown, error, hint, autoFocus, autoComplete, inputRef, searchBox, className = '' }: TextFieldProps) {
   const id = useId();
   const describedBy = error ? id + '-error' : hint ? id + '-hint' : undefined;
   const field =
-    'well peer block w-full rounded-knob px-4 text-body text-ink outline-none focus-visible:outline-2 focus-visible:outline-blue-deep ' +
+    'well peer block w-full rounded-knob border border-[var(--outline)] px-4 text-body text-ink outline-none focus-visible:outline-2 focus-visible:outline-blue-deep ' +
     (error ? 'outline outline-2 outline-ink2 ' : '');
   const floating =
     'pointer-events-none absolute left-4 top-1.5 text-small font-medium leading-none text-ink2 transition-[top,font-size] duration-100 ' +
@@ -98,7 +98,7 @@ export function TextField({ label, value, onChange, type = 'text', multiline, ro
 }
 
 /**
- * The Library's search, a sunken pill: a magnifier inside the field and a placeholder that says what can be
+ * The Library's search field: a magnifier inside the field and a placeholder that says what can be
  * found. The field's name is a visually hidden label, so the placeholder never has to stand in for it.
  */
 export function SearchField({ label, placeholder, value, onChange, searchBox, className = '' }: { label: string; placeholder: string; value: string; onChange: (value: string) => void; searchBox?: boolean; className?: string }) {
@@ -116,7 +116,7 @@ export function SearchField({ label, placeholder, value, onChange, searchBox, cl
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
         data-search-box={searchBox ? '' : undefined}
-        className="well h-12 w-full rounded-pill pl-12 pr-4 text-body font-medium text-ink outline-none placeholder:text-ink2 focus-visible:outline-2 focus-visible:outline-blue-deep"
+        className="well h-12 w-full rounded-knob border border-[var(--outline)] pl-12 pr-4 text-body font-medium text-ink outline-none placeholder:text-ink2 focus-visible:outline-2 focus-visible:outline-blue-deep"
       />
     </div>
   );

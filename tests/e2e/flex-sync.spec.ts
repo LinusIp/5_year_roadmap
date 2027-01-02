@@ -74,8 +74,8 @@ test('the schedule, pace, layout and plan edits reach a second device, and survi
   const b = await device(browser, fake);
   await connect(b);
   await open(b, './');
-  await expect(b.getByText('0 m of 3 h today · University day · no streak yet')).toBeVisible();
-  await expect(b.getByRole('navigation', { name: 'Main' }).getByRole('link')).toHaveText(['Today', 'Plan', 'Library', 'Stats', 'Focus', 'Reviews']);
+  await expect(b.getByText('Planned today: 3 h, University day.')).toBeVisible();
+  await expect(b.getByRole('navigation', { name: 'Main' }).getByRole('link')).toHaveText(['Today', 'Plan', 'Library', 'Stats', 'More']);
   // The University day's Coding lessons now starts with what comes after 30 Days of Python.
   await expect(laterRow(b, /^Coding lessons/)).toHaveCount(1);
   await expect(laterRow(b, /^Coding lessons/)).not.toContainText('30 Days of Python');
@@ -87,5 +87,5 @@ test('the schedule, pace, layout and plan edits reach a second device, and survi
   await reload(b);
   await expect(b.getByRole('dialog', { name: /^Block B · Coding lessons/ }).getByRole('button', { name: /^Dropped · 1/ })).toBeVisible();
   await open(b, './');
-  await expect(b.getByText('0 m of 3 h today · University day · no streak yet')).toBeVisible();
+  await expect(b.getByText('Planned today: 3 h, University day.')).toBeVisible();
 });

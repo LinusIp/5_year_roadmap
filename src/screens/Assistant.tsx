@@ -342,7 +342,7 @@ export function Assistant() {
         <div ref={end} />
       </div>
       <form
-        className="sticky bottom-[calc(6rem+env(safe-area-inset-bottom))] z-10 -mx-1 mt-2 rounded-[26px] bg-[var(--bg)] p-1"
+        className="sticky bottom-[calc(var(--tab-bar)+8px)] z-10 -mx-1 mt-2 rounded-[26px] bg-[var(--bg)] p-1"
         onSubmit={(e) => {
           e.preventDefault();
           void send(draft);
