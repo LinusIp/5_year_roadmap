@@ -301,7 +301,21 @@ describe('updating by itself', () => {
     expect(worker.sent).not.toContain('skip-waiting');
     p.state.visibilityState = 'hidden';
     p.fire('visibilitychange');
+    vi.advanceTimersByTime(1_000);
     expect(worker.sent).toContain('skip-waiting');
+  });
+
+  it('does not switch versions the moment the page is hidden, which a reload does too', async () => {
+    const p = page();
+    const { sw, worker, attach } = await ready();
+    sw.enableAutoUpdate();
+    p.fire('pointerdown');
+    attach();
+    p.state.visibilityState = 'hidden';
+    p.fire('visibilitychange');
+    expect(worker.sent).not.toContain('skip-waiting');
+    vi.advanceTimersByTime(500);
+    expect(worker.sent).not.toContain('skip-waiting');
   });
 
   it('waits more than ten seconds after opening, until the app comes back into view untouched', async () => {
@@ -327,16 +341,19 @@ describe('updating by itself', () => {
     p.fire('input'); // typed, then left the field
     p.state.visibilityState = 'hidden';
     p.fire('visibilitychange');
+    vi.advanceTimersByTime(1_000);
     expect(worker.sent).not.toContain('skip-waiting');
     (p.win.hashchange ?? []).forEach((h) => h({})); // another screen: what was typed is gone anyway
 
     let playing = true;
     const release = sw.holdUpdatesWhile(() => playing);
     p.fire('visibilitychange');
+    vi.advanceTimersByTime(1_000);
     expect(worker.sent).not.toContain('skip-waiting');
     playing = false;
     release();
     p.fire('visibilitychange');
+    vi.advanceTimersByTime(1_000);
     expect(worker.sent).toContain('skip-waiting');
   });
 
@@ -350,6 +367,7 @@ describe('updating by itself', () => {
     vi.advanceTimersByTime(121_000);
     p.state.visibilityState = 'hidden';
     p.fire('visibilitychange');
+    vi.advanceTimersByTime(1_000);
     expect(worker.sent).toContain('skip-waiting');
   });
 
