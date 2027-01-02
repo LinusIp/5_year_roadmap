@@ -1,0 +1,1934 @@
+# Programming from zero and computer-science foundations: first steps, each main language, SQL, design,
+# beginner algorithms, debugging, and how computers run code. Added by the library curator, 2027-01-02.
+
+# ---- First steps: start here with no background (17)
+- id: "cs50-scratch"
+  title: "CS50's Introduction to Programming with Scratch"
+  short: "CS50 Scratch"
+  provider: "Harvard University"
+  type: "course"
+  url: "https://cs50.harvard.edu/scratch/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  note: "Free; the certificate on edX costs extra"
+  estHours: 20
+  summary: "Nine weeks of lectures and projects in the block language Scratch teach functions, conditions, loops, variables and abstraction before any typed code."
+  quality: 4
+  tags: [beginner-path, projects]
+
+- id: "fcc-python-programming-fundamentals"
+  title: "Python Programming Fundamentals"
+  short: "freeCodeCamp Python"
+  provider: "freeCodeCamp"
+  type: "course"
+  url: "https://www.freecodecamp.org/learn/python-programming-fundamentals/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "Browser workshops, labs and quizzes go from variables and functions to dictionaries, error handling, classes and inheritance; replaces freeCodeCamp's older Python curriculum."
+  quality: 4
+  tags: [beginner-path, python, oop, practice]
+
+- id: "fcc-javascript-v9"
+  title: "JavaScript Curriculum"
+  short: "freeCodeCamp JavaScript"
+  provider: "freeCodeCamp"
+  type: "course"
+  url: "https://www.freecodecamp.org/learn/javascript-v9/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 120
+  summary: "Workshops and labs from strings and loops to the DOM, debugging, recursion, graphs and async code. It no longer has an exam; freeCodeCamp now teaches much of it in Web Design with HTML, CSS, and JavaScript, which does."
+  quality: 4
+  tags: [beginner-path, javascript, practice, web-basics]
+
+- id: "fcc-computer-basics"
+  title: "Learn Computer Basics"
+  provider: "freeCodeCamp"
+  type: "course"
+  url: "https://www.freecodecamp.org/learn/computer-basics/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "For people new to computers: computer, internet and tooling basics, file systems and browsing well, with a quiz."
+  quality: 4
+  tags: [beginner-path, web-basics]
+
+- id: "ubc-how-to-code-simple-data"
+  title: "How to Code: Simple Data"
+  provider: "University of British Columbia (edX)"
+  type: "course"
+  url: "https://www.edx.org/learn/coding/university-of-british-columbia-how-to-code-simple-data"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, languages]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 18
+  summary: "Seven weeks on designing programs step by step from data definitions and tests, in a small teaching language. No programming experience needed."
+  quality: 4
+  tags: [beginner-path, functional, testing]
+
+- id: "ubc-how-to-code-complex-data"
+  title: "How to Code: Complex Data"
+  provider: "University of British Columbia (edX)"
+  type: "course"
+  url: "https://www.edx.org/learn/coding/university-of-british-columbia-how-to-code-complex-data"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, languages]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 15
+  summary: "Continues the design method with trees, mutual recursion, abstraction, generative recursion, search and graphs over six weeks."
+  quality: 4
+  tags: [functional, data-structures, algorithms]
+  after: [ubc-how-to-code-simple-data]
+
+- id: "openstax-introduction-python-programming"
+  title: "Introduction to Python Programming"
+  short: "OpenStax Python"
+  provider: "OpenStax"
+  type: "book"
+  url: "https://openstax.org/books/introduction-python-programming/pages/1-introduction"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 70
+  summary: "Peer-reviewed textbook for a first course. Opens with input, output, variables, strings and how to read error messages, with a summary for each chapter."
+  quality: 4
+  tags: [beginner-path, python]
+
+- id: "openstax-introduction-computer-science"
+  title: "Introduction to Computer Science"
+  short: "OpenStax Computer Science"
+  provider: "OpenStax"
+  type: "book"
+  url: "https://openstax.org/books/introduction-computer-science/pages/1-introduction"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 90
+  summary: "Survey textbook covering algorithms, programming languages, computer architecture, networks, operating systems, data management, software engineering and cloud applications."
+  quality: 4
+  tags: [beginner-path, algorithms, operating-systems, networking]
+
+- id: "cmu-15110-principles-of-computing"
+  title: "15-110: Principles of Computing"
+  short: "CMU 15-110"
+  provider: "Carnegie Mellon University"
+  type: "course"
+  url: "https://www.cs.cmu.edu/~15110/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 90
+  summary: "First computing course for people with no experience: Python, algorithms and efficiency, how computers work, parallelism. Homework files are public; recordings are not."
+  quality: 4
+  tags: [beginner-path, python, algorithms]
+
+- id: "stanford-cs101-introduction-computers"
+  title: "CS101: Introduction to Computing Principles"
+  short: "Stanford CS101"
+  provider: "Stanford University"
+  type: "course"
+  url: "https://web.stanford.edu/class/cs101/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 25
+  summary: "How computers, images, networks and the internet work, for people with no background. Lecture notes, code exercises and past exams with solutions are public. From 2018; the ideas still hold."
+  quality: 4
+  tags: [beginner-path, networking, web-basics]
+
+- id: "nptel-joy-of-computing-python"
+  title: "The Joy of Computing using Python"
+  short: "Joy of Computing"
+  provider: "NPTEL (IIT Ropar)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/106106182"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "Twelve weeks that start in Scratch, then move to Python through small games, puzzles and simulations, with weekly assignments. Made for complete beginners."
+  quality: 4
+  tags: [beginner-path, python, projects]
+
+- id: "toronto-learn-to-program-fundamentals"
+  title: "Learn to Program: The Fundamentals"
+  short: "Learn to Program"
+  provider: "University of Toronto (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/learn-to-program"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "audit-free"
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+  estHours: 25
+  summary: "Seven short modules teach Python from expressions and functions through strings, lists, files and dictionaries, with a quiz in each and three programming assignments."
+  quality: 4
+  tags: [beginner-path, python]
+
+- id: "toronto-crafting-quality-code"
+  title: "Learn to Program: Crafting Quality Code"
+  short: "Crafting Quality Code"
+  provider: "University of Toronto (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/program-code"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, languages]
+  level: "intermediate"
+  cost: "audit-free"
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+  estHours: 15
+  summary: "Second course after the fundamentals: compare several algorithms for the same task, measure their speed, test code and write classes in Python."
+  quality: 4
+  tags: [python, testing, algorithms, oop]
+  after: [toronto-learn-to-program-fundamentals]
+
+- id: "rice-interactive-python-1"
+  title: "An Introduction to Interactive Programming in Python (Part 1)"
+  short: "Interactive Python 1"
+  provider: "Rice University (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/interactive-python-1"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, gamedev]
+  level: "intro"
+  cost: "audit-free"
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+  estHours: 19
+  summary: "Learn Python from nothing by building small games with buttons, mouse and keyboard input in a browser editor that needs no installation."
+  quality: 4
+  tags: [beginner-path, python, game-dev, projects]
+
+- id: "corey-schafer-python-beginners"
+  title: "Python Programming Beginner Tutorials"
+  short: "Corey Schafer Python"
+  provider: "Corey Schafer"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL-osiE80TeTskrapNbzXhwoFUiLCjGgY7"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 9
+  summary: "Twenty-six short, clear videos on strings, lists, loops, functions, modules, files and slicing, each one topic that can be watched alone."
+  quality: 4
+  tags: [beginner-path, python]
+
+- id: "sweigart-python-stdio-games"
+  title: "Python Stdio Games"
+  provider: "Al Sweigart"
+  type: "repo"
+  url: "https://github.com/asweigart/PythonStdioGames"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, gamedev]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "More than 100 small text games and animations, each in one short Python file with simple, commented code, to copy by hand, change and extend after the first lessons."
+  quality: 4
+  tags: [beginner-path, python, projects, game-dev]
+
+- id: "p5js-tutorials"
+  title: "p5.js Tutorials"
+  provider: "Processing Foundation"
+  type: "tutorial"
+  url: "https://github.com/processing/p5.js-website/tree/main/src/content/tutorials/en"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 15
+  summary: "Learn to code by drawing: lessons on variables, conditionals, loops and functions in JavaScript, and a field guide to debugging."
+  quality: 4
+  tags: [beginner-path, javascript, debugging, projects]
+
+
+# ---- Python after the basics (5)
+- id: "exercism-python-track"
+  title: "Exercism Python Track"
+  short: "Exercism Python"
+  provider: "Exercism"
+  type: "practice"
+  url: "https://exercism.org/tracks/python"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "153 Python exercises solved in the browser or locally with tests. Lessons on 17 concepts introduce the basics, the rest is practice, with free volunteer mentoring."
+  quality: 4
+  tags: [beginner-path, python, practice]
+
+- id: "corey-schafer-python-oop"
+  title: "Python OOP Tutorials: Working with Classes"
+  short: "Python OOP Tutorials"
+  provider: "Corey Schafer"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL-osiE80TeTsqhIuOqKhwlXsIBIdSeYtc"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "Six videos on classes, class variables, class and static methods, inheritance, special methods and property decorators."
+  quality: 4
+  tags: [python, oop]
+
+- id: "norvig-pytudes"
+  title: "Pytudes: Python Programs to Practise"
+  short: "Norvig's Pytudes"
+  provider: "Peter Norvig"
+  type: "repo"
+  url: "https://github.com/norvig/pytudes"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 40
+  summary: "Notebooks that solve hard puzzles, word games and probability problems in short, clear Python, showing how an expert reasons from problem to program."
+  quality: 4
+  tags: [python, algorithms, problem-solving]
+
+- id: "python-pdb-docs"
+  title: "pdb: The Python Debugger"
+  provider: "Python Software Foundation"
+  type: "article"
+  url: "https://docs.python.org/3/library/pdb.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Official guide to the built-in debugger: breakpoints, stepping through lines, inspecting stack frames and debugging after a crash."
+  quality: 4
+  tags: [python, debugging]
+  reference: true
+
+- id: "python-floating-point"
+  title: "Floating-Point Arithmetic: Issues and Limitations"
+  short: "Floating-Point Limits"
+  provider: "Python Software Foundation"
+  type: "article"
+  url: "https://docs.python.org/3/tutorial/floatingpoint.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Why 0.1 + 0.2 is not exactly 0.3: how computers store fractions in binary, with examples and ways to compare and round safely."
+  quality: 4
+  tags: [python]
+
+
+# ---- JavaScript and TypeScript (6)
+- id: "exercism-javascript-track"
+  title: "Exercism JavaScript Track"
+  short: "Exercism JavaScript"
+  provider: "Exercism"
+  type: "practice"
+  url: "https://exercism.org/tracks/javascript"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "160 JavaScript exercises solved in the browser or locally with tests, from strings and arrays to promises, with free mentoring."
+  quality: 4
+  tags: [beginner-path, javascript, practice]
+
+- id: "exercism-typescript-track"
+  title: "Exercism TypeScript Track"
+  short: "Exercism TypeScript"
+  provider: "Exercism"
+  type: "practice"
+  url: "https://exercism.org/tracks/typescript"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "110 TypeScript exercises solved in the browser or locally with tests, best taken once JavaScript basics are comfortable."
+  quality: 4
+  tags: [typescript, practice]
+
+- id: "typescript-exercises-repo"
+  title: "TypeScript Exercises"
+  provider: "Marat Dulin"
+  type: "practice"
+  url: "https://github.com/typescript-exercises/typescript-exercises"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "Progressive tasks on unions, type guards, generics, utility types and overloads, solved by fixing types in small programs until they compile."
+  quality: 4
+  tags: [typescript, practice, type-systems]
+
+- id: "mdn-advanced-javascript-objects"
+  title: "Advanced JavaScript Objects"
+  short: "MDN: JS Objects"
+  provider: "MDN"
+  type: "tutorial"
+  url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Advanced_JavaScript_objects"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Prototypes, object-oriented ideas and classes in JavaScript, then an object-building practice that makes bouncing balls."
+  quality: 4
+  tags: [javascript, oop, practice]
+
+- id: "mdn-breakout-game"
+  title: "2D Breakout Game Using Pure JavaScript"
+  short: "MDN Breakout Game"
+  provider: "MDN"
+  type: "tutorial"
+  url: "https://developer.mozilla.org/en-US/docs/Games/Tutorials/2D_Breakout_game_pure_JavaScript"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [gamedev, languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "A small project in steps with live code: draw a ball, move a paddle, detect collisions, count score and lives, with no libraries."
+  quality: 4
+  tags: [javascript, game-dev, projects]
+
+- id: "mdn-what-went-wrong"
+  title: "What Went Wrong? Troubleshooting JavaScript"
+  short: "MDN: What Went Wrong?"
+  provider: "MDN"
+  type: "tutorial"
+  url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_went_wrong"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Learn to read error messages and find syntax and logic errors by repairing a broken number-guessing game."
+  quality: 4
+  tags: [beginner-path, javascript, debugging]
+
+
+# ---- Java, C and C++ (10)
+- id: "think-java-2e"
+  title: "Think Java: How to Think Like a Computer Scientist (2nd edition)"
+  short: "Think Java"
+  provider: "Allen Downey and Chris Mayfield"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/think-java-how-to-think-like-a-computer-scientist"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "Short open textbook for people with little or no experience; each chapter adds vocabulary and exercises, moving from printing text to classes and objects."
+  quality: 4
+  tags: [beginner-path, java, oop]
+
+- id: "eck-introduction-programming-java"
+  title: "Introduction to Programming Using Java (8th edition)"
+  short: "Programming Using Java"
+  provider: "David J. Eck"
+  type: "book"
+  url: "https://open.umn.edu/opentextbooks/textbooks/introduction-to-programming-using-java-seventh-edition"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 120
+  summary: "Full open textbook for beginners: control flow, subroutines, objects, JavaFX interfaces, arrays, robustness, recursion and linked structures. Written for Java 8 and 11."
+  quality: 4
+  tags: [beginner-path, java, oop, data-structures]
+
+- id: "effective-java"
+  title: "Effective Java (3rd edition)"
+  provider: "Joshua Bloch (Pearson)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/effective-java/P200000000138"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, swe]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 50
+  summary: "The standard guide to idiomatic Java: numbered advice on object creation, classes, generics, lambdas, exceptions and concurrency, with the reasons for each rule."
+  quality: 5
+  priority: 1
+  tags: [java, oop, design-patterns]
+
+- id: "java-concurrency-in-practice"
+  title: "Java Concurrency in Practice"
+  short: "Java Concurrency Practice"
+  provider: "Brian Goetz and others (Pearson)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/java-concurrency-in-practice/P200000009374/9780321349606"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, systems]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 60
+  summary: "The standard book on thread safety, locking, visibility, executors and testing concurrent code. From 2006, so it predates virtual threads; its principles still apply."
+  quality: 5
+  priority: 1
+  tags: [java, concurrency, performance]
+
+- id: "dartmouth-c-getting-started"
+  title: "C Programming: Getting Started"
+  short: "C: Getting Started"
+  provider: "Dartmouth and IMT (edX)"
+  type: "course"
+  url: "https://www.edx.org/learn/c-programming/dartmouth-college-c-programming-getting-started"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 15
+  summary: "A gentle start in C with no experience needed: variables, arithmetic, printing, reading input and simple programs run in the browser."
+  quality: 4
+  tags: [beginner-path, c-cpp]
+
+- id: "dartmouth-c-pointers-memory"
+  title: "C Programming: Pointers and Memory Management"
+  short: "C: Pointers and Memory"
+  provider: "Dartmouth and IMT (edX)"
+  type: "course"
+  url: "https://www.edx.org/learn/c-programming/dartmouth-college-c-programming-pointers-and-memory-management"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, systems]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 12
+  summary: "Learn what an address is, how to define pointers, how arrays and strings sit in memory and how to allocate and free memory in C."
+  quality: 4
+  tags: [c-cpp, memory]
+  after: [dartmouth-c-getting-started]
+
+- id: "mycodeschool-pointers-c"
+  title: "Pointers in C/C++"
+  short: "mycodeschool: Pointers"
+  provider: "mycodeschool"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL2_aWCzGMAwLZp6LMUKI3cc7pgGsasm2_"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Seventeen videos draw memory on a board to explain addresses, pointers to arrays and strings, malloc, free, function pointers and memory leaks."
+  quality: 4
+  tags: [c-cpp, memory]
+
+- id: "stroustrup-ppp-3e"
+  title: "Programming: Principles and Practice Using C++ (3rd edition)"
+  short: "Stroustrup: PPP 3rd ed."
+  provider: "Bjarne Stroustrup (Pearson)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/programmingprinciples-and-practices-using-c/P200000012061/9780138308643"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 180
+  summary: "The designer of C++ teaches programming from the start in modern C++. The 2024 edition replaces the longer second edition."
+  quality: 4
+  tags: [beginner-path, c-cpp, oop]
+
+- id: "jamesroutley-hash-table-c"
+  title: "Write a Hash Table in C"
+  short: "Hash Table in C"
+  provider: "James Routley"
+  type: "tutorial"
+  url: "https://github.com/jamesroutley/write-a-hash-table"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Build a working hash table in about 200 lines of C: hash function, collisions by open addressing, insert, search, delete and resizing."
+  quality: 4
+  tags: [c-cpp, data-structures, projects]
+
+
+# ---- PHP (5)
+- id: "program-with-gio-php"
+  title: "Learn PHP The Right Way"
+  short: "Gio: PHP The Right Way"
+  provider: "Program With Gio"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLr3d3QYzkw2xabQRUpcZ_IBk9W50M9pe-"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 33
+  summary: "A 139-video course from installing PHP and basic syntax through Composer, interfaces, exceptions and object-oriented PHP 8, with small projects."
+  quality: 4
+  tags: [beginner-path, php, oop, backend]
+
+- id: "fcc-php-handbook"
+  title: "The PHP Handbook"
+  provider: "freeCodeCamp (Flavio Copes)"
+  type: "article"
+  url: "https://www.freecodecamp.org/news/the-php-handbook/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 5
+  summary: "One long read covering PHP's types, strings, arrays, functions, objects, exceptions and handling web forms, quick to read beside a fuller course."
+  quality: 4
+  tags: [php, backend, oop]
+
+- id: "umich-database-applications-php"
+  title: "Building Database Applications in PHP"
+  short: "PHP Database Apps"
+  provider: "University of Michigan (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/database-applications-php"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "audit-free"
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+  estHours: 24
+  summary: "Object-oriented PHP, PDO queries, cookies, sessions, login and a complete create, read, update and delete application with a MySQL database."
+  after: [coursera-php-michigan]
+  quality: 4
+  tags: [php, databases, backend, projects]
+
+- id: "designpatternsphp"
+  title: "Design Patterns PHP"
+  short: "DesignPatternsPHP"
+  provider: "Dominik Liebler and contributors"
+  type: "repo"
+  url: "https://github.com/DesignPatternsPHP/DesignPatternsPHP"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "Creational, structural and behavioural patterns in modern PHP, each with its purpose, a class diagram, code and a test."
+  quality: 4
+  tags: [php, design-patterns, oop]
+
+- id: "php-fig-standards"
+  title: "PHP Standards Recommendations (PSR)"
+  short: "PHP Standards (PSR)"
+  provider: "PHP-FIG"
+  type: "article"
+  url: "https://github.com/php-fig/fig-standards"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "The shared PHP standards for coding style, autoloading, logging, HTTP messages, containers and caching that frameworks follow so their parts fit together."
+  quality: 4
+  tags: [php, api-design, code-quality]
+  reference: true
+
+
+# ---- Ruby (4)
+- id: "exercism-ruby-track"
+  title: "Exercism Ruby Track"
+  short: "Exercism Ruby"
+  provider: "Exercism"
+  type: "practice"
+  url: "https://exercism.org/tracks/ruby"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 50
+  summary: "121 Ruby exercises solved in the browser or locally with tests, from numbers and strings to blocks and enumerables."
+  quality: 4
+  tags: [beginner-path, ruby, practice]
+
+- id: "fcc-ruby-full-course"
+  title: "Ruby Programming Language: Full Course"
+  short: "freeCodeCamp Ruby"
+  provider: "freeCodeCamp"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=t_ispmWmdjY"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "Mike Dane's 2018 beginner video goes from installing Ruby and variables through arrays, hashes, loops, methods and classes, building a calculator, a guessing game and a quiz. Newer Ruby syntax is not covered."
+  quality: 4
+  tags: [beginner-path, ruby, oop]
+
+- id: "ruby-koans"
+  title: "Ruby Koans"
+  provider: "Jim Weirich and contributors (EdgeCase)"
+  type: "practice"
+  url: "https://github.com/edgecase/ruby_koans"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 12
+  summary: "Learn Ruby by making failing tests pass in order: objects, arrays, hashes, blocks, classes, modules and message passing."
+  quality: 4
+  tags: [ruby, practice, testing]
+
+- id: "metz-practical-object-oriented-design"
+  title: "Practical Object-Oriented Design (2nd edition)"
+  short: "POODR (Sandi Metz)"
+  provider: "Sandi Metz (Pearson)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/practical-object-oriented-design-an-agile-primer-using-ruby/P200000000472/9780134445571"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, languages]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 30
+  summary: "How to build classes that are easy to change: single responsibility, dependencies, interfaces, duck typing, inheritance, composition and useful tests, in Ruby."
+  quality: 5
+  priority: 1
+  tags: [ruby, oop, design-patterns, testing]
+
+
+# ---- Go (5)
+- id: "exercism-go-track"
+  title: "Exercism Go Track"
+  short: "Exercism Go"
+  provider: "Exercism"
+  type: "practice"
+  url: "https://exercism.org/tracks/go"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "168 Go exercises solved in the browser or locally, with tests and free mentoring on idiomatic style."
+  quality: 4
+  tags: [beginner-path, go, practice]
+
+- id: "donovan-kernighan-go-programming-language"
+  title: "The Go Programming Language"
+  short: "Donovan & Kernighan: Go"
+  provider: "Alan Donovan and Brian Kernighan (Pearson)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/go-programming-language-the/P200000008975/9780134190563"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 70
+  summary: "The standard book on Go, with many exercises on types, methods, interfaces, goroutines and testing. From 2015, so learn modules and generics elsewhere."
+  quality: 5
+  priority: 1
+  tags: [go, concurrency, testing]
+
+- id: "uci-concurrency-in-go"
+  title: "Concurrency in Go"
+  provider: "University of California, Irvine (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/golang-concurrency"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "audit-free"
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+  estHours: 12
+  summary: "Four modules on why concurrency is hard, threads, goroutines, race conditions, channels and mutexes, with a programming assignment in each."
+  quality: 4
+  tags: [go, concurrency]
+
+- id: "loong-go-concurrency-exercises"
+  title: "Go Concurrency Exercises"
+  provider: "loong and contributors"
+  type: "practice"
+  url: "https://github.com/loong/go-concurrency-exercises"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Repair realistic Go programs: limit a crawler, fix a race in a cache, build a producer and consumer, and shut down cleanly."
+  quality: 4
+  tags: [go, concurrency, practice, debugging]
+
+- id: "go-organizing-module"
+  title: "Organizing a Go Module"
+  provider: "The Go team"
+  type: "article"
+  url: "https://go.dev/doc/modules/layout"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Official layouts for a single package, several packages, commands and servers, including when to use the internal directory."
+  quality: 4
+  tags: [go, architecture]
+
+
+# ---- Elixir, Erlang and Gleam (5)
+- id: "elixir-school"
+  title: "Elixir School"
+  provider: "Elixir School contributors"
+  type: "tutorial"
+  url: "https://github.com/elixirschool/elixirschool/tree/main/lessons/en"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "Short lessons from basic types, pattern matching and modules to processes, OTP supervisors, testing, Ecto and deployment; kept up to date."
+  quality: 4
+  tags: [beginner-path, elixir, functional, concurrency]
+
+- id: "exercism-elixir-track"
+  title: "Exercism Elixir Track"
+  short: "Exercism Elixir"
+  provider: "Exercism"
+  type: "practice"
+  url: "https://exercism.org/tracks/elixir"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "168 Elixir exercises solved in the browser or locally with tests, teaching pattern matching, recursion and processes."
+  quality: 4
+  tags: [elixir, functional, practice]
+
+- id: "elixir-style-guide-adams"
+  title: "The Elixir Style Guide"
+  provider: "Christopher Adams"
+  type: "article"
+  url: "https://github.com/christopheradams/elixir_style_guide"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Community rules for formatting, naming, pipes, modules, typespecs, structs and tests, each with good and bad code."
+  quality: 4
+  tags: [elixir, code-quality]
+  reference: true
+
+- id: "gleam-language-tour"
+  title: "The Gleam Language Tour"
+  provider: "Gleam"
+  type: "tutorial"
+  url: "https://github.com/gleam-lang/language-tour"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "Source of Gleam's official interactive tour: short lessons on functions, pattern matching, custom types and results in a typed functional language. Read the lesson files here, or build it locally to edit the code."
+  quality: 4
+  tags: [functional, type-systems, practice]
+
+- id: "exercism-gleam-track"
+  title: "Exercism Gleam Track"
+  short: "Exercism Gleam"
+  provider: "Exercism"
+  type: "practice"
+  url: "https://exercism.org/tracks/gleam"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 40
+  summary: "122 Gleam exercises solved in the browser or locally with tests, a friendly route into typed functional programming."
+  quality: 4
+  tags: [functional, type-systems, practice]
+
+
+# ---- Functional programming (14)
+- id: "mostly-adequate-guide"
+  title: "Professor Frisby's Mostly Adequate Guide to Functional Programming"
+  short: "Mostly Adequate Guide"
+  provider: "Brian Lonsdorf"
+  type: "book"
+  url: "https://github.com/MostlyAdequate/mostly-adequate-guide"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "Thirteen chapters explain pure functions, currying, composition, functors and monads in ordinary JavaScript, with exercises."
+  quality: 4
+  tags: [functional, javascript]
+
+- id: "hutton-programming-in-haskell-2e"
+  title: "Programming in Haskell (2nd edition)"
+  short: "Programming in Haskell"
+  provider: "Graham Hutton (Cambridge University Press)"
+  type: "book"
+  url: "https://www.cambridge.org/highereducation/books/programming-in-haskell/8FED82E807EF12D390DE0D16FDE217E4"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 60
+  summary: "The usual first Haskell textbook, with exercises: types, recursion, higher-order functions, parsers, monads and reasoning. Needs no programming experience."
+  quality: 5
+  priority: 1
+  tags: [functional, haskell, type-systems]
+
+- id: "hutton-haskell-lectures"
+  title: "Functional Programming in Haskell"
+  short: "Hutton: Haskell Lectures"
+  provider: "Graham Hutton (University of Nottingham)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLF1Z-APd9zK7usPMx3LGMZEHrECUGodd3"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 10
+  summary: "Seventeen recorded lectures by the textbook's author, from first functions and types to recursion, higher-order functions and interactive programs."
+  quality: 4
+  tags: [functional, haskell]
+
+- id: "hutton-advanced-haskell-lectures"
+  title: "Advanced Functional Programming in Haskell"
+  short: "Hutton: Advanced Haskell"
+  provider: "Graham Hutton (University of Nottingham)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLF1Z-APd9zK5uFc8FKr_di9bfsYv8-lbc"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 9
+  summary: "Fifteen lectures that go on to functors, applicatives, monads, proof by induction and compiler correctness."
+  quality: 4
+  tags: [functional, haskell]
+  after: [hutton-haskell-lectures]
+
+- id: "learn4haskell"
+  title: "Learn4Haskell"
+  provider: "Kowainik"
+  type: "practice"
+  url: "https://github.com/kowainik/learn4haskell"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 12
+  summary: "Four chapters of explanations and tasks inside Haskell files, checked by tests on your own copy of the repository, from syntax to monads."
+  quality: 4
+  tags: [functional, haskell, practice]
+
+- id: "exercism-haskell-track"
+  title: "Exercism Haskell Track"
+  short: "Exercism Haskell"
+  provider: "Exercism"
+  type: "practice"
+  url: "https://exercism.org/tracks/haskell"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 45
+  summary: "110 Haskell exercises solved in the browser or locally with tests, building fluency with types, recursion and folds."
+  quality: 4
+  tags: [functional, haskell, practice]
+
+- id: "system-f-fp-course"
+  title: "Functional Programming Course"
+  short: "System F: FP Course"
+  provider: "Tony Morris and Mark Hibberd (System F)"
+  type: "practice"
+  url: "https://github.com/system-f/fp-course"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 60
+  summary: "Write your own lists, functors, applicatives, monads, parsers and zippers in Haskell, guided by type signatures and tests. Hard alone; go slowly."
+  quality: 4
+  tags: [functional, haskell, practice]
+
+- id: "clojure-learn-guides"
+  title: "Learn Clojure"
+  provider: "Clojure"
+  type: "tutorial"
+  url: "https://github.com/clojure/clojure-site/tree/master/content/guides/learn"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 8
+  summary: "Official guides to syntax, functions, collections, flow control and namespaces, with practice questions and worked answers."
+  quality: 4
+  tags: [functional, clojure, practice]
+
+- id: "fsharp-first-steps-ms-learn"
+  title: "Take Your First Steps with F#"
+  short: "First Steps with F#"
+  provider: "Microsoft Learn"
+  type: "course"
+  url: "https://learn.microsoft.com/en-us/training/paths/fsharp-first-steps/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "Five short modules with no prerequisites: what F# is, a first console program, collections, functions and working with data."
+  quality: 4
+  tags: [beginner-path, functional]
+
+- id: "exercism-fsharp-track"
+  title: "Exercism F# Track"
+  short: "Exercism F#"
+  provider: "Exercism"
+  type: "practice"
+  url: "https://exercism.org/tracks/fsharp"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 50
+  summary: "148 F# exercises solved in the browser or locally with tests, a practical way into functional programming on .NET."
+  quality: 4
+  tags: [functional, practice]
+
+- id: "wlaschin-functional-design-patterns"
+  title: "Functional Design Patterns"
+  provider: "Scott Wlaschin (NDC)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=srQt1NAHYC0"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.1
+  summary: "A clear talk on how functions, composition, options and monads replace familiar object-oriented patterns, with everyday examples and little jargon."
+  quality: 4
+  tags: [functional, design-patterns]
+
+- id: "fowler-collection-pipeline"
+  title: "Collection Pipeline"
+  provider: "Martin Fowler"
+  type: "article"
+  url: "https://martinfowler.com/articles/collection-pipeline/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "Explains chaining map, filter and reduce over collections, with examples in several languages and a catalogue of the operations."
+  quality: 4
+  tags: [functional, refactoring, design-patterns]
+
+- id: "epfl-functional-program-design-scala"
+  title: "Functional Program Design in Scala"
+  short: "Functional Design in Scala"
+  provider: "EPFL (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/scala-functional-program-design"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "audit-free"
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+  estHours: 36
+  summary: "Lazy evaluation, monads, type-directed programming and state in larger Scala programs, with assignments on random testing, a puzzle solver, JSON encoding and a reactive calculator."
+  after: [coursera-scala-functional-principles]
+  quality: 4
+  tags: [functional, scala, testing]
+
+- id: "epfl-effective-scala"
+  title: "Effective Programming in Scala"
+  short: "Effective Scala"
+  provider: "EPFL (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/effective-scala"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "audit-free"
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+  estHours: 74
+  summary: "Six hands-on modules for working programmers: model domains, handle errors, write tests, run tasks in parallel and structure larger projects."
+  quality: 4
+  tags: [functional, scala, testing, oop]
+
+
+# ---- C#, .NET (7)
+- id: "exercism-csharp-track"
+  title: "Exercism C# Track"
+  short: "Exercism C#"
+  provider: "Exercism"
+  type: "practice"
+  url: "https://exercism.org/tracks/csharp"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 65
+  summary: "178 C# exercises solved in the browser or locally with tests, from basic types to LINQ and generics."
+  quality: 4
+  tags: [beginner-path, csharp, practice]
+
+- id: "ms-csharp-for-beginners-show"
+  title: "C# for Beginners"
+  short: "C# for Beginners (video)"
+  provider: "Microsoft (Scott Hanselman and David Fowler)"
+  type: "lectures"
+  url: "https://learn.microsoft.com/en-us/shows/csharp-for-beginners/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 3.5
+  summary: "Nineteen relaxed videos teach C# from hello world to LINQ, as a warm-up for the free Foundational C# certification."
+  quality: 4
+  tags: [beginner-path, csharp]
+
+- id: "ms-csharp-part-5-methods"
+  title: "Create Methods in C# Console Applications (Get Started with C#, Part 5)"
+  short: "C# Part 5: Methods"
+  provider: "Microsoft Learn"
+  type: "course"
+  url: "https://learn.microsoft.com/en-us/training/paths/get-started-c-sharp-part-5/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "Write methods with parameters and return values, then use them in guided and challenge projects. Follows Parts 1 to 4 of the same free series."
+  quality: 4
+  tags: [csharp, practice]
+
+- id: "ms-csharp-part-6-debugging"
+  title: "Debug C# Console Applications (Get Started with C#, Part 6)"
+  short: "C# Part 6: Debugging"
+  provider: "Microsoft Learn"
+  type: "course"
+  url: "https://learn.microsoft.com/en-us/training/paths/get-started-c-sharp-part-6/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 7
+  summary: "Six modules teach breakpoints and stepping in Visual Studio Code, then how to throw and handle exceptions, ending with projects."
+  quality: 4
+  tags: [csharp, debugging, error-handling]
+  after: [ms-csharp-part-5-methods]
+
+- id: "refactoring-guru-csharp-patterns"
+  title: "Design Patterns in C#"
+  provider: "Refactoring.Guru"
+  type: "repo"
+  url: "https://github.com/RefactoringGuru/design-patterns-csharp"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "Every classic Gang of Four pattern in C# as a small runnable console program with detailed comments on its structure. Conceptual versions only; the realistic examples are not in the repository yet."
+  quality: 4
+  tags: [csharp, design-patterns, oop]
+
+- id: "toub-hanselman-async-from-scratch"
+  title: "Writing async/await from Scratch in C#"
+  short: "async/await from Scratch"
+  provider: "Stephen Toub and Scott Hanselman (.NET)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=R-z2Hv-7nxk"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.1
+  summary: "Live coding that builds a thread pool, a task type and awaiting by hand, so you see what async and await really do."
+  quality: 4
+  tags: [csharp, concurrency]
+
+- id: "ms-dotnet-gc-fundamentals"
+  title: "Fundamentals of Garbage Collection"
+  provider: "Microsoft"
+  type: "article"
+  url: "https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/fundamentals"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "How .NET allocates memory on the managed heap, why it has generations, when a collection runs and what happens to threads meanwhile."
+  quality: 4
+  tags: [csharp, memory, performance]
+
+
+# ---- Bash and the command line (4)
+- id: "fcc-introduction-to-bash"
+  title: "Introduction to Bash"
+  provider: "freeCodeCamp"
+  type: "course"
+  url: "https://www.freecodecamp.org/learn/introduction-to-bash/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, devops]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "First steps in the terminal: move around folders, create and change files, and learn the Bash commands that later lessons build on."
+  quality: 4
+  tags: [beginner-path, bash, linux, practice]
+
+- id: "fcc-bash-scripting-tutorial"
+  title: "Bash Scripting Tutorial: Linux Shell Script and Command Line for Beginners"
+  short: "Bash Scripting Tutorial"
+  provider: "freeCodeCamp"
+  type: "article"
+  url: "https://www.freecodecamp.org/news/bash-scripting-tutorial-linux-shell-script-and-command-line-for-beginners/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, devops]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "A compact written guide to variables, input, conditions, loops, scheduled jobs and finding mistakes in shell scripts."
+  quality: 4
+  tags: [beginner-path, bash, linux, debugging]
+
+- id: "learnlinuxtv-bash-scripting"
+  title: "Bash Scripting on Linux"
+  provider: "Learn Linux TV"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLT98CRl2KxKGj-VKtApD8-zCqSaN2mD4w"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, devops]
+  level: "intro"
+  cost: "free"
+  estHours: 5.5
+  summary: "Twenty lessons from hello world, variables and if statements to functions, arguments, data streams, scheduling and a backup script."
+  quality: 4
+  tags: [beginner-path, bash, linux]
+
+- id: "learnbyexample-gnu-awk"
+  title: "CLI Text Processing with GNU awk"
+  short: "GNU awk by Example"
+  provider: "Sundeep Agarwal"
+  type: "book"
+  url: "https://github.com/learnbyexample/learn_gnuawk"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "An example-based book on fields, regular expressions, arrays and multi-file work in awk, with exercises and their solutions."
+  quality: 4
+  tags: [bash, linux, practice]
+
+
+# ---- Swift and Kotlin as languages (9)
+- id: "wwdc24-swift-tour"
+  title: "A Swift Tour: Explore Swift's Features and Design"
+  short: "A Swift Tour (WWDC24)"
+  provider: "Apple (WWDC24)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2024/10184/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "One session shows value types, errors, closures, protocols, concurrency safety and macros by building a library, command-line tool and server."
+  quality: 4
+  tags: [swift, concurrency, oop]
+
+- id: "wwdc15-protocol-oriented-programming"
+  title: "Protocol-Oriented Programming in Swift"
+  short: "Protocol-Oriented Swift"
+  provider: "Apple (WWDC15)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2015/408/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.8
+  summary: "The classic talk on designing with protocols and value types instead of class inheritance. Syntax has moved on since; the design idea has not."
+  quality: 4
+  tags: [swift, oop, design-patterns]
+
+- id: "wwdc16-understanding-swift-performance"
+  title: "Understanding Swift Performance"
+  short: "Swift Performance (WWDC16)"
+  provider: "Apple (WWDC16)"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2016/416/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "How stack and heap allocation, reference counting and method dispatch affect speed, and how structs, classes and protocols differ."
+  quality: 4
+  tags: [swift, performance, memory]
+
+- id: "swift-algorithm-club"
+  title: "Swift Algorithm Club"
+  provider: "Kodeco"
+  type: "repo"
+  url: "https://github.com/kodecocodes/swift-algorithm-club"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Popular algorithms and data structures in Swift with plain explanations of how each works, from stacks and sorting to trees and graphs. The code targets Swift 4.2, so expect small changes for current Swift."
+  quality: 4
+  tags: [swift, algorithms, data-structures]
+
+- id: "exercism-kotlin-track"
+  title: "Exercism Kotlin Track"
+  short: "Exercism Kotlin"
+  provider: "Exercism"
+  type: "practice"
+  url: "https://exercism.org/tracks/kotlin"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 35
+  summary: "88 Kotlin exercises solved in the browser or locally with tests, short tasks in idiomatic Kotlin."
+  quality: 4
+  tags: [kotlin, practice]
+
+- id: "fcc-kotlin-course-beginners"
+  title: "Kotlin Course: Tutorial for Beginners"
+  short: "freeCodeCamp Kotlin"
+  provider: "freeCodeCamp"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=F9UC9DY-vIU"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 2.5
+  summary: "A single beginner video on Kotlin variables, control flow, collections, functions and classes. Older, so pair it with the official tour for newer syntax."
+  quality: 4
+  tags: [beginner-path, kotlin, oop]
+
+- id: "kotlin-coding-challenges"
+  title: "Kotlin Coding Challenges"
+  provider: "Igor Wojda"
+  type: "practice"
+  url: "https://github.com/igorwojda/kotlin-coding-challenges"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 35
+  summary: "Interview-style algorithm problems with tests, hints and several explained Kotlin solutions, comparing speed and readability."
+  quality: 4
+  tags: [kotlin, algorithms, practice]
+
+- id: "kotlin-coroutines-flows-tutorial"
+  title: "Coroutines and Flows: Tutorial"
+  short: "Coroutines and Flows"
+  provider: "JetBrains"
+  type: "tutorial"
+  url: "https://kotlinlang.org/docs/coroutines-and-flows-tutorial.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Step-by-step official tutorial for writing asynchronous Kotlin with coroutines and flows."
+  quality: 4
+  tags: [kotlin, concurrency, practice]
+
+- id: "kotlin-coding-conventions"
+  title: "Kotlin Coding Conventions"
+  provider: "JetBrains"
+  type: "article"
+  url: "https://kotlinlang.org/docs/coding-conventions.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "The official style: file and class layout, naming, formatting and idiomatic use of language features, with editor set-up."
+  quality: 4
+  tags: [kotlin, code-quality]
+  reference: true
+
+
+# ---- SQL from zero (7)
+- id: "fcc-introduction-sql-postgresql"
+  title: "Introduction to SQL and PostgreSQL"
+  short: "Intro SQL and PostgreSQL"
+  provider: "freeCodeCamp"
+  type: "course"
+  url: "https://www.freecodecamp.org/learn/introduction-to-sql-and-postgresql/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, systems]
+  level: "intro"
+  cost: "free"
+  estHours: 5
+  summary: "Create a database, tables, keys and rows from the command line, then design a second database alone in a lab. Starts from no database knowledge."
+  quality: 4
+  tags: [beginner-path, databases, practice]
+
+- id: "fcc-sql-full-database-course"
+  title: "SQL Tutorial: Full Database Course for Beginners"
+  short: "freeCodeCamp SQL Video"
+  provider: "freeCodeCamp"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=HXV3zeQKqGY"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, systems]
+  level: "intro"
+  cost: "free"
+  estHours: 4.5
+  summary: "One long beginner video on what databases are, keys, writing queries and designing a schema, using MySQL."
+  quality: 4
+  tags: [beginner-path, databases]
+
+- id: "fcc-relational-databases-v9"
+  title: "Relational Databases Curriculum"
+  short: "freeCodeCamp Databases"
+  provider: "freeCodeCamp"
+  type: "course"
+  url: "https://www.freecodecamp.org/learn/relational-databases-v9/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, systems]
+  level: "intro"
+  cost: "free"
+  estHours: 90
+  summary: "Bash, SQL with PostgreSQL and Git, taught by workshops, with five lab projects and a final exam for the certificate."
+  quality: 4
+  tags: [beginner-path, databases, bash, git]
+
+- id: "ucdavis-sql-data-science"
+  title: "SQL for Data Science"
+  provider: "University of California, Davis (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/sql-for-data-science"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, systems]
+  level: "intro"
+  cost: "audit-free"
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+  estHours: 15
+  summary: "Four modules from a first SELECT to filtering, aggregation, joins and subqueries, with quizzes and coding assignments."
+  quality: 4
+  tags: [beginner-path, databases]
+
+- id: "ms-learn-querying-transact-sql"
+  title: "Query and Modify Data with Transact-SQL"
+  short: "Querying with T-SQL"
+  provider: "Microsoft Learn"
+  type: "course"
+  url: "https://learn.microsoft.com/en-us/training/paths/get-started-querying-with-transact-sql/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, systems]
+  level: "intro"
+  cost: "free"
+  estHours: 7
+  summary: "Six beginner modules with hands-on exercises: SELECT, sorting, filtering, joins, subqueries, built-in functions and changing data in SQL Server."
+  quality: 4
+  tags: [beginner-path, databases, practice]
+
+- id: "exercism-sqlite-track"
+  title: "Exercism SQLite Track"
+  short: "Exercism SQLite"
+  provider: "Exercism"
+  type: "practice"
+  url: "https://exercism.org/tracks/sqlite"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "81 SQLite exercises solved in the browser or locally with tests, writing queries that are checked against real tables."
+  quality: 4
+  tags: [databases, practice]
+
+- id: "chinook-database"
+  title: "Chinook Database"
+  provider: "Luis Rocha"
+  type: "repo"
+  url: "https://github.com/lerocha/chinook-database"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, systems]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "A sample music-shop database with ready scripts for SQLite, PostgreSQL, MySQL, SQL Server and Oracle; good for practising joins and reports."
+  quality: 4
+  tags: [databases, practice]
+  reference: true
+
+
+# ---- Object-oriented design, patterns and software construction (2)
+- id: "larman-applying-uml-patterns"
+  title: "Applying UML and Patterns (3rd edition)"
+  short: "Applying UML and Patterns"
+  provider: "Craig Larman (Pearson)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/applying-uml-and-patterns-an-introduction-to-object-oriented-analysis-and-design-and-iterative-development/P200000000422/9780131489066"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, architecture]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 60
+  summary: "Follows case studies from requirements to code, teaching how to assign responsibilities to objects, draw useful UML and apply patterns. From 2004."
+  quality: 4
+  tags: [oop, design-patterns, requirements]
+
+- id: "faif-python-patterns"
+  title: "Python Design Patterns Collection"
+  short: "python-patterns (faif)"
+  provider: "faif and contributors"
+  type: "repo"
+  url: "https://github.com/faif/python-patterns"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "Short runnable Python versions of classic patterns and idioms, with notes on when a pattern is useful and when Python makes it unnecessary."
+  quality: 4
+  tags: [python, design-patterns, oop]
+
+
+# ---- Data structures and algorithms for beginners (5)
+- id: "hello-algo"
+  title: "Hello Algo: Data Structures and Algorithms with Animations and Code"
+  short: "Hello Algo"
+  provider: "krahets and contributors"
+  type: "book"
+  url: "https://github.com/krahets/hello-algo/tree/main/en"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, languages]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "Open illustrated book with an English edition and code in many languages: complexity, arrays, lists, hashing, trees, heaps, graphs, sorting and dynamic programming."
+  quality: 4
+  tags: [beginner-path, data-structures, algorithms]
+
+- id: "mycodeschool-data-structures"
+  title: "Data Structures"
+  short: "mycodeschool DS"
+  provider: "mycodeschool"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL2_aWCzGMAwI3W_JlcBbtYTwiQSsOTa6P"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "Forty-two whiteboard videos on linked lists, stacks, queues, trees and graphs, building each in C or C++ one step at a time."
+  after: [mycodeschool-pointers-c]
+  quality: 4
+  tags: [data-structures, c-cpp]
+
+- id: "nptel-programming-data-structures-c"
+  title: "Programming, Data Structures and Algorithms using C"
+  short: "Programming & DS in C"
+  provider: "NPTEL (IIT Madras)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/106106127"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, languages]
+  level: "intro"
+  cost: "free"
+  estHours: 60
+  summary: "Learn C and basic data structures together over 61 lessons, with easy to hard weekly programs. No programming experience needed."
+  quality: 4
+  tags: [c-cpp, data-structures, algorithms]
+
+- id: "think-data-structures"
+  title: "Think Data Structures"
+  provider: "Allen B. Downey"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Computer_Science/Programming_Languages/Think_Data_Structures_-_Algorithms_and_Information_Retrieval_in_Java_(Downey)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 35
+  summary: "Learn lists, hash tables and trees in Java by timing them and using them to build a small web search engine, with exercises."
+  quality: 4
+  tags: [java, data-structures, algorithms, projects]
+
+- id: "princeton-cs-algorithms-theory-machines"
+  title: "Computer Science: Algorithms, Theory, and Machines"
+  short: "Algorithms, Theory, Machines"
+  provider: "Princeton University (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/cs-algorithms-theory-machines"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  note: "Free; Coursera offers no certificate for it"
+  estHours: 20
+  summary: "After basic Java: sorting, searching, data types, then theory of computing and how a simple machine is built from circuits up."
+  quality: 4
+  tags: [java, algorithms, computer-architecture]
+
+
+# ---- Debugging (3)
+- id: "mit-6005-reading-debugging"
+  title: "Reading: Debugging (6.005)"
+  short: "MIT 6.005: Debugging"
+  provider: "MIT OpenCourseWare"
+  type: "article"
+  url: "https://ocw.mit.edu/ans7870/6/6.005/s16/classes/11-debugging/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "A systematic method: reproduce the bug with a small test, study the data, form a hypothesis, run an experiment and repeat."
+  quality: 4
+  tags: [debugging, testing, java]
+
+- id: "danluu-debugging-stories"
+  title: "A List of Debugging Stories"
+  short: "Debugging Stories"
+  provider: "Dan Luu and contributors"
+  type: "repo"
+  url: "https://github.com/danluu/debugging-stories"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "Links to dozens of real bug hunts, from hardware faults to kernels and networks, with a line on each; good reading for learning how experts narrow causes."
+  quality: 4
+  tags: [debugging, incident-response]
+  reference: true
+
+- id: "cs107-valgrind-guide"
+  title: "Valgrind Memcheck Guide"
+  short: "CS107 Valgrind Guide"
+  provider: "Stanford University (CS107)"
+  type: "tutorial"
+  url: "https://web.stanford.edu/class/cs107/resources/valgrind.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "How to read Valgrind reports and find illegal reads, uninitialised values and memory leaks in C programs, with examples."
+  quality: 4
+  tags: [c-cpp, debugging, memory]
+
+
+# ---- How computers run code: memory, systems, networks (7)
+- id: "crashcourse-computer-science"
+  title: "Crash Course Computer Science"
+  short: "Crash Course CS"
+  provider: "CrashCourse"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PL8dPuuaLjXtNlUrzyH5r6jN9ulIgZBpdo"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, systems]
+  level: "intro"
+  cost: "free"
+  estHours: 8
+  summary: "Forty-one lively episodes climb from logic gates, memory and the CPU to operating systems, networks, algorithms and the web."
+  quality: 4
+  tags: [beginner-path, computer-architecture, operating-systems, networking]
+
+- id: "wienand-bottom-up"
+  title: "Computer Science from the Bottom Up"
+  short: "CS from the Bottom Up"
+  provider: "Ian Wienand"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Computer_Science/Programming_and_Computation_Fundamentals/Computer_Science_from_the_Bottom_Up_(Wienand)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 25
+  summary: "Explains what lies under a program on Unix: files, binary, processor, memory, processes, virtual memory, compiling and linking."
+  quality: 4
+  tags: [operating-systems, computer-architecture, c-cpp, memory]
+
+- id: "downey-think-os"
+  title: "Think OS: A Brief Introduction to Operating Systems"
+  short: "Think OS"
+  provider: "Allen B. Downey"
+  type: "book"
+  url: "https://eng.libretexts.org/Bookshelves/Computer_Science/Operating_Systems/Think_OS_-_A_Brief_Introduction_to_Operating_Systems_(Downey)"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "Operating-system ideas for programmers rather than kernel writers: compilation, processes, virtual memory, files, caches, scheduling and threads."
+  quality: 4
+  tags: [operating-systems, c-cpp, concurrency, memory]
+
+- id: "beej-network-concepts"
+  title: "Beej's Guide to Network Concepts"
+  short: "Beej: Network Concepts"
+  provider: "Brian \"Beej Jorgensen\" Hall"
+  type: "book"
+  url: "https://github.com/beejjorgensen/bgnet0/tree/main/src"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "Learn networks by writing Python: a web client and server, packet checks, subnets, routing and a multi-user chat, with a project for each idea."
+  quality: 4
+  tags: [networking, python, projects]
+
+- id: "google-bits-bytes-networking"
+  title: "The Bits and Bytes of Computer Networking"
+  short: "Google: Networking"
+  provider: "Google (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/computer-networking"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, devops]
+  level: "intro"
+  cost: "audit-free"
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+  estHours: 23
+  summary: "Beginner course on the five-layer model, TCP/IP, routing, DNS, DHCP, the cloud and finding network faults."
+  quality: 4
+  tags: [beginner-path, networking]
+
+- id: "lsbaws-web-server"
+  title: "Let's Build A Web Server"
+  short: "Build a Web Server"
+  provider: "Ruslan Spivak"
+  type: "repo"
+  url: "https://github.com/rspivak/lsbaws"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Code for a three-part series that builds a web server in Python, from one socket to running web frameworks and serving many clients at once."
+  quality: 4
+  tags: [python, networking, projects, concurrency]
+
+
+# ---- Concurrency basics, type systems and languages (5)
+- id: "fastapi-async-await"
+  title: "Concurrency and async / await"
+  short: "async / await Explained"
+  provider: "FastAPI (Sebastián Ramírez)"
+  type: "article"
+  url: "https://github.com/fastapi/fastapi/blob/master/docs/en/docs/async.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intro"
+  cost: "free"
+  estHours: 0.7
+  summary: "Explains waiting, concurrency and parallelism with a story about ordering burgers, then when to write async functions in Python."
+  quality: 4
+  tags: [python, concurrency, backend]
+
+- id: "programming-languages-part-b"
+  title: "Programming Languages, Part B"
+  provider: "University of Washington (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/programming-languages-part-b"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "audit-free"
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+  estHours: 16
+  summary: "Dan Grossman uses Racket for delayed evaluation, macros and writing an interpreter, and compares static with dynamic typing. Take Part A first."
+  after: [course-coursera-programming-languages-a]
+  quality: 4
+  tags: [functional, type-systems, compilers]
+
+- id: "programming-languages-part-c"
+  title: "Programming Languages, Part C"
+  provider: "University of Washington (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/programming-languages-part-c"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "advanced"
+  cost: "audit-free"
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+  estHours: 18
+  summary: "Uses Ruby for dynamic dispatch, mixins and subtyping, and contrasts object-oriented with functional ways to split a program. Needs Parts A and B."
+  quality: 4
+  tags: [ruby, oop, type-systems, functional]
+  after: [programming-languages-part-b]
+
+- id: "super-tiny-compiler"
+  title: "The Super Tiny Compiler"
+  provider: "Jamie Kyle"
+  type: "repo"
+  url: "https://github.com/jamiebuilds/the-super-tiny-compiler"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "A complete small compiler in one heavily commented JavaScript file: tokenizer, parser, transformer and code generator."
+  quality: 4
+  tags: [compilers, javascript, projects]
+
+- id: "kernighan-pike-practice-of-programming"
+  title: "The Practice of Programming"
+  short: "Practice of Programming"
+  provider: "Brian Kernighan and Rob Pike (Pearson)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/practice-of-programming-the/P200000009026/9780133133417"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 30
+  summary: "Short classic on style, algorithms, interfaces, debugging, testing, performance and portability. From 1999; the habits last, some C and C++ examples show their age."
+  quality: 4
+  tags: [debugging, testing, performance, c-cpp]

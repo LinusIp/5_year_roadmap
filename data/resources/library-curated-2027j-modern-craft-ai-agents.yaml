@@ -1,0 +1,1885 @@
+# The working craft of software engineering at the end of 2026: coding with AI agents, engineering
+# practice, leadership, ethics and certifications. Checked by the library curator, 2 January 2027.
+
+# ---- Coding with AI agents: first steps (9)
+
+- id: "claude-code-web-quickstart"
+  title: "Get started with Claude Code in the cloud"
+  short: "Claude Code web quickstart"
+  provider: "Anthropic"
+  type: "tutorial"
+  url: "https://code.claude.com/docs/en/web-quickstart"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  note: "Free guide; needs a paid Claude plan"
+  estHours: 1
+  summary: "Connect a GitHub repository, give Claude Code a task from the browser and review the pull request it opens, with nothing installed on your computer."
+  quality: 4
+  tags: [agentic-coding, beginner-path, git]
+
+- id: "claude-code-desktop-quickstart"
+  title: "Get started with the Claude Code desktop app"
+  short: "Claude Code desktop"
+  provider: "Anthropic"
+  type: "tutorial"
+  url: "https://code.claude.com/docs/en/desktop-quickstart"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  note: "Free guide; needs a paid Claude plan"
+  estHours: 1
+  summary: "Install the desktop app, open the Code tab and run a first Claude Code session on a project folder, for people who do not work in a terminal yet."
+  quality: 4
+  tags: [agentic-coding, beginner-path]
+
+- id: "claude-code-glossary"
+  title: "Claude Code glossary"
+  provider: "Anthropic"
+  type: "article"
+  url: "https://code.claude.com/docs/en/glossary"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "Definitions of the words coding agents bring with them: agentic loop, compaction, CLAUDE.md, hooks, subagents, MCP and more."
+  quality: 4
+  tags: [agentic-coding, agent-harness, beginner-path]
+  reference: true
+
+- id: "mcp-server-concepts"
+  title: "Understanding MCP servers"
+  provider: "Model Context Protocol"
+  type: "article"
+  url: "https://modelcontextprotocol.io/docs/learn/server-concepts"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "What an MCP server offers an agent, and who controls each part: tools, resources and prompts, with one worked example that combines them."
+  quality: 4
+  tags: [mcp, agents]
+
+- id: "ai-native-sdlc-playbook-coursera"
+  title: "The AI-Native SDLC Playbook"
+  short: "AI-Native SDLC Playbook"
+  provider: "Anthropic (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/the-ai-native-sdlc-playbook"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Twelve plays in eight short modules for leads whose team already uses Claude Code: plans, specifications, review and release when agents write the code."
+  quality: 4
+  tags: [agentic-coding, planning, leadership, spec-driven]
+
+- id: "ai-fluency-for-builders-coursera"
+  title: "AI Fluency for Builders"
+  provider: "Anthropic (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/ai-fluency-for-builders"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 5
+  summary: "Six beginner modules on deciding what to hand to AI, describing it well and judging the result when you build software."
+  quality: 4
+  tags: [agentic-coding, beginner-path]
+
+- id: "deeplearning-generative-ai-software-development"
+  title: "Generative AI for Software Development"
+  short: "GenAI for Software Dev"
+  provider: "DeepLearning.AI (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/professional-certificates/generative-ai-for-software-development"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 34
+  summary: "Three beginner courses on working with a chat model such as ChatGPT as a pair programmer for coding, testing, documentation, design and databases. It teaches chat prompting, not coding agents."
+  quality: 4
+  tags: [testing, documentation, beginner-path]
+
+- id: "mastering-github-copilot-paired-programming"
+  title: "Mastering GitHub Copilot for Paired Programming"
+  short: "Mastering GitHub Copilot"
+  provider: "Microsoft"
+  type: "course"
+  url: "https://github.com/microsoft/Mastering-GitHub-Copilot-for-Paired-Programming"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 10
+  summary: "A ten-hour course in a repository: lessons with coding challenges, from first suggestions to Agent Mode and updating old code. Needs a Copilot account; updated in 2026."
+  quality: 4
+  tags: [agentic-coding, practice]
+
+# ---- Coding with AI agents: daily work, plans and context (12)
+
+- id: "msl-ai-assisted-development-copilot"
+  title: "Get started with AI-assisted development"
+  short: "AI-assisted development"
+  provider: "Microsoft Learn"
+  type: "course"
+  url: "https://learn.microsoft.com/en-us/training/paths/accelerate-app-development-using-github-copilot/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Six modules with Copilot in Visual Studio Code: explain code, write documentation, build features, unit test and refactor. Examples use C#."
+  quality: 4
+  tags: [agentic-coding, testing, refactoring, csharp]
+
+- id: "msl-code-maintenance-copilot-agent"
+  title: "Perform code maintenance tasks using GitHub Copilot Agent"
+  short: "Code maintenance with agents"
+  provider: "Microsoft Learn"
+  type: "course"
+  url: "https://learn.microsoft.com/en-us/training/paths/perform-code-maintenance-tasks-github-copilot-agent/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Use an agent on the work most developers really have: remove duplicate logic, split large functions, simplify conditionals, close issues and fix leaked secrets."
+  quality: 4
+  tags: [agentic-coding, refactoring, debugging]
+
+- id: "github-skills-build-apps-copilot-agent-mode"
+  title: "Build and test a multi-tier application with GitHub Copilot"
+  short: "Copilot agent mode exercise"
+  provider: "GitHub Skills"
+  type: "practice"
+  url: "https://github.com/skills/build-applications-w-copilot-agent-mode"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "A 90 to 120 minute exercise: bound the agent with failing tests and contracts, build a React and Express app, then review the change before merging."
+  quality: 4
+  tags: [agentic-coding, testing, full-stack, practice]
+
+- id: "github-skills-customize-copilot"
+  title: "Customize your GitHub Copilot experience"
+  provider: "GitHub Skills"
+  type: "practice"
+  url: "https://github.com/skills/customize-your-github-copilot-experience"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "A half-hour exercise: write repository instructions, file-specific instructions, an agent skill and a custom agent, and see what each one changes."
+  quality: 4
+  tags: [agentic-coding, agent-skills, context-engineering]
+
+- id: "claude-code-features-overview"
+  title: "Extend Claude Code: which feature to use when"
+  short: "Which Claude Code feature"
+  provider: "Anthropic"
+  type: "article"
+  url: "https://code.claude.com/docs/en/features-overview"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Compares CLAUDE.md, skills, subagents, hooks, MCP and plugins, so that you know which one fits a need before you build it."
+  quality: 4
+  tags: [agent-harness, agent-skills, mcp, context-engineering]
+
+- id: "fowler-humans-and-agents-loops"
+  title: "Humans and agents in software engineering loops (Kief Morris)"
+  short: "Humans and agents in loops"
+  provider: "martinfowler.com"
+  type: "article"
+  url: "https://martinfowler.com/articles/exploring-gen-ai/humans-and-agents.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.3
+  summary: "Should people stay out of the loop, in it, or on it? Kief Morris argues for improving the harness around the agent, not each output. March 2026."
+  quality: 4
+  tags: [agentic-coding, agent-harness, leadership]
+  blog: true
+
+- id: "fowler-what-is-code"
+  title: "What is Code? (Unmesh Joshi)"
+  provider: "martinfowler.com"
+  type: "article"
+  url: "https://martinfowler.com/articles/what-is-code.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.3
+  summary: "Why code still matters when a model can write it: it is also a shared model of the problem, and teams that lose it build up cognitive debt. May 2026."
+  quality: 4
+  tags: [architecture, agentic-coding, design-patterns]
+  blog: true
+
+- id: "ai-engineer-pocock-ai-coding-workflow"
+  title: "Full Walkthrough: Workflow for AI Coding (Matt Pocock)"
+  short: "Pocock: AI coding workflow"
+  provider: "AI Engineer (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=-QFHIoCo-Ko"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "A working developer walks through his whole process with a coding agent, from a rough idea through a plan to finished changes."
+  quality: 4
+  tags: [agentic-coding, spec-driven, planning]
+
+- id: "ai-engineer-new-code-sean-grove"
+  title: "The New Code (Sean Grove)"
+  short: "Grove: The New Code"
+  provider: "AI Engineer (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=8rABwKRsec4"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.4
+  summary: "A conference talk that treats the written specification, not the generated code, as the thing a team should keep, version and review."
+  quality: 4
+  tags: [spec-driven, agentic-coding, documentation]
+
+- id: "goto-kent-beck-augmented-development"
+  title: "Sustainable Augmented Development (Kent Beck, YOW! 2025)"
+  short: "Beck: augmented development"
+  provider: "GOTO Conferences (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=sMujMp4h_EY"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.8
+  summary: "The author of test-driven development on working with a coding agent without wearing out the code base or losing the ability to change it."
+  quality: 4
+  tags: [agentic-coding, tdd, refactoring]
+
+- id: "openai-codex-long-horizon-tasks"
+  title: "Run long horizon tasks with Codex"
+  short: "Long tasks with Codex"
+  provider: "OpenAI"
+  type: "article"
+  url: "https://developers.openai.com/blog/run-long-horizon-tasks-with-codex"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "How to keep a coding agent on course for hours: a specification, a plan with checked milestones, constant testing and a status log, from a 25-hour run. February 2026."
+  quality: 4
+  tags: [agentic-coding, planning, context-engineering]
+  blog: true
+
+- id: "openai-codex-goals"
+  title: "Using goals in Codex"
+  short: "Goals in Codex"
+  provider: "OpenAI Cookbook"
+  type: "tutorial"
+  url: "https://developers.openai.com/cookbook/examples/codex/goals/readme"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.75
+  summary: "Write a goal an agent cannot satisfy by cheating: state the measure, the limits that must hold and the evidence that ends the work. May 2026."
+  quality: 4
+  tags: [agentic-coding, spec-driven, evals]
+
+# ---- Agent harnesses, skills, hooks and plugins (7)
+
+- id: "claude-code-hooks-reference"
+  title: "Hooks reference (Claude Code)"
+  short: "Claude Code hooks reference"
+  provider: "Anthropic"
+  type: "article"
+  url: "https://code.claude.com/docs/en/hooks"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "Every hook event with its input, output and exit codes, for rules a coding agent must follow each time and not only when it remembers."
+  quality: 4
+  tags: [agent-harness, agentic-coding]
+  reference: true
+
+- id: "agentskills-adding-skills-support"
+  title: "How to add skills support to your agent"
+  short: "Add skills to your agent"
+  provider: "Agent Skills"
+  type: "tutorial"
+  url: "https://agentskills.io/client-implementation/adding-skills-support"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Five steps to support the Agent Skills format in an agent you build: find, parse, show, activate and keep skills in context."
+  quality: 4
+  tags: [agent-skills, agent-harness, context-engineering]
+
+- id: "trailofbits-skills-curated"
+  title: "Curated skills (Trail of Bits)"
+  provider: "Trail of Bits"
+  type: "repo"
+  url: "https://github.com/trailofbits/skills-curated"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Plugins for Claude Code and Codex that a security company read before allowing them inside, with the reasons why unreviewed skills are a risk."
+  quality: 4
+  tags: [agent-skills, agent-plugins, security]
+  reference: true
+
+- id: "github-agentic-workflows"
+  title: "GitHub Agentic Workflows (gh-aw)"
+  provider: "GitHub"
+  type: "repo"
+  url: "https://github.com/github/gh-aw"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, devops]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Write repository automation in Markdown and run an agent in GitHub Actions for triage or failed builds, read-only and sandboxed by default."
+  quality: 4
+  tags: [agentic-coding, ci-cd, agent-harness]
+
+- id: "claude-code-action"
+  title: "Claude Code Action"
+  provider: "Anthropic"
+  type: "repo"
+  url: "https://github.com/anthropics/claude-code-action"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The official GitHub Action that answers in issues and pull requests or runs a set task in your pipeline, with setup and security notes."
+  quality: 4
+  tags: [agentic-coding, ci-cd, code-review]
+
+- id: "github-mcp-server"
+  title: "GitHub MCP Server"
+  provider: "GitHub"
+  type: "tool"
+  url: "https://github.com/github/github-mcp-server"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Lets an agent read code, issues, pull requests and builds on GitHub; you choose which groups of tools it gets, including a read-only mode."
+  quality: 4
+  tags: [mcp, agentic-coding, git]
+
+- id: "anthropic-redesigning-source-control"
+  title: "Redesigning source control at Anthropic"
+  provider: "Anthropic"
+  type: "article"
+  url: "https://www.anthropic.com/research/redesigning-source-control"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, devops]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.5
+  summary: "What broke when merges grew about tenfold with agents, and how Anthropic moved its version control system in five months. October 2026."
+  quality: 4
+  tags: [git, agentic-coding, ci-cd]
+  blog: true
+
+# ---- Build your own coding agent (6)
+
+- id: "hf-tiny-agents-python"
+  title: "Tiny Agents in Python: an MCP-powered agent in about 70 lines"
+  short: "Tiny Agents in Python"
+  provider: "Hugging Face"
+  type: "tutorial"
+  url: "https://huggingface.co/blog/python-tiny-agents"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "Builds a small agent on an MCP client and shows that the agent itself is mostly a loop around tool calls. May 2025; the idea still holds."
+  quality: 4
+  tags: [mcp, agents, python]
+
+- id: "rasbt-mini-coding-agent"
+  title: "Mini-Coding-Agent (Sebastian Raschka)"
+  provider: "Sebastian Raschka"
+  type: "repo"
+  url: "https://github.com/rasbt/mini-coding-agent"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "One readable Python file with the parts of a coding agent: workspace context, prompt, tools, approvals, memory and limited delegation. Uses local models through Ollama."
+  quality: 4
+  tags: [agent-harness, agentic-coding, python, context-engineering]
+
+- id: "fcc-build-ai-coding-agent-python"
+  title: "Build an AI Coding Agent in Python (Lane Wagner)"
+  short: "Build a coding agent"
+  provider: "freeCodeCamp and Boot.dev"
+  type: "course"
+  url: "https://www.freecodecamp.org/news/build-an-ai-coding-agent-in-python/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "A two-hour video course: write the loop and the tools to read, write and run files, then let your agent repair a broken program. September 2025; model names may have changed."
+  quality: 4
+  tags: [agents, agentic-coding, python, practice]
+
+- id: "claude-agent-sdk-quickstart"
+  title: "Claude Agent SDK: quickstart"
+  provider: "Anthropic"
+  type: "tutorial"
+  url: "https://code.claude.com/docs/en/agent-sdk/quickstart"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, ai]
+  level: "intermediate"
+  cost: "free"
+  note: "Free guide; needs a Claude Console API key, which is billed by use"
+  estHours: 1.5
+  summary: "Build an agent in Python or TypeScript that reads a file, finds the bugs and fixes them without you running the tools yourself."
+  quality: 4
+  tags: [agents, agentic-coding, python, typescript]
+
+- id: "building-with-claude-api-coursera"
+  title: "Building with the Claude API"
+  short: "Building with the Claude API"
+  provider: "Anthropic (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/building-with-the-claude-api"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "Seven modules with 14 graded assignments on calling a model from code: prompts, evaluation, tool use, retrieval, MCP and agents."
+  quality: 4
+  tags: [agents, mcp, evals, python]
+
+# ---- Evaluating agents and reviewing what they write (7)
+
+- id: "claude-code-review-customize"
+  title: "Customize Code Review (REVIEW.md and CLAUDE.md)"
+  short: "Customize AI code review"
+  provider: "Anthropic"
+  type: "article"
+  url: "https://code.claude.com/docs/en/code-review-customize"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  note: "Free guide; the hosted reviewer needs a Claude Team or Enterprise plan"
+  estHours: 0.5
+  summary: "Tune an automatic reviewer so that people keep reading it: set severity, skip paths, add your own checks and cut noise."
+  quality: 4
+  tags: [code-review, agentic-coding]
+
+- id: "claude-code-review-eval-builder"
+  title: "Test and tune code review with /eval-builder"
+  short: "Code review eval builder"
+  provider: "Anthropic"
+  type: "tutorial"
+  url: "https://code.claude.com/docs/en/eval-builder"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  note: "Free guide; needs a paid Claude plan (API keys do not work); public beta"
+  estHours: 2
+  summary: "Build a small evaluation from bugs your team already shipped and measure which of them an AI reviewer would have caught."
+  quality: 4
+  tags: [agent-evals, code-review, evals]
+
+- id: "github-skills-copilot-code-review"
+  title: "Copilot code review exercise"
+  provider: "GitHub Skills"
+  type: "practice"
+  url: "https://github.com/skills/copilot-code-review"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 1
+  summary: "Under an hour on a sample school website: ask for a review in the editor and on a pull request, adjust its rules, then make it automatic."
+  quality: 4
+  tags: [code-review, agentic-coding, practice]
+
+- id: "openai-agent-improvement-loop"
+  title: "Agent improvement loop: traces to evals"
+  short: "Agent improvement loop"
+  provider: "OpenAI Cookbook"
+  type: "tutorial"
+  url: "https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement/guides/agent_improvement_loop/readme"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Take real traces, add human and model feedback, turn that into evaluations and use them to choose the next change to an agent. May 2026."
+  quality: 4
+  tags: [agent-evals, agents, evals]
+
+- id: "openai-reporting-parity-codex"
+  title: "Modernizing your Codebase with Codex"
+  short: "Parity checks for rewrites"
+  provider: "OpenAI Cookbook"
+  type: "tutorial"
+  url: "https://developers.openai.com/cookbook/examples/codex/reporting_parity/readme"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "A rewritten job gives the right total while single accounts are a cent off: build parity checks that find it, with a COBOL pilot as the example."
+  quality: 4
+  tags: [testing, refactoring, agentic-coding]
+
+- id: "arxiv-human-to-agentic-code-review"
+  title: "From Human-Centric to Agentic Code Review"
+  short: "Human to agentic review"
+  provider: "arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/2607.13196"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "A study of 1.02 million pull requests in 207 GitHub projects as review moved from people to language models and then to agents (2026)."
+  quality: 4
+  tags: [code-review, agentic-coding, evaluation]
+
+- id: "arxiv-who-pays-review-cost"
+  title: "Who Pays the Review Cost? Triage, Fairness, and Accountability in AI-authored Pull Requests"
+  short: "Who pays the review cost?"
+  provider: "arXiv"
+  type: "paper"
+  url: "https://arxiv.org/abs/2610.11179"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.5
+  summary: "What 239 practitioners in 31 countries ask of a pull request written by AI: narrow scope, a reason, evidence and a person who owns it (2026)."
+  quality: 4
+  tags: [code-review, agentic-coding, open-source]
+
+# ---- Security of coding agents and their tools (8)
+
+- id: "claude-code-security"
+  title: "Claude Code security"
+  provider: "Anthropic"
+  type: "article"
+  url: "https://code.claude.com/docs/en/security"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "The protections in a coding agent, the risks they do not remove such as prompt injection, and the habits that are left to you."
+  quality: 4
+  tags: [agent-safety, security, agentic-coding]
+
+- id: "claude-code-permission-modes"
+  title: "Choose a permission mode (Claude Code)"
+  short: "Permission modes"
+  provider: "Anthropic"
+  type: "article"
+  url: "https://code.claude.com/docs/en/permission-modes"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "What each permission mode lets the agent do without asking, how to switch, and which one suits which kind of work."
+  quality: 4
+  tags: [agent-safety, agentic-coding]
+
+- id: "claude-code-sandbox-environments"
+  title: "Choose a sandbox environment for an agent"
+  short: "Agent sandbox options"
+  provider: "Anthropic"
+  type: "article"
+  url: "https://code.claude.com/docs/en/sandbox-environments"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, devops]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.75
+  summary: "Compares a sandboxed shell, a sandbox runtime, dev containers, Docker and virtual machines by the threat each one really stops."
+  quality: 4
+  tags: [agent-safety, security, containers]
+
+- id: "claude-code-plugin-security"
+  title: "Plugin security: decide whether to trust a plugin"
+  short: "Plugin security"
+  provider: "Anthropic"
+  type: "article"
+  url: "https://code.claude.com/docs/en/plugins/security"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.4
+  summary: "What a plugin can do on your computer, how to read one before you install it, and how to remove it."
+  quality: 4
+  tags: [agent-plugins, security, agent-safety]
+
+- id: "owasp-mcp-top-10"
+  title: "OWASP MCP Top 10"
+  provider: "OWASP"
+  type: "article"
+  url: "https://owasp.org/projects/mcp-top-10"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.5
+  summary: "The ten main risks of systems built on the Model Context Protocol, each with ways to prevent it. The 2025 list, still a beta release, so check for changes."
+  quality: 4
+  tags: [mcp, security, agent-safety]
+
+- id: "owasp-aisvs"
+  title: "OWASP AI Security Verification Standard (AISVS)"
+  short: "OWASP AISVS"
+  provider: "OWASP"
+  type: "article"
+  url: "https://github.com/OWASP/AISVS"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "Security requirements for AI systems written so that each one can be tested, in the style of the ASVS. Version 1, 2026."
+  quality: 4
+  tags: [security, agent-safety, evals]
+  reference: true
+
+- id: "fowler-agent-supply-chain-attack-surface"
+  title: "Coding assistants threaten the software supply chain"
+  short: "Agents and supply chain"
+  provider: "martinfowler.com"
+  type: "article"
+  url: "https://martinfowler.com/articles/exploring-gen-ai/software-supply-chain-attack-surface.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.3
+  summary: "Jim Gumbley and Lilly Ryan explain how instruction files, MCP servers and broad permissions open new ways into a build. May 2025."
+  quality: 4
+  tags: [supply-chain, security, agentic-coding]
+  blog: true
+
+- id: "lf-lfd126-find-fix-vulnerabilities-ai"
+  title: "Finding and Fixing Vulnerabilities Using AI (LFD126)"
+  short: "LFD126: fix bugs with AI"
+  provider: "Linux Foundation"
+  type: "course"
+  url: "https://training.linuxfoundation.org/training/finding-and-fixing-vulnerabilities-using-ai-lfd126/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "A free four-hour course: prepare code for AI analysis, then find, confirm, sort and fix vulnerabilities, allowing for answers that differ each time."
+  quality: 4
+  tags: [security, debugging, agentic-coding]
+
+# ---- Git in teams and code review (8)
+
+- id: "git-cheat-sheet-official"
+  title: "Git Cheat Sheet"
+  provider: "Git project"
+  type: "article"
+  url: "https://git-scm.com/cheat-sheet"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "The everyday commands on one official page, grouped by what you want to do: commit, branch, undo, combine and search history."
+  quality: 4
+  tags: [git, beginner-path]
+  reference: true
+
+- id: "git-gitworkflows-manual"
+  title: "gitworkflows: recommended workflows with Git"
+  short: "gitworkflows manual"
+  provider: "Git project"
+  type: "article"
+  url: "https://git-scm.com/docs/gitworkflows"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "The workflow the Git project uses for itself, with the reasons: small separate changes, topic branches, merging upwards and throw-away integration."
+  quality: 4
+  tags: [git, open-source]
+
+- id: "msl-manage-project-lifecycle-github"
+  title: "Manage the lifecycle of your projects on GitHub"
+  short: "Project lifecycle on GitHub"
+  provider: "Microsoft Learn and GitHub"
+  type: "course"
+  url: "https://learn.microsoft.com/en-us/training/paths/manage-project-lifecycle-github/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6.5
+  summary: "Six modules on team work in GitHub: releases, pull requests, merge conflicts, automation with GitHub Apps and searching history."
+  quality: 4
+  tags: [git, code-review, planning]
+
+- id: "gds-way"
+  title: "The GDS Way"
+  provider: "UK Government Digital Service"
+  type: "article"
+  url: "https://github.com/alphagov/gds-way"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "How one government team builds software, with a review date on each page: pull requests, code review, testing, technical debt and architecture decisions."
+  quality: 4
+  tags: [code-review, testing, architecture, tdd]
+
+- id: "greiler-code-review-checklist"
+  title: "Code Review Checklist (Michaela Greiler)"
+  short: "Greiler review checklist"
+  provider: "Michaela Greiler"
+  type: "article"
+  url: "https://github.com/mgreiler/code-review-checklist"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "Questions to ask about a change, grouped by implementation, bugs, tests, security, readability and more, from a code review researcher."
+  quality: 4
+  tags: [code-review, practice]
+
+- id: "codurance-gee-code-review-best-practices"
+  title: "Code Review Best Practices (Trisha Gee, SCLConf 2018)"
+  short: "Gee: code review practices"
+  provider: "Codurance (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=jXi8h44cbQA"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.75
+  summary: "A talk on agreeing first why your team reviews code, and then deciding what to check, who checks it and when a review is finished."
+  quality: 4
+  tags: [code-review, leadership]
+
+- id: "railsconf-strong-code-review-culture"
+  title: "Implementing a Strong Code-Review Culture (RailsConf 2015)"
+  short: "Code-review culture talk"
+  provider: "Confreaks (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=PJjmw9TRB7s"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 0.7
+  summary: "A much-shared talk on giving context to reviewers and asking questions in place of orders, so that review teaches and does not hurt."
+  quality: 4
+  tags: [code-review, leadership]
+
+- id: "msr-characteristics-useful-code-reviews"
+  title: "Characteristics of Useful Code Reviews (Bosu, Greiler and Bird)"
+  short: "Useful code reviews study"
+  provider: "Microsoft Research"
+  type: "paper"
+  url: "https://www.microsoft.com/en-us/research/publication/characteristics-of-useful-code-reviews-an-empirical-study-at-microsoft/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.5
+  summary: "A study of 1.5 million review comments at Microsoft that shows which comments authors act on and how reviewer experience matters (2015)."
+  quality: 4
+  tags: [code-review, evaluation]
+
+# ---- Testing, test-driven development and refactoring (12)
+
+- id: "msl-test-python-pytest"
+  title: "Testing with Pytest"
+  provider: "Microsoft Learn"
+  type: "tutorial"
+  url: "https://learn.microsoft.com/en-us/training/modules/test-python-with-pytest/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "First tests in Python: plain assert, readable failures, and functions, classes and methods for grouping tests. Updated October 2026."
+  quality: 4
+  tags: [testing, python, beginner-path]
+
+- id: "goldbergyoni-javascript-testing-best-practices"
+  title: "JavaScript and Node.js Testing Best Practices"
+  short: "JS testing best practices"
+  provider: "Yoni Goldberg"
+  type: "article"
+  url: "https://github.com/goldbergyoni/javascript-testing-best-practices"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "More than 50 numbered practices with good and bad examples, for backend, frontend and pipelines. Last updated in 2023; check the tool names."
+  quality: 4
+  tags: [testing, javascript, ci-cd]
+
+- id: "fowler-deterministic-simulation-testing"
+  title: "Deterministic Simulation Testing (Unmesh Joshi)"
+  short: "Simulation testing"
+  provider: "martinfowler.com"
+  type: "article"
+  url: "https://martinfowler.com/articles/deterministic-simulation-testing.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Run a distributed system in one repeatable simulation with controlled time, network and failures; built up step by step in code. November 2026."
+  quality: 4
+  tags: [testing, distributed-systems, property-based-testing]
+
+- id: "mutmut"
+  title: "mutmut: mutation testing for Python"
+  short: "mutmut"
+  provider: "mutmut project"
+  type: "tool"
+  url: "https://github.com/boxed/mutmut"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Changes your code in small ways and reports which changes no test noticed, so that you find weak tests and not only uncovered lines."
+  quality: 4
+  tags: [mutation-testing, testing, python]
+
+- id: "pitest"
+  title: "PIT: mutation testing for Java"
+  short: "PIT (pitest)"
+  provider: "PIT project"
+  type: "tool"
+  url: "https://github.com/hcoles/pitest"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The mutation testing system most used on the JVM: runs from Maven, Gradle or the command line and shows each surviving mutant."
+  quality: 4
+  tags: [mutation-testing, testing, java]
+
+- id: "cargo-mutants"
+  title: "cargo-mutants: mutation testing for Rust"
+  short: "cargo-mutants"
+  provider: "Martin Pool"
+  type: "tool"
+  url: "https://github.com/sourcefrog/cargo-mutants"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "Finds places in a Rust project where a bug could be added without any test failing; needs no change to the source."
+  quality: 4
+  tags: [mutation-testing, testing, rust]
+
+- id: "cyber-dojo"
+  title: "cyber-dojo"
+  provider: "cyber-dojo Foundation"
+  type: "practice"
+  url: "https://github.com/cyber-dojo/cyber-dojo"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 5
+  summary: "A place to practise test-driven development alone or in a group, in many languages, made for going slowly and improving. This is the project page with the links."
+  quality: 4
+  tags: [tdd, testing, practice]
+
+- id: "bache-yatzy-refactoring-kata"
+  title: "Yatzy Refactoring Kata"
+  provider: "Emily Bache"
+  type: "practice"
+  url: "https://github.com/emilybache/Yatzy-Refactoring-Kata"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "A small dice-scoring program in many languages, with tests and plenty of code smells: a first refactoring exercise, with a code reading task too."
+  quality: 4
+  tags: [refactoring, practice, testing]
+
+- id: "bache-supermarket-receipt-kata"
+  title: "Supermarket Receipt Refactoring Kata"
+  short: "Supermarket Receipt kata"
+  provider: "Emily Bache"
+  type: "practice"
+  url: "https://github.com/emilybache/SupermarketReceipt-Refactoring-Kata"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Write tests for existing code, refactor it, then add product bundles and an HTML receipt: the full cycle on one small program."
+  quality: 4
+  tags: [refactoring, testing, practice]
+
+- id: "bache-racing-car-katas"
+  title: "Racing Car Katas"
+  provider: "Emily Bache"
+  type: "practice"
+  url: "https://github.com/emilybache/Racing-Car-Katas"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Five small exercises on code that is hard to test because of its design; use the SOLID principles to change it until tests are easy to write. Three now also have their own repositories, linked from the page."
+  quality: 4
+  tags: [tdd, refactoring, oop, practice]
+
+- id: "fowler-preparatory-refactoring-example"
+  title: "An example of preparatory refactoring (Martin Fowler)"
+  short: "Preparatory refactoring"
+  provider: "martinfowler.com"
+  type: "article"
+  url: "https://martinfowler.com/articles/preparatory-refactoring-example.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Make the change easy, then make the easy change: one real feature added to real code, with every step shown."
+  quality: 4
+  tags: [refactoring, testing]
+  blog: true
+
+- id: "fowler-refactoring-video-store-js"
+  title: "Refactoring a JavaScript video store (Martin Fowler)"
+  short: "Refactoring a video store"
+  provider: "martinfowler.com"
+  type: "article"
+  url: "https://martinfowler.com/articles/refactoring-video-store-js/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "The first example of the Refactoring book, rewritten in JavaScript and taken four different ways, with a comparison at the end."
+  quality: 4
+  tags: [refactoring, javascript, design-patterns]
+
+# ---- Requirements, product thinking, planning and estimation (6)
+
+- id: "lf-lfd141-it-specification-basics"
+  title: "IT Specification Basics for New Developers (LFD141)"
+  short: "LFD141: IT specifications"
+  provider: "Linux Foundation"
+  type: "course"
+  url: "https://training.linuxfoundation.org/training/it-specification-basics-for-new-developers-lfd141/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 15
+  summary: "A free beginner course with labs on writing a specification: research, requirements, quality needs, checking and upkeep, with case studies."
+  quality: 4
+  tags: [requirements, spec-driven, planning, documentation]
+
+- id: "mendez-requirements-engineering-lectures"
+  title: "Requirements Engineering Lectures (Daniel Mendez)"
+  short: "Requirements Engineering"
+  provider: "Daniel Mendez (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/playlist?list=PLw1MU5ch0GrUHaS7qwYbGeUjME4m6QZNm"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6.8
+  summary: "Eight university lectures, nearly seven hours: elicitation, functional and quality requirements, checking them and managing change."
+  quality: 4
+  tags: [requirements, planning, documentation]
+
+- id: "alberta-intro-software-product-management"
+  title: "Introduction to Software Product Management"
+  short: "Intro to software PM"
+  provider: "University of Alberta (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/introduction-to-software-product-management"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, business]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 5
+  summary: "A five-hour first course on what a software product manager does and how products, processes and people fit together."
+  quality: 4
+  tags: [planning, management]
+
+- id: "alberta-software-processes-agile"
+  title: "Software Processes and Agile Practices"
+  short: "Processes and Agile"
+  provider: "University of Alberta (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/software-processes-and-agile-practices"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 8
+  summary: "Compares process models from waterfall to Scrum and Kanban, so that you can say why a team works as it does."
+  quality: 4
+  tags: [planning, management]
+
+- id: "18f-guides"
+  title: "18F Guides"
+  provider: "18F (US General Services Administration)"
+  type: "article"
+  url: "https://github.com/18F/guides"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, business]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "Plain guides from a US government software team on product, user research methods, engineering, agile and hiring. 18F closed in 2025, so they are no longer updated."
+  quality: 4
+  tags: [planning, management, interview]
+
+- id: "fowler-products-over-projects"
+  title: "Products Over Projects (Sriram Narayan)"
+  provider: "martinfowler.com"
+  type: "article"
+  url: "https://martinfowler.com/articles/products-over-projects.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, business]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.75
+  summary: "Why long-lived teams that own a problem do better than teams built for one project, with the difficulties stated fairly."
+  quality: 4
+  tags: [management, strategy, leadership]
+  blog: true
+
+# ---- Architecture decisions, documentation and open source (7)
+
+- id: "aws-adr-process"
+  title: "Using architectural decision records to streamline decision-making during development"
+  short: "AWS: decision records"
+  provider: "AWS Prescriptive Guidance"
+  type: "article"
+  url: "https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/introduction.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "A process for proposing, reviewing, accepting and replacing architecture decision records in a team, with an example record."
+  quality: 4
+  tags: [architecture, documentation]
+
+- id: "microsoft-writing-style-guide"
+  title: "Microsoft Writing Style Guide"
+  provider: "Microsoft"
+  type: "article"
+  url: "https://learn.microsoft.com/en-us/style-guide/welcome/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "A standard reference for technical writing in English: voice, procedures, headings, global readers, accessibility and a long word list."
+  quality: 4
+  tags: [documentation, accessibility]
+  reference: true
+
+- id: "lf-lfc111-technical-documentation"
+  title: "Open Source Technical Documentation Essentials (LFC111)"
+  short: "LFC111: documentation"
+  provider: "Linux Foundation"
+  type: "course"
+  url: "https://training.linuxfoundation.org/training/open-source-technical-documentation-essentials-lfc111/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "A free course of three to four hours on documentation for software people use through an API: readers, content, quality and the work needed to keep it up."
+  quality: 4
+  tags: [documentation, api-design, open-source]
+
+- id: "standard-readme"
+  title: "Standard Readme"
+  provider: "Richard Littauer"
+  type: "article"
+  url: "https://github.com/RichardLitt/standard-readme"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "A specification for README files, with examples that say which sections belong, in what order and what each must answer."
+  quality: 4
+  tags: [documentation, open-source]
+
+- id: "github-skills-communicate-markdown"
+  title: "Communicate using Markdown"
+  short: "Markdown exercise"
+  provider: "GitHub Skills"
+  type: "practice"
+  url: "https://github.com/skills/communicate-using-markdown"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "An exercise of under an hour for new GitHub users: headings, images, code examples and task lists in a real pull request."
+  quality: 4
+  tags: [documentation, git, beginner-path, practice]
+
+- id: "msl-community-driven-projects-github"
+  title: "Build community-driven software projects on GitHub"
+  short: "Community projects, GitHub"
+  provider: "Microsoft Learn and GitHub"
+  type: "course"
+  url: "https://learn.microsoft.com/en-us/training/paths/build-community-driven-projects-github/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 6.5
+  summary: "Seven beginner modules on starting, hosting, securing and contributing to open-source and inner-source projects."
+  quality: 4
+  tags: [open-source, git]
+
+- id: "lf-open-source-licensing-basics"
+  title: "Open Source Licensing Basics for Software Developers"
+  short: "Open source licensing"
+  provider: "Linux Foundation"
+  type: "course"
+  url: "https://training.linuxfoundation.org/training/open-source-licensing-basics-for-software-developers/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "A free two-hour course on licences, copyright and file notices, for developers who use open code or send changes to it."
+  quality: 4
+  tags: [open-source, law]
+
+# ---- Interviews, portfolio and career (8)
+
+- id: "fcc-coding-interview-prep"
+  title: "Coding Interview Prep"
+  provider: "freeCodeCamp"
+  type: "practice"
+  url: "https://www.freecodecamp.org/learn/coding-interview-prep/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 60
+  summary: "Free exercises that run in the browser: algorithms, 46 data structure tasks and 20 take-home projects."
+  quality: 4
+  tags: [interview, algorithms, data-structures, practice]
+
+- id: "meta-coding-interview-preparation"
+  title: "Coding Interview Preparation"
+  provider: "Meta (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/coding-interview-preparation"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 10
+  summary: "Ten hours with 12 assignments on how the interview works, what to say while you solve, and the basic data structures and algorithms behind it."
+  quality: 4
+  tags: [interview, algorithms, data-structures]
+
+- id: "google-example-coding-interview"
+  title: "Example Coding/Engineering Interview"
+  short: "Google example interview"
+  provider: "Life at Google (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=XKu_SEDAykw"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "Google engineers act out a coding interview so that you can see how to ask questions, think aloud and test your own answer."
+  quality: 4
+  tags: [interview, algorithms]
+
+- id: "h5bp-frontend-interview-questions"
+  title: "Front-end Developer Interview Questions"
+  short: "Front-end questions"
+  provider: "H5BP"
+  type: "problems"
+  url: "https://github.com/h5bp/Front-end-Developer-Interview-Questions"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "A long-lived list of questions on HTML, CSS, JavaScript, testing, performance and networks, given without answers so that you have to prepare your own."
+  quality: 4
+  tags: [interview, frontend, javascript]
+
+- id: "fcc-web-developer-job-search-handbook"
+  title: "The Ultimate Web Developer Job Search Handbook"
+  short: "Developer job search"
+  provider: "freeCodeCamp"
+  type: "article"
+  url: "https://www.freecodecamp.org/news/the-ultimate-web-developer-job-search-handbook/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [career, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "One developer's account of the whole search in order: skill gaps, portfolio, CV, cover letter, LinkedIn, applications, interviews and the offer. It promotes the author's own toolkit, which you do not need. February 2026."
+  quality: 4
+  tags: [career, interview]
+
+- id: "fcc-resume-that-works"
+  title: "How to Write a Developer Résumé Hiring Managers Will Actually Read (Megan Kaczanowski)"
+  short: "A resume that works"
+  provider: "freeCodeCamp"
+  type: "article"
+  url: "https://www.freecodecamp.org/news/how-to-write-a-resume-that-works/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [career, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "Section-by-section advice for a technical CV from someone who has reviewed many: what to put first, what to leave out and how to write what you achieved. August 2020."
+  quality: 4
+  tags: [career, interview]
+
+- id: "basecamp-employee-handbook"
+  title: "37signals Employee Handbook"
+  short: "37signals handbook"
+  provider: "37signals"
+  type: "article"
+  url: "https://github.com/basecamp/handbook"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [career, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "A real software company writes down how it works, including what it expects of a junior, senior, lead and principal programmer."
+  quality: 4
+  tags: [career, staff-level]
+
+# ---- Technical leadership and engineering management (9)
+
+- id: "leaddev-first-time-tech-lead"
+  title: "Finding success with a first-time tech lead (Bekah Suttner Cheek, LeadDev 2022)"
+  short: "First-time tech lead"
+  provider: "LeadDev (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=WHLruUE7EEg"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, business]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.4
+  summary: "A short conference talk on how a first-time tech lead can succeed in the role. LeadDev San Francisco, 2022."
+  quality: 4
+  tags: [leadership, career]
+
+- id: "leaddev-magic-of-one-on-ones"
+  title: "The team-changing magic of 1:1s (Adrienne Lowe, LeadDev 2018)"
+  short: "Lowe: 1:1s"
+  provider: "LeadDev (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=_RoD3s-Ncnk"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, business]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "How to run regular one-to-one meetings that are about the person and not the status report."
+  quality: 4
+  tags: [management, leadership]
+
+- id: "srecon-engineer-manager-pendulum"
+  title: "The Engineer/Manager Pendulum Goes Mainstream (Charity Majors, SREcon23)"
+  short: "Engineer/manager pendulum"
+  provider: "USENIX (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=wixbxvSxOdo"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, business]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.7
+  summary: "Why moving between engineering and management more than once can be a good career, and what companies must change to allow it."
+  quality: 4
+  tags: [leadership, career, staff-level]
+
+- id: "boulder-leading-technical-teams"
+  title: "Principles of Leadership: Leading Technical Teams"
+  short: "Leading Technical Teams"
+  provider: "University of Colorado Boulder (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/principles-of-leadership-leading-technical-teams"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [business, swe]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 26
+  summary: "Three courses for engineers who start to lead: knowing yourself, leading a team and working through others."
+  quality: 4
+  tags: [leadership, management]
+
+- id: "fowler-healthy-peer-feedback"
+  title: "Healthy Feedback (Anuja Karnik and Sumeet Gayathri Moghe)"
+  short: "Healthy peer feedback"
+  provider: "martinfowler.com"
+  type: "article"
+  url: "https://martinfowler.com/articles/healthy-peer-feedback.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, business]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "First principles, steps for giving and receiving feedback among colleagues, and the habits that spoil it. September 2026."
+  quality: 4
+  tags: [leadership, management]
+  blog: true
+
+- id: "fowler-developer-effectiveness"
+  title: "Maximizing Developer Effectiveness (Tim Cochran)"
+  short: "Developer effectiveness"
+  provider: "martinfowler.com"
+  type: "article"
+  url: "https://martinfowler.com/articles/developer-effectiveness.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, business]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.5
+  summary: "Improve the small feedback loops a developer goes through hundreds of times a day; cases from Spotify and Etsy."
+  quality: 4
+  tags: [leadership, management, ci-cd]
+  blog: true
+
+- id: "fowler-measuring-developer-productivity-humans"
+  title: "Measuring Developer Productivity via Humans (Abi Noda and Tim Cochran)"
+  short: "Measuring productivity"
+  provider: "martinfowler.com"
+  type: "article"
+  url: "https://martinfowler.com/articles/measuring-developer-productivity-humans.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, business]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.5
+  summary: "Why surveys belong beside system data, how to write and run one, and how to use both kinds of number together."
+  quality: 4
+  tags: [management, leadership, evaluation]
+  blog: true
+
+- id: "fowler-appropriate-use-of-metrics"
+  title: "An Appropriate Use of Metrics (Patrick Kua)"
+  provider: "martinfowler.com"
+  type: "article"
+  url: "https://martinfowler.com/articles/useOfMetrics.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, business]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "How a target turns a useful number into a harmful one, and four guidelines for measuring a team without that."
+  quality: 4
+  tags: [management, leadership]
+  blog: true
+
+- id: "lf-lfd125-security-development-managers"
+  title: "Security for Software Development Managers (LFD125)"
+  short: "LFD125: managers, security"
+  provider: "Linux Foundation"
+  type: "course"
+  url: "https://training.linuxfoundation.org/training/security-for-software-development-managers-lfd125/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, business]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "A free course of one to two hours: what a manager of developers must know and do so that the team ships safer software."
+  quality: 4
+  tags: [security, management, leadership]
+
+# ---- Ethics and professional responsibility (5)
+
+- id: "lf-lfc104-ethics-open-source"
+  title: "Ethics for Open Source Development (LFC104)"
+  short: "LFC104: ethics"
+  provider: "Linux Foundation"
+  type: "course"
+  url: "https://training.linuxfoundation.org/training/ethics-for-open-source-development-lfc104/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, society]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "A free course of two to three hours that gives developers and product managers a repeatable way to find and reduce harm in a design."
+  quality: 4
+  tags: [ethics, open-source]
+
+- id: "tue-ethics-technology-engineering"
+  title: "Ethics, Technology and Engineering"
+  short: "Ethics for engineers"
+  provider: "Eindhoven University of Technology (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/ethics-technology-engineering"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, society]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 20
+  summary: "A 20-hour course with 42 assignments: responsibility, codes of conduct, ethical theories and a method for working through a case."
+  quality: 4
+  tags: [ethics]
+
+- id: "mit-24131-ethics-of-technology"
+  title: "24.131 Ethics of Technology (MIT, Spring 2023)"
+  short: "MIT 24.131 Ethics of Tech"
+  provider: "MIT OpenCourseWare"
+  type: "course"
+  url: "https://ocw.mit.edu/courses/24-131-ethics-of-technology-spring-2023/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, society]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "A philosophy course with readings and written assignments on privacy, algorithmic bias, automation, artificial intelligence and democracy."
+  quality: 4
+  tags: [ethics, law]
+
+- id: "deon-ethics-checklist"
+  title: "Deon: an ethics checklist for data projects"
+  short: "Deon ethics checklist"
+  provider: "DrivenData"
+  type: "tool"
+  url: "https://github.com/drivendataorg/deon"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, ai]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Adds an ethics checklist to a project from the command line; each item comes with real cases in which someone skipped it."
+  quality: 4
+  tags: [ethics, machine-learning]
+
+# ---- Certifications: AI-assisted development and agents (6)
+
+- id: "cert-github-agentic-ai-developer"
+  title: "GitHub Certified: Agentic AI Developer (GH-600)"
+  short: "GH-600 Agentic AI Developer"
+  provider: "Microsoft and GitHub"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/agentic-ai-developer/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 30
+  summary: "Shows you can run, supervise and govern coding agents in real delivery work on GitHub, with MCP, custom agents and reviews; a 120-minute exam."
+  quality: 4
+  tags: [certification, agentic-coding, mcp, agent-safety]
+
+- id: "cert-azure-multi-agent-expert"
+  title: "Multi-Agent AI Solutions Expert (AI-500)"
+  short: "AI-500 Multi-Agent Expert"
+  provider: "Microsoft"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/multi-agent-ai-solutions-expert/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, architecture]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 80
+  summary: "Expert level: design and run multi-agent systems in production with Foundry, MCP and LangGraph. You must first hold Azure AI Apps and Agents Developer Associate (AI-103)."
+  quality: 4
+  tags: [certification, multi-agent, mcp, cloud]
+
+- id: "cert-gcp-agentic-architect"
+  title: "Professional Agentic Architect"
+  short: "GCP Agentic Architect"
+  provider: "Google Cloud"
+  type: "cert"
+  url: "https://cloud.google.com/learn/certification/agentic-architect"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, ai]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 80
+  summary: "Shows you can design and manage agent workflows on Google Cloud; a $200 exam, then hands-on labs; valid for one year, for people with three or more years of experience."
+  quality: 4
+  tags: [certification, agents, system-design, cloud]
+
+- id: "cert-lf-saia"
+  title: "Secure AI Associate (SAIA)"
+  short: "SAIA Secure AI Associate"
+  provider: "Linux Foundation"
+  type: "cert"
+  url: "https://training.linuxfoundation.org/certification/secure-ai-associate-saia/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, devops]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 35
+  summary: "Shows you can protect AI data, models, pipelines and supply chains; a 90-minute online multiple-choice exam, $250."
+  quality: 4
+  tags: [certification, security, machine-learning, supply-chain]
+
+- id: "applied-skill-app-development-copilot"
+  title: "Applied Skills: Accelerate AI-assisted development by using GitHub Copilot"
+  short: "Applied Skills: Copilot apps"
+  provider: "Microsoft"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/applied-skills/accelerate-app-development-by-using-github-copilot/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "An interactive lab in place of an exam: explain, document, build, test and refactor a C# app with Copilot. The page names no fee."
+  quality: 4
+  tags: [certification, agentic-coding, testing, csharp]
+  after: [msl-ai-assisted-development-copilot]
+
+# ---- Certifications: cloud, Kubernetes, databases, security and open source (10)
+
+- id: "cert-azure-ai-cloud-developer"
+  title: "Azure AI Cloud Developer Associate (AI-200)"
+  short: "AI-200 AI Cloud Developer"
+  provider: "Microsoft"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-cloud-developer-associate/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 50
+  summary: "Shows you can build and run back-end services for AI solutions on Azure; a 120-minute exam. For developers now that AZ-204 is retired."
+  quality: 4
+  tags: [certification, cloud, backend, containers]
+
+- id: "cert-azure-database-administrator"
+  title: "Azure Database Administrator Associate (DP-300)"
+  short: "DP-300 Database Admin"
+  provider: "Microsoft"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-database-administrator-associate/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, devops]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 50
+  summary: "Shows you can run SQL Server and Azure SQL: security, performance, automation and recovery; a 100-minute exam."
+  quality: 4
+  tags: [certification, databases, cloud, performance]
+
+- id: "cert-sql-ai-developer-dp800"
+  title: "SQL AI Developer Associate (DP-800)"
+  short: "DP-800 AI databases"
+  provider: "Microsoft"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/developing-ai-enabled-database-solutions/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 45
+  summary: "Shows you can develop with T-SQL across Microsoft SQL platforms and add AI features to a database; a 120-minute exam. The English exam changes on 14 January 2027, so read the study guide first."
+  quality: 4
+  tags: [certification, databases]
+
+- id: "cert-cybersecurity-architect-expert"
+  title: "Cybersecurity Architect Expert (SC-100)"
+  short: "SC-100 Security Architect"
+  provider: "Microsoft"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/cybersecurity-architect-expert/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, devops]
+  level: "advanced"
+  cost: "paid"
+  note: "Paid"
+  estHours: 70
+  summary: "Expert level: turn a security strategy into designs for identity, data, applications and operations. Needs an associate security certification first."
+  quality: 4
+  tags: [certification, security, architecture, cloud]
+
+- id: "cert-github-advanced-security"
+  title: "GitHub Advanced Security (GH-500)"
+  short: "GH-500 Advanced Security"
+  provider: "Microsoft and GitHub"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/github-advanced-security/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, devops]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 25
+  summary: "Shows you can set up and use secret scanning, dependency checks and CodeQL on GitHub; a 100-minute exam."
+  quality: 4
+  tags: [certification, security, ci-cd, supply-chain]
+  after: [cert-github-foundations]
+
+- id: "cert-azure-cosmos-db-developer"
+  title: "Azure Cosmos DB AI Developer Associate (DP-420)"
+  short: "DP-420 Cosmos DB"
+  provider: "Microsoft"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-cosmos-db-developer-specialty/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 45
+  summary: "Shows you can model, query, distribute and tune data in Azure Cosmos DB and use it for retrieval and agent memory; a 100-minute exam for C# or Python developers. Renamed from a Specialty in October 2026."
+  quality: 4
+  tags: [certification, databases, distributed-systems, cloud]
+
+- id: "cert-github-administration"
+  title: "GitHub Administration (GH-100)"
+  short: "GH-100 Administration"
+  provider: "Microsoft and GitHub"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/github-administration/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 25
+  summary: "Shows you can run GitHub for an organisation: accounts, permissions, policies and compliance in GitHub Enterprise; a 100-minute exam."
+  quality: 4
+  tags: [certification, git, auth]
+  after: [cert-github-foundations]
+
+- id: "cert-lf-kca"
+  title: "Kyverno Certified Associate (KCA)"
+  short: "KCA Kyverno"
+  provider: "Linux Foundation and CNCF"
+  type: "cert"
+  url: "https://training.linuxfoundation.org/certification/kyverno-certified-associate-kca/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 30
+  summary: "Shows you can write and apply policy as code in Kubernetes with Kyverno; a 90-minute online multiple-choice exam, $250."
+  quality: 4
+  tags: [certification, kubernetes, security]
+  after: [cert-lf-kcna]
+
+- id: "cert-lf-osca"
+  title: "OpenSearch Certified Associate (OSCA)"
+  short: "OSCA OpenSearch"
+  provider: "Linux Foundation"
+  type: "cert"
+  url: "https://training.linuxfoundation.org/certification/opensearch-certified-associate/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 30
+  summary: "Shows you can search, observe and secure data with an OpenSearch cluster; an online multiple-choice exam, $250. On sale since November 2026, but exam dates open only at the end of January 2027."
+  quality: 4
+  tags: [certification, databases, observability]
+
+- id: "cert-lf-code"
+  title: "Certified Open Source Developer for Enterprise (CODE)"
+  short: "CODE Enterprise Open Source"
+  provider: "Linux Foundation"
+  type: "cert"
+  url: "https://training.linuxfoundation.org/certification/certified-open-source-developer-for-enterprise-code/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 30
+  summary: "Shows you can use and contribute to open source inside a company: licences, policy, security and community; a 90-minute online exam, $250."
+  quality: 4
+  tags: [certification, open-source, law, supply-chain]
