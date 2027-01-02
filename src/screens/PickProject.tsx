@@ -14,11 +14,11 @@ import type { CatalogueCadence } from '../seed/catalogue.ts';
 import type { Project } from '../seed/schema.ts';
 import { Button } from '../ui/Button.tsx';
 import { Chips } from '../ui/Chips.tsx';
-import { Deck } from '../ui/Deck.tsx';
-import type { DeckCard } from '../ui/Deck.tsx';
 import { EmptyState } from '../ui/EmptyState.tsx';
 import { Header } from '../ui/Header.tsx';
 import { Screen } from '../ui/Screen.tsx';
+import { ProjectDeck } from './plan/ProjectDeck.tsx';
+import type { DeckCard } from './plan/ProjectDeck.tsx';
 import { ItemSheet } from './parts/ItemSheet.tsx';
 import { PickerSheet } from './parts/PickerSheet.tsx';
 import { moveIntoToday, takenProject } from './parts/taken.ts';
@@ -56,6 +56,9 @@ export function PickProject() {
     return (
       <Screen title="Pick a project">
         <Header title="Pick a project" actions={close} />
+        <p className="px-1 py-8 text-center text-body text-ink2" role="status">
+          Loading the projects…
+        </p>
       </Screen>
     );
   }
@@ -157,7 +160,7 @@ export function PickProject() {
         sub={plural(count, noun) + (everyPhase ? ' left' : scopeValue === 'earlier' ? ' from earlier phases' : ' fit this phase')}
         actions={close}
       />
-      <div className="mt-3 flex flex-col gap-2">
+      <div className="mt-3 flex flex-col gap-1">
         <Chips
           label="Projects"
           items={[
@@ -176,17 +179,33 @@ export function PickProject() {
           ]}
         />
       </div>
-      <div className="mt-6">
+      <div className="mt-3">
         {cards.length === 0 ? (
-          <EmptyState>
-            {!entries
-              ? 'Loading the catalogue…'
-              : everyPhase
-                ? 'Every ' + noun + ' is done.'
-                : 'Every ' + noun + (scopeValue === 'earlier' ? ' from earlier phases' : ' for this phase') + ' is done.'}
-          </EmptyState>
+          !entries ? (
+            <p className="px-1 py-8 text-center text-body text-ink2" role="status">
+              Loading the projects…
+            </p>
+          ) : (
+            <EmptyState
+              action={
+                group ? (
+                  <Button variant="filled" onClick={() => setGroup(null)}>
+                    Show every {groupNoun.toLowerCase()}
+                  </Button>
+                ) : everyPhase ? undefined : (
+                  <Button variant="filled" onClick={() => setScope('all')}>
+                    Show everything
+                  </Button>
+                )
+              }
+            >
+              {everyPhase
+                ? 'Every ' + noun + (group ? ' in ' + groupLabel(group) : '') + ' is done.'
+                : 'No ' + noun + ' is left' + (group ? ' in ' + groupLabel(group) : '') + (scopeValue === 'earlier' ? ' from earlier phases.' : ' for this phase.')}
+            </EmptyState>
+          )
         ) : (
-          <Deck
+          <ProjectDeck
             key={(cadence ?? '') + (scope ?? '') + (group ?? '')}
             cards={cards}
             hint={hint}
