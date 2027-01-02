@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db.ts';
 import type { Review } from '../db/types.ts';
@@ -319,6 +319,19 @@ export function Reviews() {
   const [tab, setTab] = useQueryParam('tab');
   const [openParam, setOpen] = useQueryParam('open');
 
+  // Marking a period reviewed takes its button away, in the sheet and then on the page: the focus goes to the sheet's
+  // close button, and once the sheet is shut to the newest row, instead of being lost.
+  const list = useRef<HTMLDivElement>(null);
+  const wasOpen = useRef(false);
+  const openDone = Boolean(openParam && reviews?.get(openParam)?.completedAt);
+  useEffect(() => {
+    const closed = wasOpen.current && !openParam;
+    wasOpen.current = Boolean(openParam);
+    if (document.activeElement && document.activeElement !== document.body) return;
+    if (openParam) document.querySelector<HTMLElement>('dialog[open] button[aria-label="Close"]')?.focus();
+    else if (closed) list.current?.querySelector('button')?.focus({ preventScroll: true });
+  }, [openParam, openDone]);
+
   if (!atlas || !reviews) {
     return (
       <Screen title="Reviews">
@@ -363,62 +376,64 @@ export function Reviews() {
           ]}
         />
       </div>
-      <RowList className="mt-4">
-        {period === 'quarter'
-          ? quarters.map((q) => {
-              const id = 'quarter:' + quarterOf(q);
-              const { start, end } = quarterRange(q);
-              const summary = summarise(start, end, atlas.logs, atlas.seed, atlas.states, atlas.settings);
-              const review = reviews.get(id);
-              return (
-                <Row
-                  key={id}
-                  title={quarterOf(q).replace('-', ' ')}
-                  meta={span(summary.totalMinutes) + ' logged · ' + (summary.shipped.research.length ? plural(summary.shipped.research.length, 'research card') + ' shipped' : review?.question ? 'a question asked' : 'no research shipped')}
-                  trailing={review?.completedAt ? 'Reviewed' : asOf >= start && asOf <= end ? 'This quarter' : undefined}
-                  onClick={() => setOpen(id, { replace: false })}
-                  metaWraps
-                  chevron
-                />
-              );
-            })
-          : monthly
-          ? months.map((m) => {
-              const id = 'month:' + m.slice(0, 7);
-              const { start, end } = monthRange(m);
-              const summary = summarise(start, end, atlas.logs, atlas.seed, atlas.states, atlas.settings);
-              const date = new Date(start + 'T00:00:00');
-              return (
-                <Row
-                  key={id}
-                  title={monthName(date.getMonth()) + ' ' + date.getFullYear()}
-                  meta={span(summary.totalMinutes) + ' logged · ' + (summary.shipped.monthly.length + summary.shipped.capstone.length > 0 ? 'a project shipped' : 'no project shipped')}
-                  trailing={reviews.get(id)?.completedAt ? 'Reviewed' : undefined}
-                  onClick={() => setOpen(id, { replace: false })}
-                  metaWraps
-                  chevron
-                />
-              );
-            })
-          : weeks.map((w) => {
-              const id = 'week:' + w;
-              const { start, end } = weekRange(w, weekStartsOn);
-              const summary = summarise(start, end, atlas.logs, atlas.seed, atlas.states, atlas.settings);
-              const isCurrent = asOf >= start && asOf <= end;
-              const done = Boolean(reviews.get(id)?.completedAt);
-              return (
-                <Row
-                  key={id}
-                  title={'Week of ' + formatRange(start, end)}
-                  meta={span(summary.totalMinutes) + ' logged' + (summary.itemsFinished.length > 0 ? ' · ' + summary.itemsFinished.length + ' finished' : '') + (!done && !isCurrent && summary.totalMinutes > 0 ? ' · not reviewed' : '')}
-                  trailing={done ? 'Reviewed' : isCurrent ? 'This week' : undefined}
-                  onClick={() => setOpen(id, { replace: false })}
-                  metaWraps
-                  chevron
-                />
-              );
-            })}
-      </RowList>
+      <div ref={list}>
+        <RowList className="mt-4">
+          {period === 'quarter'
+            ? quarters.map((q) => {
+                const id = 'quarter:' + quarterOf(q);
+                const { start, end } = quarterRange(q);
+                const summary = summarise(start, end, atlas.logs, atlas.seed, atlas.states, atlas.settings);
+                const review = reviews.get(id);
+                return (
+                  <Row
+                    key={id}
+                    title={quarterOf(q).replace('-', ' ')}
+                    meta={span(summary.totalMinutes) + ' logged · ' + (summary.shipped.research.length ? plural(summary.shipped.research.length, 'research card') + ' shipped' : review?.question ? 'a question asked' : 'no research shipped')}
+                    trailing={review?.completedAt ? 'Reviewed' : asOf >= start && asOf <= end ? 'This quarter' : undefined}
+                    onClick={() => setOpen(id, { replace: false })}
+                    metaWraps
+                    chevron
+                  />
+                );
+              })
+            : monthly
+            ? months.map((m) => {
+                const id = 'month:' + m.slice(0, 7);
+                const { start, end } = monthRange(m);
+                const summary = summarise(start, end, atlas.logs, atlas.seed, atlas.states, atlas.settings);
+                const date = new Date(start + 'T00:00:00');
+                return (
+                  <Row
+                    key={id}
+                    title={monthName(date.getMonth()) + ' ' + date.getFullYear()}
+                    meta={span(summary.totalMinutes) + ' logged · ' + (summary.shipped.monthly.length + summary.shipped.capstone.length > 0 ? 'a project shipped' : 'no project shipped')}
+                    trailing={reviews.get(id)?.completedAt ? 'Reviewed' : undefined}
+                    onClick={() => setOpen(id, { replace: false })}
+                    metaWraps
+                    chevron
+                  />
+                );
+              })
+            : weeks.map((w) => {
+                const id = 'week:' + w;
+                const { start, end } = weekRange(w, weekStartsOn);
+                const summary = summarise(start, end, atlas.logs, atlas.seed, atlas.states, atlas.settings);
+                const isCurrent = asOf >= start && asOf <= end;
+                const done = Boolean(reviews.get(id)?.completedAt);
+                return (
+                  <Row
+                    key={id}
+                    title={'Week of ' + formatRange(start, end)}
+                    meta={span(summary.totalMinutes) + ' logged' + (summary.itemsFinished.length > 0 ? ' · ' + summary.itemsFinished.length + ' finished' : '') + (!done && !isCurrent && summary.totalMinutes > 0 ? ' · not reviewed' : '')}
+                    trailing={done ? 'Reviewed' : isCurrent ? 'This week' : undefined}
+                    onClick={() => setOpen(id, { replace: false })}
+                    metaWraps
+                    chevron
+                  />
+                );
+              })}
+        </RowList>
+      </div>
       {!reviews.get(currentId)?.completedAt && (
         <StickyAction>
           <Button variant="filled" size="lg" icon="reviews" onClick={() => setOpen(currentId, { replace: false })}>
