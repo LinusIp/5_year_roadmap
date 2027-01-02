@@ -1,0 +1,90 @@
+id: ai-engineering
+title: "Engineering applications with language models"
+area: ai
+summary: "From the first call to a model to an assistant that finds facts, uses tools, is measured, runs in production and stands up to attack. You need basic Python, HTTP and Git; no machine learning is assumed."
+sections:
+  - id: models-and-api
+    title: "How models behave and how to call them"
+    about: "Enough about the model to predict its mistakes, and a first program that talks to it."
+    topics:
+      - { id: how-models-work, title: "What a language model does", about: "Explain tokens, next-token prediction and training stages, and why a model can sound sure and still be wrong.", resources: [video-karpathy-deep-dive-llms] }
+      - { id: first-call, title: "A first program that calls a model", about: "Send messages from Python, keep a conversation going, stream the answer, and read the token count and the reason it stopped.", resources: [repo-anthropic-courses, building-with-claude-api-coursera, repo-gemini-api-cookbook] }
+      - { id: settings, title: "Temperature, sampling and limits", about: "Choose sampling settings on purpose and explain why the same prompt can give two answers.", resources: [article-hf-how-to-generate] }
+      - { id: local-model, title: "Running an open model on your own machine", about: "Run an open-weight model at home, call it through the same kind of interface, and say what you give up and gain.", resources: [tool-ollama, docs-hf-hub-ollama, docs-hf-chat-templates] }
+      - { id: project-chat, title: "Project: a small chat tool with streaming", about: "Write a command-line or chat bot with history, streaming, a cost counter and retries when a call fails.", resources: [byox-bot, w-py-api-client] }
+  - id: prompting
+    title: "Prompts and structured answers"
+    about: "Clear instructions, good examples, and output that a program can rely on."
+    topics:
+      - { id: clear-prompts, title: "Clear instructions, context and examples", about: "Write a prompt with a role, the needed facts and a few examples, and change one thing at a time.", resources: [docs-anthropic-prompt-engineering, docs-claude-prompting-best-practices, article-weng-prompt-engineering] }
+      - { id: reasoning, title: "When to let the model think first", about: "Say when step-by-step work or a reasoning model helps, and when it only adds cost and waiting.", resources: [article-anthropic-extended-thinking, paper-chain-of-thought] }
+      - { id: structured-output, title: "Answers that fit a schema", about: "Get valid JSON for a schema, check it in code, and handle a refusal or a cut-off answer.", resources: [doc-claude-structured-outputs, repo-instructor] }
+      - { id: constrained-decoding, title: "How constrained decoding works", about: "Explain how a grammar blocks invalid tokens while the answer is being written.", resources: [docs-llamacpp-gbnf, vllm-blog-structured-decoding-intro, article-hf-structured-generation-evals], optional: true }
+      - { id: project-extractor, title: "Project: turn messy text into records", about: "Turn emails or adverts into checked records, and keep twenty hard cases with the right answers beside them.", resources: [w-py-dataclass-parser, repo-anthropic-claude-cookbooks] }
+  - id: evaluation
+    title: "Evaluation before more features"
+    about: "Measure first. Every later section uses the test set you build here."
+    topics:
+      - { id: look-at-errors, title: "Reading outputs and naming the errors", about: "Read real outputs, group the failures, and let that list decide what to fix next.", resources: [article-hamel-evals, article-hamel-evals-faq] }
+      - { id: test-sets, title: "A test set with a clear pass", about: "Write success criteria, collect realistic cases, and prefer a check in code wherever one is possible.", resources: [doc-claude-define-success-criteria-evals, practice-inspect-evals] }
+      - { id: llm-judges, title: "Models as judges", about: "Write a narrow yes-or-no judge and check how often it agrees with a person before you trust it.", resources: [cookbook-hf-llm-as-a-judge, article-eugeneyan-llm-evaluators] }
+      - { id: real-improvement, title: "Is the new version really better?", about: "Put an error bar on a score and tell an improvement from luck.", resources: [article-anthropic-statistical-model-evals, repo-hf-evaluation-guidebook] }
+      - { id: project-evals, title: "Project: an evaluation that runs on every change", about: "Put your test set in a pipeline, so that a worse prompt fails the build.", resources: [w-ml-eval-harness-mini, repo-promptfoo, book-evals-for-ai-engineers] }
+  - id: retrieval
+    title: "Answers from your own documents"
+    about: "Find the right passages first, then let the model answer from them and say where they came from."
+    topics:
+      - { id: rag-idea, title: "Why and how to add retrieval", about: "Draw the path from question to passages to answer, and say when putting the whole text in the prompt is enough.", resources: [video-umar-jamil-rag-explained, paper-rag] }
+      - { id: keyword-search, title: "Keyword search and ranking", about: "Build an inverted index, explain BM25, and use it as the baseline that any newer method has to beat.", resources: [book-manning-intro-to-ir, article-lets-build-fts-engine, uiuc-text-retrieval-search-engines-zhai] }
+      - { id: embeddings, title: "Meaning as vectors", about: "Embed text, compare vectors, search notes by meaning, and name the questions that this kind of search gets wrong.", resources: [practice-sentence-transformers, w-ml-embedding-search, embedding-retrieval-limits] }
+      - { id: chunks-rerank, title: "Chunks, hybrid search and re-ranking", about: "Split documents sensibly, join keyword and vector results, and re-rank the best few.", resources: [cookbook-hf-advanced-rag, article-anthropic-contextual-retrieval, article-hf-train-reranker] }
+      - { id: rag-evaluation, title: "Testing search and answer apart", about: "Measure whether the right passage was found, and separately whether the answer stays true to it.", resources: [cookbook-hf-rag-evaluation, paper-ragas] }
+      - { id: vector-indexes, title: "How vector indexes work", about: "Explain the trade between speed, memory and missed results in an approximate index.", resources: [article-hf-embedding-quantization, bruch-foundations-of-vector-retrieval], optional: true }
+      - { id: graph-rag, title: "Graphs and questions about a whole collection", about: "Know when a question needs the whole collection and not only a few passages.", resources: [repo-microsoft-graphrag, paper-rag-survey-gao], optional: true }
+      - { id: project-rag, title: "Project: ask your own notes, with sources", about: "Build a local assistant over your notes that cites its passages and is scored on thirty questions.", resources: [m03] }
+  - id: tools-agents
+    title: "Tools and agents"
+    about: "Let the model act through functions you wrote, and loop only when a fixed path will not do."
+    topics:
+      - { id: tool-use, title: "Calling functions", about: "Describe a function to a model, run the call in your own code and return the result or a helpful error.", resources: [docs-anthropic-tool-use, docs-openai-function-calling] }
+      - { id: tool-design, title: "Designing tools a model can use", about: "Name, describe and limit tools so that the right one gets picked, and keep results short.", resources: [article-anthropic-writing-tools, article-anthropic-advanced-tool-use] }
+      - { id: workflows-vs-agents, title: "A fixed workflow or an agent", about: "Choose between a chain, a router, parallel calls and a free loop, starting with the simplest that passes your tests.", resources: [anthropic-building-effective-agents, article-12-factor-agents] }
+      - { id: agent-loop, title: "Writing the agent loop", about: "Write a loop that reasons, acts and observes, with a limit on steps and money, before you reach for a framework.", resources: [hf-agents-course, paper-react, practice-smolagents] }
+      - { id: context-memory, title: "Context and memory over long tasks", about: "Decide what stays in the window, what gets summarised and what goes into a file or database.", resources: [article-anthropic-context-engineering, article-anthropic-components-of-agent-memory, paper-mem0] }
+      - { id: mcp, title: "Sharing tools through MCP", about: "Put your tools behind the Model Context Protocol so that several applications can use them.", resources: [mcp-server-concepts, tutorial-mcp-build-server, practice-fastmcp] }
+      - { id: agent-evals, title: "Evaluating an agent", about: "Judge the end state as well as the path, run each task several times and read the traces.", resources: [article-anthropic-agent-evals, paper-tau2-bench] }
+      - { id: frameworks, title: "Agent frameworks", about: "Read what a framework does for you, such as saved state, retries and human approval, and decide whether you need it.", resources: [repo-langgraph, repo-google-adk-python], optional: true }
+      - { id: multi-agent, title: "Several agents together", about: "Weigh two honest accounts, one for and one against, and split work only where the parts are independent.", resources: [article-anthropic-multi-agent-research, article-cognition-dont-build-multi-agents], optional: true }
+      - { id: computer-use, title: "Agents that use a screen", about: "Let a model click and type in a closed test machine, and explain why this is slow and risky.", resources: [docs-claude-computer-use-tool], optional: true }
+      - { id: project-agent, title: "Project: an agent with tools, tests and traces", about: "Build an agent that does one useful job with several tools and an MCP server, and measure how often it succeeds.", resources: [m-agent-mcp, w-ml-agent-tool] }
+  - id: safety
+    title: "Security and safe behaviour"
+    about: "Treat every text the model reads as possibly hostile, and limit what it can do."
+    topics:
+      - { id: threats, title: "What can go wrong", about: "Name the main risks of an application with a model, and draw where outside text enters yours.", resources: [docs-owasp-llm-top-10-2025, sietsma-agentic-ai-security] }
+      - { id: injection-defence, title: "Designs that survive prompt injection", about: "Split rights between parts of the system, so that a fooled model still cannot leak data or spend money.", resources: [article-willison-dual-llm, paper-design-patterns-prompt-injection, repo-agentdojo] }
+      - { id: guardrails, title: "Filters, approvals and limits", about: "Add checks on input and output and a human approval for what cannot be undone, and say what filters cannot stop.", resources: [repo-nemo-guardrails, owasp-aisvs] }
+      - { id: project-red-team, title: "Project: attack your own assistant", about: "Attack the assistant you built, write down each hole, fix it in the design and keep the attack as a test.", resources: [repo-pyrit, repo-injecagent] }
+  - id: production
+    title: "Running it for real users"
+    about: "Traces, cost, speed and change, once people depend on it."
+    topics:
+      - { id: web-service, title: "A web service around a model", about: "Put the assistant behind an API that streams, times out, limits use and keeps keys on the server.", resources: [docs-fastapi-tutorial, fastapi-async-await] }
+      - { id: tracing, title: "Seeing every step", about: "Record prompts, tool calls, cost and time for each request, and turn bad cases into new tests.", resources: [docs-langfuse, repo-arize-phoenix, openai-agent-improvement-loop] }
+      - { id: cost-latency, title: "Cost, caching and waiting time", about: "Keep the stable part of the prompt first, use a cache, send easy work to a small model and measure the change.", resources: [openai-prompt-caching-guide, claude-code-prompt-caching, tut-tensorzero-gateway] }
+      - { id: quality-drift, title: "When quality drops in production", about: "Follow how real teams traced a fall in quality, and plan how to notice, roll back and explain one.", resources: [article-anthropic-postmortem-three-issues, anthropic-april-23-postmortem] }
+      - { id: project-service, title: "Project: a deployed assistant", about: "Deploy the assistant with sign-in, traces, a cost limit and a test gate before each release. The Kubernetes version is a later, larger step.", resources: [full-stack-fastapi-template, w-sys-load-test, m-k8s-service] }
+  - id: own-models
+    title: "Serving and adapting open models"
+    about: "When a hosted model is too costly, too slow, or not allowed to see your data."
+    topics:
+      - { id: serving, title: "Serving an open model", about: "Serve a model with a fast engine, and explain batching, the key-value cache and why memory is the limit.", resources: [article-baseten-llm-inference-guide, docs-llama-cpp-server, vllm-docs], optional: true }
+      - { id: measure-serving, title: "Measuring a model server", about: "Report time to first token, time per token and throughput under a load that looks like yours.", resources: [article-modal-how-to-benchmark-llm-engine, practice-guidellm], optional: true }
+      - { id: quantisation, title: "Smaller weights", about: "Quantise a model, and measure what you gained in memory and lost in quality.", resources: [practice-llama-cpp-quantize, w-ml-quantise-model], optional: true }
+      - { id: fine-tuning, title: "Fine-tuning a small model", about: "Say when examples in a prompt are not enough, train a small adapter and compare it with the plain prompt.", resources: [hf-smol-course, repo-unsloth-notebooks, article-raschka-lora-tips], optional: true }
+  - id: beyond-text
+    title: "Images, documents and speech"
+    about: "The same habits for input that is not plain text."
+    topics:
+      - { id: vision, title: "Models that read images and documents", about: "Ask questions about pictures and scanned pages, and test for details the model makes up.", resources: [article-hf-vision-language-models-explained, hf-vlms-2025], optional: true }
+      - { id: speech, title: "Speech in and speech out", about: "Put together listening, answering and speaking, and measure the delay a person notices.", resources: [hf-speech-to-speech, hf-fine-tune-whisper], optional: true }

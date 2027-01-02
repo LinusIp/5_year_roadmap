@@ -1,0 +1,80 @@
+id: android
+title: "Android development"
+area: software
+summary: "From no code to a published Android app in Kotlin and Jetpack Compose: screens, architecture, background work, tests, speed and release. You need a computer; an emulator can stand in for a phone."
+sections:
+  - id: kotlin
+    title: "Kotlin"
+    topics:
+      - { id: kotlin-first, title: "Your first Kotlin programs", about: "Use variables, conditions, loops and functions, and run them in the browser.", resources: [kotlin-tour, fcc-kotlin-course-beginners] }
+      - { id: kotlin-types, title: "Classes, collections and null", about: "Model small things with classes, work with lists, and handle a missing value safely.", resources: [kotlin-tour, exercism-kotlin-track, docs-kotlin-idioms] }
+      - { id: git, title: "Keep your work in Git", about: "Commit, branch and open a pull request. Use it for every project from now on.", resources: [ms-learn-introduction-to-git, github-skills-introduction] }
+      - { id: kotlin-practice, title: "Practice: short Kotlin problems", about: "Solve ten small problems with tests, then compare your answers with idiomatic ones.", resources: [exercism-kotlin-track, kotlin-koans] }
+  - id: first-app
+    title: "Your first app"
+    topics:
+      - { id: android-studio, title: "Android Studio and the emulator", about: "Create an app, run it on an emulator or your own phone, and change what it says.", resources: [android-codelab-first-app] }
+      - { id: compose-first, title: "Text, images and layout", about: "Build a screen from small functions with rows, columns and modifiers.", resources: [android-basics-with-compose, compose-tutorial] }
+      - { id: lists-theme, title: "Lists and themes", about: "Show a scrolling list of cards with your own colours, in light and dark.", resources: [android-basics-with-compose, android-compose-layouts-codelab] }
+      - { id: project-30, title: "Project: a 30 Days app", about: "Design and build a list of thirty tips on a subject you like, without step-by-step help.", resources: [android-30-days-project] }
+  - id: state-nav
+    title: "State and navigation"
+    topics:
+      - { id: state, title: "State in Compose", about: "Say what makes a screen redraw, where state should live, and how to keep it when the phone turns.", resources: [android-codelab-compose-state, android-compose-state, android-thinking-in-compose] }
+      - { id: lifecycle, title: "The life of an app", about: "Explain when Android stops your app, and restore what the person was doing.", resources: [android-application-fundamentals, android-activity-lifecycle] }
+      - { id: navigation, title: "Move between screens", about: "Pass data to a screen, go back correctly, and keep the history after a restart.", resources: [android-navigation-3, android-compose-samples] }
+      - { id: accessibility, title: "Accessibility", about: "Use your app with TalkBack, then fix labels, touch sizes and reading order.", resources: [android-codelab-compose-accessibility] }
+      - { id: project-screens, title: "Project: an app with several screens", about: "Build a tip jar, quiz or unit converter with three screens that survives turning the phone. Borrow ideas from the samples.", resources: [android-compose-samples] }
+  - id: data
+    title: "Data and asynchronous work"
+    topics:
+      - { id: coroutines, title: "Coroutines", about: "Run two slow tasks at once, cancel them, and handle a failure.", resources: [android-codelab-coroutines-playground, kotlin-coroutines-guide, kotlin-coroutines-flows-tutorial] }
+      - { id: side-effects, title: "Work that starts from a screen", about: "Start and stop work with a screen, without starting it twice.", resources: [android-codelab-compose-side-effects] }
+      - { id: internet, title: "Data from the internet", about: "Call a web service, turn its JSON into objects, and show loading and error states. Use the course's unit on getting data from the internet.", resources: [android-basics-with-compose] }
+      - { id: room, title: "A local database", about: "Save, read and change records with Room, and watch a query update the screen.", resources: [android-codelab-room, android-room-local-database] }
+      - { id: flow, title: "Streams of values with Flow", about: "Carry changes from the database to the screen, and stop when nobody is looking.", resources: [android-kotlin-flows, youtube-kotlinconf-2019-kotlin-flow] }
+      - { id: offline-first, title: "Work without a connection", about: "Let the database be the source of truth, and send changes when the network returns.", resources: [docs-android-offline-first] }
+      - { id: project-data, title: "Project: an app that reads and saves", about: "Build a book or recipe finder that loads from a web service and still opens in flight mode.", resources: [github-android-architecture-samples] }
+  - id: architecture
+    title: "Architecture"
+    topics:
+      - { id: layers, title: "Screens, state holders and data", about: "Separate screen, ViewModel and repository, and explain which way data and events move.", resources: [android-guide-to-app-architecture, android-architecture-recommendations] }
+      - { id: dependency-injection, title: "Supply what a class needs", about: "Replace a real data source with a fake one through Hilt.", resources: [android-hilt-guide] }
+      - { id: coroutine-rules, title: "Coroutines in a real app", about: "Choose the right scope, and make every suspend function safe to call from the main thread.", resources: [android-coroutines-best-practices] }
+      - { id: unit-tests, title: "Test the logic", about: "Test a ViewModel and its coroutines without a phone.", resources: [android-testing-fundamentals, android-testing-coroutines] }
+      - { id: ui-tests, title: "Test the screens", about: "Find parts of a screen by meaning, act on them and check the result.", resources: [android-codelab-compose-testing, maestro-mobile-testing] }
+      - { id: modules, title: "Split a large app", optional: true, about: "Say when more modules help, and read how a large app does it.", resources: [android-modularization-guide, github-android-nowinandroid] }
+      - { id: project-tested, title: "Project: rebuild your app in layers", about: "Move your last project to this structure, with tests for the logic and for one complete journey.", resources: [github-android-architecture-samples, android-architecture-recommendations] }
+  - id: system
+    title: "Work with the phone"
+    topics:
+      - { id: permissions, title: "Ask for permission", about: "Ask at the right moment, and keep the app useful after a no.", resources: [android-request-runtime-permissions] }
+      - { id: intents, title: "Work with other apps", about: "Open a map, share a photo and accept shared text.", resources: [android-intents-filters] }
+      - { id: notifications, title: "Notifications", about: "Send one that is worth reading, in the right channel, and open the right screen from it.", resources: [android-notifications-overview] }
+      - { id: background, title: "Work in the background", about: "Choose between a coroutine, WorkManager and a service, then build a job that survives a restart.", resources: [android-background-tasks-overview, android-codelab-workmanager, android-doze-app-standby] }
+      - { id: foreground-service, title: "Services that keep running", optional: true, about: "Keep visible work such as playback or recording going, within the current rules.", resources: [android-services-overview, android-foreground-service-types] }
+      - { id: devices, title: "Sensors, Bluetooth and NFC", optional: true, about: "Read one sensor or a nearby device without draining the battery.", resources: [android-sensors-overview, android-ble-overview, android-nfc-basics] }
+      - { id: project-system, title: "Project: reminders that arrive on time", about: "Add reminders, sharing and a background refresh to your app, and test them after a restart and overnight.", resources: [android-codelab-workmanager, android-notifications-overview] }
+  - id: quality
+    title: "Every screen, fast and safe"
+    about: "The guides here are written for working developers. Keep your own app open and apply one thing at a time."
+    topics:
+      - { id: adaptive, title: "Tablets, foldables and large windows", about: "Change the layout with the window, and keep the person's place.", resources: [android-adaptive-apps] }
+      - { id: compose-performance, title: "Smooth screens", about: "Find a slow screen in a trace and fix it. Measure a release build, never a debug one.", resources: [android-compose-performance, android-codelab-compose-performance, youtube-mad-skills-performance-debugging] }
+      - { id: startup, title: "Fast start", about: "Measure start-up, add a baseline profile, and show the gain.", resources: [android-baseline-profiles, android-baseline-profiles-codelab, android-macrobenchmark] }
+      - { id: security, title: "Keep people's data safe", about: "List what your app stores and sends, and check it against a mobile security standard.", resources: [owasp-mas] }
+  - id: release
+    title: "Release"
+    topics:
+      - { id: shrink, title: "A small, signed release build", about: "Shrink and sign a release build, test it, and keep the signing key safe.", resources: [android-r8-optimization, android-publish-your-app] }
+      - { id: quality-check, title: "Check before you publish", about: "Walk through Google's quality list and the current policy dates.", resources: [android-core-app-quality, android-play-policy-timeline] }
+      - { id: automate, title: "Build and release automatically", optional: true, about: "Test every push, and send a build to testers with one command.", resources: [github-skills-hello-actions, fastlane-docs] }
+      - { id: final-project, title: "Final project: an app in real hands", about: "Publish an app, give it to at least twelve people, fix what they trip over, and ship an update. Check the current testing rules for new accounts first.", resources: [android-publish-your-app, android-core-app-quality] }
+  - id: branches
+    title: "Side branches"
+    about: "None of these is needed to go on. Pick what your app or job asks for."
+    topics:
+      - { id: widget, title: "A home-screen widget", optional: true, about: "Show useful data outside your app, and keep it fresh.", resources: [android-codelab-glance] }
+      - { id: on-device-ai, title: "AI on the device", optional: true, about: "Summarise text without a server, and fall back when the phone cannot.", resources: [android-ai-solution-guide, mlkit-genai-quickstart] }
+      - { id: multiplatform, title: "Share code with iPhone", optional: true, about: "Share the logic of one app between Android and iOS. You need a Mac to build the iPhone half.", resources: [kmp-quickstart, kmp-existing-android-app-ios, kmp-ktor-sqldelight] }
+      - { id: agents, title: "Coding agents for Android", optional: true, about: "Let an agent make one change, then check its work with your tests and a real device.", resources: [android-agents-guide, android-skills-repo] }

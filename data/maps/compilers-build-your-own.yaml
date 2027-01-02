@@ -1,0 +1,91 @@
+id: compilers-build-your-own
+title: "Build your own: interpreters, compilers, databases and more"
+area: software
+summary: "Learn how things work by making small versions of them. Start with an afternoon project, then follow the language track; the tool, network, database and system tracks can each stand alone. You need one language you know well."
+sections:
+  - id: warm-ups
+    title: "Warm-ups you can finish"
+    about: "Small programs that hide a large idea. Pick two or three."
+    topics:
+      - { id: how-to-build, title: "How to build to learn", about: "Choose a small version, get something running on the first evening, and compare it with the real thing at the end.", resources: [build-your-own-x] }
+      - { id: template-engine, title: "A template engine", about: "Turn a page with gaps and loops into a function, and meet compiling in an afternoon.", resources: [article-500l-template-engine, byox-template-engine] }
+      - { id: json-parser, title: "A JSON parser", about: "Read text by hand, one character at a time, and give an error that says where it went wrong.", resources: [w-json-parser] }
+      - { id: tiny-compiler, title: "The smallest whole compiler", about: "Point at the tokeniser, the parser, the transformer and the generator in about two hundred lines.", resources: [super-tiny-compiler] }
+      - { id: regex, title: "A regular expression matcher", about: "Write a matcher in a few lines, then one that never becomes slow on nasty input.", resources: [article-pike-kernighan-regex-matcher, article-rsc-regexp-simple-fast, w-regex-engine-mini, article-rsc-regexp2-vm] }
+      - { id: emulator, title: "A tiny machine: CHIP-8", about: "Fetch, decode and run the instructions of a simple computer until an old game plays.", resources: [tutorial-langhoff-chip8, byox-emulator] }
+  - id: interpreters
+    title: "An interpreter for your own language"
+    about: "The best first large project, and the door to compilers."
+    topics:
+      - { id: calculator, title: "A calculator with brackets", about: "Turn text into tokens and tokens into an answer, with the right order of operations.", resources: [tutorial-ruslan-lets-build-a-simple-interpreter] }
+      - { id: lisp, title: "A small Lisp in one page", about: "See how little a language needs, and what evaluating an expression means.", resources: [article-norvig-lispy, book-build-your-own-lisp] }
+      - { id: parsing, title: "Parsing expressions properly", about: "Write a recursive descent parser and a Pratt parser, and explain why precedence works.", resources: [article-nystrom-pratt-parsers, article-matklad-pratt-parsing] }
+      - { id: tree-walker, title: "Variables, functions and closures", about: "Walk the syntax tree with an environment, and make a function remember where it was made.", resources: [crafting-interpreters, repo-craftinginterpreters-source, book-writing-an-interpreter-in-go] }
+      - { id: semantics, title: "What programs mean", about: "Explain scope, state and types by changing an interpreter and watching what breaks.", resources: [book-plai], optional: true }
+      - { id: project-language, title: "Project: a language of your own", about: "Design a small language, write ten programs in it, and give it errors a beginner would understand.", resources: [byox-programming-language] }
+  - id: virtual-machines
+    title: "Bytecode, memory and speed"
+    about: "The same language, now fast, with a collector of its own."
+    topics:
+      - { id: bytecode, title: "A bytecode machine", about: "Compile the tree to small instructions and run them on a stack.", resources: [crafting-interpreters, tutorial-lc3-vm] }
+      - { id: real-vm, title: "How CPython does it", about: "Follow one line of Python from text to bytecode to result.", resources: [article-500l-python-interpreter, docs-cpython-interpreter-design, docs-cpython-compiler-design] }
+      - { id: garbage-collection, title: "A garbage collector", about: "Write mark and sweep, then explain what modern collectors do to keep pauses short.", resources: [article-babys-first-gc, article-crafting-interpreters-gc-chapter, docs-go-gc-guide] }
+      - { id: jit, title: "Turning bytecode into machine code", about: "Write machine code into memory and jump to it, and read how Python's own compiler works.", resources: [article-bendersky-how-to-jit, article-bendersky-adventures-in-jit, cpython-internaldocs-jit], optional: true }
+  - id: compilers
+    title: "A compiler to machine code"
+    about: "From C-like text to a program the processor runs."
+    topics:
+      - { id: assembly, title: "Reading and writing assembly", about: "Write small routines, follow the stack during a call, and read what a compiler made of your code.", resources: [easy-risc-v, introduction-to-assembly-0xax, practice-compiler-explorer] }
+      - { id: first-compiler, title: "A compiler that grows one feature at a time", about: "Begin with a program that returns a number, and add one thing per step with a test for each.", resources: [article-sandler-writing-a-c-compiler, tutorial-acwj, practice-chibicc, book-writing-a-c-compiler] }
+      - { id: compiler-course, title: "The theory behind it", about: "Explain grammars, type checking and code generation, with exercises that check you.", resources: [course-stanford-cs143-compilers] }
+      - { id: ir-ssa, title: "Intermediate code and simple optimisation", about: "Turn code into blocks with single assignment, and remove work that is never used.", resources: [article-advent-compiler-optimisations, practice-bril, course-cornell-cs6120-advanced-compilers, book-engineering-a-compiler-3e] }
+      - { id: llvm, title: "Letting LLVM do the last mile", about: "Produce LLVM code from your own language, then write a pass that changes it.", resources: [article-aosa-llvm, tutorial-llvm-kaleidoscope, article-sampson-llvm-grad-students, docs-llvm-writing-newpm-pass], optional: true }
+      - { id: mlir, title: "Compilers for machine learning", about: "Explain why several levels of intermediate code help, and lower a small language through them.", resources: [mlir-opt-tutorial, tutorial-mlir-toy, repo-j2kun-mlir-tutorial], optional: true }
+      - { id: linking, title: "Linking and loading", about: "Explain how separate object files become one program, and read the usual linker errors.", resources: [article-drysdale-beginners-guide-linkers, article-ilt-linkers-part-1], optional: true }
+      - { id: project-compiler, title: "Project: compile your own language", about: "Give the language you designed a compiler, run its programs natively and compare the speed with the interpreter.", resources: [repo-nlsandler-nqcc2, course-cmu-15411] }
+  - id: daily-tools
+    title: "The tools you use every day"
+    about: "Each of these makes a familiar program lose its mystery."
+    topics:
+      - { id: git, title: "Your own Git", about: "Store files by their hash, write commits that real Git can read, and explain a branch in one sentence.", resources: [article-pro-git-internals, tutorial-ugit, tutorial-write-yourself-a-git, m09] }
+      - { id: shell, title: "Your own shell", about: "Start programs, join them with pipes and handle interrupts.", resources: [tutorial-write-shell-in-c, repo-tokenrove-build-your-own-shell, m07] }
+      - { id: text-editor, title: "Your own text editor", about: "Take over the terminal, draw the screen, and open, edit and save a file.", resources: [tutorial-snaptoken-build-your-own-text-editor, byox-text-editor] }
+      - { id: debugger, title: "Your own debugger", about: "Stop another program, read its memory and put in a breakpoint.", resources: [bendersky-how-debuggers-work-1, tutorial-sy-brand-linux-debugger], optional: true }
+      - { id: ui-framework, title: "Your own React", about: "Write a virtual page, compare two versions and update only what changed.", resources: [tutorial-pombo-build-your-own-react, byox-frontend-framework], optional: true }
+      - { id: browser, title: "Your own web browser", about: "Fetch a page, lay it out, draw it and run a small script.", resources: [book-web-browser-engineering, byox-web-browser], optional: true }
+  - id: networks
+    title: "Programs that talk over a network"
+    about: "Bytes on a wire, packed and unpacked by hand."
+    topics:
+      - { id: sockets-http, title: "A web server from sockets", about: "Accept a connection, read a request and send a page that a browser will show.", resources: [lsbaws-web-server, beej-network-programming, w-sys-tcp-echo] }
+      - { id: tcp, title: "Your own TCP", about: "Keep bytes in order over a network that loses them.", resources: [article-saminiir-tcpip-stack-1, repo-level-ip, m-cs144-tcp], optional: true }
+      - { id: bittorrent, title: "A file-sharing client", about: "Download a file in pieces from many strangers and check each piece.", resources: [article-jse-bittorrent-client-go, docs-bittorrent-bep3, byox-bittorrent-client], optional: true }
+      - { id: dns, title: "Project: a name resolver", about: "Build the packets by hand and follow a name from the root servers down.", resources: [tutorial-implement-dns-in-a-weekend, w-sys-dns-resolver, repo-dnsguide-rust] }
+  - id: databases
+    title: "A database"
+    about: "Keep data safe on disk and find it again quickly. Write the web server from sockets first, because the first topic builds on it."
+    topics:
+      - { id: key-value, title: "An in-memory store on the network", about: "Speak a real protocol, so that an existing client can talk to your server.", resources: [docs-redis-resp, build-your-own-redis, repo-mini-redis] }
+      - { id: btree, title: "Pages and B-trees", about: "Explain why databases read whole pages, and insert into a tree that lives on disk.", resources: [article-dicken-btrees-db-indexes, lets-build-a-simple-database, docs-sqlite-architecture] }
+      - { id: write-ahead-log, title: "Surviving a crash", about: "Log a change before you make it, kill the program at a bad moment, and lose nothing.", resources: [w-sys-wal, docs-sqlite-wal] }
+      - { id: lsm, title: "Log-structured storage", about: "Write to memory, flush sorted files and merge them later, and say when this beats a B-tree.", resources: [article-igvita-sstable-leveldb, repo-mini-lsm, m20] }
+      - { id: query-engine, title: "Running SQL", about: "Turn a query into a plan, join two tables and keep transactions apart.", resources: [cmu-15-445, repo-bustub, m17, book-build-your-own-database], optional: true }
+      - { id: search, title: "A search engine", about: "Build an inverted index, rank the results, and search a large set of pages.", resources: [article-lets-build-fts-engine, byox-search-engine], optional: true }
+      - { id: project-database, title: "Project: a small SQLite", about: "Parse a few commands, store rows on disk, find them by key and survive a restart.", resources: [m-db-from-scratch, docs-sqlite-how-tested] }
+      - { id: consensus, title: "Several servers that agree", about: "Keep one log the same on several machines while some of them fail. Large and hard, and worth it.", resources: [repo-secret-lives-of-data, eli-implementing-raft-series, students-guide-to-raft, mit-65840-lab-raft, m24], optional: true }
+  - id: operating-systems
+    title: "Operating systems and the machine"
+    about: "From a logic gate to processes that do not trust each other."
+    topics:
+      - { id: computer-from-gates, title: "A computer from logic gates", about: "Build a processor, an assembler and a small system, each on top of the last.", resources: [nand2tetris], optional: true }
+      - { id: os-ideas, title: "What an operating system does", about: "Explain processes, virtual memory and files, and check your understanding in small simulations.", resources: [putting-the-you-in-cpu, ostep, ostep-homework-simulators] }
+      - { id: memory-allocator, title: "A memory allocator", about: "Hand out and take back blocks of memory, first from an arena and then in general.", resources: [w-c-arena-allocator, csapp-labs, tcmalloc-design, m14] }
+      - { id: container, title: "A container from scratch", about: "Give a process its own view of files, processes and limits, and explain that a container is no small virtual machine.", resources: [article-ericchiang-containers-from-scratch, repo-containers-from-scratch, w-sys-docker-from-scratch, byox-docker] }
+      - { id: project-os, title: "Project: a kernel that boots", about: "Boot, print, switch between two processes and read a file, on an emulated machine.", resources: [book-os-in-1000-lines, writing-an-os-in-rust, byox-operating-system] }
+      - { id: teaching-kernel, title: "Changing a small real kernel", about: "Add a system call and a scheduler to a teaching kernel, with tests that check you.", resources: [mit-6-1810, repo-xv6-riscv, m16], optional: true }
+  - id: pictures-learning
+    title: "Pictures and learning machines"
+    about: "Two more black boxes to open."
+    topics:
+      - { id: ray-tracer, title: "A ray tracer", about: "Turn a little geometry into a picture with shadows and glass.", resources: [rtiow, tinyraytracer, cg-from-scratch], optional: true }
+      - { id: neural-engine, title: "A neural network library", about: "Write automatic gradients in a hundred lines and teach a small network with them.", resources: [repo-micrograd, practice-harvard-tinytorch, m05], optional: true }

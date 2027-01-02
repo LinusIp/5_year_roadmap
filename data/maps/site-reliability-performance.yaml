@@ -1,0 +1,85 @@
+id: site-reliability-performance
+title: Site reliability and performance
+area: software
+summary: "Keep a service fast and available, and prove it with numbers: service levels, observability, incidents, profiling, load and recovery. You need to program, use a Linux shell and have run a small web service."
+sections:
+  - id: ground
+    title: The service and its machine
+    topics:
+      - { id: what-sre-is, title: What reliability work is, about: "Explain why operations is treated as an engineering problem, and why 100 percent is the wrong target.", resources: [mslearn-intro-sre, chapter-sre-embracing-risk] }
+      - { id: request-path, title: The path of a request, about: "Draw every step from the user to the database and back, with the places where it can wait or fail.", resources: [linkedin-school-of-sre] }
+      - { id: linux-look, title: A first look at a busy machine, about: "Check CPU, memory, disk and network in one minute, and say what each command told you.", resources: [article-netflix-linux-perf-60s, article-gregg-linux-load-averages] }
+      - { id: lab-service, title: A service to practise on, about: "Run a demo shop on your machine. The rest of this map breaks it, measures it and repairs it.", resources: [repo-opentelemetry-demo, docker-compose-docs] }
+  - id: service-levels
+    title: How reliable is reliable enough
+    topics:
+      - { id: sli-slo, title: Indicators and objectives, about: "Tell an SLI, an SLO and an SLA apart, and choose two indicators that users would recognise.", resources: [google-slis-slas-slos, video-google-sre-measuring-managing-reliability] }
+      - { id: set-slo, title: "Project: set an objective", about: "Write a target for your practice service from the numbers on the demo shop's ready-made dashboards, with the time window it covers.", resources: [chapter-sre-workbook-implementing-slos] }
+      - { id: error-budget, title: Spend an error budget, about: "Use what is left of the budget to decide between new features and repair.", resources: [chapter-sre-embracing-risk, google-slo-risk-analysis] }
+  - id: see-inside
+    title: See inside the system
+    topics:
+      - { id: three-signals, title: "Metrics, logs and traces", about: "Say which signal answers which question, and follow one request through all three.", resources: [otel-observability-primer, majors-observability-ndc, grafana-intro-mltp] }
+      - { id: prometheus, title: Metrics with Prometheus, about: "Count requests, errors and time in your service, and query them.", resources: [prometheus-docs, prometheus-querying-basics, prometheus-instrumentation-practices] }
+      - { id: histograms, title: Percentiles from histograms, about: "Get a correct 99th percentile over many servers, and explain why averaging percentiles is wrong.", resources: [prometheus-histograms-summaries] }
+      - { id: dashboards, title: A dashboard that answers questions, about: "Show traffic, errors, latency and saturation on one screen, and leave the rest out.", resources: [tutorial-grafana-fundamentals, article-sre-monitoring-distributed-systems] }
+      - { id: instrument, title: Traces with OpenTelemetry, about: "Add traces to your own code and find which call made a request slow.", resources: [tutorial-opentelemetry-concepts, otel-python-getting-started, otel-js-getting-started] }
+      - { id: telemetry-cost, title: Sampling and its cost, optional: true, about: "Keep the traces that matter when you cannot afford to keep all of them.", resources: [otel-sampling, otel-collector-docs] }
+  - id: respond
+    title: Alerts and incidents
+    topics:
+      - { id: alerting, title: Alert on what users feel, about: "Page a person only when they must act now, and tie the alert to the error budget.", resources: [prometheus-alerting-practices, chapter-sre-workbook-alerting-on-slos] }
+      - { id: troubleshoot, title: Find the cause, about: "Form a guess, test it cheaply and write it down, instead of changing things at random.", resources: [sre-book-effective-troubleshooting, coursera-google-troubleshooting-debugging] }
+      - { id: incident, title: Run an incident, about: "Split the roles, keep people informed, and restore service before hunting for the cause.", resources: [docs-pagerduty-incident-response, sre-workbook-incident-response] }
+      - { id: postmortem, title: "Project: rehearse an incident", about: "Let a friend break your practice service, repair it in the roles above, and write a report without blame whose actions make the next failure smaller.", resources: [article-sre-postmortem-culture, article-etsy-blameless-postmortems] }
+      - { id: read-outages, title: Read real outages, about: "Find the trigger, the weakness that let it spread and what slowed the repair, in four public reports.", resources: [article-meta-oct-2021-outage, article-cloudflare-outage-2019-regex, aws-dynamodb-outage-2025, repo-danluu-post-mortems] }
+      - { id: complex-systems, title: How complex systems fail, optional: true, about: "See why one root cause is rarely the whole story.", resources: [cook-how-complex-systems-fail-talk, article-ferd-analyzing-incidents] }
+  - id: measure
+    title: Measure speed honestly
+    topics:
+      - { id: latency, title: Latency and its tail, about: "Report percentiles with the load they were measured at, and spot a test that hides its slowest requests.", resources: [talk-gil-tene-how-not-to-measure-latency] }
+      - { id: method, title: A method before a tool, about: "Check every resource for use, waiting and errors, and stop when the cause is found.", resources: [article-gregg-perf-methodologies, article-gregg-use-linux-checklist] }
+      - { id: benchmarks, title: Benchmarks you can believe, about: "Compare two versions with repeated runs, and say how large the noise is.", resources: [repo-hyperfine, article-danluu-why-benchmark, talk-berger-performance-matters] }
+      - { id: latency-scale, title: How slow is slow, about: "Estimate from the cost of memory, disk and network whether a result is reasonable.", resources: [article-latency-numbers, napkin-math-repo] }
+  - id: faster-code
+    title: Find and fix slow code
+    topics:
+      - { id: cpu-profile, title: CPU profiles and flame graphs, about: "Record where a program spends its time and read the picture from the bottom up.", resources: [article-gregg-cpu-flame-graphs, repo-py-spy, repo-google-pprof] }
+      - { id: waiting-time, title: Time spent waiting, about: "Find time that a CPU profile does not show: locks, disks and other services.", resources: [article-gregg-offcpu-flame-graphs] }
+      - { id: slow-queries, title: Slow database queries, about: "Read a query plan, add the right index, and remove a query that runs once per row.", resources: [article-dicken-btrees-db-indexes, docs-postgres-using-explain, django-database-optimization] }
+      - { id: cache-it, title: Caches and their risks, about: "Decide what to cache and for how long, and plan for the moment the cache is empty.", resources: [article-aws-caching-challenges, article-brooker-caches-modes] }
+      - { id: profile-project, title: "Project: one profiling session", about: "Predict the gain, fix the largest cost, measure again and stop.", resources: [w-profiling-session] }
+      - { id: kernel-tools, title: Look into the kernel, optional: true, about: "Use perf and eBPF when the answer is below your program.", resources: [talk-gregg-linux-performance-tools, article-what-is-ebpf, liz-rice-getting-started-with-ebpf-tutorial] }
+      - { id: cpu-tuning, title: Tune for the processor, optional: true, about: "Speed up hot loops by using caches and branches well. For C, C++ or Rust.", resources: [book-perf-analysis-modern-cpus, repo-perf-ninja, mit-6-172] }
+  - id: load
+    title: Load and capacity
+    topics:
+      - { id: load-tests, title: A first load test, about: "Write a test that behaves like users, with limits that make it pass or fail.", resources: [k6-learn-repo, k6-docs, ms-performance-testing] }
+      - { id: find-knee, title: "Project: find the knee", about: "Raise the load step by step, and chart where waiting time takes off.", resources: [w-sys-load-test] }
+      - { id: queueing, title: Why waiting explodes, about: "Explain why a server at 90 percent makes people wait far longer than one at 50 percent.", resources: [] }
+      - { id: capacity, title: Plan capacity, about: "Turn a growth forecast and a load test into a number of machines, with room for a failure.", resources: [ms-capacity-planning, sre-workbook-nalsd] }
+      - { id: autoscale, title: Scale by itself, optional: true, about: "Add and remove servers with the load, and know what does not scale with them. The lab needs basic Kubernetes.", resources: [k8s-hpa-walkthrough] }
+      - { id: tail-at-scale, title: The slowest of many, about: "Explain why one slow server in a hundred slows most requests, and two ways to hide it.", resources: [paper-tail-at-scale] }
+      - { id: queueing-theory, title: The mathematics of queues, optional: true, about: "A full textbook for those who like probability; paid.", resources: [harchol-balter-performance-modeling] }
+  - id: survive
+    title: Survive failure
+    topics:
+      - { id: retry-well, title: Timeouts and polite retries, about: "Choose a timeout from measurements, and stop retries from multiplying the load.", resources: [article-aws-timeouts-retries-jitter, article-aws-idempotent-retries] }
+      - { id: overload, title: Refuse some work, about: "Shed the least important requests first, so the rest keep working.", resources: [article-aws-load-shedding, article-ferd-queues-overload, article-sre-handling-overload] }
+      - { id: cascade, title: Stop a failure from spreading, about: "Trace how one dead server takes the others with it, and break the chain.", resources: [article-sre-cascading-failures, article-brooker-metastable] }
+      - { id: zones, title: Spread the risk, about: "Keep working when a zone is lost, without having to do anything at that moment.", resources: [article-aws-static-stability, aws-wa-reliability-pillar, aws-fault-isolation-boundaries] }
+      - { id: restore, title: Backups that restore, about: "Set how much data and time you can lose, then restore a backup and time it.", resources: [aws-dr-whitepaper, sre-book-data-integrity] }
+      - { id: chaos, title: "Project: break it on purpose", about: "Predict what one failure will do, cause it in a test environment, and compare.", resources: [article-principles-of-chaos, paper-chaos-engineering-netflix, aws-fis-tutorials] }
+  - id: change-safely
+    title: Change it safely
+    topics:
+      - { id: releases, title: Releases and rollbacks, about: "Make going back quick and ordinary, and test that it works.", resources: [cre-reliable-releases-rollbacks, sre-book-release-engineering] }
+      - { id: canaries, title: Try it on a few users, about: "Compare a small share of traffic on the new version with the same share on the old one.", resources: [fowler-canary-release, sre-workbook-canarying-releases] }
+      - { id: toil, title: Automate the repeated work, about: "Measure the manual work in a week, and remove the piece that costs the most.", resources: [book-sre-workbook] }
+  - id: put-together
+    title: Put it together
+    topics:
+      - { id: design-review, title: Design for reliability, about: "Design a service on paper with targets, numbers and failure cases. Two workshops to do with others.", resources: [sre-classroom-imageserver, sre-classroom-distributed-pubsub] }
+      - { id: cost-balance, title: Reliability against cost, about: "Say what one more nine would cost and whether any user would notice.", resources: [aws-cost-optimization] }
+      - { id: final-project, title: "Final project: a pipeline you can trust", about: "Build a small event system with objectives, dashboards and one useful alert, then kill parts of it and write the report.", resources: [m28] }
+      - { id: more-reading, title: The two standard books, optional: true, about: "Read chapters as you need them; you have already met several.", resources: [google-sre-book, book-building-secure-reliable-systems] }

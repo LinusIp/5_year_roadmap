@@ -1,0 +1,84 @@
+id: phone-automation-assistants
+title: "Phone automation and building a phone assistant"
+area: software
+summary: "Control Android phones you own or test, then build your own assistant with voice, a model on the phone and safe actions. Use only your own devices and test accounts. Basic programming helps."
+sections:
+  - id: ready
+    title: "Get ready"
+    topics:
+      - { id: your-devices, title: "Your own devices and test accounts", about: "Choose a spare phone or an emulator, use accounts made for testing, and say why you never automate other people's phones or break an app's rules.", resources: [android-adb-guide] }
+      - { id: python, title: "Enough Python", about: "Write functions, loops and small scripts, and read an error. Skip this if you already program.", resources: [automate-the-boring-stuff, fcc-python-programming-fundamentals] }
+      - { id: terminal-git, title: "Terminal and Git", about: "Run tools from the command line, and keep your scripts in Git.", resources: [ubuntu-command-line-beginners, github-skills-introduction] }
+      - { id: test-phone, title: "A safe test phone", about: "Set up an emulator you can reset, or switch on USB debugging on a spare phone and switch it off when you finish.", resources: [android-codelab-first-app, android-adb-guide] }
+      - { id: mirror, title: "See the phone on your computer", about: "Show and control your phone from the computer.", resources: [scrcpy] }
+  - id: adb
+    title: "Control a phone with adb"
+    topics:
+      - { id: adb-basics, title: "Connect, install and copy", about: "List devices, install an app, copy files and take a screenshot.", resources: [android-adb-guide] }
+      - { id: adb-act, title: "Start apps, tap and type", about: "Open a screen with an intent, then send taps and text, and say why fixed coordinates break.", resources: [android-adb-guide] }
+      - { id: adb-read, title: "Read what the phone is doing", about: "Read logs, battery, memory and the current screen from system reports.", resources: [android-dumpsys] }
+      - { id: emulators, title: "Emulators from a script", about: "Start, stop and reset a virtual phone without opening a window. Use the newer command that the page shows at the top.", resources: [android-emulator-command-line] }
+      - { id: project-health, title: "Project: a phone check-up script", about: "Write a script that records battery, storage and a screenshot of your own phone each day, and reports what changed.", resources: [android-dumpsys, automate-the-boring-stuff] }
+  - id: drive-ui
+    title: "Drive the screen"
+    topics:
+      - { id: python-ui, title: "Find and tap things from Python", about: "Inspect a screen, choose a stable way to find each part by label or id instead of position, then tap, type and wait for the result.", resources: [openatx-uiautomator2] }
+      - { id: maestro, title: "Short flows with Maestro", about: "Describe a journey in a few lines, and run it on a clean emulator.", resources: [maestro-mobile-testing] }
+      - { id: project-journeys, title: "Project: three steady journeys", about: "Automate three journeys in your own or an open-source app. Run each twenty times and fix every random failure.", resources: [maestro-mobile-testing] }
+  - id: larger-suites
+    title: "Larger test suites"
+    topics:
+      - { id: appium, title: "Appium", about: "Write a phone test through the WebDriver standard in a language you know, and use the Inspector to find each element.", resources: [appium-quickstart, appium-inspector, appium] }
+      - { id: gestures, title: "Swipes, drags and long presses", about: "Describe a touch movement that works on different screen sizes.", resources: [appium-automating-gestures] }
+      - { id: iphone-tests, title: "iPhones and simulators", optional: true, about: "Run a test on an iOS simulator. You need a Mac.", resources: [appium-xcuitest-driver-docs, wwdc25-ui-automation-xcode, facebook-idb] }
+      - { id: many-phones, title: "Many phones at once", optional: true, about: "Share a shelf of test phones, rent them, or make two phones act together.", resources: [android-device-streaming, google-mobly-tutorial, devicefarmer-stf, aws-device-farm-getting-started] }
+      - { id: project-suite, title: "Project: a suite that runs on every push", about: "Run your journeys on an emulator each time you push, and keep a video or screenshot of each failure.", resources: [github-skills-hello-actions, maestro-mobile-testing] }
+  - id: android-app
+    title: "Enough Android to build an app"
+    about: "The assistant is an Android app, so this is the base for the rest. The Android roadmap goes deeper."
+    topics:
+      - { id: kotlin, title: "Kotlin", about: "Write functions, classes and lists, and handle a missing value.", resources: [kotlin-tour, exercism-kotlin-track] }
+      - { id: compose, title: "A screen with a button and a list", about: "Build a small chat screen with Compose, and keep its state.", resources: [compose-tutorial, android-codelab-compose-state, android-basics-with-compose] }
+      - { id: coroutines, title: "Work that takes time", about: "Wait for a slow task without freezing the screen, and cancel it.", resources: [android-codelab-coroutines-playground] }
+      - { id: permissions, title: "Ask for permission", about: "Ask for the microphone when it is needed, and keep working after a no.", resources: [android-request-runtime-permissions] }
+      - { id: ui-automator, title: "UI Automator", about: "Write Kotlin tests that move between your app, settings and dialogs.", resources: [android-ui-automator] }
+      - { id: project-chat-ui, title: "Project: the shell of your assistant", about: "Build an app with a text box, a list of messages and saved history. It only repeats what you type, for now.", resources: [android-compose-samples, android-codelab-room] }
+  - id: voice-actions
+    title: "Actions and voice"
+    topics:
+      - { id: intents, title: "Actions through intents", about: "Open a map, start a timer and share text through doors that other apps offer. A timer, for example, has a standard intent.", resources: [android-intents-filters, android-app-shortcuts] }
+      - { id: listen, title: "Speech to text", about: "Turn speech into text, show what was heard, and handle silence and errors.", resources: [android-speech-recognizer, moonshine-voice] }
+      - { id: speak, title: "Text to speech", about: "Read a reply aloud in the right language, and stop when the person taps.", resources: [android-text-to-speech] }
+      - { id: project-rules, title: "Project: a push-to-talk helper", about: "Hold a button, say one of five commands, and hear the result. Use plain rules and no AI, so that you have something to compare with.", resources: [android-speech-recognizer, android-intents-filters, github-dicio-android] }
+  - id: on-device-model
+    title: "A model on the phone"
+    about: "Model downloads are large and need a recent phone. On an older one, learn the ideas and call a cloud model instead."
+    topics:
+      - { id: llm-basics, title: "What a language model does", about: "Explain tokens, context and why an answer can be wrong, then write a clear instruction.", resources: [video-karpathy-deep-dive-llms, hf-llm-course] }
+      - { id: choose-model, title: "Choose where the model runs", about: "Compare a built-in model, one you bundle and one in the cloud by privacy, size, speed and supported phones.", resources: [android-ai-solution-guide, github-google-ai-edge-gallery] }
+      - { id: builtin-model, title: "Use the phone's own model", about: "Summarise or rewrite text on a supported phone, and fall back politely on others.", resources: [mlkit-genai-quickstart, android-gemini-nano] }
+      - { id: own-model, title: "Run an open model", about: "Load a small open model in an app and stream its answer. You need a phone with plenty of memory.", resources: [github-llama-cpp-llama-android, github-google-ai-edge-litert-lm, executorch-llm-android-demo] }
+      - { id: measure-model, title: "Speed, memory and heat", about: "Measure tokens per second, memory and temperature over ten minutes, and choose a model that fits.", resources: [android-dumpsys, android-thermal-api, arxiv-2403-12844] }
+      - { id: project-offline, title: "Project: an offline question box", about: "Answer questions about a note or photo in flight mode, and publish your measurements.", resources: [m-edge-inference, litert-lm-voice-assistant-sample] }
+  - id: agent
+    title: "An assistant that acts"
+    topics:
+      - { id: tool-calling, title: "Let a model choose an action", about: "Describe a tool with typed inputs, check what the model asks for, run it and return the result.", resources: [docs-anthropic-tool-use, github-android-ai-samples] }
+      - { id: agent-loop, title: "The agent loop", about: "Write the loop by hand, with a step limit and a stop button, and say when plain rules are better.", resources: [anthropic-building-effective-agents, hf-tiny-agents-python] }
+      - { id: safe-actions, title: "Permission and untrusted text", about: "Confirm calls, messages, deletions and payments with the person. Treat text from screens and messages as data, never as orders.", resources: [docs-owasp-llm-top-10-2025, paper-design-patterns-prompt-injection] }
+      - { id: assistant-tests, title: "Test the assistant", about: "Write thirty requests with the right action for each, and score every change against them. Count wrong actions apart from unhelpful ones.", resources: [article-hamel-evals-faq, paper-bfcl, github-android-ai-samples] }
+      - { id: app-functions, title: "Actions offered by other apps", optional: true, about: "Publish and call app functions on Android 16 or later. This is still a preview and may change.", resources: [android-appfunctions-overview, github-android-appfunctions-samples] }
+      - { id: project-agent, title: "Project: an assistant with five tools", about: "Join voice, a model and tools for timers, notes, calendar, search and your own app. Log each step, and ask before anything that cannot be undone.", resources: [litert-lm-voice-assistant-sample, m-agent-mcp] }
+  - id: default-assistant
+    title: "Make it the phone's assistant"
+    topics:
+      - { id: assistant-role, title: "Become the default assistant", about: "Ask for the assistant role, and open your app from the assistant gesture.", resources: [android-rolemanager, android-voice-interaction-service, android-assist-api, home-assistant-android] }
+      - { id: wake-word, title: "A wake word", optional: true, about: "Listen for one phrase on your own phone with a visible sign, and count missed and false starts.", resources: [openwakeword, android-foreground-service-types] }
+      - { id: final-project, title: "Final project: a week with your assistant", about: "Use it as your default assistant for a week, count what it got right, fix the three worst failures, and write down what it stores and sends.", resources: [home-assistant-android, github-dicio-android] }
+  - id: branches
+    title: "Side branches"
+    about: "None of these is needed to go on."
+    topics:
+      - { id: iphone-assistant, title: "An assistant feature on iPhone", optional: true, about: "Add App Intents and Apple's on-device model to an app. iOS does not let your app control other apps.", resources: [wwdc25-get-to-know-app-intents, wwdc25-foundation-models-code-along, apple-foundation-models-tool-calling] }
+      - { id: screen-agents, title: "Agents that read the screen", optional: true, about: "Let a model operate an emulator with test data, and compare it with your scripted journeys.", resources: [mobile-mcp, github-android-world, paper-androidworld, arxiv-2410-17520] }
+      - { id: assistive-service, title: "Services for accessibility", optional: true, about: "Study how a screen reader works. Use this access only to help a person with a disability, never as a shortcut for automation.", resources: [android-accessibility-service-guide, google-talkback-source] }

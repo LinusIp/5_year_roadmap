@@ -1,0 +1,89 @@
+id: data-engineering
+title: Data engineering
+area: software
+summary: "Move data from where it is made to where it is used, correct and on time: SQL, pipelines, warehouses, batch, lakehouses and streams. You need a little programming in any language."
+sections:
+  - id: tools
+    title: Tools of the trade
+    topics:
+      - { id: what-it-is, title: What a data engineer does, about: "Follow one number on a dashboard back to where it was first recorded.", resources: [roadmap-data-engineer] }
+      - { id: python, title: Python for data work, about: "Read a file, change it, write it back and handle a bad line.", resources: [course-harvard-cs50p, docs-python-tutorial] }
+      - { id: shell-git, title: The shell and Git, about: "Look at a large file without opening it, and keep your work in version control.", resources: [missing-semester, tutorial-swcarpentry-unix-shell, software-carpentry-git-novice] }
+  - id: sql
+    title: SQL
+    topics:
+      - { id: first-queries, title: First queries, about: "Filter, join and group tables to answer a plain question.", resources: [sqlbolt, select-star-sql, course-cs50-sql] }
+      - { id: sql-practice, title: Joins until they are easy, about: "Solve exercises on a real PostgreSQL schema, without looking at the answers first.", resources: [practice-pgexercises] }
+      - { id: analysis-sql, title: Window functions and CTEs, about: "Rank, compare with the row before and build a long query in readable steps.", resources: [postgresql-official-tutorial, docs-modern-sql] }
+      - { id: sql-project, title: "Project: twenty questions", about: "Load a public dataset, answer twenty questions, and speed up one query.", resources: [w-sys-sql-queries] }
+  - id: databases
+    title: Inside a database
+    topics:
+      - { id: tables, title: Design tables, about: "Split data so that each fact is stored once, and let keys and constraints refuse bad rows.", resources: [fcc-database-normalization, article-kent-five-normal-forms] }
+      - { id: indexes, title: Indexes and query plans, about: "Read a plan and decide whether an index would help.", resources: [article-dicken-btrees-db-indexes, docs-postgres-using-explain] }
+      - { id: transactions, title: Transactions, about: "Load a batch so that it arrives whole or not at all.", resources: [postgresql-official-tutorial, kleppmann-transactions-myths] }
+      - { id: db-course, title: How databases are built, optional: true, about: "Storage, joins and optimizers in a full university course.", resources: [course-berkeley-cs186-sp24, cmu-15-445] }
+  - id: first-pipeline
+    title: A first pipeline
+    topics:
+      - { id: get-data, title: Collect data from an API, about: "Fetch page after page, respect limits, retry politely and keep the raw answer.", resources: [automate-the-boring-stuff, w-py-api-client] }
+      - { id: clean-data, title: Clean a table in Python, about: "Fix types, missing values and duplicates, and count what you changed.", resources: [docs-pandas-user-guide, guipsamora-pandas-exercises] }
+      - { id: file-formats, title: Files made for analysis, about: "Explain why Parquet is smaller and faster to read than CSV, and measure it.", resources: [docs-parquet-file-format] }
+      - { id: rerun-safe, title: Safe to run twice, about: "Make a job replace its own output, so that a second run or an old date gives the same result.", resources: [article-beauchemin-functional-de] }
+      - { id: containers, title: Run it in a container, about: "Start your job and a database the same way on any machine.", resources: [docker-learn-get-started-path, docker-compose-docs] }
+      - { id: zoomcamp, title: A free course to follow alongside, about: "A hands-on course with homework and a final project. Use it beside the next sections; its tools change a little each year.", resources: [de-zoomcamp, deeplearning-data-engineering] }
+  - id: warehouse
+    title: Warehouses and models
+    topics:
+      - { id: columns-rows, title: Databases for analysis, about: "Explain why storing columns together makes large sums quick and single updates slow.", resources: [paper-duckdb, paper-column-vs-row-stores] }
+      - { id: dimensional, title: Facts and dimensions, about: "Model a business event as a fact table with dimensions, and keep history when an address changes.", resources: [article-kimball-dimensional-techniques] }
+      - { id: transform-dbt, title: Transform with dbt, about: "Turn raw tables into documented models in dependency order. To stay on your own machine, use the DuckDB edition of Jaffle Shop that its page names.", resources: [jaffle-shop-repo, repo-dbt-core] }
+      - { id: test-data, title: Test the data, about: "Check uniqueness, missing values and freshness on every run, and stop a bad load before people see it.", resources: [jaffle-shop-repo] }
+      - { id: sql-style, title: SQL others can read, about: "Agree on a style and review a model as you would review code.", resources: [docs-sql-style-guide] }
+      - { id: real-warehouses, title: How cloud warehouses work, optional: true, about: "See why storage and computing are separated, and what that does to your bill.", resources: [paper-dremel-decade, paper-snowflake-elastic-dw] }
+  - id: schedule
+    title: Run it every day
+    topics:
+      - { id: orchestrate, title: Schedules and dependencies, about: "Describe a pipeline as tasks that wait for each other, retry and can be run again for last month.", resources: [docs-apache-airflow] }
+      - { id: check-changes, title: Check changes before they merge, about: "Run the tests of your pipeline on every pull request.", resources: [github-skills-hello-actions, skills-test-with-actions] }
+      - { id: cloud-setup, title: Cloud storage from code, about: "Create a bucket and its access rules from a file instead of by clicking.", resources: [aws-s3-user-guide, terraform-aws-get-started] }
+      - { id: batch-project, title: "Project: a daily report", about: "Collect, load, model and test one source every morning, and prove that a failed day repairs itself. The course above has a project brief you can use.", resources: [de-zoomcamp] }
+  - id: big-batch
+    title: Data too large for one machine
+    topics:
+      - { id: one-machine-first, title: Try one machine first, about: "Measure how far DuckDB, Polars or the shell gets you before you start a cluster.", resources: [article-cli-235x-faster-hadoop, repo-polars] }
+      - { id: split-work, title: Split the work, about: "Explain map, shuffle and reduce, and why moving data between machines is the slow part.", resources: [paper-mapreduce] }
+      - { id: spark, title: Spark, about: "Write a job with DataFrames, find the shuffle in its plan and make it smaller.", resources: [docs-spark-sql-guide, docs-apache-spark] }
+      - { id: spark-inside, title: Why Spark works, optional: true, about: "Follow how it recovers lost work and optimizes a query.", resources: [paper-spark-rdd-nsdi12, paper-spark-sql-sigmod15] }
+  - id: lakehouse
+    title: Lakes and lakehouses
+    topics:
+      - { id: lake-idea, title: From lake to lakehouse, about: "Say what goes wrong in a folder of files, and what a table format adds.", resources: [paper-lakehouse-cidr] }
+      - { id: iceberg, title: Tables with Iceberg, about: "Change a table's columns, go back to yesterday's version and clean up small files.", resources: [docs-iceberg-intro] }
+      - { id: delta, title: Delta Lake and the formats inside, optional: true, about: "Compare how two formats record a change safely on plain storage.", resources: [paper-delta-lake, spec-apache-iceberg, spec-delta-protocol] }
+  - id: streams
+    title: Data that never stops
+    about: Choose streams only when someone acts on the result within minutes. Otherwise a batch is cheaper and simpler.
+    topics:
+      - { id: log-idea, title: The log, about: "Explain why one ordered log can feed many systems at their own speed.", resources: [article-kreps-the-log] }
+      - { id: kafka, title: Kafka, about: "Write and read a topic, choose a key and explain what a consumer group does.", resources: [kafka-quickstart, fcc-kafka-handbook, docs-kafka-design] }
+      - { id: change-capture, title: Follow changes in a database, about: "Stream every changed row without asking the database again and again.", resources: [debezium-tutorial-example, repo-debezium] }
+      - { id: event-time, title: Late events and windows, about: "Count by the time something happened, and decide how long to wait for late data.", resources: [article-akidau-streaming-101, article-streaming-102] }
+      - { id: exactly-once, title: Count each event once, about: "Say what the stream system guarantees, and how your output survives a restart without doubles.", resources: [article-confluent-exactly-once-kafka] }
+      - { id: flink, title: Flink, optional: true, about: "Keep state across events and restore it after a crash.", resources: [docs-flink-stateful-stream-processing, flink-training-exercises] }
+      - { id: stream-project, title: "Project: an event pipeline", about: "Events in, windowed totals out, with a dashboard and an alert that fires when it falls behind.", resources: [tutorial-grafana-fundamentals, m28] }
+  - id: trust
+    title: Data people can trust
+    topics:
+      - { id: contracts, title: Agree with the producers, about: "Write down the columns, meaning and freshness that a team promises, and notice a break before the report does.", resources: [] }
+      - { id: watch-it, title: Notice before users do, about: "Alert on late, missing or strangely small loads, and not on every failed retry.", resources: [otel-observability-primer, prometheus-alerting-practices] }
+      - { id: access, title: Access and personal data, about: "Give each job the least access, keep personal data out where you can, and know how to delete one person's rows.", resources: [aws-iam-best-practices] }
+      - { id: cost, title: What it costs, about: "Find the most expensive query or job of the month, and make it cheaper.", resources: [ms-what-is-finops, aws-cost-optimization] }
+      - { id: data-mesh, title: Who owns the data, optional: true, about: "Judge when each team should own the data it makes. An idea for large companies.", resources: [article-data-mesh-principles] }
+  - id: serve
+    title: Put it to use
+    topics:
+      - { id: charts, title: Charts and dashboards, about: "Choose a chart that answers the question, and remove what does not help.", resources: [book-wilke-fundamentals-data-visualization, microsoft-get-started-building-power-bi] }
+      - { id: final-project, title: "Final project: one dataset, end to end", about: "From source to dashboard, scheduled, tested, built from code and described so that a stranger can run it. Follow the course's project rules or write your own.", resources: [de-zoomcamp] }
+      - { id: big-book, title: The books for the next level, optional: true, about: "How data systems work underneath: a free annotated collection of papers, and the standard book, which is paid.", resources: [book-ddia-2e, book-redbook-5th] }
+      - { id: certificates, title: Certificates, optional: true, about: "Paid exams that some employers ask for. Your project says more.", resources: [cert-aws-data-engineer-associate, cert-gcp-professional-data-engineer, cert-ms-fabric-data-engineer] }

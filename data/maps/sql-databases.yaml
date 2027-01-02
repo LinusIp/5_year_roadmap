@@ -1,0 +1,91 @@
+id: sql-databases
+title: "SQL and databases, from queries to internals"
+area: software
+summary: "Start with your first SELECT and go on to designing tables, safe transactions, fast queries, running Postgres, and how a database engine works inside."
+sections:
+  - id: first-queries
+    title: First queries
+    about: "No programming needed for the first two sections."
+    topics:
+      - { id: what-is-a-database, title: What a database is for, about: "Explain tables, rows and keys, and why a shared spreadsheet stops being enough.", resources: [course-cs50-sql, prisma-data-guide] }
+      - { id: select-where, title: Pick rows and columns, about: "Ask for the columns you want, keep the rows that match and sort them.", resources: [sqlbolt, select-star-sql, fcc-introduction-sql-postgresql] }
+      - { id: missing-values, title: Missing values, about: "Explain why NULL is not equal to anything, and test for it correctly.", resources: [sqlbolt, docs-modern-sql] }
+      - { id: aggregate, title: Count and group, about: "Turn many rows into totals and averages for each group.", resources: [select-star-sql, sqlbolt, practice-pgexercises] }
+      - { id: local-database, title: Run a database on your own machine, about: "Install SQLite or PostgreSQL, load a sample data set and query it.", resources: [postgresql-official-tutorial, chinook-database] }
+      - { id: query-practice, title: "Practice: graded queries", about: "Solve short tasks that are checked for you, and stop where joins begin.", resources: [practice-pgexercises, exercism-sqlite-track] }
+  - id: combine
+    title: Joining tables
+    topics:
+      - { id: joins, title: Joins, about: "Combine tables through their keys and say which rows an outer join keeps.", resources: [sqlbolt, practice-pgexercises, course-cs50-sql] }
+      - { id: subqueries-with, title: Queries inside queries, about: "Break a hard question into named steps.", resources: [select-star-sql, practice-pgexercises, docs-modern-sql] }
+      - { id: window-functions, title: Window functions, about: "Rank rows, compare each with the one before and keep running totals without losing detail.", resources: [postgresql-official-tutorial, practice-pgexercises, docs-modern-sql] }
+      - { id: mystery, title: "Practice: clues and exercise sets", about: "Solve a murder with nothing but queries, then work through sets of questions with solutions.", resources: [sql-murder-mystery, xd-deng-sql-exercise] }
+      - { id: twenty-queries, title: "Project: twenty questions on real data", about: "Choose a public data set, write twenty questions and answer each with a query a colleague can read.", resources: [w-sys-sql-queries, docs-sql-style-guide] }
+  - id: design
+    title: Designing tables
+    topics:
+      - { id: create-and-change, title: Create tables and change rows, about: "Create a table, add, update and delete rows, and check a change before you make it.", resources: [sqlbolt, postgresql-official-tutorial] }
+      - { id: model, title: From a real problem to tables, about: "Find the things and the links between them and draw them as tables.", resources: [course-cs50-sql, prisma-data-guide, colorado-database-management] }
+      - { id: normal-forms, title: Say each fact once, about: "Spot data stored twice and split the table so that it cannot disagree with itself.", resources: [fcc-database-normalization, article-kent-five-normal-forms] }
+      - { id: types-constraints, title: Types and rules, about: "Choose column types and let the database refuse bad rows.", resources: [course-cs50-sql, article-postgres-wiki-dont-do-this] }
+      - { id: design-project, title: "Project: a database for something real", about: "Design, fill and query a database for a club, a shop or a game collection, step by step in guided labs.", resources: [fcc-relational-databases-v9] }
+  - id: programs
+    title: Databases inside programs
+    about: "From here on you need to be able to write small programs, and Python is enough."
+    topics:
+      - { id: from-code, title: Query from a program, about: "Connect, run a query and read rows from code.", resources: [flask-tutorial-flaskr, tutorial-sqlalchemy-unified] }
+      - { id: sql-injection, title: Never build queries from user text, about: "Show how SQL injection works and stop it by sending values separately. Do only the SQL injection labs for now.", resources: [practice-portswigger-web-academy] }
+      - { id: orm-or-sql, title: Object mappers and plain SQL, about: "Say what an object mapper saves you and what it hides.", resources: [tutorial-sqlalchemy-unified, sqlc-postgresql-tutorial, fowler-orm-hate] }
+      - { id: connection-pools, title: Reuse connections, about: "Explain why opening a connection for each request is slow and how a pool is sized.", resources: [] }
+      - { id: migrations, title: Change a live schema, about: "Keep schema changes in version control and make them in small, reversible steps.", resources: [evolutionary-database-design, article-gocardless-zero-downtime-pg-migrations, strong-migrations] }
+  - id: transactions
+    title: Transactions
+    topics:
+      - { id: all-or-nothing, title: All or nothing, about: "Group changes so that either every one of them happens or none does.", resources: [postgresql-official-tutorial, kleppmann-transactions-myths] }
+      - { id: isolation, title: Two users at once, about: "Describe a lost update and choose an isolation level that prevents it.", resources: [docs-postgres-transaction-isolation, kleppmann-transactions-myths, paper-critique-ansi-sql-isolation] }
+      - { id: locks, title: Locks and deadlocks, about: "Say which rows a statement locks and why two transactions can block each other.", resources: [docs-postgres-concurrency-control, docs-mysql-innodb-locking, postgresql-explicit-locking] }
+      - { id: anomaly-lab, title: "Practice: cause each anomaly yourself", about: "Run two sessions side by side and watch each isolation level succeed or fail.", resources: [repo-hermitage] }
+  - id: fast-queries
+    title: Making queries fast
+    topics:
+      - { id: indexes, title: Indexes, about: "Explain how an index avoids reading every row and what it costs when you write, then pick columns, order and kind for a given query.", resources: [docs-sqlite-query-planning, article-dicken-btrees-db-indexes, docs-postgres-indexes-chapter] }
+      - { id: explain-plans, title: Read a query plan, about: "Find the step that takes the time and see whether the database guessed the row counts well.", resources: [docs-postgres-using-explain, article-postgres-wiki-using-explain] }
+      - { id: bulk-work, title: Load and change a lot of data, about: "Load millions of rows without waiting all day.", resources: [postgresql-performance-tips] }
+      - { id: text-search, title: Search text and meaning, optional: true, about: "Search words inside documents, and find items with similar meaning.", resources: [postgresql-full-text-search, practice-pgvector] }
+  - id: operate
+    title: Keeping a database healthy
+    topics:
+      - { id: vacuum, title: Old row versions, about: "Explain why updated rows leave old copies behind and how they are cleaned up.", resources: [docs-postgres-concurrency-control, postgresql-routine-vacuuming] }
+      - { id: backups, title: Backups you have restored, about: "Plan for a mistaken delete as well as a broken disk, and practise getting the data back.", resources: [sre-book-data-integrity] }
+      - { id: replicas, title: Copies on other machines, about: "Explain what a standby server protects you from and what it does not.", resources: [fcc-intro-distributed-systems, postgresql-high-availability] }
+      - { id: permissions, title: Who may see which rows, optional: true, about: "Give each user only the access they need.", resources: [postgresql-row-security-policies] }
+  - id: other-databases
+    title: Other kinds of database
+    topics:
+      - { id: analytics, title: Databases for analysis, about: "Explain why storing data by column suits big summaries, and try one.", resources: [paper-duckdb, article-kimball-dimensional-techniques, jaffle-shop-repo] }
+      - { id: key-value, title: Key-value and cache stores, about: "Pick a structure for a counter, a queue or a cache, and say what is lost after a crash.", resources: [redis-data-types-docs, redis-use-cases-docs, w-lru-cache] }
+      - { id: nosql, title: Databases without joins, optional: true, about: "Design around the questions you will ask when the database cannot join.", resources: [aws-dynamodb-developer-guide, dynamodb-data-modeling] }
+  - id: storage-engine
+    title: "Inside: storage"
+    about: "How the engine works. Programming in C, C++, Go or Rust helps for the projects."
+    topics:
+      - { id: internals-course, title: Choose an internals course, about: "Have one course to follow for the last three sections.", resources: [course-berkeley-cs186-sp24, cmu-15-445, course-mit-6-5830-database-systems, book-database-internals] }
+      - { id: engine-tour, title: The path of a query, about: "Name the parts a query passes through, from text to disk.", resources: [docs-sqlite-architecture, postgresql-internals-overview] }
+      - { id: pages, title: Pages and the buffer pool, about: "Explain how rows are laid out on fixed-size pages and which pages stay in memory.", resources: [notes-cs186-disks-files, notes-cs186-buffer-management, postgresql-physical-storage] }
+      - { id: btrees, title: B+ trees, about: "Insert into a tree by hand, split a full page and count disk reads.", resources: [notes-cs186-bplus-trees, paper-comer-ubiquitous-btree] }
+      - { id: lsm, title: Log-structured storage, optional: true, about: "Explain how writing in order and merging later makes writes cheap.", resources: [paper-bitcask, article-petrov-storage-algorithms, repo-mini-lsm] }
+      - { id: write-ahead-log, title: Surviving a crash, about: "Explain why changes go to a log first and how the log is replayed.", resources: [docs-sqlite-wal, w-sys-wal] }
+      - { id: storage-project, title: "Project: a small database", about: "Build a store with pages and a tree that still works after you close it.", resources: [lets-build-a-simple-database, article-500l-dbdb, m17] }
+  - id: query-engine
+    title: "Inside: running queries"
+    topics:
+      - { id: operators, title: How joins and sorts are carried out, about: "Compare a nested loop, a sort and a hash join for the same query.", resources: [course-berkeley-cs186-sp24, repo-how-query-engines-work, article-jaffray-push-vs-pull] }
+      - { id: optimizer, title: How a plan is chosen, about: "Explain how the database estimates row counts and why a wrong guess makes a query slow.", resources: [article-datafusion-optimizing-sql-part1, paper-selinger-access-path-selection, paper-how-good-are-query-optimizers] }
+      - { id: versions-inside, title: How versions of a row work, about: "Explain how readers and writers avoid blocking each other.", resources: [book-internals-of-postgresql, cmu-15-445] }
+      - { id: engine-project, title: "Project: a database that speaks SQL", about: "Join a parser, a planner and your storage into one working engine.", resources: [m-db-from-scratch] }
+      - { id: research, title: Modern engines, optional: true, about: "Read how today's fastest analytical engines are built.", resources: [cmu-15721-advanced-databases, paper-monetdb-x100, andy-pavlo-blog] }
+  - id: many-machines
+    title: Many machines
+    topics:
+      - { id: sharding, title: Split data across servers, optional: true, about: "Choose what to split by and name what becomes hard afterwards.", resources: [article-notion-sharding-postgres, article-figma-db-sharding] }
+      - { id: distributed-sql, title: Transactions across servers, optional: true, about: "Explain how several servers agree on one order of changes.", resources: [kleppmann-distributed-systems, paper-spanner, paper-cockroachdb, book-ddia-2e] }

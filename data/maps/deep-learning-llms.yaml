@@ -1,0 +1,91 @@
+id: deep-learning-llms
+title: "Deep learning and language models from scratch"
+area: ai
+summary: "From one neuron to a language model you tokenise, train, tune and test yourself, with diffusion and world models as side branches. You need Python, basic derivatives, matrices and probability."
+sections:
+  - id: neurons
+    title: "A network that learns"
+    about: "Everything later is this idea, repeated and made larger."
+    topics:
+      - { id: network-picture, title: "What a network computes", about: "Explain layers, weights and activations, and say what the loss measures.", resources: [course-3b1b-neural-networks, book-nielsen-nndl] }
+      - { id: backprop, title: "Backpropagation by hand", about: "Follow a gradient backwards through a small graph, and check it against one measured by small steps.", resources: [article-colah-backprop, repo-micrograd, w-ml-gradient-check, article-karpathy-understand-backprop] }
+      - { id: gradient-descent, title: "Batches, steps and optimisers", about: "Explain mini-batches, momentum and Adam, and recognise a learning rate that is too high.", resources: [article-ruder-gradient-descent-overview, book-d2l-optimization-chapter, paper-adam] }
+      - { id: project-micrograd, title: "Project: a learning engine and a digit reader", about: "Write automatic differentiation and train on handwritten digits without a library.", resources: [m05, practice-harvard-tinytorch] }
+  - id: pytorch
+    title: "PyTorch and training that works"
+    about: "Move from your own engine to the tool people use, and learn to find out why a run fails."
+    topics:
+      - { id: tensors, title: "Tensors, shapes and automatic gradients", about: "Predict shapes, use broadcasting safely and write a training loop from memory.", resources: [raschka-pytorch-in-one-hour, pytorch-tutorials, bourke-learn-pytorch] }
+      - { id: training-recipe, title: "A recipe for finding faults", about: "Overfit one batch, look at the data, and change one thing at a time.", resources: [article-karpathy-recipe, docs-deep-learning-tuning-playbook] }
+      - { id: regularise, title: "Keeping a network stable and general", about: "Say what dropout, normalisation and residual connections each repair.", resources: [d2l, paper-dropout, paper-batchnorm, paper-resnet] }
+      - { id: convolutions, title: "Networks for images", about: "Explain filters and feature maps, and look at what a trained one responds to.", resources: [cs231n-course-notes-assignments, video-stanford-cs231n-2025, w-ml-cnn-visualise], optional: true }
+      - { id: project-classifier, title: "Project: an image classifier with a demo", about: "Fine-tune a pretrained network on your own pictures and publish a small demo.", resources: [m08, fastai-practical-dl] }
+  - id: language
+    title: "Text as numbers"
+    about: "Language modelling before the transformer, so that you see what attention was invented for."
+    topics:
+      - { id: next-token, title: "Predicting the next character", about: "Train a model that counts pairs, then a small network, and compare them by loss.", resources: [repo-makemore, karpathy-zero-to-hero] }
+      - { id: tokenisers, title: "Tokens and byte pairs", about: "Build a tokeniser, and explain strange model behaviour that comes from it.", resources: [video-karpathy-gpt-tokenizer, minbpe, tutorial-hf-course-bpe] }
+      - { id: embeddings, title: "Words as vectors", about: "Explain why words used alike end up close together.", resources: [paper-word2vec] }
+      - { id: recurrent, title: "Recurrent networks and their limits", about: "Say what a hidden state carries, and why long sentences were hard.", resources: [article-karpathy-rnn-effectiveness], optional: true }
+      - { id: project-bpe, title: "Project: a tokeniser of your own", about: "Train byte-pair encoding on a text in your language and compare the token counts with a public one.", resources: [w-ml-tokenizer-bpe] }
+  - id: transformer
+    title: "The transformer"
+    about: "Attention, one block, then the whole model in code."
+    topics:
+      - { id: attention, title: "Attention", about: "Compute queries, keys and values for a short sentence by hand, and explain the causal mask.", resources: [article-alammar-seq2seq-attention, article-illustrated-transformer, w-ml-attention-numpy] }
+      - { id: block, title: "The transformer block", about: "Put attention, a feed-forward layer, normalisation and residual paths together, and count the parameters.", resources: [article-bloem-transformers-from-scratch, paper-attention, annotated-transformer] }
+      - { id: gpt-code, title: "A small GPT in code", about: "Write a GPT that produces text in the style of its training data.", resources: [video-karpathy-lets-build-gpt, llms-from-scratch, book-build-llm-from-scratch] }
+      - { id: modern-parts, title: "What changed since the first GPT", about: "Explain rotary positions, RMS normalisation, grouped-query attention and gated layers, and why models took them up.", resources: [article-eleuther-rotary-embeddings, video-umar-llama2-from-scratch, repo-naklecha-llama3-from-scratch] }
+      - { id: sampling-cache, title: "Generating text quickly", about: "Sample with temperature and top-p, and show with numbers what the key-value cache saves.", resources: [article-hf-how-to-generate, article-hf-kv-caching-explained] }
+      - { id: other-designs, title: "Mixtures of experts and state-space models", about: "Explain how a router sends each token to a few experts, and how a model with a fixed memory differs from attention.", resources: [article-hf-mixture-of-experts-explained, hf-moe-in-transformers, article-goomba-ssm-transformer-tradeoffs, paper-mamba], optional: true }
+      - { id: project-nanogpt, title: "Project: train a small GPT", about: "Train a small model on a text you choose, and report its loss curve, its samples and its mistakes.", resources: [m11, repo-nanogpt] }
+  - id: pretraining
+    title: "Pretraining at larger scale"
+    about: "Data, compute and the rules that join them. One rented GPU is enough for most of it."
+    topics:
+      - { id: reproduce-gpt2, title: "Reproducing a known model", about: "Follow a full run from an empty file to a model that matches a published one.", resources: [video-karpathy-reproduce-gpt2, repo-karpathy-build-nanogpt] }
+      - { id: pretraining-data, title: "Where the text comes from", about: "Filter, deduplicate and check web text, and explain how data choices appear in the model.", resources: [article-hf-fineweb-blogpost, paper-dedup-training-data] }
+      - { id: scaling-laws, title: "Scaling laws", about: "Predict the loss for a given budget, and split that budget between model size and data.", resources: [article-weng-scaling-laws-carefully, paper-scaling-laws, paper-chinchilla, repo-stanford-cs336-assignment3] }
+      - { id: memory-precision, title: "Memory, precision and speed on one GPU", about: "Estimate the memory a run needs, and use mixed precision, compiling and accumulation to fit it.", resources: [transformer-math-101, article-hf-visualize-gpu-memory, article-pytorch-mixed-precision-training] }
+      - { id: many-gpus, title: "Training on many GPUs", about: "Explain data, tensor and pipeline parallelism, and run the simplest one on two GPUs.", resources: [tutorial-pytorch-ddp, docs-hf-parallelism-methods, docs-pytorch-fsdp2-tutorial, ultra-scale-playbook], optional: true }
+      - { id: optimisers-now, title: "Newer optimisers", about: "Compare Muon with AdamW at equal effort, and say what the evidence supports.", resources: [article-muon-keller-jordan, llm-pretraining-optimizer-benchmark, repo-modded-nanogpt], optional: true }
+      - { id: whole-run, title: "How a whole run is planned", about: "Follow a team through its tests, failures and choices on the way to a published small model.", resources: [smol-training-playbook, article-hf-smollm3], optional: true }
+      - { id: project-pretrain, title: "Project: tokeniser, model and training run", about: "Build every part yourself and train a small model to a target loss.", resources: [m29, stanford-cs336, video-stanford-cs336-2026] }
+  - id: evaluation
+    title: "Testing a language model and looking inside"
+    about: "Do this before tuning, so that you can tell whether the tuning helped."
+    topics:
+      - { id: benchmarks, title: "Running standard tests", about: "Run a public benchmark the same way twice, and explain each setting that moves the score.", resources: [practice-lm-evaluation-harness, repo-hf-evaluation-guidebook] }
+      - { id: doubt-scores, title: "What a score does not show", about: "Look for leaked test data, lucky prompts and a test that measures something else.", resources: [construct-validity-llm-benchmarks, paper-livebench] }
+      - { id: inside, title: "Looking inside the model", about: "Read what each layer would predict, switch off a head to see what it did, and explain what traced features have shown so far.", resources: [article-logit-lens, docs-transformerlens, article-intuitive-sae-explanation, article-anthropic-tracing-thoughts], optional: true }
+      - { id: own-task, title: "Project: a test for your own task", about: "Add your own task to a test harness, with few but checked examples. You will use it to judge every change in the next section.", resources: [docs-lm-eval-new-task-guide] }
+  - id: post-training
+    title: "From text predictor to assistant"
+    about: "Instructions, preferences and reasoning, each tested against the model you started with."
+    topics:
+      - { id: instruction-tuning, title: "Tuning on instructions", about: "Format conversations correctly, tune a small base model and compare before and after.", resources: [hf-smol-course, docs-hf-chat-templates, doc-trl-sft-trainer] }
+      - { id: lora, title: "Small adapters with LoRA", about: "Explain why a low-rank change is often enough, write one yourself and choose the rank.", resources: [video-umar-jamil-lora, paper-lora, repo-cccntu-minlora, article-thinking-machines-lora-without-regret, docs-hf-peft] }
+      - { id: preferences, title: "Learning from preferences", about: "Follow the path from human comparisons to a reward model and to direct preference optimisation.", resources: [article-hf-rlhf-illustrated, book-rlhf-lambert, paper-dpo, doc-trl-dpo-trainer] }
+      - { id: reasoning-rl, title: "Reasoning through rewards", about: "Explain how a checkable answer becomes a reward, train a tiny model with it and watch for cheating.", resources: [article-raschka-understanding-reasoning-llms, hf-llm-course-open-r1, repo-rasbt-reasoning-from-scratch, docs-trl-grpo-trainer] }
+      - { id: agent-training, title: "Training models to use tools", about: "Train a small model inside an environment that gives it tools and a score.", resources: [course-hf-training-agents, trl-openenv-integration], optional: true }
+      - { id: project-posttrain, title: "Project: a small assistant for one task", about: "Tune an open model with an adapter for one narrow job, and show on a fixed test what improved and what got worse.", resources: [repo-stanford-cs336-assignment5, openai-gpt-oss-finetuning, repo-unsloth-notebooks] }
+  - id: diffusion
+    title: "Branch: diffusion and flow models"
+    about: "How images, video and sometimes text are made from noise. Needs the first two sections, and attention for the part about text prompts."
+    topics:
+      - { id: diffusion-idea, title: "Learning to remove noise", about: "Explain the forward and backward process, and what the network is asked to predict.", resources: [3b1b-welch-labs-diffusion-video, article-illustrated-stable-diffusion, ari-seff-what-are-diffusion-models], optional: true }
+      - { id: diffusion-code, title: "Diffusion in code", about: "Write the noise schedule, the loss and the sampler, and make small images.", resources: [annotated-diffusion, smalldiffusion-library, lilian-weng-diffusion], optional: true }
+      - { id: guidance-latents, title: "Prompts, guidance and latent space", about: "Explain how text steers the picture, and why most models work in a compressed space.", resources: [article-dieleman-guidance, paper-vae, fastai-part-2], optional: true }
+      - { id: flow-matching, title: "Flow matching", about: "Train a model that moves noise to data along simple paths, and compare it with diffusion.", resources: [jia-bin-huang-flow-matching-video, course-mit-6s184-flow-matching-diffusion, practice-meta-flow-matching], optional: true }
+      - { id: diffusion-language, title: "Diffusion for text", about: "Say how a model can fill in many words at once, and what it gains and loses against a GPT.", resources: [paper-build-modern-diffusion-lm, dllm-diffusion-language-modeling], optional: true }
+      - { id: project-diffusion, title: "Project: diffusion from scratch", about: "Build a small image model with guidance, then a flow version with the same budget.", resources: [m-ddpm-scratch, m-flow-matching, kaist-diffusion-assignment-ddpm], optional: true }
+  - id: world-models
+    title: "Branch: world models"
+    about: "Models that predict what happens next when you act. It helps to know the basics of reinforcement learning first; the course in the first topic gives them."
+    topics:
+      - { id: world-model-idea, title: "Learning inside a dream", about: "Explain how an agent can practise inside its own learned model of a game.", resources: [article-world-models-interactive, hf-deep-rl-course], optional: true }
+      - { id: dreamer, title: "Planning in a learned world", about: "Follow how Dreamer learns a model, a value and a policy together, and run a small version.", resources: [article-dreamerv3-project-page, r2dreamer-pytorch], optional: true }
+      - { id: playable-video, title: "Generated worlds you can steer", about: "Run a small model that draws the next frame from your key press, and notice what it forgets.", resources: [tinyworlds-genie, repo-diamond, mmbench2-world-model-code], optional: true }
+      - { id: joint-embedding, title: "Predicting meaning, not pixels", about: "Explain the case for predicting in an abstract space, and where the evidence stands.", resources: [lecun-world-models-dartmouth-keynote, eb-jepa-library, paper-physics-iq], optional: true }
+      - { id: project-world-model, title: "Project: a world model of a small game", about: "Train a model on frames from a simple game, and measure how long its dream stays true.", resources: [m-dreamerv3, nano-world-model], optional: true }

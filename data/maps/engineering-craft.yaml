@@ -1,0 +1,91 @@
+id: engineering-craft
+title: "The craft of software engineering"
+area: software
+summary: "Git, debugging, testing, review, refactoring, requirements, writing and release, then work with other people up to staff level. For anyone who can write a small program and wants to write software that a team can keep."
+sections:
+  - id: git
+    title: "Git without fear"
+    about: "Your history is the safety net for everything that follows."
+    topics:
+      - { id: command-line, title: "The command line", about: "Move around, read and search files, and run programs without a mouse.", resources: [ubuntu-command-line-beginners, mdn-command-line-crash-course] }
+      - { id: commits, title: "Commits and history", about: "Make a repository, commit in small steps, compare versions and bring back an old one.", resources: [software-carpentry-git-novice, ms-learn-introduction-to-git, oh-my-git-game] }
+      - { id: branches-conflicts, title: "Branches, merging and conflicts", about: "Work on a branch, merge it, and settle a conflict by reading both sides.", resources: [practice-learn-git-branching, git-katas, github-skills-resolve-merge-conflicts] }
+      - { id: good-commits, title: "Commits that explain themselves", about: "Put one idea in each commit, and write a message that says why.", resources: [article-cbeams-git-commit, conventional-commits-spec-repo] }
+      - { id: undo-rescue, title: "How Git stores work, and rescuing it", about: "Explain snapshots and references, and recover a commit you believed was gone.", resources: [article-github-commits-are-snapshots, article-progit-reset-demystified, practice-git-flight-rules, book-pro-git] }
+      - { id: jujutsu, title: "A newer way to version code", about: "Try Jujutsu on top of a Git repository, and compare how it treats mistakes.", resources: [zweigbergk-jujutsu-git-merge-2024], optional: true }
+      - { id: project-git, title: "Project: rescue a broken repository", about: "Repair a repository with the low-level commands only.", resources: [w-git-internals, git-cheat-sheet-official] }
+  - id: debugging
+    title: "Finding faults"
+    about: "A method in place of guessing."
+    topics:
+      - { id: read-errors, title: "Reading errors and stack traces", about: "Read the message from the right end, make the failure happen again, and shrink it to a few lines.", resources: [ms-debugging-absolute-beginners, article-regehr-how-to-debug] }
+      - { id: debugger, title: "Using a debugger", about: "Stop a program where you want, step through it and look at its values. If you know C, repair a faulty linked list with the debugger alone.", resources: [vscode-debugging-docs-repo, python-pdb-docs, w-c-linked-list-debug] }
+      - { id: debug-method, title: "Practice: hypothesis, test, next hypothesis", about: "Take a real bug, write down what you believe, cut the search space in half and prove the cause before you fix it.", resources: [mit-6005-reading-debugging, coursera-google-troubleshooting-debugging, book-debugging-book-zeller] }
+  - id: testing
+    title: "Tests you can trust"
+    about: "Tests let you change code on a Friday."
+    topics:
+      - { id: first-tests, title: "First automatic tests", about: "Write small, named tests that fail for one reason, and run them with one command.", resources: [msl-test-python-pytest, pytest-docs, vitest-learn-guides, webdev-learn-testing] }
+      - { id: what-to-test, title: "What to test, and how much", about: "Choose between small, wide and whole-system tests, and test behaviour rather than inner detail.", resources: [guide-fowler-software-testing, ms-unit-testing-best-practices] }
+      - { id: test-doubles, title: "Stand-ins for slow or outside parts", about: "Use a fake, a stub or a mock for a reason, and notice when a test only repeats the code.", resources: [article-mocks-arent-stubs] }
+      - { id: tdd, title: "Test-driven development", about: "Work in the red, green, refactor rhythm on small problems, then judge for yourself where it helps.", resources: [cyber-dojo, tdd-with-python-obey-the-testing-goat, talk-cooper-tdd-where-did-it-all-go-wrong, is-tdd-dead, book-tdd-by-example-beck] }
+      - { id: browser-tests, title: "Tests through the browser", about: "Test a few important user paths, and remove the causes of tests that fail at random.", resources: [playwright-getting-started, playwright-best-practices, fowler-eradicating-nondeterminism-tests] }
+      - { id: property-tests, title: "Rules, random cases and planted faults", about: "State a rule that always holds and let the computer look for a case that breaks it, then plant small faults and see which ones your tests miss.", resources: [wlaschin-property-based-testing-talk, hypothesis-docs, w-property-tests, mutmut, strykerjs-mutation-testing], optional: true }
+      - { id: project-ci, title: "Project: a pipeline worth having", about: "Run formatting, checks and tests on every push, in a few minutes, and make a failure easy to read.", resources: [w-ci-pipeline, skills-test-with-actions, github-actions-docs] }
+  - id: review
+    title: "Working in the same code"
+    about: "Pull requests, reviews and branches that stay short."
+    topics:
+      - { id: pull-requests, title: "Pull requests people want to read", about: "Keep a change small, explain the reason and say how you tested it.", resources: [github-skills-introduction, docs-google-cl-author-guide] }
+      - { id: reviewing, title: "Reviewing, and working in pairs", about: "Look for the design first and the details last, write comments that are kind and exact, and know when sitting together is better.", resources: [docs-google-code-reviewer-guide, article-google-review-comments, github-skills-review-pull-requests, greiler-code-review-checklist, boeckeler-on-pair-programming] }
+      - { id: branching, title: "Branching for a team", about: "Compare short branches, trunk-based work and long-lived branches by the pain of merging.", resources: [docs-trunk-based-development, article-fowler-branching-patterns, ship-show-ask-branching] }
+      - { id: project-open-source, title: "Project: one change accepted by strangers", about: "Send a small improvement to a project you use and see it through review.", resources: [repo-first-contributions, w-career-open-source-pr] }
+  - id: refactoring
+    title: "Changing code safely"
+    about: "Improve the shape while the behaviour stays the same."
+    topics:
+      - { id: naming-simplicity, title: "Code another person can read", about: "Choose names, shorten what a reader must hold in mind, and weigh two respected but opposite views.", resources: [zakirullin-cognitive-load, aposd-vs-clean-code] }
+      - { id: refactoring-basics, title: "Small safe steps", about: "Name the smell, pick the refactoring, and run the tests after each step.", resources: [fowler-workflows-of-refactoring, fowler-refactoring-video-store-js, bache-yatzy-refactoring-kata, tennis-refactoring-kata] }
+      - { id: tidy-first, title: "Make the change easy, then make it", about: "Clean up just enough to let the new feature fit, in separate commits.", resources: [fowler-preparatory-refactoring-example, theatrical-players-refactoring-kata] }
+      - { id: legacy-code, title: "Code without tests", about: "Pin down what old code does today, find a seam, and add tests before you touch it.", resources: [bache-gilded-rose-hands-on, gilded-rose-kata, trip-service-kata, feathers-clausen-legacy-code-2023] }
+      - { id: coupling, title: "Coupling and cohesion", about: "Say how two parts depend on each other, and when that is a problem and when it is not.", resources: [khononov-balancing-coupling-goto, bache-racing-car-katas] }
+      - { id: large-changes, title: "Large changes without stopping", about: "Change an interface or a database while everything keeps working, and replace an old system piece by piece.", resources: [parallel-change-pattern, evolutionary-database-design, article-patterns-legacy-displacement], optional: true }
+      - { id: technical-debt, title: "Choosing which debt to pay", about: "Use the change history to find the code that costs the most, and argue for fixing that part.", resources: [tornhill-prioritizing-technical-debt, code-maat], optional: true }
+      - { id: project-refactor, title: "Project: tidy an old program of yours", about: "Put tests around an old project, refactor it in ten small commits and show before and after.", resources: [bache-supermarket-receipt-kata, w-profiling-session] }
+  - id: requirements
+    title: "Building the right thing"
+    about: "Find out what is needed before you build it, and plan in small pieces."
+    topics:
+      - { id: find-needs, title: "Finding out what people need", about: "Ask about the problem and not the feature, and watch how people manage now.", resources: [18f-guides, penzenstadler-requirements-engineering] }
+      - { id: write-requirements, title: "Requirements that can be checked", about: "Write what must happen and how well, so that two people would agree whether it is done.", resources: [ears-requirements-syntax, mendez-requirements-engineering-lectures] }
+      - { id: user-stories, title: "Thin slices, estimates and plans", about: "Cut a feature into slices that each help somebody, agree on examples that show a slice works, and give a range and not a date.", resources: [coursera-alberta-agile-planning, fowler-purpose-of-estimation, mcconnell-software-estimation-se-radio] }
+      - { id: domain-language, title: "One language with the experts", about: "Map the events of a business with the people who know it, and use their words in the code.", resources: [evans-what-is-ddd-2019, eventstorming-glossary-cheat-sheet], optional: true }
+      - { id: project-specification, title: "Project: specify one small product", about: "Interview two people about a problem, then write a specification of two pages that someone else could build from.", resources: [lf-lfd141-it-specification-basics] }
+  - id: writing
+    title: "Writing things down"
+    about: "The documents that save a meeting or a wrong turn."
+    topics:
+      - { id: readme, title: "A README that gets people started", about: "Let a stranger install and use your project without asking you.", resources: [tutorial-make-a-readme, standard-readme, w-career-readme-pass] }
+      - { id: clear-writing, title: "Plain writing, and four kinds of document", about: "Shorten a page by half and lose nothing, and keep teaching, steps, facts and explanation apart.", resources: [course-google-tech-writing-one, docs-diataxis, course-google-tech-writing-two, write-the-docs-guide-repo, docs-google-dev-style-guide] }
+      - { id: decisions, title: "Recording decisions", about: "Write one page with the context, the choice and what follows from it, so that nobody has to guess in a year.", resources: [fowler-architecture-decision-record, madr-templates, repo-architecture-decision-record] }
+      - { id: diagrams, title: "Diagrams at the right level", about: "Draw a system for three kinds of reader without mixing levels.", resources: [simon-brown-c4-model-talk, arc42-template] }
+      - { id: project-design-doc, title: "Project: one design document", about: "Write goals, limits, options and the reasons for your choice, and ask for comments before any code.", resources: [article-design-docs-at-google, w-sys-design-doc, repo-rust-rfcs-process] }
+  - id: shipping
+    title: "Releasing and owning it"
+    about: "Code does its work only when it runs for someone."
+    topics:
+      - { id: delivery, title: "Small releases, often", about: "Explain why many small releases are safer than one large one, and build the path to production.", resources: [article-fowler-continuous-integration, fcc-cicd-handbook, allspaw-hammond-10-deploys, book-continuous-delivery-humble-farley] }
+      - { id: feature-flags, title: "Switching features on slowly", about: "Release code that is turned off, show it to a few people, and remove the flag later.", resources: [openfeature-five-minutes, article-hodgson-feature-toggles] }
+      - { id: incidents, title: "When it breaks, and learning from it", about: "Take a clear role and stop the harm first, then write a review that explains how the mistake made sense at the time.", resources: [docs-pagerduty-incident-response, article-sre-postmortem-culture, repo-danluu-post-mortems, majors-observability-ndc, cook-how-complex-systems-fail-talk] }
+      - { id: project-release, title: "Project: a small tool that others install", about: "Publish a command-line tool with tests, a pipeline, version numbers and release notes, then ship two more versions.", resources: [m02, docs-pypug-publish-gha] }
+  - id: career
+    title: "Work, interviews and growth"
+    about: "From the first application to leading without a title."
+    topics:
+      - { id: applications, title: "A resume and work to show", about: "Describe results in one page, and present a project so that a stranger sees your judgement.", resources: [tih-swe-interview-resume, fcc-resume-that-works, w-career-writeup] }
+      - { id: coding-interviews, title: "Coding interviews", about: "Think aloud, ask questions, test your answer, and practise by pattern and not by number.", resources: [google-example-coding-interview, docs-tech-interview-handbook, stanford-cs9-technical-interview, repo-seanprashad-leetcode-patterns] }
+      - { id: design-interviews, title: "System design interviews", about: "Begin with the needs and a rough size, then draw the simplest design that works and improve it.", resources: [fcc-system-design-handbook, repo-karanpratapsingh-system-design, book-system-design-interview-xu] }
+      - { id: behaviour-offers, title: "Talking about your work, and offers", about: "Prepare true stories about your work, ask good questions back, and negotiate politely.", resources: [tih-behavioral-interview, repo-reverse-interview, article-haseeb-ten-rules-negotiation, article-patio11-salary-negotiation] }
+      - { id: ai-and-skill, title: "Your skill when machines write code", about: "Use assistants without losing what you would need to check them, and know the rules before an interview.", resources: [to-vibe-or-not-to-vibe, ai-impacts-skill-formation, article-anthropic-candidate-ai-guidance] }
+      - { id: senior, title: "From senior to staff", about: "Find work that matters, make others better and lead through writing and agreement. Read an open ladder to see what is expected.", resources: [repo-engineering-ladders, reilly-technical-leadership-glue-work, larson-policy-consensus-conviction, sylor-miller-staff-performance-cliff, book-staff-engineers-path] }
+      - { id: lead-people, title: "Leading a team", about: "Hold useful one-to-one talks, give feedback people can use, and choose between the two ladders with open eyes.", resources: [leaddev-first-time-tech-lead, leaddev-magic-of-one-on-ones, fowler-healthy-peer-feedback, srecon-engineer-manager-pendulum], optional: true }
