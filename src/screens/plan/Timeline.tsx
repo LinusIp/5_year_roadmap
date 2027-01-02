@@ -208,11 +208,11 @@ function useReplanPreview(current: PhaseModel | undefined, windows: { id: string
 /** The plan does not fit its phase: what a re-plan would do, and the way to its diff. The screen's main action while it shows. */
 function ReplanPreview({ lanesOver, onReplan, onHide }: { lanesOver: number; onReplan: () => void; onHide: () => void }) {
   return (
-    <section aria-label="Re-plan preview" className="tile lane-1 lane-tile px-[18px] py-4">
+    <section aria-label="Re-plan preview" className="tile px-[18px] py-4">
       <h2 className="text-lead font-semibold">{describeVerdict('over-planned', null, { lanesOver }) + ': more hours than the days left hold'}</h2>
-      <p className="mt-1.5 text-meta">A re-plan moves what does not fit to the next phase, in order. Nothing is removed, and you see every change first.</p>
+      <p className="mt-1.5 text-meta text-ink2">A re-plan moves what does not fit to the next phase, in order. Nothing is removed, and you see every change first.</p>
       <div className="mt-4 flex flex-wrap gap-3">
-        <Button variant="filled" size="lg" lane={1} className="flex-1" onClick={onReplan}>
+        <Button variant="filled" size="lg" className="flex-1" onClick={onReplan}>
           Review changes
         </Button>
         <Button size="lg" onClick={onHide}>
