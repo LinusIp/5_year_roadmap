@@ -10,8 +10,7 @@ import { Button } from '../ui/Button.tsx';
 import { Header } from '../ui/Header.tsx';
 import { Row, RowList } from '../ui/Row.tsx';
 import { Screen } from '../ui/Screen.tsx';
-import { TextField } from '../ui/TextField.tsx';
-import { Section } from './settings/shared.tsx';
+import { Card, Field, Section } from './settings/shared.tsx';
 
 type Mode = 'sign-in' | 'create' | 'forgot';
 
@@ -34,11 +33,16 @@ export function Account() {
 
   return (
     <Screen title="Account">
-      <Header title="Account" backTo="/settings" backLabel="Settings" sub="Your plan, settings and progress on every device." />
+      <Header title="Account" backTo="/settings" backLabel="Settings" sub="Your plan on every device" />
       {account.phase === 'off' && (
-        <p className="mt-6 text-body">Accounts are not set up in this copy of Atlas. Everything still works in this browser, and GitHub Sync is in Settings.</p>
+        <Card className="mt-5">
+          <p className="text-body">Accounts are not set up in this copy of Atlas. Everything still works in this browser, and GitHub Sync can keep a copy of it.</p>
+          <Button variant="filled" className="mt-4" to="/settings?section=sync">
+            Set up GitHub Sync
+          </Button>
+        </Card>
       )}
-      {account.phase === 'loading' && <p className="mt-6 text-meta text-ink2" role="status">Loading sign-in…</p>}
+      {account.phase === 'loading' && <p className="mt-6 px-1 text-meta text-ink2" role="status">Loading sign-in…</p>}
       {(account.phase === 'signed-out' || account.phase === 'guest') && <SignIn />}
       {account.phase === 'unverified' && <Verify email={account.email} />}
       {account.phase === 'signed-in' && <SignedIn name={account.name} email={account.email} />}
@@ -90,40 +94,42 @@ function SignIn() {
   return (
     <>
       <Section title={title}>
-        {mode !== 'forgot' && (
-          <>
-            <Button variant="filled" onClick={() => void run(signInWithGoogle)} aria-disabled={busy || undefined}>
-              Continue with Google
-            </Button>
-            <p className="mt-3 text-meta text-ink2">or with your email</p>
-          </>
-        )}
-        <form className="mt-3 space-y-3" onSubmit={submit} noValidate>
-          {mode === 'create' && <TextField label="Your name" value={name} onChange={setName} autoComplete="name" />}
-          <TextField label="Email" value={email} onChange={setEmail} autoComplete="email" />
+        <Card>
           {mode !== 'forgot' && (
-            <TextField
-              label="Password"
-              type="password"
-              value={password}
-              onChange={setPassword}
-              autoComplete={mode === 'create' ? 'new-password' : 'current-password'}
-              {...(mode === 'create' ? { hint: 'At least 8 characters.' } : {})}
-            />
+            <>
+              <Button variant="filled" size="lg" className="w-full" onClick={() => void run(signInWithGoogle)} aria-disabled={busy || undefined}>
+                Continue with Google
+              </Button>
+              <p className="my-4 text-center text-meta text-ink2">or with your email</p>
+            </>
           )}
-          <Button type="submit" aria-disabled={busy || undefined}>
-            {busy ? 'One moment' : mode === 'create' ? 'Create account' : mode === 'forgot' ? 'Send the reset link' : 'Sign in'}
-          </Button>
-        </form>
-        <Message text={message} alert={error} />
+          <form className="space-y-4" onSubmit={submit} noValidate>
+            {mode === 'create' && <Field label="Your name" value={name} onChange={setName} autoComplete="name" />}
+            <Field label="Email" type="email" value={email} onChange={setEmail} autoComplete="email" />
+            {mode !== 'forgot' && (
+              <Field
+                label="Password"
+                type="password"
+                value={password}
+                onChange={setPassword}
+                autoComplete={mode === 'create' ? 'new-password' : 'current-password'}
+                {...(mode === 'create' ? { hint: 'At least 8 characters.' } : {})}
+              />
+            )}
+            <Button type="submit" variant={mode === 'forgot' ? 'filled' : 'quiet'} className="w-full" aria-disabled={busy || undefined}>
+              {busy ? 'One moment' : mode === 'create' ? 'Create account' : mode === 'forgot' ? 'Send the reset link' : 'Sign in'}
+            </Button>
+          </form>
+          <Message text={message} alert={error} />
+        </Card>
       </Section>
-      <RowList className="mt-6">
+      <RowList className="mt-4">
         {mode !== 'sign-in' && <Row title="I have an account" meta="Sign in" onClick={() => { setMode('sign-in'); setMessage(null); }} chevron />}
-        {mode !== 'create' && <Row title="New to Atlas?" meta="Create an account: free, with Google or an email" onClick={() => { setMode('create'); setMessage(null); }} chevron />}
+        {mode !== 'create' && <Row title="New to Atlas?" meta="Create an account, it is free" onClick={() => { setMode('create'); setMessage(null); }} chevron />}
         {mode !== 'forgot' && <Row title="Forgot your password?" meta="Get a link to choose a new one" onClick={() => { setMode('forgot'); setMessage(null); }} chevron />}
       </RowList>
-      <p className="mt-4 text-meta text-ink2">
-        An account keeps your plan, settings and progress on every device you sign in on. Without one, Atlas works as it always has, in this browser only. Sign-in is by Google (Firebase); your data is stored on the Atlas server, readable only with your sign-in.
+      <p className="mt-4 px-1 text-meta text-ink2">
+        An account keeps your plan, settings and progress on every device you sign in on. Without one, Atlas works as it always has, in this browser only. Google handles the sign-in. Your data is stored on the Atlas server, and only your sign-in can read it.
       </p>
     </>
   );
@@ -139,19 +145,21 @@ function Verify({ email }: { email: string }) {
   };
   return (
     <Section title="Verify your email">
-      <p className="text-body">
-        We sent a link to <strong>{email}</strong>. Open it, then come back and tap “I have verified”. Check the spam folder if it is not there in a minute.
-      </p>
-      <div className="mt-3 flex flex-wrap gap-2">
-        <Button variant="filled" aria-disabled={busy || undefined} onClick={() => void act(checkVerified, null)}>
-          I have verified
-        </Button>
-        <Button aria-disabled={busy || undefined} onClick={() => void act(resendVerification, 'Sent again.')}>
-          Send the email again
-        </Button>
-        <Button onClick={() => void signOut()}>Use another account</Button>
-      </div>
-      <Message text={message} />
+      <Card>
+        <p className="text-body [overflow-wrap:anywhere]">
+          We sent a link to <strong>{email}</strong>. Open it, then come back and tap “I have verified”. Check the spam folder if it is not there in a minute.
+        </p>
+        <div className="mt-4 flex flex-col gap-3">
+          <Button variant="filled" size="lg" aria-disabled={busy || undefined} onClick={() => void act(checkVerified, null)}>
+            I have verified
+          </Button>
+          <Button aria-disabled={busy || undefined} onClick={() => void act(resendVerification, 'Sent again.')}>
+            Send the email again
+          </Button>
+          <Button onClick={() => void signOut()}>Use another account</Button>
+        </div>
+        <Message text={message} />
+      </Card>
     </Section>
   );
 }
@@ -170,62 +178,73 @@ function SignedIn({ name, email }: { name: string; email: string }) {
       <Section title="Signed in">
         <RowList>
           <Row title={name} meta={email} />
-          {access.state === 'yes' && <Row title="Assistant" meta="Talk, type or attach a file; it runs Atlas with you" to="/assistant" chevron />}
+          {access.state === 'yes' && <Row title="Assistant" meta="Talk, type or attach a file; it runs Atlas with you" metaWraps to="/assistant" chevron />}
         </RowList>
       </Section>
       <Section title="Your plan on every device">
-        {githubOn ? (
-          <p className="text-body">GitHub Sync is on, so this device keeps your plan in your GitHub repository. To keep it in your account instead, disconnect GitHub Sync in Settings, then come back here.</p>
-        ) : account && view ? (
-          <>
-            <p role="status" className="text-body">
-              {statusText(view)}
-            </p>
-            <p className="mt-1 text-meta text-ink2">Your log, plan edits, settings and progress are saved to your account and come back on any device you sign in on.</p>
-            <Button className="mt-3" onClick={() => void syncEngine()?.syncNow({ force: true })}>
-              Sync now
-            </Button>
-          </>
-        ) : (
-          <Button
-            onClick={() => {
-              setBusy(true);
-              void startAccountSync(name, email).then((m) => {
-                setBusy(false);
-                setMessage(m ?? 'Account Sync is on.');
-              });
-            }}
-            aria-disabled={busy || undefined}
-          >
-            Turn on Account Sync
-          </Button>
-        )}
-        <Message text={message} />
-      </Section>
-      <Section title="Account">
-        <div className="flex flex-wrap gap-2">
-          <Button onClick={() => void signOut()}>Sign out</Button>
-          {!confirming ? (
-            <Button onClick={() => setConfirming(true)}>Delete account…</Button>
+        <Card>
+          {githubOn ? (
+            <p className="text-body">GitHub Sync is on, so this device keeps your plan in your GitHub repository. To keep it in your account instead, disconnect GitHub Sync in Settings, then come back here.</p>
+          ) : account && view ? (
+            <>
+              <p role="status" className="text-body font-medium">
+                {statusText(view)}
+              </p>
+              <p className="mt-1 text-meta text-ink2">Your log, plan edits, settings and progress are saved to your account and come back on any device you sign in on.</p>
+              <Button variant={confirming ? 'quiet' : 'filled'} className="mt-4" onClick={() => void syncEngine()?.syncNow({ force: true })}>
+                Sync now
+              </Button>
+            </>
           ) : (
             <Button
-              variant="filled"
-              aria-disabled={busy || undefined}
+              variant={confirming ? 'quiet' : 'filled'}
               onClick={() => {
                 setBusy(true);
-                void deleteAccount().then((m) => {
+                void startAccountSync(name, email).then((m) => {
                   setBusy(false);
-                  setConfirming(false);
-                  setMessage(m);
+                  setMessage(m ?? 'Account Sync is on.');
                 });
               }}
+              aria-disabled={busy || undefined}
             >
-              Yes, delete my account and its data
+              Turn on Account Sync
             </Button>
           )}
-        </div>
-        {confirming && <p className="mt-2 text-meta text-ink">This deletes your account and everything stored with it on the server. What is on this device stays, and you can still export it in Settings.</p>}
-        <p className="mt-3 text-meta text-ink2">Signing out keeps everything on this device; it just stops syncing.</p>
+          <Message text={message} />
+        </Card>
+      </Section>
+      <Section title="Account">
+        <Card>
+          {confirming && <p className="mb-3 text-meta text-ink">This deletes your account and everything stored with it on the server. What is on this device stays, and you can still export it in Settings.</p>}
+          <div className="flex flex-wrap gap-2">
+            {confirming ? (
+              <>
+                <Button
+                  variant="filled"
+                  className="!whitespace-normal py-2"
+                  aria-disabled={busy || undefined}
+                  onClick={() => {
+                    setBusy(true);
+                    void deleteAccount().then((m) => {
+                      setBusy(false);
+                      setConfirming(false);
+                      setMessage(m);
+                    });
+                  }}
+                >
+                  Yes, delete my account and its data
+                </Button>
+                <Button onClick={() => setConfirming(false)}>Keep my account</Button>
+              </>
+            ) : (
+              <>
+                <Button onClick={() => void signOut()}>Sign out</Button>
+                <Button onClick={() => setConfirming(true)}>Delete account…</Button>
+              </>
+            )}
+          </div>
+          <p className="mt-3 text-meta text-ink2">Signing out keeps everything on this device; it just stops syncing.</p>
+        </Card>
       </Section>
     </>
   );
