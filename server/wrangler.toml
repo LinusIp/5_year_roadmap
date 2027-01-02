@@ -8,10 +8,14 @@ compatibility_date = "2025-06-01"
 FIREBASE_PROJECT_ID = "atlas-6680b"
 ALLOWED_ORIGINS = "https://abdullohshavkatjonov.pages.dev,https://atlas-roadmap.pages.dev,https://linusip.github.io,http://localhost:5173,http://localhost:4173"
 GEMINI_MODEL = "gemini-3.5-flash-lite"
-DAILY_LIMIT = "100"
+OPENROUTER_MODEL = "deepseek/deepseek-v4.1-flash-1214"
+# The assistant answers only the accounts in the OWNERS secret. "1" opens it to everyone.
+ASSISTANT_PUBLIC = "0"
+DAILY_LIMIT = "1000"
 GUEST_LIMIT = "30"
 NETWORK_LIMIT = "80"
-# Secret, set with `npx wrangler secret put GEMINI_API_KEY` or in the dashboard; never in this file.
+# Secrets, set with `npx wrangler secret put NAME` or in the dashboard, never in this file: OPENROUTER_API_KEY,
+# OWNERS (who may use the assistant), GEMINI_API_KEY (used only without an OpenRouter key), PROXY_SECRET.
 
 [[d1_databases]]
 binding = "DB"

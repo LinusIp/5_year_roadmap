@@ -1,18 +1,19 @@
-import { accountsEnabled } from "../../account/config.ts";
+import { useAssistantAccess } from "../../assistant/relay.ts";
 import { useFocusPlayer } from "../../lib/focus-player.ts";
 import { Link, useLocation } from "../../router/router.tsx";
 import { Icon } from "../../ui/Icon.tsx";
 
 /**
  * The assistant, one tap away from every screen: a round chat button at the bottom right, above the tab bar (and
- * above the docked Focus player when it is out). Not on the chat itself or the sign-in page, and not when this
- * build has no assistant.
+ * above the docked Focus player when it is out). Not on the chat itself or the sign-in page, and only
+ * for an account that may use the assistant (its owner, for now).
  */
 export function FloatingChat() {
   const { path } = useLocation();
   const player = useFocusPlayer();
+  const access = useAssistantAccess();
   if (
-    !accountsEnabled() ||
+    access.state !== "yes" ||
     path.startsWith("/assistant") ||
     path.startsWith("/account")
   )

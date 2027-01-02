@@ -20,7 +20,7 @@ export type AccountState =
   | { phase: 'off' }
   | { phase: 'loading' }
   | { phase: 'signed-out' }
-  /** Chatting without an account (Firebase's anonymous sign-in): the assistant only, nothing synced yet. */
+  /** A guest session from when the assistant was open to everyone (Firebase's anonymous sign-in): nothing synced. */
   | { phase: 'guest'; uid: string }
   | { phase: 'unverified'; email: string }
   | { phase: 'signed-in'; uid: string; email: string; name: string; photo: string | null };
@@ -185,14 +185,6 @@ export const signInWithGoogle = (): Promise<string | null> =>
     }
     await m.signInWithPopup(auth, provider);
   });
-
-/** A guest session for the assistant, made on the first message: no sign-up needed to start chatting. */
-export async function ensureGuest(): Promise<string | null> {
-  if (state.phase === 'signed-in' || state.phase === 'guest') return null;
-  return attempt(async ({ auth, m }) => {
-    if (!auth.currentUser) await m.signInAnonymously(auth);
-  });
-}
 
 export const signInWithEmail = (email: string, password: string): Promise<string | null> =>
   attempt(({ auth, m }) => m.signInWithEmailAndPassword(auth, email.trim(), password));

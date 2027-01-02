@@ -1,57 +1,42 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { accountConfig } from '../account/config.ts';
-import { ensureGuest, idToken, prepareSignIn, restoring, useAccount } from '../account/session.ts';
+import { prepareSignIn, restoring, useAccount } from '../account/session.ts';
 import { Conversation } from '../assistant/agent.ts';
-import type { Relay } from '../assistant/agent.ts';
+import { ACCEPT, MAX_FILES, readAttachment } from '../assistant/attachments.ts';
+import type { Attachment } from '../assistant/attachments.ts';
+import { relay, useAssistantAccess } from '../assistant/relay.ts';
+import { dictate, voiceSupported } from '../assistant/voice.ts';
+import type { Dictation } from '../assistant/voice.ts';
 import type { AssistantContext } from '../assistant/tools.ts';
 import { useAtlas } from '../hooks/useAtlas.ts';
 import { useQueryParam } from '../router/router.tsx';
-import { embedded } from '../lib/embed.ts';
 import { today } from '../lib/dates.ts';
 import { loadLibrary, peekLibrary } from '../seed/index.ts';
 import { Button } from '../ui/Button.tsx';
 import { Header } from '../ui/Header.tsx';
 import { Screen } from '../ui/Screen.tsx';
 import { Icon } from '../ui/Icon.tsx';
-
-/** The Atlas API's relay, with the signed-in account's token. */
-const relay: Relay = async (body) => {
-  const config = accountConfig();
-  const token = await idToken();
-  if (!config || !token) return { ok: false, message: 'Could not start a chat session. Check your connection and try again.' };
-  try {
-    const response = await fetch(config.api + '/v1/assistant', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + token },
-      body: JSON.stringify(body),
-    });
-    const json = (await response.json().catch(() => ({}))) as { error?: string; message?: string; candidates?: never[]; usage?: { today: number; limit: number } };
-    if (!response.ok) return { ok: false, message: json.error ?? json.message ?? 'The assistant could not answer (' + response.status + ').', passing: response.status >= 502 };
-    return { ok: true, candidates: json.candidates ?? [], ...(json.usage ? { usage: json.usage } : {}) };
-  } catch {
-    return { ok: false, message: 'No connection. Check your internet and try again.' };
-  }
-};
+import { topicsOfMap } from '../seed/maps.ts';
+import { VoiceTalk } from './parts/VoiceTalk.tsx';
 
 // One conversation for the visit: leaving the screen and coming back keeps it.
 let conversation = new Conversation(relay);
 
 const STARTERS = [
-  'I am a first-year medical student. Build my plan for anatomy, physiology and biochemistry.',
-  'I study mechanical engineering. Plan my next two years.',
-  'I want to become a machine learning engineer in three years.',
-  'I am new to programming and have 3 hours on weekdays. Where do I start?',
+  'What should I do next today?',
+  'How am I doing this week?',
+  'Build my plan for the next two years. Ask me what you need to know.',
+  'Make me a roadmap for a field I name, topic by topic.',
 ];
 
 /**
- * #/assistant: a chat that shapes the plan and the Library to the person's goals, through the Atlas API to Gemini.
- * Anyone can start: without an account the chat runs as a guest (Firebase anonymous sign-in), and once a plan is
- * applied it suggests signing in to keep it. Suggestions arrive as previews; nothing changes until Apply, and the
- * plan edits it makes are undoable like any other. Inside the website (an iframe) it draws only the chat.
+ * #/assistant: a chat that runs Atlas with the person: it builds plans and roadmaps (as previews, until Apply), logs
+ * time, opens screens, and remembers what is useful about them. It can be typed to, sent files, or talked with.
+ * Private for now: the API answers only its owner's account, and everyone else sees that it is.
  */
 export function Assistant() {
   const account = useAccount();
+  const access = useAssistantAccess();
   const atlas = useAtlas();
   const [, redraw] = useReducer((n: number) => n + 1, 0);
   const [draft, setDraft] = useState('');
@@ -59,6 +44,11 @@ export function Assistant() {
   const [problem, setProblem] = useState<string | null>(null);
   const end = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLTextAreaElement>(null);
+  const picker = useRef<HTMLInputElement>(null);
+  const [files, setFiles] = useState<Attachment[]>([]);
+  const [reading, setReading] = useState(0);
+  const [dictation, setDictation] = useState<Dictation | 'opening' | 'writing' | null>(null);
+  const [talking, setTalking] = useState(false);
   // A first message handed over in the address (#/assistant?q=…), e.g. from the website's "Your own Atlas".
   const [handed, setHanded] = useQueryParam('q');
   const started = useRef(false);
@@ -67,9 +57,7 @@ export function Assistant() {
     prepareSignIn();
     void loadLibrary();
   }, []);
-  // Keeps the newest message in view by scrolling this window only. scrollIntoView would also scroll every page this
-  // one is embedded in (the website's "Build your own Atlas"), pulling a visitor down the site as the chat loads. The
-  // first render has nothing to follow, so it does not scroll at all.
+  // Keeps the newest message in view. The first render has nothing to follow, so it does not scroll at all.
   useEffect(() => {
     const el = end.current;
     if (!el || conversation.entries.length === 0) return;
@@ -77,7 +65,6 @@ export function Assistant() {
     if (target > window.scrollY) window.scrollTo({ top: target, behavior: 'smooth' });
   }, [conversation.entries.length, busy]);
 
-  const signedIn = account.phase === 'signed-in';
   // The whole Library, its long tail included: read when each message is sent, not from this render, since the tail
   // usually arrives after the chat opens.
   const fullLibrary = (resources: AssistantContext['library']): AssistantContext['library'] => {
@@ -87,76 +74,133 @@ export function Assistant() {
     return [...resources, ...tail.filter((r) => !seen.has(r.id))];
   };
   const context = (): AssistantContext | null =>
-    atlas ? { seed: atlas.seed, settings: atlas.settings, states: atlas.states, library: fullLibrary(atlas.seed.resources), today: today(), guest: !signedIn } : null;
+    atlas ? { seed: atlas.seed, settings: atlas.settings, states: atlas.states, library: fullLibrary(atlas.seed.resources), today: today() } : null;
 
-  const send = async (text: string): Promise<void> => {
+  /** Sends a message; returns the assistant's words, for the voice conversation. */
+  const send = async (text: string, options: { spoken?: boolean } = {}): Promise<string> => {
     const ctx = context();
-    if (!text.trim() || busy || !ctx) return;
+    if ((!text.trim() && files.length === 0) || busy || reading > 0 || !ctx) return '';
+    const attached = files;
     setDraft('');
+    setFiles([]);
     if (box.current) box.current.style.height = '';
     setBusy(true);
     setProblem(null);
-    // No account yet: a guest session, made on the first message, so anyone can start talking at once.
-    if (!signedIn) {
-      const failed = await ensureGuest();
-      if (failed) {
-        setProblem(failed);
-        setDraft(text);
-        setBusy(false);
-        return;
-      }
+    const from = conversation.entries.length;
+    try {
+      await loadLibrary();
+      await conversation.send(text.trim(), context() ?? ctx, redraw, { files: attached, ...(options.spoken ? { spoken: true } : {}) });
+    } finally {
+      setBusy(false);
     }
-    await loadLibrary();
-    await conversation.send(text.trim(), context() ?? ctx, redraw);
-    setBusy(false);
+    return conversation.entries.slice(from).flatMap((e) => (e.kind === 'assistant' || e.kind === 'error' ? [e.text] : [])).join('\n');
   };
+
+  const attach = async (chosen: File[]): Promise<void> => {
+    if (!chosen.length) return;
+    const room = MAX_FILES - files.length;
+    setProblem(chosen.length > room ? `Up to ${MAX_FILES} files go with one message.` : null);
+    const taken = chosen.slice(0, room);
+    setReading((n) => n + taken.length);
+    for (const file of taken) {
+      const read = await readAttachment(file);
+      if (typeof read === 'string') setProblem(read);
+      else setFiles((now) => [...now, read]);
+      setReading((n) => n - 1);
+    }
+  };
+
+  const dictating = dictation !== null && typeof dictation === 'object';
+  const speakInstead = async (): Promise<void> => {
+    setProblem(null);
+    if (dictation !== null && typeof dictation === 'object') {
+      setDictation('writing');
+      const heard = await dictation.finish();
+      setDictation(null);
+      if (!heard.ok) setProblem(heard.message);
+      else if (heard.text) setDraft((d) => (d.trim() ? d.trimEnd() + ' ' : '') + heard.text);
+      box.current?.focus();
+      return;
+    }
+    if (dictation !== null) return;
+    setDictation('opening');
+    const started = await dictate();
+    if (typeof started === 'string') {
+      setProblem(started);
+      setDictation(null);
+    } else setDictation(started);
+  };
+  // Leaving the screen closes the microphone.
+  const open = useRef<Dictation | null>(null);
+  open.current = dictation !== null && typeof dictation === 'object' ? dictation : null;
+  useEffect(() => () => open.current?.cancel(), []);
 
   // Sends the handed-over message once the plan is loaded (and a returning account has signed back in).
   useEffect(() => {
-    if (!handed || started.current || account.phase === 'off' || account.phase === 'loading' || restoring() || !atlas) return;
+    if (!handed || started.current || account.phase === 'off' || account.phase === 'loading' || restoring() || !atlas || access.state !== 'yes') return;
     started.current = true;
     setHanded(null);
     if (conversation.entries.length === 0) void send(handed);
     else setDraft(handed);
   });
 
-  if (account.phase === 'off') {
+  if (access.state !== 'yes') {
+    const waiting = account.phase !== 'off' && (access.state === 'checking' || restoring());
     return (
       <Screen title="Assistant">
-        {!embedded() && <Header title="Assistant" backTo="/settings" backLabel="Settings" />}
-        <p className="mt-6 text-body">The assistant is not set up in this copy of Atlas.</p>
+        <Header title="Assistant" backTo="/settings" backLabel="Settings" />
+        {waiting ? (
+          <p role="status" className="mt-6 text-meta text-ink2">
+            Checking your account…
+          </p>
+        ) : account.phase === 'off' ? (
+          <p className="mt-6 text-body">The assistant is not set up in this copy of Atlas.</p>
+        ) : account.phase === 'signed-in' ? (
+          <p className="mt-6 text-body">The assistant is private for now: only its owner&apos;s account can use it. Everything else in Atlas is yours to use.</p>
+        ) : (
+          <>
+            <p className="mt-6 text-body">The assistant is private for now. If it is yours, sign in to use it.</p>
+            <Button className="mt-4" variant="filled" to={'/account?next=' + encodeURIComponent('/assistant')}>
+              Sign in
+            </Button>
+          </>
+        )}
       </Screen>
     );
   }
 
-  const keepIt = !signedIn && conversation.entries.some((e) => e.kind === 'proposal' && e.state === 'applied');
   const entries = conversation.entries;
-  const inPage = embedded();
+  const voice = access.voice === true && voiceSupported();
+  const canSend = !busy && reading === 0 && Boolean(atlas) && (Boolean(draft.trim()) || files.length > 0);
   return (
     <Screen title="Assistant">
-      {!inPage && <Header
+      <Header
         title="Assistant"
         backTo="/settings"
         backLabel="Settings"
-        sub={conversation.usage ? `${conversation.usage.limit - conversation.usage.today} messages left today` : 'Shape the plan around your goals'}
+        sub="Runs Atlas with you"
         actions={
-          entries.length > 0 ? (
-            <Button
-              size="sm"
-              onClick={() => {
-                conversation = new Conversation(relay);
-                setProblem(null);
-                redraw();
-              }}
-            >
-              New chat
-            </Button>
-          ) : undefined
+          <>
+            <Button variant="icon" icon="brain" label="What it remembers about you" to="/memory" />
+            {entries.length > 0 && (
+              <Button
+                size="sm"
+                disabled={busy}
+                onClick={() => {
+                  conversation = new Conversation(relay);
+                  setProblem(null);
+                  redraw();
+                }}
+              >
+                New chat
+              </Button>
+            )}
+          </>
         }
-      />}
-      <div className={(inPage ? 'mt-3' : 'mt-6') + ' flex flex-col gap-2.5 pb-4'} aria-live="polite">
+      />
+      <div className="mt-6 flex flex-col gap-2.5 pb-4" aria-live="polite">
         <Bot>
-          Hi{account.phase === 'signed-in' ? ' ' + account.name.split(' ')[0] : ''}! I&apos;m Atlas 👋 I build five-year learning plans. What do you want to become? Tell me what you already know and how much time you have each day, and I&apos;ll build your plan.
+          Hi{account.phase === 'signed-in' ? ' ' + account.name.split(' ')[0] : ''}! I can plan your studies, draw roadmaps, log your time, find resources and work the rest of Atlas for you. Type, attach a file{voice ? ', or talk to me' : ''}.
         </Bot>
         {entries.length === 0 && (
           <div className="ml-11 flex flex-wrap gap-2" aria-label="Quick replies">
@@ -172,6 +216,12 @@ export function Assistant() {
             return (
               <p key={n} className="chat-in ml-auto max-w-[82%] whitespace-pre-wrap rounded-[20px] rounded-br-[6px] bg-[var(--x0)] px-4 py-2.5 text-body" style={{ color: 'var(--on-lane)' }}>
                 {entry.text}
+                {entry.files?.map((name) => (
+                  <span key={name} className={'flex items-center gap-1.5 text-meta' + (entry.text ? ' mt-1' : '')}>
+                    <Icon name="attach" size={14} />
+                    {name}
+                  </span>
+                ))}
               </p>
             );
           }
@@ -179,8 +229,18 @@ export function Assistant() {
           if (entry.kind === 'activity') {
             return (
               <p key={n} className="chat-in ml-11 flex items-center gap-1.5 text-meta text-ink2">
-                <Icon name="check" size={14} />
-                {entry.text}
+                <Icon name={entry.undone ? 'undo' : 'check'} size={14} />
+                <span className={entry.undone ? 'line-through' : undefined}>{entry.text}</span>
+                {entry.undo && !entry.undone && (
+                  <button
+                    type="button"
+                    aria-label={'Undo: ' + entry.text}
+                    onClick={() => void conversation.undo(entry).then(redraw)}
+                    className="min-h-11 shrink-0 px-2 font-semibold text-[var(--x0)]"
+                  >
+                    Undo
+                  </button>
+                )}
               </p>
             );
           }
@@ -189,6 +249,46 @@ export function Assistant() {
               <p key={n} role="alert" className="ml-11 text-meta text-ink">
                 {entry.text}
               </p>
+            );
+          }
+          if (entry.kind === 'roadmap') {
+            return (
+              <section key={n} aria-label="Your roadmap" className="tile chat-in ml-11 px-[18px] py-4">
+                <h2 className="section-label mb-1">Your roadmap</h2>
+                <p className="text-body font-semibold">{entry.map.title}</p>
+                <p className="mt-1 text-meta">{entry.map.summary}</p>
+                <ol className="mt-2 list-decimal space-y-1 pl-5 text-meta">
+                  {entry.map.sections.map((section) => (
+                    <li key={section.id}>
+                      <strong>{section.title}</strong>: {section.topics.map((t) => t.title).join(', ')}
+                    </li>
+                  ))}
+                </ol>
+                <p className="mt-2 text-meta text-ink2">
+                  {topicsOfMap(entry.map).length} topics, {new Set(topicsOfMap(entry.map).flatMap((t) => t.resources)).size} resources
+                </p>
+                {entry.state === 'open' && (
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <Button variant="filled" onClick={() => void conversation.keepRoadmap(entry.id).then(redraw)}>
+                      Apply
+                    </Button>
+                    <Button
+                      onClick={() => {
+                        conversation.dismiss(entry.id);
+                        redraw();
+                      }}
+                    >
+                      Not now
+                    </Button>
+                  </div>
+                )}
+                {entry.mapId && (
+                  <Button className="mt-3" variant="filled" to={'/maps/' + entry.mapId}>
+                    Open the roadmap
+                  </Button>
+                )}
+                {entry.state === 'dismissed' && <p className="mt-3 text-meta text-ink2">Not kept.</p>}
+              </section>
             );
           }
           const { proposal, state, id } = entry;
@@ -229,15 +329,6 @@ export function Assistant() {
             </section>
           );
         })}
-        {keepIt && !busy && (
-          <section aria-label="Keep your Atlas" className="tile chat-in ml-11 px-[18px] py-4">
-            <h2 className="section-label mb-1">Keep your Atlas</h2>
-            <p className="text-body">Your plan is saved in this browser. Sign in or create a free account to keep it safe and have it on every device.</p>
-            <Button className="mt-3" variant="filled" to={'/account?next=' + encodeURIComponent('/assistant')}>
-              Sign in to keep my plan
-            </Button>
-          </section>
-        )}
         {busy && (
           <Bot typing>
             <span className="sr-only">Atlas is typing</span>
@@ -251,44 +342,130 @@ export function Assistant() {
         <div ref={end} />
       </div>
       <form
-        className={(inPage ? 'sticky bottom-2' : 'sticky bottom-[calc(6rem+env(safe-area-inset-bottom))]') + ' z-10 -mx-1 mt-2 flex items-end gap-2 rounded-[26px] bg-[var(--bg)] p-1'}
+        className="sticky bottom-[calc(6rem+env(safe-area-inset-bottom))] z-10 -mx-1 mt-2 rounded-[26px] bg-[var(--bg)] p-1"
         onSubmit={(e) => {
           e.preventDefault();
           void send(draft);
         }}
+        onDragOver={(e) => e.preventDefault()}
+        onDrop={(e) => {
+          e.preventDefault();
+          void attach([...e.dataTransfer.files]);
+        }}
       >
-        <label htmlFor="assistant-message" className="sr-only">
-          Message Atlas
-        </label>
-        <textarea
-          id="assistant-message"
-          ref={box}
-          rows={1}
-          value={draft}
-          placeholder="Message Atlas…"
-          onChange={(e) => {
-            setDraft(e.target.value);
-            e.target.style.height = 'auto';
-            e.target.style.height = Math.min(e.target.scrollHeight, 160) + 'px';
-          }}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' && !e.shiftKey) {
+        {(files.length > 0 || reading > 0) && (
+          <ul aria-label="Attached files" className="mb-2 flex flex-wrap gap-2">
+            {files.map((file, i) => (
+              <li key={file.name + i} className="knob flex min-h-11 max-w-full items-center gap-1.5 rounded-pill pl-3.5 text-meta">
+                <Icon name={file.images.length ? 'image' : 'doc'} size={14} />
+                <span className="truncate">{file.name}</span>
+                {file.cut && <span className="shrink-0 text-ink2">first part</span>}
+                <button type="button" aria-label={'Remove ' + file.name} onClick={() => setFiles((now) => now.filter((_, k) => k !== i))} className="grid size-11 shrink-0 place-items-center">
+                  <Icon name="x" size={14} />
+                </button>
+              </li>
+            ))}
+            {reading > 0 && (
+              <li role="status" className="flex min-h-11 items-center text-meta text-ink2">
+                Reading {reading === 1 ? 'the file' : reading + ' files'}…
+              </li>
+            )}
+          </ul>
+        )}
+        <div className="flex items-end gap-1.5">
+          <input
+            ref={picker}
+            type="file"
+            multiple
+            accept={ACCEPT}
+            aria-label="Choose files to attach"
+            className="hidden"
+            onChange={(e) => {
+              void attach([...(e.target.files ?? [])]);
+              e.target.value = '';
+            }}
+          />
+          <button type="button" aria-label="Attach files" title="Attach files" onClick={() => picker.current?.click()} className="grid size-12 shrink-0 place-items-center rounded-full text-ink2">
+            <Icon name="attach" size={20} />
+          </button>
+          <label htmlFor="assistant-message" className="sr-only">
+            Message Atlas
+          </label>
+          <textarea
+            id="assistant-message"
+            ref={box}
+            rows={1}
+            value={draft}
+            placeholder={dictating ? 'Listening… tap the microphone when done' : dictation === 'writing' ? 'Writing it down…' : 'Message Atlas…'}
+            onChange={(e) => {
+              setDraft(e.target.value);
+              e.target.style.height = 'auto';
+              e.target.style.height = Math.min(e.target.scrollHeight, 160) + 'px';
+            }}
+            onPaste={(e) => {
+              const pasted = [...e.clipboardData.files];
+              if (!pasted.length) return;
               e.preventDefault();
-              void send(draft);
-            }
-          }}
-          className="well min-h-[48px] flex-1 resize-none rounded-[24px] px-4 py-3 text-body text-ink outline-none placeholder:text-ink2 focus-visible:outline-2 focus-visible:outline-[var(--x0)]"
-        />
-        <button
-          type="submit"
-          aria-label="Send"
-          aria-disabled={busy || !draft.trim() || !atlas || undefined}
-          className="grid size-12 shrink-0 place-items-center rounded-full bg-[var(--x0)] text-white aria-disabled:opacity-50"
-        >
-          <Icon name="arrowUp" size={20} />
-        </button>
+              void attach(pasted);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+                e.preventDefault();
+                void send(draft);
+              }
+            }}
+            className="well min-h-[48px] min-w-0 flex-1 resize-none rounded-[24px] px-4 py-3 text-body text-ink outline-none placeholder:text-ink2 focus-visible:outline-2 focus-visible:outline-[var(--x0)]"
+          />
+          {voice && (
+            <button
+              type="button"
+              aria-label={dictating ? 'Stop and write it down' : 'Speak instead of typing'}
+              title={dictating ? 'Stop and write it down' : 'Speak instead of typing'}
+              aria-pressed={dictating}
+              aria-disabled={dictation === 'opening' || dictation === 'writing' || undefined}
+              onClick={() => void speakInstead()}
+              className={'grid size-12 shrink-0 place-items-center rounded-full ' + (dictating ? 'bg-[var(--x0)] text-[var(--on-lane)]' : 'text-ink2')}
+            >
+              <Icon name={dictating ? 'stop' : 'mic'} size={20} />
+            </button>
+          )}
+          {voice && !draft.trim() && files.length === 0 && dictation === null ? (
+            <button
+              type="button"
+              aria-label="Start a voice conversation"
+              title="Start a voice conversation"
+              aria-disabled={busy || !atlas || undefined}
+              onClick={() => {
+                if (busy || !atlas) return;
+                setProblem(null);
+                setTalking(true);
+              }}
+              className="grid size-12 shrink-0 place-items-center rounded-full bg-[var(--x0)] text-[var(--on-lane)] aria-disabled:opacity-50"
+            >
+              <Icon name="voice" size={20} />
+            </button>
+          ) : (
+            <button type="submit" aria-label="Send" aria-disabled={!canSend || undefined} className="grid size-12 shrink-0 place-items-center rounded-full bg-[var(--x0)] text-[var(--on-lane)] aria-disabled:opacity-50">
+              <Icon name="arrowUp" size={20} />
+            </button>
+          )}
+        </div>
       </form>
-      <p className="mt-2 text-meta text-ink2">Atlas uses Google&apos;s Gemini. Your messages and a summary of your plan are sent to it; nothing changes until you tap Apply.</p>
+      <p className="mt-2 text-meta text-ink2">
+        {access.provider === 'openrouter'
+          ? 'Runs on DeepSeek through OpenRouter, asking only for providers that keep nothing and train on nothing.'
+          : "Runs on Google's Gemini."}{' '}
+        Each message sends your words, attached text and pictures, its memory of you and a summary of your plan. Plans and roadmaps change only when you tap Apply.
+      </p>
+      {talking && (
+        <VoiceTalk
+          ask={(words) => send(words, { spoken: true })}
+          onClose={(message) => {
+            setTalking(false);
+            setProblem(message);
+          }}
+        />
+      )}
     </Screen>
   );
 }

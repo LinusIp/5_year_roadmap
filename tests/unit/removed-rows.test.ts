@@ -38,7 +38,7 @@ describe('the rows the audit removed', () => {
     const db = new AtlasDB(name);
     await db.open();
     // Version 9 added the portfolio table (ATLAS-PORTFOLIO).
-    expect(db.verno).toBe(9);
+    expect(db.verno).toBe(10);
     expect((await db.itemStates.toArray()).map((s) => s.refId)).toEqual(['ostep']);
     expect((await db.overrides.toArray()).map((o) => o.id)).toEqual(['ostep']);
     db.close();

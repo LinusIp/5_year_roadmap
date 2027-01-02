@@ -1,10 +1,13 @@
 /**
- * The assistant's relay to Google's Gemini API. The API key lives only here, as the Worker secret
- * GEMINI_API_KEY; the browser never sees it. The browser builds the conversation (the plan summary, the
+ * The assistant's relay: to OpenRouter when the Worker has OPENROUTER_API_KEY (openrouter.ts), otherwise to
+ * Google's Gemini API with GEMINI_API_KEY. Never both for one message: with OpenRouter set, nothing goes to
+ * Google. The keys live only here; the browser never sees them. The browser builds the conversation (the plan summary, the
  * person's messages, the tools' answers) and runs the tools itself; this relay adds the key, fixes the model
  * and the limits, and counts each account's requests per day.
  */
 import type { Account } from './auth.ts';
+import { openRouterChat } from './openrouter.ts';
+import type { OpenRouterConfig } from './openrouter.ts';
 import type { Store } from './store.ts';
 
 export const GEMINI_BASE = 'https://generativelanguage.googleapis.com/v1beta';
@@ -15,7 +18,8 @@ export const DEFAULT_DAILY_LIMIT = 100;
 /** Guests (no account yet): per guest, and per network, since a guest session costs nothing to make. */
 export const DEFAULT_GUEST_LIMIT = 30;
 export const DEFAULT_NETWORK_LIMIT = 80;
-export const MAX_REQUEST_BYTES = 400 * 1024;
+/** Pictures are sent inside the conversation, so a request can be large; the Worker itself stops at 3 MB. */
+export const MAX_REQUEST_BYTES = 3 * 1024 * 1024;
 const MAX_TURNS = 80;
 const MAX_OUTPUT_TOKENS = 4096;
 
@@ -57,6 +61,8 @@ export async function pickModel(apiKey: string, fetchFn: (url: string, init: Req
 export interface AssistantConfig {
   apiKey: string | undefined;
   model?: string | undefined;
+  /** Set when the Worker has an OpenRouter key: every message then goes there. */
+  openRouter?: OpenRouterConfig | undefined;
   dailyLimit?: number | undefined;
   guestLimit?: number | undefined;
   networkLimit?: number | undefined;
@@ -82,7 +88,7 @@ export interface RelayResponse {
 const refuse = (status: number, message: string): RelayResponse => ({ status, body: { error: message } });
 
 export async function relayChat(store: Store, account: Account, rawBody: string, config: AssistantConfig): Promise<RelayResponse> {
-  if (!config.apiKey) return refuse(503, 'The assistant is not set up yet: the server has no Gemini API key.');
+  if (!config.apiKey && !config.openRouter) return refuse(503, 'The assistant is not set up yet: the server has no API key.');
   if (new TextEncoder().encode(rawBody).length > MAX_REQUEST_BYTES) return refuse(413, 'The conversation is too long. Start a new chat.');
   let input: { contents?: unknown; systemInstruction?: unknown; tools?: unknown; toolConfig?: unknown };
   try {
@@ -107,6 +113,12 @@ export async function relayChat(store: Store, account: Account, rawBody: string,
     return refuse(429, account.guest ? `That's today's ${limit} guest messages. Sign in to keep going: your account gets more.` : `You have used today's ${limit} assistant messages. They reset at midnight UTC.`);
   }
 
+  if (config.openRouter) {
+    const answer = await openRouterChat(input as Parameters<typeof openRouterChat>[0], config.openRouter);
+    return answer.status === 200 ? { ...answer, body: { ...(answer.body as object), usage: { today: used, limit } } } : answer;
+  }
+  const geminiKey = config.apiKey!;
+
   // Only these fields reach Gemini, whatever else the request carried; the model and limits are the server's.
   const body: Record<string, unknown> = {
     contents: input.contents,
@@ -127,7 +139,7 @@ export async function relayChat(store: Store, account: Account, rawBody: string,
     try {
       r = await fetchFn(geminiUrl(model), {
         method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-goog-api-key': config.apiKey! },
+        headers: { 'content-type': 'application/json', 'x-goog-api-key': geminiKey },
         body: JSON.stringify(body),
         signal: cancel ? AbortSignal.any([AbortSignal.timeout(timeoutMs), cancel]) : AbortSignal.timeout(timeoutMs),
       });
@@ -185,7 +197,7 @@ export async function relayChat(store: Store, account: Account, rawBody: string,
       }
       // Not available to this key (retired, or not in its tier): find one that is, once.
       if (response.status === 404) {
-        const picked = await pickModel(config.apiKey, fetchFn);
+        const picked = await pickModel(geminiKey, fetchFn);
         if (picked && picked !== model) {
           discovered = picked;
           response = await call(picked, config.timeoutMs ?? 60_000);
@@ -196,7 +208,7 @@ export async function relayChat(store: Store, account: Account, rawBody: string,
     }
     // Both busy: any other Flash model this key may use (another generation is often less crowded).
     if (response && (response.status === 503 || response.status === 429)) {
-      const other = await pickModel(config.apiKey, fetchFn, new Set(order));
+      const other = await pickModel(geminiKey, fetchFn, new Set(order));
       if (other) response = await call(other, config.timeoutMs ?? 60_000);
     }
   } catch {

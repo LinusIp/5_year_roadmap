@@ -100,6 +100,7 @@ export function demoBackup(theme: 'light' | 'dark' = 'light'): BackupFile {
       challenges: [],
       quizzes: [],
       maps: [],
+      memory: [],
       // A blog post every evening for the last twelve days: the writing streak the blog screen shows.
       blogPosts: Array.from({ length: 12 }, (_, i) => {
         const date = addDays(DEMO_NOW, -(i + 1));

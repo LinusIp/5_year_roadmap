@@ -1,3 +1,6 @@
+import { useAssistantAccess } from '../assistant/relay.ts';
+import { useQuizzes } from '../db/quizzes.ts';
+import { scoreOf } from '../lib/quiz.ts';
 import { isOwnPlan } from '../lib/plan.ts';
 import { StarRating } from '../ui/StarRating.tsx';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -252,6 +255,8 @@ export function Today() {
   const timer = useRunningTimer();
   const blogPosts = useBlogPosts();
   const nights = useSleep();
+  const quizzes = useQuizzes();
+  const quizAccess = useAssistantAccess();
   // Internships: the first goal with an upcoming application has a card.
   const internSummary = useInternSummaries(now)?.find((g) => g.card) ?? null;
   // A plan of one's own (built by the assistant, which starts from a cleared plan) has no part in the curriculum
@@ -457,6 +462,8 @@ export function Today() {
   // The day's blog post (DAILY-BLOG): written in the user's own blog; Today reminds once the last block is over.
   const blogPosted = Boolean(blogPosts?.find((p) => p.date === date)?.posted);
   const blogDue = isToday && blogPosts !== undefined && blogReminderDue({ slots: placed, minute: minuteNow, log, runningBlock: timer?.block, posted: blogPosted });
+  const todaysQuiz = quizzes?.find((q) => q.date === now);
+  const quizScore = todaysQuiz ? scoreOf(todaysQuiz.questions) : null;
   const blogTo = isToday ? '/blog' : '/blog?date=' + date;
   const showBlogRow = date <= now && blogPosts !== undefined;
   // Sleep (SLEEP-LOG): the night that ended this morning.
@@ -890,6 +897,17 @@ export function Today() {
             </div>
           )}
         </div>
+        {isToday && quizAccess.state === 'yes' && quizzes && (
+          <RowList className="mt-4">
+            <Row
+              icon={<IconTile icon="hint" tone="neutral" />}
+              title="Daily quiz"
+              meta={quizScore === null ? 'Five questions on what you are studying' : quizScore.answered < quizScore.total ? quizScore.answered + ' of ' + quizScore.total + ' answered' : quizScore.right + ' of ' + quizScore.total + ' right today'}
+              to="/quiz"
+              chevron
+            />
+          </RowList>
+        )}
         {/* The week so far (the mockup's strip): each day shaded by its share of its plan, today a ring. */}
         <nav aria-label="This week: a day is shaded by its share of its plan, today is a ring" className="tile mt-4 flex justify-between px-2.5 py-3.5">
           {weekDays.map((d) => (

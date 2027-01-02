@@ -327,6 +327,30 @@ export type QuizDay = z.infer<typeof QuizDaySchema>;
 export const OwnMapSchema = MapSchema.extend({ id: z.string().regex(/^my-[a-z0-9-]{1,70}$/), createdAt: IsoDate, ...Stamp });
 export type OwnMap = z.infer<typeof OwnMapSchema>;
 
+/* ------------------------------------------------------------------ what the assistant remembers */
+
+export const MEMORY_KINDS = ['goal', 'background', 'preference', 'schedule', 'learning', 'other'] as const;
+export const MAX_MEMORIES = 200;
+
+/** One thing the assistant knows about the person, in a sentence. */
+export const MemorySchema = z.strictObject({
+  id: z.string().regex(/^m[a-z0-9]{1,20}$/),
+  kind: z.enum(MEMORY_KINDS),
+  text: z.string().min(1).max(400),
+  at: IsoDate,
+});
+export type Memory = z.infer<typeof MemorySchema>;
+
+/** The memory file, synced as memory/about-me.json: one record, so it can be read, edited and deleted as a whole. */
+export const MemoryFileSchema = z.strictObject({
+  id: z.literal('about-me'),
+  /** Off: the assistant neither reads nor adds to it. */
+  on: z.boolean(),
+  items: z.array(MemorySchema).max(MAX_MEMORIES),
+  ...Stamp,
+});
+export type MemoryFile = z.infer<typeof MemoryFileSchema>;
+
 /* ------------------------------------------------------------------ the sleep log */
 
 /** A local wall-clock time, "2026-10-17T23:00" (Asia/Tashkent: no daylight saving). */
@@ -747,6 +771,8 @@ export const BackupDataSchema = z.strictObject({
   /** Daily quizzes and roadmaps of one's own. Absent from backups made before them. */
   quizzes: z.array(QuizDaySchema).default([]),
   maps: z.array(OwnMapSchema).default([]),
+  /** What the assistant remembers about the person. */
+  memory: z.array(MemoryFileSchema).default([]),
   portfolio: z.array(PortfolioStateSchema).default([]),
   settings: z.array(StoredSettingsSchema),
   meta: z.array(MetaSchema),

@@ -6,16 +6,16 @@ import { currentSettings } from '../lib/settings.ts';
 import Dexie from 'dexie';
 import type { AtlasDB } from '../db/db.ts';
 import type {
-  BlogPost, SleepNight, QuizDay, OwnMap, PortfolioState, CertState, CustomEntity, DayLog, MilestoneState, Override, PaperState, PlanPatch, ChallengeEvent, ReplanRecord, Review, StoredSettingsInput,
+  BlogPost, SleepNight, QuizDay, OwnMap, MemoryFile, PortfolioState, CertState, CustomEntity, DayLog, MilestoneState, Override, PaperState, PlanPatch, ChallengeEvent, ReplanRecord, Review, StoredSettingsInput,
   UserItemState, WeekPick,
 } from '../db/types.ts';
 import { renderDayMarkdown, titleIndex } from '../lib/day-markdown.ts';
 import type { AppSeed } from '../seed/schema.ts';
-import { renderSleep, renderQuiz, renderMap, renderPortfolio, renderBlogPost, renderChallenges, renderDay, renderItems, renderPlan, renderProject, renderReview, renderSettings } from './files.ts';
+import { renderSleep, renderQuiz, renderMap, renderMemory, renderPortfolio, renderBlogPost, renderChallenges, renderDay, renderItems, renderPlan, renderProject, renderReview, renderSettings } from './files.ts';
 import type { ItemsData, PlanData } from './files.ts';
 import { markSilent } from './middleware.ts';
 import {
-  CHALLENGES_PATH, ITEMS_PATH, blogPath, dateOfBlogPath, sleepPath, dateOfSleepPath, quizPath, dateOfQuizPath, mapPath, idOfMapPath, portfolioPath, idOfPortfolioPath, PLAN_PATH, SETTINGS_PATH, dateOfLogPath, logMarkdownPath, logPath, projectPath, reviewPath,
+  CHALLENGES_PATH, ITEMS_PATH, blogPath, dateOfBlogPath, sleepPath, dateOfSleepPath, quizPath, dateOfQuizPath, mapPath, idOfMapPath, MEMORY_PATH, portfolioPath, idOfPortfolioPath, PLAN_PATH, SETTINGS_PATH, dateOfLogPath, logMarkdownPath, logPath, projectPath, reviewPath,
 } from './paths.ts';
 
 export interface LocalState {
@@ -35,6 +35,7 @@ export interface LocalState {
   sleep: SleepNight[];
   quizzes: QuizDay[];
   maps: OwnMap[];
+  memory: MemoryFile[];
   portfolio: PortfolioState[];
   settings: StoredSettingsInput[];
 }
@@ -42,7 +43,7 @@ export interface LocalState {
 export async function readLocal(database: AtlasDB): Promise<LocalState> {
   return database.transaction(
     'r',
-    [database.dayLogs, database.itemStates, database.paperStates, database.certStates, database.milestoneStates, database.customEntities, database.overrides, database.reviews, database.weekPicks, database.replans, database.planPatches, database.challenges, database.blogPosts, database.sleep, database.quizzes, database.maps, database.portfolio, database.settings],
+    [database.dayLogs, database.itemStates, database.paperStates, database.certStates, database.milestoneStates, database.customEntities, database.overrides, database.reviews, database.weekPicks, database.replans, database.planPatches, database.challenges, database.blogPosts, database.sleep, database.quizzes, database.maps, database.memory, database.portfolio, database.settings],
     async () => ({
       dayLogs: await database.dayLogs.toArray(),
       itemStates: await database.itemStates.toArray(),
@@ -60,6 +61,7 @@ export async function readLocal(database: AtlasDB): Promise<LocalState> {
       sleep: await database.sleep.toArray(),
       quizzes: await database.quizzes.toArray(),
       maps: await database.maps.toArray(),
+      memory: await database.memory.toArray(),
       portfolio: await database.portfolio.toArray(),
       settings: await database.settings.toArray(),
     }),
@@ -85,6 +87,7 @@ export function allPaths(local: LocalState, seed: AppSeed): string[] {
   for (const night of local.sleep) paths.push(sleepPath(night.date));
   for (const quiz of local.quizzes) paths.push(quizPath(quiz.date));
   for (const map of local.maps) paths.push(mapPath(map.id));
+  if (local.memory[0]) paths.push(MEMORY_PATH);
   for (const state of local.portfolio) paths.push(portfolioPath(state.id));
   for (const review of local.reviews) paths.push(reviewPath(review.id));
   for (const state of local.itemStates) if (projects.has(state.refId)) paths.push(projectPath(state.refId));
@@ -120,6 +123,8 @@ export function renderPath(path: string, local: LocalState, seed: AppSeed): stri
     const quiz = local.quizzes.find((q) => q.date === quizDate);
     return quiz ? renderQuiz(quiz) : null;
   }
+
+  if (path === MEMORY_PATH) return local.memory[0] ? renderMemory(local.memory[0]) : null;
 
   const mapId = idOfMapPath(path);
   if (mapId) {
@@ -242,6 +247,11 @@ export async function writeQuiz(database: AtlasDB, quiz: QuizDay): Promise<void>
 }
 
 /** A roadmap of the person's own from GitHub; null when it was deleted there. */
+export async function writeMemory(database: AtlasDB, memory: MemoryFile): Promise<void> {
+  await silently(database, [database.memory], async () => {
+    await database.memory.put(memory);
+  });
+}
 export async function writeMap(database: AtlasDB, map: OwnMap | null, id: string): Promise<void> {
   await silently(database, [database.maps], async () => {
     if (map) await database.maps.put(map);

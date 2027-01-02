@@ -1,6 +1,6 @@
 import { useMemo, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
-import { accountsEnabled } from '../account/config.ts';
+import { useAssistantAccess } from '../assistant/relay.ts';
 import { deleteOwnMap, restoreOwnMap, setTopicDone } from '../db/maps.ts';
 import { usePaperStates } from '../db/state.ts';
 import type { ItemStatus } from '../db/types.ts';
@@ -76,6 +76,7 @@ function MapList({ atlas, own, maps }: { atlas: Atlas; own: readonly RoadmapTree
   const [query, setQuery] = useQueryParam('q');
   const [area, setArea] = useQueryParam('area');
   const [wish, setWish] = useState('');
+  const mayAsk = useAssistantAccess().state === 'yes';
   const words = (query ?? '').toLowerCase().split(/\s+/).filter(Boolean);
   // A search reads the topics too: "binary search" finds the roadmap that teaches it.
   const matches = (m: RoadmapTree): boolean => {
@@ -109,8 +110,8 @@ function MapList({ atlas, own, maps }: { atlas: Atlas; own: readonly RoadmapTree
             {shown.filter((m) => m.area === a).map(row)}
           </RowList>
         ))}
-      {shown.length === 0 && ownShown.length === 0 && <EmptyState>{'No roadmap mentions “' + (query ?? '') + '”.'}{accountsEnabled() ? ' Atlas can make one below.' : ''}</EmptyState>}
-      {accountsEnabled() && (
+      {shown.length === 0 && ownShown.length === 0 && <EmptyState>{'No roadmap mentions “' + (query ?? '') + '”.'}{mayAsk ? ' Atlas can make one below.' : ''}</EmptyState>}
+      {mayAsk && (
         <form
           className="tile mt-[18px] px-[18px] py-4"
           onSubmit={(e) => {
@@ -150,6 +151,7 @@ function MapScreen({ atlas, map, own }: { atlas: Atlas; map: RoadmapTree; own: b
   const wide = useWide();
   const papers = usePaperStates();
   const [topicId, setTopic] = useQueryParam('topic');
+  const mayAsk = useAssistantAccess().state === 'yes';
   const [openId, setOpenId] = useState<string | null>(null);
   const layout = useMemo(() => layoutMap(map, !wide), [map, wide]);
   const done = doneOf(atlas, map.id);
@@ -186,7 +188,7 @@ function MapScreen({ atlas, map, own }: { atlas: Atlas; map: RoadmapTree; own: b
             {next.title}
           </Button>
         )}
-        {accountsEnabled() && (
+        {mayAsk && (
           <Button size="sm" icon="chat" to={'/assistant?q=' + encodeURIComponent('Build my plan from the roadmap "' + map.title + '" (' + map.id + ').')}>
             Plan this with Atlas
           </Button>
@@ -256,6 +258,7 @@ function MapScreen({ atlas, map, own }: { atlas: Atlas; map: RoadmapTree; own: b
 }
 
 function TopicSheet({ atlas, map, topic, done, statusOf, open, onOpen, onNext, onClose }: { atlas: Atlas; map: RoadmapTree; topic: MapTopic | undefined; done: boolean; statusOf: (id: string) => ItemStatus | undefined; open: boolean; onOpen: (id: string) => void; onNext: (id: string) => void; onClose: () => void }) {
+  const mayAsk = useAssistantAccess().state === 'yes';
   const items = useMemo(
     () =>
       (topic?.resources ?? []).flatMap((id) => {
@@ -302,7 +305,7 @@ function TopicSheet({ atlas, map, topic, done, statusOf, open, onOpen, onNext, o
             <Button size="sm" icon="search" to={'/library?q=' + encodeURIComponent(topic.title)}>
               Search the Library
             </Button>
-            {accountsEnabled() && (
+            {mayAsk && (
               <>
                 <Button size="sm" icon="target" to={'/quiz?topic=' + encodeURIComponent(topic.title + ' (' + map.title + ')')}>
                   Quiz me on this

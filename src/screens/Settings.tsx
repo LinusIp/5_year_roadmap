@@ -1,3 +1,4 @@
+import { useAssistantAccess } from '../assistant/relay.ts';
 import { useEffect, useRef, useState } from 'react';
 import { useAccount } from '../account/session.ts';
 import type { ReactNode } from 'react';
@@ -391,6 +392,7 @@ function Sync({ settings }: { settings: StoredSettings }) {
 /** Signed in or not, at the top of Settings; absent when this build has no accounts set up. */
 function AccountRow() {
   const account = useAccount();
+  const access = useAssistantAccess();
   if (account.phase === 'off') return null;
   return (
     <Section id="account" title="Account">
@@ -398,12 +400,13 @@ function AccountRow() {
         {account.phase === 'signed-in' ? (
           <>
             <Row title={account.name} meta={account.email + ' · your plan syncs to your account'} to="/account" chevron />
-            <Row title="Assistant" meta="Shape your plan and library by talking it through" to="/assistant" chevron />
+            {access.state === 'yes' && <Row title="Assistant" meta="Talk, type or attach a file; it runs Atlas with you" to="/assistant" chevron />}
+            {access.state === 'yes' && <Row title="Assistant memory" meta="What it knows about you: read, change or delete it" to="/memory" chevron />}
           </>
         ) : (
           <Row
             title={account.phase === 'unverified' ? 'Verify your email' : 'Sign in or create an account'}
-            meta="Your plan on every device, and an assistant that shapes it with you"
+            meta="Your plan, settings and progress on every device"
             to="/account"
             chevron
           />

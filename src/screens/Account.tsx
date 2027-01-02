@@ -1,3 +1,4 @@
+import { useAssistantAccess } from '../assistant/relay.ts';
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { accountsEnabled } from '../account/config.ts';
@@ -33,14 +34,11 @@ export function Account() {
 
   return (
     <Screen title="Account">
-      <Header title="Account" backTo="/settings" backLabel="Settings" sub="Your plan on every device, and an assistant that shapes it with you." />
+      <Header title="Account" backTo="/settings" backLabel="Settings" sub="Your plan, settings and progress on every device." />
       {account.phase === 'off' && (
         <p className="mt-6 text-body">Accounts are not set up in this copy of Atlas. Everything still works in this browser, and GitHub Sync is in Settings.</p>
       )}
       {account.phase === 'loading' && <p className="mt-6 text-meta text-ink2" role="status">Loading sign-in…</p>}
-      {(account.phase === 'signed-out' || account.phase === 'guest') && next?.startsWith('/assistant') && (
-        <p className="tile mt-6 px-[18px] py-3.5 text-body">Sign in or create a free account to keep your Atlas. What you built in the chat stays, and you come straight back to it.</p>
-      )}
       {(account.phase === 'signed-out' || account.phase === 'guest') && <SignIn />}
       {account.phase === 'unverified' && <Verify email={account.email} />}
       {account.phase === 'signed-in' && <SignedIn name={account.name} email={account.email} />}
@@ -125,7 +123,7 @@ function SignIn() {
         {mode !== 'forgot' && <Row title="Forgot your password?" meta="Get a link to choose a new one" onClick={() => { setMode('forgot'); setMessage(null); }} chevron />}
       </RowList>
       <p className="mt-4 text-meta text-ink2">
-        An account keeps your plan, settings and progress on every device you sign in on, and lets you use the assistant. Without one, Atlas works as it always has, in this browser only. Sign-in is by Google (Firebase); your data is stored on the Atlas server, readable only with your sign-in.
+        An account keeps your plan, settings and progress on every device you sign in on. Without one, Atlas works as it always has, in this browser only. Sign-in is by Google (Firebase); your data is stored on the Atlas server, readable only with your sign-in.
       </p>
     </>
   );
@@ -160,6 +158,7 @@ function Verify({ email }: { email: string }) {
 
 function SignedIn({ name, email }: { name: string; email: string }) {
   const view = useSyncView();
+  const access = useAssistantAccess();
   const [message, setMessage] = useState<string | null>(null);
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -171,7 +170,7 @@ function SignedIn({ name, email }: { name: string; email: string }) {
       <Section title="Signed in">
         <RowList>
           <Row title={name} meta={email} />
-          <Row title="Assistant" meta="Talk through your goals; it suggests changes to your plan and library" to="/assistant" chevron />
+          {access.state === 'yes' && <Row title="Assistant" meta="Talk, type or attach a file; it runs Atlas with you" to="/assistant" chevron />}
         </RowList>
       </Section>
       <Section title="Your plan on every device">

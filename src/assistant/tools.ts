@@ -20,6 +20,8 @@ export interface AssistantContext {
   /** Every Library resource, the long tail included (loaded before the chat starts). */
   library: AppSeed['resources'];
   today: string;
+  /** Everything the person wrote or attached in this chat, to tell their links from invented ones. */
+  said?: string;
   /** Chatting without an account: the assistant suggests signing in once the plan is built. */
   guest?: boolean;
 }
