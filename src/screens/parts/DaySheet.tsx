@@ -32,7 +32,7 @@ export function DaySheet({ date, title, onClose, seed, blocks, editable = false 
     <>
       <Sheet open={date !== null && !logging} title={title} onClose={onClose}>
         {date && (
-          <div className="space-y-6">
+          <div className="space-y-4">
             <RowList label="Logged" flat>
               {(log?.entries ?? []).length === 0 && <li className="py-2.5 text-meta text-ink2">Nothing logged.</li>}
               {(log?.entries ?? []).map((entry, index) => {

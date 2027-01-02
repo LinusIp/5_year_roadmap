@@ -29,6 +29,8 @@ test.describe('reviews', () => {
     await sheet.getByRole('button', { name: 'Mark this week reviewed' }).click();
     await expect(sheet.getByText('Reviewed on 21 September.')).toBeVisible();
     await expect(sheet.getByRole('link', { name: /Next week's build/ })).toHaveAttribute('href', /plan\/pick\?week=next/);
+    // The button that had the focus is gone: the focus stays in the sheet.
+    await expect(sheet.getByRole('button', { name: 'Close' })).toBeFocused();
 
     await reload(page);
     await expect(sheet.getByRole('textbox', { name: 'What changes next week' })).toHaveValue('Hugging Face first.');
