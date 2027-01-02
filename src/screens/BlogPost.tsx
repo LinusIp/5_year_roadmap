@@ -308,9 +308,6 @@ export function BlogPost() {
 
       {/* The copy button lies over the end of the summary's row: a button inside a summary is two controls in one. */}
       <div className="relative mt-4">
-        <Button size="sm" icon="copy" className="absolute right-0 top-0" onClick={() => void copy()}>
-          Copy outline
-        </Button>
         <details className="group">
           <summary className="flex min-h-12 cursor-pointer list-none items-center gap-1 whitespace-nowrap pr-36 text-meta font-semibold text-ink2 [&::-webkit-details-marker]:hidden">
             The post as Markdown
@@ -320,6 +317,9 @@ export function BlogPost() {
           {post}
           </pre>
         </details>
+        <Button size="sm" icon="copy" className="absolute right-0 top-0" onClick={() => void copy()}>
+          Copy outline
+        </Button>
       </div>
 
       <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-[calc(var(--tab-bar)+12px)] z-20 mx-auto max-w-[640px] px-5">
