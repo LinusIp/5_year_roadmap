@@ -73,6 +73,7 @@ export const PORTFOLIO_SETS: readonly { key: string; dir: string }[] = [
   { key: 'science', dir: 'portfolio/science' },
   { key: 'llm', dir: 'portfolio/llm' },
   { key: 'y2027', dir: 'portfolio/y2027' },
+  { key: 'fusion', dir: 'portfolio/fusion' },
 ];
 
 /** The ids each kind of reference may name: the Library's resources and the reading queue's papers. */

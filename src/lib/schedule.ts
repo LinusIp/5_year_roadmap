@@ -308,7 +308,8 @@ export function planForDay({ date, settings, weeklyPickId, ctx }: TodayInput): T
         block.emptyReason = 'The next item in this lane is missing from the curriculum';
       }
     } else {
-      block.emptyReason = 'Everything in this lane is done. Add an item on the Roadmap.';
+      const held = ctx.seed.plan.some((i) => i.phaseId === phase.id && i.block === id);
+      block.emptyReason = held ? 'Everything in this lane is done. Add an item on the Roadmap.' : 'Nothing in this lane yet. Add your own books and courses in the Library.';
     }
 
     // The projects block also carries the week's mini-build.

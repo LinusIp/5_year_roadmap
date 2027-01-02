@@ -60,7 +60,9 @@ export function planOverview(ctx: AssistantContext): string {
   if (goals.length) lines.push('Goals: ' + goals.map((g) => `${g.title} by ${g.date}`).join('; '));
   const done = [...ctx.states.values()].filter((s) => s.status === 'done').length;
   lines.push(`Progress: ${done} items done. Library: ${ctx.library.length} resources, ${ctx.seed.projects.length} projects.`);
-  lines.push('Tracks (for search filters): ' + ctx.seed.tracks.map((t) => t.id).join(', ') + '.');
+  const held = new Map<string, number>();
+  for (const r of ctx.library) for (const t of r.tracks) held.set(t, (held.get(t) ?? 0) + 1);
+  lines.push('Fields of the Library (track id for search filters: name, resources): ' + ctx.seed.tracks.map((t) => `${t.id}: ${t.name}, ${held.get(t.id) ?? 0}`).join('; ') + '.');
   return lines.join('\n');
 }
 
@@ -88,37 +90,105 @@ export function getPhase(ctx: AssistantContext, phaseId: string): unknown {
   };
 }
 
+/** Words that say nothing about the subject ("how to become a doctor" is about "doctor"). */
+const FILLER = new Set('a an and are as at be become becoming by can course courses do for free from get good help how i im in into is it know learn me my need of on or plan really start study studying that the this to want what where which with work would you your'.split(' '));
+/** Words that ask for a starting point: they favour intro items instead of being searched for. */
+const BEGINNER = new Set(['basic', 'basics', 'beginner', 'beginners', 'beginning', 'introduction', 'introductory', 'intro', 'scratch', 'newcomer', 'newcomers']);
+/**
+ * The words people use for a field or a job, the words its resources use, and the field's tracks. Such a match counts
+ * for less than the word itself, and only inside the field: "anatomy" helps a doctor, not in "Anatomy of a syscall".
+ */
+const RELATED: readonly { ask: readonly string[]; find: readonly string[]; tracks: readonly string[] }[] = [
+  { ask: ['doctor', 'physician', 'medicine', 'medical', 'surgeon'], find: ['medicine', 'medical', 'clinical', 'anatomy', 'physiology', 'pathology'], tracks: ['med'] },
+  { ask: ['nurse', 'nursing', 'paramedic', 'midwife'], find: ['nursing', 'clinical', 'patient', 'patients', 'anatomy', 'physiology', 'pharmacology'], tracks: ['med'] },
+  { ask: ['dentist', 'dentistry', 'dental'], find: ['dental', 'head and neck', 'anatomy', 'physiology'], tracks: ['med'] },
+  { ask: ['pharmacist', 'pharmacy', 'pharmacology', 'drug', 'drugs'], find: ['pharmacology', 'pharmacy', 'drug', 'drugs', 'medicinal'], tracks: ['med', 'chem'] },
+  { ask: ['biomedical', 'bioengineering'], find: ['biomedical', 'bioengineering', 'biomechanics', 'biomaterials', 'medical imaging'], tracks: ['med', 'bio', 'engineering'] },
+  { ask: ['solar', 'photovoltaic', 'photovoltaics'], find: ['solar cell', 'solar cells', 'photovoltaic', 'photovoltaics', 'pvcdrom'], tracks: ['engineering', 'physics', 'ee'] },
+  { ask: ['civil'], find: ['civil', 'structural', 'geotechnical', 'concrete', 'construction'], tracks: ['engineering', 'mech'] },
+  { ask: ['aerospace', 'aeronautical', 'aircraft', 'pilot'], find: ['aerospace', 'aircraft', 'spacecraft', 'aerodynamics', 'flight', 'propulsion'], tracks: ['engineering', 'mech'] },
+  { ask: ['environmental', 'environment'], find: ['environmental', 'climate', 'ecology', 'water treatment'], tracks: ['engineering', 'bio', 'chem'] },
+  { ask: ['chemist'], find: ['chemistry'], tracks: ['chem'] },
+  { ask: ['biologist'], find: ['biology'], tracks: ['bio'] },
+  { ask: ['physicist'], find: ['physics', 'mechanics'], tracks: ['physics'] },
+  { ask: ['mathematician', 'maths'], find: ['mathematics', 'algebra', 'calculus', 'analysis'], tracks: ['math'] },
+  { ask: ['programmer', 'programming', 'coding', 'coder'], find: ['programming', 'python', 'computer science'], tracks: ['languages', 'swe'] },
+  { ask: ['electrician', 'electrical'], find: ['electrical', 'circuits', 'electric'], tracks: ['ee', 'engineering'] },
+];
+
+/** How a word is looked for: a short word as itself (so "law" is not "Lawson"), a longer one by its stem. */
+function wordPattern(word: string): RegExp {
+  const safe = word.replace(/[^\p{L}\p{N}]/gu, '');
+  if (safe.length <= 4) return new RegExp('(?<![\\p{L}\\p{N}])' + safe + 's?(?![\\p{L}\\p{N}])', 'iu');
+  const stem = safe.length > 6 ? safe.slice(0, -2) : safe.endsWith('s') ? safe.slice(0, -1) : safe;
+  return new RegExp('(?<![\\p{L}\\p{N}])' + stem, 'iu');
+}
+
+/**
+ * The Library items that best match a person's words. A rare word ("solar") weighs more than a common one ("design"),
+ * an item that covers more of the words comes first, and quality breaks ties. When nothing covers the words, the
+ * answer says so, so the assistant can be honest about a field the Library hardly holds.
+ */
 export function searchLibrary(ctx: AssistantContext, args: { query?: string; track?: string; level?: string; type?: string; kind?: string }): unknown {
-  // Each word matches by its stem too ("statistics" finds "statistical"), and its plural or singular.
-  const words = (args.query ?? '').toLowerCase().split(/\W+/).filter((w) => w.length > 1).map((w) => (w.length > 6 ? w.slice(0, w.length - 2) : w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w));
+  const asked = (args.query ?? '').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 1);
+  const beginner = asked.some((w) => BEGINNER.has(w));
+  const words = [...new Set(asked.filter((w) => !FILLER.has(w) && !BEGINNER.has(w)))];
   const planned = new Set(ctx.seed.plan.map(refOf));
-  type Hit = { id: string; kind: 'resource' | 'project'; title: string; text: string; tracks: string[]; level?: string; type?: string; hours?: number; summary?: string };
-  const all: Hit[] = [
+  type Hit = { id: string; kind: 'resource' | 'project'; title: string; text: string; tracks: string[]; level?: string; type?: string; hours?: number; summary?: string; quality: number };
+  const everything: Hit[] = [
     ...(args.kind === 'project'
       ? []
       : ctx.library.map((r) => ({
           id: r.id,
           kind: 'resource' as const,
           title: r.title,
-          text: [r.title, r.short, r.provider, r.summary, r.type, ...r.tracks].join(' ').toLowerCase(),
+          text: [r.title, r.short, r.provider, r.summary, r.type, ...(r.tags ?? []), ...r.tracks].join(' '),
           tracks: r.tracks as string[],
           level: r.level,
           type: r.type,
           hours: r.estHours,
+          quality: r.quality ?? 3,
           ...(r.summary ? { summary: r.summary } : {}),
         }))),
     ...(args.kind === 'resource'
       ? []
-      : ctx.seed.projects.map((p) => ({ id: p.id, kind: 'project' as const, title: p.title, text: [p.title, p.brief, ...p.tracks].join(' ').toLowerCase(), tracks: p.tracks as string[], summary: p.brief }))),
+      : ctx.seed.projects.map((p) => ({ id: p.id, kind: 'project' as const, title: p.title, text: [p.title, p.brief, ...p.tracks].join(' '), tracks: p.tracks as string[], summary: p.brief, quality: 3 }))),
   ];
+  const all = everything.filter((h) => (!args.track || h.tracks.includes(args.track)) && (!args.level || h.level === args.level) && (!args.type || h.type === args.type));
+
+  const score = new Map<Hit, { points: number; covered: number }>();
+  for (const h of all) score.set(h, { points: 0, covered: 0 });
+  for (const word of words) {
+    const own = wordPattern(word);
+    const related = RELATED.filter((g) => g.ask.includes(word)).map((g) => ({ tracks: g.tracks, words: new RegExp('(?<![\\p{L}\\p{N}])(?:' + g.find.join('|') + ')(?![\\p{L}\\p{N}])', 'iu') }));
+    // A job ("biologist", "doctor") stands for its field: its own letters also sit in "biological" and "doctoral".
+    const job = related.length > 0 && /(?:ist|ian|er|or|eon|ot)$/.test(word);
+    const strength = all.map((h) => {
+      const near = related.filter((g) => g.tracks.includes(h.tracks[0] ?? ''));
+      if (!job && own.test(h.title)) return 3;
+      if (near.some((g) => g.words.test(h.title))) return 2;
+      return !job && own.test(h.text) ? 1 : near.some((g) => g.words.test(h.text)) ? 0.5 : 0;
+    });
+    const rarity = Math.log(1 + all.length / (1 + strength.filter((s) => s > 0).length));
+    all.forEach((h, i) => {
+      if (!strength[i]) return;
+      const s = score.get(h)!;
+      s.points += strength[i]! * rarity;
+      s.covered++;
+    });
+  }
+  const level = (h: Hit): number => (beginner ? (h.level === 'intro' ? 1.5 : h.level === 'advanced' ? 0.6 : 1) : 1);
+  const rank = (h: Hit): number => {
+    const s = score.get(h)!;
+    return words.length === 0 ? h.quality * level(h) : s.points * (s.covered / words.length) * level(h) * (0.7 + h.quality / 10);
+  };
   const scored = all
-    .filter((h) => (!args.track || h.tracks.includes(args.track)) && (!args.level || h.level === args.level) && (!args.type || h.type === args.type))
-    .map((h) => ({ h, score: words.length === 0 ? 1 : words.reduce((s, w) => s + (h.title.toLowerCase().includes(w) ? 3 : h.text.includes(w) ? 1 : 0), 0) }))
-    .filter((x) => x.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 12);
+    .filter((h) => words.length === 0 || score.get(h)!.covered > 0)
+    .map((h) => ({ h, rank: rank(h) }))
+    .sort((a, b) => b.rank - a.rank);
+  const full = words.length === 0 ? scored.length : scored.filter(({ h }) => score.get(h)!.covered === words.length).length;
   return {
-    results: scored.map(({ h }) => ({
+    results: scored.slice(0, 12).map(({ h }) => ({
       refId: h.id,
       kind: h.kind,
       title: h.title,
@@ -130,6 +200,7 @@ export function searchLibrary(ctx: AssistantContext, args: { query?: string; tra
       onPlan: planned.has(h.id),
       status: statusOf(ctx, h.id),
     })),
+    ...(full < 3 ? { note: 'Few or no items cover all of these words, so the results may be off-topic: use only those that truly fit, try one simpler word, and if the field is missing from the Library say so.' } : {}),
   };
 }
 
@@ -332,11 +403,21 @@ export const BuildPlanSchema = z.object({
   goals: z.array(z.object({ title: z.string().min(1), date: z.string() })).max(5).optional(),
 });
 
-/** The block ids the lanes take: the curriculum's first (so lane colours and icons carry on), then new ones. */
-function laneIds(existing: string[], n: number): string[] {
-  const out = existing.slice(0, n);
-  for (let i = out.length; i < n; i++) out.push('L' + (i + 1));
-  return out;
+/** A lane about writing code, and a lane of software projects: the only ones that get the app's coding extras. */
+const CODING_LANE = /\b(?:programming|coding|code|python|rust|java|javascript|typescript|go|golang|c\+\+|software|algorithms?|leetcode|machine learning|deep learning|ai|web|game dev\w*|data science)(?![\p{L}\p{N}])/iu;
+const PROJECT_LANE = /\b(?:projects?|builds?|building|portfolio)\b/i;
+
+/**
+ * The block ids the lanes take: the curriculum's first (so lane colours and icons carry on), then new ones. Two ids
+ * carry programming extras in the app, B the daily coding challenge and D the weekly software build, so they go only to
+ * a coding lane and to the project lane of a plan that has code in it: "Clinical skills" must not get a compiler to write.
+ */
+function laneIds(existing: string[], names: string[]): string[] {
+  const codes = names.some((n) => CODING_LANE.test(n));
+  const b = names.findIndex((n) => CODING_LANE.test(n) && !PROJECT_LANE.test(n));
+  const d = codes ? names.findIndex((n) => PROJECT_LANE.test(n)) : -1;
+  const plain = existing.filter((id) => id !== 'B' && id !== 'D');
+  return names.map((_, i) => (i === b && existing.includes('B') ? 'B' : i === d && existing.includes('D') ? 'D' : (plain.shift() ?? 'L' + (i + 1))));
 }
 
 /**
@@ -378,7 +459,7 @@ export function buildFullPlan(ctx: AssistantContext, input: unknown): ProposalRe
 
   /* ---- the schedule */
   const base = ctx.settings.core;
-  const ids = laneIds(base.blocks.map((b) => b.id), spec.lanes.length);
+  const ids = laneIds(base.blocks.map((b) => b.id), spec.lanes.map((l) => l.name));
   const allDays = [0, 1, 2, 3, 4, 5, 6];
   const blocks = spec.lanes.map((lane, i) => ({
     id: ids[i]!,

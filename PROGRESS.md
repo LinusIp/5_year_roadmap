@@ -30,6 +30,17 @@ with each. "Verified" means it was run, not assumed.
 | – | The daily blog helper (pull request #12) | **done** |
 | – | Accounts (Google or email), Account Sync and the assistant | **done** |
 
+## 2027-01-02: the assistant serves every field
+
+- **Medicine & health** is a track (`med`) and a Library path; 42 medical rows already held moved into it.
+- The Library search understands a job or a field ("become a doctor", "biology for beginners"), weighs rare words more,
+  and says so when nothing covers the words.
+- The assistant builds around the person's own field, never pads a plan with off-topic items, and points to "Add a
+  resource" where the Library is thin. Regulated work gets a one-line note that the plan does not replace training.
+- A plan whose lanes have no material yet shows its lanes and topics on Today instead of "Nothing scheduled".
+- The daily coding challenge and the weekly software build stay in lanes about code.
+- A step that fails because Gemini is slow or busy is tried once more, so one slow answer does not end the conversation.
+
 ## Milestone 1 — Scaffold
 
 Built:
@@ -1544,3 +1555,10 @@ papers), `-osti.yaml` (35 free Department of Energy reports, mostly pulsed power
 Springer and USPAS show automated visitors a human check, which was not bypassed, so the 15 canon rows carry no link: title
 and address were matched in search results, and the address is in a comment above each row. A second reviewer checked every
 row; 29 fields were corrected. Resources: 9,411 to 9,503.
+
+## The Fusion path: five undated steps from computer science to fusion
+
+A sixth project set (`data/portfolio/fusion/`, #/portfolio/fusion): the big picture, electromagnetism and differential
+equations, a first plasma course (Chen), AI for fusion, and the theory of fusion machines (MIT 22.615). 21 milestones, 586 h,
+all electives with no dates, because the main plan already fills the week. Each step links its Library items and ends with one
+small program checked against theory. The set switcher now keeps the selected set in view on a phone (six sets no longer fit).

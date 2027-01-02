@@ -159,11 +159,16 @@ describe('the schedule', () => {
     expect(after.phase!.id).toBe('y5');
   });
 
-  it('says so when a lane has nothing left at all', () => {
+  it('says so when a lane has nothing left, and when it never had anything', () => {
+    const inC = seed.plan.filter((i) => i.block === 'C');
+    const done = new Map(inC.map((i) => [i.resourceId ?? i.projectId!, { id: i.resourceId ?? i.projectId!, status: 'done' }])) as unknown as Parameters<typeof planForDay>[0]['ctx']['states'];
+    const finished = planForDay({ date: FIRST_DAY, settings, ctx: { seed, states: done } }).blocks.find((b) => b.id === 'C')!;
+    expect(finished.kind).toBe('empty');
+    expect(finished.emptyReason).toMatch(/Add an item on the Roadmap/);
+
     const emptied: AppSeed = { ...seed, plan: seed.plan.filter((i) => i.block !== 'C') };
-    const block = planForDay({ date: FIRST_DAY, settings, ctx: { seed: emptied, states: new Map() } })
-      .blocks.find((b) => b.id === 'C')!;
-    expect(block.kind).toBe('empty');
-    expect(block.emptyReason).toMatch(/Add an item on the Roadmap/);
+    const never = planForDay({ date: FIRST_DAY, settings, ctx: { seed: emptied, states: new Map() } }).blocks.find((b) => b.id === 'C')!;
+    expect(never.kind).toBe('empty');
+    expect(never.emptyReason).toMatch(/Nothing in this lane yet/);
   });
 });
