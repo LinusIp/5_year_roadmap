@@ -13,9 +13,9 @@ export function UpdateNotice() {
   if (!ready) return null;
   return (
     <div role="status" aria-live="polite" className="fixed inset-x-0 bottom-[calc(var(--tab-bar)+12px)] z-20 mx-auto max-w-[640px] px-5">
-      <button type="button" onClick={applyUpdate} className="knob flex min-h-[44px] w-full items-center justify-between gap-3 rounded-pill px-5 py-3 text-left text-meta text-ink">
+      <button type="button" onClick={applyUpdate} className="press knob flex min-h-12 w-full items-center justify-between gap-3 px-4 py-3 text-left text-meta text-ink">
         <span>A new version of Atlas is ready</span>
-        <span className="font-semibold text-blue-deep">Reload</span>
+        <span className="font-semibold text-[var(--x0)]">Reload</span>
       </button>
     </div>
   );

@@ -30,6 +30,7 @@ import { tileDescription } from '../ui/StarRating.tsx';
 import { SHELF_ICON } from './library/Home.tsx';
 import { ItemSheet } from './parts/ItemSheet.tsx';
 import { plural } from './parts/text.ts';
+import { Waiting } from './parts/Waiting.tsx';
 import { PaperSheet } from './plan/PapersView.tsx';
 
 const NONE: ReadonlySet<string> = new Set();
@@ -53,9 +54,7 @@ export function Maps({ id }: { id?: string }) {
     return (
       <Screen title="Roadmaps">
         <Header title="Roadmaps" backTo="/library" backLabel="Back to the Library" />
-        <p role="status" className="mt-6 text-meta text-ink2">
-          Loading…
-        </p>
+        <Waiting what="The roadmaps" />
       </Screen>
     );
   }
@@ -88,41 +87,59 @@ function MapList({ atlas, own, maps }: { atlas: Atlas; own: readonly RoadmapTree
   const ownShown = own.filter(matches);
   const row = (m: RoadmapTree): ReactNode => {
     const progress = mapProgress(m, doneOf(atlas, m.id));
-    return <Row key={m.id} icon={<IconTile icon="map" tone="neutral" />} title={m.title} meta={m.summary} trailing={progress.done > 0 ? progress.done + ' of ' + progress.total : plural(topicsOfMap(m).length, 'topic')} chevron to={'/maps/' + m.id} />;
+    return <Row key={m.id} icon={<IconTile icon="map" lane={0} />} title={m.title} meta={<span className="line-clamp-2">{(progress.done > 0 ? progress.done + ' of ' + progress.total + ' done' : plural(topicsOfMap(m).length, 'topic')) + ' · ' + m.summary}</span>} metaWraps chevron to={'/maps/' + m.id} />;
   };
+  const inArea = shown.filter((m) => !area || m.area === area);
   const areas = MAP_AREAS.filter((a) => maps.some((m) => m.area === a));
   return (
     <Screen title="Roadmaps">
       <Header title="Roadmaps" sub="Pick a field, tap a topic, get what teaches it" backTo="/library" backLabel="Back to the Library" />
       <SearchField className="mt-4" label="Search roadmaps" placeholder="Search roadmaps and topics" searchBox value={query ?? ''} onChange={(v) => setQuery(v || null)} />
-      <div className="mt-2.5">
-        <Chips label="Field" items={areas.map((a, i) => ({ key: a, label: MAP_AREA_LABEL[a], count: maps.filter((m) => m.area === a).length, lane: i % 5, pressed: area === a, onClick: () => setArea(area === a ? null : a) }))} />
+      <div className="mt-3">
+        <Chips label="Field" items={areas.map((a) => ({ key: a, label: MAP_AREA_LABEL[a], count: maps.filter((m) => m.area === a).length, pressed: area === a, onClick: () => setArea(area === a ? null : a) }))} />
       </div>
       {ownShown.length > 0 && !area && (
-        <RowList label="Your own" className="mt-[18px]">
+        <RowList label="Your own" className="mt-4">
           {ownShown.map(row)}
         </RowList>
       )}
       {areas
         .filter((a) => (!area || a === area) && shown.some((m) => m.area === a))
         .map((a) => (
-          <RowList key={a} label={MAP_AREA_LABEL[a]} className="mt-[18px]">
+          <RowList key={a} label={MAP_AREA_LABEL[a]} className="mt-4">
             {shown.filter((m) => m.area === a).map(row)}
           </RowList>
         ))}
-      {shown.length === 0 && ownShown.length === 0 && <EmptyState>{'No roadmap mentions “' + (query ?? '') + '”.'}{mayAsk ? ' Atlas can make one below.' : ''}</EmptyState>}
+      {inArea.length === 0 && (area || ownShown.length === 0) && (
+        <EmptyState
+          action={
+            <Button
+              onClick={() => {
+                // A search that only this field is empty for keeps its words.
+                if (area && shown.length + ownShown.length > 0) setArea(null);
+                else setQuery(null);
+              }}
+            >
+              {area && shown.length + ownShown.length > 0 ? 'Search every field' : 'Clear the search'}
+            </Button>
+          }
+        >
+          {'No roadmap ' + (area ? 'in this field ' : '') + 'mentions “' + (query ?? '') + '”.'}
+          {mayAsk ? ' Atlas can make one below.' : ''}
+        </EmptyState>
+      )}
       {mayAsk && (
         <form
-          className="tile mt-[18px] px-[18px] py-4"
+          className="tile mt-4 p-5"
           onSubmit={(e) => {
             e.preventDefault();
             if (wish.trim()) navigate('/assistant?q=' + encodeURIComponent('Make me a roadmap for: ' + wish.trim()));
           }}
         >
-          <h2 className="section-label mb-1">Make your own</h2>
+          <h2 className="mb-1 text-lead font-black">Make your own</h2>
           <p className="mb-3 text-meta text-ink2">Say what you want to learn. Atlas draws the roadmap from the Library and you choose whether to keep it.</p>
           <TextField label="What do you want to learn?" value={wish} onChange={setWish} />
-          <Button type="submit" variant="filled" className="mt-3" aria-disabled={!wish.trim() || undefined}>
+          <Button type="submit" variant="filled" size="lg" className="mt-3 w-full" aria-disabled={!wish.trim() || undefined}>
             Make my roadmap
           </Button>
         </form>
@@ -174,28 +191,20 @@ function MapScreen({ atlas, map, own }: { atlas: Atlas; map: RoadmapTree; own: b
 
   return (
     <Screen title={map.title}>
-      <Header title={map.title} sub={map.summary} backTo="/maps" backLabel="All roadmaps" />
-      <div className="mt-4 flex items-center gap-3">
-        <ProgressLine value={progress.total > 0 ? progress.done / progress.total : 0} label={map.title + ' progress'} />
-        <span className="shrink-0 text-meta text-ink2">
-          {progress.done} of {progress.total}
-        </span>
+      <Header title={map.title} sub={progress.done + ' of ' + progress.total + ' topics done'} backTo="/maps" backLabel="All roadmaps" />
+      <div className="mt-2.5">
+        <ProgressLine size={10} value={progress.total > 0 ? progress.done / progress.total : 0} label={map.title + ' progress'} />
       </div>
-      <div className="mt-3 flex flex-wrap gap-2">
-        {next && (
-          <Button variant="filled" size="sm" onClick={() => setTopic(next.id)}>
-            {progress.done > 0 ? 'Next: ' : 'Start: '}
-            {next.title}
-          </Button>
-        )}
-        {mayAsk && (
-          <Button size="sm" icon="chat" to={'/assistant?q=' + encodeURIComponent('Build my plan from the roadmap "' + map.title + '" (' + map.id + ').')}>
-            Plan this with Atlas
-          </Button>
-        )}
-      </div>
-      <div className="relative left-1/2 mt-4 w-[min(calc(100vw-24px),1060px)] -translate-x-1/2">
-        <PanZoom width={layout.width} height={layout.height} label={map.title + ', a map of topics'} focusOn={focusOn} className="h-[max(420px,calc(100dvh-330px))]">
+      {/* The tree takes the first screen down to the tab bar. Its zoom buttons sit in a strip under the canvas, beside the
+          one main action, so nothing covers a topic; with the chat button out, there is a row of room for it below. */}
+      <div className="relative left-1/2 mt-3 w-[min(calc(100vw-40px),1060px)] -translate-x-1/2">
+        <PanZoom
+          width={layout.width}
+          height={layout.height}
+          label={map.title + ', a map of topics'}
+          focusOn={focusOn}
+          className={'pb-[76px] [&>div:last-child]:!right-0 ' + (mayAsk ? 'h-[max(360px,calc(100dvh-var(--tab-bar)-222px))]' : 'h-[max(360px,calc(100dvh-var(--tab-bar)-158px))]')}
+        >
           <svg aria-hidden="true" width={layout.width} height={layout.height} className="absolute left-0 top-0" fill="none" stroke="var(--deco)">
             {layout.edges.map((e, i) => (
               <path key={i} d={e.d} strokeWidth={e.kind === 'spine' ? 4 : 2} strokeDasharray={e.kind === 'optional' ? '3 6' : undefined} strokeLinecap="round" />
@@ -205,7 +214,7 @@ function MapScreen({ atlas, map, own }: { atlas: Atlas; map: RoadmapTree; own: b
             const place = { left: n.x, top: n.y, width: n.w, height: n.h };
             if (n.kind === 'section') {
               return (
-                <h2 key={n.section.id} style={place} className="lane-fill lane-0 absolute flex items-center justify-center rounded-[16px] px-4 text-center text-[16px] font-black leading-[20px] text-[var(--on-lane)]">
+                <h2 key={n.section.id} style={place} className="lane-tile lane-0 absolute flex items-center justify-center rounded-knob px-4 text-center text-button font-black">
                   {n.section.title}
                 </h2>
               );
@@ -217,24 +226,43 @@ function MapScreen({ atlas, map, own }: { atlas: Atlas; map: RoadmapTree; own: b
                 type="button"
                 style={place}
                 onClick={() => setTopic(n.topic.id)}
+                // The browser scrolls the clipped canvas to a topic far down before this runs. Taken back first, so that
+                // PanZoom measures where the topic really is and moves the tree to it.
+                onFocus={(e) => void (e.currentTarget.closest('[role="group"]')!.scrollTop = 0)}
                 aria-label={n.topic.title + ', ' + STATE_TEXT[state] + (n.topic.optional ? ', optional' : '')}
                 className={
-                  'absolute flex items-center gap-2 rounded-[14px] px-3 text-left text-[15px] font-semibold leading-[20px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--x0)] ' +
-                  (state === 'done' ? 'lane-tile lane-2' : 'knob text-ink') +
-                  (n.topic.optional && state !== 'done' ? ' border-2 border-dashed border-[var(--deco)]' : '')
+                  'press knob absolute flex items-center gap-2 px-3 text-left text-button font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--x0)] ' +
+                  (state === 'done' ? 'text-ink2' : 'text-ink') +
+                  (n.topic.optional ? ' border-2 border-dashed border-[var(--outline)]' : '')
                 }
               >
                 <span className="min-w-0 flex-1">{n.topic.title}</span>
-                {state === 'done' && <Icon name="check" size={18} className="shrink-0" />}
-                {state === 'started' && <Icon name="inProgress" size={18} className="shrink-0 text-[var(--x0)]" />}
+                {state === 'done' && <Icon name="done" size={20} className="shrink-0 text-[var(--x0)]" />}
+                {state === 'started' && <Icon name="inProgress" size={20} className="shrink-0 text-[var(--x0)]" />}
               </button>
             );
           })}
         </PanZoom>
+        {next && (
+          <Button variant="filled" className="!absolute bottom-3 left-0 w-[calc(100%-116px)] !whitespace-normal !px-4 py-1.5 sm:w-auto sm:!px-5" onClick={() => setTopic(next.id)}>
+            <span className="line-clamp-2 text-left">
+              {progress.done > 0 ? 'Next: ' : 'Start: '}
+              {next.title}
+            </span>
+          </Button>
+        )}
       </div>
-      <p className="mt-2 text-meta text-ink2">Drag to move, pinch or use the buttons to zoom, tap a topic to open it. Dashed topics are optional.</p>
+      {mayAsk && (
+        <Button className="mt-1" icon="chat" to={'/assistant?q=' + encodeURIComponent('Build my plan from the roadmap "' + map.title + '" (' + map.id + ').')}>
+          Plan this with Atlas
+        </Button>
+      )}
+      <section className="tile mt-4 p-5">
+        <p className="text-body">{map.summary}</p>
+        <p className="mt-2 text-meta text-ink2">Drag to move, pinch or use the buttons to zoom, tap a topic to open it. Dashed topics are optional.</p>
+      </section>
       {own && (
-        <Button className="mt-4" size="sm" onClick={() => void remove()}>
+        <Button className="mt-4" onClick={() => void remove()}>
           Remove this roadmap
         </Button>
       )}

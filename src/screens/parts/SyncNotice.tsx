@@ -21,7 +21,7 @@ export function SyncNotice() {
   }, []);
   return (
     <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-[calc(var(--tab-bar)+12px)] z-20 mx-auto max-w-[640px] px-5">
-      {text && <p className="knob rounded-pill px-5 py-3 text-meta text-ink">{text}</p>}
+      {text && <p className="rounded-knob border border-[var(--rule)] bg-[var(--card)] px-4 py-3 text-meta text-ink">{text}</p>}
     </div>
   );
 }

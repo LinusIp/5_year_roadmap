@@ -74,11 +74,11 @@ export function VoiceTalk({ ask, onClose }: { ask: (said: string) => Promise<str
       }}
       className="m-0 h-dvh max-h-none w-screen max-w-none bg-[var(--bg)] text-ink"
     >
-      <div className="mx-auto flex h-full max-w-[520px] flex-col items-center justify-between gap-6 px-6 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-[calc(3rem+env(safe-area-inset-top))]">
+      <div className="mx-auto flex h-full max-w-[520px] flex-col items-center justify-between gap-6 px-5 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-[calc(3rem+env(safe-area-inset-top))]">
         <div className="w-full text-center" aria-live="polite">
-          <p className="text-body font-semibold">{SAYS[state]}</p>
+          <p className="text-lead font-semibold">{SAYS[state]}</p>
           {problem && (
-            <p role="alert" className="mt-2 text-meta">
+            <p role="alert" className="mt-2 text-body">
               {problem}
             </p>
           )}
@@ -96,12 +96,12 @@ export function VoiceTalk({ ask, onClose }: { ask: (said: string) => Promise<str
           {said.you && <p className="text-meta text-ink2">{said.you}</p>}
           {said.atlas && <p className="mt-2 whitespace-pre-wrap text-body">{said.atlas}</p>}
         </div>
-        <div className="flex gap-3">
-          <Button onClick={() => talk.current?.mute(!muted)} aria-pressed={muted}>
+        <div className="flex w-full max-w-sm flex-wrap justify-center gap-3">
+          <Button className="flex-1" onClick={() => talk.current?.mute(!muted)} aria-pressed={muted}>
             <Icon name={muted ? 'micOff' : 'mic'} size={18} />
             {muted ? 'Turn microphone on' : 'Mute'}
           </Button>
-          <Button variant="filled" onClick={() => talk.current?.end()}>
+          <Button className="flex-1" variant="filled" onClick={() => talk.current?.end()}>
             End
           </Button>
         </div>

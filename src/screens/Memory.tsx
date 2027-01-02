@@ -11,6 +11,7 @@ import { Row, RowList } from '../ui/Row.tsx';
 import { Screen } from '../ui/Screen.tsx';
 import { Sheet } from '../ui/Sheet.tsx';
 import { TextField } from '../ui/TextField.tsx';
+import { Waiting } from './parts/Waiting.tsx';
 
 const KIND_LABEL: Record<(typeof MEMORY_KINDS)[number], string> = {
   goal: 'Goals',
@@ -47,38 +48,35 @@ export function Memory() {
   return (
     <Screen title="Assistant memory">
       <Header title="Assistant memory" backTo="/settings" backLabel="Settings" sub="What Atlas knows about you, so its answers and plans fit you." />
+      {!file && <Waiting what="Your memories" />}
       {file && (
         <>
-          <div className="mt-5 flex flex-wrap gap-2">
-            <Button size="sm" icon="plus" variant="filled" disabled={!file.on} onClick={() => edit('new')}>
+          {file.on && (
+            <Button className="mt-4 w-full" size="lg" icon="plus" variant="filled" onClick={() => edit('new')}>
               Add a memory
             </Button>
-            <Button size="sm" aria-pressed={file.on} onClick={() => void setMemoryOn(!file.on)}>
-              {file.on ? 'Turn memory off' : 'Turn memory on'}
-            </Button>
-            {file.items.length > 0 && (
-              <Button size="sm" onClick={() => void forgetAll().then((gone) => undoable(gone, 'Deleted every memory'))}>
-                Delete all
-              </Button>
-            )}
-          </div>
-          {!file.on && <p className="mt-4 text-body">Memory is off: the assistant neither reads this list nor adds to it.</p>}
-          {file.items.length === 0 && <EmptyState>Nothing yet. Tell Atlas about your goals and how you like to study, and it keeps the useful parts here.</EmptyState>}
+          )}
+          <RowList className="mt-4">
+            <Row title="Use memory" meta={file.on ? 'The assistant reads this list and adds to it.' : 'Memory is off: the assistant neither reads this list nor adds to it.'} metaWraps toggle={{ on: file.on, onChange: (on) => void setMemoryOn(on) }} />
+          </RowList>
+          {file.items.length === 0 && <EmptyState>{file.on ? 'Nothing yet. Tell Atlas about your goals and how you like to study, and it keeps the useful parts here.' : 'Nothing is saved. Turn memory on to add what Atlas should know about you.'}</EmptyState>}
           {MEMORY_KINDS.map((kind) => {
             const facts = file.items.filter((m) => m.kind === kind);
             if (!facts.length) return null;
             return (
-              <section key={kind} className="mt-6">
-                <h2 className="section-label mb-2">{KIND_LABEL[kind]}</h2>
-                <RowList>
-                  {facts.map((fact) => (
-                    <Row key={fact.id} title={fact.text} meta={'Saved ' + formatShort(fact.at)} onClick={() => edit(fact)} chevron />
-                  ))}
-                </RowList>
-              </section>
+              <RowList key={kind} label={KIND_LABEL[kind]} className="mt-4">
+                {facts.map((fact) => (
+                  <Row key={fact.id} title={fact.text} meta={'Saved ' + formatShort(fact.at)} onClick={() => edit(fact)} chevron />
+                ))}
+              </RowList>
             );
           })}
-          <p className="mt-6 text-meta text-ink2">
+          {file.items.length > 0 && (
+            <Button className="mt-4" onClick={() => void forgetAll().then((gone) => undoable(gone, 'Deleted every memory'))}>
+              Delete all
+            </Button>
+          )}
+          <p className="mt-4 text-meta text-ink2">
             This list is part of your Atlas data: it syncs to your account and is in your backups. It is sent to the AI provider only with a message to the assistant.
           </p>
         </>
@@ -107,7 +105,7 @@ export function Memory() {
       >
         <TextField label="What should Atlas know?" value={text} onChange={setText} multiline />
         {problem && (
-          <p role="alert" className="mt-2 text-meta">
+          <p role="alert" className="text-body">
             {problem}
           </p>
         )}
