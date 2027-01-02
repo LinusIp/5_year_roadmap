@@ -74,14 +74,8 @@ export function RoadmapSheet({ atlas, coverage, onClose }: { atlas: Atlas; cover
             return (
               <RowList
                 key={section.title}
-                label={
-                  <span className="flex justify-between gap-3">
-                    <span>{section.title + (phase ? ' · Year ' + phase.year : '')}</span>
-                    <span>
-                      {done} of {section.nodes.length}
-                    </span>
-                  </span>
-                }
+                label={section.title + (phase ? ' · Year ' + phase.year : '')}
+                aside={done + ' of ' + section.nodes.length}
               >
                 {section.nodes.map((node) => {
                   const by = c.coveredBy.get(node.id);

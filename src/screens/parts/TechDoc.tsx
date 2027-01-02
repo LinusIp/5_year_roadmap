@@ -299,7 +299,7 @@ export function TechDoc({
         <p className="text-meta text-ink2">{model.meta}</p>
         <div className="mt-2 flex min-h-8 items-center gap-3">
           <RunningTime atlas={atlas} refId={model.id} pill />
-          <span className="ml-auto text-meta text-ink2">{ticked.length + ' of ' + model.steps.units.length + ' ' + counted}</span>
+          <span className="text-meta text-ink2">{ticked.length + ' of ' + model.steps.units.length + ' ' + counted}</span>
         </div>
       </div>
 
