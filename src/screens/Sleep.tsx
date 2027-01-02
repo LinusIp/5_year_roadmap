@@ -31,22 +31,21 @@ export function nightSpan(date: string): string {
 const RESTED = ['Awful', 'Tired', 'OK', 'Good', 'Great'] as const;
 
 /**
- * A time of day with − and + knobs (15 minutes each, in the second lane's tint) around the time in 22/900, as the
- * mockup draws it. The time is a native time input lying over the figure, unseen: a tap opens the phone's own time
+ * A time of day with − and + knobs (15 minutes each) around the time, drawn as the field it is. The time is a native time input lying over the figure, unseen: a tap opens the phone's own time
  * picker, and a keyboard types into it, while the figure shows the time in 24 hours whatever the browser's locale.
  */
 function TimeRow({ label, value, onChange }: { label: string; value: string; onChange: (time: string) => void }) {
   const labelId = useId();
-  const knob = 'lane-tile lane-1 grid size-11 shrink-0 place-items-center rounded-pill text-[20px] font-black';
+  const knob = 'press knob grid size-11 shrink-0 place-items-center text-[var(--x0)]';
   return (
-    <div className="flex items-center gap-2.5" role="group" aria-labelledby={labelId}>
-      <span id={labelId} className="flex-1 text-body font-medium">
+    <div className="flex items-center gap-2" role="group" aria-labelledby={labelId}>
+      <span id={labelId} className="flex-1 text-body font-medium leading-tight">
         {label}
       </span>
       <button type="button" className={knob} aria-label={label + ' 15 minutes earlier'} onClick={() => onChange(stepClock(value, -15))}>
-        −
+        <Icon name="minus" size={18} />
       </button>
-      <span className="relative grid h-11 min-w-[74px] place-items-center rounded-[14px] text-[22px] font-black tabular-nums focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[var(--x1)]">
+      <span className="well relative grid h-12 min-w-[76px] place-items-center border border-[var(--outline)] text-lead font-black tabular-nums focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-blue-deep">
         <span aria-hidden="true">{value}</span>
         <input
           type="time"
@@ -57,17 +56,17 @@ function TimeRow({ label, value, onChange }: { label: string; value: string; onC
         />
       </span>
       <button type="button" className={knob} aria-label={label + ' 15 minutes later'} onClick={() => onChange(stepClock(value, 15))}>
-        +
+        <Icon name="plus" size={18} />
       </button>
     </div>
   );
 }
 
 /**
- * The night (the mockup's): the scene with "LAST NIGHT" and the night's length live on it, then the "LOG A NIGHT" tile
+ * The night: its length, live, beside the day's photo, then the "Log a night" tile
  * with the two times, how rested, and Save night.
  */
-function Entry({ date, initial, isToday, goal }: { date: string; initial: { bed: string; wake: string; rested?: SleepNight['rested'] }; isToday: boolean; goal: number }) {
+function Entry({ date, initial, isToday, goal, logged }: { /** False while the times are only the usual ones, not a saved night. */ logged: boolean; date: string; initial: { bed: string; wake: string; rested?: SleepNight['rested'] }; isToday: boolean; goal: number }) {
   const [bed, setBed] = useState(initial.bed);
   const [wake, setWake] = useState(initial.wake);
   const [rested, setRested] = useState<SleepNight['rested']>(initial.rested);
@@ -101,38 +100,26 @@ function Entry({ date, initial, isToday, goal }: { date: string; initial: { bed:
   const diff = night.minutes - goal;
   return (
     <>
-      <ScenePanel
-        slot="sleep"
-        className="mt-4 h-[150px]"
-        focal="50% 25%"
-        decorative
-        fallback={
-          <section className="tile mt-4 flex flex-col px-[18px] py-5" aria-label={isToday ? 'Last night' : 'The night'}>
-            <span className="section-label mb-0 uppercase text-[var(--x1)]">{isToday ? 'Last night' : 'The night'}</span>
-            <output aria-live="polite" className="text-[38px] font-black leading-[1.05] tabular-nums">
-              {lengthText(night.minutes)}
-            </output>
-            <span className="text-label text-ink2">{timeOf(night.bed) + ' → ' + timeOf(night.wake) + ' · ' + (diff >= 0 ? 'target met' : span(-diff) + ' short of target')}</span>
-          </section>
-        }
-      >
-        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,var(--bg)_28%,rgba(0,0,0,0)_82%)]" />
-        <section className="absolute left-[18px] top-6 flex flex-col" aria-label={isToday ? 'Last night' : 'The night'}>
-          <span className="section-label mb-0 uppercase text-[var(--x1)]">{isToday ? 'Last night' : 'The night'}</span>
-          <output aria-live="polite" className="text-[38px] font-black leading-[1.05] tabular-nums">
+      {/* The words sit on the card and the picture beside them, so they read on every photo; with photos off, the words alone. */}
+      <section className="tile mt-4 flex items-stretch overflow-hidden" aria-label={isToday ? 'Last night' : 'The night'}>
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5 px-[18px] py-3">
+          <span className="section-label mb-0">{(isToday ? 'Last night' : 'The night') + (logged || saved ? '' : ' · not saved yet')}</span>
+          <output aria-live="polite" className="text-hero font-black tabular-nums">
             {lengthText(night.minutes)}
           </output>
-          <span className="text-label text-ink2">{timeOf(night.bed) + ' → ' + timeOf(night.wake) + ' · ' + (diff >= 0 ? 'target met' : span(-diff) + ' short of target')}</span>
-        </section>
-      </ScenePanel>
+          <span className="text-label text-ink2">{timeOf(night.bed) + ' → ' + timeOf(night.wake)}</span>
+          <span className="text-label text-ink2">{diff >= 0 ? 'Target met' : span(-diff) + ' short of target'}</span>
+        </div>
+        <ScenePanel slot="sleep" bare decorative focal="50% 45%" className="w-[38%] shrink-0" />
+      </section>
 
-      <section aria-label="Log a night" className="tile mt-4 flex flex-col gap-3.5 px-[18px] py-4">
-        <h2 className="section-label mb-0 uppercase">Log a night</h2>
+      <section aria-label="Log a night" className="tile mt-4 flex flex-col gap-3 px-[18px] py-3.5">
+        <h2 className="section-label mb-0">Log a night</h2>
         <TimeRow label="Went to bed" value={bed} onChange={change(setBed)} />
         <TimeRow label="Woke up" value={wake} onChange={change(setWake)} />
         <div className="flex flex-col gap-2" role="radiogroup" aria-label="How rested do you feel?">
           <span className="text-body font-medium">How rested do you feel?</span>
-          <div className="flex gap-1.5">
+          <div className="flex gap-2">
             {RESTED.map((label, i) => {
               const on = rested === i;
               return (
@@ -146,7 +133,7 @@ function Entry({ date, initial, isToday, goal }: { date: string; initial: { bed:
                     setRested(i as SleepNight['rested']);
                     setSaved(false);
                   }}
-                  className={'min-h-11 flex-1 rounded-[14px] text-meta font-semibold ' + (on ? 'lane-fill lane-1 text-[var(--on-lane)]' : 'well !rounded-[14px] text-ink2')}
+                  className={'press min-h-11 flex-1 rounded-knob text-meta font-semibold ' + (on ? 'btn-fill' : 'knob text-ink')}
                 >
                   {label}
                 </button>
@@ -164,18 +151,18 @@ function Entry({ date, initial, isToday, goal }: { date: string; initial: { bed:
             {check.confirm} Save again to keep it.
           </p>
         )}
-        <Button variant="filled" lane={1} className="w-full" onClick={() => void save()} disabled={!check.ok}>
+        <Button variant="filled" size="lg" className="w-full" onClick={() => void save()} disabled={!check.ok}>
           {confirming ? 'Save anyway' : saved ? 'Saved ✓' : 'Save night'}
         </Button>
-        <p className="text-small text-ink2">Steps of 15 minutes · tap a time to type it</p>
+        <p className="text-small text-ink2">Steps of 15 minutes, or tap a time to type it.</p>
       </section>
     </>
   );
 }
 
 /**
- * "Last 7 nights" (the mockup's): seven bars scaled to 9 h, a night that met the target in the lane's fill, one under
- * it in its deco, last night ringed, a dashed line at the target.
+ * "Last 7 nights": seven bars scaled to 9 h, a night that met the target in the accent, one under it in its softer
+ * shade, last night ringed, a dashed line at the target. The bars and the line share one floor; the names sit under it.
  */
 function WeekChart({ bars, today, goal }: { bars: WeekBar[]; today: string; goal: number }) {
   const average = averageMinutes(bars);
@@ -190,24 +177,31 @@ function WeekChart({ bars, today, goal }: { bars: WeekBar[]; today: string; goal
   return (
     <section aria-labelledby="sleep-week" className="tile mt-4 flex flex-col gap-3 px-[18px] py-4">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 id="sleep-week" className="section-label mb-0 uppercase">
+        <h2 id="sleep-week" className="section-label mb-0">
           Last 7 nights
         </h2>
         <span className="text-small text-ink2">{(average === null ? 'no nights yet' : 'avg ' + lengthText(average)) + ' · target ' + lengthText(goal)}</span>
       </div>
-      <div role="img" aria-label={alt} className="relative flex items-end gap-2" style={{ height }}>
-        <div aria-hidden="true" className="absolute inset-x-0 border-t-2 border-dashed border-[var(--d1)]" style={{ bottom: px(goal) }} />
-        {bars.map((b) => (
-          <div key={b.date} aria-hidden="true" className={'flex flex-1 flex-col items-center gap-1.5 text-[11px] font-semibold ' + (b.date === today ? 'text-[var(--x1)]' : 'text-ink2')}>
+      <div role="img" aria-label={alt}>
+        <div aria-hidden="true" className="relative flex items-end gap-2" style={{ height }}>
+          {bars.map((b) => (
             <b
-              className={'block w-full rounded-[10px_10px_4px_4px] ' + (b.date === today && b.minutes !== null ? 'shadow-[0_0_0_2px_var(--bg),0_0_0_4px_var(--l1)]' : '')}
-              style={{ height: b.minutes === null ? 3 : px(b.minutes), background: b.minutes === null ? 'var(--sd)' : b.minutes >= goal ? 'var(--l1)' : 'var(--d1)' }}
+              key={b.date}
+              className={'block flex-1 rounded-t-check ' + (b.date === today && b.minutes !== null ? 'shadow-[0_0_0_2px_var(--card),0_0_0_4px_var(--l0)]' : '')}
+              style={{ height: b.minutes === null ? 3 : px(b.minutes), background: b.minutes === null ? 'var(--rule)' : b.minutes >= goal ? 'var(--l0)' : 'color-mix(in srgb, var(--l0) 60%, var(--card))' }}
             />
-            {dayName(b.date, true)}
-          </div>
-        ))}
+          ))}
+          <div className="absolute inset-x-0 border-t-2 border-dashed border-[var(--ink2)]" style={{ bottom: px(goal) - 1 }} />
+        </div>
+        <div aria-hidden="true" className="mt-2 flex gap-2 text-small font-semibold">
+          {bars.map((b) => (
+            <span key={b.date} className={'flex-1 text-center ' + (b.date === today ? 'text-[var(--x0)]' : 'text-ink2')}>
+              {dayName(b.date, true)}
+            </span>
+          ))}
+        </div>
       </div>
-      <p className="text-small text-ink2">{'Dashed line: your ' + lengthText(goal) + ' target. Darker bars met it.'}</p>
+      <p className="text-small text-ink2">{average === null ? 'Save a night and its bar shows here. The dashed line is your ' + lengthText(goal) + ' target.' : 'Dashed line: your ' + lengthText(goal) + ' target. Bars in full colour met it.'}</p>
     </section>
   );
 }
@@ -242,7 +236,7 @@ export function Sleep() {
       <Screen title={title}>
         <Header title={title} backTo="/" backLabel="Back to Today" />
         <p className="pt-6 text-meta text-ink2" role="status">
-          Loading…
+          Loading your nights…
         </p>
       </Screen>
     );
@@ -260,10 +254,10 @@ export function Sleep() {
   return (
     <Screen title={title}>
       <Header title={title} backTo="/" backLabel="Back to Today" sub={'Target ' + lengthText(goal) + ' · bed by ' + bedtimeFor(goal, firstStart) + ' · ' + nightSpan(date)} />
-      <Entry key={date + ':' + (existing?.bed ?? '') + (existing?.wake ?? '')} date={date} initial={initial} isToday={date === today} goal={goal} />
+      <Entry key={date + ':' + (existing?.bed ?? '') + (existing?.wake ?? '')} date={date} initial={initial} isToday={date === today} goal={goal} logged={Boolean(existing)} />
       <WeekChart bars={weekBars(nights, today, atlas.settings.core.weekStartsOn)} today={today} goal={goal} />
       <section className="tile mt-4 flex items-center gap-3 px-[18px] py-3.5" aria-label="What the nights say">
-        <span className="lane-tile lane-4 grid size-11 shrink-0 place-items-center rounded-[14px]" aria-hidden="true">
+        <span className="lane-tile lane-0 grid size-11 shrink-0 place-items-center rounded-knob" aria-hidden="true">
           <Icon name="stats" size={18} />
         </span>
         <p className="text-meta">{insight ?? 'Log a few more nights and Atlas will say how your sleep and the next day’s study go together.'}</p>
@@ -279,6 +273,7 @@ export function Sleep() {
               title={dateTitle(n.date)}
               meta={timeOf(n.bed) + ' → ' + timeOf(n.wake) + (rested !== undefined ? ' · ' + RESTED[rested].toLowerCase() : '')}
               trailing={lengthText(n.minutes)}
+              chevron
               onClick={() => {
                 setDateParam(n.date === today ? null : n.date);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
