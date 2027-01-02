@@ -6,6 +6,7 @@ import type { ChecklistModule } from '../../lib/checklist.ts';
 import { useOptimisticSet } from '../../lib/useOptimisticSet.ts';
 import type { Unit } from '../../seed/schema.ts';
 import { Button } from '../../ui/Button.tsx';
+import { Icon } from '../../ui/Icon.tsx';
 import { Row, RowList } from '../../ui/Row.tsx';
 
 /** "1.7 Introduction to NumPy"; a homework or a project goes by its title alone ("Homework 1"). */
@@ -43,11 +44,11 @@ function useTick(refId: string, done: string[]) {
   return { ticks, flip };
 }
 
-/** `compact`: the Now card's rows, one line each, with no play knob once a lesson is done (the mockup). */
+/** `compact`: the Now card's rows, with no play knob once a lesson is done. */
 function LessonRow({ unit, checked, now, onFlip, compact }: { unit: Unit; checked: boolean; now: boolean; onFlip: () => void; compact?: boolean }) {
   const label = lessonLabel(unit);
   const meta = now ? (
-    <span className="text-chip font-semibold uppercase tracking-[0.04em] text-blue-deep">Now</span>
+    <span className="font-semibold text-[var(--x0)]">Now</span>
   ) : unit.outdated ? (
     'Outdated, optional'
   ) : unit.optional ? (
@@ -58,7 +59,6 @@ function LessonRow({ unit, checked, now, onFlip, compact }: { unit: Unit; checke
       title={label}
       meta={meta}
       height={44}
-      truncate={compact}
       href={unit.url}
       check={{ checked, onChange: onFlip, label }}
       action={
@@ -120,7 +120,10 @@ export function LessonList({ refId, units, done }: { refId: string; units: Unit[
               {extra.length > 0 && (
                 <li>
                   <details className="group">
-                    <summary className="flex min-h-11 cursor-pointer list-none items-center text-meta font-semibold text-ink2">{'Optional (' + extra.length + ')'}</summary>
+                    <summary className="flex min-h-11 cursor-pointer list-none items-center text-meta font-semibold text-ink2 [&::-webkit-details-marker]:hidden">
+                      {'Optional (' + extra.length + ')'}
+                      <Icon name="chevronDown" size={18} className="ml-auto transition-transform duration-150 group-open:rotate-180" />
+                    </summary>
                     <ul className="rows">
                       {extra.map((unit) => (
                         <LessonRow key={unit.id} unit={unit} checked={ticks.has(unit.id)} now={false} onFlip={() => flip(unit)} />

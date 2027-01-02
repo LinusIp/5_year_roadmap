@@ -33,10 +33,10 @@ export function DayFields({ date }: { date: string }) {
       <TextField label="One line about today" value={draft ?? log?.reflection ?? ''} onChange={setDraft} onBlur={saveReflection} multiline rows={2} />
 
       <div>
-        <p id={'energy-' + date} className="text-meta text-ink2">
-          Energy{energy ? ': ' + ENERGY[energy - 1] : ''}
+        <p id={'energy-' + date} className="text-meta font-semibold text-ink2">
+          Energy{energy ? ': ' + ENERGY[energy - 1] : ', from drained to sharp'}
         </p>
-        <div role="radiogroup" aria-labelledby={'energy-' + date} className="-ml-3 flex">
+        <div role="radiogroup" aria-labelledby={'energy-' + date} className="-ml-2.5 flex">
           {([1, 2, 3, 4, 5] as const).map((value) => {
             const checked = energy === value;
             const filled = energy !== undefined && value <= energy;
@@ -59,7 +59,7 @@ export function DayFields({ date }: { date: string }) {
                   });
                 }}
               >
-                <span className={'size-4 rounded-pill border ' + (filled ? 'border-blue bg-blue' : 'border-ink2')} />
+                <span className={'size-6 rounded-pill ' + (filled ? 'bg-[var(--l0)]' : 'border-2 border-[var(--outline)]')} />
               </button>
             );
           })}
