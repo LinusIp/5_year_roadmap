@@ -1,0 +1,91 @@
+id: devops-cloud
+title: DevOps and cloud
+area: software
+summary: "Take a small web application from your laptop to a cloud, automated and observable: Linux, containers, CI/CD, infrastructure as code and Kubernetes. You need to have written one small program."
+sections:
+  - id: linux
+    title: Work on a Linux machine
+    about: A spare laptop, a virtual machine or WSL on Windows is enough. No cloud account is needed yet.
+    topics:
+      - { id: command-line, title: The command line, about: "Move around, read and change files, and join commands with pipes. Play the first fifteen Bandit levels to make it a habit.", resources: [ubuntu-command-line-beginners, fcc-linux-handbook, overthewire-bandit, the-linux-command-line] }
+      - { id: users-processes, title: "Users, processes and services", about: "Explain who may read a file, find what is using the machine, and keep a program running after a restart.", resources: [lfs101-intro-linux, fcc-linux-handbook] }
+      - { id: bash, title: Scripts you can trust, about: "Automate a boring task in a script that stops on errors and passes ShellCheck.", resources: [fcc-introduction-to-bash, docs-shellcheck-wiki, exercism-bash-track-repo] }
+  - id: git-network
+    title: Git and the network
+    topics:
+      - { id: git, title: Git and pull requests, about: "Commit, branch and undo with confidence, then propose a change, have it reviewed and merge it.", resources: [ms-learn-introduction-to-git, practice-learn-git-branching, github-skills-review-pull-requests, ship-show-ask-branching, book-pro-git] }
+      - { id: names-addresses, title: "Names, addresses and ports", about: "Follow a request from a name to an address to a port, and find the step that fails.", resources: [mslearn-network-fundamentals, mdn-domain-name, google-bits-bytes-networking] }
+      - { id: http, title: HTTP and HTTPS, about: "Read a request and a response, and say what the certificate protects. The second page walks through the whole journey, with the secure connection in its TLS part.", resources: [mdn-http-overview, repo-what-happens-when] }
+      - { id: ssh, title: SSH, about: "Log in with a key instead of a password, and reach a private port through a tunnel. In the first page, read the parts on client use and keys.", resources: [docs-archwiki-openssh, tutorial-iximiuz-ssh-tunnels, docs-mozilla-openssh-guidelines] }
+      - { id: server-project, title: "Project: run a program on a server", about: "Put a small web program on a Linux machine, keep it running after a restart, and open only the ports it needs. Do it by hand once, to see what the rest of this map automates.", resources: [docs-systemd-service-man, repo-how-to-secure-a-linux-server] }
+  - id: containers
+    title: Containers
+    topics:
+      - { id: first-container, title: Your first container, about: "Say what a container is and is not, then run one and look inside.", resources: [docker-learn-get-started-path, article-jvns-what-even-is-a-container] }
+      - { id: images, title: Build a good image, about: "Package your application in a small image that rebuilds quickly and does not run as root.", resources: [docker-get-started, docker-build-best-practices, docker-dockerfile-reference] }
+      - { id: compose, title: Several containers together, about: "Start an application, its database and a cache with one command.", resources: [docker-compose-docs, docker-awesome-compose] }
+      - { id: docker-course, title: "Project: containerize real applications", about: "Work through the exercises of a free university course; part 1 and part 2 are enough to go on.", resources: [course-helsinki-devops-with-docker] }
+      - { id: containers-inside, title: Build a tiny container, optional: true, about: "Use namespaces and limits yourself, and lose the mystery.", resources: [w-sys-docker-from-scratch, article-iximiuz-container-learning-path] }
+  - id: ci
+    title: Check every change
+    topics:
+      - { id: first-workflow, title: Continuous integration, about: "Explain why small merges with automatic checks beat one big merge, then run your tests on every push.", resources: [article-fowler-continuous-integration, github-skills-hello-actions, skills-test-with-actions, docs-gha-understand] }
+      - { id: publish-image, title: Build and publish an image, about: "Turn a tagged commit into an image in a registry, with a cache to keep it quick.", resources: [docs-gha-publish-docker-images, docs-gha-dependency-caching] }
+      - { id: pipeline-secrets, title: Secrets in a pipeline, about: "Give a job the least access it needs, and do not trust input that a stranger can write.", resources: [docs-gha-use-secrets, docs-gha-secure-use, docs-owasp-top10-cicd-risks] }
+      - { id: image-supply-chain, title: Know what is in your image, about: "Scan the image in the pipeline and stop on a serious known flaw. Then sign it, and check the signature before you run it.", resources: [repo-trivy, repo-sigstore-cosign] }
+      - { id: ci-project, title: "Project: a pipeline worth having", about: "Block a merge when a check is red, and make the run faster with numbers to show it.", resources: [w-ci-pipeline] }
+  - id: release
+    title: Release without fear
+    topics:
+      - { id: delivery, title: From merge to users, about: "Describe the path of a change to production, and measure how often, how fast and how safely you release.", resources: [article-dora-metrics] }
+      - { id: strategies, title: "Blue-green, canary and rollback", about: "Choose how a new version replaces the old one, and how you go back.", resources: [fowler-blue-green-deployment, fowler-canary-release, cre-reliable-releases-rollbacks] }
+      - { id: flags, title: Feature flags, about: "Put code in production switched off, turn it on for a few people, and delete the flag later.", resources: [openfeature-five-minutes, article-hodgson-feature-toggles] }
+      - { id: db-change, title: Change a live database, about: "Add, fill and remove a column in separate steps while the old version still runs.", resources: [parallel-change-pattern, docs-gitlab-avoiding-downtime-migrations] }
+      - { id: release-project, title: "Project: release on every merge", about: "Make every merge test, package and publish an image, which the server you set up by hand then fetches and runs. Roll one release back. Part 3 of the Docker course has a deployment pipeline to follow.", resources: [course-helsinki-devops-with-docker, cre-reliable-releases-rollbacks] }
+  - id: cloud
+    title: One cloud
+    about: "Choose one provider and stay with it; the ideas carry over. AWS comes first here because most of the material uses it. Set a budget alert before you create anything."
+    topics:
+      - { id: cloud-basics, title: What a cloud sells, about: "Explain regions, zones, and who is responsible for what. Pick the course for your provider.", resources: [coursera-aws-cloud-technical-essentials, fcc-aws-cloud-practitioner, azure-cloud-concepts, google-cloud-fundamentals] }
+      - { id: cost, title: Keep the bill small, about: "Set a budget, find what costs money, and delete what you no longer use.", resources: [aws-control-costs, mslearn-control-azure-spending, ms-what-is-finops] }
+      - { id: identity, title: Who may do what, about: "Give people and programs roles with the least access, and let your pipeline sign in without a stored key.", resources: [aws-iam-user-guide, aws-iam-best-practices, docs-gha-oidc] }
+      - { id: cloud-network, title: A private network, about: "Place a public server and a private database in a network, and explain every route and rule.", resources: [aws-vpc-how-it-works, az104-virtual-networks-path] }
+      - { id: storage-data, title: Files and databases, about: "Choose between object storage, a disk and a managed database.", resources: [aws-s3-user-guide, azure-architecture-services] }
+      - { id: serverless, title: Serverless functions, optional: true, about: "Run code without a server, and know when that costs more than it saves.", resources: [aws-sam-hello-world, aws-lambda-best-practices, fowler-serverless-architectures] }
+      - { id: cloud-project, title: "Project: your application in a cloud", about: "Choose between a virtual machine, a managed container and a function. Deploy your application with a managed database, read the bill, then delete everything. The handbook runs a container on Google Cloud; it is from 2024, so use current action versions.", resources: [fcc-cicd-handbook, aws-sam-hello-world, azure-architecture-services] }
+  - id: iac
+    title: Infrastructure as code
+    topics:
+      - { id: terraform-first, title: First resources in Terraform, about: "Say why a file in Git beats clicking, then plan, apply, change and destroy real resources. Read each plan before you accept it.", resources: [ms-what-is-iac, terraform-aws-get-started, terraform-tutorials] }
+      - { id: state-modules, title: "State, modules and tests", about: "Share state safely with a team, reuse a module across environments, and test it before it reaches the cloud.", resources: [terraform-modules-tutorials, terraform-best-practices-book, terraform-write-tests] }
+      - { id: iac-project, title: "Project: a site from nothing", about: "Create storage, a CDN and DNS from code, then destroy all of it and create it again.", resources: [w-sys-terraform-hello] }
+      - { id: opentofu, title: "OpenTofu, Pulumi and CDK", optional: true, about: "Know the open fork of Terraform and the tools that use ordinary programming languages.", resources: [opentofu-repo, pulumi-examples, aws-cdk-developer-guide] }
+      - { id: ansible, title: Configure servers with Ansible, optional: true, about: "Useful when you look after long-lived machines rather than containers.", resources: [video-geerling-ansible-101] }
+  - id: kubernetes
+    title: Kubernetes
+    about: Many teams do not need it. Learn it after you can run the same application on one machine with Compose. A local cluster is free.
+    topics:
+      - { id: k8s-why, title: What it does for you, about: "Name the parts of a cluster, and explain how a controller keeps what you asked for true.", resources: [docs-kubernetes-basics, k8s-cluster-architecture, k8s-controllers] }
+      - { id: workloads, title: Pods and deployments, about: "Run your image on a local cluster, scale it and update it.", resources: [docs-kind, devops-directive-kubernetes, k8s-config-good-practices] }
+      - { id: k8s-network, title: Services and the Gateway API, about: "Reach a pod from inside and from outside the cluster. New work uses the Gateway API rather than Ingress.", resources: [k8s-services-networking, k8s-gateway-api-concept] }
+      - { id: config-health, title: "Settings, health, limits and scale", about: "Pass configuration in, tell the cluster when a pod is ready, set memory and CPU limits, and let the number of pods follow the load.", resources: [k8s-configure-pods-containers, k8s-probes, k8s-resource-management, k8s-hpa-walkthrough] }
+      - { id: k8s-storage, title: Data that outlives a pod, about: "Give a pod a volume that survives a restart, and decide whether the database belongs in the cluster at all. Read the Storage and StatefulSet pages.", resources: [docs-kubernetes-concepts] }
+      - { id: k8s-debug, title: Find out why it is broken, about: "Work from a failing pod to its cause with a fixed order of questions.", resources: [k8s-troubleshooting-applications, fcc-stuck-rollout-lab] }
+      - { id: packaging, title: Kustomize and Helm, about: "Keep one set of files for several environments, and install someone else's chart with care.", resources: [k8s-kustomize-task, docs-helm] }
+      - { id: k8s-security, title: Access and isolation, about: "Limit what people, pods and traffic may do in the cluster.", resources: [k8s-security-tutorials, k8s-rbac, k8s-network-policy-recipes] }
+      - { id: k8s-project, title: "Project: an update nobody notices", about: "Deploy one of your services and update it under load without one failed request.", resources: [w-sys-k8s-deploy, course-helsinki-devops-with-kubernetes] }
+      - { id: hard-way, title: Build a cluster by hand, optional: true, about: "For those who will run clusters and not only use them.", resources: [kubernetes-the-hard-way, k8s-kubeadm-create-cluster] }
+  - id: gitops-platforms
+    title: GitOps and platforms
+    topics:
+      - { id: gitops, title: Let the cluster follow Git, about: "Deploy by merging, and see the cluster repair a change made by hand.", resources: [docs-argo-cd, flux-kustomize-helm-example] }
+      - { id: progressive, title: Automatic canaries, optional: true, about: "Send a share of traffic to a new version and stop by yourself when errors rise.", resources: [argo-rollouts-repo, sre-workbook-canarying-releases] }
+      - { id: platform-teams, title: Platforms for other teams, optional: true, about: "Treat the tools you give developers as a product with users.", resources: [bottcher-talk-about-platforms, cncf-platforms-whitepaper, backstage-repo] }
+  - id: run-it
+    title: Run it
+    topics:
+      - { id: see-it, title: "Metrics, logs and traces", about: "Say which of the three answers a given question, then add them to your application.", resources: [otel-observability-primer, prometheus-docs, tutorial-grafana-fundamentals] }
+      - { id: alerts, title: Alerts worth waking for, about: "Alert on what users feel, and delete an alert nobody acts on.", resources: [prometheus-alerting-practices] }
+      - { id: incidents, title: When it breaks, about: "Share the roles in an incident, restore service first, and write what you learned without blame.", resources: [docs-pagerduty-incident-response, article-sre-postmortem-culture] }
+      - { id: final-project, title: "Final project: a service in production", about: "Infrastructure from code, a pipeline, a cluster, dashboards and a deploy that drops no request. Review the result against the AWS checklist.", resources: [m-k8s-service, aws-well-architected-framework] }
+      - { id: certificates, title: Certificates, optional: true, about: "Paid exams that some employers ask for. Take one only after the projects.", resources: [cncf-exam-curriculum, aws-saa-c03-exam-guide, cert-lf-cka, cert-aws-solutions-architect-associate, cert-hashicorp-terraform-associate] }

@@ -1,0 +1,93 @@
+id: c-cpp-systems-programming
+title: "C, C++ and systems programming"
+area: software
+summary: "For someone who can write small programs: C and its memory, modern C++, Linux system calls, threads, performance and a branch into Rust."
+sections:
+  - id: first-c
+    title: First programs in C
+    about: "You should know variables, loops and functions from any language. The command line helps too."
+    topics:
+      - { id: c-course, title: Choose a C course, about: "Have one guide to follow in order for the next two sections.", resources: [beej-c, mit-6-087-practical-c, dartmouth-c-getting-started, modern-c, kr-c] }
+      - { id: compile-functions, title: "Compiling, functions and headers", about: "Turn several source files into one program with warnings switched on, and explain what a header promises.", resources: [beej-c, mit-6-087-practical-c] }
+      - { id: types-integers, title: Types and whole numbers, about: "Choose an integer type and say what happens when a value does not fit.", resources: [beej-c, modern-c] }
+      - { id: c-exercises, title: "Practice: small C exercises", about: "Solve short problems whose tests are already written.", resources: [exercism-c-track] }
+  - id: memory
+    title: Pointers and memory
+    topics:
+      - { id: pointers, title: Pointers and arrays, about: "Draw what a pointer holds, pass an address to a function and walk through an array.", resources: [mycodeschool-pointers-c, beej-c, dartmouth-c-pointers-memory] }
+      - { id: stack-heap, title: The stack and the heap, about: "Say where each variable lives and how long, and give back what you asked for.", resources: [duarte-anatomy-program-memory, beej-c] }
+      - { id: strings-c, title: Strings without accidents, about: "Handle the ending zero and never write past the end. Leave the fuzzing step on the project card until the fuzzing topic.", resources: [beej-c, w-c-string-builder] }
+      - { id: structs-files, title: Structs and files, about: "Group related values in a struct, join structs with pointers into a linked list, and read a file while checking every error. The last item uses a small teaching version of C.", resources: [beej-c, mit-6-087-practical-c, cmu-15122-linked-lists] }
+      - { id: catch-memory-bugs, title: Find memory mistakes with tools, about: "Use a debugger and a checker to find a bad read, a leak and a use after free.", resources: [stanford-cs107-gdb-guide, cs107-valgrind-guide, docs-clang-addresssanitizer, w-c-linked-list-debug] }
+      - { id: cat-grep-project, title: "Project: your own cat and grep", about: "Read files piece by piece into a buffer of your own, and report errors properly.", resources: [w-c-cat-grep] }
+      - { id: undefined-behaviour, title: Undefined behaviour, about: "Explain why code that seems to work can break when the compiler optimises it.", resources: [article-regehr-ub-guide-part-1, article-lattner-undefined-behavior-1] }
+      - { id: unit-tests, title: Tests of your own, about: "Write small tests for your own functions and run them all with one command, with the sanitizers on. The item is for C; C++ has its own frameworks, such as Catch2 and GoogleTest.", resources: [unity-c-unit-testing] }
+      - { id: containers-in-c, title: "Project: a growing array and a hash table", about: "Build two containers, test them and run them clean under the checker.", resources: [w-c-dynamic-array, jamesroutley-hash-table-c, w-c-hash-table] }
+      - { id: arena-project, title: "Project: an arena allocator", about: "Hand out memory from one block and free it all at once.", resources: [w-c-arena-allocator] }
+  - id: building
+    title: Building and debugging larger programs
+    topics:
+      - { id: make, title: Build with make, about: "Rebuild only what changed and read someone else's Makefile.", resources: [tutorial-makefile-tutorial-by-example, docs-gnu-make-manual] }
+      - { id: linking, title: What the linker does, about: "Explain an undefined reference and the difference between static and shared libraries.", resources: [article-drysdale-beginners-guide-linkers] }
+      - { id: cmake, title: Build with CMake, about: "Describe targets and their dependencies so that a project builds on another machine.", resources: [docs-cmake-tutorial, book-modern-cmake] }
+      - { id: packages, title: Use other people's libraries, optional: true, about: "Add a library through a package manager so that the build fetches the same version on every machine. The second guide uses a short C++ program.", resources: [docs-conan-tutorial, docs-vcpkg-get-started] }
+      - { id: editor-project, title: "Project: a text editor or an arcade game", about: "Write one complete C program of more than a thousand lines and finish it.", resources: [tutorial-snaptoken-build-your-own-text-editor, m06] }
+  - id: cpp-core
+    title: C++ that manages itself
+    about: "C++ adds types that clean up after themselves. Learn that idea first and most of the language follows."
+    topics:
+      - { id: cpp-course, title: Choose a C++ course, about: "Have one modern guide to follow in order.", resources: [learncpp, cs106b, the-cherno-cpp-series-youtube, stroustrup-ppp-3e] }
+      - { id: standard-library, title: "Strings, vectors and maps", about: "Use the standard containers and algorithms before writing your own.", resources: [learncpp, course-stanford-cs106l] }
+      - { id: lambdas, title: Small functions written in place, about: "Pass a lambda to a standard algorithm and say what it captures and for how long that is safe.", resources: [learncpp, cppcon-back-to-basics] }
+      - { id: cpp-exercises, title: "Practice: small problems in C++", about: "Solve five short problems with the standard containers and algorithms, and write down the cost of each answer. Arrays and hashing is the pattern to start with.", resources: [w-cpp-neetcode-5, neetcode-roadmap] }
+      - { id: raii, title: Classes that own things, about: "Tie a file or a block of memory to an object so that it is always released.", resources: [learncpp, cppref-raii] }
+      - { id: cpp-errors, title: Reporting errors in C++, about: "Choose between an exception, an empty result and a returned error, and keep objects valid when something fails.", resources: [learncpp, cpp-core-guidelines] }
+      - { id: smart-pointers, title: Smart pointers and ownership, about: "Say who owns an object, and write code with no delete in it.", resources: [learncpp, cppcon-back-to-basics] }
+      - { id: copy-move, title: Copying and moving, about: "Explain what is copied, what is moved, and why most classes need none of the five special functions.", resources: [cppref-rule-of-three-five-zero, article-becker-rvalue-references, effective-modern-cpp] }
+      - { id: wrapper-project, title: "Project: an owning wrapper", about: "Wrap a file in a class that can be moved but not copied, and show that it is closed on every path.", resources: [w-cpp-raii-wrapper] }
+  - id: cpp-modern
+    title: Generic and modern C++
+    topics:
+      - { id: templates, title: Templates, about: "Write one function for many types and read the error when it does not fit.", resources: [learncpp, cppref-templates] }
+      - { id: small-vector-project, title: "Project: a vector of your own", about: "Write a container for any type that keeps its first few items inside itself and stays correct when copied and moved.", resources: [w-cpp-small-vector] }
+      - { id: concepts-ranges, title: Concepts and ranges, about: "State what a type must offer, and join steps over a sequence into one line.", resources: [docs-cppreference-constraints-concepts, docs-cppreference-ranges, course-modern-cpp-programming-busato] }
+      - { id: guidelines, title: Habits of good C++, about: "Know the common advice on interfaces, ownership and safety, and where to look it up.", resources: [talk-sutter-essentials-modern-cpp-style, cpp-core-guidelines, docs-cppreference] }
+      - { id: units-project, title: "Project: units checked by the compiler", about: "Make adding metres to seconds fail to compile.", resources: [w-cpp-templates-units] }
+      - { id: coroutines-reflection, title: Coroutines and reflection, optional: true, about: "See what functions that pause, and code that inspects itself in C++26, make possible.", resources: [docs-cppreference-coroutines, article-lewis-baker-co-await, talk-sutter-cpp26-reflection] }
+  - id: linux
+    title: Talking to the operating system
+    topics:
+      - { id: system-calls, title: System calls and file descriptors, about: "Open, read and write without the C library and watch the calls a program makes. The first book also serves the rest of this section.", resources: [uiuc-cs341-system-programming-coursebook, w-sys-strace-tour, lwn-anatomy-of-a-system-call-1, book-linux-programming-interface] }
+      - { id: processes-signals, title: Processes and signals, about: "Start another program, wait for it and react to an interrupt safely.", resources: [uiuc-cs341-system-programming-coursebook, tutorial-write-shell-in-c, man7-signal-7] }
+      - { id: shell-project, title: "Project: a Unix shell", about: "Run commands, pipes and redirection, then job control if you want the full thing.", resources: [repo-tokenrove-build-your-own-shell, m07] }
+      - { id: memory-mapping, title: Files as memory, about: "Map a large file and compare that with reading it in pieces.", resources: [uiuc-cs341-system-programming-coursebook, w-sys-mmap-reader] }
+      - { id: sockets, title: Network programs, about: "Write a server and a client that exchange messages over TCP.", resources: [beej-network-programming] }
+      - { id: event-loops, title: Serving many clients at once, about: "Wait on thousands of connections in one thread.", resources: [docs-man7-epoll, build-your-own-redis, repo-io-uring-by-example] }
+  - id: threads
+    title: Threads and shared memory
+    topics:
+      - { id: threads-locks, title: Threads and locks, about: "Share work between threads, protect shared data and wait without burning the processor. The first two use the C interface; look up std::thread, std::mutex and std::future in the C++ reference.", resources: [tutorial-llnl-pthreads, uiuc-cs341-system-programming-coursebook, docs-cppreference, deadlock-empire-game, book-cpp-concurrency-in-action-2e] }
+      - { id: thread-pool-project, title: "Project: a thread pool and a server", about: "Queue jobs for a fixed set of threads, serve clients with them, and run it all under ThreadSanitizer to catch races. It is switched on like AddressSanitizer, with -fsanitize=thread.", resources: [w-cpp-thread-pool, w-sys-tcp-echo] }
+      - { id: atomics, title: Atomics and memory order, about: "Explain why two threads can see writes in a different order, and how acquire and release fix it.", resources: [article-preshing-lockfree-intro, article-rsc-memory-models-series, article-sutter-atomic-weapons] }
+      - { id: lock-free-queue, title: "Project: a lock-free queue", optional: true, about: "Pass items from one thread to another with no lock, then measure it.", resources: [w-c-ring-buffer, rigtorp-spsc-queue, talk-van-eerd-lock-free-by-example] }
+  - id: performance
+    title: Performance
+    topics:
+      - { id: measure, title: Measure and profile, about: "Time code fairly and find where it spends its time. The last item is a full course with assignments, for going further.", resources: [tutorial-perf-wiki, article-gregg-cpu-flame-graphs, docs-google-benchmark-user-guide, w-profiling-session, mit-6-172] }
+      - { id: cache-friendly, title: Memory-friendly data, about: "Lay out data so that the processor finds the next piece already close by.", resources: [talk-meyers-cpu-caches-why-you-care, talk-carruth-efficiency-algorithms-data-structures, repo-hardware-effects, paper-drepper-memory] }
+      - { id: read-assembly, title: Read what the compiler wrote, about: "Recognise a loop, a call and a removed calculation in the output.", resources: [talk-godbolt-what-has-my-compiler-done, video-mit6172-5-c-to-assembly] }
+      - { id: vector-instructions, title: One instruction on many numbers, optional: true, about: "Process several values at once with vector instructions.", resources: [ffmpeg-assembly-lessons, talk-steagall-simd-thinking-part-1, repo-google-highway] }
+  - id: safer-code
+    title: Code others can trust
+    topics:
+      - { id: fuzzing, title: Fuzzing, about: "Let a tool throw millions of odd inputs at a parser and fix what it breaks. Then return to your own string builder and fuzz it.", resources: [tutorial-google-libfuzzer, repo-fuzzing101, docs-libfuzzer, w-c-string-builder] }
+      - { id: hardening, title: Hardening and memory safety, about: "Turn on the compiler's protections, and explain what they stop and what they do not.", resources: [docs-openssf-compiler-hardening, talk-stroustrup-delivering-safe-cpp, chromium-memory-safety] }
+  - id: rust
+    title: "Branch: Rust"
+    about: "A language that checks ownership and sharing while compiling. Come here any time after the C++ ownership topics."
+    topics:
+      - { id: rust-start, title: Ownership and borrowing, optional: true, about: "Explain why the compiler refuses a program and restructure it so that it agrees.", resources: [book-rust-brown-interactive, rustlings, comprehensive-rust] }
+      - { id: rust-project, title: "Project: grep in Rust", optional: true, about: "Write a fast command-line search with proper error handling.", resources: [w-rust-cli-grep] }
+      - { id: rust-lists, title: Linked lists and unsafe, optional: true, about: "Learn smart pointers and unsafe code through the structure Rust makes hardest.", resources: [too-many-linked-lists, rustonomicon, w-rust-linked-list] }
+      - { id: rust-concurrency, title: Concurrent and async Rust, optional: true, about: "Share data between threads with the compiler's help, and serve many connections.", resources: [rust-async-book, rust-atomics-and-locks, m19] }
+      - { id: rust-with-c, title: Join Rust to C and C++, optional: true, about: "Turn a C program into Rust step by step, call each language from the other and keep unsafe code at the border.", resources: [tutorial-learn-rust-dangerous-way, talk-oconnor-rust-to-c-and-back, talk-wolverson-rust-c-cpp-interop, w-rust-ffi] }

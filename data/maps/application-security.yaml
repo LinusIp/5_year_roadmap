@@ -1,0 +1,93 @@
+id: application-security
+title: Application security
+area: software
+summary: "Build and run software that holds up when someone attacks it. For developers: you need to have made a small web application. Practise only on your own systems and on targets made for it."
+sections:
+  - id: start
+    title: Before you start
+    topics:
+      - { id: web-basics, title: How the web carries data, about: "Read a request, a response and a cookie in the browser's tools, and point out which parts a user can change.", resources: [mdn-http-overview, docs-mdn-http-cookies] }
+      - { id: security-ideas, title: "Risk, trust and least access", about: "Explain what you protect, from whom, and why a program should hold only the access it needs.", resources: [microsoft-security-101, cs50-cybersecurity] }
+      - { id: secure-habits, title: Habits of secure development, about: "Name the design principles behind most fixes: check input, fail closed, keep defaults safe.", resources: [docs-openssf-concise-guide-secure-software, course-openssf-lfd121] }
+      - { id: safe-lab, title: A lab of your own, about: "Run a shop that is broken on purpose, on your machine only. Testing other people's systems without permission is a crime in most countries.", resources: [repo-owasp-juice-shop] }
+  - id: threat-model
+    title: Think about what can go wrong
+    topics:
+      - { id: four-questions, title: Four questions, about: "Ask what you are building, what can go wrong, what you will do about it and whether that was enough.", resources: [paper-shostack-four-question-framework, threat-modeling-guide-software-teams] }
+      - { id: stride, title: Draw it and search it, about: "Draw data flows and trust boundaries, then look for each kind of threat in turn.", resources: [ms-threat-modeling-fundamentals, owasp-threat-dragon] }
+      - { id: threat-project, title: "Project: model your own application", about: "Hold one session with cards, and turn the three worst findings into tasks.", resources: [owasp-cornucopia] }
+  - id: web-flaws
+    title: The common web flaws
+    about: "For each flaw: learn how it works, try it in the lab, then fix it in code. The fix is the goal."
+    topics:
+      - { id: top-ten, title: The OWASP Top 10, about: "Know the ten groups of the 2025 list, and which of them your application is most exposed to.", resources: [docs-owasp-top10-2025, lf-owasp-top-ten-skf100] }
+      - { id: injection, title: Injection, about: "Show how text becomes a command, and close the hole with parameters instead of filters. Take the SQL injection labs, then the ones on OS commands and file paths.", resources: [practice-portswigger-web-academy, basics-of-web-application-security] }
+      - { id: xss, title: Cross-site scripting, about: "Escape output for the place it lands in, and add a content policy as a second wall.", resources: [practice-portswigger-web-academy, docs-owasp-xss-prevention-cheat-sheet, docs-mdn-csp] }
+      - { id: csrf-cors, title: Requests from another site, about: "Say which requests a strange page can send as your user, and what CORS does and does not stop.", resources: [mdn-cors, practice-portswigger-web-academy, docs-owasp-csrf-cheat-sheet] }
+      - { id: access-control, title: Broken access control, about: "Check on the server, for every request, that this user may touch this record.", resources: [owasp-authorization-cheat-sheet, practice-portswigger-web-academy] }
+      - { id: ssrf, title: Server-side request forgery, about: "Stop a user from making your server fetch an address inside your network. Take the SSRF labs, then the SSRF page of the cheat sheets.", resources: [practice-portswigger-web-academy, docs-owasp-cheat-sheet-series] }
+      - { id: uploads, title: File uploads, about: "Accept a file without letting it run, overwrite another or fill the disk.", resources: [practice-portswigger-web-academy, owasp-file-upload-cheat-sheet] }
+      - { id: fix-project, title: "Project: find it and fix it", about: "Repair vulnerable code level by level until both the attack and the tests are satisfied.", resources: [github-secure-code-game, owasp-webgoat] }
+  - id: identity
+    title: Who is it and what may they do
+    topics:
+      - { id: login, title: Login and passwords, about: "Store a password so that a stolen table is of little use, and slow down guessing.", resources: [owasp-authentication-cheat-sheet, docs-owasp-password-storage-cheat-sheet] }
+      - { id: sessions, title: Sessions, about: "Create, protect and end a session, and choose safe cookie settings.", resources: [docs-owasp-session-management-cheat-sheet, docs-lucia-auth] }
+      - { id: passkeys, title: Passkeys, about: "Explain why a passkey cannot be phished, and add one to a login page.", resources: [docs-passkeys-dev, webdev-passkey-registration, simplewebauthn] }
+      - { id: oauth, title: Sign in with another service, about: "Follow the OAuth 2 code flow with PKCE, and say what OpenID Connect adds.", resources: [video-oauth-oidc-plain-english, article-parecki-oauth2-simplified, owasp-oauth2-cheat-sheet] }
+      - { id: tokens, title: Tokens without traps, about: "Check a JWT properly, and know why it is hard to take one back.", resources: [rfc-8725-jwt-bcp] }
+      - { id: permissions, title: Design permissions, about: "Choose between roles, attributes and relationships, and keep the rule in one place.", resources: [oso-authorization-academy, docs-openfga-authz-concepts] }
+      - { id: tenants, title: Keep customers apart, optional: true, about: "Make it hard to show one customer another customer's data, even with a bug.", resources: [owasp-multi-tenant-cheat-sheet, aws-postgres-rls-multitenant] }
+  - id: crypto-secrets
+    title: Encryption and secrets
+    topics:
+      - { id: use-crypto, title: Use encryption without inventing it, about: "Pick the right ready-made tool for hashing, encrypting and signing, and say what each one promises.", resources: [article-latacora-cryptographic-right-answers, repo-pyca-cryptography] }
+      - { id: tls, title: Encrypt traffic, about: "Explain what TLS proves and hides, and set a server up with a current configuration.", resources: [docs-mozilla-server-side-tls, article-illustrated-tls13] }
+      - { id: secrets, title: Keep secrets out of code, about: "Find a leaked key by hand and with a scanner, replace it, and give programs short-lived ones from a store.", resources: [owasp-wrongsecrets, repo-trivy, vault-foundations] }
+      - { id: crypto-deeper, title: How encryption works and breaks, optional: true, about: "Attack weak schemes yourself to see why you should not design one.", resources: [practice-cryptohack, practice-cryptopals, book-joy-of-cryptography] }
+  - id: apis
+    title: APIs
+    topics:
+      - { id: api-risks, title: How APIs go wrong, about: "Recognise an API that returns too much, trusts an id or has no limits.", resources: [docs-owasp-api-security-top10-2023] }
+      - { id: api-limits, title: Limits and abuse, about: "Limit requests by user and by cost, and answer calmly when the limit is reached.", resources: [article-stripe-rate-limiters] }
+      - { id: api-project, title: "Project: test a broken API", about: "Attack a practice API on your own machine, and write for each finding the fix you would ship.", resources: [owasp-crapi] }
+  - id: verify
+    title: Check the code
+    topics:
+      - { id: requirements, title: Write what secure means, about: "Choose the checks that fit your application from a public standard, and turn them into tests.", resources: [docs-owasp-proactive-controls, repo-owasp-asvs] }
+      - { id: static-analysis, title: Tools that read code, about: "Run a scanner on every pull request, tune out the noise, and write one rule of your own.", resources: [repo-semgrep, repo-github-codeql] }
+      - { id: manual-testing, title: Test by hand, about: "Follow a testing guide against your own running application, let a scanner such as ZAP look for the simple mistakes, and report what you find.", resources: [repo-owasp-wstg] }
+      - { id: fuzzing, title: Fuzzing, optional: true, about: "Let a tool throw millions of odd inputs at a parser until it breaks.", resources: [go-fuzzing-tutorial, tutorial-google-libfuzzer, book-fuzzing-book] }
+      - { id: memory-safety, title: Memory safety, optional: true, about: "For C and C++: why these bugs are so serious, and what compilers and safer languages change.", resources: [docs-openssf-compiler-hardening, article-android-eliminating-memory-safety] }
+  - id: supply-chain
+    title: Code you did not write
+    topics:
+      - { id: dependencies, title: Dependencies, about: "List what you ship, scan it, update it on purpose, and hesitate before adding more.", resources: [repo-trivy, npm-security-best-practices] }
+      - { id: pipeline, title: The build pipeline, about: "Stop an outsider's pull request from reaching your secrets or your releases.", resources: [docs-owasp-top10-cicd-risks, docs-gha-secure-use, article-securitylab-pwn-requests, article-securitylab-untrusted-input, repo-zizmor] }
+      - { id: signing, title: Lists and signatures, about: "Publish what is inside a release, and let others check where it was built.", resources: [sigstore-lfs182, docs-slsa-spec-v1, cyclonedx-guides] }
+      - { id: case-xz, title: Learn from a real attack, about: "Follow how a patient attacker entered a small project, and list what might have caught it sooner.", resources: [article-xz-timeline, arxiv-oss-supply-chain-taxonomy] }
+  - id: running-systems
+    title: Where it runs
+    topics:
+      - { id: cloud-access, title: Access in the cloud, about: "Give each service its own narrow role, and remove keys that live forever.", resources: [aws-iam-best-practices, aws-wa-security-pillar] }
+      - { id: containers, title: Containers and clusters, about: "Run without root, keep secrets out of images, and limit which services may talk. Skip the cluster part if you do not use Kubernetes.", resources: [docker-engine-security, docker-build-secrets, k8s-pod-security-standards, k8s-security-tutorials] }
+      - { id: server, title: A server that gives little away, optional: true, about: "Close ports, update by itself and limit what a broken service can reach.", resources: [repo-how-to-secure-a-linux-server, systemd-exec-sandboxing] }
+      - { id: zero-trust, title: Do not trust the network, optional: true, about: "Check every request by identity, even inside your own walls.", resources: [docs-nist-sp-800-207, paper-beyondcorp] }
+  - id: respond
+    title: Notice and respond
+    topics:
+      - { id: logs, title: Logs that help, about: "Record who did what, without writing passwords or personal data into the log.", resources: [docs-owasp-logging-cheat-sheet] }
+      - { id: reports, title: Handle a reported flaw, about: "Publish where to report a flaw. Judge one by its severity and by whether it is already being exploited, fix it, and tell those affected. If you sell software in the EU, check your reporting duties under the Cyber Resilience Act.", resources: [] }
+      - { id: incident, title: When someone gets in, about: "Contain, remove and recover in order, and keep the evidence.", resources: [docs-nist-sp-800-61r3, docs-mitre-attack] }
+      - { id: programme, title: Security in everyday work, about: "Put a few checks at each stage of development, and make the safe way the easy way.", resources: [docs-nist-ssdf-800-218, owasp-developer-guide] }
+  - id: ai-features
+    title: Applications with language models
+    about: Skip this section if your application has no AI feature.
+    topics:
+      - { id: prompt-injection, title: Prompt injection, optional: true, about: "Explain why a model cannot tell your instructions from text in a web page, and why a filter is not a fix.", resources: [docs-owasp-llm-top-10-2025, sietsma-agentic-ai-security] }
+      - { id: agent-design, title: Limit what an agent can do, optional: true, about: "Choose a design in which a fooled model still cannot do damage.", resources: [paper-design-patterns-prompt-injection, mcp-security-best-practices] }
+  - id: capstone
+    title: Secure your own application
+    topics:
+      - { id: harden, title: "Final project: one release, secured", about: "Model the threats, fix the worst, add scanning and signing to the pipeline, test it against the standard, and write a page on what remains. Start from your own application or from this one.", resources: [full-stack-fastapi-template, repo-owasp-asvs] }
+      - { id: deeper, title: Where to go next, optional: true, about: "Two university courses and the classic book on engineering secure systems.", resources: [course-stanford-cs253-web-security, course-berkeley-cs161-fa25, book-anderson-security-engineering] }

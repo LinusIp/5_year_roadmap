@@ -65,9 +65,12 @@ function words(list: readonly string[], whole: readonly string[] = []): (text: s
 
 const text = (item: QuickInput): string => item.title + ' ' + (item.summary ?? '');
 
+/** Certificates that were in the Library under another id, which people's progress is saved under. */
+const NAMED_CERTIFICATES: ReadonlySet<string> = new Set(['ncees-fe-exam', 'ncees-pe-agricultural-biological', 'edx-mm-solar-energy-engineering', 'edx-louvain-international-law-micromasters']);
+
 /** A certificate row of the plan gap fill: its id starts with `cert-` (the plan's own certifications are not resources). */
 export function isCertificate(id: string): boolean {
-  return id.startsWith('cert-');
+  return id.startsWith('cert-') || NAMED_CERTIFICATES.has(id);
 }
 
 /** Career & interviews: the prompt's words, on every track. */

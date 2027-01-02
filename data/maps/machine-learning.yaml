@@ -1,0 +1,96 @@
+id: machine-learning
+title: "Machine learning with the mathematics it needs"
+area: ai
+summary: "From Python and a little algebra to models you can build, judge, explain and put to work. Each piece of mathematics arrives just before the method that needs it, and honest measurement comes before clever models."
+sections:
+  - id: data-tools
+    title: "Python and data"
+    about: "The tools for every later step. Skip what you already do with ease."
+    topics:
+      - { id: python, title: "Enough Python", about: "Write functions, loops and small programs without looking up every line.", resources: [course-harvard-cs50p, 30-days-of-python, docs-python-tutorial] }
+      - { id: numpy, title: "Arrays instead of loops", about: "Compute on whole arrays, and predict the shape of a result before you run the line.", resources: [scientific-python-lectures, numpy-100] }
+      - { id: pandas, title: "Tables with pandas", about: "Load, filter, join and group a table, and answer a question from it.", resources: [docs-pandas-user-guide, guipsamora-pandas-exercises, 100-pandas-puzzles] }
+      - { id: sql, title: "Getting data with SQL", about: "Filter, join and group tables in a database, and build one clean training table with a query.", resources: [select-star-sql, xd-deng-sql-exercise, w-sys-sql-queries] }
+      - { id: plots, title: "Plots that tell the truth", about: "Choose a plot for the question and spot one that misleads.", resources: [book-wilke-fundamentals-data-visualization] }
+      - { id: project-cleaning, title: "Project: clean one ugly dataset", about: "Find missing values, wrong types and repeated rows, fix them with a script, and write down each decision.", resources: [w-ml-data-cleaning, quartz-guide-to-bad-data] }
+  - id: linear-models
+    title: "Vectors, slopes and the first model"
+    about: "Just enough linear algebra and calculus to build a line that learns."
+    topics:
+      - { id: vectors-matrices, title: "Vectors and matrices as pictures", about: "See a matrix as something that moves space, and do the small cases by hand.", resources: [3b1b-linear-algebra, gatech-interactive-linear-algebra] }
+      - { id: derivatives, title: "Derivatives and the chain rule", about: "Read a derivative as a rate of change, and differentiate a function built from simpler ones.", resources: [3b1b-calculus, khan-academy-calculus, mit-18-01] }
+      - { id: gradients, title: "Gradients and gradient descent", about: "Explain why stepping against the gradient lowers the error, and what a step size that is too large does.", resources: [khan-academy-calculus, ng-ml-spec, mit-18-02] }
+      - { id: linear-regression, title: "Linear regression", about: "Fit a line by least squares and by gradient descent, and say what each coefficient means.", resources: [ng-ml-spec, isl-python, homemade-machine-learning] }
+      - { id: classification, title: "Logistic regression and classes", about: "Turn a weighted sum into a probability, then into a class with a threshold, and train it with gradient descent.", resources: [ng-ml-spec, isl-python] }
+      - { id: project-regression, title: "Project: regression from scratch", about: "Write linear and then logistic regression in NumPy and match a library's numbers.", resources: [w-ml-linear-regression-scratch, homemade-machine-learning] }
+  - id: probability
+    title: "Chance, samples and evidence"
+    about: "The language of uncertainty, needed before you can trust any score."
+    topics:
+      - { id: probability-basics, title: "Probability and random variables", about: "Use conditional probability, the mean, the variance and the common distributions in small problems.", resources: [piech-probability-for-computer-scientists, harvard-stat-110, steve-brunton-probability-bootcamp] }
+      - { id: bayes-rule, title: "Updating a belief with Bayes' rule", about: "Work out what a positive test really means when the condition is rare.", resources: [3blue1brown-bayes-theorem] }
+      - { id: sampling-error, title: "Samples, intervals and tests", about: "Put an interval around an estimate by resampling, and say what a p-value does not tell you.", resources: [data8-computational-inferential-thinking, 3b1b-central-limit-theorem, openintro-introduction-to-modern-statistics] }
+      - { id: likelihood, title: "Likelihood and loss functions", about: "Show how squared error and log loss follow from assumptions about the noise.", resources: [mit-1805-probability-statistics, stanford-cs229], optional: true }
+      - { id: project-simulation, title: "Practice: check a formula by simulation", about: "Estimate a quantity at random, measure the error, and see how it shrinks with more samples.", resources: [w-math-monte-carlo-pi] }
+  - id: honest-measurement
+    title: "Measuring a model honestly"
+    about: "The habit that separates a result from an accident."
+    topics:
+      - { id: validation, title: "Training, validation and test sets", about: "Split data so that the test stays unseen, and use cross-validation when there is little of it.", resources: [course-inria-sklearn-mooc, isl-python, docs-sklearn-user-guide] }
+      - { id: overfitting, title: "Overfitting and regularisation", about: "Diagnose a model that is too simple or too free, and restrain it with a penalty.", resources: [isl-python, raschka-stat451-introduction-to-ml, docs-sklearn-user-guide] }
+      - { id: metrics, title: "Choosing a measure", about: "Pick precision, recall, area under the curve or an error in money, by what a mistake costs.", resources: [site-statquest, docs-sklearn-user-guide, imbalanced-learn-repo] }
+      - { id: leakage, title: "Leaks that fake a good score", about: "Find information from the future or from the test set inside your features, and prevent it with a pipeline.", resources: [docs-sklearn-common-pitfalls, paper-leakage-reproducibility-ml-science] }
+      - { id: project-baseline, title: "Project: an honest baseline", about: "Build a pipeline with a simple model on a public dataset, and explain your validation in one paragraph.", resources: [w-ml-kaggle-baseline, kaggle-learn] }
+  - id: stronger-models
+    title: "Trees and stronger models"
+    about: "What wins on tables, and why."
+    topics:
+      - { id: trees-forests, title: "Decision trees and random forests", about: "Grow a tree by hand, then explain why many different trees together make fewer mistakes.", resources: [site-statquest, lmu-introduction-to-machine-learning-i2ml, repo-eriklindernoren-ml-from-scratch] }
+      - { id: boosting, title: "Gradient boosting", about: "Explain how each new tree corrects the ones before it, and tune the few settings that matter.", resources: [article-explained-ai-gradient-boosting, docs-xgboost] }
+      - { id: features, title: "Features and tuning", about: "Encode dates, text and categories, search settings with a budget, and stop when the gain is only noise.", resources: [skrub-repo, optuna-framework, article-nvidia-kaggle-gm-playbook] }
+      - { id: other-classics, title: "Neighbours, kernels and naive Bayes", about: "Say what each older method assumes, and when it is still the sensible first try.", resources: [site-statquest, course-cornell-cs4780-2018], optional: true }
+      - { id: tabular-deep, title: "Neural and pretrained models for tables", about: "Compare a boosted tree with the newest models for tables, on your own data and with equal effort.", resources: [tabular-dl-not-all-you-need, realmlp-better-by-default, tabicl-v2-paper, tabpfn-3-5-report], optional: true }
+      - { id: project-deployed, title: "Project: a model that other people can call", about: "Take a prediction problem from raw data to a small web service in a container. Learn just enough of the web framework and Docker to do it.", resources: [m01, docs-fastapi-tutorial, docker-learn-get-started-path, ml-zoomcamp] }
+  - id: without-labels
+    title: "Structure without labels"
+    about: "Finding shape in data when nobody has told you the answer."
+    topics:
+      - { id: eigen-svd, title: "Eigenvectors and the SVD", about: "Explain what an eigenvector is, and split a matrix into its most important parts.", resources: [3b1b-linear-algebra, mit-18-06sc-linear-algebra, w-math-svd-compression, w-math-least-squares] }
+      - { id: pca, title: "Fewer dimensions with PCA", about: "Reduce many columns to a few, and say how much you lost.", resources: [site-statquest, shlens-tutorial-pca] }
+      - { id: clustering, title: "Clustering", about: "Group data with k-means and with density, and show that the groups mean something.", resources: [site-statquest, docs-sklearn-user-guide, luxburg-tutorial-spectral-clustering] }
+      - { id: recommenders, title: "Recommending items", about: "Build a recommender from past ratings, and test it in time order.", resources: [ng-ml-spec, minnesota-recommender-systems-specialization], optional: true }
+      - { id: project-pagerank, title: "Practice: rank pages by their links", about: "Find the main eigenvector of a link graph by repeated multiplication, and explain the ranking.", resources: [w-math-pagerank] }
+  - id: neural-networks
+    title: "Neural networks"
+    about: "The bridge to deep learning, built on the gradients you already know."
+    topics:
+      - { id: network-idea, title: "From logistic regression to a network", about: "Explain layers, activations and backpropagation with a picture and a small example.", resources: [course-3b1b-neural-networks, book-nielsen-nndl] }
+      - { id: matrix-calculus, title: "Gradients with matrices", about: "Work out the gradient of a layer and check its shape and its numbers.", resources: [matrix-calculus-dl, cs224n-review-differential-calculus, w-ml-gradient-check] }
+      - { id: project-mnist, title: "Project: a digit reader from scratch", about: "Write a small network with backpropagation in NumPy and read handwritten digits.", resources: [m05] }
+      - { id: pytorch, title: "Training in PyTorch", about: "Move to the library people use, write a training loop, and compare the network fairly with your boosted tree.", resources: [bourke-learn-pytorch, article-ruder-gradient-descent-overview] }
+  - id: explain-cause
+    title: "Explanation, fairness and cause"
+    about: "What a model may be used to claim."
+    topics:
+      - { id: explain, title: "Explaining predictions", about: "On a model you built earlier, use a readable form where you can, and show what a feature attribution does and does not prove.", resources: [book-interpretable-ml-molnar, shap-repo, rudin-stop-explaining-black-box-models] }
+      - { id: fairness, title: "Errors that fall on some people", about: "Measure the errors of your own model by group, and explain why not every kind of fairness can hold at once.", resources: [fairlearn-repo, bias-fairness-ml-survey] }
+      - { id: uncertainty, title: "Predictions with honest ranges", about: "Wrap any model so that its ranges hold the truth as often as you promise.", resources: [repo-conformal-prediction-notebooks], optional: true }
+      - { id: causality, title: "Prediction is not cause", about: "Draw the assumed causes, and say when data can answer what would happen if you changed something.", resources: [causal-inference-brave-and-true, harvardx-causal-diagrams-hernan], optional: true }
+  - id: production
+    title: "Models that stay useful"
+    about: "Most of the work starts after the first good score."
+    topics:
+      - { id: framing, title: "Choosing the problem, and proving it helped", about: "Begin with a rule or a simple model, tie it to a real goal, and plan an A/B test that could show the model does not help.", resources: [article-rules-of-ml, article-booking-150-models, book-kohavi-trustworthy-online-controlled-experiments] }
+      - { id: reproducible, title: "Runs you can repeat", about: "Track data, code and settings, so that any result can be made again.", resources: [dvc-data-version-control, docs-mlflow, pandera-repo] }
+      - { id: pipelines, title: "Pipelines and releases", about: "Train, test and release a model the way good software is released.", resources: [mlops-basics-nine-weeks, fowler-cd4ml, article-google-mlops-continuous-delivery, mlops-zoomcamp] }
+      - { id: monitoring, title: "Watching for drift", about: "Notice when incoming data or results change, and decide whether to retrain.", resources: [evidently-ml-observability-course, wilds-benchmark-distribution-shifts] }
+      - { id: data-centric, title: "Better data before a bigger model", about: "Find wrong labels and weak slices of the data, and show that fixing them helped.", resources: [mit-data-centric-ai-labs] }
+      - { id: project-system, title: "Project: a system with monitoring", about: "Run one model for a month with tracking, tests and a drift report, and write its design document.", resources: [kastner-machine-learning-in-production, repo-eugeneyan-ml-design-docs, book-designing-ml-systems] }
+  - id: branches
+    title: "Branches to follow next"
+    about: "Each one stands alone. Take the one your problem needs."
+    topics:
+      - { id: time-series, title: "Forecasting", about: "Beat a seasonal naive forecast, and test on the future only. The textbook uses R; the two libraries do the same in Python.", resources: [book-fpp3, statsforecast-repo, skforecast-repo, suny-practical-time-series-analysis], optional: true }
+      - { id: reinforcement, title: "Bandits and reinforcement learning", about: "Explain the trade between trying and using, then train an agent in a small world and name its reward, value and policy.", resources: [hf-deep-rl-course, deepmind-ucl-rl-lectures-2021, slivkins-introduction-to-multi-armed-bandits], optional: true }
+      - { id: graphs, title: "Learning on graphs", about: "Pass messages between the nodes of a graph to predict something about them.", resources: [article-distill-gnn-intro, velickovic-everything-is-connected-gnn], optional: true }
+      - { id: theory, title: "Why learning works at all", about: "State what a generalisation bound promises, and prove a simple one.", resources: [luxburg-schoelkopf-statistical-learning-theory-overview, book-uml-shalev-shwartz, video-stanford-cs229-2018, paper-belkin-double-descent], optional: true }

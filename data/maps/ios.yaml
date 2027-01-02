@@ -1,0 +1,82 @@
+id: ios
+title: "iOS development"
+area: software
+summary: "From no code to an app on the App Store in Swift and SwiftUI: screens, data, concurrency, tests, speed and release. You need a Mac with Xcode; a simulator can stand in for an iPhone."
+sections:
+  - id: swift
+    title: "Swift"
+    topics:
+      - { id: swift-first, title: "Your first Swift", about: "Use values, conditions, loops and functions in small programs.", resources: [book-swift-programming-language, practice-exercism-swift] }
+      - { id: swift-types, title: "Structs, enums and missing values", about: "Model a small world with your own types, and handle a value that may be missing.", resources: [book-swift-programming-language, wwdc24-swift-tour] }
+      - { id: git, title: "Keep your work in Git", about: "Commit, branch and open a pull request. Use it for every project from now on.", resources: [ms-learn-introduction-to-git, github-skills-introduction] }
+      - { id: swift-practice, title: "Practice: short Swift problems", about: "Solve ten small problems with tests, and name things so that the call reads clearly.", resources: [practice-exercism-swift, swift-api-design-guidelines] }
+  - id: first-app
+    title: "Your first app"
+    topics:
+      - { id: xcode, title: "Xcode, previews and the simulator", about: "Create an app, change it, and see the result in a preview and on a simulator.", resources: [apple-develop-in-swift-tutorials] }
+      - { id: views, title: "Views and layout", about: "Build a screen from text, images and stacks, and split it into small views.", resources: [apple-develop-in-swift-tutorials, youtube-stanford-cs193p-2025] }
+      - { id: lists, title: "Lists and custom types", about: "Show a list of your own data, and add and remove items.", resources: [apple-develop-in-swift-tutorials, apple-app-dev-training] }
+      - { id: debug, title: "Find out why it crashed", about: "Read the crash message in Xcode, stop at a breakpoint just before it, and look at the values there. Use Apple's tutorial on finding and fixing a bug; leave its unit tests for later.", resources: [apple-develop-in-swift-tutorials] }
+      - { id: project-card, title: "Project: a one-screen app", about: "Build a small tool you would use, such as a tip calculator or packing list, without following steps.", resources: [apple-develop-in-swift-tutorials] }
+  - id: state-nav
+    title: "State and navigation"
+    topics:
+      - { id: state, title: "State and bindings", about: "Say which view owns a value, and how another view may change it.", resources: [youtube-stanford-cs193p-2025, apple-app-dev-training] }
+      - { id: observation, title: "Shared model objects", about: "Share one model between screens, and explain which views update when it changes.", resources: [wwdc23-discover-observation-swiftui] }
+      - { id: navigation, title: "Move between screens", about: "Build stacks and split views, open a deep link, and restore where the person was.", resources: [wwdc22-swiftui-navigation-cookbook] }
+      - { id: identity, title: "Why a view loses its state", about: "Explain view identity and lifetime, then fix an animation or a field that resets.", resources: [wwdc21-demystify-swiftui] }
+      - { id: design, title: "Design that fits the platform", about: "Choose standard controls, text styles and spacing, and say why.", resources: [apple-human-interface-guidelines] }
+      - { id: accessibility, title: "Accessibility", about: "Use your app with VoiceOver and very large text, then repair what fails.", resources: [wwdc24-swiftui-accessibility] }
+      - { id: project-screens, title: "Project: an app with several screens", about: "Build a reading list or habit tracker with three screens, large-text support and VoiceOver labels.", resources: [apple-app-dev-training, youtube-stanford-cs193p-2025] }
+  - id: data
+    title: "Data and concurrency"
+    topics:
+      - { id: async, title: "Async and await", about: "Wait for a slow task without freezing the screen, and cancel it when the person leaves.", resources: [video-wwdc25-embracing-swift-concurrency, wwdc21-meet-async-await-swift] }
+      - { id: network, title: "Data from the internet", about: "Download JSON, decode it into your types, and show loading and error states. Apple's Earthquakes tutorial does this step by step.", resources: [apple-app-dev-training, wwdc21-meet-async-await-swift] }
+      - { id: swiftdata, title: "Save data with SwiftData", about: "Define models, show them in a view and change them, and keep them after a restart.", resources: [wwdc23-meet-swiftdata, wwdc26-swiftdata-codealong] }
+      - { id: actors, title: "Share state between tasks safely", about: "Say what the main actor protects, and fix a data race that the compiler reports.", resources: [wwdc21-protect-mutable-state-swift-actors, wwdc22-eliminate-data-races-swift-concurrency, swift-6-migration-guide] }
+      - { id: project-data, title: "Project: an app that reads and saves", about: "Load from a public web service, save favourites, and keep working in flight mode.", resources: [youtube-stanford-cs193p-2025, apple-app-dev-training] }
+  - id: tests
+    title: "Tests and structure"
+    topics:
+      - { id: unit-tests, title: "Test the logic", about: "Write tests with Swift Testing, including one test run over many inputs.", resources: [wwdc24-swift-testing] }
+      - { id: ui-tests, title: "Test the screens", about: "Record a journey, replay it in several languages and sizes, and watch a failure back.", resources: [wwdc25-ui-automation-xcode] }
+      - { id: value-design, title: "Protocols and values", about: "Design with protocols and structs, and say when a class is right. The syntax in this classic talk has moved on.", resources: [wwdc15-protocol-oriented-programming, book-swift-programming-language] }
+      - { id: structure, title: "Organise a growing app", about: "Keep network, storage and screens apart, so that each can be tested with a stand-in. Read one part of a real app, such as its network package, before you copy its layout.", resources: [ice-cubes-app] }
+      - { id: composable, title: "The Composable Architecture", optional: true, about: "Study one strict way to structure state and effects, and weigh its cost.", resources: [github-pointfree-swift-composable-architecture] }
+      - { id: project-tested, title: "Project: test and tidy your app", about: "Split your last project into clear parts, with tests for the rules and for one complete journey.", resources: [wwdc24-swift-testing, ice-cubes-app] }
+  - id: system
+    title: "Work with the phone"
+    topics:
+      - { id: notifications, title: "Notifications", about: "Ask at a good moment, schedule a local notification, and open the right screen from it.", resources: [apple-user-notifications] }
+      - { id: background, title: "Work in the background", about: "Choose the right kind of background task, and explain why iOS may delay it.", resources: [apple-choosing-background-strategies] }
+      - { id: app-intents, title: "Actions for Siri and Shortcuts", about: "Offer one action of your app to Shortcuts, Spotlight and Siri.", resources: [wwdc25-get-to-know-app-intents, apple-app-intents-docs, wwdc26-app-available-to-siri] }
+      - { id: sign-in, title: "Sign-in with passkeys", optional: true, about: "Let people create an account and return without a password.", resources: [wwdc22-meet-passkeys] }
+      - { id: purchases, title: "Purchases and subscriptions", optional: true, about: "Show a product, take a test payment and unlock what was bought.", resources: [wwdc21-storekit-2] }
+      - { id: push, title: "Messages from your server", optional: true, about: "Send a remote notification from a server you run. Needs basic back-end skills.", resources: [apple-remote-notification-server] }
+      - { id: project-system, title: "Project: useful outside the app", about: "Add reminders and one Siri action to your app, and test both with the phone locked.", resources: [wwdc25-get-to-know-app-intents, apple-user-notifications] }
+  - id: quality
+    title: "Fast and safe"
+    about: "These talks assume you have an app to measure. Use your own, on a real phone if you can."
+    topics:
+      - { id: measure, title: "What to measure", about: "Read launch time, hangs, memory and battery use in the tools Apple gives you.", resources: [wwdc21-ultimate-application-performance-survival-guide] }
+      - { id: hangs, title: "Find and fix a hang", about: "Record a slow moment with Instruments, name the cause, fix it and measure again.", resources: [apple-instruments-tutorials, wwdc23-analyze-hangs-instruments, wwdc26-responsiveness-instruments] }
+      - { id: swiftui-performance, title: "Keep SwiftUI quick", about: "Find views that update too often, and give them less to depend on.", resources: [wwdc23-demystify-swiftui-performance, wwdc25-swiftui-instruments] }
+      - { id: memory, title: "Memory", about: "Find what keeps growing, and load large images at the size you show.", resources: [wwdc18-ios-memory-deep-dive] }
+      - { id: security, title: "Keep people's data safe", about: "List what your app stores and sends, and check it against a mobile security standard.", resources: [owasp-mas] }
+  - id: release
+    title: "Release"
+    topics:
+      - { id: review-rules, title: "The rules of the App Store", about: "Check your idea and your app against the review rules before you submit.", resources: [apple-app-review-guidelines] }
+      - { id: testflight, title: "Testers, then the store", about: "Archive and upload a build, invite testers, and submit it. Apple's yearly developer membership is paid.", resources: [apple-beta-and-release] }
+      - { id: automate, title: "Release automatically", optional: true, about: "Take screenshots, sign and upload with one command.", resources: [fastlane-docs, github-skills-hello-actions] }
+      - { id: final-project, title: "Final project: an app in real hands", about: "Give an app to ten testers, fix what they trip over, publish it, and ship one update.", resources: [apple-beta-and-release, apple-app-review-guidelines] }
+  - id: branches
+    title: "Side branches"
+    about: "None of these is needed to go on. Pick what your app or job asks for."
+    topics:
+      - { id: on-device-ai, title: "A language model on the device", optional: true, about: "Add one small feature with Apple's on-device model, and handle phones that lack it.", resources: [wwdc25-meet-foundation-models-framework, wwdc25-foundation-models-code-along, apple-foundation-models-tool-calling] }
+      - { id: uikit, title: "UIKit in older apps", optional: true, about: "Read and change a screen in an app that is not all SwiftUI. Apple's Today tutorial uses UIKit.", resources: [apple-app-dev-training] }
+      - { id: widgets, title: "A Home Screen widget", optional: true, about: "Show one useful thing from your app on the Home Screen, and keep it fresh.", resources: [] }
+      - { id: whats-new, title: "What changed in 2026", optional: true, about: "Pick two new SwiftUI features, and decide whether your app gains from them.", resources: [wwdc26-whats-new-swiftui, docs-swift-64-release] }
+      - { id: coding-agents, title: "Coding agents for Swift", optional: true, about: "Let an agent make one change, then check it with your tests, the compiler's concurrency checks and a real phone.", resources: [claude-code-common-workflows, swift-concurrency-agent-skill] }

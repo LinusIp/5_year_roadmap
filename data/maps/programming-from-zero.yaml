@@ -1,0 +1,82 @@
+id: programming-from-zero
+title: Programming from zero
+area: software
+summary: "For someone who has never written code: from snapping blocks together to designing, testing and sharing small Python programs of your own."
+sections:
+  - id: first-ideas
+    title: First ideas, no typing needed
+    about: "What a program is, learned by moving blocks before any spelling or punctuation gets in the way."
+    topics:
+      - { id: what-a-program-is, title: What a computer and a program are, about: "Explain what hardware, files and programs are, and why a computer does exactly what it is told.", resources: [stanford-cs101-introduction-computers, fcc-computer-basics] }
+      - { id: steps-in-order, title: Giving instructions in order, about: "Solve small puzzles by putting commands in the right order, repeating them and choosing between them.", resources: [game-blockly-games] }
+      - { id: breaking-problems-down, title: Breaking a problem into steps, about: "Turn a vague wish into small steps a machine could follow.", resources: [cs50-scratch, coursera-computational-thinking-penn] }
+      - { id: scratch-project, title: "Project: a game or story in Scratch", about: "Finish something a friend can play, with at least one loop, one choice and one score.", resources: [cs50-scratch] }
+  - id: first-python
+    title: Your first Python programs
+    about: "Python is used from here on because its code reads almost like English. Pick one main course and stay with it."
+    topics:
+      - { id: main-course, title: Choose one main course, about: "Have one teacher to follow in order: the university course with problem sets, the book you type along with, or the slower video course.", resources: [course-harvard-cs50p, book-think-python-3e, mit-6-100l-intro-cs-python-fall-2022, toronto-learn-to-program-fundamentals] }
+      - { id: install-and-run, title: Install Python and run a file, about: "Write a one-line program in an editor, save it and run it.", resources: [corey-schafer-python-beginners, automate-the-boring-stuff] }
+      - { id: values-variables, title: Values and variables, about: "Store text and numbers under names, change them and print them. Know that a name points at a value.", resources: [openstax-introduction-python-programming, book-think-python-3e] }
+      - { id: input-and-text, title: Ask a question and use the answer, about: "Read what a person types, turn it into a number when needed and build a reply from it.", resources: [openstax-introduction-python-programming, book-think-python-3e] }
+      - { id: read-an-error, title: Read an error message calmly, about: "Find the line, the kind of error and the likely cause in a traceback. Errors are normal, not a sign of failure.", resources: [openstax-introduction-python-programming, automate-the-boring-stuff] }
+      - { id: ai-helpers, title: Use AI helpers and still learn, about: "Ask an assistant to explain an error or a line of code, check what it says, and write the code yourself while you are learning. The first item is a research paper: its introduction and conclusion are enough.", resources: [ai-impacts-skill-formation, ai-fluency-for-builders-coursera] }
+      - { id: tiny-exercises, title: "Practice: ten tiny programs", about: "Convert temperatures, split a bill, greet someone by name. Short daily practice matters more than long sessions.", resources: [exercism-python-track, 30-days-of-python] }
+  - id: control-flow
+    title: Choices and repetition
+    topics:
+      - { id: if-and-logic, title: Making choices with if, about: "Compare values, combine conditions with and, or and not, and follow which branch runs.", resources: [openstax-introduction-python-programming, course-harvard-cs50p] }
+      - { id: loops, title: Repeating with while and for, about: "Repeat work a fixed number of times or until something happens, and get out of an endless loop.", resources: [openstax-introduction-python-programming, course-harvard-cs50p] }
+      - { id: trace-by-hand, title: Trace code with pencil and paper, about: "Write down each variable after every line and predict the output before you run the program.", resources: [book-think-python-3e] }
+      - { id: guessing-games, title: "Project: text games", about: "Read, type and change small games such as guess the number, then write one from a blank file.", resources: [sweigart-python-stdio-games] }
+  - id: functions-and-data
+    title: Functions and collections
+    topics:
+      - { id: functions, title: Writing your own functions, about: "Give a piece of work a name, pass values in, return an answer and use it in several places.", resources: [openstax-introduction-python-programming, book-think-python-3e] }
+      - { id: lists-and-strings, title: Lists and strings, about: "Keep many values in order, loop over them, cut out a part and change one. Know that two names can point at the same list.", resources: [openstax-introduction-python-programming, automate-the-boring-stuff, ned-facts-myths-names] }
+      - { id: dictionaries, title: Dictionaries and sets, about: "Look up a value by name, count things and remove duplicates.", resources: [openstax-introduction-python-programming, automate-the-boring-stuff] }
+      - { id: plan-before-code, title: Plan a function before writing it, about: "State what goes in, what comes out and one worked example, then write the code. The second item teaches the habit in a small teaching language, so read it for the method.", resources: [book-think-python-3e, ubc-how-to-code-simple-data] }
+      - { id: collection-practice, title: "Practice: lists, counting and word games", about: "Solve small exercises with lists and dictionaries, then change a word game so that it uses functions of your own.", resources: [exercism-python-track, sweigart-python-stdio-games] }
+      - { id: graded-course, title: A second pass with problem sets, optional: true, about: "Meet the same ideas again with harder exercises from a university that teaches complete beginners.", resources: [stanford-cs106a-python, nptel-joy-of-computing-python, rice-interactive-python-1, coursera-python-for-everybody] }
+      - { id: number-puzzles, title: "Practice: number puzzles", optional: true, about: "Solve the first few puzzles with loops and functions. Stop when the mathematics, not the code, becomes the hard part.", resources: [project-euler] }
+  - id: fixing-and-testing
+    title: Finding mistakes and testing
+    about: "The skill that separates people who finish programs from people who give up."
+    topics:
+      - { id: debug-method, title: A method for finding bugs, about: "Repeat the failure, guess a cause, test the guess and change one thing at a time.", resources: [article-regehr-how-to-debug] }
+      - { id: debugger, title: Step through code in a debugger, about: "Pause a running program, look at its variables and move one line at a time.", resources: [vscode-debugging-docs-repo, python-pdb-docs] }
+      - { id: exceptions, title: Handle bad input without crashing, about: "Catch the error you expect, tell the user what to do and let the unexpected ones show.", resources: [course-harvard-cs50p, docs-python-tutorial] }
+      - { id: command-line, title: Move around the command line, about: "List, copy and move files and run programs by typing, without fear of the black window. The tests that come next are run this way.", resources: [mdn-command-line-crash-course, ubuntu-command-line-beginners] }
+      - { id: first-tests, title: Write your first tests, about: "Check a function with a handful of small examples that run with one command, including an empty one and a strange one.", resources: [course-harvard-cs50p, msl-test-python-pytest, pytest-docs] }
+      - { id: test-kata, title: "Practice: build it test by test", about: "Write one failing test, make it pass, tidy up and repeat on a tiny problem.", resources: [cyber-dojo] }
+  - id: files-and-tools
+    title: Files and everyday automation
+    topics:
+      - { id: read-write-files, title: Read and write files, about: "Open a text file, go through it line by line and save a result for next time.", resources: [openstax-introduction-python-programming, automate-the-boring-stuff] }
+      - { id: libraries, title: Use code other people wrote, about: "Import a module, find what you need in its documentation and install a package for one project.", resources: [course-harvard-cs50p, docs-python-tutorial, uv-docs] }
+      - { id: automate-a-chore, title: "Project: tidy a messy folder", about: "Write a script that sorts your downloads, with a dry run that shows what would happen first.", resources: [w-py-file-organiser, automate-the-boring-stuff] }
+      - { id: word-count, title: "Project: the most common words in a file", about: "Build a small command that reads a file and prints its most frequent words, with an option or two, and check it with three tests.", resources: [w-py-cli-wordcount] }
+  - id: terminal-and-git
+    title: Saved history and sharing
+    topics:
+      - { id: git-basics, title: Save versions with Git, about: "Record a change with a message, look back at older versions and undo a mistake.", resources: [ms-learn-introduction-to-git, oh-my-git-game, git-cheat-sheet-official] }
+      - { id: branches, title: Try ideas on a branch, about: "Work on a change apart from the good version, then join the two.", resources: [practice-learn-git-branching] }
+      - { id: share-on-github, title: Share a project on GitHub, about: "Put your code online with a page that says what it does and how to run it.", resources: [github-skills-introduction, standard-readme, w-career-readme-pass] }
+      - { id: first-contribution, title: Your first pull request, optional: true, about: "Send a change to someone else's project in a place made for practising it.", resources: [repo-first-contributions] }
+  - id: design
+    title: Programs that stay readable
+    topics:
+      - { id: clear-code, title: Names and layout people can read, about: "Choose clear names, keep functions short and follow the common Python style.", resources: [pep-0008, toronto-crafting-quality-code] }
+      - { id: objects, title: Classes and objects, about: "Keep data and the functions that work on it together, and know when a plain function is enough.", resources: [fcc-oop-python-plain-english, corey-schafer-python-oop] }
+      - { id: recursion, title: Functions that call themselves, about: "Solve a problem by solving a smaller copy of it, and say where it stops. The second reading uses Java, so follow its pictures and questions rather than its syntax.", resources: [book-think-python-3e, mit-6005-reading-recursion] }
+      - { id: refactor, title: "Practice: clean up working code", about: "Improve messy code in small steps while its tests stay green.", resources: [bache-yatzy-refactoring-kata] }
+      - { id: how-slow, title: Why some programs are slow, about: "Count how the work grows when the input grows, without heavy mathematics.", resources: [fcc-big-o-explained] }
+  - id: your-own
+    title: Your own program, and what comes next
+    topics:
+      - { id: pick-project, title: Pick a project the right size, about: "Choose something you want to exist and cut it until a first version fits into a weekend.", resources: [karan-projects, project-based-learning] }
+      - { id: final-project, title: "Project: a tested program you use", about: "Build a small habit tracker or something like it, with saved data, tests, a clear page and a Git history. Publishing it as a package can wait.", resources: [m02, w-career-readme-pass] }
+      - { id: puzzle-season, title: "Practice: a day of Advent of Code", optional: true, about: "Read a longer puzzle, plan it and solve it with the tools you now have. The first days of each year are the gentle ones.", resources: [advent-of-code, w-aoc-day] }
+      - { id: taste-web, title: "Taste: web pages", optional: true, about: "See how a page reacts to clicks with JavaScript.", resources: [course-mdn-core-scripting, fcc-javascript-v9] }
+      - { id: taste-art-games, title: "Taste: drawing and games", optional: true, about: "Make pictures and simple games with code.", resources: [p5js-tutorials, course-cs50-2d-game-development] }
+      - { id: taste-computer-science, title: "Taste: a full first university course", optional: true, about: "Go under Python: memory, algorithms, C and databases, at a demanding pace.", resources: [cs50x] }

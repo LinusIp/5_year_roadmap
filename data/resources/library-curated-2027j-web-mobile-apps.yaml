@@ -1,0 +1,1959 @@
+# Building applications: web, back ends, phones, phone automation and assistants, desktop.
+# Practice, first courses and thin areas (Angular, Vue, Svelte, Spring, .NET, Rails, Flutter, React Native, KMP, desktop).
+# Added by the library curator, 2 January 2027. Every link was opened (GitHub items by shallow clone, the YouTube item through its public metadata).
+
+# ---- Web from zero: full courses and certificates (10)
+- id: "fcc-web-design-html-css-javascript"
+  title: "Web Design with HTML, CSS, and JavaScript Curriculum"
+  short: "fCC HTML, CSS, JavaScript"
+  provider: "freeCodeCamp"
+  type: "course"
+  url: "https://www.freecodecamp.org/learn/html-css-javascript"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  note: "Replaces the older Responsive Web Design and JavaScript v9 courses, which no longer offer a certificate. The exam for this one was not open yet when checked."
+  estHours: 300
+  summary: "Free browser-based course from the first HTML tag to async JavaScript, taught through short lessons, guided workshops, quizzes and dozens of labs you solve alone."
+  quality: 5
+  priority: 1
+  tags: [web-basics, frontend, javascript, css-design]
+
+- id: "fcc-front-end-libraries-v9"
+  title: "Front-End Development Libraries Curriculum"
+  short: "fCC Front-End Libraries"
+  provider: "freeCodeCamp"
+  type: "course"
+  url: "https://www.freecodecamp.org/learn/front-end-development-libraries-v9"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  note: "Needs HTML, CSS and JavaScript first. The certification exam was not open yet when checked."
+  estHours: 80
+  summary: "React and TypeScript in the browser editor, with labs such as a currency converter, tic-tac-toe, a flashcard app and a typed digital pet game."
+  quality: 4
+  tags: [frontend, react, typescript]
+
+- id: "fcc-back-end-apis-v9"
+  title: "Back-End Development and APIs Curriculum"
+  short: "fCC Back-End and APIs"
+  provider: "freeCodeCamp"
+  type: "course"
+  url: "https://www.freecodecamp.org/learn/back-end-development-and-apis-v9"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  note: "Needs JavaScript first. The certification exam was not open yet when checked."
+  estHours: 70
+  summary: "Node back ends through workshops and labs: a timestamp service, a WebSocket chat app, JWT-protected routes and a family movie watchlist API."
+  quality: 4
+  tags: [backend, api-design, auth]
+
+- id: "microsoft-web-dev-for-beginners"
+  title: "Web Development for Beginners"
+  provider: "Microsoft"
+  type: "course"
+  url: "https://github.com/microsoft/Web-Dev-For-Beginners"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 72
+  summary: "A 12-week, 24-lesson curriculum where each lesson has a quiz, a written lesson, a challenge and an assignment, built around small projects in HTML, CSS and JavaScript."
+  quality: 4
+  tags: [web-basics, frontend, javascript]
+
+- id: "coursera-michigan-web-design-for-everybody"
+  title: "Web Design for Everybody: Basics of Web Development & Coding Specialization"
+  short: "Web Design for Everybody"
+  provider: "University of Michigan (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/web-design"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 80
+  summary: "Five beginner courses by Charles Severance and colleagues that end with a responsive, accessible portfolio site in HTML5, CSS3 and JavaScript."
+  quality: 4
+  tags: [web-basics, frontend, accessibility]
+
+- id: "odin-advanced-html-css"
+  title: "The Odin Project: Advanced HTML and CSS"
+  short: "Odin: Advanced HTML/CSS"
+  provider: "The Odin Project"
+  type: "course"
+  url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/advanced-html-and-css"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "Follows the earlier Odin HTML and CSS lessons with animation, accessibility and responsive design, and ends with one project, a responsive homepage."
+  quality: 4
+  tags: [frontend, css-design, accessibility]
+  after: [odin-foundations-curriculum]
+
+- id: "odin-nodejs"
+  title: "The Odin Project: NodeJS"
+  short: "Odin: NodeJS"
+  provider: "The Odin Project"
+  type: "course"
+  url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 120
+  summary: "Express, PostgreSQL, authentication, an ORM, REST APIs and testing, with projects in most sections, ending with a social network that joins front and back end."
+  quality: 4
+  tags: [backend, full-stack, auth, javascript]
+
+- id: "odin-ruby-on-rails"
+  title: "The Odin Project: Ruby on Rails"
+  short: "Odin: Ruby on Rails"
+  provider: "The Odin Project"
+  type: "course"
+  url: "https://www.theodinproject.com/paths/full-stack-ruby-on-rails/courses/ruby-on-rails"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 140
+  summary: "Rails from routes and Active Record to forms, authentication, APIs, Turbo, Stimulus and mailers, with projects in most sections. Assumes the Odin Ruby and database courses."
+  quality: 4
+  tags: [backend, full-stack, databases]
+
+- id: "cert-microsoft-full-stack-developer-coursera"
+  title: "Microsoft Full-Stack Developer Professional Certificate"
+  short: "Microsoft Full-Stack Cert"
+  provider: "Microsoft (Coursera)"
+  type: "cert"
+  url: "https://www.coursera.org/professional-certificates/microsoft-full-stack-developer"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 417
+  summary: "Twelve courses on the .NET route to full stack: C#, front-end basics, Blazor, back-end APIs, data, security and CI/CD. Most of the coding projects are done with Microsoft Copilot."
+  quality: 4
+  tags: [full-stack, csharp, backend]
+
+- id: "cert-edx-w3cx-front-end-web-developer"
+  title: "Front-End Web Developer Professional Certificate"
+  short: "W3Cx Front-End Certificate"
+  provider: "W3Cx (edX)"
+  type: "cert"
+  url: "https://www.edx.org/certificates/professional-certificate/w3cx-front-end-web-developer"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 180
+  summary: "Five self-paced courses from the web standards body: CSS basics, HTML5 and CSS fundamentals, HTML5 coding practice, HTML5 apps and games, and JavaScript."
+  quality: 4
+  tags: [web-basics, frontend, css-design]
+
+# ---- HTML, CSS and browser APIs (8)
+- id: "webdev-learn-html"
+  title: "Learn HTML"
+  provider: "web.dev (Google)"
+  type: "course"
+  url: "https://web.dev/learn/html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 10
+  summary: "Twenty-odd short chapters on document structure, semantics, forms, tables, media, dialog and focus, with a check-your-understanding quiz."
+  quality: 4
+  tags: [web-basics, frontend]
+
+- id: "webdev-learn-responsive-design"
+  title: "Learn Responsive Design"
+  provider: "web.dev (Google)"
+  type: "course"
+  url: "https://web.dev/learn/design"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 8
+  summary: "Macro and micro layouts, fluid typography, responsive images, theming, accessibility and media features, ending in a quiz."
+  quality: 4
+  tags: [frontend, css-design, accessibility]
+
+- id: "mdn-learn-css-layout"
+  title: "CSS layout (MDN Learn)"
+  provider: "MDN Web Docs"
+  type: "course"
+  url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 15
+  summary: "Floats, positioning, flexbox, grid and media queries, with skill tests after the main topics and a marked-up challenge to lay out a page."
+  quality: 4
+  tags: [frontend, css-design]
+  after: [mdn-css-styling-basics]
+
+- id: "mdn-learn-client-side-apis"
+  title: "Client-side web APIs (MDN Learn)"
+  provider: "MDN Web Docs"
+  type: "course"
+  url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_APIs"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "Guided tutorials on what web APIs are, video and audio controls, drawing with canvas, client-side storage and third-party APIs, for people who already know DOM scripting and fetch."
+  quality: 4
+  tags: [frontend, javascript]
+
+- id: "mdn-webrtc-signaling-video-calling"
+  title: "Signaling and video calling"
+  short: "WebRTC video calling"
+  provider: "MDN Web Docs"
+  type: "tutorial"
+  url: "https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Signaling_and_video_calling"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Turns a WebSocket chat server into a two-way video call, showing the offer and answer exchange and how ICE candidates travel."
+  quality: 4
+  tags: [frontend, backend, javascript]
+
+- id: "webdev-sign-in-form-best-practices"
+  title: "Sign-in form best practices"
+  short: "Sign-in form best practice"
+  provider: "web.dev (Google)"
+  type: "article"
+  url: "https://web.dev/articles/sign-in-form-best-practices"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "A checklist with working code for login forms that suit phones, password managers and screen readers: labels, autocomplete values, show-password and errors."
+  quality: 4
+  tags: [frontend, auth, accessibility]
+
+- id: "webdev-payment-address-form-best-practices"
+  title: "Payment and address form best practices"
+  short: "Checkout form practice"
+  provider: "web.dev (Google)"
+  type: "article"
+  url: "https://web.dev/articles/payment-and-address-form-best-practices"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "How to build checkout forms people finish: guest checkout, international names and addresses, autofill, card fields and testing on real devices."
+  quality: 4
+  tags: [frontend, accessibility]
+
+- id: "webdev-passkey-form-autofill"
+  title: "Sign in with a passkey through form autofill"
+  short: "Passkey sign-in, autofill"
+  provider: "web.dev (Google)"
+  type: "tutorial"
+  url: "https://web.dev/articles/passkey-form-autofill"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Adds passkey login beside an existing password form with conditional UI, then verifies the signature on the server."
+  quality: 4
+  tags: [auth, frontend]
+  after: [webdev-passkey-registration]
+
+# ---- Practice: web (7)
+- id: "odin-javascript-exercises"
+  title: "The Odin Project: JavaScript Exercises"
+  short: "Odin JavaScript Exercises"
+  provider: "The Odin Project"
+  type: "practice"
+  url: "https://github.com/TheOdinProject/javascript-exercises"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 15
+  summary: "Small functions to write until the supplied Jest tests pass, from hello world to recursion, with a solution beside each exercise."
+  quality: 4
+  tags: [javascript, web-basics, testing]
+
+- id: "odin-css-exercises"
+  title: "The Odin Project: CSS Exercises"
+  short: "Odin CSS Exercises"
+  provider: "The Odin Project"
+  type: "practice"
+  url: "https://github.com/TheOdinProject/css-exercises"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 12
+  summary: "Broken or plain pages to fix until they match a target image: selectors, cascade, flexbox, positioning, grid and animation, with solutions."
+  quality: 4
+  tags: [css-design, web-basics, frontend]
+
+- id: "flexbox-froggy"
+  title: "Flexbox Froggy"
+  provider: "Codepip (Thomas Park)"
+  type: "practice"
+  url: "https://github.com/thomaspark/flexboxfroggy"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "A browser game that teaches flexbox by asking you to write the CSS that moves frogs to their lily pads, in many languages."
+  quality: 4
+  tags: [css-design, web-basics]
+
+- id: "grid-garden"
+  title: "Grid Garden"
+  provider: "Codepip (Thomas Park)"
+  type: "practice"
+  url: "https://github.com/thomaspark/gridgarden"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "A browser game for CSS grid: each level asks for the one rule that waters the carrots, moving from single lines to full templates."
+  quality: 4
+  tags: [css-design, web-basics]
+
+- id: "vuejs-challenges"
+  title: "Vue.js Challenges"
+  provider: "webfansplz"
+  type: "practice"
+  url: "https://github.com/webfansplz/vuejs-challenges"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "About 30 online exercises graded from warm-up to hard on reactivity, composables, directives and components, each opened in a Vue playground."
+  quality: 4
+  tags: [frontend, javascript]
+
+- id: "angular-challenges"
+  title: "Angular Challenges"
+  provider: "Thomas Laforge"
+  type: "practice"
+  url: "https://github.com/tomalaforge/angular-challenges"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "More than 60 real-repository exercises on Angular, signals, RxJS, forms, performance and testing, with other people's answers to compare."
+  quality: 4
+  tags: [frontend, typescript, testing]
+
+- id: "cypress-realworld-app"
+  title: "Cypress Real World App"
+  short: "Cypress Real World App"
+  provider: "Cypress"
+  type: "practice"
+  url: "https://github.com/cypress-io/cypress-realworld-app"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "A full payment app in React, Express and TypeScript with a large end-to-end, API and component test suite to read, break and extend."
+  quality: 4
+  tags: [testing, frontend, full-stack]
+
+# ---- Vue, Svelte and Angular (9)
+- id: "vue-interactive-tutorial"
+  title: "Vue.js Tutorial (interactive)"
+  short: "Vue interactive tutorial"
+  provider: "Vue.js"
+  type: "tutorial"
+  url: "https://vuejs.org/tutorial/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Short in-browser steps from declarative rendering and events to props, emits and slots. Needs HTML, CSS and JavaScript."
+  quality: 4
+  tags: [frontend, javascript]
+
+- id: "pinia-docs"
+  title: "Pinia documentation"
+  provider: "Vue.js"
+  type: "tutorial"
+  url: "https://github.com/vuejs/pinia/tree/v4/packages/docs"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "The state library for Vue: defining stores, state, getters, actions and plugins, then testing stores and composing them."
+  quality: 4
+  tags: [frontend, javascript, typescript]
+
+- id: "vue-router-docs"
+  title: "Vue Router guide"
+  provider: "Vue.js"
+  type: "tutorial"
+  url: "https://github.com/vuejs/router/tree/main/packages/docs/guide"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Client-side routing for Vue apps: dynamic and nested routes, navigation guards, lazy loading and data fetching."
+  quality: 4
+  tags: [frontend, javascript]
+
+- id: "nuxt-docs"
+  title: "Nuxt: Getting Started and guides"
+  short: "Nuxt documentation"
+  provider: "Nuxt"
+  type: "tutorial"
+  url: "https://github.com/nuxt/nuxt/tree/main/docs"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "The full-stack framework on top of Vue: file routing, rendering modes, data fetching, server routes, testing and deployment."
+  quality: 4
+  tags: [frontend, full-stack, backend]
+
+- id: "sveltekit-loading-data"
+  title: "SvelteKit: Loading data"
+  provider: "Svelte"
+  type: "article"
+  url: "https://svelte.dev/docs/kit/load"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "How universal and server load functions run, share data, stream promises and decide when to run again, and what that means for authentication checks."
+  quality: 4
+  tags: [frontend, full-stack]
+  after: [svelte-tutorial-source]
+
+- id: "svelte-testing"
+  title: "Svelte: Testing"
+  provider: "Svelte"
+  type: "article"
+  url: "https://svelte.dev/docs/svelte/testing"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Sets up Vitest for logic that uses runes and for components, then adds Storybook and Playwright end-to-end tests."
+  quality: 4
+  tags: [testing, frontend]
+
+- id: "angular-first-app"
+  title: "Build your first Angular app"
+  short: "First Angular app"
+  provider: "Angular"
+  type: "tutorial"
+  url: "https://angular.dev/tutorials/first-app"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "A lesson-by-lesson housing site covering components, inputs, templates, services, routing, forms and HTTP. Needs HTML, CSS and JavaScript, no Angular."
+  quality: 4
+  tags: [frontend, typescript]
+
+- id: "angular-unit-testing"
+  title: "Angular unit testing"
+  provider: "Angular"
+  type: "tutorial"
+  url: "https://angular.dev/guide/testing"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Tests components, services and pipes with the current Vitest default, in Node or a real browser, with coverage and CI settings."
+  quality: 4
+  tags: [testing, frontend, typescript]
+
+- id: "angular-runtime-performance"
+  title: "Angular runtime performance optimization"
+  short: "Angular runtime performance"
+  provider: "Angular"
+  type: "article"
+  url: "https://angular.dev/best-practices/runtime-performance"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "How change detection runs and how to do less of it: zoneless apps (the default since Angular 21), slow computations, skipping subtrees and, for older Zone.js apps, zone pollution."
+  quality: 4
+  tags: [web-performance, frontend]
+
+# ---- React, Next.js, state and design systems (5)
+- id: "redux-essentials-tutorial"
+  title: "Redux Essentials"
+  provider: "Redux"
+  type: "tutorial"
+  url: "https://github.com/reduxjs/redux/tree/master/docs/tutorials/essentials"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "Eight parts that build a small social feed with Redux Toolkit, React and TypeScript, ending with data fetching through RTK Query."
+  quality: 4
+  tags: [react, frontend, typescript]
+
+- id: "nextjs-authentication-guide"
+  title: "Next.js: Authentication"
+  short: "Next.js authentication"
+  provider: "Vercel"
+  type: "tutorial"
+  url: "https://nextjs.org/docs/app/guides/authentication"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Builds sign-up, sessions and authorization in the App Router, with cookie and database sessions and a data access layer."
+  quality: 4
+  tags: [auth, react, full-stack]
+
+- id: "intro-to-storybook-tutorial"
+  title: "Intro to Storybook"
+  provider: "Chromatic"
+  type: "tutorial"
+  url: "https://github.com/chromaui/learnstorybook.com/tree/master/content/intro-to-storybook"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Builds a task list interface one component at a time, in React, Vue, Angular, Svelte or React Native, with data, tests and deployment."
+  quality: 4
+  tags: [frontend, react, testing]
+
+- id: "ui-testing-handbook"
+  title: "UI Testing Handbook"
+  provider: "Chromatic"
+  type: "book"
+  url: "https://github.com/chromaui/learnstorybook.com/tree/master/content/ui-testing-handbook"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "A worked testing workflow for component interfaces: visual, composition, interaction, accessibility and user-flow tests, then automation in CI."
+  quality: 4
+  tags: [testing, frontend, accessibility]
+
+- id: "msw-docs"
+  title: "Mock Service Worker documentation"
+  short: "Mock Service Worker docs"
+  provider: "MSW"
+  type: "tutorial"
+  url: "https://github.com/mswjs/mswjs.io/tree/main/src/content/docs"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Intercepts HTTP, GraphQL, WebSocket and server-sent events at the network level so one set of mocks serves tests, development and demos."
+  quality: 4
+  tags: [testing, frontend, api-design]
+
+# ---- Accessibility (1)
+- id: "w3c-wai-tutorials"
+  title: "Web Accessibility Tutorials"
+  short: "W3C WAI Tutorials"
+  provider: "W3C Web Accessibility Initiative"
+  type: "tutorial"
+  url: "https://github.com/w3c/wai-website/tree/main/pages/design-develop/tutorials"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "Code patterns with explanations for page structure, menus, images, tables, forms and carousels that work with assistive technology."
+  quality: 4
+  tags: [accessibility, frontend]
+
+# ---- Back ends: Node, Python and hypermedia (6)
+- id: "nodejs-test-runner-guide"
+  title: "Using Node.js's test runner"
+  short: "Node.js test runner"
+  provider: "Node.js"
+  type: "tutorial"
+  url: "https://nodejs.org/learn/test-runner/using-test-runner"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Sets up the built-in node:test runner for real projects: shared setup, generated cases, snapshots, service workers and UI tests."
+  quality: 4
+  tags: [testing, backend, javascript]
+
+- id: "mdn-django-local-library"
+  title: "Django Web Framework (MDN Learn)"
+  short: "MDN Django course"
+  provider: "MDN Web Docs"
+  type: "course"
+  url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/Django"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 25
+  summary: "Builds and deploys a library catalogue: models, admin, views, sessions, login, forms and tests, then asks for a small blog as assessment."
+  quality: 4
+  tags: [backend, python, databases]
+
+- id: "flask-tutorial-flaskr"
+  title: "Flask Tutorial (Flaskr)"
+  provider: "Pallets"
+  type: "tutorial"
+  url: "https://github.com/pallets/flask/tree/main/docs/tutorial"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 8
+  summary: "Builds a blog with registration, login and post editing in Flask and SQLite, then adds tests, packaging and deployment. Assumes basic Python."
+  quality: 4
+  tags: [backend, python, databases]
+
+- id: "tdd-with-python-obey-the-testing-goat"
+  title: "Test-Driven Development with Python, 3rd edition"
+  short: "TDD with Python"
+  provider: "Harry Percival"
+  type: "book"
+  url: "https://github.com/hjwp/Book-TDD-Web-Dev-Python"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  note: "This is the book's source. The author asks people to read the free formatted edition at obeythetestinggoat.com; O'Reilly sells the print version."
+  estHours: 60
+  summary: "A whole Django to-do site grown test-first over 27 chapters, including browser tests, mocking, Docker deployment, authentication and CI."
+  quality: 4
+  tags: [testing, backend, python]
+
+- id: "hypermedia-systems-book"
+  title: "Hypermedia Systems"
+  provider: "Carson Gross, Adam Stepinski and Deniz Aksimsek"
+  type: "book"
+  url: "https://github.com/bigskysoftware/hypermedia-systems-book"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 25
+  summary: "Builds a contacts app first as plain HTML, then with htmx and a hypermedia mobile client, and argues where this beats a JSON single-page app."
+  quality: 4
+  tags: [backend, full-stack, architecture]
+
+- id: "hotwire-turbo-handbook"
+  title: "Turbo Handbook"
+  provider: "Hotwire (37signals)"
+  type: "book"
+  url: "https://github.com/hotwired/turbo-site/tree/main/_source/handbook"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "How Turbo Drive, Frames and Streams update pages with server-rendered HTML, used by default in Rails but not tied to it."
+  quality: 4
+  tags: [frontend, backend]
+
+# ---- Back ends: Java and Kotlin (7)
+- id: "spring-boot-first-app"
+  title: "Building an Application with Spring Boot"
+  short: "First Spring Boot app"
+  provider: "Spring"
+  type: "tutorial"
+  url: "https://spring.io/guides/gs/spring-boot"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Generates, runs and tests a first web application, then adds the Actuator endpoints. Needs basic Java."
+  quality: 4
+  tags: [backend, java]
+
+- id: "spring-testing-web-layer"
+  title: "Testing the Web Layer"
+  provider: "Spring"
+  type: "tutorial"
+  url: "https://spring.io/guides/gs/testing-web/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Tests one controller first with the full server running, then with only the web layer and mocks, so the trade-off is easy to see."
+  quality: 4
+  tags: [testing, backend, java]
+
+- id: "spring-rest-tutorial"
+  title: "Building REST Services with Spring"
+  short: "REST services with Spring"
+  provider: "Spring"
+  type: "tutorial"
+  url: "https://github.com/spring-guides/tut-rest"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Starts with a payroll service that is only JSON over HTTP, then adds hypermedia links with Spring HATEOAS, changes that do not break old clients, and links that depend on an order's state."
+  quality: 4
+  tags: [api-design, backend, java]
+
+- id: "spring-social-login-oauth2"
+  title: "Social Login with Spring Boot and OAuth 2.0"
+  short: "Spring social login"
+  provider: "Spring"
+  type: "tutorial"
+  url: "https://github.com/spring-guides/tut-spring-boot-oauth2"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Adds GitHub sign-in to a small app, then logout, a second provider, a welcome page and error handling, one runnable step at a time."
+  quality: 4
+  tags: [auth, backend, java]
+
+- id: "spring-uploading-files"
+  title: "Uploading Files"
+  short: "Spring file uploads"
+  provider: "Spring"
+  type: "tutorial"
+  url: "https://spring.io/guides/gs/uploading-files"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Accepts multipart uploads, stores and lists the files, sets size limits and tests the controller."
+  quality: 4
+  tags: [backend, java]
+
+- id: "kotlin-spring-boot-tutorial"
+  title: "Get started with Spring Boot and Kotlin"
+  short: "Spring Boot with Kotlin"
+  provider: "JetBrains (Kotlin)"
+  type: "tutorial"
+  url: "https://kotlinlang.org/docs/jvm-get-started-spring-boot.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "Creates a small Kotlin web service step by step and adds a database, introducing the language features you meet on the way."
+  quality: 4
+  tags: [backend, kotlin, databases]
+
+- id: "ktor-restful-api-tutorial"
+  title: "How to create RESTful APIs in Kotlin with Ktor"
+  short: "REST APIs with Ktor"
+  provider: "JetBrains (Ktor)"
+  type: "tutorial"
+  url: "https://github.com/ktorio/ktor-documentation/blob/main/topics/server-create-restful-apis.topic"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Builds a task manager service that returns JSON, with routing, serialization, a small front end and unit tests."
+  quality: 4
+  tags: [backend, kotlin, api-design]
+
+# ---- Back ends: .NET (5)
+- id: "ms-aspnet-core-beginners-path"
+  title: "Build web apps with ASP.NET Core for beginners"
+  short: "ASP.NET Core beginners"
+  provider: "Microsoft Learn"
+  type: "course"
+  url: "https://learn.microsoft.com/en-us/training/paths/aspnet-core-web-app/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "Five modules with no prerequisites: first C# code, a first web page, accessibility basics, a Razor Pages interface and a CRUD web API."
+  quality: 4
+  tags: [backend, csharp, web-basics]
+
+- id: "ms-blazor-learning-path"
+  title: "Build web apps with Blazor"
+  short: "Blazor learning path"
+  provider: "Microsoft Learn"
+  type: "course"
+  url: "https://learn.microsoft.com/en-us/training/paths/build-web-apps-with-blazor/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 7
+  summary: "Eight modules from a first component to routing, forms, validation and reusable libraries, including a to-do list and a Connect Four game."
+  quality: 4
+  tags: [frontend, csharp, full-stack]
+
+- id: "ms-aspnet-mvc-tutorial"
+  title: "Get started with ASP.NET Core MVC"
+  short: "ASP.NET Core MVC tutorial"
+  provider: "Microsoft Learn"
+  type: "tutorial"
+  url: "https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-mvc-app/start-mvc"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "A multi-part tutorial that builds a movie catalogue with controllers, views, a database, search and validation."
+  quality: 4
+  tags: [backend, csharp, databases]
+
+- id: "ms-signalr-tutorial"
+  title: "Tutorial: Get started with ASP.NET Core SignalR"
+  short: "SignalR chat tutorial"
+  provider: "Microsoft Learn"
+  type: "tutorial"
+  url: "https://learn.microsoft.com/en-us/aspnet/core/tutorials/signalr"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Builds a small chat app: a hub on the server, a JavaScript client and live messages to every connected browser."
+  quality: 4
+  tags: [backend, csharp]
+
+- id: "ms-aspnet-integration-tests"
+  title: "Integration tests in ASP.NET Core"
+  short: "ASP.NET integration tests"
+  provider: "Microsoft Learn"
+  type: "tutorial"
+  url: "https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Runs the whole app in memory with WebApplicationFactory, swaps services and the database, and tests forms and pages that need sign-in."
+  quality: 4
+  tags: [testing, backend, csharp]
+
+# ---- Back ends: Go, Rails and Laravel; uploads (6)
+- id: "rails-sign-up-and-settings"
+  title: "Rails Guides: Sign Up and Settings"
+  short: "Rails: sign up, settings"
+  provider: "Ruby on Rails"
+  type: "tutorial"
+  url: "https://guides.rubyonrails.org/sign_up_and_settings.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Continues the Getting Started store with sign-up, rate limiting, password and profile editing, account deletion, email changes and admin users."
+  quality: 4
+  tags: [auth, backend]
+  after: [rails-getting-started-guide]
+
+- id: "rails-testing-guide"
+  title: "Testing Rails Applications"
+  short: "Rails testing guide"
+  provider: "Ruby on Rails"
+  type: "tutorial"
+  url: "https://guides.rubyonrails.org/testing.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Every kind of Rails test with examples: models, controllers, integration, system, mailers and jobs, plus fixtures and parallel runs."
+  quality: 4
+  tags: [testing, backend]
+
+- id: "rails-caching-guide"
+  title: "Caching with Rails"
+  short: "Rails caching guide"
+  provider: "Ruby on Rails"
+  type: "tutorial"
+  url: "https://guides.rubyonrails.org/caching_with_rails.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Low-level, fragment and nested caching, conditional GET and SQL caching, then Solid Cache (the default store) and the other cache stores, with their settings."
+  quality: 4
+  tags: [performance, backend]
+
+- id: "laravel-from-scratch-bootcamp"
+  title: "Learn Laravel from Scratch [FULL BOOTCAMP COURSE]"
+  short: "Laravel from Scratch"
+  provider: "Laravel"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=MOLZOXqaomM"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  note: "YouTube would not show the running time; the hours are a guess."
+  estHours: 5
+  summary: "The Laravel team's own full beginner video course, on its official YouTube channel."
+  quality: 4
+  tags: [backend, full-stack]
+
+- id: "livewire-docs"
+  title: "Livewire documentation"
+  provider: "Livewire"
+  type: "tutorial"
+  url: "https://github.com/livewire/livewire/tree/4.x/docs"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "Builds reactive Laravel interfaces in PHP and Blade, from a validated post form to lazy loading, uploads and testing."
+  quality: 4
+  tags: [full-stack, frontend, backend]
+
+- id: "tus-resumable-upload-protocol"
+  title: "tus: resumable upload protocol 1.0"
+  short: "tus resumable uploads"
+  provider: "tus"
+  type: "article"
+  url: "https://github.com/tus/tus-resumable-upload-protocol/blob/main/protocol.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "An open specification for file uploads over HTTP that survive dropped connections: offsets, creation, checksums, expiry and joining parts."
+  quality: 4
+  reference: true
+  tags: [api-design, backend]
+
+# ---- Android (3)
+- id: "android-compose-layouts-codelab"
+  title: "Basic layouts in Compose"
+  short: "Compose layouts codelab"
+  provider: "Android Developers"
+  type: "tutorial"
+  url: "https://developer.android.com/codelabs/jetpack-compose-layouts"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Turns a designer's mock-up into working screens with modifiers, rows, lazy lists and a navigation bar."
+  quality: 4
+  tags: [android, mobile, kotlin]
+
+- id: "android-architecture-recommendations"
+  title: "Recommendations for Android architecture"
+  short: "Android architecture rules"
+  provider: "Android Developers"
+  type: "article"
+  url: "https://developer.android.com/topic/architecture/recommendations"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "The official best practices as tables graded from strongly recommended to optional: layers, ViewModels, lifecycle, injection, testing and naming."
+  quality: 4
+  reference: true
+  tags: [android, architecture]
+
+- id: "android-play-billing-integration"
+  title: "Integrate the Google Play Billing Library into your app"
+  short: "Play Billing integration"
+  provider: "Android Developers"
+  type: "tutorial"
+  url: "https://developer.android.com/google/play/billing/integrate"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "The life of a purchase in code: connect, show products, launch the flow, verify, grant and acknowledge, including pending payments."
+  quality: 4
+  tags: [android, mobile]
+
+# ---- Testing and controlling phones you own (15)
+- id: "android-build-managed-devices"
+  title: "Scale your tests with build-managed devices"
+  short: "Gradle managed devices"
+  provider: "Android Developers"
+  type: "tutorial"
+  url: "https://developer.android.com/studio/test/managed-devices"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Declares emulators or remote phones in Gradle, groups and shards them, and uses slimmed test images for steadier CI runs."
+  quality: 4
+  tags: [phone-automation, testing, android, ci-cd]
+
+- id: "android-emulator-command-line"
+  title: "Start the emulator from the command line"
+  short: "Emulator command line"
+  provider: "Android Developers"
+  type: "article"
+  url: "https://developer.android.com/studio/run/emulator-commandline"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  note: "Google marks the emulator tool as deprecated: for new scripts use the Android CLI command android emulator, shown at the top of the page."
+  estHours: 0
+  summary: "Options for the older emulator command (snapshots, network speed, headless runs), with a pointer to the Android CLI commands that now create, start and stop virtual phones from scripts."
+  quality: 4
+  reference: true
+  tags: [phone-automation, android]
+
+- id: "android-dumpsys"
+  title: "dumpsys"
+  provider: "Android Developers"
+  type: "article"
+  url: "https://developer.android.com/tools/dumpsys"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Reads the state of Android's system services over adb: input, frame timing, network, battery and memory, and how to interpret each report."
+  quality: 4
+  reference: true
+  tags: [phone-automation, debugging, android]
+
+- id: "android-device-streaming"
+  title: "Android Device Streaming, powered by Firebase"
+  short: "Android Device Streaming"
+  provider: "Android Developers"
+  type: "tool"
+  url: "https://developer.android.com/studio/run/android-device-streaming"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  note: "Usage beyond the monthly no-cost minutes may be billed."
+  estHours: 1
+  summary: "Runs and debugs your app on real phones in Google's data centres from Android Studio, with a monthly no-cost allowance."
+  quality: 4
+  tags: [phone-automation, android, testing]
+
+- id: "appium-quickstart"
+  title: "Appium: Getting Started"
+  short: "Appium quickstart"
+  provider: "Appium"
+  type: "tutorial"
+  url: "https://appium.io/docs/en/latest/quickstart/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Installs the server and the UiAutomator2 driver, then writes and runs a first phone test in JavaScript, Python, Java, Ruby or .NET."
+  quality: 4
+  tags: [phone-automation, testing, android]
+  alternatives: [maestro-mobile-testing]
+
+- id: "appium-automating-gestures"
+  title: "Appium: Automating Gestures"
+  short: "Appium gestures guide"
+  provider: "Appium"
+  type: "tutorial"
+  url: "https://appium.io/docs/en/latest/guides/gestures/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Code for double tap, long press, drag, swipe and pinch through the W3C Actions API, in JavaScript, Java, Python, Ruby and C#."
+  quality: 4
+  tags: [phone-automation, testing]
+
+- id: "appium-xcuitest-driver-docs"
+  title: "Appium XCUITest driver documentation"
+  short: "Appium XCUITest driver"
+  provider: "Appium"
+  type: "tutorial"
+  url: "https://github.com/appium/appium-xcuitest-driver/tree/master/docs"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "Automates iPhones, iPads and simulators you control: signing WebDriverAgent for a real device, locators, gestures, web views and parallel runs."
+  quality: 4
+  tags: [phone-automation, ios, testing]
+
+- id: "appium-inspector"
+  title: "Appium Inspector"
+  provider: "Appium"
+  type: "tool"
+  url: "https://github.com/appium/appium-inspector"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "A graphical view of the screen a phone is showing: pick an element to see its attributes and how a test can find it."
+  quality: 4
+  tags: [phone-automation, testing]
+
+- id: "openatx-uiautomator2"
+  title: "uiautomator2 (Python)"
+  provider: "openatx"
+  type: "repo"
+  url: "https://github.com/openatx/uiautomator2"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Drives an Android phone connected over adb from Python: start apps, find elements, tap, type, use the clipboard and take screenshots."
+  quality: 4
+  tags: [phone-automation, python, android]
+
+- id: "devicefarmer-stf"
+  title: "DeviceFarmer STF (Smartphone Test Farm)"
+  short: "STF device farm"
+  provider: "DeviceFarmer"
+  type: "repo"
+  url: "https://github.com/DeviceFarmer/stf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  note: "The default setup uses mock sign-in over HTTP; its docs say to keep it on an isolated test network."
+  estHours: 10
+  summary: "Self-hosted device farm: view and control your own shelf of Android phones from a browser, with remote adb, booking and a REST API. Support for iPhones and iPads is experimental."
+  quality: 4
+  tags: [phone-automation, android, testing]
+
+- id: "aws-device-farm-getting-started"
+  title: "Getting started with Device Farm"
+  short: "AWS Device Farm start"
+  provider: "AWS"
+  type: "tutorial"
+  url: "https://docs.aws.amazon.com/devicefarm/latest/developerguide/getting-started.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "paid"
+  note: "Paid"
+  estHours: 2
+  summary: "Uploads an app, picks real phones and runs an automated test on them in the cloud, then opens the results for each device."
+  quality: 4
+  tags: [phone-automation, testing]
+
+- id: "google-mobly-tutorial"
+  title: "Getting started with Mobly"
+  provider: "Google"
+  type: "tutorial"
+  url: "https://github.com/google/mobly/blob/master/docs/tutorial.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Python tests that coordinate several phones at once, such as sending from one and receiving on another, starting from a hello-world toast."
+  quality: 4
+  tags: [phone-automation, testing, python]
+
+- id: "facebook-idb"
+  title: "idb: iOS development bridge"
+  short: "idb for iOS"
+  provider: "Meta"
+  type: "repo"
+  url: "https://github.com/facebook/idb"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "A command line for iOS simulators and devices: install and launch apps, tap and type, and run tests, locally or across a lab of machines."
+  quality: 4
+  tags: [phone-automation, ios, testing]
+
+- id: "wix-detox"
+  title: "Detox"
+  provider: "Wix"
+  type: "repo"
+  url: "https://github.com/wix/Detox"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "End-to-end tests for React Native that wait for the app to go idle instead of sleeping, with guides to setup, mocking and CI."
+  quality: 4
+  tags: [phone-automation, react, testing, mobile]
+
+# ---- Building an assistant on your own phone (6)
+- id: "aosp-voice-interaction-guide"
+  title: "Voice interaction: app development (Android Automotive)"
+  short: "Build a voice assistant app"
+  provider: "Android Open Source Project"
+  type: "tutorial"
+  url: "https://source.android.com/docs/automotive/voice/voice_interaction_guide/app_development"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  note: "Written for cars. VoiceInteractionService and VoiceInteractionSession also exist on phones, but the CarVoiceInteractionSession helper and the system signature permissions do not apply to an app you install yourself."
+  estHours: 8
+  summary: "Official walk-through of a full assistant app: service and session classes, manifest, permissions, setup flow and the voice panel."
+  quality: 4
+  tags: [voice-assistant, android]
+  after: [android-voice-interaction-service]
+
+- id: "android-rolemanager"
+  title: "RoleManager"
+  short: "Android RoleManager"
+  provider: "Android Developers"
+  type: "article"
+  url: "https://developer.android.com/reference/android/app/role/RoleManager"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "The API for asking the user to make your app the default assistant, browser, dialler or home screen, and checking whether it holds the role."
+  quality: 4
+  reference: true
+  tags: [voice-assistant, android]
+
+- id: "android-recognitionservice"
+  title: "RecognitionService"
+  short: "Android RecognitionService"
+  provider: "Android Developers"
+  type: "article"
+  url: "https://developer.android.com/reference/android/speech/RecognitionService"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "The base class for supplying your own speech recogniser to Android, so an on-device model can serve the whole phone."
+  quality: 4
+  reference: true
+  tags: [voice-assistant, on-device-ai, android]
+
+- id: "litert-lm-voice-assistant-sample"
+  title: "Voice assistant on Android with LiteRT and LiteRT-LM"
+  short: "Offline voice assistant"
+  provider: "Google AI Edge"
+  type: "repo"
+  url: "https://github.com/google-ai-edge/litert-samples/tree/main/samples/litert_lm/voice_assistant"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  note: "Downloads 2.81 GB of models; needs Android 12 or later."
+  estHours: 12
+  summary: "A complete offline assistant to study and change: speech recognition, a Gemma model that calls tools such as setting alarms, and spoken replies."
+  quality: 4
+  tags: [voice-assistant, on-device-ai, agents, android]
+
+- id: "home-assistant-android"
+  title: "Home Assistant companion app for Android"
+  short: "Home Assistant Android"
+  provider: "Home Assistant"
+  type: "repo"
+  url: "https://github.com/home-assistant/android"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 15
+  summary: "A shipping Kotlin app that can be the phone's default assistant; its assist package shows the voice service, session, wake word and recogniser with tests."
+  quality: 4
+  tags: [voice-assistant, android, kotlin]
+
+- id: "google-talkback-source"
+  title: "TalkBack source code"
+  short: "TalkBack source"
+  provider: "Google"
+  type: "repo"
+  url: "https://github.com/google/talkback"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 12
+  summary: "The screen reader blind Android users rely on, as open source: a full-scale example of an accessibility service, gestures and speech feedback."
+  quality: 4
+  tags: [accessibility, android]
+
+# ---- iOS (8)
+- id: "wwdc22-swiftui-navigation-cookbook"
+  title: "The SwiftUI cookbook for navigation (WWDC22)"
+  short: "SwiftUI navigation cookbook"
+  provider: "Apple"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2022/10054/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Value-based navigation with stacks and split views, deep links and restoring where the user was, as three worked recipes."
+  quality: 4
+  tags: [ios, swift, mobile]
+
+- id: "wwdc24-swiftui-accessibility"
+  title: "Catch up on accessibility in SwiftUI (WWDC24)"
+  short: "SwiftUI accessibility"
+  provider: "Apple"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2024/10073/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "How assistive technologies read a SwiftUI view, and how to label, combine and add actions so an app works through them."
+  quality: 4
+  tags: [accessibility, ios, swift]
+
+- id: "wwdc21-storekit-2"
+  title: "Meet StoreKit 2 (WWDC21)"
+  short: "Meet StoreKit 2"
+  provider: "Apple"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2021/10114/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  note: "Watch WWDC25 session 241 afterwards for later changes."
+  estHours: 0.75
+  summary: "In-app purchases and subscriptions with async Swift: products, signed transactions, entitlements and subscription status."
+  quality: 4
+  tags: [ios, swift]
+
+- id: "wwdc22-meet-passkeys"
+  title: "Meet passkeys (WWDC22)"
+  short: "Meet passkeys (Apple)"
+  provider: "Apple"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2022/10092/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "How passkeys replace passwords in apps and on the web, AutoFill-assisted sign-in, and why they resist phishing."
+  quality: 4
+  tags: [auth, ios, swift]
+
+- id: "wwdc24-app-intents-core-features"
+  title: "Bring your app's core features to users with App Intents (WWDC24)"
+  short: "App Intents core features"
+  provider: "Apple"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2024/10210/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Explains why an app's main actions belong across the system, then builds them with intents, entities and queries."
+  quality: 4
+  tags: [ios, swift, voice-assistant]
+
+- id: "wwdc18-ios-memory-deep-dive"
+  title: "iOS Memory Deep Dive (WWDC18)"
+  short: "iOS memory deep dive"
+  provider: "Apple"
+  type: "lectures"
+  url: "https://developer.apple.com/videos/play/wwdc2018/416/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.9
+  summary: "What counts toward an app's footprint, why images cost so much, and how to find the cause with memory graphs and command-line tools."
+  quality: 4
+  tags: [performance, ios, debugging]
+
+- id: "apple-instruments-tutorials"
+  title: "Instruments Tutorials"
+  short: "Apple Instruments tutorial"
+  provider: "Apple"
+  type: "tutorial"
+  url: "https://developer.apple.com/tutorials/instruments"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.6
+  summary: "A hands-on lesson in finding, measuring and fixing hangs in a sample app with the Instruments profiler."
+  quality: 4
+  tags: [performance, ios, debugging]
+
+- id: "ice-cubes-app"
+  title: "Ice Cubes for Mastodon"
+  short: "Ice Cubes (SwiftUI app)"
+  provider: "Thomas Ricouard"
+  type: "repo"
+  url: "https://github.com/Dimillian/IceCubesApp"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 15
+  summary: "A SwiftUI social client sold on the App Store, split into Swift packages for network, timeline, media and design, useful to read after a first app."
+  quality: 4
+  tags: [ios, swift, architecture]
+
+# ---- Flutter (8)
+- id: "flutter-build-layout-tutorial"
+  title: "Build a Flutter layout"
+  short: "Build a Flutter layout"
+  provider: "Flutter"
+  type: "tutorial"
+  url: "https://docs.flutter.dev/ui/layout/tutorial"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Breaks one screen into rows and columns on paper, then writes each part as a widget until it matches."
+  quality: 4
+  tags: [mobile, frontend]
+
+- id: "flutter-understanding-constraints"
+  title: "Understanding constraints"
+  short: "Flutter constraints"
+  provider: "Flutter"
+  type: "tutorial"
+  url: "https://docs.flutter.dev/ui/layout/constraints"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Constraints go down, sizes go up, parent sets position: 29 runnable examples that explain why a Flutter box is the size it is."
+  quality: 4
+  tags: [mobile, frontend]
+
+- id: "flutter-simple-state-management"
+  title: "Simple app state management"
+  short: "Flutter simple state"
+  provider: "Flutter"
+  type: "tutorial"
+  url: "https://docs.flutter.dev/data-and-backend/state-mgmt/simple"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1.5
+  summary: "Explains lifting state up with a small shop, then shares the cart between screens using ChangeNotifier and provider."
+  quality: 4
+  tags: [mobile, frontend]
+
+- id: "flutter-integration-tests"
+  title: "Flutter: Check app functionality with an integration test"
+  short: "Flutter integration tests"
+  provider: "Flutter"
+  type: "tutorial"
+  url: "https://docs.flutter.dev/testing/integration-tests"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Writes a test that taps a real app and runs it on desktop, a phone, a browser or Firebase Test Lab."
+  quality: 4
+  tags: [testing, mobile]
+
+- id: "flutter-platform-channels"
+  title: "Write platform-specific code with platform channels"
+  short: "Flutter platform channels"
+  provider: "Flutter"
+  type: "tutorial"
+  url: "https://docs.flutter.dev/platform-integration/platform-channels"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 3
+  summary: "Calls Kotlin, Swift, C++ and C code from Dart to read the battery level, then does it again with type-safe generated code."
+  quality: 4
+  tags: [mobile, android, ios]
+
+- id: "inside-flutter"
+  title: "Inside Flutter"
+  provider: "Flutter"
+  type: "article"
+  url: "https://docs.flutter.dev/resources/inside-flutter"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.5
+  summary: "One of the founding engineers on the algorithms that make thousands of small widgets cheap: sublinear layout, linear reconciliation and tree surgery."
+  quality: 4
+  tags: [mobile, performance, architecture]
+
+- id: "flutter-samples-repo"
+  title: "Flutter samples"
+  provider: "Flutter"
+  type: "repo"
+  url: "https://github.com/flutter/samples"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  note: "The team still fixes these samples but says it is mostly not adding new ones."
+  estHours: 10
+  summary: "The team's maintained collection of small complete apps, each showing one thing: navigation, platform views, testing, animation or architecture."
+  quality: 4
+  tags: [mobile, frontend]
+
+- id: "bloc-library-tutorials"
+  title: "Bloc library: tutorials"
+  short: "Bloc tutorials (Flutter)"
+  provider: "Felix Angelov"
+  type: "tutorial"
+  url: "https://github.com/felangel/bloc/tree/master/docs/src/content/docs/tutorials"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "Builds a counter, timer, infinite list, login, weather and to-do app with the Bloc pattern, with tests and a layered structure."
+  quality: 4
+  tags: [mobile, architecture, testing]
+
+# ---- React Native (6)
+- id: "react-native-learn-the-basics"
+  title: "React Native: Learn the Basics"
+  short: "React Native basics"
+  provider: "React Native"
+  type: "tutorial"
+  url: "https://reactnative.dev/docs/tutorial"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Components, props and state in a live editor that runs in the browser, for people who have some JavaScript and no phone setup yet."
+  quality: 4
+  tags: [mobile, react]
+
+- id: "cert-meta-react-native-specialization"
+  title: "Meta React Native Specialization"
+  short: "Meta React Native"
+  provider: "Meta (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/meta-react-native"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "paid"
+  note: "Paid"
+  estHours: 190
+  summary: "Eight beginner courses from programming and version control through React basics to a React Native app and a portfolio project."
+  quality: 4
+  tags: [mobile, react, javascript]
+
+- id: "react-navigation-docs"
+  title: "React Navigation: fundamentals and guides"
+  short: "React Navigation docs"
+  provider: "React Navigation"
+  type: "tutorial"
+  url: "https://github.com/react-navigation/react-navigation.github.io/tree/main/versioned_docs/version-7.x"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Moving between screens in React Native: stacks, tabs, parameters, deep links, auth flows and testing."
+  quality: 4
+  tags: [mobile, react]
+
+- id: "react-native-fabric-components"
+  title: "React Native: Native Components"
+  short: "RN native components"
+  provider: "React Native"
+  type: "tutorial"
+  url: "https://reactnative.dev/docs/fabric-native-components-introduction"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 5
+  summary: "Wraps the platform web view for Android and iOS as one typed component, covering the spec, code generation and both native sides."
+  quality: 4
+  tags: [mobile, react, android, ios]
+
+- id: "reanimated-docs"
+  title: "React Native Reanimated documentation"
+  short: "Reanimated docs"
+  provider: "Software Mansion"
+  type: "tutorial"
+  url: "https://github.com/software-mansion/react-native-reanimated/tree/main/docs/docs-reanimated/docs"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Animations and gestures that run off the JavaScript thread: first animation, modifiers, gestures, worklets, performance and testing."
+  quality: 4
+  tags: [mobile, react, performance]
+
+- id: "react-native-testing-library-docs"
+  title: "React Native Testing Library documentation"
+  short: "RN Testing Library docs"
+  provider: "Callstack"
+  type: "tutorial"
+  url: "https://github.com/callstack/react-native-testing-library/tree/main/website/docs/14.x"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Component tests that act as a user does: how to query, user events, async code, network mocks and the mistakes people make most."
+  quality: 4
+  tags: [testing, mobile, react]
+
+# ---- Kotlin Multiplatform (4)
+- id: "compose-multiplatform-time-zone-app"
+  title: "Fully shared code: Time zone picker app"
+  short: "Compose Multiplatform app"
+  provider: "JetBrains (Kotlin)"
+  type: "tutorial"
+  url: "https://kotlinlang.org/docs/multiplatform/compose-multiplatform-new-project.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Writes one interface in Compose Multiplatform and runs it on Android, iOS, desktop and web, adding input, a shared date library and images."
+  quality: 4
+  tags: [kotlin, mobile, desktop]
+
+- id: "kmp-existing-android-app-ios"
+  title: "Make your Android application work on iOS"
+  short: "Share Android code on iOS"
+  provider: "JetBrains (Kotlin)"
+  type: "tutorial"
+  url: "https://kotlinlang.org/docs/multiplatform/multiplatform-integrate-in-existing-app.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "Takes a small Android login app, moves its logic into a shared module and uses it from a new iOS project."
+  quality: 4
+  tags: [kotlin, mobile, android, ios]
+
+- id: "kmp-testing-tutorial"
+  title: "Test your multiplatform app"
+  short: "Test a KMP app"
+  provider: "JetBrains (Kotlin)"
+  type: "tutorial"
+  url: "https://kotlinlang.org/docs/multiplatform/multiplatform-run-tests.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Writes tests once for shared code and again for platform parts, runs them on every target and reads the combined report."
+  quality: 4
+  tags: [testing, kotlin, mobile]
+
+- id: "kotlinconf-app"
+  title: "KotlinConf app"
+  provider: "JetBrains"
+  type: "repo"
+  url: "https://github.com/JetBrains/kotlinconf-app"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 10
+  summary: "The conference's own app: shared Compose interface on Android, iOS, desktop and web with a Ktor back end, good for reading a real project layout."
+  quality: 4
+  tags: [kotlin, mobile, full-stack]
+
+# ---- Desktop apps (8)
+- id: "electron-process-model"
+  title: "Electron: Process Model"
+  short: "Electron process model"
+  provider: "Electron"
+  type: "article"
+  url: "https://github.com/electron/electron/blob/main/docs/tutorial/process-model.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "What the main, renderer, preload and utility processes each do and may touch, the idea every other Electron topic rests on."
+  quality: 4
+  tags: [desktop, javascript, architecture]
+
+- id: "electron-ipc-tutorial"
+  title: "Electron: Inter-Process Communication"
+  short: "Electron IPC"
+  provider: "Electron"
+  type: "tutorial"
+  url: "https://github.com/electron/electron/blob/main/docs/tutorial/ipc.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Four working patterns for passing messages between window and system code, one way, two way and between windows, without exposing too much."
+  quality: 4
+  tags: [desktop, javascript]
+  after: [electron-process-model]
+
+- id: "tauri-learn-tutorials"
+  title: "Tauri: Learn"
+  short: "Tauri tutorials"
+  provider: "Tauri"
+  type: "tutorial"
+  url: "https://github.com/tauri-apps/tauri-docs/tree/v2/src/content/docs/learn"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Short builds for common desktop needs: splash screen, system tray, menus, custom title bar, a Node sidecar and plugin permissions."
+  quality: 4
+  tags: [desktop, frontend]
+
+- id: "qt-widgets-notepad-tutorial"
+  title: "Qt Widgets: Notepad tutorial"
+  short: "Qt Notepad tutorial"
+  provider: "The Qt Company"
+  type: "tutorial"
+  url: "https://github.com/qt/qtbase/tree/dev/examples/widgets/tutorials/notepad"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Builds a small text editor in C++ that opens, saves and prints files. Needs basic C++."
+  quality: 4
+  tags: [desktop]
+
+- id: "qt-quick-alarms-tutorial"
+  title: "Getting Started programming with Qt Quick: An Alarm Application"
+  short: "Qt Quick Alarms tutorial"
+  provider: "The Qt Company"
+  type: "tutorial"
+  url: "https://github.com/qt/qtdoc/blob/dev/doc/src/getting-started/gettingstartedqml.qdoc"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Builds an alarm clock app in QML with Qt Quick Controls: a list, delegates, a model and dialogs to add and edit."
+  quality: 4
+  tags: [desktop, mobile]
+
+- id: "pyside6-tutorials"
+  title: "Qt for Python (PySide6) Tutorials"
+  short: "PySide6 tutorials"
+  provider: "The Qt Company"
+  type: "tutorial"
+  url: "https://github.com/pyside/pyside-setup/tree/dev/sources/pyside6/doc/tutorials"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 15
+  summary: "Graded tutorials from a first window and button to Qt Quick, a data visualisation tool and an expenses app, all in Python."
+  quality: 4
+  tags: [desktop, python]
+
+- id: "gtk4-rs-book"
+  title: "GUI development with Rust and GTK 4"
+  short: "GTK 4 with Rust book"
+  provider: "gtk-rs"
+  type: "book"
+  url: "https://github.com/gtk-rs/gtk4-rs/tree/main/book"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "Takes a Rust programmer from a first window to a to-do app with lists, actions, styling, accessibility, translation and a Libadwaita look."
+  quality: 4
+  tags: [desktop, rust]
+
+- id: "ms-winui-notes-tutorial"
+  title: "Build a WinUI 3 notes app"
+  short: "WinUI notes app"
+  provider: "Microsoft Learn"
+  type: "tutorial"
+  url: "https://learn.microsoft.com/en-us/windows/apps/tutorials/winui-notes/intro"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "A two-page Windows notes app that teaches XAML, data binding, navigation and saving files in C#."
+  quality: 4
+  tags: [desktop, csharp]

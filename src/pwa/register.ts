@@ -58,6 +58,8 @@ let typed = false;
 const FRESH_MS = 10_000;
 const AUTO_GUARD_MS = 120_000;
 const GUARD_KEY = 'atlas-auto-update';
+/** How long the app must stay in the background before a waiting version is brought in. */
+const HIDDEN_MS = 1_000;
 
 /** Holds automatic updates while `busy()` is true. Returns a function that removes the hold. */
 export function holdUpdatesWhile(busy: () => boolean): () => void {
@@ -129,7 +131,11 @@ export function enableAutoUpdate(): void {
   }
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') {
-      autoApply('hidden');
+      // A reload hides the page too. Switching then would change versions under the page that is opening, which came
+      // up blank; a page being replaced is gone before this fires, and one sent to the background is not.
+      setTimeout(() => {
+        if (document.visibilityState === 'hidden') autoApply('hidden');
+      }, HIDDEN_MS);
     } else {
       shownAt = Date.now();
       touched = false;

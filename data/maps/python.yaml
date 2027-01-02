@@ -1,0 +1,88 @@
+id: python
+title: "Python, from zero to expert"
+area: software
+summary: "From your first line of Python to well-tested packages, concurrent programs, fast code and the workings of the interpreter, with branches for web and data."
+sections:
+  - id: start
+    title: First steps
+    about: "No experience needed. If you already program in another language, skim this section and start with the next one."
+    topics:
+      - { id: main-course, title: Choose one main course, about: "Follow one teacher in order. All of these start from nothing and come with exercises.", resources: [course-harvard-cs50p, book-think-python-3e, mit-6-100l-intro-cs-python-fall-2022, book-python-crash-course-3e] }
+      - { id: run-python, title: Install Python and run a file, about: "Write a file, run it and read the error when it fails.", resources: [corey-schafer-python-beginners, automate-the-boring-stuff] }
+      - { id: values-decisions-loops, title: "Values, choices and loops", about: "Store values, compare them and repeat work until a condition changes.", resources: [openstax-introduction-python-programming, course-harvard-cs50p] }
+      - { id: functions, title: Functions, about: "Name a piece of work, give it inputs, return a result and know which names exist inside it.", resources: [openstax-introduction-python-programming, book-think-python-3e] }
+      - { id: collections, title: "Lists, dictionaries and sets", about: "Choose the right container and loop over it. Predict when changing a list in one place also changes it in another.", resources: [openstax-introduction-python-programming, docs-python-tutorial, ned-facts-myths-names] }
+      - { id: daily-practice, title: "Practice: small exercises daily", about: "Solve a few small problems a week until loops and dictionaries need no thought.", resources: [exercism-python-track, 30-days-of-python] }
+      - { id: text-game-project, title: "Project: a text game", about: "Copy a short game, change it, then write one of your own from an empty file.", resources: [sweigart-python-stdio-games] }
+  - id: everyday
+    title: Everyday Python
+    topics:
+      - { id: command-line, title: The command line, about: "Move between folders, run a program with arguments and read its output.", resources: [mdn-command-line-crash-course, tutorial-swcarpentry-unix-shell] }
+      - { id: files-data, title: Files and data formats, about: "Read and write text, CSV and JSON, and close files even when something goes wrong.", resources: [automate-the-boring-stuff, docs-python-tutorial] }
+      - { id: exceptions, title: Exceptions, about: "Catch only the errors you can handle and raise clear ones of your own.", resources: [docs-python-tutorial, course-harvard-cs50p] }
+      - { id: modules-environments, title: "Modules, packages and environments", about: "Split a program into files and give each project its own Python and its own packages.", resources: [docs-python-tutorial, uv-docs] }
+      - { id: regular-expressions, title: Regular expressions, about: "Find and pull apart text by its shape, and know when simple string methods are enough.", resources: [docs-python-regex-howto, tutorial-regular-expressions-info] }
+      - { id: web-data, title: Get data from a web service, about: "Ask a service for data, turn the JSON answer into Python values and check that it worked.", resources: [automate-the-boring-stuff] }
+      - { id: script-projects, title: "Project: two useful scripts", about: "Print the most common words in a file, then sort a messy folder with a dry run that changes nothing. Leave the tests on the first card until the testing topic, then come back and add them.", resources: [w-py-cli-wordcount, w-py-file-organiser] }
+  - id: habits
+    title: Working like a professional
+    topics:
+      - { id: git, title: Versions with Git and GitHub, about: "Record changes, work on a branch and send your work to GitHub as a pull request.", resources: [ms-learn-introduction-to-git, practice-learn-git-branching, github-skills-introduction] }
+      - { id: style, title: Style and automatic checks, about: "Follow the shared style and let a tool find unused names and likely mistakes.", resources: [pep-0008, ruff-docs] }
+      - { id: debugging, title: Debugging and logging, about: "Stop a program at a line, look around, and leave useful messages for later.", resources: [vscode-debugging-docs-repo, python-pdb-docs, py-howto-logging] }
+      - { id: testing, title: Tests with pytest, about: "Write small tests, share set-up between them and run one check over many inputs.", resources: [msl-test-python-pytest, pytest-docs] }
+      - { id: property-tests, title: Tests that invent their own inputs, about: "State what must always be true and let a tool look for an input that breaks it.", resources: [hypothesis-docs, w-property-tests] }
+      - { id: continuous-integration, title: Check every push automatically, about: "Run tests and style checks on a server whenever code is pushed.", resources: [docs-gha-build-test-python, skills-test-with-actions, w-ci-pipeline] }
+      - { id: habit-project, title: "Project: a tool on PyPI", about: "Finish a small command-line tool with saved data, tests and checks, then publish it so that others can install it.", resources: [pypug-overview, docs-pypug-publish-gha, docs-clig-guidelines, m02] }
+  - id: objects
+    title: Objects and idioms
+    topics:
+      - { id: classes, title: Classes, about: "Bundle data with behaviour, and spot a class that should have been a function.", resources: [fcc-oop-python-plain-english, corey-schafer-python-oop, talk-diederich-stop-writing-classes] }
+      - { id: idioms, title: Loops and code that read like Python, about: "Replace index arithmetic with enumerate, zip, unpacking and comprehensions.", resources: [talk-hettinger-idiomatic-python, book-effective-python-3e] }
+      - { id: iterators-generators, title: Iterators and generators, about: "Produce values one at a time and join small steps into a pipeline that handles huge files.", resources: [docs-python-functional-howto, beazley-generator-tricks, w-py-generators] }
+      - { id: decorators, title: Closures and decorators, about: "Write a function that returns a function, and use it to add timing, caching or retries.", resources: [docs-python-functional-howto, w-py-decorators] }
+      - { id: data-model, title: Special methods, about: "Make your own objects work with len, in, +, for and with. Use the reference as a list to look things up in.", resources: [corey-schafer-python-oop, py-ref-datamodel, book-fluent-python-2e] }
+      - { id: type-hints, title: Type hints, about: "Describe what functions take and return, and let a checker find mistakes before the program runs.", resources: [mypy-docs, docs-python-typing-best-practices, typing-python-org] }
+      - { id: dataclasses, title: Classes that mostly hold data, about: "Let Python write the routine parts of a class that only carries values, and know when a dictionary is enough. The tutorial shows it briefly in its chapter on classes.", resources: [docs-python-tutorial, book-fluent-python-2e] }
+      - { id: parser-project, title: "Project: a typed JSON parser", about: "Turn text into nested values by hand, then load them into dataclasses with helpful errors.", resources: [w-json-parser, w-py-dataclass-parser] }
+  - id: design
+    title: Larger programs
+    topics:
+      - { id: separate-logic, title: Keep the core free of input and output, about: "Move files, network and time to the edges so that the middle is easy to test.", resources: [talk-rhodes-clean-architecture-python] }
+      - { id: patterns, title: Design patterns that suit Python, about: "Know which classic patterns are still useful and which the language already replaces.", resources: [python-patterns-guide, faif-python-patterns] }
+      - { id: architecture, title: Structure for a growing codebase, about: "Separate business rules from storage and change either without breaking the other.", resources: [repo-cosmicpython-book] }
+      - { id: client-project, title: "Project: a client for a web API", about: "Wrap a public service in a small typed library with timeouts, retries and a cache, and test it without the network.", resources: [w-py-api-client] }
+      - { id: larger-project, title: "Project: a small Git in Python", about: "Build enough of Git to make commits that the real tool can read, with the file format kept apart from the commands.", resources: [m09] }
+  - id: branches
+    title: "Branches: where Python is used"
+    about: "Pick the one that fits your goal and leave the rest. Nothing later depends on them."
+    topics:
+      - { id: web-apps, title: Websites, optional: true, about: "Build a site with pages, accounts and a database.", resources: [flask-tutorial-flaskr, django-official-tutorial, django-girls-tutorial] }
+      - { id: web-apis, title: Web APIs, optional: true, about: "Serve typed, documented data to other programs and store it in a database.", resources: [docs-fastapi-tutorial, tutorial-sqlalchemy-unified] }
+      - { id: arrays, title: Number arrays with NumPy, optional: true, about: "Compute on whole arrays at once instead of looping.", resources: [book-python-data-science-handbook, numpy-100, scientific-python-lectures] }
+      - { id: tables, title: Tables with pandas and Polars, optional: true, about: "Load, clean, group and join tables, and draw the result.", resources: [book-python-data-science-handbook, guipsamora-pandas-exercises, docs-pandas-user-guide, repo-polars] }
+      - { id: machine-learning, title: First machine learning, optional: true, about: "Train a model on a table and check it on data it has not seen.", resources: [course-inria-sklearn-mooc] }
+      - { id: desktop-apps, title: Desktop windows, optional: true, about: "Give a program buttons, lists and dialogs.", resources: [pyside6-tutorials] }
+  - id: concurrency
+    title: Doing many things at once
+    topics:
+      - { id: threads-processes, title: "Threads, processes and the GIL", about: "Say when threads help, when processes are needed, and what one lock inside Python has to do with it. The book covers pools of threads and processes; both talks predate the free-threaded builds at the end of this section.", resources: [beazley-concurrency-ground-up, book-fluent-python-2e, beazley-understanding-gil] }
+      - { id: async-idea, title: What async is for, about: "Explain waiting for many slow things in one thread, and what await gives up.", resources: [fastapi-async-await, py-howto-asyncio-overview] }
+      - { id: async-tasks, title: Tasks that start and stop cleanly, about: "Run tasks as a group, limit how many run and cancel them without leaving loose ends.", resources: [py-asyncio-task, structured-concurrency-notes, py-asyncio-dev] }
+      - { id: crawler-project, title: "Project: a polite web crawler", about: "Fetch many pages at once with a limit, timeouts and retries.", resources: [w-py-async-crawler] }
+      - { id: free-threading, title: Python without the GIL, optional: true, about: "Run threads truly side by side in the free-threaded build and know what may break.", resources: [py-howto-free-threading, guide-python-free-threading, pep-734-multiple-interpreters] }
+  - id: speed
+    title: Making it fast
+    topics:
+      - { id: profile, title: Measure before changing, about: "Find the few lines that take the time, in your own program and in one already running.", resources: [python-tachyon-sampling-profiler, repo-py-spy, w-profiling-session] }
+      - { id: faster-python, title: Faster without leaving Python, about: "Choose better data structures, move loops into libraries, and time both versions so that noise does not decide the winner. Start with the chapter on optimising code.", resources: [scientific-python-lectures, pyperf-toolkit] }
+      - { id: native-code, title: Call C++ or Rust from Python, about: "Move one slow function into a compiled extension. You need some C++ or Rust for this.", optional: true, resources: [talk-pyo3-101-pycon-de, docs-maturin-guide, nanobind-docs, pybind11-docs] }
+  - id: expert
+    title: Under the surface
+    topics:
+      - { id: execution-model, title: How names are looked up, about: "Explain scopes, closures and what import really does.", resources: [py-ref-executionmodel, py-ref-import-system] }
+      - { id: descriptors, title: Descriptors and metaclasses, about: "Explain how property and methods work, and when to change how classes are made.", resources: [py-howto-descriptor, talk-powell-python-expert, dabeaz-python-mastery] }
+      - { id: small-interpreter, title: "Project: a Python inside Python", about: "Run real bytecode with a small interpreter you can read in one sitting.", resources: [article-500l-python-interpreter] }
+      - { id: cpython-tour, title: How CPython works, about: "Follow source code through the compiler to bytecode, and explain reference counts and the garbage collector.", resources: [docs-cpython-compiler-design, docs-cpython-interpreter-design, docs-cpython-garbage-collector, cpython-internaldocs] }
+      - { id: whats-new, title: Keep up with new versions, about: "Read the notes of each yearly release and try one feature that matters to you.", resources: [docs-python-315-whats-new] }
+      - { id: contribute, title: Contribute to open source, about: "Build a project from source, fix a small issue and see it through review.", resources: [w-career-open-source-pr, devguide-setup-building] }

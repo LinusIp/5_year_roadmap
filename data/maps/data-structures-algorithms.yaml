@@ -1,24 +1,84 @@
 id: data-structures-algorithms
 title: Data structures and algorithms
 area: software
-summary: From counting steps to graph algorithms and dynamic programming, with problems at every stage.
+summary: "For someone who can already write small programs: choose the right structure, prove a solution works, know its cost and solve problems you have not seen."
 sections:
-  - id: foundations
-    title: Foundations
+  - id: ground
+    title: Cost and correctness
+    about: "You need one language you are at ease in, with loops, functions, lists and dictionaries."
     topics:
-      - { id: big-o, title: Big-O and counting steps, about: "Say how running time and memory grow with the input, and compare two solutions before writing either.", resources: [mit-6-006-spring-2020-youtube, abdul-bari-algorithms-playlist] }
-      - { id: recursion, title: Recursion, resources: [erickson-algorithms] }
-      - { id: proofs, title: Loop invariants and simple correctness proofs, optional: true, resources: [dpv-algorithms] }
+      - { id: big-o, title: Counting how work grows, about: "Say how the running time grows with the input and compare two solutions without running them.", resources: [fcc-big-o-explained, cmu-15122-big-o-selection-sort] }
+      - { id: main-course, title: Choose one main course, about: "Follow one course in order and use this map to fill gaps: animated book, whiteboard lectures, or a full university course.", resources: [hello-algo, abdul-bari-algorithms-playlist, mit-6-006, princeton-algorithms-part1, skiena-adm] }
+      - { id: recursion, title: Recursion, about: "Write a base case and a smaller case, and picture the stack of waiting calls.", resources: [mit-6005-reading-recursion, hello-algo] }
+      - { id: invariants, title: Why a loop is correct, about: "State what stays true on every pass and use it to show the answer is right.", resources: [cmu-15122-binary-search] }
+      - { id: proof-tools, title: Induction and counting, optional: true, about: "Read and write the short proofs that algorithm books use.", resources: [mit-6-1200j-spring-2024-youtube, book-of-proof] }
+      - { id: warm-up, title: "Practice: easy warm-up problems", about: "Solve short problems where the plain method is fast enough, and state the cost of each answer.", resources: [usaco-guide, leetcode] }
   - id: linear
-    title: Linear structures
+    title: Arrays, lists, stacks and queues
     topics:
-      - { id: arrays, title: Arrays and strings, resources: [princeton-algorithms-part1, leetcode] }
-      - { id: linked-lists, title: Linked lists, resources: [princeton-algorithms-part1] }
-      - { id: stacks-queues, title: Stacks and queues, resources: [princeton-algorithms-part1] }
-      - { id: hashing, title: Hash tables, resources: [mit-6-006-spring-2020-youtube] }
-      - { id: two-pointers, title: Two pointers and sliding window, resources: [repo-seanprashad-leetcode-patterns] }
+      - { id: dynamic-arrays, title: Arrays that grow, about: "Explain why doubling the space makes adding an item cheap on average.", resources: [hello-algo, cmu-15122-unbounded-arrays] }
+      - { id: build-array, title: "Project: your own growing array", about: "Write a growing array without using your language's own list, and measure how the growth rule changes its speed. The card is written for C; any language will do.", resources: [w-c-dynamic-array] }
+      - { id: linked-lists, title: Linked lists, about: "Insert and remove by changing links, and say when an array is still the better choice.", resources: [visualgo, cmu-15122-linked-lists, mycodeschool-data-structures] }
+      - { id: stacks-queues, title: Stacks and queues, about: "Pick last-in-first-out or first-in-first-out to fit a problem and build both. The second item is a Java assignment.", resources: [cmu-15122-stacks-queues, princeton-cos226-queues] }
+      - { id: prefix-sums, title: Running totals (prefix sums), about: "Prepare totals once so that the sum of any stretch of an array takes one subtraction.", resources: [usaco-guide, cses-problem-set] }
+      - { id: two-pointers, title: Two pointers and sliding windows, about: "Scan an array once with two moving positions instead of checking every pair.", resources: [usaco-guide, codeforces-edu, neetcode-roadmap] }
+  - id: search-sort
+    title: Searching and sorting
+    topics:
+      - { id: binary-search, title: Binary search, about: "Halve the search each step, get the edges right and search over answers as well as arrays.", resources: [cmu-15122-binary-search, codeforces-edu] }
+      - { id: simple-sorts, title: Simple sorts, about: "Write insertion and selection sort and see why they are slow on large inputs.", resources: [visualgo, cmu-15122-big-o-selection-sort] }
+      - { id: fast-sorts, title: Merge sort and quicksort, about: "Split, solve and join; explain why merge sort is always fast and quicksort usually is.", resources: [abdul-bari-algorithms-playlist, cmu-15122-quicksort, roughgarden-algorithms-illuminated-part-1-lectures] }
+      - { id: divide-conquer, title: Divide and conquer, about: "Write the cost of a split-and-join solution as a recurrence and solve it.", resources: [roughgarden-algorithms-illuminated-part-1-lectures, dpv-algorithms] }
+      - { id: linear-sorts, title: Counting and radix sort, about: "Sort faster than comparing allows when keys are small whole numbers.", resources: [visualgo, mit-6-006] }
+      - { id: real-sorts, title: The sort in your language, optional: true, about: "See how a library sort uses runs already in order, and why its worst case took years to settle. This is a research paper: read the description of the algorithm and leave the proofs.", resources: [paper-timsort-worst-case] }
+      - { id: implement-and-test, title: "Practice: test against a slow version", about: "Check your own sort by comparing it with the built-in one on thousands of random inputs. Hypothesis is for Python; a plain loop over random lists does the same job in any language.", resources: [hypothesis-docs, w-property-tests] }
+  - id: lookup
+    title: Hashing, heaps and trees
+    topics:
+      - { id: hash-tables, title: Hash tables, about: "Find a key in about one step, handle collisions and know when that promise fails.", resources: [hello-algo, cmu-15122-hash-tables, w-c-hash-table] }
+      - { id: binary-trees, title: Trees and ways to walk them, about: "Visit every node before, between or after its children, or level by level.", resources: [mycodeschool-data-structures, opendsa-interactive-textbook] }
+      - { id: search-trees, title: Binary search trees, about: "Keep keys in order so that you can search, insert and find the next larger one.", resources: [visualgo, mycodeschool-data-structures, princeton-algorithms-part1] }
+      - { id: balanced-trees, title: Trees that stay balanced, about: "Rotate nodes so that the tree never turns into a long list.", resources: [cmu-15122-avl-trees, mit-6-006] }
+      - { id: heaps, title: Heaps and priority queues, about: "Always take the smallest item next, and use that to sort or to merge lists.", resources: [visualgo, cmu-15122-heaps, w-heap-scheduler] }
+      - { id: tries, title: Tries, about: "Store words letter by letter and find all that share a beginning. Take only the lecture on tries from the course; its examples are in Java.", resources: [course-princeton-algorithms-part2, w-trie-autocomplete] }
+      - { id: lru-project, title: "Project: a cache that forgets", about: "Join a hash table and a linked list so that the least recently used item leaves first.", resources: [w-lru-cache] }
   - id: graphs
     title: Graphs
     topics:
-      - { id: bfs-dfs, title: Breadth-first and depth-first search, resources: [course-princeton-algorithms-part2] }
-      - { id: shortest-paths, title: Shortest paths, resources: [course-princeton-algorithms-part2, cp-algorithms] }
+      - { id: model-graphs, title: See a problem as a graph, about: "Turn maps, friendships and prerequisites into nodes and edges and store them.", resources: [fcc-graph-algorithms-alvin, hello-algo] }
+      - { id: bfs-dfs, title: Breadth-first and depth-first search, about: "Explore a graph, find the fewest steps in it and find its separate parts.", resources: [fcc-graph-algorithms-alvin, cmu-15122-graph-search, visualgo] }
+      - { id: topological-order, title: Order with dependencies, about: "Put tasks in an order that respects every dependency, and spot a cycle.", resources: [fiset-graph-theory-playlist, cp-algorithms] }
+      - { id: shortest-paths, title: Shortest paths, about: "Use Dijkstra's method with weights, know when negative weights break it, and guide the search with A*.", resources: [red-blob-games, abdul-bari-algorithms-playlist, w-dijkstra-visual] }
+      - { id: union-find, title: Union-find, about: "Answer whether two things are connected while links keep being added.", resources: [cmu-15122-union-find, w-union-find] }
+      - { id: spanning-trees, title: Minimum spanning trees, about: "Connect everything at the lowest total cost with Kruskal's or Prim's method.", resources: [abdul-bari-algorithms-playlist, course-princeton-algorithms-part2] }
+      - { id: max-flow, title: Flows and matchings, optional: true, about: "Model assignment and capacity problems as flow through a network.", resources: [fiset-graph-theory-playlist, course-princeton-algorithms-part2] }
+      - { id: percolation-project, title: "Project: percolation", about: "Estimate by simulation when a random grid lets water through, with union-find doing the work. The assignment is written for Java; its idea and its rules can be followed in any language.", resources: [princeton-cos226-percolation] }
+  - id: techniques
+    title: Ways to design an algorithm
+    topics:
+      - { id: backtracking, title: Backtracking, about: "Try choices one at a time and undo them when they cannot lead to an answer.", resources: [hello-algo, erickson-algorithms] }
+      - { id: greedy, title: Greedy choices, about: "Take the best-looking step each time, and argue why that is safe or find where it fails.", resources: [abdul-bari-algorithms-playlist, erickson-algorithms] }
+      - { id: bits-and-sets, title: Bits as small sets, optional: true, about: "Test, set and clear single bits, and use one whole number to stand for a choice of items. Read the page on bit manipulation in the first item; the lecture goes further, in C.", resources: [cp-algorithms, video-mit6172-3-bit-hacks] }
+      - { id: dp-first, title: Dynamic programming, about: "Save the answers to repeated subproblems, first with memory and then with a table.", resources: [fcc-dynamic-programming-alvin, hello-algo] }
+      - { id: dp-deeper, title: Harder dynamic programming, about: "Define the state for two strings, intervals and limited space, and get the answer back out of the table. Leave the bitmask problems until you have done the topic on bits.", resources: [practice-atcoder-educational-dp-contest, erickson-algorithms] }
+      - { id: hard-problems, title: Problems nobody solves fast, about: "Recognise an NP-hard problem and explain what a reduction shows, so that you stop looking for a perfect fast answer.", resources: [abdul-bari-algorithms-playlist, erickson-algorithms, roughgarden-algorithms-illuminated-part-4-lectures] }
+      - { id: seam-project, title: "Project: shrink a picture with care", about: "Remove the least interesting path of pixels again and again, a shortest-path problem you can see. The assignment is written for Java; its idea and its rules can be followed in any language.", resources: [princeton-cos226-seam-carving] }
+  - id: problem-solving
+    title: Solving unseen problems
+    about: "Mix this section in from the start: a few problems a week beats a month at the end."
+    topics:
+      - { id: practice-by-topic, title: "Practice: by topic", about: "Solve easy, then medium problems on one idea at a time, and write down what you missed.", resources: [usaco-guide, neetcode-roadmap, leetcode] }
+      - { id: classic-set, title: "Practice: a classic problem set", about: "Work through a fixed set that grows from warm-up to hard. The problems are grouped by technique, so mix the groups to practise choosing the method yourself.", resources: [cses-problem-set, competitive-programmers-handbook] }
+      - { id: interview-practice, title: Explain while you solve, optional: true, about: "Ask questions, state a simple answer, improve it and test it aloud, as an interview expects.", resources: [google-example-coding-interview, docs-tech-interview-handbook, repo-seanprashad-leetcode-patterns] }
+      - { id: contests, title: Contests, optional: true, about: "Solve new problems against a clock and study what you could not do.", resources: [atcoder, practice-codeforces-problemset] }
+  - id: advanced
+    title: Further structures and ideas
+    about: "Take these in any order once the earlier sections feel steady."
+    topics:
+      - { id: range-queries, title: Range queries, optional: true, about: "Answer sums and minimums over any part of an array that keeps changing.", resources: [codeforces-edu, article-cp-algorithms-segment-tree, visualgo] }
+      - { id: string-algorithms, title: String matching and suffixes, optional: true, about: "Find a pattern without starting over after each mismatch, and index a whole text.", resources: [cp-algorithms, paper-kmp-1977, ucsd-algorithms-on-strings] }
+      - { id: probabilistic, title: Structures that use chance, optional: true, about: "Trade a small, known error for a large saving in memory.", resources: [article-samwho-bloom-filters, w-bloom-filter, paper-count-min-sketch] }
+      - { id: skip-lists, title: Skip lists, optional: true, about: "Get the speed of a balanced tree from coin flips and linked lists.", resources: [paper-pugh-skip-lists, w-skip-list] }
+      - { id: disk-trees, title: Trees for disks, optional: true, about: "Explain why databases use short, wide trees.", resources: [article-dicken-btrees-db-indexes] }
+      - { id: graduate-course, title: "A second, harder course", optional: true, about: "Study randomised methods, flows, linear programming and approximation with full proofs.", resources: [cmu-15451-s25-algorithms, mit-6-046j-spring-2015-youtube, ens-approximation-algorithms-1] }
+      - { id: compressor-project, title: "Project: a compressor or search engine", optional: true, about: "Build one program that needs several of these structures at once. The compressor is a Java assignment; its idea and its rules can be followed in any language.", resources: [princeton-cos226-burrows-wheeler, byox-search-engine] }

@@ -1,0 +1,1905 @@
+# Large systems and running them: release engineering, infrastructure as code, containers, platforms, the three big
+# clouds, architecture, events, data, reliability, observability, load and cost, application and supply-chain
+# security, build systems, WebAssembly and serverless. Added by the library curator on 2027-01-02. The Library,
+# data/papers.yaml and data/certs.yaml were searched first. Practice targets for security are for your own machine only.
+
+# ---- CI/CD and release engineering (15)
+
+- id: "fcc-cicd-handbook"
+  title: "The CI/CD Handbook: Learn Continuous Integration and Delivery with GitHub Actions, Docker and Google Cloud Run"
+  short: "The CI/CD Handbook"
+  provider: "freeCodeCamp"
+  type: "tutorial"
+  url: "https://www.freecodecamp.org/news/learn-continuous-integration-delivery-and-deployment/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  note: "Written in December 2024; use current versions of the actions and of Node, and prefer keyless sign-in to Google Cloud over the stored service account key"
+  estHours: 8
+  summary: "A long guided build of a pipeline with GitHub Actions and Docker, from the first automated check to a deployed service."
+  quality: 4
+  tags: [ci-cd, docker, cloud]
+
+- id: "skills-test-with-actions"
+  title: "Test with Actions"
+  provider: "GitHub Skills"
+  type: "practice"
+  url: "https://github.com/skills/test-with-actions"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "An exercise repo that adds a test workflow and coverage reporting to a Python project, then blocks merges until the checks pass."
+  quality: 4
+  tags: [ci-cd, testing]
+  after: ["github-skills-hello-actions"]
+
+- id: "ibm-ci-cd-coursera"
+  title: "Continuous Integration and Continuous Delivery (CI/CD)"
+  short: "CI/CD (IBM)"
+  provider: "IBM (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/continuous-integration-and-continuous-delivery-ci-cd"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 20
+  summary: "Five modules by John Rofrano on building integration and delivery pipelines, with hands-on labs; the page gives two weeks at ten hours."
+  quality: 4
+  tags: [ci-cd]
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+
+- id: "sre-workbook-canarying-releases"
+  title: "Canarying Releases (SRE Workbook, Ch. 16)"
+  provider: "Google (SRE)"
+  type: "book"
+  url: "https://sre.google/workbook/canarying-releases/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "How to release to a small share of traffic, choose the population and duration, and pick metrics that can really stop a bad rollout."
+  quality: 4
+  tags: [ci-cd, release-engineering, sre]
+
+- id: "sre-book-release-engineering"
+  title: "Release Engineering (SRE Book, Ch. 8)"
+  provider: "Google (SRE)"
+  type: "book"
+  url: "https://sre.google/sre-book/release-engineering/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  note: "From the first edition, free online; a completely rewritten second edition is now sold"
+  estHours: 1
+  summary: "Google release engineers on hermetic builds, self-service releases, branching, packaging and configuration management."
+  quality: 4
+  tags: [ci-cd, release-engineering]
+
+- id: "cre-reliable-releases-rollbacks"
+  title: "Reliable releases and rollbacks"
+  provider: "Google Cloud (CRE Life Lessons)"
+  type: "article"
+  url: "https://cloud.google.com/blog/products/gcp/reliable-releases-and-rollbacks-cre-life-lessons"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Why rolling back beats debugging in production, how to test that a rollback works, and how to split incompatible changes."
+  quality: 4
+  tags: [ci-cd, release-engineering]
+  blog: true
+
+- id: "ms-safe-deployment-practices"
+  title: "Safe deployment practices"
+  provider: "Microsoft Learn"
+  type: "article"
+  url: "https://learn.microsoft.com/en-us/devops/operate/safe-deployment-practices"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "How a large Microsoft service rolls changes out in tiers with health checks, feature flags and zero downtime, and the mistakes it made first."
+  quality: 4
+  tags: [ci-cd, release-engineering]
+
+- id: "ms-progressive-experimentation-flags"
+  title: "Progressive experimentation with feature flags"
+  provider: "Microsoft Learn"
+  type: "article"
+  url: "https://learn.microsoft.com/en-us/devops/operate/progressive-experimentation-feature-flags"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Separating deployment from exposure: flag stages, per-user control, telemetry, an off switch, and removing old flags, with a code example."
+  quality: 4
+  tags: [release-engineering, feature-flags]
+
+- id: "openfeature-lfs140"
+  title: "Feature Flagging with OpenFeature (LFS140)"
+  short: "OpenFeature (LFS140)"
+  provider: "The Linux Foundation"
+  type: "course"
+  url: "https://training.linuxfoundation.org/training/feature-flagging-with-openfeature-lfs140/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "A free ten-hour course with labs and quizzes on flags, canary and dark launches, and experiments; it assumes some JavaScript, Node and React."
+  quality: 4
+  tags: [feature-flags, release-engineering, javascript]
+
+- id: "openfeature-five-minutes"
+  title: "Five Minutes to Feature Flags"
+  provider: "OpenFeature (CNCF)"
+  type: "tutorial"
+  url: "https://github.com/open-feature/openfeature.dev/blob/main/docs/tutorials/five-minutes-to-feature-flags.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "A small tutorial that puts a feature flag into an Express service through the vendor-neutral OpenFeature SDK."
+  quality: 4
+  tags: [feature-flags, javascript]
+
+- id: "fowler-blue-green-deployment"
+  title: "Blue Green Deployment"
+  provider: "Martin Fowler"
+  type: "article"
+  url: "https://martinfowler.com/bliki/BlueGreenDeployment.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 0.3
+  summary: "The original short description of switching traffic between two identical environments, with rollback and database notes."
+  quality: 4
+  tags: [ci-cd, release-engineering]
+  blog: true
+
+- id: "argo-rollouts-repo"
+  title: "Argo Rollouts"
+  provider: "Argo Project (CNCF)"
+  type: "tool"
+  url: "https://github.com/argoproj/argo-rollouts"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "The Kubernetes controller for canary and blue/green releases; its docs folder has a getting-started walkthrough and best practices."
+  quality: 4
+  tags: [kubernetes, ci-cd, release-engineering]
+  reference: true
+
+- id: "allspaw-hammond-10-deploys"
+  title: "10+ Deploys Per Day: Dev and Ops Cooperation at Flickr"
+  provider: "O'Reilly (Velocity 2009)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=LdOe18KhtT4"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 0.8
+  summary: "The 2009 talk by John Allspaw and Paul Hammond on shipping many times a day at Flickr, often credited with starting DevOps."
+  quality: 4
+  tags: [ci-cd, release-engineering]
+
+- id: "cert-lf-capa"
+  title: "Certified Argo Project Associate (CAPA)"
+  short: "CAPA"
+  provider: "The Linux Foundation / CNCF"
+  type: "cert"
+  url: "https://training.linuxfoundation.org/certification/certified-argo-project-associate-capa/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 30
+  summary: "A 90-minute multiple-choice exam on Argo Workflows, CD, Rollouts and Events; the certificate lasts two years."
+  quality: 4
+  tags: [kubernetes, ci-cd]
+  note: "Paid"
+
+# ---- Infrastructure as code and secrets (7)
+
+- id: "ms-what-is-iac"
+  title: "What is infrastructure as code (IaC)?"
+  provider: "Microsoft Learn"
+  type: "article"
+  url: "https://learn.microsoft.com/en-us/devops/deliver/what-is-infrastructure-as-code"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 0.3
+  summary: "A short start: why hand-built servers drift, and how versioned, declarative definitions make environments repeatable."
+  quality: 4
+  tags: [infrastructure-as-code, beginner-path]
+
+- id: "terraform-aws-get-started"
+  title: "Get Started: AWS (Terraform)"
+  provider: "HashiCorp"
+  type: "tutorial"
+  url: "https://developer.hashicorp.com/terraform/tutorials/aws-get-started"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Official first lab: create, change and destroy real AWS infrastructure from the command line, then share state."
+  quality: 4
+  tags: [infrastructure-as-code, aws]
+
+- id: "terraform-modules-tutorials"
+  title: "Terraform modules tutorials"
+  provider: "HashiCorp"
+  type: "tutorial"
+  url: "https://developer.hashicorp.com/terraform/tutorials/modules"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Use a registry module, write your own, host a static site with both, and split a configuration into separate environments."
+  quality: 4
+  tags: [infrastructure-as-code, aws]
+  after: ["terraform-aws-get-started"]
+
+- id: "terraform-write-tests"
+  title: "Write Terraform Tests"
+  provider: "HashiCorp"
+  type: "tutorial"
+  url: "https://developer.hashicorp.com/terraform/tutorials/configuration-language/test"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "A lab on testing a module with the built-in test framework, helper modules and mocks."
+  quality: 4
+  tags: [infrastructure-as-code, testing]
+  after: ["terraform-modules-tutorials"]
+
+- id: "terraform-style-guide"
+  title: "Terraform Style Guide"
+  provider: "HashiCorp"
+  type: "article"
+  url: "https://developer.hashicorp.com/terraform/language/style"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "The official conventions for files, naming, variables, version pinning, state and repository layout."
+  quality: 4
+  tags: [infrastructure-as-code]
+  reference: true
+
+- id: "terraform-associate-004-path"
+  title: "Learning Path: Terraform Associate (004)"
+  short: "Terraform Associate 004 path"
+  provider: "HashiCorp"
+  type: "course"
+  url: "https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-study-004"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "The official study path for the current 004 exam, linking each topic to a tutorial or documentation page."
+  quality: 4
+  tags: [infrastructure-as-code]
+
+- id: "vault-foundations"
+  title: "Vault foundations"
+  provider: "HashiCorp"
+  type: "tutorial"
+  url: "https://developer.hashicorp.com/vault/tutorials/get-started"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "First labs with a secrets manager: start a server, store and read secrets, and control who can reach them."
+  quality: 4
+  tags: [security, infrastructure-as-code]
+
+# ---- Containers and Kubernetes (10)
+
+- id: "docker-learn-get-started-path"
+  title: "Get started with Docker containers"
+  provider: "Docker"
+  type: "course"
+  url: "https://docs.docker.com/learn/paths/get-started-with-docker-containers/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 1.5
+  summary: "Four short guides for a complete beginner: what a container is, running one, keeping its data and starting a multi-container app."
+  quality: 4
+  tags: [docker, containers, beginner-path]
+
+- id: "fcc-docker-handbook"
+  title: "The Docker Handbook"
+  provider: "freeCodeCamp"
+  type: "book"
+  url: "https://www.freecodecamp.org/news/the-docker-handbook/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 10
+  summary: "A book-length free guide, by example, to containers, images, networks, volumes and Compose, with projects to containerise."
+  quality: 4
+  tags: [docker, containers]
+  note: "Written in 2021; the commands carry over, but use docker compose in place of docker-compose"
+
+- id: "docker-build-secrets"
+  title: "Build secrets"
+  provider: "Docker"
+  type: "tutorial"
+  url: "https://docs.docker.com/build/building/secrets/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.7
+  summary: "How to use tokens and SSH keys during an image build without leaving them in the image."
+  quality: 4
+  tags: [docker, security]
+
+- id: "ckad-exercises"
+  title: "CKAD Exercises"
+  provider: "Dimitris-Ilias Gkanatsios"
+  type: "problems"
+  url: "https://github.com/dgkanatsios/CKAD-exercises"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "Kubernetes tasks with hidden answers, grouped by the developer exam topics; useful practice with kubectl even without the exam."
+  quality: 4
+  tags: [kubernetes, containers]
+
+- id: "k8s-security-tutorials"
+  title: "Kubernetes security tutorials"
+  provider: "Kubernetes"
+  type: "tutorial"
+  url: "https://kubernetes.io/docs/tutorials/security/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Official labs on Pod Security Standards, AppArmor and seccomp, each on a practice cluster."
+  quality: 4
+  tags: [kubernetes, security]
+
+- id: "fcc-stuck-rollout-lab"
+  title: "How to Debug a Stuck Kubernetes Rollout with a Hands-On Lab"
+  short: "Debug a Stuck Rollout"
+  provider: "freeCodeCamp"
+  type: "tutorial"
+  url: "https://www.freecodecamp.org/news/how-to-debug-a-stuck-kubernetes-rollout-with-a-hands-on-lab/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  note: "The companion scripts need an Apple silicon Mac; the author did not test Linux, Windows or Intel machines"
+  estHours: 1.5
+  summary: "A lab on a Deployment update that hangs while the old version still answers, and how to find the cause and recover."
+  quality: 4
+  tags: [kubernetes, debugging]
+
+- id: "fcc-k8s-operators-handbook"
+  title: "How to Build Kubernetes Operators: A Handbook for Devs"
+  short: "K8s Operators Handbook"
+  provider: "freeCodeCamp"
+  type: "tutorial"
+  url: "https://www.freecodecamp.org/news/how-to-build-kubernetes-operators-a-handbook-for-devs/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "A build of a custom controller in Go for resources outside the cluster, including metrics for the calls it makes."
+  quality: 4
+  tags: [kubernetes, go]
+
+- id: "online-boutique-repo"
+  title: "Online Boutique (microservices-demo)"
+  short: "Online Boutique"
+  provider: "Google Cloud"
+  type: "repo"
+  url: "https://github.com/GoogleCloudPlatform/microservices-demo"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "A working shop of eleven services in several languages that talk over gRPC, for practising deployment, tracing and failure."
+  quality: 4
+  tags: [kubernetes, architecture]
+  reference: true
+
+- id: "istio-lfs144"
+  title: "Introduction to Istio (LFS144)"
+  provider: "The Linux Foundation"
+  type: "course"
+  url: "https://training.linuxfoundation.org/training/introduction-to-istio-lfs144/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 22
+  summary: "A free 20 to 25 hour course with labs on traffic control, security and telemetry in a service mesh; needs working Kubernetes knowledge."
+  quality: 4
+  tags: [kubernetes, networking]
+
+- id: "cilium-lfs146"
+  title: "Introduction to Cilium (LFS146)"
+  provider: "The Linux Foundation"
+  type: "course"
+  url: "https://training.linuxfoundation.org/training/introduction-to-cilium-lfs146/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 26
+  summary: "A free 26-hour course with labs on cluster networking, network policy and visibility with Cilium."
+  quality: 4
+  tags: [kubernetes, networking]
+
+# ---- Platform engineering (4)
+
+- id: "bottcher-talk-about-platforms"
+  title: "What I Talk About When I Talk About Platforms"
+  provider: "Evan Bottcher (martinfowler.com)"
+  type: "article"
+  url: "https://martinfowler.com/articles/talk-about-platforms.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.7
+  summary: "What a digital platform is, why ticket queues are not one, and why it must be run as an internal product."
+  quality: 4
+  tags: [platform-engineering, architecture]
+  blog: true
+
+- id: "backstage-repo"
+  title: "Backstage"
+  provider: "Spotify / CNCF"
+  type: "tool"
+  url: "https://github.com/backstage/backstage"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "The open framework for developer portals: a service catalogue, project templates and docs in one place."
+  quality: 4
+  tags: [platform-engineering]
+  reference: true
+
+- id: "cert-lf-cba"
+  title: "Certified Backstage Associate (CBA)"
+  short: "CBA"
+  provider: "The Linux Foundation / CNCF"
+  type: "cert"
+  url: "https://training.linuxfoundation.org/certification/certified-backstage-associate-cba/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 30
+  summary: "A 90-minute multiple-choice exam on running, extending and filling a Backstage portal; valid for two years."
+  quality: 4
+  tags: [platform-engineering]
+  note: "Paid"
+
+# ---- AWS, Google Cloud and Azure (10)
+
+- id: "fcc-aws-cloud-practitioner"
+  title: "AWS Certified Cloud Practitioner Study Course (CLF-C02)"
+  short: "AWS Cloud Practitioner (fCC)"
+  provider: "freeCodeCamp (Andrew Brown)"
+  type: "course"
+  url: "https://www.freecodecamp.org/news/aws-certified-cloud-practitioner-study-course-pass-the-exam-with-this-free-13-hour-course/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 14
+  summary: "A free 14-hour video course that starts from what the cloud is and covers the beginner AWS exam."
+  quality: 4
+  tags: [cloud, aws, beginner-path]
+
+- id: "fcc-azure-az900"
+  title: "Azure Fundamentals Certification (AZ-900) Course"
+  short: "Azure AZ-900 (fCC)"
+  provider: "freeCodeCamp (Andrew Brown)"
+  type: "course"
+  url: "https://www.freecodecamp.org/news/azure-fundamentals-certification-az-900-exam-course/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 8
+  summary: "A free 8-hour video course on cloud ideas and the main Azure services, following the AZ-900 exam."
+  quality: 4
+  tags: [cloud, beginner-path]
+  note: "Published December 2023; compare with the current AZ-900 study guide"
+
+- id: "aws-sa-professional-certificate"
+  title: "AWS Cloud Solutions Architect Professional Certificate"
+  short: "AWS Solutions Architect"
+  provider: "Amazon Web Services (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/professional-certificates/aws-cloud-solutions-architect"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, architecture]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 80
+  summary: "Four courses, two months at ten hours a week, on choosing and combining AWS services for stated customer needs."
+  quality: 4
+  tags: [cloud, aws, architecture]
+  note: "Paid"
+
+- id: "gcp-architecture-specialization"
+  title: "Architecting with Google Compute Engine Specialization"
+  short: "Google Compute Engine"
+  provider: "Google Cloud (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/gcp-architecture"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, architecture]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 40
+  summary: "Three Google courses on networks, virtual machines, storage, scaling and automation; the page gives four weeks."
+  quality: 4
+  tags: [cloud, architecture]
+  note: "Paid"
+
+- id: "google-cloud-design-process"
+  title: "Google Cloud Architecture: Design Principles"
+  short: "Google Cloud Design"
+  provider: "Google Cloud (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/cloud-infrastructure-design-process"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, devops]
+  level: "advanced"
+  cost: "paid"
+  estHours: 6
+  summary: "A six-hour advanced course on the Google Cloud Well-Architected Framework: operations, security, reliability, cost, performance and sustainability, with short labs and a case study."
+  quality: 4
+  tags: [cloud, architecture, system-design]
+  note: "Paid"
+
+- id: "mslearn-cmu-cloud-developer"
+  title: "Cloud developer"
+  short: "CMU cloud developer path"
+  provider: "Microsoft Learn / Carnegie Mellon"
+  type: "course"
+  url: "https://learn.microsoft.com/en-us/training/paths/cmu-developer/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, systems]
+  level: "intro"
+  cost: "free"
+  estHours: 15
+  summary: "A free path made with Majd Sakr of CMU on virtualization, cloud storage, and distributed and stream processing."
+  quality: 4
+  tags: [cloud, distributed-systems]
+
+- id: "az104-prerequisites-path"
+  title: "AZ-104: Prerequisites for Azure administrators"
+  provider: "Microsoft Learn"
+  type: "course"
+  url: "https://learn.microsoft.com/en-us/training/paths/az-104-administrator-prerequisites/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "A short free path before the administrator modules: using Cloud Shell, then describing infrastructure in ARM templates."
+  quality: 4
+  tags: [cloud, infrastructure-as-code]
+
+- id: "az104-virtual-networks-path"
+  title: "AZ-104: Configure and manage virtual networks"
+  provider: "Microsoft Learn"
+  type: "course"
+  url: "https://learn.microsoft.com/en-us/training/paths/az-104-manage-virtual-networks/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Free modules on virtual networks, security groups, DNS, peering, custom routes and load balancing in Azure."
+  quality: 4
+  tags: [cloud, networking]
+  after: ["az104-prerequisites-path"]
+
+- id: "cert-gcp-network-engineer"
+  title: "Professional Cloud Network Engineer"
+  provider: "Google Cloud"
+  type: "cert"
+  url: "https://cloud.google.com/learn/certification/cloud-network-engineer"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "advanced"
+  cost: "paid"
+  estHours: 100
+  summary: "Google's professional exam on designing, building and operating cloud networks."
+  quality: 4
+  tags: [cloud, networking]
+  note: "Paid"
+
+- id: "cert-azure-network-engineer"
+  title: "Microsoft Certified: Azure Network Engineer Associate (AZ-700)"
+  short: "AZ-700"
+  provider: "Microsoft"
+  type: "cert"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-network-engineer-associate/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 70
+  summary: "The associate certificate for planning, building and securing Azure networks."
+  quality: 4
+  tags: [cloud, networking]
+  note: "Paid"
+
+# ---- Architecture, domain-driven design and microservices (8)
+
+- id: "fcc-microservices-for-humans"
+  title: "Microservices Architecture Explained in Plain English"
+  provider: "freeCodeCamp"
+  type: "article"
+  url: "https://www.freecodecamp.org/news/microservices-architecture-for-humans/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "A first explanation of one large program versus many small services, with the benefits and costs of each."
+  quality: 4
+  tags: [architecture, beginner-path]
+
+- id: "ms-net-microservices-guide"
+  title: ".NET Microservices: Architecture for Containerized .NET Applications"
+  short: ".NET Microservices guide"
+  provider: "Microsoft Learn"
+  type: "book"
+  url: "https://learn.microsoft.com/en-us/dotnet/architecture/microservices/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  note: "Edition 7.0, for .NET 7. Its sample shop, eShopOnContainers, has been archived since November 2023; use github.com/dotnet/eShop for current code"
+  estHours: 20
+  summary: "A free book around one reference shop: service boundaries, domain-driven design, events, resilience and security in .NET."
+  quality: 4
+  tags: [architecture, docker, csharp]
+
+- id: "mslearn-dotnet-microservices-path"
+  title: "Create cloud-native apps and services with .NET"
+  short: ".NET microservices path"
+  provider: "Microsoft Learn"
+  type: "course"
+  url: "https://learn.microsoft.com/en-us/training/paths/create-microservices-with-dotnet/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "intro"
+  cost: "free"
+  estHours: 8
+  summary: "Free labs that build a first service, deploy it to Kubernetes, make it survive faults and add OpenTelemetry."
+  quality: 4
+  tags: [architecture, csharp, kubernetes]
+
+- id: "ms-tactical-ddd"
+  title: "Use tactical DDD to design microservices"
+  provider: "Microsoft (Azure Architecture Center)"
+  type: "article"
+  url: "https://learn.microsoft.com/en-us/azure/architecture/microservices/model/tactical-domain-driven-design"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Entities, value objects, aggregates and domain events, applied step by step to a drone delivery service."
+  quality: 4
+  tags: [architecture, design-patterns]
+
+- id: "aws-cloud-design-patterns"
+  title: "Cloud design patterns, architectures, and implementations"
+  short: "AWS cloud design patterns"
+  provider: "Amazon Web Services"
+  type: "book"
+  url: "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/introduction.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "A catalogue for moving to services: strangler fig, anti-corruption layer, circuit breaker, saga, outbox and others, with AWS designs."
+  quality: 4
+  tags: [architecture, aws, design-patterns]
+
+- id: "aws-database-decomposition"
+  title: "Database decomposition on AWS"
+  provider: "Amazon Web Services"
+  type: "article"
+  url: "https://docs.aws.amazon.com/prescriptive-guidance/latest/database-decomposition/introduction.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "How to split one shared database into several: controlling access, moving business logic out and separating joined tables."
+  quality: 4
+  tags: [databases, architecture]
+
+- id: "azure-design-principles"
+  title: "Design principles for Azure applications"
+  provider: "Microsoft (Azure Architecture Center)"
+  type: "article"
+  url: "https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Short principles that hold on any cloud: self-healing, redundancy, less coordination, partitioning and design for operations."
+  quality: 4
+  tags: [system-design, architecture]
+
+- id: "azure-cache-aside"
+  title: "Cache-Aside pattern"
+  provider: "Microsoft (Azure Architecture Center)"
+  type: "article"
+  url: "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Loading data into a cache on demand: expiry, eviction, consistency with the store and a short code example."
+  quality: 4
+  tags: [system-design, performance]
+
+# ---- Event-driven systems and messaging (6)
+
+- id: "aws-what-is-eda"
+  title: "What is event-driven architecture (EDA)?"
+  provider: "Amazon Web Services"
+  type: "article"
+  url: "https://aws.amazon.com/what-is/eda/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "intro"
+  cost: "free"
+  estHours: 0.4
+  summary: "A beginner explanation of producers, routers and consumers, and when reacting to events beats direct calls."
+  quality: 4
+  tags: [event-driven, architecture]
+
+- id: "fcc-kafka-handbook"
+  title: "The Apache Kafka Handbook"
+  provider: "freeCodeCamp"
+  type: "tutorial"
+  url: "https://www.freecodecamp.org/news/apache-kafka-handbook/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "A beginner guide to topics, partitions, producers and consumer groups, with a broker and a small client to run."
+  quality: 4
+  tags: [event-driven, distributed-systems, java]
+  note: "Written in 2023 with ZooKeeper, which Kafka 4 removed; take the set-up steps from the current quick start"
+
+- id: "azure-event-sourcing"
+  title: "Event Sourcing pattern"
+  provider: "Microsoft (Azure Architecture Center)"
+  type: "article"
+  url: "https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Storing every change as an event: how it works, what it costs, and when not to use it."
+  quality: 4
+  tags: [event-driven, design-patterns]
+
+- id: "fcc-outbox-node"
+  title: "How to Fix the Dual-Write Problem in Node.js with the Outbox Pattern"
+  short: "Outbox pattern in Node.js"
+  provider: "freeCodeCamp"
+  type: "tutorial"
+  url: "https://www.freecodecamp.org/news/how-to-fix-the-dual-write-problem-in-node-js-with-the-outbox-pattern/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "A coded shop order that must both save a row and send a message, and how an outbox table stops the two disagreeing."
+  quality: 4
+  tags: [event-driven, javascript, databases]
+
+- id: "flink-training-exercises"
+  title: "Apache Flink Training Exercises"
+  provider: "Apache Flink"
+  type: "practice"
+  url: "https://github.com/apache/flink-training"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 10
+  summary: "Four stream-processing exercises on taxi data, with tests and solutions: filtering, joins, windows and timers."
+  quality: 4
+  tags: [event-driven, data-engineering, java]
+  note: "Last changed December 2023: built for Flink 1.17 and needs Java 8 or 11; the ideas carry over, the set-up does not match current Flink"
+
+- id: "cloudevents-spec"
+  title: "CloudEvents specification and primer"
+  provider: "CNCF"
+  type: "repo"
+  url: "https://github.com/cloudevents/spec"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "The shared envelope format for events across systems; read the primer first for the design goals and the parts left out."
+  quality: 4
+  tags: [event-driven, api-design]
+  reference: true
+
+# ---- Databases and data engineering (7)
+
+- id: "fcc-database-normalization"
+  title: "Database Normalization: 1NF, 2NF and 3NF with Table Examples"
+  short: "Database Normalization"
+  provider: "freeCodeCamp"
+  type: "article"
+  url: "https://www.freecodecamp.org/news/database-normalization-1nf-2nf-3nf-table-examples/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "intro"
+  cost: "free"
+  estHours: 0.6
+  summary: "A first lesson in splitting tables so each fact is stored once, shown on small example tables."
+  quality: 4
+  tags: [databases, beginner-path]
+
+- id: "elmasri-navathe-database-systems"
+  title: "Fundamentals of Database Systems, 7th Edition"
+  provider: "Elmasri and Navathe (Pearson)"
+  type: "book"
+  url: "https://www.pearson.com/en-us/subject-catalog/p/fundamentals-of-database-systems/P200000003546/9780137502523"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, architecture]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 120
+  summary: "A standard university text on entity modelling, SQL, normalization, storage, transactions, distributed data and security."
+  quality: 5
+  priority: 1
+  tags: [databases]
+  note: "Paid"
+
+- id: "colorado-database-management"
+  title: "Database Management Essentials"
+  provider: "University of Colorado (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/database-management"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 110
+  summary: "Twelve modules on SQL, entity diagrams, schema conversion and normalization, with assignments; about three months at ten hours a week."
+  quality: 4
+  tags: [databases]
+  note: "Look for the free no-certificate option at enrolment; the page says courses may offer it"
+
+- id: "dynamodb-data-modeling"
+  title: "Data modeling for DynamoDB tables"
+  provider: "Amazon Web Services"
+  type: "article"
+  url: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/data-modeling.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Key design, one table or many, secondary indexes and worked schemas for a store where access patterns come first."
+  quality: 4
+  tags: [databases, aws]
+
+- id: "dynamodb-labs-repo"
+  title: "Amazon DynamoDB Labs"
+  provider: "Amazon Web Services"
+  type: "practice"
+  url: "https://github.com/aws-samples/amazon-dynamodb-labs"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "advanced"
+  cost: "free"
+  estHours: 12
+  summary: "The source of the AWS workshop: design patterns, game player data, event-driven and multi-region exercises."
+  quality: 4
+  tags: [databases, aws]
+  after: ["dynamodb-data-modeling"]
+  note: "Running the labs needs an AWS account and may cost money"
+
+- id: "deeplearning-data-engineering"
+  title: "Data Engineering Professional Certificate"
+  provider: "DeepLearning.AI and AWS (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/professional-certificates/data-engineering"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, architecture]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 120
+  summary: "Four courses by Joe Reis on the full data life cycle: sources, ingestion, storage, modelling and serving; three months at ten hours a week."
+  quality: 4
+  tags: [data-engineering, databases, aws]
+  note: "The page says courses can be audited free; certificate paid"
+
+- id: "jaffle-shop-repo"
+  title: "Jaffle Shop"
+  provider: "dbt Labs"
+  type: "practice"
+  url: "https://github.com/dbt-labs/jaffle-shop"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  note: "Needs dbt v2, a dbt Cloud account and a data warehouse; to work locally, use dbt-labs/jaffle_shop_duckdb"
+  estHours: 4
+  summary: "The standard dbt sandbox: a fictional shop whose raw tables you turn into tested, documented models."
+  quality: 4
+  tags: [data-engineering, databases]
+
+# ---- Distributed systems and cloud theory (2)
+
+- id: "nptel-distributed-systems-misra"
+  title: "Distributed Systems"
+  provider: "IIT Patna (NPTEL)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/106106168"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 25
+  summary: "Eight weeks, 27 lectures by Rajiv Misra on time, global state, mutual exclusion, consensus, replication and storage systems."
+  quality: 4
+  tags: [distributed-systems]
+
+- id: "nptel-cloud-computing-ghosh"
+  title: "Cloud Computing"
+  provider: "IIT Kharagpur (NPTEL)"
+  type: "lectures"
+  url: "https://nptel.ac.in/courses/106105167"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, systems]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "Twelve weeks, 60 lectures by Soumya Kanti Ghosh on virtualization, service models, agreements, scheduling and security."
+  quality: 4
+  tags: [cloud]
+
+# ---- Site reliability and incident response (12)
+
+- id: "google-slis-slas-slos"
+  title: "SRE fundamentals: SLIs, SLAs and SLOs"
+  provider: "Google Cloud"
+  type: "article"
+  url: "https://cloud.google.com/blog/products/devops-sre/sre-fundamentals-slis-slas-and-slos"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 0.3
+  summary: "A short, clear separation of three terms that beginners mix up: what you measure, what you aim for and what you promise."
+  quality: 4
+  tags: [sre, observability]
+  blog: true
+
+- id: "mslearn-modern-operations"
+  title: "Improve reliability with modern operations practices"
+  provider: "Microsoft Learn"
+  type: "course"
+  url: "https://learn.microsoft.com/en-us/training/paths/improve-reliability-modern-operations/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 5
+  summary: "A free beginner path through monitoring, incident response, learning from failure, deployment and capacity."
+  quality: 4
+  tags: [sre, incident-response]
+
+- id: "sre-classroom-distributed-pubsub"
+  title: "SRE Classroom: Distributed PubSub"
+  provider: "Google (SRE)"
+  type: "practice"
+  url: "https://sre.google/classroom/distributed-pubsub/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "Google's workshop kit: design a publish/subscribe system to stated objectives, with numbers, then compare a full example solution."
+  quality: 4
+  tags: [system-design, distributed-systems, sre]
+
+- id: "sre-classroom-imageserver"
+  title: "SRE Classroom: Distributed ImageServer"
+  provider: "Google (SRE)"
+  type: "practice"
+  url: "https://sre.google/classroom/imageserver/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 4
+  summary: "A second design workshop: an image-serving system that must meet stated performance, correctness and service objectives, with slides, handouts, a recording and a worked example solution."
+  quality: 4
+  tags: [system-design, distributed-systems, sre]
+
+- id: "sre-workbook-nalsd"
+  title: "Introducing Non-Abstract Large System Design (SRE Workbook, Ch. 12)"
+  short: "Non-Abstract System Design"
+  provider: "Google (SRE)"
+  type: "book"
+  url: "https://sre.google/workbook/non-abstract-design/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "How to take a design from idea to machine counts, in rounds, using an ad-log system as the worked example."
+  quality: 4
+  tags: [system-design, sre]
+
+- id: "sre-book-effective-troubleshooting"
+  title: "Effective Troubleshooting (SRE Book, Ch. 12)"
+  provider: "Google (SRE)"
+  type: "book"
+  url: "https://sre.google/sre-book/effective-troubleshooting/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  note: "From the first edition, free online; a completely rewritten second edition is now sold"
+  estHours: 1
+  summary: "A teachable method for finding faults in running systems: triage, examine, diagnose, test, and report what failed."
+  quality: 4
+  tags: [debugging, sre]
+
+- id: "sre-workbook-incident-response"
+  title: "Incident Response (SRE Workbook, Ch. 9)"
+  provider: "Google (SRE)"
+  type: "book"
+  url: "https://sre.google/workbook/incident-response/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Case studies from Google and PagerDuty on command roles, early declaration and preparation before an outage."
+  quality: 4
+  tags: [incident-response, sre]
+
+- id: "sre-book-data-integrity"
+  title: "Data Integrity: What You Read Is What You Wrote (SRE Book, Ch. 26)"
+  short: "Data Integrity"
+  provider: "Google (SRE)"
+  type: "book"
+  url: "https://sre.google/sre-book/data-integrity/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, systems]
+  level: "advanced"
+  cost: "free"
+  note: "From the first edition, free online; a completely rewritten second edition is now sold"
+  estHours: 1.5
+  summary: "Recovery rather than backup: layers of defence against data loss, with the Gmail and Google Music restores as cases."
+  quality: 4
+  tags: [databases, sre]
+
+- id: "aws-dynamodb-outage-2025"
+  title: "Summary of the Amazon DynamoDB Service Disruption in the Northern Virginia (US-EAST-1) Region"
+  short: "DynamoDB outage, Oct 2025"
+  provider: "Amazon Web Services"
+  type: "article"
+  url: "https://aws.amazon.com/message/101925/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.7
+  summary: "The operator's account of how a race in DNS automation emptied an endpoint record and spread to EC2 and load balancers."
+  quality: 4
+  tags: [incident-response, distributed-systems, databases]
+
+- id: "anthropic-april-23-postmortem"
+  title: "An update on Claude Code quality reports"
+  short: "Claude Code postmortem"
+  provider: "Anthropic"
+  type: "article"
+  url: "https://www.anthropic.com/research/april-23-postmortem"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "The team explains which product changes made an AI coding tool worse, why checks missed them, and what changes in the release process."
+  quality: 4
+  tags: [incident-response, release-engineering]
+
+- id: "aws-dr-whitepaper"
+  title: "Disaster Recovery of Workloads on AWS: Recovery in the Cloud"
+  short: "Disaster Recovery on AWS"
+  provider: "Amazon Web Services"
+  type: "article"
+  url: "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, architecture]
+  level: "intermediate"
+  cost: "free"
+  note: "Published February 2021; the four strategies still hold, but check service details in current docs"
+  estHours: 2
+  summary: "Recovery time and recovery point explained, then backup, pilot light, warm standby and multi-site compared."
+  quality: 4
+  tags: [aws, system-design]
+
+- id: "aws-shuffle-sharding"
+  title: "Shuffle Sharding: Massive and Magical Fault Isolation"
+  short: "Shuffle Sharding"
+  provider: "Colm MacCarthaigh (AWS)"
+  type: "article"
+  url: "https://aws.amazon.com/blogs/architecture/shuffle-sharding-massive-and-magical-fault-isolation/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.4
+  summary: "How dealing each customer a random set of servers, as in Route 53, keeps one bad workload from hurting the rest."
+  quality: 4
+  tags: [system-design, distributed-systems]
+  blog: true
+
+# ---- Observability (4)
+
+- id: "otel-python-getting-started"
+  title: "OpenTelemetry Python: Getting Started by Example"
+  provider: "OpenTelemetry (CNCF)"
+  type: "tutorial"
+  url: "https://opentelemetry.io/docs/languages/python/getting-started/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Instrument a dice-rolling web app, first automatically and then by hand, and send traces and metrics to a collector."
+  quality: 4
+  tags: [observability, python]
+
+- id: "otel-lfs148"
+  title: "Getting Started with OpenTelemetry (LFS148)"
+  provider: "The Linux Foundation"
+  type: "course"
+  url: "https://training.linuxfoundation.org/training/getting-started-with-opentelemetry-lfs148/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 9
+  summary: "A free 8 to 10 hour course with many labs on traces, metrics, logs and the collector; needs basic Python or Java."
+  quality: 4
+  tags: [observability, python, java]
+
+- id: "otel-kubernetes-getting-started"
+  title: "OpenTelemetry on Kubernetes: Getting Started"
+  provider: "OpenTelemetry (CNCF)"
+  type: "tutorial"
+  url: "https://opentelemetry.io/docs/platforms/kubernetes/getting-started/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Deploy two collectors with Helm to gather pod, node and cluster data, logs and events."
+  quality: 4
+  tags: [observability, kubernetes]
+
+- id: "fowler-domain-oriented-observability"
+  title: "Domain-Oriented Observability"
+  provider: "Pete Hodgson (martinfowler.com)"
+  type: "article"
+  url: "https://martinfowler.com/articles/domain-oriented-observability.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.8
+  summary: "How to add business-level metrics without filling the code with logging calls, and how to test them."
+  quality: 4
+  tags: [observability, testing]
+  blog: true
+
+# ---- Load testing, capacity, cost and performance (7)
+
+- id: "k6-learn-repo"
+  title: "k6 Learn"
+  provider: "Grafana Labs"
+  type: "course"
+  url: "https://github.com/grafana/k6-learn"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 10
+  summary: "A free three-part course on GitHub: performance testing ideas, a first script, then realistic scenarios and reading results."
+  quality: 4
+  tags: [load-testing, performance, testing]
+
+- id: "ms-performance-testing"
+  title: "Architecture strategies for performance testing"
+  provider: "Microsoft (Azure Well-Architected)"
+  type: "article"
+  url: "https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.8
+  summary: "Setting targets, realistic data and traffic, load, stress and soak tests, and when to test in production."
+  quality: 4
+  tags: [load-testing, performance]
+
+- id: "ms-capacity-planning"
+  title: "Architecture strategies for capacity planning"
+  provider: "Microsoft (Azure Well-Architected)"
+  type: "article"
+  url: "https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/capacity-planning"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.7
+  summary: "How to collect usage data, forecast demand and turn the forecast into resources and limits."
+  quality: 4
+  tags: [performance, cloud]
+
+- id: "wrk2-repo"
+  title: "wrk2: a constant throughput load generator"
+  provider: "Gil Tene"
+  type: "tool"
+  url: "https://github.com/giltene/wrk2"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "Read it for the README, which explains coordinated omission: why many load testers hide the worst delays."
+  quality: 4
+  tags: [load-testing, performance]
+  reference: true
+  note: "Last changed in 2019; valued for its explanation"
+
+- id: "harchol-balter-performance-modeling"
+  title: "Performance Modeling and Design of Computer Systems"
+  short: "Performance Modeling"
+  provider: "Mor Harchol-Balter (Cambridge)"
+  type: "book"
+  url: "https://www.cambridge.org/core/books/performance-modeling-and-design-of-computer-systems/743BEBB137B781EDBAFD807D8F7965DF"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "paid"
+  estHours: 120
+  summary: "The standard queueing text for computer scientists: Little's law, server farms, heavy tails and scheduling, with exercises."
+  quality: 5
+  priority: 1
+  tags: [performance, system-design]
+  note: "Paid"
+
+- id: "ms-what-is-finops"
+  title: "What is FinOps?"
+  provider: "Microsoft Learn"
+  type: "article"
+  url: "https://learn.microsoft.com/en-us/cloud-computing/finops/overview"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 0.3
+  summary: "A first explanation of cloud cost as shared work between engineering and finance."
+  quality: 4
+  tags: [finops, cloud]
+
+- id: "mslearn-control-azure-spending"
+  title: "Control Azure spending and manage bills"
+  provider: "Microsoft Learn"
+  type: "course"
+  url: "https://learn.microsoft.com/en-us/training/paths/control-spending-manage-bills/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 5
+  summary: "Free modules on cost analysis, budgets, reservations and cost data reports."
+  quality: 4
+  tags: [finops, cloud]
+
+# ---- Application security for builders (8)
+
+- id: "cs50-cybersecurity"
+  title: "CS50's Introduction to Cybersecurity"
+  provider: "Harvard University"
+  type: "course"
+  url: "https://cs50.harvard.edu/cybersecurity/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 25
+  summary: "David Malan's course for anyone: securing accounts, data, systems and software, and preserving privacy, with a final project."
+  quality: 4
+  tags: [security, beginner-path]
+
+- id: "owasp-developer-guide"
+  title: "OWASP Developer Guide"
+  provider: "OWASP"
+  type: "book"
+  url: "https://owasp.org/projects/developer-guide"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, architecture]
+  level: "intro"
+  cost: "free"
+  estHours: 10
+  summary: "An introduction to security for application developers that points to the right OWASP tool or document at each stage."
+  quality: 4
+  tags: [security]
+
+- id: "lf-owasp-top-ten-skf100"
+  title: "Understanding the OWASP Top 10 Security Threats (SKF100)"
+  short: "OWASP Top 10 (SKF100)"
+  provider: "The Linux Foundation"
+  type: "course"
+  url: "https://training.linuxfoundation.org/training/owasp-top-ten-security-threats-skf100/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  note: "Teaches the 2021 list; read it beside the current OWASP Top 10:2025"
+  estHours: 12
+  summary: "A free 12-hour beginner course that takes the ten best-known web risks one by one and shows how to prevent them."
+  quality: 4
+  tags: [security]
+
+- id: "lf-threat-modeling-skf201"
+  title: "Threat Modeling: The Essentials Toolkit (SKF201)"
+  short: "Threat Modeling (SKF201)"
+  provider: "The Linux Foundation"
+  type: "course"
+  url: "https://training.linuxfoundation.org/training/threat-modeling-the-essentials-toolkit-skf201/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, architecture]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 20
+  summary: "A 20-hour course with labs on finding design weaknesses before code is written, including the Elevation of Privilege card game."
+  quality: 4
+  tags: [security, architecture]
+  note: "Paid"
+
+- id: "ucdavis-secure-coding"
+  title: "Secure Coding Practices Specialization"
+  short: "Secure Coding Practices"
+  provider: "UC Davis (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/specializations/secure-coding-practices"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "paid"
+  estHours: 80
+  summary: "Four courses on secure design, finding weaknesses in C/C++ and Java code, and fixing them; the page gives two months."
+  quality: 4
+  tags: [security, java]
+  note: "Paid"
+
+- id: "owasp-webgoat"
+  title: "OWASP WebGoat"
+  provider: "OWASP"
+  type: "practice"
+  url: "https://owasp.org/projects/webgoat"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "A deliberately insecure Java app with guided lessons on injection, access control, tokens and more; run it only on your own machine."
+  quality: 4
+  tags: [security, java]
+
+- id: "owasp-crapi"
+  title: "OWASP crAPI"
+  provider: "OWASP"
+  type: "practice"
+  url: "https://owasp.org/projects/crapi"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 12
+  summary: "A vulnerable microservice app for learning API security, with challenges based on real company flaws; for your own test machine."
+  quality: 4
+  tags: [security, api-design]
+
+- id: "owasp-mas"
+  title: "OWASP Mobile Application Security (MASVS and MASTG)"
+  short: "OWASP Mobile App Security"
+  provider: "OWASP"
+  type: "book"
+  url: "https://owasp.org/projects/mobile-application-security"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "The industry standard for mobile apps: security requirements, a list of weaknesses and a full testing guide with test cases."
+  quality: 5
+  priority: 1
+  tags: [security, testing]
+  reference: true
+
+# ---- Supply-chain security (5)
+
+- id: "sigstore-lfs182"
+  title: "Securing Your Software Supply Chain with Sigstore (LFS182)"
+  short: "Sigstore (LFS182)"
+  provider: "The Linux Foundation"
+  type: "course"
+  url: "https://training.linuxfoundation.org/training/securing-your-software-supply-chain-with-sigstore-lfs182/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "A free eight-hour course with labs on signing and verifying software artifacts with Cosign, Fulcio and Rekor."
+  quality: 4
+  tags: [supply-chain, security]
+
+- id: "owasp-spvs"
+  title: "OWASP Secure Pipeline Verification Standard (SPVS)"
+  short: "OWASP SPVS"
+  provider: "OWASP"
+  type: "article"
+  url: "https://owasp.org/projects/secure-pipeline-verification-standard-spvs"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "A checklist of 291 testable controls for delivery pipelines at three levels; version 2.0 came out in November 2026."
+  quality: 4
+  tags: [supply-chain, security, ci-cd]
+  reference: true
+
+- id: "cncf-supply-chain-practices-v2"
+  title: "Software Supply Chain Best Practices v2"
+  short: "Supply Chain Practices v2"
+  provider: "CNCF Security TAG"
+  type: "article"
+  url: "https://github.com/cncf/tag-security/blob/main/community/working-groups/supply-chain-security/supply-chain-security-paper-v2/SSCBPv2.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "advanced"
+  cost: "free"
+  estHours: 2.5
+  summary: "The 2025 CNCF paper on protecting source, dependencies, builds, artifacts and deployment, with advice by role."
+  quality: 4
+  tags: [supply-chain, security]
+
+- id: "cyclonedx-guides"
+  title: "Authoritative Guides to CycloneDX (SBOM and more)"
+  short: "CycloneDX Guides"
+  provider: "OWASP CycloneDX"
+  type: "book"
+  url: "https://github.com/CycloneDX/guides"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "The makers' guide to software bills of materials: life-cycle phases, use cases, creating, consuming and linking them."
+  quality: 4
+  tags: [supply-chain, security]
+
+- id: "arxiv-oss-supply-chain-taxonomy"
+  title: "Taxonomy of Attacks on Open-Source Software Supply Chains"
+  short: "OSS Supply Chain Taxonomy"
+  provider: "Ladisa et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/2204.04008"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 2.5
+  summary: "A survey that orders the known ways a dependency can be compromised and maps each to safeguards."
+  quality: 4
+  tags: [supply-chain, security]
+
+# ---- Build systems and monorepos (4)
+
+- id: "bazel-examples-repo"
+  title: "Bazel examples and tutorials"
+  provider: "Bazel"
+  type: "practice"
+  url: "https://github.com/bazelbuild/examples"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "Working code for the official C++, Java, Go and query tutorials, and larger samples for macros, rules and packages."
+  quality: 4
+  tags: [monorepo, build-systems]
+
+- id: "gradle-authoring-tutorial"
+  title: "Gradle: authoring builds tutorial"
+  provider: "Gradle"
+  type: "tutorial"
+  url: "https://github.com/gradle/gradle/blob/master/platforms/documentation/docs/src/docs/userguide/tutorials/authoring-builds/part1_gradle_init_project.adoc"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, devops]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "Part 1 of 7 of the official tutorial: start a Java project, then learn the life cycle, multi-project builds, tasks and plugins."
+  quality: 4
+  tags: [build-systems, java]
+
+- id: "turborepo-crafting-repository"
+  title: "Turborepo: Crafting your repository"
+  provider: "Vercel"
+  type: "tutorial"
+  url: "https://github.com/vercel/turborepo/blob/main/apps/docs/content/docs/crafting-your-repository/index.mdx"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Ordered guides to a JavaScript monorepo: structure, dependencies, shared packages, tasks, caching and CI."
+  quality: 4
+  tags: [monorepo, typescript, build-systems]
+
+- id: "buck2-repo"
+  title: "Buck2"
+  provider: "Meta"
+  type: "tool"
+  url: "https://github.com/facebook/buck2"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "Meta's build system for very large repositories, written in Rust; its docs explain the design and remote execution."
+  quality: 4
+  tags: [build-systems, monorepo, rust]
+  reference: true
+
+# ---- WebAssembly (5)
+
+- id: "mdn-wasm-concepts"
+  title: "WebAssembly concepts"
+  provider: "MDN Web Docs"
+  type: "article"
+  url: "https://developer.mozilla.org/en-US/docs/WebAssembly/Guides/Concepts"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "What WebAssembly is for, its modules, memory and tables, and the ways to produce it from other languages."
+  quality: 4
+  tags: [webassembly, javascript]
+
+- id: "mdn-c-to-wasm"
+  title: "Compiling a new C/C++ module to WebAssembly"
+  provider: "MDN Web Docs"
+  type: "tutorial"
+  url: "https://developer.mozilla.org/en-US/docs/WebAssembly/Guides/C_to_Wasm"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "A first build with Emscripten: compile a C program, run it in a page and call a C function from JavaScript."
+  quality: 4
+  tags: [webassembly]
+  after: ["mdn-wasm-concepts"]
+
+- id: "watlings-repo"
+  title: "Watlings"
+  provider: "EmNudge"
+  type: "practice"
+  url: "https://github.com/EmNudge/watlings"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Small broken programs in WebAssembly text format that you fix one by one, with tests and solutions."
+  quality: 4
+  tags: [webassembly]
+
+- id: "webdev-wasm-threads"
+  title: "Using WebAssembly threads from C, C++ and Rust"
+  provider: "web.dev (Google)"
+  type: "article"
+  url: "https://web.dev/articles/webassembly-threads"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.7
+  summary: "How threads work on top of workers and shared memory, and how to build a threaded module in each language."
+  quality: 4
+  tags: [webassembly, performance, rust]
+
+- id: "arxiv-not-so-fast-wasm"
+  title: "Not So Fast: Analyzing the Performance of WebAssembly vs. Native Code"
+  short: "Not So Fast (Wasm)"
+  provider: "Jangda et al."
+  type: "paper"
+  url: "https://arxiv.org/abs/1901.09056"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "The study that ran full SPEC benchmarks in browsers, measured the slowdown against native code and traced its causes."
+  quality: 4
+  tags: [webassembly, performance]
+
+# ---- Serverless and edge (6)
+
+- id: "aws-sam-hello-world"
+  title: "Tutorial: Deploy a Hello World application with AWS SAM"
+  provider: "Amazon Web Services"
+  type: "tutorial"
+  url: "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-getting-started-hello-world.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "A first serverless deployment in eight steps: create, build, deploy, call, change and delete a small function behind an API."
+  quality: 4
+  tags: [serverless, aws]
+
+- id: "openfaas-lfs157"
+  title: "Introduction to Serverless on Kubernetes (LFS157)"
+  short: "Serverless on K8s (LFS157)"
+  provider: "The Linux Foundation"
+  type: "course"
+  url: "https://training.linuxfoundation.org/training/introduction-to-serverless-on-kubernetes-lfs157/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  note: "The course dates from 2020 and its set-up names Ubuntu 18.04; check install steps against the current OpenFaaS docs"
+  estHours: 13
+  summary: "A free 12 to 14 hour course that builds and runs Python functions with OpenFaaS on a cluster you control."
+  quality: 4
+  tags: [serverless, kubernetes, python]
+
+- id: "aws-lambda-best-practices"
+  title: "Best practices for working with AWS Lambda functions"
+  provider: "Amazon Web Services"
+  type: "article"
+  url: "https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.7
+  summary: "Official advice on start-up, connection reuse, repeat-safe code, memory, scaling, alarms and streams."
+  quality: 4
+  tags: [serverless, aws, performance]
+
+- id: "serverless-applications-lens"
+  title: "Serverless Applications Lens"
+  provider: "Amazon Web Services"
+  type: "book"
+  url: "https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, devops]
+  level: "advanced"
+  cost: "free"
+  note: "Last revised July 2022; check newer AWS features in the current service docs"
+  estHours: 5
+  summary: "The Well-Architected review applied to serverless systems, with common scenarios and questions for each pillar."
+  quality: 4
+  tags: [serverless, aws, architecture]
+
+- id: "serverless-patterns-repo"
+  title: "Serverless Patterns Collection"
+  provider: "Amazon Web Services"
+  type: "repo"
+  url: "https://github.com/aws-samples/serverless-patterns"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, architecture]
+  level: "intermediate"
+  cost: "free"
+  note: "Deploying the examples needs an AWS account and may cost money"
+  estHours: 0
+  summary: "Hundreds of small deployable examples that connect one AWS service to another, in several infrastructure tools."
+  quality: 4
+  tags: [serverless, aws, infrastructure-as-code]
+  reference: true
+
+- id: "cloudfront-functions-vs-lambda-edge"
+  title: "Differences between CloudFront Functions and Lambda@Edge"
+  short: "CloudFront vs Lambda@Edge"
+  provider: "Amazon Web Services"
+  type: "article"
+  url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/edge-functions-choosing.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.3
+  summary: "A table of the limits of two kinds of edge code: run time, memory, network access and where each one runs."
+  quality: 4
+  tags: [serverless, aws, networking]

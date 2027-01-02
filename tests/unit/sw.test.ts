@@ -22,20 +22,22 @@ function boot(files: string[], version: string, existingCaches: string[] = [], a
   let skipped = false;
   const caches = {
     open: async (name: string) => ({
+      match: async (url: string) => (stored.get(name)?.includes(url) ? { ok: true, url, kept: true } : undefined),
       put: async (url: string, response: { ok: boolean }) => {
         if (!response.ok) throw new Error('put of a failed response');
-        stored.set(name, [...(stored.get(name) ?? []), url]);
+        stored.set(name, [...(stored.get(name) ?? []).filter((u) => u !== url), url]);
       },
     }),
     keys: async () => [...stored.keys()],
     delete: async (name: string) => stored.delete(name),
     // Like a host that sends "Vary: Origin": a request carrying an Origin header misses unless Vary is ignored.
-    match: async (req: unknown, opts: { cacheName: string; ignoreVary?: boolean }) => {
+    match: async (req: unknown, opts: { cacheName?: string; ignoreVary?: boolean }) => {
       const url = typeof req === 'string' ? req : (req as { url: string }).url;
       const origin = typeof req === 'string' ? undefined : (req as { headers?: Record<string, string> }).headers?.origin;
       if (origin && !opts.ignoreVary) return undefined;
+      if (opts.cacheName === undefined) return [...stored.values()].some((urls) => urls.includes(url)) ? { ok: true, url, kept: true } : undefined;
       const cached = stored.get(opts.cacheName) ?? [];
-      return cached.some((u) => url.endsWith(u.replace(/^\.\//, ''))) ? 'cached:' + url : undefined;
+      return cached.some((u) => u !== './' && url.endsWith(u.replace(/^\.\//, ''))) ? 'cached:' + url : undefined;
     },
   };
   const told: unknown[] = [];
@@ -97,6 +99,26 @@ describe('generated service worker', () => {
     expect(broken.told).toEqual([{ installFailed: './index.html answered 503' }]);
   });
 
+  it('keeps what arrived when a file fails, and the next try asks only for the rest and the page', async () => {
+    const sw = boot(files, 'v1', [], { './assets/index-abc.js': [503, 503, 503] });
+    await expect(dispatch(sw.handlers.get('install'), {})).rejects.toThrow('./assets/index-abc.js answered 503');
+    expect([...sw.stored.get('atlas-v1')!].sort()).toEqual(['./assets/index-abc.css', './manifest.webmanifest']);
+    // The page is not asked for before everything it needs is in.
+    expect(sw.attempts).not.toContain('./index.html');
+    sw.attempts.length = 0;
+    await dispatch(sw.handlers.get('install'), {});
+    expect([...sw.attempts].sort()).toEqual(['./', './assets/index-abc.js', './index.html']);
+    expect(sw.stored.get('atlas-v1')).toHaveLength(5);
+  });
+
+  it('takes an unchanged hashed file from the version before, and never the page or a file without a hash', async () => {
+    const sw = boot(['assets/index-AbCd_123.js', 'assets/new-ZyXw9876.js', 'index.html', 'manifest.webmanifest'], 'v2', ['atlas-v1']);
+    sw.stored.set('atlas-v1', ['./', './index.html', './manifest.webmanifest', './assets/index-AbCd_123.js']);
+    await dispatch(sw.handlers.get('install'), {});
+    expect([...sw.attempts].sort()).toEqual(['./', './assets/new-ZyXw9876.js', './index.html', './manifest.webmanifest']);
+    expect(sw.stored.get('atlas-v2')).toContain('./assets/index-AbCd_123.js');
+  });
+
   it('tells a page its version when asked, over the port the page sends', () => {
     const sw = boot(files, 'v7');
     const answers: unknown[] = [];
@@ -113,11 +135,20 @@ describe('generated service worker', () => {
     expect(sw.modes.every((m) => m === 'reload')).toBe(true);
   });
 
-  it('drops caches of older versions on activate, and leaves foreign caches alone', async () => {
-    const sw = boot(files, 'v2', ['atlas-v1', 'someone-else']);
+  it('keeps the version before on activate, drops older ones, and leaves foreign caches alone', async () => {
+    const sw = boot(files, 'v3', ['atlas-v1', 'someone-else', 'atlas-v2']);
     await dispatch(sw.handlers.get('install'), {});
     await dispatch(sw.handlers.get('activate'), {});
-    expect([...sw.stored.keys()].sort()).toEqual(['atlas-v2', 'someone-else']);
+    expect([...sw.stored.keys()].sort()).toEqual(['atlas-v2', 'atlas-v3', 'someone-else']);
+  });
+
+  it('answers a page still opening in the version before with that version\'s own files', async () => {
+    const sw = boot(files, 'v2', ['atlas-v1']);
+    sw.stored.set('atlas-v1', ['./index.html', 'https://linusip.github.io/5_year_roadmap/assets/old-AbCd1234.js']);
+    await dispatch(sw.handlers.get('install'), {});
+    await dispatch(sw.handlers.get('activate'), {});
+    const old = await dispatch(sw.handlers.get('fetch'), { request: { method: 'GET', mode: 'cors', url: 'https://linusip.github.io/5_year_roadmap/assets/old-AbCd1234.js' } });
+    expect(old).toMatchObject({ responded: true, value: { kept: true } });
   });
 
   it('serves the app shell for navigations, so deep links work offline', async () => {

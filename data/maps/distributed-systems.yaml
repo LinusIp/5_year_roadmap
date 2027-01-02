@@ -1,0 +1,90 @@
+id: distributed-systems
+title: Distributed systems
+area: software
+summary: "How several computers act as one when machines and networks fail: time, replication, consensus, transactions and logs, with working code at every stage. You need to program well and know basic networking."
+sections:
+  - id: talking-machines
+    title: Programs that talk
+    topics:
+      - { id: why-distribute, title: Why more than one machine, about: "Say what a second machine gives you and what new trouble it brings.", resources: [fcc-intro-distributed-systems, berglund-distributed-systems-one-lesson, article-notes-young-bloods] }
+      - { id: sockets, title: Sockets and connections, about: "Write a small server that many clients reach at once, and explain what TCP promises and what it does not. The guide uses C; the ideas are the same in any language.", resources: [beej-network-programming, w-sys-tcp-echo] }
+      - { id: go, title: Enough Go for the labs, about: "Read and write Go with goroutines and channels. The main labs here use it; skip this if you know it.", resources: [tour-of-go, tutorial-go-by-example] }
+      - { id: rpc, title: Remote calls, about: "Call a function on another machine, and list how that differs from a local call.", resources: [tutorial-grpc-introduction, grpc-go-basics-tutorial, docs-grpc-deadlines] }
+      - { id: main-course, title: A course to follow alongside, about: "Pick one set of lectures and keep it beside this map; the first is the shortest, the last has the labs.", resources: [kleppmann-distributed-systems, video-ucsc-cse138-distributed-systems-2021, mit-6-5840] }
+  - id: failure
+    title: Living with failure
+    topics:
+      - { id: partial-failure, title: Partial failure, about: "Explain why a silent machine may be dead, slow or cut off, and why you cannot tell which.", resources: [aws-challenges-with-distributed-systems, book-mixu-distributed-systems-fun-profit] }
+      - { id: retries, title: Timeouts and retries, about: "Retry with backoff and jitter, and say when a retry does harm.", resources: [article-aws-timeouts-retries-jitter, article-aws-exponential-backoff-jitter] }
+      - { id: at-most-once, title: Do it once, about: "Make a repeated request safe with an id or a version number, and explain why delivery exactly once is not on offer.", resources: [article-treat-exactly-once, article-aws-idempotent-retries] }
+      - { id: mapreduce, title: "Project: MapReduce", about: "Split a large job over workers, and finish it even when one of them dies.", resources: [paper-mapreduce, mit-65840-lab1-mapreduce] }
+      - { id: first-nodes, title: First nodes under test, about: "Write nodes that answer, make unique ids and spread a message, tested while the network misbehaves. Stop after the broadcast challenge for now.", resources: [gossip-glomers, repo-maelstrom] }
+      - { id: one-server-lab, title: "Project: a server on a bad network", about: "Build a key and value server whose writes happen at most once when messages are lost. The lab says linearizable: for now, read it as behaving like one copy.", resources: [mit-65840-lab2-kv-server] }
+  - id: time-order
+    title: Time and order
+    topics:
+      - { id: physical-clocks, title: Clocks that disagree, about: "Explain why two machines' clocks differ, and why the later timestamp may be the earlier event.", resources: [kleppmann-cambridge-dist-sys-notes] }
+      - { id: logical-clocks, title: Logical clocks, about: "Order events by cause with Lamport and vector clocks, and add one to your own nodes.", resources: [kleppmann-cambridge-dist-sys-notes, paper-time-clocks] }
+      - { id: snapshots, title: A snapshot of a running system, optional: true, about: "Record a consistent picture of all machines without stopping them.", resources: [paper-chandy-lamport-snapshots] }
+  - id: replication
+    title: Copies of the data
+    topics:
+      - { id: leader-follower, title: Leaders and followers, about: "Trace a write from the leader to its copies, and say what is lost when the leader dies.", resources: [kleppmann-cambridge-dist-sys-notes, course-patterns-of-distributed-systems] }
+      - { id: consistency-baseball, title: What a reader may see, about: "Describe eventual consistency, reading your own writes and strong consistency with an everyday example.", resources: [paper-terry-baseball-consistency, article-vogels-eventually-consistent] }
+      - { id: replica-project, title: "Project: watch a copy fall behind", about: "Run PostgreSQL with one streaming copy in two containers. Cut the network between them, write more, and read the old value from the copy. Kill the leader, promote the copy and list the writes you lost. The first guide is all the Docker you need.", resources: [docker-learn-get-started-path, docker-compose-docs, postgresql-high-availability] }
+      - { id: linearizability, title: Linearizability, about: "Decide whether a short history of reads and writes could have come from a single copy.", resources: [mit-65840-linearizability-faq, athalye-testing-linearizability, docs-jepsen-consistency-models] }
+      - { id: cap, title: What CAP really says, about: "State the theorem correctly, and say why labels such as CP and AP tell you little about a database.", resources: [article-kleppmann-stop-cp-ap] }
+      - { id: quorums, title: Quorums without a leader, about: "Show why overlapping read and write groups meet, and what can go wrong when they do not.", resources: [kleppmann-cambridge-dist-sys-notes, article-vogels-eventually-consistent] }
+  - id: split-data
+    title: Split the data
+    topics:
+      - { id: consistent-hashing, title: Consistent hashing, about: "Build a hash ring, then measure how many keys move when a machine joins.", resources: [article-tom-white-consistent-hashing, w-sys-consistent-hashing, paper-consistent-hashing] }
+      - { id: sharding-real, title: Sharding in practice, about: "Choose a partition key, find a hot partition, and plan how to split it.", resources: [azure-data-partitioning-guide, article-notion-sharding-postgres] }
+      - { id: membership, title: Who is in the group, about: "Spread news by gossip, as in your broadcast challenge, and detect a dead machine without a central list. The notes cover gossip, the first paper the dead machine.", resources: [kleppmann-cambridge-dist-sys-notes, paper-swim, paper-demers-epidemic-algorithms] }
+      - { id: dynamo, title: "Dynamo: ring and quorums together", about: "Follow one write through the hash ring, the quorum and a conflict, and say what the design gives up to stay writable.", resources: [paper-dynamo] }
+  - id: consensus
+    title: Agreement
+    topics:
+      - { id: why-consensus, title: Why agreement is hard, about: "Explain what consensus must guarantee, and why a majority can carry on when a minority is gone.", resources: [sre-managing-critical-state, book-mixu-distributed-systems-fun-profit] }
+      - { id: raft-idea, title: How Raft works, about: "Play through an election and a lost leader on paper before writing any code.", resources: [repo-secret-lives-of-data, raftscope, raft-user-study-lecture, paper-raft] }
+      - { id: raft-build, title: "Project: build Raft", about: "Implement elections, the log, persistence and snapshots until the tests pass a hundred times in a row. Plan several weeks.", resources: [mit-65840-lab-raft, students-guide-to-raft, eli-implementing-raft-series, m24] }
+      - { id: locks-leases, title: Leases and locks, about: "Elect a leader with a lease, and use a growing number to stop an old lock holder from writing.", resources: [docs-aws-leader-election, article-kleppmann-distributed-locking, paper-zookeeper] }
+      - { id: paxos, title: Paxos, optional: true, about: "Read the older algorithm that many papers assume, and compare it with Raft.", resources: [paper-paxos-made-simple, paper-paxos-vs-raft] }
+      - { id: flp-byzantine, title: Limits and lying machines, optional: true, about: "Know what is impossible without timeouts, and what changes when machines may lie.", resources: [paper-flp-impossibility, paper-byzantine-generals] }
+      - { id: replicated-kv, title: "Project: a fault-tolerant store", about: "Put a key and value service on your Raft, and keep it correct when servers crash.", resources: [mit-65840-lab4-fault-tolerant-kv] }
+  - id: transactions
+    title: Transactions across machines
+    topics:
+      - { id: isolation, title: Isolation on one machine, about: "Show each anomaly with two open sessions of a real database before spreading it over many.", resources: [kleppmann-transactions-myths, repo-hermitage] }
+      - { id: two-phase-commit, title: Two-phase commit, about: "Walk through both phases, and explain who is stuck when the coordinator dies.", resources: [paper-trail-two-phase-commit] }
+      - { id: sagas, title: Sagas and the outbox, about: "Replace one large transaction by steps that can be undone. Code an outbox, kill the program between saving and sending, and show that no message is lost, though one may be sent twice. The first guide uses Node; any language will do.", resources: [fcc-outbox-node, docs-azure-saga-pattern, article-debezium-outbox] }
+      - { id: durable-execution, title: Durable execution, optional: true, about: "Write a long process as ordinary code that resumes after a crash.", resources: [docs-temporal-durable-execution, temporal-101-go-exercises] }
+      - { id: hybrid-clocks, title: Hybrid clocks, optional: true, about: "Combine wall time with a logical counter, as several databases do.", resources: [paper-hybrid-logical-clocks, article-crdb-living-without-atomic-clocks] }
+      - { id: global-databases, title: Transactions around the world, optional: true, about: "See how Spanner and its successors combine consensus, commit and clocks.", resources: [paper-spanner, docs-cockroachdb-architecture-overview] }
+  - id: logs-streams
+    title: Logs and streams
+    topics:
+      - { id: shared-log, title: The log as a backbone, about: "Explain why an ordered log can feed databases, caches and search at once.", resources: [article-kreps-the-log, kafka-quickstart, docs-kafka-design] }
+      - { id: stream-guarantees, title: What exactly once means, about: "Say what a stream processor guarantees inside itself, and what it leaves to you at the edges.", resources: [article-confluent-exactly-once-kafka] }
+      - { id: log-project, title: "Project: a Kafka-style log", about: "Return to Gossip Glomers and finish the counter, log and transaction challenges.", resources: [gossip-glomers] }
+  - id: merge-without-leader
+    title: Merge without a leader
+    about: A side branch for shared editing and apps that work offline.
+    topics:
+      - { id: crdt-idea, title: Data that always merges, optional: true, about: "Build a counter and a last-writer register whose copies agree in any order.", resources: [article-lazaroff-interactive-crdts, docs-crdt-tech, video-kleppmann-crdts-hard-parts] }
+      - { id: local-first, title: Local-first apps, optional: true, about: "Make a small app that keeps working offline and syncs later.", resources: [article-local-first-software, yjs-crdt-framework, repo-jlongster-crdt-example-app] }
+  - id: trust-it
+    title: Show that it works
+    topics:
+      - { id: fault-tests, title: Test with faults on, about: "Cut the network and kill nodes while a test runs, then check the history.", resources: [paper-simple-testing-failures, talk-kingsbury-jepsen-ii-linearizable-boogaloo, porcupine] }
+      - { id: simulation, title: Repeatable simulation, about: "Run a whole cluster in one process from a seed, so that a rare bug happens again when you ask.", resources: [article-antithesis-dst, talk-wilson-deterministic-simulation, fowler-deterministic-simulation-testing] }
+      - { id: tla, title: Specify a protocol with TLA+, optional: true, about: "Describe a small protocol precisely and let a tool search for the order of events that breaks it.", resources: [article-aws-formal-methods, tutorial-learntla, tlaplus-examples] }
+  - id: real-systems
+    title: Real systems and their outages
+    topics:
+      - { id: classic-papers, title: Papers behind today's systems, about: "Read each for its workload, its design and what it gave up. One a week is enough.", resources: [paper-gfs, paper-bigtable, paper-kafka, paper-dynamodb-2022, paper-amazon-aurora] }
+      - { id: metastable, title: Failures that feed themselves, about: "Explain how retries or a cold cache can keep a system down after the cause has gone.", resources: [article-brooker-metastable, paper-metastable-failures, article-slack-outage-jan-2021] }
+      - { id: gray-failure, title: Half-broken machines, optional: true, about: "Recognise a machine that passes its health check and still fails its users.", resources: [paper-gray-failure] }
+      - { id: design-exercise, title: Design one on paper, about: "Design a message system with real numbers for load, machines and failure.", resources: [sre-classroom-distributed-pubsub] }
+      - { id: sharded-kv, title: "Final project: a sharded store", about: "Split your store over several Raft groups and move shards while clients keep writing.", resources: [mit-65840-lab5-sharded-kv, m25] }
+      - { id: go-deeper, title: Where to go next, optional: true, about: "A full textbook, a large course project and a reading list for when you have finished the store.", resources: [van-steen-distributed-systems, pingcap-tinykv-course, list-dancres-reading-list] }

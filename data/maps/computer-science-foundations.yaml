@@ -1,0 +1,80 @@
+id: computer-science-foundations
+title: Computer science foundations
+area: software
+summary: "What happens below and around the code you write: bits and processors, operating systems, networks, languages, and the limits of what computers can do."
+sections:
+  - id: overview
+    title: The whole picture first
+    about: "You need to be able to write a small program in any language. Nothing else is assumed."
+    topics:
+      - { id: tour, title: A tour of the field, about: "Name the layers from electricity to applications and say what each one hides.", resources: [crashcourse-computer-science, openstax-introduction-computer-science] }
+      - { id: first-course, title: One broad first course, about: "Meet C, memory, algorithms, SQL and the web once, with problem sets, so the later sections have something to hang on.", resources: [cs50x, cmu-15110-principles-of-computing] }
+      - { id: study-plan, title: Plan a longer course of study, optional: true, about: "See which books and courses a self-taught programmer usually takes, and in what order.", resources: [teachyourselfcs, ossu-computer-science] }
+  - id: data
+    title: Everything is bits
+    topics:
+      - { id: binary-hex, title: Whole numbers in binary and hex, about: "Convert small numbers, explain negative numbers and say why a counter can overflow. Take only the first lessons of the second course, on number systems.", resources: [crashcourse-computer-science, nptel-switching-circuits-logic-design] }
+      - { id: fractions, title: Fractions and rounding, about: "Explain why 0.1 + 0.2 is not exactly 0.3 and how to compare such numbers.", resources: [python-floating-point, paper-goldberg-floating-point] }
+      - { id: text-encoding, title: Text and Unicode, about: "Say what an encoding is, and fix text that shows strange characters.", resources: [article-joel-unicode] }
+      - { id: bit-tricks, title: "Practice: bit puzzles", about: "Test, set and count bits using only a few operators. The exercise is in C, which the broad course above teaches.", resources: [w-c-bit-tricks, video-mit6172-3-bit-hacks] }
+      - { id: information, title: Measuring information, optional: true, about: "Explain why some data can be compressed and some cannot.", resources: [article-colah-visual-information-theory, stanford-ee274-data-compression-notes, paper-shannon-1948] }
+  - id: machine
+    title: From gates to a processor
+    topics:
+      - { id: gates, title: Logic gates, about: "Build and, or, an adder and a one-bit memory from a single kind of gate.", resources: [practice-nandgame, nand2tetris] }
+      - { id: build-computer, title: "Project: build a computer", about: "Put gates together into an arithmetic unit, memory and a processor that runs your own program.", resources: [nand2tetris, coursera-nand2tetris-part-1] }
+      - { id: assembly, title: Instructions and registers, about: "Read and write a few lines of assembly and follow a function call on the stack.", resources: [easy-risc-v, ripes, course-ost2-arch1001-x86-64-asm] }
+      - { id: pipeline, title: How processors go faster, about: "Explain pipelining, branch prediction and why one slow step stalls the rest.", resources: [ripes, course-hmc-e85-harris, mutlu-eth-ddca-spring2026, harris-ddca] }
+      - { id: caches, title: The memory hierarchy, about: "Explain why reading neighbouring data is fast and jumping around is slow.", resources: [ripes, cs61c, talk-meyers-cpu-caches-why-you-care] }
+      - { id: many-cores-gpu, title: Many cores and the GPU, optional: true, about: "Say why processors gained more cores instead of more speed, and which kind of work suits a GPU. Take only the GPU lectures of the course, and keep the glossary open beside them.", resources: [mutlu-eth-ddca-spring2026, docs-modal-gpu-glossary] }
+      - { id: emulator-project, title: "Project: an emulator", optional: true, about: "Write a program that runs programs made for a small old machine.", resources: [byox-emulator] }
+  - id: running-code
+    title: How your code runs
+    topics:
+      - { id: source-to-process, title: From source file to running program, about: "Follow a program from compiling and linking to the moment its first instruction runs.", resources: [putting-the-you-in-cpu, article-drysdale-beginners-guide-linkers] }
+      - { id: stack-heap, title: The stack and the heap, about: "Draw where local variables, allocated data and code live in a running program.", resources: [duarte-anatomy-program-memory, downey-think-os] }
+      - { id: interpreters, title: How a language is carried out, about: "Turn text into tokens, tokens into a tree, and the tree into results.", resources: [tutorial-ruslan-lets-build-a-simple-interpreter, article-norvig-lispy, super-tiny-compiler] }
+      - { id: language-project, title: "Project: a small language", about: "Write an interpreter for a tiny language, and a compiler for it if you want more.", resources: [crafting-interpreters, byox-programming-language] }
+      - { id: garbage-collection, title: Who cleans up memory, about: "Compare freeing by hand with a garbage collector, and explain how a collector finds what is still in use.", resources: [article-crafting-interpreters-gc-chapter] }
+  - id: operating-systems
+    title: Operating systems
+    topics:
+      - { id: os-course, title: Choose an operating systems course, about: "Have one book or lecture series to follow for this whole section.", resources: [ostep, wisc-cs537-intro-os-spring2018, nptel-introduction-to-operating-systems-rebeiro] }
+      - { id: use-unix, title: Work at a Unix shell, about: "Move around files, join small commands with pipes and read a manual page.", resources: [tutorial-swcarpentry-unix-shell, missing-semester] }
+      - { id: processes, title: Processes and system calls, about: "Explain how one machine seems to run many programs, and how a program asks the kernel for help.", resources: [ostep, ostep-homework-simulators, w-sys-strace-tour] }
+      - { id: scheduling, title: Sharing the processor, about: "Compare ways to choose what runs next and say who waits under each.", resources: [ostep, ostep-homework-simulators] }
+      - { id: virtual-memory, title: Virtual memory, about: "Follow an address from program to physical memory, and explain a page fault.", resources: [ostep, docs-kernel-mm-concepts, duarte-kernel-manages-memory] }
+      - { id: threads-locks, title: Threads and locks, about: "Spot a race between two threads, protect shared data and avoid a deadlock.", resources: [mit-6005-reading-concurrency, ostep, deadlock-empire-game] }
+      - { id: file-systems, title: Files on disk, about: "Explain what happens on disk when a file is made, and how a crash in the middle is survived.", resources: [ostep-ch-file-implementation, duarte-page-cache] }
+      - { id: shell-project, title: "Project: write a shell", about: "Start programs, join them with pipes and send output to files, in C.", resources: [tutorial-write-shell-in-c, repo-tokenrove-build-your-own-shell, m07] }
+      - { id: containers, title: What a container is, optional: true, about: "Explain a container as an ordinary process with a limited view, then make one.", resources: [article-jvns-what-even-is-a-container, w-sys-docker-from-scratch] }
+      - { id: kernel-labs, title: Work inside a real kernel, optional: true, about: "Add system calls and change memory handling in a small teaching kernel.", resources: [book-os-in-1000-lines, mit-6-1810, repo-xv6-riscv] }
+  - id: networks
+    title: Networks
+    topics:
+      - { id: network-layers, title: How data crosses the internet, about: "Follow a message from your machine to another through each layer.", resources: [ben-eater-networking-tutorial, kurose-ross-lectures, book-cs168-textbook] }
+      - { id: names-and-web, title: DNS and HTTP, about: "Explain what happens between typing an address and seeing a page.", resources: [repo-what-happens-when, mdn-http-overview] }
+      - { id: packets, title: "Practice: look at real packets", about: "Capture your own traffic and find the handshake, a name lookup and a page request in it.", resources: [practice-wireshark-labs-kurose, docs-wireshark-users-guide] }
+      - { id: tcp, title: Reliable delivery, about: "Explain how TCP copes with lost packets and slows down for a busy network.", resources: [book-cs168-textbook, kurose-ross-interactive-problems, computer-networks-systems-approach] }
+      - { id: sockets, title: Programs that talk, about: "Write a client and a server that send each other messages.", resources: [beej-network-concepts, beej-network-programming, w-sys-tcp-echo] }
+      - { id: secure-connections, title: Secrets on an open network, about: "Explain what the lock in a browser promises and what it does not.", resources: [cs50-cybersecurity, article-illustrated-tls13] }
+      - { id: network-project, title: "Project: a resolver or a web server", about: "Turn a protocol description into a working program that real tools can talk to.", resources: [tutorial-implement-dns-in-a-weekend, lsbaws-web-server, w-sys-dns-resolver] }
+      - { id: tcp-project, title: "Project: your own TCP", optional: true, about: "Build the reliable stream itself and run it against the real internet.", resources: [stanford-cs144, m-cs144-tcp] }
+  - id: theory
+    title: Theory and limits
+    topics:
+      - { id: logic-proof, title: "Logic, sets and proof", about: "Read a claim with for all and there exists in it, and write a short proof by induction.", resources: [mit-6-1200j-spring-2024-youtube, book-of-proof, mit-6-042j-mathematics-for-cs-spring-2015] }
+      - { id: algorithm-cost, title: The cost of an algorithm, about: "Say how the work grows with the input, and compare searching a sorted list with searching an unsorted one. The map on data structures and algorithms goes further.", resources: [fcc-big-o-explained, hello-algo, cmu-15122-binary-search] }
+      - { id: automata, title: Finite automata and patterns, about: "Describe a pattern as a small machine with states and link it to regular expressions.", resources: [mit-18-404j-fall-2020-youtube, article-rsc-regexp-simple-fast] }
+      - { id: regex-project, title: "Project: a tiny pattern matcher", about: "Write a matcher for letters, dots and stars and test it against your language's own.", resources: [article-pike-kernighan-regex-matcher, w-regex-engine-mini] }
+      - { id: computability, title: What no program can do, about: "Explain the halting problem and why it rules out a perfect bug finder.", resources: [mit-18-404j-fall-2020-youtube, cmu-15-251-great-ideas-in-tcs, sipser-introduction-to-the-theory-of-computation-3e] }
+      - { id: complexity, title: "Easy, hard and P versus NP", about: "Explain what it means to check an answer quickly but not find it quickly.", resources: [cmu-15-251-great-ideas-in-tcs, mit-18-404j-fall-2020-youtube, erickson-algorithms] }
+      - { id: programs-as-ideas, title: Programs as ideas, optional: true, about: "Build abstractions from functions alone and see what a language really needs.", resources: [cs61a, sicp] }
+  - id: together
+    title: Putting it together
+    topics:
+      - { id: databases, title: Where data lives, about: "Ask questions of a database and explain why it is safer than a pile of files.", resources: [sqlbolt, course-cs50-sql] }
+      - { id: many-machines, title: Many machines at once, about: "Explain why networks and clocks make several computers harder than one.", resources: [berglund-distributed-systems-one-lesson, fcc-intro-distributed-systems, kleppmann-distributed-systems] }
+      - { id: estimate, title: Numbers for rough estimates, about: "Guess whether a design will take a microsecond or a minute before building it.", resources: [napkin-math-repo] }
+      - { id: together-project, title: "Project: a small key-value store", about: "Keep data on disk, find it quickly and lose nothing when the program stops halfway: files, a tree and system calls in one program. Read how the small Python store works, then add a log that survives crashes.", resources: [article-500l-dbdb, w-sys-wal] }
+      - { id: systems-course, title: One deep systems course, optional: true, about: "Take the labs on data, machine code, caches, memory and proxies as one piece of work.", resources: [cmu-15-213, csapp-labs] }

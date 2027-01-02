@@ -1,0 +1,88 @@
+id: software-architecture-system-design
+title: Software architecture and system design
+area: software
+summary: "From a well-made class to a system many people use at once: object-oriented design, patterns, architecture, then design at scale. You need to be able to write a small program in one language."
+sections:
+  - id: objects
+    title: Think in objects
+    topics:
+      - { id: classes, title: Classes and objects, about: "Turn a few related functions and their data into a class, and say what each object is responsible for.", resources: [fcc-oop-python-plain-english, corey-schafer-python-oop, csharp-oop-tutorial] }
+      - { id: hide-details, title: Hide the details, about: "Keep an object's data behind a few clear operations, so callers never depend on how it is stored.", resources: [fowler-tell-dont-ask, mit-6005-reading-abstract-data-types] }
+      - { id: interfaces, title: Interfaces, about: "Write code against what a thing can do, then swap one implementation for another without touching the caller.", resources: [mit-6005-reading-interfaces] }
+      - { id: composition, title: Composition before inheritance, about: "Explain why building an object out of smaller ones usually ages better than a deep family of classes.", resources: [python-patterns-guide, talk-metz-nothing-is-something] }
+      - { id: whole-course, title: A full course on building software, optional: true, about: "Specifications, testing, types and design in one university course, for those who want more depth here.", resources: [mit-6-005-software-construction-spring-2016, cmu-principles-software-construction-2026] }
+  - id: easy-to-change
+    title: Code that is easy to change
+    topics:
+      - { id: tests-first, title: Tests as a safety net, about: "Write fast unit tests for the behaviour that matters, so you can change code without fear.", resources: [article-practical-test-pyramid, ms-unit-testing-best-practices] }
+      - { id: refactoring, title: Refactor in small steps, about: "Improve a messy function with the tests passing after every step. Do the parrot first, then the rose.", resources: [bache-parrot-refactoring-kata, talk-metz-all-the-little-things, gilded-rose-kata] }
+      - { id: complexity, title: Keep complexity down, about: "Spot what makes code hard to hold in your head, and put a lot of work behind a small, simple interface.", resources: [zakirullin-cognitive-load, video-ousterhout-philosophy-software-design, book-philosophy-of-software-design-2e] }
+      - { id: coupling, title: Coupling and cohesion, about: "Say which parts change together, and judge whether a dependency between them is worth its cost.", resources: [khononov-balancing-coupling-goto] }
+      - { id: solid, title: The SOLID principles, about: "Name the five principles, show one violation of each, and know when following them is too much.", resources: [fcc-solid-plain-english, okhravi-object-oriented-design-playlist] }
+      - { id: dependency-injection, title: Pass dependencies in, about: "Hand a class the database or clock it needs, so a test can hand it a fake one. Then do the first Racing Car kata: code that cannot be tested until you do this.", resources: [fowler-dependency-injection, bache-racing-car-katas] }
+  - id: patterns
+    title: Design patterns
+    topics:
+      - { id: pattern-ideas, title: The patterns worth knowing, about: "Recognise strategy, observer, factory, adapter, decorator and facade, and the problem each one solves.", resources: [design-patterns-for-humans, okhravi-design-patterns-playlist, book-gang-of-four-design-patterns] }
+      - { id: patterns-in-code, title: Patterns in your language, about: "Find each pattern in real code in your language, and notice which ones the language makes unnecessary.", resources: [faif-python-patterns, iluwatar-java-design-patterns, refactoring-guru-csharp-patterns, designpatternsphp] }
+      - { id: pattern-practice, title: Practise a small design, about: "Design and code a parking lot or a lift from a short brief, and defend every class you created.", resources: [hi-low-level-design-intro, repo-awesome-low-level-design] }
+  - id: whole-application
+    title: The shape of one application
+    topics:
+      - { id: what-architecture-is, title: What architecture means, about: "Describe architecture as the decisions that are hard to change later, and find three of them in your own project.", resources: [guide-fowler-software-architecture, article-goedecke-good-system-design] }
+      - { id: http-apis, title: Design an HTTP API, about: "Model resources, methods, errors and paging so that another team could use your API without asking you.", resources: [mdn-http-overview, azure-web-api-design, aip-158-pagination, openapi-initiative-learn] }
+      - { id: data-model, title: Design the database, about: "Turn requirements into tables without repeating facts, and choose keys and constraints.", resources: [fcc-database-normalization, postgresql-official-tutorial] }
+      - { id: first-api, title: Build a small web service, about: "Serve your design over HTTP with a database behind it, and test it from outside. Take one guide: the first two are Python, the third is Node and needs JavaScript.", resources: [docs-fastapi-tutorial, flask-tutorial-flaskr, fcc-back-end-apis-v9] }
+      - { id: ports-adapters, title: Keep the core independent, about: "Separate business rules from the web framework and the database, and test the rules alone.", resources: [article-uncle-bob-clean-architecture, article-cockburn-hexagonal, talk-rhodes-clean-architecture-python] }
+      - { id: domain-model, title: Model the domain, about: "Use the words of the business in the code, and draw a boundary where a word changes its meaning.", resources: [evans-what-is-ddd-2019, ddd-starter-modelling-process, repo-cosmicpython-book] }
+      - { id: app-project, title: "Project: a complete application", about: "Build the same specified app that hundreds of others have built, run its tests, then compare your structure with theirs.", resources: [realworld-conduit-spec] }
+  - id: decide-and-explain
+    title: Decide and explain
+    topics:
+      - { id: qualities, title: Name what the system must be good at, about: "Turn fast and reliable into numbers, and say which quality you would give up for which. Write each one as a requirement that can be checked; the last guide gives a sentence pattern for it.", resources: [google-slis-slas-slos, azure-design-principles, ears-requirements-syntax] }
+      - { id: diagrams, title: Diagrams people understand, about: "Draw your project at two zoom levels with the C4 model, so a newcomer can find their way.", resources: [docs-c4-model, simon-brown-c4-model-talk] }
+      - { id: design-for-security, title: Ask what can go wrong, about: "Mark the trust boundaries on your diagram, list what an attacker could do at each, and decide how people sign in and who checks their rights.", resources: [paper-shostack-four-question-framework, ms-threat-modeling-fundamentals, video-oauth-oidc-plain-english] }
+      - { id: decision-records, title: Write decisions down, about: "Record one decision with its context, its alternatives and its price, on one page.", resources: [fowler-architecture-decision-record, article-nygard-adr, madr-templates] }
+      - { id: architect-books, title: Catalogues of styles and patterns, optional: true, about: "Look up a style or a pattern when a real problem calls for it. The catalogue and the lectures are free, the books are paid.", resources: [azure-cloud-design-patterns, cmu-software-architectures-2026, book-fundamentals-software-architecture-2e, book-software-architecture-hard-parts] }
+  - id: building-blocks
+    title: Building blocks for more users
+    topics:
+      - { id: estimates, title: Estimate before you build, about: "Work out requests, storage and bandwidth on paper, and know roughly how slow memory, disk and network are.", resources: [article-latency-numbers, napkin-math-repo] }
+      - { id: indexes, title: Database indexes, about: "Explain how an index finds a row, read a query plan, and fix one slow query.", resources: [article-dicken-btrees-db-indexes, docs-postgres-using-explain] }
+      - { id: transactions, title: Transactions, about: "Show what goes wrong when two users change the same row, and pick an isolation level that prevents it.", resources: [kleppmann-transactions-myths, docs-postgres-transaction-isolation] }
+      - { id: caching, title: Caching, about: "Add a cache in front of slow reads, decide when entries expire, and list what a cache can break.", resources: [azure-cache-aside, redis-use-cases-docs, article-aws-caching-challenges] }
+      - { id: queues, title: Work in the background, about: "Move slow work to a queue and workers, and keep it correct when a message arrives twice.", resources: [rabbitmq-tutorials-code, azure-competing-consumers] }
+      - { id: load-balancing, title: Many copies behind a load balancer, about: "Run several identical servers, keep state out of them, and compare ways to share the requests.", resources: [article-samwho-load-balancing, docs-twelve-factor-app] }
+  - id: when-things-fail
+    title: Design for failure
+    topics:
+      - { id: timeouts, title: "Timeouts, retries and backoff", about: "Set a timeout on every remote call, and retry in a way that does not make an outage worse.", resources: [azure-handle-transient-faults, article-aws-timeouts-retries-jitter] }
+      - { id: idempotency, title: Safe to repeat, about: "Design an operation, such as a payment, that has the same effect when it is sent twice.", resources: [article-stripe-idempotency, article-aws-idempotent-retries] }
+      - { id: limits, title: Limits and overload, about: "Refuse some work early so the rest still succeeds, and explain why a longer queue does not help.", resources: [article-stripe-rate-limiters, article-ferd-queues-overload, article-aws-load-shedding] }
+      - { id: observability, title: See what it is doing, about: "Use logs, metrics and traces to answer a question about a running system.", resources: [otel-observability-primer, otel-js-getting-started] }
+      - { id: failure-project, title: "Project: survive a broken dependency", about: "Let your application call a small second service that you write. List how it and the database can fail. Then make one slow and one unavailable, and show in your logs that timeouts, safe retries and a limit keep the rest working.", resources: [azure-failure-mode-analysis, article-aws-timeouts-retries-jitter] }
+  - id: data-at-scale
+    title: Data that outgrows one machine
+    topics:
+      - { id: replicas, title: Read replicas, about: "Serve reads from copies, and handle the user who cannot see the change they just made.", resources: [article-vogels-eventually-consistent, paper-terry-baseball-consistency, postgresql-high-availability] }
+      - { id: sharding, title: Split the data, about: "Choose a key to split by, and say which queries become hard afterwards.", resources: [azure-data-partitioning-guide, article-notion-sharding-postgres, article-figma-db-sharding] }
+      - { id: ddia, title: Go deeper into distributed data, optional: true, about: "Replication, partitioning, transactions and streams in depth: a free lecture series and the standard book, which is paid.", resources: [kleppmann-distributed-systems, book-ddia-2e] }
+      - { id: scale-project, title: "Project: scale a URL shortener", about: "Build the simplest version, load test it, fix one bottleneck at a time and write down every before and after. Use Kubernetes only if you already know it.", resources: [k6-learn-repo, m26] }
+  - id: services
+    title: From one application to many services
+    topics:
+      - { id: modular-monolith, title: Start with a well-divided monolith, about: "Divide one deployable application into modules with real boundaries, and say why to start there.", resources: [article-fowler-monolith-first, article-shopify-deconstructing-monolith, repo-kgrzybek-modular-monolith-ddd] }
+      - { id: microservices, title: What microservices cost, about: "List what separate services give a team and what they charge for it, then decide for a given case.", resources: [fcc-microservices-for-humans, article-fowler-microservice-trade-offs, book-building-microservices-2e] }
+      - { id: split-service, title: Take one service out, about: "Find a boundary in the domain, move one capability and its data out, and keep the old path working meanwhile.", resources: [article-fowler-strangler-fig-bliki, article-dehghani-break-monolith, ms-domain-analysis-microservices, article-todkar-extract-data-rich-service] }
+      - { id: events, title: Talk through events, about: "Tell apart an event that notifies and one that carries the data, and say when a direct call is better.", resources: [aws-what-is-eda, fowler-event-driven-talk] }
+      - { id: outbox-saga, title: Keep several services in step, about: "Save a change and publish its event together, and undo a long process when a later step fails.", resources: [fcc-outbox-node, article-microservices-io-saga, docs-azure-saga-pattern] }
+      - { id: event-sourcing, title: Event sourcing and CQRS, optional: true, about: "Store what happened instead of the latest state. Powerful and costly; most systems do not need it.", resources: [article-fowler-event-sourcing, article-fowler-cqrs, azure-event-sourcing] }
+      - { id: multi-tenant, title: Many customers in one system, optional: true, about: "Compare shared and separate databases for business customers, and keep each one's data apart.", resources: [aws-postgres-rls-multitenant, azure-multitenant-solutions-guide] }
+  - id: design-whole-systems
+    title: Design whole systems
+    about: Practise on paper with someone who asks hard questions. The goal is clear trade-offs, not a famous diagram.
+    topics:
+      - { id: method, title: A method for a design problem, about: "Go from a vague request to requirements, numbers, an interface, a data model and a diagram in under an hour.", resources: [fcc-system-design-handbook, hello-interview, system-design-primer] }
+      - { id: case-studies, title: Read how real systems grew, about: "Follow how a team's design changed as it grew, and name the pressure behind each change.", resources: [talk-scaling-instagram-infrastructure, talk-twitter-timeline-scalability, article-shopify-pods, article-danluu-simple-architectures] }
+      - { id: design-doc, title: Write a design document, about: "Write one design with estimates and failure cases, and have another person review it.", resources: [w-sys-design-doc] }
+      - { id: concrete-numbers, title: Design down to the machines, optional: true, about: "Take a design until you can say how many servers it needs and why.", resources: [sre-workbook-nalsd, sre-classroom-imageserver] }

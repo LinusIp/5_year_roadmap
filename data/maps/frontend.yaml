@@ -1,0 +1,90 @@
+id: frontend
+title: "Front-end development"
+area: software
+summary: "From your first web page to fast, tested and accessible apps in TypeScript and React. No experience needed: work down the list, and build every project."
+sections:
+  - id: first-page
+    title: "Your first web page"
+    topics:
+      - { id: web-works, title: "How the web works", about: "Explain what happens between typing an address and seeing a page.", resources: [mdn-how-the-web-works] }
+      - { id: first-site, title: "Plan, write and publish one page", about: "Put a small page of your own online and send someone the link. Copy first; you learn what each part means next.", resources: [mdn-your-first-website] }
+      - { id: terminal, title: "The command line", about: "Move between folders, make files and run a program without the mouse.", resources: [mdn-command-line-crash-course, ubuntu-command-line-beginners] }
+      - { id: git, title: "Save your work with Git", about: "Commit a change, make a branch, open a pull request and undo a mistake. From here on, keep every project in Git.", resources: [ms-learn-introduction-to-git, github-skills-introduction, practice-learn-git-branching, book-pro-git] }
+  - id: html-css
+    title: "HTML and CSS"
+    topics:
+      - { id: html, title: "Structure with HTML", about: "Choose elements for their meaning: headings, lists, links, images and tables.", resources: [mdn-structuring-content-html, webdev-learn-html] }
+      - { id: css-basics, title: "Style with CSS", about: "Use selectors, the cascade and the box model, and work out why a rule did not apply.", resources: [mdn-css-styling-basics, odin-css-exercises, webdev-learn-css] }
+      - { id: flexbox, title: "Layout in one direction: flexbox", about: "Line up, space and wrap items in a row or a column.", resources: [article-comeau-interactive-flexbox, flexbox-froggy, mdn-learn-css-layout] }
+      - { id: grid, title: "Layout in two directions: grid", about: "Lay out a page with rows, columns and named areas, and say when flexbox is enough.", resources: [article-comeau-interactive-grid, grid-garden, mdn-css-grid-guides] }
+      - { id: responsive, title: "One page for every screen", about: "Make a page that reads well on a phone, a laptop and a large screen.", resources: [webdev-learn-responsive-design] }
+      - { id: project-home, title: "Project: a responsive home page", about: "Build a personal site from a sketch without following a tutorial, then publish it. The first resource ends in a project of this kind.", resources: [odin-advanced-html-css, fcc-web-design-html-css-javascript] }
+  - id: javascript
+    title: "JavaScript in the browser"
+    topics:
+      - { id: js-basics, title: "Values, conditions, loops and functions", about: "Write small functions that pass their tests.", resources: [course-mdn-core-scripting, book-javascript-info, odin-javascript-exercises] }
+      - { id: js-debug, title: "Find and fix mistakes", about: "Read an error message, pause the code with a breakpoint in the browser's developer tools, and narrow a fault down to one line. Use the book's chapter on debugging in the browser.", resources: [mdn-what-went-wrong, book-javascript-info] }
+      - { id: js-data, title: "Arrays and objects", about: "Store, search and reshape lists of records.", resources: [book-eloquent-javascript, exercism-javascript-track, fcc-javascript-v9] }
+      - { id: dom, title: "Change the page and react to people", about: "Find elements, update them, and respond to clicks, typing and submitted forms.", resources: [course-mdn-core-scripting, book-javascript-info, javascript30-repo] }
+      - { id: js-async, title: "Fetch data and keep it", about: "Fetch data with async and await, show loading and error states, and keep some of it between visits.", resources: [course-mdn-async-js, talk-roberts-event-loop, mdn-learn-client-side-apis] }
+      - { id: js-deeper, title: "Modules, closures and classes", about: "Split code into files and explain what a function remembers.", resources: [docs-mdn-javascript-guide, mdn-advanced-javascript-objects, book-you-dont-know-js-yet] }
+      - { id: project-js, title: "Project: an app without a framework", about: "Build a to-do list or a weather app that stores data, handles errors and works with a keyboard.", resources: [odin-javascript-curriculum, mdn-breakout-game] }
+  - id: for-everyone
+    title: "Pages that work for everyone"
+    topics:
+      - { id: accessibility, title: "Accessibility", about: "Use a page with only a keyboard and with a screen reader, then repair what fails.", resources: [mdn-accessibility-module, webdev-learn-accessibility] }
+      - { id: widgets, title: "Menus, dialogs and tabs", about: "Build common controls with the right roles, focus and keys, starting from what HTML gives you.", resources: [mdn-using-popover-api, docs-wai-aria-apg, w3c-wai-tutorials] }
+      - { id: good-forms, title: "Forms people can finish", about: "Label, validate and autofill a form, and write errors that say what to do.", resources: [webdev-learn-forms, webdev-sign-in-form-best-practices] }
+      - { id: modern-css, title: "CSS for larger sites", about: "Control which styles win with layers, style a component by the space it has, and check browser support before using something new.", resources: [mdn-cascade-layers, mdn-container-queries, webdev-baseline] }
+      - { id: project-components, title: "Project: a set of accessible components", about: "Build a dialog, tabs and a menu yourself, then compare them with expert versions.", resources: [gui-challenges-repo] }
+  - id: typescript-tools
+    title: "TypeScript, tools and first tests"
+    topics:
+      - { id: vite, title: "Packages and a build tool", about: "Start a project, add a package, run a development server and make a production build.", resources: [vite-guide] }
+      - { id: ts-basics, title: "TypeScript basics", about: "Add types to functions and objects, and read what the checker tells you.", resources: [docs-ts-five-minutes, practice-total-typescript-beginners] }
+      - { id: first-tests, title: "First automated tests", about: "Test small functions, and explain what a test is for.", resources: [epic-testing-fundamentals, vitest-learn-guides, webdev-learn-testing] }
+      - { id: ts-more, title: "Project: move your app to TypeScript", about: "Learn unions, narrowing and generics in small exercises. Then convert the app you built without a framework, with strict checks on, and build it with Vite.", resources: [docs-typescript-handbook, exercism-typescript-track, typescript-exercises-repo] }
+  - id: react
+    title: "React"
+    topics:
+      - { id: react-start, title: "Components, props and state", about: "Build a small game and explain when React draws a component again.", resources: [react-tic-tac-toe-tutorial, docs-react-learn] }
+      - { id: react-thinking, title: "From a design to components", about: "Split a screen into components and decide which one holds each piece of state.", resources: [article-react-thinking-in-react, epic-react-fundamentals] }
+      - { id: react-effects, title: "Effects, and when not to use them", about: "Connect to something outside React, and remove effects you never needed.", resources: [article-react-you-might-not-need-an-effect, react-rules-of-react] }
+      - { id: react-forms, title: "Typed components and forms", about: "Type props and events, submit a form, show that it is pending, and update the screen before the server answers.", resources: [react-typescript-cheatsheet, react-19-release-post, epic-react-fundamentals] }
+      - { id: project-react, title: "Project: a React app of your own", about: "Build a shopping cart or flashcard app with typed components and no starter code.", resources: [odin-react-curriculum, fcc-front-end-libraries-v9] }
+  - id: real-app
+    title: "A complete client app"
+    topics:
+      - { id: routing, title: "Pages and addresses", about: "Give each screen its own address, load its data, and handle a missing page.", resources: [react-router-address-book, tanstack-router-docs] }
+      - { id: server-data, title: "Data from a server", about: "Cache it, refresh it and show errors without writing each step by hand.", resources: [fowler-spa-data-fetching, tanstack-query-guides] }
+      - { id: shared-state, title: "State that many screens share", about: "Lift state first, then use a reducer with context, and say when a store such as Redux earns its place. Keep server data out of it.", resources: [docs-react-learn, redux-essentials-tutorial, epic-advanced-react-apis] }
+      - { id: styling-ui, title: "Styling and ready-made parts", about: "Style with utility classes, and adapt accessible parts instead of writing each one.", resources: [tailwind-utility-classes, shadcn-ui-repo, base-ui-repo] }
+      - { id: component-tests, title: "Test components as people use them", about: "Find elements by role, act on them, and fake the network.", resources: [testing-library-docs, msw-docs] }
+      - { id: browser-tests, title: "Test whole journeys in a browser", about: "Automate signing in and completing a task, and keep the tests steady.", resources: [playwright-getting-started, playwright-best-practices, playwright-accessibility-testing] }
+      - { id: project-app, title: "Project: the front end of a blog platform", about: "Build the RealWorld front end against a shared API, with tests for reading, writing and signing in.", resources: [realworld-conduit-spec] }
+  - id: fast-safe
+    title: "Fast and safe"
+    topics:
+      - { id: performance, title: "Make pages load and respond quickly", about: "Follow a page from the first byte to pixels. Measure the three Core Web Vitals, then fix the slowest one.", resources: [mdn-how-browsers-work, webdev-learn-performance, webdev-optimize-lcp, webdev-optimize-inp, webdev-optimize-cls] }
+      - { id: react-performance, title: "Keep React quick", about: "Say what the compiler handles for you, then find the slow render with a profiler.", resources: [react-compiler-introduction, epic-react-performance] }
+      - { id: web-security, title: "Front-end security", about: "Explain script injection, forged requests and the same-origin rule, and defend your app against each.", resources: [docs-owasp-xss-prevention-cheat-sheet, docs-owasp-csrf-cheat-sheet, mdn-cors, docs-mdn-csp, practice-portswigger-web-academy] }
+      - { id: project-audit, title: "Project: audit and repair your app", about: "Write down speed and accessibility results, fix the worst five, and measure again with real visits.", resources: [web-vitals-library, repo-axe-core] }
+  - id: server-side
+    title: "Rendering on the server"
+    topics:
+      - { id: server-components, title: "Browser, server or build time?", about: "Choose where each page is rendered, say which code runs on the server, and what may cross to the browser.", resources: [holt-intermediate-react-v6, react-server-components-reference, react-two-computers-talk] }
+      - { id: nextjs, title: "A full framework: Next.js", about: "Build a dashboard with a database and sign-in, and check permission in every server action. The course predates the caching change in Next.js 16.4, so read the release post after it.", resources: [nextjs-dashboard-course, nextjs-16-4-release-post, nextjs-data-security, docs-nextjs] }
+      - { id: ship, title: "Project: render and release on every push", about: "Rebuild the reading pages of your blog front end with server rendering, and compare loading speed before and after. Run types, tests and a build automatically before anything goes live, and guard against harmful packages.", resources: [realworld-conduit-spec, github-skills-hello-actions, fcc-cicd-handbook, npm-security-best-practices] }
+  - id: teams
+    title: "Larger code and a finished product"
+    topics:
+      - { id: structure, title: "Organise a growing code base", about: "Separate views, logic and data access so that one change touches few files.", resources: [fowler-modularizing-react, bulletproof-react] }
+      - { id: design-system, title: "A small design system", about: "Document components with their states, and keep colours and spacing in one place.", resources: [intro-to-storybook-tutorial, atomic-design-book, ui-testing-handbook] }
+      - { id: coding-agents, title: "Work with a coding agent", about: "Ask for a small change, read every line of it, and let your tests judge it.", resources: [skills-getting-started-copilot, claude-code-common-workflows] }
+      - { id: final-project, title: "Final project: a product people can use", about: "Choose a real need. Ship an app with sign-in, tests, good speed, full keyboard use and a clear README, and watch three people use it.", resources: [tutorial-make-a-readme, playwright-accessibility-testing, web-vitals-library] }
+  - id: branches
+    title: "Side branches"
+    about: "None of these is needed to go on. Pick what your next job or project asks for."
+    topics:
+      - { id: other-frameworks, title: "Vue, Svelte or Angular", optional: true, about: "Build one small app again in another framework, and compare how each one tracks change.", resources: [vue-interactive-tutorial, svelte-tutorial-source, angular-first-app, vuejs-challenges, angular-challenges] }
+      - { id: offline, title: "Apps that work offline", optional: true, about: "Cache an app with a service worker and make it installable.", resources: [mdn-cycletracker-pwa, webdev-learn-pwa] }
