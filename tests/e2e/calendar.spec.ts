@@ -307,3 +307,66 @@ test('calendar edits reach a second device', async ({ browser }) => {
   await reload(b);
   await expect(event(b, 'Hugging Face')).toHaveAccessibleName(/^Hugging Face ?, 16:00 to 18:00/);
 });
+
+test.describe('the week on a phone', () => {
+  /** The days of the grid's columns, as their headers say them. */
+  const columns = (page: Page): Promise<string[]> => page.getByRole('button', { name: /^Open \w+ \d+ \w+/ }).evaluateAll((els) => els.map((el) => el.querySelector('.sr-only')!.textContent!.replace('Open ', '')));
+
+  test('shows three days at a time with today in view, and steps and the strip reach the rest', async ({ page }) => {
+    await open(page, './#/calendar?view=week&date=2026-09-23');
+    await expect.poll(() => columns(page)).toEqual(['Tuesday 22 September', 'Wednesday 23 September', 'Thursday 24 September']);
+    await page.getByRole('button', { name: 'Today', exact: true }).click();
+    await expect(page).not.toHaveURL(/date=/);
+    await open(page, './#/calendar?view=week');
+    await expect.poll(() => columns(page)).toEqual(['Monday 21 September, today', 'Tuesday 22 September', 'Wednesday 23 September']);
+    // Each step starts where the last one ended, so no day is passed over, into the next week and back.
+    const next = page.getByRole('button', { name: 'Next days' });
+    await next.click();
+    await expect.poll(() => columns(page)).toEqual(['Thursday 24 September', 'Friday 25 September', 'Saturday 26 September']);
+    await next.click();
+    await expect.poll(() => columns(page)).toEqual(['Friday 25 September', 'Saturday 26 September', 'Sunday 27 September']);
+    await next.click();
+    await expect.poll(() => columns(page)).toEqual(['Monday 28 September', 'Tuesday 29 September', 'Wednesday 30 September']);
+    await page.getByRole('button', { name: 'Previous days' }).click();
+    await expect.poll(() => columns(page)).toEqual(['Friday 25 September', 'Saturday 26 September', 'Sunday 27 September']);
+    // The strip names all seven days and goes straight to one.
+    const strip = page.getByRole('navigation', { name: 'Days of the week' });
+    await expect(strip.getByRole('button')).toHaveCount(7);
+    await strip.getByRole('button', { name: 'Show Monday 21 September, today' }).click();
+    await expect.poll(() => columns(page)).toEqual(['Monday 21 September, today', 'Tuesday 22 September', 'Wednesday 23 September']);
+    // Blocks are wide enough for a finger, and a header opens its day.
+    for (const box of await page.locator('[data-calendar-grid] [data-block]').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().width))) expect(box).toBeGreaterThanOrEqual(44);
+    await page.getByRole('button', { name: 'Open Tuesday 22 September' }).click();
+    await expect(page.getByText('Tue 22 Sep', { exact: true })).toBeVisible();
+  });
+
+  test('a wide screen shows the seven days, and steps by a week', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await open(page, './#/calendar?view=week');
+    await expect.poll(async () => (await columns(page)).length).toBe(7);
+    await page.getByRole('button', { name: 'Next week' }).click();
+    await expect.poll(async () => (await columns(page))[0]).toBe('Monday 28 September');
+  });
+});
+
+test('the line of the current time never crosses a block\'s name', async ({ page }) => {
+  for (const view of ['day', 'week']) {
+    for (const time of ['08:10', '08:35', '09:00', '09:50']) {
+      await page.clock.setFixedTime(new Date('2026-09-21T' + time + ':00+05:00'));
+      await open(page, './#/calendar?view=' + view);
+      await reload(page);
+      await expect(event(page, 'GameDevHQ').first()).toBeVisible();
+      const clear = await page.evaluate(() => {
+        const block = document.querySelector('[data-block="A"]')!;
+        const line = block.closest('[data-calendar-grid]')!.querySelector('[data-now-line]');
+        if (!line) return true;
+        const at = line.getBoundingClientRect();
+        return [...block.querySelectorAll('[data-block-text]')].every((t) => {
+          const r = t.getBoundingClientRect();
+          return at.bottom <= r.top + 1 || at.top >= r.bottom - 1;
+        });
+      });
+      expect(clear, view + ' at ' + time).toBe(true);
+    }
+  }
+});

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { useWeekPick } from '../db/state.ts';
 import { useAtlas } from '../hooks/useAtlas.ts';
 import { useCatalogueIndex } from '../hooks/useCatalogue.ts';
@@ -16,6 +16,7 @@ import { useQueryParam } from '../router/router.tsx';
 import { Button } from '../ui/Button.tsx';
 import { useBlogPosts } from '../db/blog.ts';
 import { Header } from '../ui/Header.tsx';
+import { Icon } from '../ui/Icon.tsx';
 import { Screen } from '../ui/Screen.tsx';
 import { SegmentedControl } from '../ui/SegmentedControl.tsx';
 import { AddSheet, BlockSheet, BusySheet, ConflictSheet, TemplateSheet } from './calendar/CalendarSheets.tsx';
@@ -24,6 +25,7 @@ import { DayColumn, GRID_HEIGHT, PX_PER_MIN } from './calendar/DayColumn.tsx';
 import { calendarEdit } from './calendar/edit.ts';
 import { downloadIcs } from './calendar/export.ts';
 import { MonthView, shiftMonth } from './calendar/MonthView.tsx';
+import { StickyAction } from './parts/StickyAction.tsx';
 import { blockShort, dateTitle, span } from './parts/text.ts';
 
 type View = 'month' | 'week' | 'day';
@@ -41,9 +43,55 @@ export type CalendarSheet =
   | { kind: 'template'; date: string }
   | null;
 
+const minDate = (a: string, b: string): string => (a < b ? a : b);
+const maxDate = (a: string, b: string): string => (a > b ? a : b);
+
 function nowMinute(): number {
   const d = new Date();
   return d.getHours() * 60 + d.getMinutes();
+}
+
+/** From this width the week shows its seven days side by side; under it, three at a time. */
+const WIDE_QUERY = '(min-width: 640px)';
+const PHONE_DAYS = 3;
+function useWide(): boolean {
+  return useSyncExternalStore(
+    (changed) => {
+      const media = window.matchMedia(WIDE_QUERY);
+      media.addEventListener('change', changed);
+      return () => media.removeEventListener('change', changed);
+    },
+    () => window.matchMedia(WIDE_QUERY).matches,
+  );
+}
+
+/** The seven days of the week: a tap goes to one. The days on screen are filled (one) or tinted (several). */
+function WeekStrip({ days, shown, today, onPick }: { days: string[]; shown: string[]; today: string; onPick: (date: string) => void }) {
+  return (
+    <nav aria-label="Days of the week" className="tile mt-4 flex px-1 py-2">
+      {days.map((d) => {
+        const on = shown.includes(d);
+        const colour = !on ? 'text-ink2' : shown.length === 1 ? 'bg-[var(--l0)] text-[var(--on-lane)]' : 'bg-[var(--t0)] text-[var(--x0)]';
+        return (
+          <button
+            key={d}
+            type="button"
+            onClick={() => onPick(d)}
+            aria-current={on ? (shown.length === 1 ? 'date' : 'true') : undefined}
+            className={'flex min-h-11 min-w-0 flex-1 flex-col items-center rounded-knob pb-1.5 pt-2 text-small font-semibold ' + colour}
+          >
+            <span aria-hidden="true">{dayName(d, true)}</span>
+            <b aria-hidden="true" className={'text-body font-semibold ' + (on ? '' : 'text-ink')}>
+              {Number(d.slice(8, 10))}
+            </b>
+            {/* A dot under today, whichever day is open. */}
+            <span aria-hidden="true" className={'size-1.5 rounded-pill ' + (d === today ? 'bg-current' : '')} />
+            <span className="sr-only">{(shown.length === 1 ? '' : 'Show ') + dateTitle(d) + (d === today ? ', today' : '')}</span>
+          </button>
+        );
+      })}
+    </nav>
+  );
 }
 
 /**
@@ -68,11 +116,16 @@ export function Calendar() {
   const [month, setMonth] = useState(() => startOfMonth(date));
   const [sheet, setSheet] = useState<CalendarSheet>(null);
   const [minute, setMinute] = useState(nowMinute);
+  const wide = useWide();
   const scroller = useRef<HTMLDivElement>(null);
   // Where the grid opens: the first block of the days shown (set while rendering, read once it is drawn).
   const firstStart = useRef(GRID_START);
   const weekStartsOn = atlas?.settings.core.weekStartsOn ?? 1;
   const weekStart = startOfWeek(date, weekStartsOn);
+  const weekEnd = addDays(weekStart, 6);
+  // The week on a phone: three of its days, the chosen one in the middle where the week has room.
+  const firstShown = wide ? weekStart : maxDate(weekStart, minDate(addDays(date, -1), addDays(weekEnd, 1 - PHONE_DAYS)));
+  const days = view === 'week' ? eachDay(firstShown, wide ? weekEnd : addDays(firstShown, PHONE_DAYS - 1)) : [date];
   const weekPick = useWeekPick(weekStart);
   const ctx = useMemo<ScheduleContext | null>(() => (atlas ? { seed: atlas.seed, states: atlas.states, units, ...(catalogue ? { catalogue } : {}) } : null), [atlas, units, catalogue]);
 
@@ -84,8 +137,10 @@ export function Calendar() {
   // The grid opens on the first block of the days shown, or around the current time on today.
   useEffect(() => {
     if (view === 'month' || !scroller.current) return;
-    const at = date === now ? Math.max(firstStart.current, minute - 90) : firstStart.current;
-    scroller.current.scrollTop = (at - GRID_START) * PX_PER_MIN;
+    // On today it opens a little above the block that is on, so its name is in view, else an hour before now.
+    const on = atlas && days.includes(now) ? dayLayout(now, atlas.settings).find((b) => b.start <= minute && minute < b.start + b.minutes && minute - b.start <= 150) : undefined;
+    const at = days.includes(now) ? Math.max(firstStart.current, on ? on.start - 10 : minute - 60) : firstStart.current;
+    scroller.current.scrollTop = Math.max(0, at - GRID_START) * PX_PER_MIN;
     // Only when the day or view changes (or the data first arrives and the grid is drawn), not every minute.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [view, date, Boolean(atlas && ctx)]);
@@ -94,6 +149,9 @@ export function Calendar() {
     return (
       <Screen title="Calendar">
         <Header title="Calendar" />
+        <p className="mt-4 text-meta text-ink2" role="status">
+          Loading your calendar…
+        </p>
       </Screen>
     );
   }
@@ -105,11 +163,24 @@ export function Calendar() {
     setDate(next === now ? null : next, { replace: true });
     setView(nextView === (narrow ? 'day' : 'month') ? null : nextView, { replace: true });
   };
-  const days = view === 'week' ? eachDay(weekStart, addDays(weekStart, 6)) : [date];
+  // A step on a phone's week goes on from the days shown, never past one: Mon to Wed, Thu to Sat, Fri to Sun, Monday.
+  const stepDays = (delta: number): string => {
+    const first =
+      delta > 0
+        ? days.includes(weekEnd)
+          ? addDays(weekEnd, 1)
+          : minDate(addDays(firstShown, PHONE_DAYS), addDays(weekEnd, 1 - PHONE_DAYS))
+        : firstShown === weekStart
+          ? addDays(weekStart, -PHONE_DAYS)
+          : maxDate(addDays(firstShown, -PHONE_DAYS), weekStart);
+    return addDays(first, 1);
+  };
   const step = (delta: number): void => {
     if (view === 'month') setMonth(shiftMonth(month, delta));
-    else go(addDays(date, delta * (view === 'week' ? 7 : 1)));
+    else if (view === 'week') go(wide ? addDays(date, delta * 7) : stepDays(delta));
+    else go(addDays(date, delta));
   };
+  const stepName = view === 'month' ? 'month' : view === 'day' ? 'day' : wide ? 'week' : 'days';
 
   const move = (d: string, block: string, start: number): void => {
     const placed = dayLayout(d, settings).find((b) => b.id === block);
@@ -126,128 +197,99 @@ export function Calendar() {
   };
 
   const short = (d: string): string => Number(d.slice(8, 10)) + ' ' + monthName(Number(d.slice(5, 7)) - 1, true);
-  const weekEnd = addDays(weekStart, 6);
-  const title =
-    view === 'month'
-      ? monthName(Number(month.slice(5, 7)) - 1) + ' ' + month.slice(0, 4)
-      : view === 'week'
-        ? (weekStart.slice(5, 7) === weekEnd.slice(5, 7) ? Number(weekStart.slice(8, 10)) : short(weekStart)) + '–' + short(weekEnd)
-        : dayName(date, true) + ' ' + short(date);
-  // The header's line (the mockup's): the month and the ISO week of the date in view.
+  const title = dayName(date, true) + ' ' + short(date);
+  // The header's line: the month in view.
   const shownMonth = view === 'month' ? month : date;
-  const isoWeek = (d: string): number => {
-    const t = new Date(Date.UTC(Number(d.slice(0, 4)), Number(d.slice(5, 7)) - 1, Number(d.slice(8, 10))));
-    const dayNum = t.getUTCDay() || 7;
-    t.setUTCDate(t.getUTCDate() + 4 - dayNum);
-    const yearStart = Date.UTC(t.getUTCFullYear(), 0, 1);
-    return Math.ceil(((t.getTime() - yearStart) / 86400000 + 1) / 7);
-  };
-  const headerLine = monthName(Number(shownMonth.slice(5, 7)) - 1) + ' ' + shownMonth.slice(0, 4) + ' · week ' + isoWeek(view === 'month' ? month : date);
+  const headerLine = monthName(Number(shownMonth.slice(5, 7)) - 1) + ' ' + shownMonth.slice(0, 4);
+  const away = date !== now || (view === 'month' && month !== startOfMonth(now));
   const columns = days.map((d) => ({ date: d, blocks: columnFor(d, atlas, ctx, d >= weekStart && d <= weekEnd ? weekPick?.projectId : undefined) }));
   firstStart.current = Math.max(GRID_START, Math.min(GRID_END - 120, ...columns.flatMap((c) => c.blocks.map((b) => b.start)), 24 * 60));
   const dayLog = atlas.logs.find((l) => l.date === date);
   const resolvedDay = view === 'day' ? planForDay({ date, settings, ctx, ...(weekPick?.projectId ? { weeklyPickId: weekPick.projectId } : {}) }) : null;
+  const posted = blogPosts?.some((p) => p.date === date && p.posted) ?? false;
   const weekDays = eachDay(weekStart, weekEnd);
   const addAt = (): void => setSheet({ kind: 'add', date, minute: Math.min(22 * 60, Math.ceil(Math.max(date === now ? minute : 0, 8 * 60) / 30) * 30) });
 
   return (
     <Screen title="Calendar">
-      {/* The mockup's header: the title over the month and week, and Add time (the screen's one filled button). */}
       <Header
         title="Calendar"
         sub={headerLine}
         actions={
-          <Button variant="filled" size="sm" icon="plus" onClick={addAt}>
-            Add time
-          </Button>
+          away && (
+            <Button
+              size="sm"
+              onClick={() => {
+                setMonth(startOfMonth(now));
+                go(now);
+              }}
+            >
+              Today
+            </Button>
+          )
         }
       />
       <div className="mt-4 flex items-center gap-2.5">
         <div className="min-w-0 flex-1">
           <SegmentedControl label="View" value={view} options={VIEWS} onChange={(v) => go(date, v)} />
         </div>
-        <Button variant="icon" icon="chevronLeft" className="!size-11" label={view === 'month' ? 'Previous month' : view === 'week' ? 'Previous week' : 'Previous day'} onClick={() => step(-1)} />
-        <Button variant="icon" icon="chevronRight" className="!size-11" label={view === 'month' ? 'Next month' : view === 'week' ? 'Next week' : 'Next day'} onClick={() => step(1)} />
+        <Button variant="icon" icon="chevronLeft" className="!size-11" label={'Previous ' + stepName} onClick={() => step(-1)} />
+        <Button variant="icon" icon="chevronRight" className="!size-11" label={'Next ' + stepName} onClick={() => step(1)} />
       </div>
 
       {view === 'month' && (
         <>
           <MonthView atlas={atlas} month={month} selected={date} today={now} onPick={(d) => go(d, 'day')} onMonth={(delta) => setMonth(shiftMonth(month, delta))} />
-          <div className="mt-4 flex flex-wrap gap-3">
-            <Button variant="ice" icon="calendar" onClick={() => downloadIcs(atlas, ctx, now)}>
-              Add to my calendar
-            </Button>
-            {date !== now && (
-              <Button
-                onClick={() => {
-                  setMonth(startOfMonth(now));
-                  go(now);
-                }}
-              >
-                Today
-              </Button>
-            )}
-          </div>
+          <Button variant="ice" icon="calendar" className="mt-4" onClick={() => downloadIcs(atlas, ctx, now)}>
+            Add to my calendar
+          </Button>
           <p className="mt-2 px-1 text-meta text-ink2">The next four weeks of blocks, as a file your calendar app opens.</p>
         </>
       )}
 
-      {view === 'day' && (
-        // The week strip (the mockup's): the seven days of the week, the one in view filled.
-        <nav aria-label="This week" className="tile mt-4 flex gap-1 p-2">
-          {weekDays.map((d) => (
-            <button
-              key={d}
-              type="button"
-              onClick={() => go(d, 'day')}
-              aria-current={d === date ? 'date' : undefined}
-              className={'flex min-h-11 min-w-0 flex-1 flex-col items-center gap-1 rounded-knob py-2 text-small font-semibold ' + (d === date ? 'bg-[var(--l0)] text-[var(--on-lane)]' : 'text-ink2')}
-            >
-              <span aria-hidden="true">{dayName(d, true)}</span>
-              <b className={'text-body font-semibold ' + (d === date ? '' : 'text-ink')}>{Number(d.slice(8, 10))}</b>
-              <span className="sr-only">{dateTitle(d) + (d === now ? ', today' : '')}</span>
-            </button>
-          ))}
-        </nav>
-      )}
+      {view === 'day' && <WeekStrip days={weekDays} shown={days} today={now} onPick={(d) => go(d, 'day')} />}
 
       {view === 'day' && resolvedDay && (
-        // The day's line (the mockup's): its hours against the plan, and the legend; the template and the blog on the right.
-        <section aria-label="Day" className="tile mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
-          <p className="min-w-0 flex-1 text-label font-semibold">
-            <span>{title}</span>
-            {resolvedDay.resolved.rest ? ' · rest day · ' + span(totalMinutes(dayLog)) + ' logged' : ' · ' + span(totalMinutes(dayLog)) + ' of ' + span(resolvedDay.targetMinutes) + (resolvedDay.resolved.templateId !== 'full' ? ' · ' + resolvedDay.resolved.templateName : '')}
-          </p>
-          <span className="flex items-center gap-1.5 text-small font-semibold text-ink2" aria-hidden="true">
-            <i className="size-2.5 rounded-[3px] bg-[var(--l0)]" />
-            Done
-          </span>
-          <span className="flex items-center gap-1.5 text-small font-semibold text-ink2" aria-hidden="true">
-            <i className="size-2.5 rounded-[3px] bg-[var(--t0)] outline-dashed outline-2 outline-[var(--d0)]" />
-            Planned
-          </span>
-          <span className="flex basis-full flex-wrap gap-2">
-            <button type="button" aria-haspopup="dialog" onClick={() => setSheet({ kind: 'template', date })} className="knob min-h-11 rounded-pill px-3.5 text-meta font-semibold">
+        // The day's line: its hours against the plan, and the legend; the template and the blog under it.
+        <section aria-label="Day" className="tile mt-4 px-4 pb-4 pt-3">
+          <div className="flex items-start gap-3">
+            <p className="min-w-0 flex-1 text-meta text-ink2">
+              <span className="block text-body font-semibold text-ink">{title}</span>
+              {resolvedDay.resolved.rest ? (
+                <>
+                  <span className="sr-only"> · rest day · </span>
+                  {span(totalMinutes(dayLog)) + ' logged'}
+                </>
+              ) : (
+                <>
+                  <span className="sr-only"> · </span>
+                  {span(totalMinutes(dayLog)) + ' of ' + span(resolvedDay.targetMinutes)}
+                </>
+              )}
+            </p>
+            <span className="flex gap-3 pt-1 text-small font-semibold text-ink2" aria-hidden="true">
+              <span className="flex items-center gap-1.5">
+                <i className="size-3 rounded-cell bg-[var(--l0)]" />
+                Done
+              </span>
+              <span className="flex items-center gap-1.5">
+                <i className="size-3 rounded-cell border border-dashed border-[var(--x0)] bg-[var(--t0)]" />
+                Planned
+              </span>
+            </span>
+          </div>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Button size="sm" aria-haspopup="dialog" onClick={() => setSheet({ kind: 'template', date })}>
               {resolvedDay.resolved.rest ? 'Rest day' : resolvedDay.resolved.templateName}
-            </button>
+              <Icon name="chevronDown" size={16} className="text-ink2" />
+            </Button>
             {date <= now && (
               // The day's blog post: the facts and outline of that day, and whether it was posted (DAILY-BLOG).
-              <Button size="sm" icon="blog" to={'/blog?date=' + date} name={blogPosts?.some((p) => p.date === date && p.posted) ? 'Blog post, posted' : 'Blog post, not yet'}>
-                {blogPosts?.some((p) => p.date === date && p.posted) ? 'Blog ✓' : 'Blog'}
+              <Button size="sm" icon="blog" to={'/blog?date=' + date} name={posted ? 'Blog post, posted' : 'Blog post, not yet'}>
+                {posted ? 'Blog post ✓' : 'Blog post'}
               </Button>
             )}
-            {date !== now && (
-              <Button
-                size="sm"
-                onClick={() => {
-                  setMonth(startOfMonth(now));
-                  go(now);
-                }}
-              >
-                Today
-              </Button>
-            )}
-          </span>
+          </div>
         </section>
       )}
 
@@ -256,60 +298,62 @@ export function Calendar() {
           <p id="calendar-drag-hint" className="sr-only">
             Drag to move it, drag its bottom edge to change its length, or open it to set its time and length.
           </p>
-          {view === 'week' && (
-            <div className="mt-4 flex pl-11">
-              {days.map((d) => (
-                <button key={d} type="button" onClick={() => go(d, 'day')} className="flex min-h-11 min-w-0 flex-1 items-center justify-center">
-                  {/* One line: "M 19". Today's header is the first lane's fill. */}
-                  <span aria-hidden="true" className={'whitespace-nowrap rounded-pill px-1.5 py-0.5 text-small font-semibold ' + (d === now ? 'bg-[var(--l0)] text-[var(--on-lane)]' : 'text-ink2')}>
-                    {dayName(d, true).charAt(0) + ' ' + Number(d.slice(8, 10))}
-                  </span>
-                  <span className="sr-only">{'Open ' + dateTitle(d) + (d === now ? ', today' : '')}</span>
-                </button>
-              ))}
-              {date !== now && (
-                <Button
-                  size="sm"
-                  className="shrink-0"
-                  onClick={() => {
-                    setMonth(startOfMonth(now));
-                    go(now);
-                  }}
-                >
-                  Today
-                </Button>
-              )}
-            </div>
-          )}
-          {/* The time grid (the mockup's): a line and a label every two hours; the blocks in their lanes' colours. */}
-          <div ref={scroller} data-calendar-grid className={'mt-4 overflow-y-auto ' + (view === 'week' ? 'tile px-1.5 py-2' : 'px-0.5')} style={{ maxHeight: 'calc(100dvh - 21rem)' }}>
-            <div className="flex" style={{ height: GRID_HEIGHT }}>
-              <div aria-hidden="true" className="relative w-12 shrink-0">
-                {Array.from({ length: 10 }, (_, i) => (
-                  <span key={i} className="absolute left-0 -translate-y-1/2 text-[11px] font-semibold text-ink2" style={{ top: i * 120 * PX_PER_MIN }}>
-                    {hm(GRID_START + i * 120)}
-                  </span>
+          {/* A phone shows three days: the strip above says which, and reaches the other four. */}
+          {view === 'week' && !wide && <WeekStrip days={weekDays} shown={days} today={now} onPick={(d) => go(d)} />}
+          {/* The time grid: a line and a label every two hours; the blocks in their lanes' colours. */}
+          <div className="tile mt-4 overflow-hidden">
+            {view === 'week' && (
+              <div className="flex gap-1.5 pb-2 pl-14 pr-2.5 pt-3">
+                {days.map((d) => (
+                  <button
+                    key={d}
+                    type="button"
+                    onClick={() => go(d, 'day')}
+                    className={'press knob flex min-h-11 min-w-0 flex-1 items-center justify-center !rounded-pill text-meta font-semibold ' + (d === now ? '!bg-[var(--t0)] text-[var(--x0)]' : 'text-ink')}
+                  >
+                    <span aria-hidden="true" className="whitespace-nowrap">
+                      {dayName(d, true) + ' ' + Number(d.slice(8, 10))}
+                    </span>
+                    <span className="sr-only">{'Open ' + dateTitle(d) + (d === now ? ', today' : '')}</span>
+                  </button>
                 ))}
               </div>
-              {columns.map(({ date: d, blocks }) => (
-                <DayColumn
-                  key={d}
-                  date={d}
-                  compact={view === 'week'}
-                  blocks={blocks.map((b) => ({ ...b, lane: laneSlot(b.id), done: isBlockDone(atlas.logs.find((l) => l.date === d), b.id), running: d === now && timer?.block === b.id }))}
-                  busy={busyOn(busyAll, d)}
-                  {...(d === now ? { nowMinute: minute } : {})}
-                  onOpenBlock={(block) => setSheet({ kind: 'block', date: d, block })}
-                  onOpenBusy={(id) => setSheet({ kind: 'busy', date: d, id })}
-                  onEmpty={(m) => setSheet({ kind: 'add', date: d, minute: m })}
-                  onMove={(block, start) => move(d, block, start)}
-                  onResize={(block, minutes) => resize(d, block, minutes)}
-                />
-              ))}
+            )}
+            <div ref={scroller} data-calendar-grid className="relative overflow-y-auto pb-3 pl-3 pr-2.5 pt-3" style={{ maxHeight: 'max(20rem, calc(100dvh - 26rem))' }}>
+              <div className="flex" style={{ height: GRID_HEIGHT }}>
+                <div aria-hidden="true" className="relative w-11 shrink-0">
+                  {Array.from({ length: 10 }, (_, i) => (
+                    <span key={i} className="absolute left-0 -translate-y-1/2 text-small font-semibold text-ink2" style={{ top: i * 120 * PX_PER_MIN }}>
+                      {hm(GRID_START + i * 120)}
+                    </span>
+                  ))}
+                </div>
+                {columns.map(({ date: d, blocks }) => (
+                  <DayColumn
+                    key={d}
+                    date={d}
+                    size={view === 'day' ? 'day' : wide ? 'seven' : 'three'}
+                    blocks={blocks.map((b) => ({ ...b, lane: laneSlot(b.id), done: isBlockDone(atlas.logs.find((l) => l.date === d), b.id), running: d === now && timer?.block === b.id }))}
+                    busy={busyOn(busyAll, d)}
+                    {...(d === now ? { nowMinute: minute } : {})}
+                    onOpenBlock={(block) => setSheet({ kind: 'block', date: d, block })}
+                    onOpenBusy={(id) => setSheet({ kind: 'busy', date: d, id })}
+                    onEmpty={(m) => setSheet({ kind: 'add', date: d, minute: m })}
+                    onMove={(block, start) => move(d, block, start)}
+                    onResize={(block, minutes) => resize(d, block, minutes)}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </>
       )}
+
+      <StickyAction>
+        <Button variant="filled" size="lg" icon="plus" onClick={addAt}>
+          Add time
+        </Button>
+      </StickyAction>
 
       <BlockSheet atlas={atlas} ctx={ctx} sheet={sheet?.kind === 'block' ? sheet : null} today={now} onClose={() => setSheet(null)} />
       <AddSheet atlas={atlas} sheet={sheet?.kind === 'add' ? sheet : null} onClose={() => setSheet(null)} />
