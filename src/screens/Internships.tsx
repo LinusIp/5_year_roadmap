@@ -12,7 +12,6 @@ import type { InternProgress, Rating } from '../lib/internships.ts';
 import { useQueryParam } from '../router/router.tsx';
 import type { InternProject, InternshipGoal, Target } from '../seed/internships.ts';
 import { Button } from '../ui/Button.tsx';
-import { Icon } from '../ui/Icon.tsx';
 import { Chips } from '../ui/Chips.tsx';
 import { EmptyState } from '../ui/EmptyState.tsx';
 import { Header } from '../ui/Header.tsx';
@@ -52,55 +51,43 @@ function Targets({ goal, progress, today, atlas, onRoadmap }: GoalProps & { atla
   const firstOpenSource = goal.open_source.find((o) => o.target);
   return (
     <>
-      <section aria-labelledby="intern-next" className="tile mt-4 flex flex-col overflow-hidden !p-0">
-        {/* The countdown (the mockup's): the days to the next application in the second lane's text colour, over the scene. */}
-        {next && (
-          <div className="relative h-[130px]">
-            <ScenePanel slot="internships" decorative bare focal="50% 35%" className="absolute inset-0 rounded-t-[24px]" fallback={<div className="lane-tile lane-1 absolute inset-0 rounded-t-[24px]" />} />
-            <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_25%,var(--bg)_92%)]" />
-            <p className="absolute bottom-1.5 left-[18px] flex items-baseline gap-2">
-              <span className="text-[40px] font-black leading-none text-[var(--x1)]">{Math.max(0, next.days)}</span>
-              <span className="text-body font-semibold">{(next.days === 1 ? 'day' : 'days') + ' to the next application'}</span>
-            </p>
-          </div>
-        )}
-        <div className="flex flex-col gap-2.5 px-[18px] pb-[18px] pt-1">
+      <section aria-labelledby="intern-next" className="tile mt-4 flex flex-col overflow-hidden">
+        {/* The day's photo as a band on top; every word is on the card under it. */}
+        {next && <ScenePanel slot="internships" decorative bare focal="50% 35%" className="h-24" />}
+        <div className="flex flex-col gap-2 p-[18px] pt-3.5">
           {next ? (
             <>
-              <h2 id="intern-next" className="text-[17px] font-semibold leading-tight">
+              <p className="flex items-baseline gap-2">
+                <span className="text-hero font-black text-[var(--x0)] tabular-nums">{Math.max(0, next.days)}</span>
+                <span className="text-body font-semibold">{(next.days === 1 ? 'day' : 'days') + ' to the next application'}</span>
+              </p>
+              <h2 id="intern-next" className="text-lead font-semibold">
                 {next.target.title}
               </h2>
               <p className="text-label text-ink2">{[next.target.location, next.target.req, next.target.degree, 'wave ' + next.target.wave + ' of ' + waves + ' · ' + daysToApply(next.days) + ' · ' + next.target.apply.label].join(' · ')}</p>
-              <div className="flex items-baseline justify-between gap-3">
-                <span className="section-label mb-0 uppercase">Gate to apply</span>
-                <span className="text-label font-semibold text-[var(--x1)] tabular-nums">{gate.done + ' of ' + gate.total}</span>
-              </div>
-              <ProgressLine value={gate.total ? gate.done / gate.total : 0} label={'Gate to apply: ' + gate.done + ' of ' + gate.total + ' done'} lane={1} size={12} />
-              <ul className="flex flex-col gap-2">
-                {phase.gate.map((g) => {
-                  const done = progress.gates[g.id] === true;
-                  return (
-                    <li key={g.id} className="flex items-center gap-2.5">
-                      <span aria-hidden="true" className={'grid size-[22px] shrink-0 place-items-center rounded-[7px] ' + (done ? 'lane-fill lane-1 text-[var(--on-lane)]' : 'well !rounded-[7px]')}>{done && <Icon name="check" size={12} />}</span>
-                      <span className={'text-meta ' + (done ? '' : 'text-ink2')}>
-                        {g.text}
-                        <span className="sr-only">{done ? ', done' : ', to do'}</span>
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-              <Button variant="filled" lane={1} icon="plan" className="mt-1 w-full" onClick={() => onRoadmap(phase.id)}>
+              <Button variant="filled" size="lg" icon="plan" className="mt-2 w-full" onClick={() => onRoadmap(phase.id)}>
                 Open roadmap
               </Button>
             </>
           ) : (
-            <h2 id="intern-next" className="pt-3 text-body font-medium">
+            <h2 id="intern-next" className="text-body font-medium">
               Every dated application is in, or its date has passed.
             </h2>
           )}
         </div>
       </section>
+
+      {/* The same boxes as on the Roadmap tab: a tick here is that tick. */}
+      {next && (
+        <RowList label="Gate to apply" className="mt-4" aside={gate.done + ' of ' + gate.total}>
+          <li className="pb-2 pt-1">
+            <ProgressLine value={gate.total ? gate.done / gate.total : 0} label={'Gate to apply: ' + gate.done + ' of ' + gate.total + ' done'} size={12} />
+          </li>
+          {phase.gate.map((g) => (
+            <Row key={g.id} height={44} title={g.text} check={{ checked: progress.gates[g.id] === true, onChange: (checked) => void setGateDone(goal.goal.id, g.id, checked), label: g.text }} />
+          ))}
+        </RowList>
+      )}
 
       <RowList label={'Targets · ' + plural(targets.length, 'role')} className="mt-4" aside="apply in this order">
         {targets.map((t) => {
@@ -110,9 +97,14 @@ function Targets({ goal, progress, today, atlas, onRoadmap }: GoalProps & { atla
             <Row
               key={t.id}
               title={t.title}
-              meta={'Wave ' + t.wave + ' · ' + t.location + ' · ' + t.apply.label + ' · ' + targetStatusLabel(status)}
+              meta={
+                <>
+                  <span className="font-semibold text-ink">{fitLabel(t.fit)}</span>
+                  {' · Wave ' + t.wave + ' · ' + t.location + ' · ' + t.apply.label + ' · ' + targetStatusLabel(status)}
+                </>
+              }
               metaWraps
-              trailing={<span className={'rounded-pill px-2.5 py-[3px] text-small font-semibold pill-tint ' + (t.fit === 'strong' ? 'lane-1' : t.fit === 'stretch' ? 'lane-2' : 'lane-0')}>{fitLabel(t.fit)}</span>}
+              chevron
               expanded={expanded}
               onClick={() => setOpen(expanded ? null : t.id)}
             >
@@ -131,7 +123,7 @@ function Targets({ goal, progress, today, atlas, onRoadmap }: GoalProps & { atla
               key={p.id}
               title={'Phase ' + p.n + ' · ' + p.name}
               meta={phaseSpan(p) + ' · gate ' + g.done + ' of ' + g.total}
-              trailing={isNow ? <span className="font-semibold text-blue-deep">Now</span> : gateDone(p, progress) && g.total > 0 ? 'Done' : undefined}
+              trailing={isNow ? <span className="font-semibold text-[var(--x0)]">Now</span> : gateDone(p, progress) && g.total > 0 ? 'Done' : undefined}
               chevron
               onClick={() => onRoadmap(p.id)}
             />
@@ -191,11 +183,16 @@ function Roadmap({ goal, progress, today, atlas, phaseId, onPhase, onItem }: Goa
   const schedule = goal.schedule;
   return (
     <>
-      <div className="mt-6">
-        <SegmentedControl label="Phase" value={phase.id} onChange={onPhase} options={phases.map((p) => ({ value: p.id, label: String(p.n) }))} lane={1} />
+      <div className="mt-4 flex items-center gap-3">
+        <span aria-hidden="true" className="section-label mb-0">
+          Phase
+        </span>
+        <div className="min-w-0 flex-1">
+          <SegmentedControl label="Phase" value={phase.id} onChange={onPhase} options={phases.map((p) => ({ value: p.id, label: String(p.n) }))} />
+        </div>
       </div>
       <section aria-labelledby="intern-phase" className="tile mt-4 flex flex-col gap-1.5 p-[18px]">
-        <h2 id="intern-phase" className="text-card font-semibold leading-tight">
+        <h2 id="intern-phase" className="text-card font-black">
           {'Phase ' + phase.n + ' · ' + phase.name}
         </h2>
         <p className="text-meta text-ink2">{phaseSpan(phase) + ' · ' + weekLabel(phase, today) + (phase.id === current.id ? ' · now' : '')}</p>
@@ -247,29 +244,27 @@ function ProjectCard({ goal, project, progress }: { goal: InternshipGoal; projec
   const status = projectStatus(project, progress);
   const value = projectProgress(project, progress);
   const roles = project.roles.map((id) => goal.targets.find((t) => t.id === id)).filter((t): t is Target => Boolean(t));
-  const knob = 'knob !size-11 shrink-0 rounded-knob text-ink';
+  const knob = '!size-11 shrink-0 text-ink';
   return (
     <section aria-labelledby={'intern-project-' + project.id} className="tile flex flex-col gap-2 p-[18px]">
-      <div className="flex items-start gap-3">
-        <span aria-hidden="true" className="well grid size-10 shrink-0 place-items-center rounded-[12px] text-lead font-semibold text-blue-deep">
+      <div className="flex items-center gap-3">
+        <span aria-hidden="true" className="lane-tile lane-0 grid size-11 shrink-0 place-items-center rounded-box text-lead font-black">
           {project.code}
         </span>
-        <div className="min-w-0 flex-1">
-          <h2 id={'intern-project-' + project.id} className="text-body font-semibold leading-tight">
-            <span className="sr-only">{'Project ' + project.code + ': '}</span>
-            {project.title}
-          </h2>
-          <p className="text-meta text-ink2">{[roles.map(roleName).join(', '), phaseLabel(goal, project.phase), project.duration].filter(Boolean).join(' · ')}</p>
-        </div>
+        <h2 id={'intern-project-' + project.id} className="min-w-0 flex-1 text-body font-semibold leading-tight">
+          <span className="sr-only">{'Project ' + project.code + ': '}</span>
+          {project.title}
+        </h2>
         <Button size="sm" className="shrink-0" name={'Status of project ' + project.code + ': ' + projectStatusLabel(status) + '. Tap for the next'} onClick={() => void setProjectStatus(goal.goal.id, project.id, cycleStatus(status))}>
           {projectStatusLabel(status)}
         </Button>
       </div>
+      <p className="text-meta text-ink2">{[roles.map(roleName).join(', '), phaseLabel(goal, project.phase), project.duration].filter(Boolean).join(' · ')}</p>
       {status === 'building' && (
         <div className="flex items-center gap-2.5">
           <Button variant="icon" icon="minus" className={knob} label={'Project ' + project.code + ' progress down'} onClick={() => void setProjectProgress(goal.goal.id, project.id, value - 0.1)} />
           <div className="flex-1">
-            <ProgressLine value={value} label={'Project ' + project.code + ' progress'} lane={1} size={12} />
+            <ProgressLine value={value} label={'Project ' + project.code + ' progress'} size={12} />
           </div>
           <span className="w-10 text-right text-meta text-ink2 tabular-nums">{Math.round(value * 100) + '%'}</span>
           <Button variant="icon" icon="plus" className={knob} label={'Project ' + project.code + ' progress up'} onClick={() => void setProjectProgress(goal.goal.id, project.id, value + 0.1)} />
@@ -290,11 +285,11 @@ function ProjectCard({ goal, project, progress }: { goal: InternshipGoal; projec
 
 function Projects({ goal, progress }: GoalProps) {
   return (
-    <div className="mt-6 flex flex-col gap-4">
+    <div className="mt-4 flex flex-col gap-4">
       {orderedProjects(goal).map((p) => (
         <ProjectCard key={p.id} goal={goal} project={p} progress={progress} />
       ))}
-      <section aria-label="Rule for every repo" className="tile well-ice flex flex-col gap-1 p-[18px]">
+      <section aria-label="Rule for every repo" className="tile flex flex-col gap-1 p-[18px]">
         <h2 className="section-label mb-0">Rule for every repo</h2>
         <p className="text-body font-semibold">README answers how fast, compared to what, on which GPU.</p>
       </section>
@@ -304,18 +299,19 @@ function Projects({ goal, progress }: GoalProps) {
 
 /* ------------------------------------------------------------------ Prep */
 
-/** Three dots in one 44 px button: a tap moves the confidence on, from "Not yet" round to "Ready" and back. */
+/** The confidence in words over its three dots: a tap moves it on, from "Not yet" round to "Ready" and back. */
 function RatingButton({ name, rating, onChange }: { name: string; rating: Rating; onChange: (r: Rating) => void }) {
   return (
     <button
       type="button"
       aria-label={'Confidence in ' + name + ': ' + ratingLabel(rating) + '. Tap for the next'}
       onClick={() => onChange(((rating + 1) % 4) as Rating)}
-      className="press knob grid h-11 w-[72px] shrink-0 place-items-center rounded-knob"
+      className="press knob ml-2 flex h-12 w-[104px] shrink-0 flex-col items-center justify-center gap-1"
     >
-      <span aria-hidden="true" className="flex gap-1.5">
+      <span className={'text-small font-semibold ' + (rating === 3 ? 'text-[var(--x0)]' : 'text-ink')}>{ratingLabel(rating)}</span>
+      <span aria-hidden="true" className="lane-0 flex gap-1.5">
         {[1, 2, 3].map((n) => (
-          <span key={n} className={'size-3 rounded-pill ' + (n <= rating ? 'fill-blue' : 'well')} />
+          <span key={n} className={'size-2.5 rounded-pill ' + (n <= rating ? 'lane-fill' : 'border-2 border-[var(--outline)]')} />
         ))}
       </span>
     </button>
@@ -326,7 +322,8 @@ function Prep({ goal, progress }: GoalProps) {
   const { ready, total } = readyCount(goal, progress);
   return (
     <>
-      <RowList label="What the interviews cover" className="mt-6" aside={ready + ' of ' + total + ' ready'}>
+      <RowList label="What the interviews cover" className="mt-4" aside={ready + ' of ' + total + ' ready'}>
+        <li className="pb-2 text-meta text-ink2">How sure are you of each? Tap the button as you get better.</li>
         {goal.interview_areas.map((a) => (
           <Row
             key={a.id}
@@ -389,7 +386,7 @@ export function Internships() {
       <Screen title="Internships">
         <Header title="Internships" backTo="/plan" backLabel="Back to Plan" />
         <p className="pt-6 text-meta text-ink2" role="status">
-          Loading…
+          Loading your targets…
         </p>
       </Screen>
     );
@@ -419,7 +416,7 @@ export function Internships() {
         </div>
       )}
       <div className="mt-4">
-        <SegmentedControl label="Section" value={tab} onChange={(v) => setTab(v === 'targets' ? null : v)} options={TABS} lane={1} />
+        <SegmentedControl label="Section" value={tab} onChange={(v) => setTab(v === 'targets' ? null : v)} options={TABS} />
       </div>
       {tab === 'targets' && <Targets goal={goal} progress={progress} today={today} atlas={atlas} onRoadmap={openRoadmap} />}
       {tab === 'roadmap' && <Roadmap goal={goal} progress={progress} today={today} atlas={atlas} phaseId={phaseParam} onPhase={(id) => setPhase(id)} onItem={(id) => setItem(id, { replace: false })} />}
