@@ -39,6 +39,7 @@ with each. "Verified" means it was run, not assumed.
   resource" where the Library is thin. Regulated work gets a one-line note that the plan does not replace training.
 - A plan whose lanes have no material yet shows its lanes and topics on Today instead of "Nothing scheduled".
 - The daily coding challenge and the weekly software build stay in lanes about code.
+- A step that fails because Gemini is slow or busy is tried once more, so one slow answer does not end the conversation.
 
 ## Milestone 1 — Scaffold
 
