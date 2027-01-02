@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { FIRST_DAY, open } from './helpers.ts';
+import { FIRST_DAY, SETTINGS_PAGES, open } from './helpers.ts';
 
 /**
  * The redesign's acceptance checks for the UI, measured in the production build on a 390 x 844 phone:
@@ -22,6 +22,9 @@ const SCREENS: [string, string][] = [
   ['Library', './#/library'],
   ['Focus', './#/focus'],
   ['Settings', './#/settings'],
+  ...SETTINGS_PAGES.map((path): [string, string] => ['Settings, ' + path.split('=')[1]!, path]),
+  ['Account', './#/account'],
+  ['Daily photos', './#/scenes'],
   ['More', './#/more'],
 ];
 
@@ -94,8 +97,11 @@ test('every screen draws its text from the type scale', async ({ page }) => {
     report[name] = sizes;
     for (const size of sizes) expect(TYPE_SCALE, name + ' uses ' + size + ' px').toContain(size);
   }
-  // DESIGN.md has six sizes, and Today keeps to them.
-  for (const size of report.Today!) expect([12, 14, 16, 18, 24, 32], 'Today uses ' + size + ' px').toContain(size);
+  // DESIGN.md has six sizes; Today, More, Settings, Account and Daily photos keep to them.
+  for (const [name, sizes] of Object.entries(report)) {
+    if (!/^(Today|More|Settings|Account|Daily photos)/.test(name)) continue;
+    for (const size of sizes) expect([12, 14, 16, 18, 24, 32], name + ' uses ' + size + ' px').toContain(size);
+  }
   test.info().annotations.push({ type: 'font sizes', description: JSON.stringify(report) });
   console.log('font sizes ' + JSON.stringify(report));
 });
@@ -126,7 +132,7 @@ test('the keyboard focus ring is visible', async ({ page }) => {
 
 for (const theme of ['light', 'dark'] as const) {
   test('every text colour is at least 4.5:1 on what it sits on, ' + theme + ' theme', async ({ page }) => {
-    await open(page, './#/settings');
+    await open(page, './#/settings?section=theme');
     await page.getByRole('radio', { name: theme === 'dark' ? 'Dark' : 'Light' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
     const ratios = await page.evaluate(() => {

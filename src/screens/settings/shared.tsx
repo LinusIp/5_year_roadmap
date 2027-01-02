@@ -1,3 +1,4 @@
+import { useId, useState } from 'react';
 import type { ReactNode } from 'react';
 import { updateSettings } from '../../db/settings.ts';
 import type { StoredSettings } from '../../db/types.ts';
@@ -7,6 +8,8 @@ import { seed } from '../../seed/index.ts';
 import { SettingsDefaultsSchema } from '../../seed/schema.ts';
 import type { SettingsDefaults } from '../../seed/schema.ts';
 import { Button } from '../../ui/Button.tsx';
+import { SegmentedControl } from '../../ui/SegmentedControl.tsx';
+import type { Segment } from '../../ui/SegmentedControl.tsx';
 import { DEFAULT_FOCUS_PREFS } from '../../lib/focus.ts';
 import type { FocusPrefs } from '../../lib/focus.ts';
 
@@ -21,7 +24,7 @@ function scheduleOf(core: SettingsDefaults): string {
 }
 
 /**
- * Saves a change to the core settings only if the result still passes the schema of data/settings.yaml. A
+ * Saves a change to the core settings only if the result still passes the settings schema. A
  * change to templates, the weekly pattern or block minutes applies from today: earlier days keep their plan.
  */
 export async function saveCore(change: (core: SettingsDefaults) => SettingsDefaults): Promise<string | null> {
@@ -51,16 +54,113 @@ export function saveFocusPrefs(change: (prefs: FocusPrefs) => FocusPrefs): void 
 export function Section({ id, title, children, onReset }: { id?: string; title: string; children: ReactNode; onReset?: () => void }) {
   return (
     <section id={id} className="mt-6 scroll-mt-4">
-      <div className="mb-2 flex items-end justify-between gap-3">
+      <div className="mb-2 flex items-center justify-between gap-3">
         <h2 className="section-label mb-0">{title}</h2>
         {onReset && (
-          <Button size="sm" variant="icon" className="-my-2 text-meta" onClick={onReset}>
+          <Button size="sm" variant="icon" className="-my-2 -mr-3.5 text-meta !text-blue-deep" onClick={onReset}>
             Reset to default
           </Button>
         )}
       </div>
       {children}
     </section>
+  );
+}
+
+/** A card for settings that are not rows: fields, a choice, a few buttons. */
+export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return <div className={'tile px-[18px] py-4 ' + className}>{children}</div>;
+}
+
+/** A segmented control with its name in view above it. */
+export function Choice<T extends string>({ label, ...rest }: { label: string; options: Segment<T>[]; value: T; onChange: (value: T) => void }) {
+  return (
+    <div>
+      {/* The control itself carries the name for assistive tech. */}
+      <p aria-hidden="true" className="mb-1.5 text-label font-semibold text-ink2">
+        {label}
+      </p>
+      <SegmentedControl label={label} {...rest} />
+    </div>
+  );
+}
+
+/**
+ * Fields side by side. Each pair shares three lines (label, box, note), so a label of two lines or an error under one
+ * field never puts the boxes out of line.
+ */
+export const FIELD_GRID = 'grid grid-cols-2 gap-x-3 [&>*]:row-span-3 [&>*]:grid [&>*]:grid-rows-subgrid [&>*]:pb-3 [&_label]:self-end';
+
+/** A text field with its label above it, so an empty field still says what it is for while it is being filled in. */
+export function Field({
+  label,
+  value,
+  onChange,
+  type = 'text',
+  hint,
+  error,
+  onBlur,
+  autoComplete,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  type?: 'text' | 'password' | 'url' | 'email' | 'number';
+  hint?: string;
+  error?: string | null;
+  onBlur?: () => void;
+  autoComplete?: string;
+}) {
+  const id = useId();
+  const note = error ?? hint;
+  return (
+    <div className="min-w-0">
+      <label htmlFor={id} className="mb-1.5 block text-label font-semibold text-ink2">
+        {label}
+      </label>
+      <input
+        id={id}
+        // An email stays a text field with the phone's email keyboard: the app's own check says what is wrong with it.
+        type={type === 'email' || type === 'number' ? 'text' : type}
+        inputMode={type === 'email' ? 'email' : type === 'number' ? 'numeric' : undefined}
+        autoCapitalize={type === 'text' ? undefined : 'none'}
+        spellCheck={type === 'text' ? undefined : false}
+        autoComplete={autoComplete}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        onBlur={onBlur}
+        aria-describedby={note ? id + '-note' : undefined}
+        aria-invalid={error ? true : undefined}
+        className={'well block h-12 w-full rounded-knob border border-[var(--outline)] px-4 text-body text-ink outline-none focus-visible:outline-2 focus-visible:outline-blue-deep' + (error ? ' outline outline-2 outline-ink2' : '')}
+      />
+      {note && (
+        <p id={id + '-note'} role={error ? 'alert' : undefined} className={'mt-1 text-meta ' + (error ? 'font-medium text-ink' : 'text-ink2')}>
+          {note}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** A whole number, saved on blur when it is within range. */
+export function NumberField({ label, value, min, max, hint, onCommit }: { label: string; value: number; min: number; max: number; hint?: string; onCommit: (n: number) => void }) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const n = Number(draft);
+  const bad = draft !== null && !(draft.trim() !== '' && Number.isFinite(n) && n >= min && n <= max);
+  return (
+    <Field
+      label={label}
+      type="number"
+      value={draft ?? String(value)}
+      onChange={setDraft}
+      hint={hint}
+      error={bad ? 'Enter a number from ' + min + ' to ' + max + '.' : null}
+      onBlur={() => {
+        if (draft === null || bad) return;
+        onCommit(Math.round(n));
+        setDraft(null);
+      }}
+    />
   );
 }
 

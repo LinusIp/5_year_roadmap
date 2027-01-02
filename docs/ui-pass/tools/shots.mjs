@@ -19,7 +19,7 @@ const p = await ctx.newPage();
 const errs = []; p.on('pageerror', (e) => errs.push(e.message));
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
 await p.clock.setFixedTime(new Date(DEMO_TIME));
-await p.goto(base + '#/settings'); await p.getByLabel('Backup file to import').setInputFiles({ name: 'd.json', mimeType: 'application/json', buffer: Buffer.from(demoBackupText('light')) });
+await p.goto(base + '#/settings?section=backup'); await p.getByLabel('Backup file to import').setInputFiles({ name: 'd.json', mimeType: 'application/json', buffer: Buffer.from(demoBackupText('light')) });
 await p.getByRole('button', { name: 'Replace', exact: true }).click(); await p.getByText(/Restored \d+ records/).waitFor();
 let owner = false; const report = {};
 for (const [name, path, act] of S) {

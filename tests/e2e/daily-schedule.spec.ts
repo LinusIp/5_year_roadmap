@@ -120,7 +120,7 @@ const LIVE_BACKUP = readFileSync(join(import.meta.dirname, '..', 'fixtures', 'li
 
 test('a backup from the build before the schedule switches to it from today, keeping its own day change and its busy class', async ({ page }) => {
   await page.clock.install({ time: at('09:00', '2026-10-18') });
-  await open(page, './#/settings');
+  await open(page, './#/settings?section=backup');
   await page.getByLabel('Backup file to import').setInputFiles({ name: 'atlas-backup-2026-10-18.json', mimeType: 'application/json', buffer: LIVE_BACKUP });
   await page.getByRole('button', { name: 'Replace', exact: true }).click();
   await expect(page.getByText(/Restored \d+ records/)).toBeVisible();

@@ -103,12 +103,12 @@ The day's post is written in your own blog, through Pages CMS, never in Atlas. A
 - **Publish** (with "Publish to my blog" on) composes the post as Markdown (the fields under their headings, then the
   day's facts: a heading per block with its time and the ticks as bullets), copies it, opens Pages CMS in a new tab
   to paste it, and marks the day posted (tap again to undo). Paste your posts collection's own link in Settings ›
-  Blog › Editor link to land straight on it. With the switch off, Publish only saves. "The post as Markdown" below
+  Streak, sleep and log › Editor link to land straight on it. With the switch off, Publish only saves. "The post as Markdown" below
   shows it, with **Copy outline**. Atlas never writes to the blog itself.
 - **Attach today's photo** remembers the photo's name for the gallery on your site; the file is added in the editor.
 - A posted day feeds the writing streak. A day with no study and no post neither counts nor breaks it. The mark
   syncs with the draft: `{ "posted": true, "at": "…", "title": "…", "learned": "…" }`.
-- **Detect my post automatically** (Settings › Blog, off by default): once an evening, from 21:00, and when the blog
+- **Detect my post automatically** (Settings › Streak, sleep and log, off by default): once an evening, from 21:00, and when the blog
   screen opens, Atlas lists the blog repository's `_posts` folder and marks the day when a post dated that day is
   there. Read-only: it never writes to the blog. If the token cannot read the repository, the setting says how to
   give it Contents: Read-only, and stays off.
@@ -149,7 +149,7 @@ A phone app cannot see you sleep, so Atlas asks: a bedtime and a wake time, by h
   first block ("bed by 22:00").
 - **Stats** has a Sleep tile: the last 7 nights' average and 30 nights as a strip. Sleep is not study: it takes no
   part in the streak or the heatmap.
-- **Settings › Sleep**: the goal (6 to 10 h, 8 h at first).
+- **Settings › Streak, sleep and log**: the goal (6 to 10 h, 8 h at first).
 - A night syncs as `sleep/<wake date>.json`: `{ "bed": "2026-10-17T23:00", "wake": "2026-10-18T05:40", "minutes": 400, "rested": 3 }`,
   local times; the newer edit wins.
 
@@ -228,13 +228,13 @@ every other project's. It prints a line per set.
 ## Illustrations
 
 Calm ink-wash landscapes sit in a few places and nowhere else: Today's header (the picture follows the hour, or
-the season, or the current block's track, as Settings › Layout says), each phase of the plan, one long river behind
+the season, or the current block's track, as Settings › Today screen says), each phase of the plan, one long river behind
 the five-year map, a card on the day a streak reaches 7, 30 or 100 or a path or phase finishes, the empty states,
 and a path's header. Until you supply images every slot draws a placeholder in the theme's colours. Your own
 pictures go in `art-src/`, named after their slot (`today-morning.png`, …); `npm run art:build` writes the AVIF
 and WebP into `public/art/` and a row for each into `public/art/art.json`, where the alt text, the focal point and
 the credit go (only images you have the rights to; `public/art/CREDITS.md` lists them). The Illustrations switch in
-Settings › Layout turns the whole thing off.
+Settings › Today screen turns the whole thing off.
 
 ## Daily scenes
 
@@ -243,8 +243,8 @@ the inks, the five lane colours and the dark set are drawn from the image when i
 text pairing reads. Today's header carries the scene with its name and swatches (the two knobs on its edge preview
 the previous and next day's, without saving); Plan, the Library, a resource's sheet, Stats, Internships and the
 five-year map show it too. The order is a shuffle that repeats no scene until every one has shown. Settings ›
-Appearance turns the daily scene off (the fixed clay theme), pins one, skips today's or keeps to the starred
-ones; the Daily scenes page (also behind Today's header) shows them all with their palettes. Your own images go in
+Appearance turns the daily photo off (one fixed set of colours), pins one, skips today's or keeps to the starred
+ones; the Daily photos page (under More) shows them all with their palettes. Your own images go in
 `scenes-src/` (only images you have the rights to; `public/scenes/CREDITS.md` lists them); `npm run scenes` writes
 the files and the palettes into `public/scenes/`, and fails if a palette cannot be made readable.
 
@@ -255,7 +255,7 @@ and your own YouTube links, through YouTube's official player on `youtube-nocook
 and nothing plays until you tap). The player stays on screen while it plays, docked above the tab bar on the other
 screens. A session timer runs 25, 50, 60 or 90 minutes or until the block ends, then fades the music out. Atlas
 sounds (white, pink and brown noise, soft rain, an ambient pad) are generated in the browser, so they play offline
-and with the screen locked, alone or under a video. Settings › Schedule gives each block a default mix; Today's
+and with the screen locked, alone or under a video. Settings › Blocks and projects gives each block a default mix; Today's
 block card opens Focus with it, Start asks once whether to start the music too, and Stop fades it out. The starter
 list is checked against YouTube's oEmbed endpoint on CI, weekly and on every pull request. Focus minutes count for
 nothing: only the block timer logs time.
@@ -277,9 +277,9 @@ you use it: every option sits behind an Edit or Change action in a sheet.
 | Change the templates (Daily schedule, University day, Weekend, Exam week, Rest day) or make your own | Settings › Schedule › Day templates |
 | Give each weekday a template | Settings › Schedule › Weekly pattern |
 | Give a date or a range another template ("Exam week 12–19 Dec") | Settings › Schedule › Date ranges |
-| Add, rename, recolour or reorder blocks, or give one a track | Settings › Blocks |
-| Count a day from 60 minutes or half its plan, whichever is lower | Settings › Heatmap and streak (both numbers are yours) |
-| Light the heatmap by share of the day's plan, or by minutes | Settings › Heatmap and streak |
+| Add, rename, recolour or reorder blocks, or give one a track | Settings › Blocks and projects |
+| Count a day from 60 minutes or half its plan, whichever is lower | Settings › Streak, sleep and log (both numbers are yours) |
+| Light the heatmap by share of the day's plan, or by minutes | Settings › Streak, sleep and log |
 | Add a library item to the plan at a position | the item's sheet › Add to the plan |
 | Reorder, swap for an alternative, or drop (and restore) an item | Plan › a lane › Edit |
 | Rename or re-date a phase, change a lane's focus, add or split a phase | Plan › Edit plan › Phases |
@@ -287,15 +287,15 @@ you use it: every option sits behind an Edit or Change action in a sheet.
 | Undo a plan edit | the toast right after it, or Plan › Edit plan › Recent edits (the last 50) |
 | Go relaxed, intense or a fixed number of minutes in one lane; pause it; catch up | Plan › a lane › Pace |
 | Re-plan: push dates back, redistribute across lanes, or drop and defer the lowest-priority items | Plan › Re-plan (a preview first, always) |
-| Hide parts of Today, compact rows, choose what Now picks | Settings › Layout › Today (with a live preview) |
-| Choose 3 to 5 tabs and their order | Settings › Layout › Tabs |
-| Plan's first view, dropped items shown or not | Settings › Layout › Plan |
-| Theme, week start, 12- or 24-hour clock, density | Settings › Layout › General |
-| Illustrations on or off; what Today's picture follows (the hour, the season, the block's track) | Settings › Layout › Today |
-| The daily scene on or off, pinned, skipped for today, or favourites only | Settings › Appearance, and the Daily scenes page |
-| A block's Focus music, offered when its timer starts | Settings › Schedule › Focus music |
+| Hide parts of Today, compact rows, choose what Now picks | Settings › Today screen (with a live preview) |
+| Choose 3 to 5 tabs and their order | Settings › Tabs and Plan |
+| Plan's first view, dropped items shown or not | Settings › Tabs and Plan |
+| Theme, week start, 12- or 24-hour clock, density | Settings › Appearance |
+| Illustrations on or off; what Today's picture follows (the hour, the season, the block's track) | Settings › Today screen |
+| The daily photo on or off, pinned, skipped for today, or favourites only | Settings › Appearance, and the Daily photos page |
+| A block's Focus music, offered when its timer starts | Settings › Blocks and projects › Focus music |
 | Add a resource, project, paper or track of your own | Library › a shelf › Add a resource |
-| Turn the daily challenge off, or move the weekly slot to other days | Settings › Projects |
+| Turn the daily challenge off, or move the weekly slot to other days | Settings › Blocks and projects |
 
 **Nothing is lost.** Your edits are kept apart from the curriculum, as an ordered list of patches in
 `state/plan.json`, so an update to `data/` still flows in and your edits survive it. Dropped items stay
@@ -512,8 +512,8 @@ Besides the curriculum's own projects, Atlas carries a catalogue of 920 in three
 </p>
 
 - **The daily challenge** is picked for the date from the challenges not solved yet, a new topic after each solve, in
-  the language of Block B's course. Skip gives another (three a day), Not today hides it, and Settings › Projects
-  turns it off. Once all 254 are solved they come round again, to solve in another language. Its streak is its own.
+  the language of Block B's course. Skip gives another (three a day), Not today hides it, and Settings › Blocks
+  and projects turns it off. Once all 254 are solved they come round again, to solve in another language. Its streak is its own.
 - **A challenge** shows the statement, input and output, constraints and examples; hints one at a time; Show approach
   for the approach, complexity and edge cases; notes, a link to your solution, and Mark solved.
 - **A build or a case** opens its tech doc (above). README skeleton starts its repository; it is done only with the
@@ -558,7 +558,7 @@ reload from the site, which keeps your data: it lives in the browser's database,
 
 ## Accounts and the assistant
 
-Optional, and off until the site owner sets it up (server/README.md). Settings › Account opens it.
+Optional, and off until the site owner sets it up (server/README.md). Settings › Account and sync opens it.
 
 - **An account.** Continue with Google, or create one with an email and password (a verification email first;
   "Forgot your password?" sends a reset link). Sign-in is Firebase Authentication; Firebase loads only when someone

@@ -113,8 +113,16 @@ test('an exam-week date range shifts the forecast', async ({ page }) => {
   expect(before).toBeGreaterThan(0);
 
   await open(page, './#/settings?section=schedule');
-  await page.getByRole('button', { name: /^Give a date or a range another template/ }).click();
+  const opener = page.getByRole('button', { name: /^Give a date or a range another template/ });
   const sheet = page.getByRole('dialog', { name: 'Give dates another template' });
+  // Closing the sheet gives focus back to the row that opened it, and the next opening is a fresh form.
+  await opener.click();
+  await sheet.getByRole('textbox', { name: 'Name' }).fill('Not kept');
+  await page.keyboard.press('Escape');
+  await expect(sheet).toBeHidden();
+  await expect(opener).toBeFocused();
+  await opener.click();
+  await expect(sheet.getByRole('textbox', { name: 'Name' })).toHaveValue('');
   await sheet.getByRole('textbox', { name: 'Name' }).fill('Exam week');
   await sheet.getByRole('textbox', { name: 'First day' }).fill('2026-10-06');
   await sheet.getByRole('textbox', { name: 'Last day' }).fill('2026-10-19');
@@ -240,6 +248,7 @@ test('pauses a lane, giving its time to another, and resumes it', async ({ page 
 test('compact Today, other tabs, and a reset to the default layout', async ({ page }) => {
   await open(page, './#/settings?section=layout');
   await page.getByRole('radio', { name: 'Compact' }).first().click();
+  await open(page, './#/settings?section=tabs');
   await page.locator('section').filter({ has: page.getByRole('heading', { name: 'Layout · Tabs' }) }).getByRole('switch', { name: 'Calendar' }).click();
   await page.getByRole('switch', { name: 'Reviews' }).click();
   await page.getByRole('switch', { name: 'Library' }).click();
@@ -257,9 +266,9 @@ test('compact Today, other tabs, and a reset to the default layout', async ({ pa
   expect(await tabs.allTextContents()).toEqual(['Today', 'Plan', 'Stats', 'Focus', 'More']);
   await expect(tabs).toHaveText(['Today', 'Plan', 'Stats', 'Focus', 'More']);
 
-  await open(page, './#/settings?section=layout');
-  for (const section of ['Layout · Today', 'Layout · Tabs']) {
-    await page.locator('section').filter({ has: page.getByRole('heading', { name: section }) }).getByRole('button', { name: 'Reset to default' }).click();
+  for (const [section, heading] of [['layout', 'Layout · Today'], ['tabs', 'Layout · Tabs']] as const) {
+    await open(page, './#/settings?section=' + section);
+    await page.locator('section').filter({ has: page.getByRole('heading', { name: heading }) }).getByRole('button', { name: 'Reset to default' }).click();
   }
   await open(page, './');
   await expect(tabs).toHaveText(['Today', 'Plan', 'Calendar', 'Library', 'More']);
