@@ -1,4 +1,5 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import type { RefObject } from 'react';
 import { restoreNight, saveNight, useSleep, useSleepSettings } from '../db/sleep.ts';
 import type { SleepNight } from '../db/types.ts';
 import { useAtlas } from '../hooks/useAtlas.ts';
@@ -31,8 +32,8 @@ export function nightSpan(date: string): string {
 const RESTED = ['Awful', 'Tired', 'OK', 'Good', 'Great'] as const;
 
 /**
- * A time of day with − and + knobs (15 minutes each) around the time, drawn as the field it is. The time is a native time input lying over the figure, unseen: a tap opens the phone's own time
- * picker, and a keyboard types into it, while the figure shows the time in 24 hours whatever the browser's locale.
+ * A time of day with − and + knobs (15 minutes each) around the time, drawn as the field it is. The time is a native
+ * time input lying over the figure, unseen: a tap opens the phone's own time picker, and a keyboard types into it, while the figure shows the time in 24 hours whatever the browser's locale.
  */
 function TimeRow({ label, value, onChange }: { label: string; value: string; onChange: (time: string) => void }) {
   const labelId = useId();
@@ -66,12 +67,21 @@ function TimeRow({ label, value, onChange }: { label: string; value: string; onC
  * The night: its length, live, beside the day's photo, then the "Log a night" tile
  * with the two times, how rested, and Save night.
  */
-function Entry({ date, initial, isToday, goal, logged }: { /** False while the times are only the usual ones, not a saved night. */ logged: boolean; date: string; initial: { bed: string; wake: string; rested?: SleepNight['rested'] }; isToday: boolean; goal: number }) {
+function Entry({ date, initial, isToday, goal, logged, justSaved }: { /** False while the times are only the usual ones, not a saved night. */ logged: boolean; /** The night saved here last: new times draw this card afresh, which must still say so. */ justSaved: RefObject<string | null>; date: string; initial: { bed: string; wake: string; rested?: SleepNight['rested'] }; isToday: boolean; goal: number }) {
   const [bed, setBed] = useState(initial.bed);
   const [wake, setWake] = useState(initial.wake);
   const [rested, setRested] = useState<SleepNight['rested']>(initial.rested);
   const [confirming, setConfirming] = useState(false);
-  const [saved, setSaved] = useState(false);
+  const [saved, setSaved] = useState(() => justSaved.current === date + initial.bed + initial.wake);
+  const saveRow = useRef<HTMLDivElement>(null);
+  // The button that was pressed is gone with the old card: the focus goes to the new one.
+  useEffect(() => {
+    if (justSaved.current === null) return;
+    if (justSaved.current === date + initial.bed + initial.wake && (document.activeElement === null || document.activeElement === document.body)) saveRow.current?.querySelector('button')?.focus({ preventScroll: true });
+    justSaved.current = null;
+    // Only when the card is first drawn.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const night = nightOf(date, bed, wake);
   const check = checkNight(night);
   const change = (set: (t: string) => void) => (time: string) => {
@@ -86,6 +96,7 @@ function Entry({ date, initial, isToday, goal, logged }: { /** False while the t
       return;
     }
     setConfirming(false);
+    justSaved.current = date + bed + wake;
     const before = await saveNight({ ...night, rested });
     setSaved(true);
     announceEdit({
@@ -151,9 +162,11 @@ function Entry({ date, initial, isToday, goal, logged }: { /** False while the t
             {check.confirm} Save again to keep it.
           </p>
         )}
-        <Button variant="filled" size="lg" className="w-full" onClick={() => void save()} disabled={!check.ok}>
-          {confirming ? 'Save anyway' : saved ? 'Saved ✓' : 'Save night'}
-        </Button>
+        <div ref={saveRow}>
+          <Button variant="filled" size="lg" className="w-full" onClick={() => void save()} disabled={!check.ok}>
+            {confirming ? 'Save anyway' : saved ? 'Saved ✓' : 'Save night'}
+          </Button>
+        </div>
         <p className="text-small text-ink2">Steps of 15 minutes, or tap a time to type it.</p>
       </section>
     </>
@@ -230,6 +243,7 @@ export function Sleep() {
   const [dateParam, setDateParam] = useQueryParam('date');
   const today = todayDate();
   const date = dateParam && /^\d{4}-\d{2}-\d{2}$/.test(dateParam) && dateParam <= today ? dateParam : today;
+  const justSaved = useRef<string | null>(null);
   const title = 'Sleep';
   if (!atlas || !nights || !sleepSettings) {
     return (
@@ -254,7 +268,7 @@ export function Sleep() {
   return (
     <Screen title={title}>
       <Header title={title} backTo="/" backLabel="Back to Today" sub={'Target ' + lengthText(goal) + ' · bed by ' + bedtimeFor(goal, firstStart) + ' · ' + nightSpan(date)} />
-      <Entry key={date + ':' + (existing?.bed ?? '') + (existing?.wake ?? '')} date={date} initial={initial} isToday={date === today} goal={goal} logged={Boolean(existing)} />
+      <Entry key={date + ':' + (existing?.bed ?? '') + (existing?.wake ?? '')} date={date} initial={initial} isToday={date === today} goal={goal} logged={Boolean(existing)} justSaved={justSaved} />
       <WeekChart bars={weekBars(nights, today, atlas.settings.core.weekStartsOn)} today={today} goal={goal} />
       <section className="tile mt-4 flex items-center gap-3 px-[18px] py-3.5" aria-label="What the nights say">
         <span className="lane-tile lane-0 grid size-11 shrink-0 place-items-center rounded-knob" aria-hidden="true">
