@@ -144,11 +144,11 @@ export function CatalogueBody({ atlas, item, taking, footer }: { atlas: Atlas; i
       {(item.refs.length > 0 || item.prereq.length > 0) && (
         <RowList label="Related">
           {item.prereq.map((id) => (
-            <Row key={'p' + id} title={'First: ' + (atlas.seed.projects.find((p) => p.id === id)?.title ?? id)} to={'/library/' + id} />
+            <Row key={'p' + id} title={'First: ' + (atlas.seed.projects.find((p) => p.id === id)?.title ?? id)} chevron to={'/library/' + id} />
           ))}
           {item.refs.map((id) => {
             const r = atlas.seed.resources.find((x) => x.id === id);
-            return r ? <Row key={id} title={r.title} meta={r.provider} to={'/library/' + id} /> : null;
+            return r ? <Row key={id} title={r.title} meta={r.provider} chevron to={'/library/' + id} /> : null;
           })}
         </RowList>
       )}
