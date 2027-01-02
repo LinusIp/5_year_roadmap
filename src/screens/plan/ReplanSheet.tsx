@@ -58,7 +58,7 @@ export function ReplanSheet({ open, onClose, seed, settings, states, asOf }: { o
       onClose={onClose}
       footer={
         count === 0 ? undefined : (
-          <Button variant="filled" onClick={() => void apply()} aria-disabled={applying || undefined}>
+          <Button variant="filled" size="lg" className="flex-1" onClick={() => void apply()} aria-disabled={applying || undefined}>
             {applying ? 'Applying' : 'Apply ' + plural(count, 'change')}
           </Button>
         )
@@ -81,7 +81,7 @@ export function ReplanSheet({ open, onClose, seed, settings, states, asOf }: { o
       {result?.kind === 'push' && count > 0 && (
         <RowList className="mt-5" label={'The plan ends ' + plural(result.push.days, 'day') + ' later'}>
           {result.push.shifts.map((s) => (
-            <Row key={s.phaseId} title={s.title} meta={formatRange(s.from.start, s.from.end) + ' → ' + formatRange(s.to.start, s.to.end)} />
+            <Row key={s.phaseId} title={s.title} meta={formatRange(s.from.start, s.from.end) + ' → ' + formatRange(s.to.start, s.to.end)} metaWraps />
           ))}
         </RowList>
       )}
@@ -104,6 +104,7 @@ export function ReplanSheet({ open, onClose, seed, settings, states, asOf }: { o
               key={d.planItemId}
               title={titleOf(d.refId)}
               meta={phaseTitle(d.fromPhaseId) + ' → ' + (d.toPhaseId ? phaseTitle(d.toPhaseId) : 'off the plan') + ' · ' + span(d.hours * 60) + ' left · ' + d.why}
+              metaWraps
               trailing={'Block ' + d.block}
             />
           ))}

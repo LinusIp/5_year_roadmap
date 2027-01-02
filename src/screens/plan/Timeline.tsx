@@ -21,6 +21,7 @@ import { longDate, plural } from '../parts/text.ts';
 import { BlockTile, IconTile } from '../../ui/glyphs.tsx';
 import { Button } from '../../ui/Button.tsx';
 import { ProgressLine } from '../../ui/ProgressLine.tsx';
+import { Icon } from '../../ui/Icon.tsx';
 import { Row, RowList } from '../../ui/Row.tsx';
 import { nameOf, span } from '../parts/text.ts';
 import { isOpenItem, itemDetail } from './model.ts';
@@ -69,7 +70,7 @@ function monthRange(start: string, end: string): string {
 /** The verdict's pill (the mockup's .v): on track in the fifth lane's tint, behind in the first, too full in the third, nothing to say yet neutral. */
 function VerdictPill({ verdict, text }: { verdict: Verdict | null; text: string }) {
   const lane = verdict === 'on-track' || verdict === 'ahead' || verdict === 'done' ? 4 : verdict === 'behind' || verdict === 'stalled' ? 0 : verdict === 'over-planned' ? 2 : null;
-  return <span className={'shrink-0 whitespace-nowrap rounded-pill px-2.5 py-[3px] text-small font-semibold ' + (lane === null ? 'pill-neutral' : 'pill-tint lane-' + lane)}>{text}</span>;
+  return <span className={'shrink-0 whitespace-nowrap rounded-pill px-2.5 py-[3px] text-small font-semibold leading-[1.3] ' + (lane === null ? 'pill-neutral' : 'pill-tint lane-' + lane)}>{text}</span>;
 }
 
 /** The verdict in the pill's few words: "On track", "1 week behind", "Plan too full", "Too early to tell". */
@@ -81,8 +82,8 @@ function pillText(forecast: LaneForecast): string {
 }
 
 /**
- * The five lanes of a phase, as the mockup draws them: one tile, each lane a row with its block's tile, the block's
- * name and its verdict pill, its window and the item it is on, and a progress well in the lane's colour.
+ * The five lanes of a phase: one card, each lane a row with its block's tile, the block's name and its verdict, its
+ * window and the item it is on, a progress track in the lane's colour, and a chevron to the lane's sheet.
  */
 function Lanes({
   atlas,
@@ -91,7 +92,6 @@ function Lanes({
   isCurrent,
   weekly,
   onLane,
-  onReplan,
   label,
   aside,
   windows,
@@ -102,21 +102,11 @@ function Lanes({
   isCurrent: boolean;
   weekly: string | null;
   onLane: (block: string) => void;
-  /** With the current phase: the lanes whose plan does not fit the days left can go straight to Re-plan. */
-  onReplan?: () => void;
   label?: string;
   aside?: string;
   /** The day's blocks at their times: lanes in that order, each with its window, and only those. */
   windows?: { id: string; start: number; minutes: number }[];
 }) {
-  // "Not now" on the re-plan preview keeps it away for the session.
-  const [previewHidden, setPreviewHidden] = useState(() => {
-    try {
-      return sessionStorage.getItem('atlas-replan-preview') === 'hidden';
-    } catch {
-      return false;
-    }
-  });
   const lanes = windows
     ? windows.flatMap((w) => model.progress.lanes.filter((l) => l.block === w.id))
     : model.progress.lanes;
@@ -142,14 +132,18 @@ function Lanes({
         return (
           <li key={lane.block}>
             <button type="button" onClick={() => onLane(lane.block)} className="flex w-full items-start gap-3 py-3.5 text-left">
-              <BlockTile block={lane.block} size={42} />
+              <BlockTile block={lane.block} />
               <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-                <span className="flex items-center justify-between gap-2">
-                  <span className="min-w-0 truncate text-body font-medium leading-[1.25]">{title}</span>
+                {/* A long verdict goes under a long name rather than cutting it. */}
+                <span className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                  <span className="min-w-0 text-body font-medium leading-[1.25]">{title}</span>
                   {isCurrent && forecast ? <VerdictPill verdict={forecast.verdict} text={pillText(forecast)} /> : <VerdictPill verdict={null} text={Math.round(lane.totalHours) + ' h'} />}
                 </span>
-                <span className="truncate text-label text-ink2">{meta}</span>
-                <ProgressLine value={lane.fraction} label={laneName(def.name) + ' progress'} lane={laneSlot(lane.block)} size={12} />
+                <span className="line-clamp-2 text-meta text-ink2">{meta}</span>
+                <span className="flex items-center gap-2.5">
+                  <ProgressLine value={lane.fraction} label={laneName(def.name) + ' progress'} lane={laneSlot(lane.block)} size={12} />
+                  <Icon name="chevronRight" size={18} className="shrink-0 text-ink2" />
+                </span>
               </span>
             </button>
           </li>
@@ -157,39 +151,13 @@ function Lanes({
       })}
     </ul>
   );
-  // The phase in one line, only when a pace alone cannot mend it: lanes planned past the days left (the mockup's
-  // re-plan preview tile, in the second lane's tint), or too little logged yet to say anything. Over the lanes shown
-  // here: a block outside the daily schedule (Projects, fed from Calendar) has no days to hold its hours.
+  // The phase in one line when too little is logged yet to say anything. Over the lanes shown here: a block outside
+  // the daily schedule (Projects, fed from Calendar) has no days to hold its hours.
   const shown = lanes.map((lane) => model.forecast.lanes.find((l) => l.block === lane.block)).filter((f) => f !== undefined);
   const lanesOver = shown.filter((f) => f.verdict === 'over-planned').length;
   const open = shown.filter((f) => f.verdict !== 'done');
   const early = isCurrent && lanesOver === 0 && open.length > 0 && open.every((f) => f.verdict === 'early');
   const footer = early && <p className="pb-2 pt-1 text-meta text-ink2">Too early to tell: a week of logs, three days with hours, and the lanes get a verdict.</p>;
-  const preview = isCurrent && lanesOver > 0 && onReplan && !previewHidden && (
-    <section aria-label="Re-plan preview" className="tile lane-1 lane-tile flex flex-col gap-2.5 px-[18px] py-4">
-      <p className="section-label mb-0 uppercase text-[var(--x1)]">Re-plan preview</p>
-      <p className="text-[17px] font-semibold leading-tight">{describeVerdict('over-planned', null, { lanesOver }) + ': more hours than the days left hold'}</p>
-      <p className="text-meta">A re-plan moves what does not fit to the next phase, in order. Nothing is removed; the diff shows first.</p>
-      <div className="flex gap-2.5">
-        <Button variant="filled" lane={1} className="flex-1 !shadow-none" onClick={onReplan}>
-          Review changes
-        </Button>
-        <Button
-          className="flex-1 !shadow-none"
-          onClick={() => {
-            setPreviewHidden(true);
-            try {
-              sessionStorage.setItem('atlas-replan-preview', 'hidden');
-            } catch {
-              // Storage blocked: hidden for this page.
-            }
-          }}
-        >
-          Not now
-        </Button>
-      </div>
-    </section>
-  );
   if (!label)
     return (
       <>
@@ -198,23 +166,66 @@ function Lanes({
       </>
     );
   return (
-    <>
-      <section className="tile px-[18px] py-1">
-        <div className="flex items-baseline justify-between gap-3 pt-3">
-          <h2 className="section-label mb-0">{label}</h2>
-          {aside && <span className="text-label font-semibold text-ink2">{aside}</span>}
-        </div>
-        {list}
-        {footer}
-      </section>
-      {preview}
-    </>
+    <section className="tile px-[18px] py-1">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 pt-3">
+        <h2 className="section-label mb-0">{label}</h2>
+        {aside && <span className="text-label font-medium text-ink2">{aside}</span>}
+      </div>
+      {list}
+      {footer}
+    </section>
+  );
+}
+
+const PREVIEW_HIDDEN = 'atlas-replan-preview';
+
+/**
+ * Whether the re-plan preview shows: only when a pace alone cannot mend the phase, so when lanes of the day's schedule
+ * are planned past the days left. "Not now" keeps it away for the session.
+ */
+function useReplanPreview(current: PhaseModel | undefined, windows: { id: string }[]): { lanesOver: number; hide: () => void } {
+  const [hidden, setHidden] = useState(() => {
+    try {
+      return sessionStorage.getItem(PREVIEW_HIDDEN) === 'hidden';
+    } catch {
+      return false;
+    }
+  });
+  const over = windows.filter((w) => current?.forecast.lanes.some((l) => l.block === w.id && l.verdict === 'over-planned')).length;
+  return {
+    lanesOver: hidden ? 0 : over,
+    hide: () => {
+      setHidden(true);
+      try {
+        sessionStorage.setItem(PREVIEW_HIDDEN, 'hidden');
+      } catch {
+        // Storage blocked: hidden for this page.
+      }
+    },
+  };
+}
+
+/** The plan does not fit its phase: what a re-plan would do, and the way to its diff. The screen's main action while it shows. */
+function ReplanPreview({ lanesOver, onReplan, onHide }: { lanesOver: number; onReplan: () => void; onHide: () => void }) {
+  return (
+    <section aria-label="Re-plan preview" className="tile px-[18px] py-4">
+      <h2 className="text-lead font-semibold">{describeVerdict('over-planned', null, { lanesOver }) + ': more hours than the days left hold'}</h2>
+      <p className="mt-1.5 text-meta text-ink2">A re-plan moves what does not fit to the next phase, in order. Nothing is removed, and you see every change first.</p>
+      <div className="mt-4 flex flex-wrap gap-3">
+        <Button variant="filled" size="lg" className="flex-1" onClick={onReplan}>
+          Review changes
+        </Button>
+        <Button size="lg" onClick={onHide}>
+          Not now
+        </Button>
+      </div>
+    </section>
   );
 }
 
 /**
- * Timeline: the current phase's lanes, then the phases after it as rows that open in place. Re-plan sits behind
- * one quiet button at the end, never as a banner; next to it, the five-year map.
+ * Timeline: the current phase's lanes and what to do with the plan, then the phases after it as rows that open in
+ * place. One filled button: Review changes while the plan does not fit, Pick a project otherwise.
  */
 export function Timeline({
   atlas,
@@ -240,14 +251,14 @@ export function Timeline({
   const [openPhase, setOpenPhase] = useState<string | null>(null);
   const art = useArtSettings();
   const everyDay = scheduleSummary(atlas.settings, today());
-  // The phase's lines on its tile (the mockup's): the year and title with the percentage, the end and days left, the bar.
+  // The phase's lines under its picture: the year and title with the percentage, the end and days left, the bar.
   const phaseLines = (m: PhaseModel) => (
-    <div className="flex flex-col gap-1.5">
+    <div className="flex flex-col gap-1.5 px-[18px] py-4">
       <div className="flex items-baseline justify-between gap-3">
-        <p className="text-[20px] font-black leading-tight">{'Year ' + m.phase.year + ' · ' + m.phase.title}</p>
-        <span className="text-label font-semibold text-[var(--x0)]">{Math.round(m.progress.fraction * 100) + '%'}</span>
+        <h2 className="text-lead font-black">{'Year ' + m.phase.year + ' · ' + m.phase.title}</h2>
+        <span className="text-lead font-black text-[var(--x0)]">{Math.round(m.progress.fraction * 100) + '%'}</span>
       </div>
-      <p className="text-label text-ink2">{'Ends ' + shortDay(m.phase.end) + ' · ' + plural(Math.max(0, daysBetween(today(), m.phase.end)), 'day') + ' left'}</p>
+      <p className="text-meta text-ink2">{'Ends ' + shortDay(m.phase.end) + ' · ' + plural(Math.max(0, daysBetween(today(), m.phase.end)), 'day') + ' left'}</p>
       <ProgressLine value={m.progress.fraction} label={m.phase.title + ' progress'} size={12} />
     </div>
   );
@@ -263,6 +274,7 @@ export function Timeline({
   const current = index >= 0 ? model[index] : undefined;
   const earlier = index >= 0 ? model.slice(0, index) : model.filter((m) => m.phase.end < (atlas.seed.phases[0]?.start ?? ''));
   const later = index >= 0 ? model.slice(index + 1) : model;
+  const preview = useReplanPreview(current, everyDay.windows);
 
   /** "February → August 2027 · C, C++, 6.006" for the phase straight after this one, "Year 2 · …" for the rest. */
   const phaseMeta = (m: PhaseModel, position: number): string => {
@@ -275,7 +287,7 @@ export function Timeline({
     list.map((m, position) => {
       const open = openPhase === m.phase.id;
       return (
-        <Row key={m.phase.id} height={52} icon={<IconTile icon="flag" tone={position === 0 ? 'blue' : 'ice'} />} title={m.phase.title} meta={phaseMeta(m, position)} expanded={open} chevron onClick={() => setOpenPhase(open ? null : m.phase.id)}>
+        <Row key={m.phase.id} height={52} icon={<IconTile icon="flag" tone={position === 0 ? 'blue' : 'ice'} />} title={m.phase.title} meta={phaseMeta(m, position)} metaWraps expanded={open} chevron onClick={() => setOpenPhase(open ? null : m.phase.id)}>
           {open && (
             <div className="pb-4">
               {/* The phase's landscape (ATLAS-ART): the river a little further along with each year. */}
@@ -292,20 +304,19 @@ export function Timeline({
   return (
     <div className="mt-4 flex flex-col gap-4">
       {current && (
-        <ScenePanel
-          slot="plan"
-          className="h-[210px]"
-          focal="50% 70%"
-          alt=""
-          bottom={phaseLines(current)}
-          fallback={
-            art.on ? (
-              <ArtPanel slot={phaseSlot(current.phase)} aspect="2 / 1" alt={'Year ' + current.phase.year + ' of the plan'} bottom={phaseLines(current)} />
-            ) : (
-              <section className="tile flex flex-col gap-1.5 px-[18px] py-4">{phaseLines(current)}</section>
-            )
-          }
-        />
+        // The picture is a band on top of the card; the words sit on the card itself, so they read over any photo.
+        <section className="tile overflow-hidden">
+          <ScenePanel
+            slot="plan"
+            bare
+            className="h-[120px]"
+            focal="50% 60%"
+            alt=""
+            decorative
+            fallback={art.on ? <ArtPanel slot={phaseSlot(current.phase)} aspect="3 / 1" className="!rounded-none" alt={'Year ' + current.phase.year + ' of the plan'} /> : null}
+          />
+          {phaseLines(current)}
+        </section>
       )}
       {current && (
         <Lanes
@@ -318,9 +329,20 @@ export function Timeline({
           aside={everyDay.aside}
           windows={everyDay.windows}
           onLane={(block) => onLane(current.phase.id, block)}
-          onReplan={onReplan}
         />
       )}
+      {preview.lanesOver > 0 && <ReplanPreview lanesOver={preview.lanesOver} onReplan={onReplan} onHide={preview.hide} />}
+      <div className="flex flex-wrap gap-3">
+        <Button variant={preview.lanesOver > 0 ? 'quiet' : 'filled'} size="lg" icon="shuffle" to="/plan/pick" className="w-full">
+          Pick a project
+        </Button>
+        <Button className="flex-1" onClick={onReplan}>
+          Re-plan
+        </Button>
+        <Button className="flex-1" onClick={onEdit}>
+          Edit plan
+        </Button>
+      </div>
       {earlier.length > 0 && (
         <RowList flat label="Earlier">
           {phaseRows(earlier)}
@@ -334,6 +356,7 @@ export function Timeline({
               key={g.goal.goal.id}
               title={'Internships · ' + g.name}
               meta={g.card ? roleName(g.card.target) + ' · ' + daysToApply(g.card.days) + ' · gate ' + g.card.gate.done + ' of ' + g.card.gate.total : 'Every dated application is in'}
+              metaWraps
               icon={<IconTile icon="briefcase" tone="ice" />}
               chevron
               to={'/internships?goal=' + g.goal.goal.id}
@@ -345,6 +368,7 @@ export function Timeline({
                 key={'portfolio-' + set.key}
                 title={'Portfolio · ' + (set.title ?? 'Projects')}
                 meta={planRowMeta(set.projects, portfolioStates, today())}
+                metaWraps
                 icon={<IconTile icon="trophy" tone="ice" />}
                 chevron
                 to={set.key === 'nvidia' ? '/portfolio' : '/portfolio/' + set.key}
@@ -362,6 +386,8 @@ export function Timeline({
                 key={goal.id}
                 title={goal.title}
                 meta={'By ' + longDate(goal.date) + (status.projected && status.verdict !== 'done' ? ' · projected ' + longDate(status.projected) : '')}
+                metaWraps
+                chevron
                 icon={<IconTile icon="flag" tone={status.verdict === 'done' ? 'blue' : 'ice'} />}
                 trailing={<span className={status.verdict === 'at-risk' ? 'font-semibold text-ice-deep' : undefined}>{status.verdict === 'done' ? 'Done' : status.verdict === 'on-track' ? 'On track' : 'At risk'}</span>}
                 onClick={() => onGoal(goal)}
@@ -370,13 +396,6 @@ export function Timeline({
           })}
         </RowList>
       )}
-      <div className="flex flex-wrap gap-2.5">
-        <Button variant="ice" icon="shuffle" to="/plan/pick">
-          Pick a project
-        </Button>
-        <Button onClick={onReplan}>Re-plan</Button>
-        <Button onClick={onEdit}>Edit plan</Button>
-      </div>
     </div>
   );
 }

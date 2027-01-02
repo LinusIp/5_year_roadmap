@@ -11,6 +11,7 @@ import { planForDay } from '../lib/schedule.ts';
 import { navigate, useQueryParam } from '../router/router.tsx';
 import type { Challenge as ChallengeItem } from '../seed/catalogue.ts';
 import { Button } from '../ui/Button.tsx';
+import { EmptyState } from '../ui/EmptyState.tsx';
 import { Header } from '../ui/Header.tsx';
 import { Row, RowList } from '../ui/Row.tsx';
 import { Screen } from '../ui/Screen.tsx';
@@ -69,12 +70,12 @@ function Body({ challenge, events, isDaily, language, setLanguage }: { challenge
         <div className="flex flex-col gap-3">
           {challenge.examples.map((ex, i) => (
             <figure key={i} className="tile p-[18px]">
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="min-w-0">
                   <p className="section-label">Input</p>
                   <pre className="doc-block">{ex.in}</pre>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="section-label">Output</p>
                   <pre className="doc-block">{ex.out}</pre>
                 </div>
@@ -88,9 +89,9 @@ function Body({ challenge, events, isDaily, language, setLanguage }: { challenge
       {hints > 0 && (
         <ol className="flex flex-col gap-2" aria-label="Hints">
           {challenge.hints.slice(0, hints).map((h, i) => (
-            <li key={i} className="doc-text knob rounded-knob p-4 text-body">
-              <span className="text-meta text-ink2">Hint {i + 1}. </span>
-              {h}
+            <li key={i} className="tile p-[18px] text-body">
+              <p className="section-label">{'Hint ' + (i + 1)}</p>
+              <p className="doc-text">{h}</p>
             </li>
           ))}
         </ol>
@@ -132,7 +133,7 @@ function Body({ challenge, events, isDaily, language, setLanguage }: { challenge
             Solved today in {history.at(-1)?.language ?? language}.
           </p>
         ) : (
-          <Button variant="filled" icon="check" onClick={() => void solve()}>
+          <Button variant="filled" size="lg" icon="check" className="w-full" onClick={() => void solve()}>
             Mark solved
           </Button>
         )}
@@ -181,7 +182,7 @@ export function Challenge({ id }: { id: string }) {
     return (
       <Screen title="Challenge">
         <Header title="Challenge" actions={close} />
-        <p className="pt-6 text-meta text-ink2" role="status">
+        <p className="px-1 pt-6 text-body text-ink2" role="status">
           Loading the challenge…
         </p>
       </Screen>
@@ -191,7 +192,15 @@ export function Challenge({ id }: { id: string }) {
     return (
       <Screen title="Challenge">
         <Header title="Not in the catalogue" actions={close} />
-        <p className="mt-6 text-body text-ink2">It may have been renamed or removed. Your notes on it are kept under the old id.</p>
+        <EmptyState
+          action={
+            <Button variant="filled" to="/plan/pick?cadence=daily">
+              Pick another challenge
+            </Button>
+          }
+        >
+          It may have been renamed or removed. Your notes on it are kept.
+        </EmptyState>
       </Screen>
     );
   }

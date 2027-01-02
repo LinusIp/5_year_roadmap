@@ -66,7 +66,7 @@ export function planDocModel({ seed, project, doc, meta }: { seed: AppSeed; proj
         <RowList label="References">
           {doc.references.map((id) => {
             const ref = referenceOf(seed, id);
-            return <Row key={id} title={ref.title} meta={ref.kind} to={ref.to} />;
+            return <Row key={id} title={ref.title} meta={ref.kind} chevron={Boolean(ref.to)} to={ref.to} />;
           })}
         </RowList>
       ) : undefined,

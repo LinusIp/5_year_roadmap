@@ -1,4 +1,3 @@
-import { RatedMeta } from '../../ui/RatedMeta.tsx';
 import { useEffect, useState } from 'react';
 import { addPlanEdit, removePlanItem, restorePlanItem } from '../../db/edits.ts';
 import type { Atlas } from '../../hooks/useAtlas.ts';
@@ -13,6 +12,7 @@ import { paceSummary } from './LanePace.tsx';
 import { ProgressLine } from '../../ui/ProgressLine.tsx';
 import { Row, RowList } from '../../ui/Row.tsx';
 import { Sheet } from '../../ui/Sheet.tsx';
+import { StarRating } from '../../ui/StarRating.tsx';
 import { ItemStatusPill } from '../parts/ItemSheet.tsx';
 import { blockShort, nameOf, shortTitle } from '../parts/text.ts';
 import { AddToLaneSheet } from './AddToLaneSheet.tsx';
@@ -21,6 +21,21 @@ import { LanePace } from './LanePace.tsx';
 import { useDragReorder } from '../../ui/useDragReorder.ts';
 import type { PlanItem } from '../../seed/schema.ts';
 import { itemDetail } from './model.ts';
+import { useReturnFocus } from './useReturnFocus.ts';
+
+/** An item's line and its stars after the last word, so a long line wraps instead of being cut before the stars. */
+function LaneMeta({ text, quality }: { text: string; quality: number | undefined }) {
+  return (
+    <>
+      {text}
+      {quality !== undefined && (
+        <span className="ml-1.5 inline-block align-middle">
+          <StarRating value={quality} size="sm" />
+        </span>
+      )}
+    </>
+  );
+}
 
 /**
  * One lane of one phase: its focus, its hours against what the phase gives it, and its items in order. Each
@@ -57,6 +72,7 @@ export function LaneSheet({
   }, [laneKey]);
   const def = lane ? atlas.settings.core.blocks.find((b) => b.id === lane.block) : undefined;
   const open = Boolean(phase && lane && def);
+  useReturnFocus(open);
   const name = def ? 'Block ' + def.id + ' · ' + blockShort(def.name) : '';
   const overBudget = lane ? lane.totalHours > lane.budgetHours * 1.05 : false;
   const titleOf = (refId: string): string => atlas.seed.resources.find((r) => r.id === refId)?.title ?? atlas.seed.projects.find((p) => p.id === refId)?.title ?? refId;
@@ -86,13 +102,27 @@ export function LaneSheet({
 
   return (
     <>
-      <Sheet open={open && !adding && !swapping && !pacing} title={name + (phase ? ' · ' + phase.title : '')} onClose={close}>
+      <Sheet
+        open={open && !adding && !swapping && !pacing}
+        title={name + (phase ? ' · ' + phase.title : '')}
+        onClose={close}
+        footer={
+          <>
+            <Button variant="filled" icon="plus" className="flex-1" onClick={() => setAdding(true)}>
+              Add to this lane
+            </Button>
+            <Button onClick={() => setEditing((v) => !v)} aria-pressed={editing}>
+              {editing ? 'Done' : 'Edit'}
+            </Button>
+          </>
+        }
+      >
         {phase && lane && def && (
-          <div className="space-y-5">
+          <div className="space-y-4">
             <div>
               <p className="text-body text-ink2">{(phase.focus as Record<BlockId, string | undefined>)[lane.block]}</p>
               <div className="mt-3">
-                <ProgressLine value={lane.fraction} label={name + ' progress'} />
+                <ProgressLine value={lane.fraction} label={name + ' progress'} size={12} />
               </div>
               <p className="mt-1.5 text-meta text-ink2">
                 {Math.round(lane.totalHours)} h planned of {Math.round(lane.budgetHours)} h this phase gives it{overBudget ? ' · over budget' : ''}
@@ -107,7 +137,7 @@ export function LaneSheet({
             </div>
 
             {lane.items.length === 0 ? (
-              <p className="text-body text-ink2">Nothing planned in this lane.</p>
+              <p className="text-body text-ink2">Nothing planned in this lane. Add something from the Library, or something of your own.</p>
             ) : (
               <RowList ref={listRef}>
                 {lane.items.map((item, index) => {
@@ -127,30 +157,35 @@ export function LaneSheet({
                       dragRow
                       className={drag?.over === index && drag.from !== index ? 'shadow-[inset_0_2px_0_var(--blue)]' : drag?.from === index ? 'opacity-60' : ''}
                       title={nameOf(item)}
-                      meta={<RatedMeta text={meta} quality={atlas.seed.resources.find((r) => r.id === item.refId)?.quality} />}
+                      meta={<LaneMeta text={meta} quality={atlas.seed.resources.find((r) => r.id === item.refId)?.quality} />}
+                      metaWraps
                       onClick={editing ? undefined : () => onOpenItem(item.refId)}
                       action={
                         editing ? (
-                          <span className="flex shrink-0">
-                            <button type="button" aria-label={'Drag ' + item.title + ' to reorder'} className="grid min-h-11 min-w-11 cursor-grab place-items-center text-ink2" {...gripProps(index)}>
-                              <Icon name="grip" />
-                            </button>
-                            <Button variant="icon" icon="shuffle" label={'Swap ' + item.title + ' for another'} onClick={() => setSwapping(item.planItem)} />
-                            <Button variant="icon" icon="arrowUp" label={'Move ' + item.title + ' up'} aria-disabled={index === 0 || undefined} onClick={() => index > 0 && move(index, index - 1)} />
-                            <Button
-                              variant="icon"
-                              icon="arrowDown"
-                              label={'Move ' + item.title + ' down'}
-                              aria-disabled={index === lane.items.length - 1 || undefined}
-                              onClick={() => index < lane.items.length - 1 && move(index, index + 1)}
-                            />
-                            <Button variant="icon" icon="x" label={'Take ' + item.title + ' off the plan'} onClick={() => void removePlanItem(item.planItem.id, 'Dropped ' + shortTitle(item.title))} />
-                          </span>
+                          <button type="button" aria-label={'Drag ' + item.title + ' to reorder'} className="grid min-h-11 min-w-11 cursor-grab place-items-center text-ink2" {...gripProps(index)}>
+                            <Icon name="grip" />
+                          </button>
                         ) : (
                           <ItemStatusPill kind={item.kind} refId={item.refId} title={item.title} state={atlas.states.get(item.refId)} />
                         )
                       }
-                    />
+                    >
+                      {/* Under the title, so a long name keeps the row's width while its buttons are out. */}
+                      {editing && (
+                        <div className="flex justify-end gap-2 pb-3">
+                          <Button variant="icon" icon="shuffle" label={'Swap ' + item.title + ' for another'} onClick={() => setSwapping(item.planItem)} />
+                          <Button variant="icon" icon="arrowUp" label={'Move ' + item.title + ' up'} aria-disabled={index === 0 || undefined} onClick={() => index > 0 && move(index, index - 1)} />
+                          <Button
+                            variant="icon"
+                            icon="arrowDown"
+                            label={'Move ' + item.title + ' down'}
+                            aria-disabled={index === lane.items.length - 1 || undefined}
+                            onClick={() => index < lane.items.length - 1 && move(index, index + 1)}
+                          />
+                          <Button variant="icon" icon="x" label={'Take ' + item.title + ' off the plan'} onClick={() => void removePlanItem(item.planItem.id, 'Dropped ' + shortTitle(item.title))} />
+                        </div>
+                      )}
+                    </Row>
                   );
                 })}
               </RowList>
@@ -159,8 +194,8 @@ export function LaneSheet({
             {editing && <p className="text-meta text-ink2">Drag the grip, or long-press it, to move an item; the arrows do the same. Taking an item off the plan keeps it in the Library, under Dropped here. Your edits are kept apart from the curriculum files, so they survive an update.</p>}
 
             {dropped.length > 0 && (
-              <RowList plain>
-                <Row title={'Dropped · ' + dropped.length} expanded={showDropped} onClick={() => setShowDropped((v) => !v)}>
+              <RowList>
+                <Row title={'Dropped · ' + dropped.length} chevron expanded={showDropped} onClick={() => setShowDropped((v) => !v)}>
                   {showDropped && (
                     <ul className="pb-2">
                       {dropped.map((d) => {
@@ -183,18 +218,9 @@ export function LaneSheet({
               </RowList>
             )}
 
-            <RowList plain>
-              <Row title="Pace" meta={paceSummary(atlas, lane.block)} onClick={() => setPacing(true)} />
+            <RowList>
+              <Row title="Pace" meta={paceSummary(atlas, lane.block)} metaWraps chevron onClick={() => setPacing(true)} />
             </RowList>
-
-            <div className="flex flex-wrap gap-2">
-              <Button icon="plus" onClick={() => setAdding(true)}>
-                Add to this lane
-              </Button>
-              <Button onClick={() => setEditing((v) => !v)} aria-pressed={editing}>
-                {editing ? 'Done' : 'Edit'}
-              </Button>
-            </div>
           </div>
         )}
       </Sheet>
