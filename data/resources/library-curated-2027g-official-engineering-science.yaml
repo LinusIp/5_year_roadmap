@@ -1,0 +1,1261 @@
+# Official US engineering and science sites: NASA, the Department of Energy, the National Laboratory of the Rockies (NLR,
+# the former NREL), EPA and NIST. Guides, training handbooks, tools and data. Added by the library curator, 2027-01-02.
+# Every page was opened on that day. Rows that link an osti.gov record: the report itself is one click further.
+
+# ---- NASA: flight, rockets and space engineering (11)
+- id: "nasa-guide-to-aerodynamics"
+  title: "Guide to Aerodynamics"
+  provider: "NASA Glenn Research Center"
+  type: "tutorial"
+  url: "https://www.nasa.gov/aeronautics/aeronautics-stem/beginners-guide-to-aeronautics/guide-to-aerodynamics/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, physics]
+  level: "intro"
+  cost: "free"
+  estHours: 12
+  summary: "Short illustrated lessons on forces, pressure, boundary layers and aircraft motion, with interactive calculators beside the theory."
+  quality: 4
+  tags: [aerodynamics, flight]
+- id: "nasa-guide-to-propulsion"
+  title: "Guide to Propulsion"
+  provider: "NASA Glenn Research Center"
+  type: "tutorial"
+  url: "https://www.nasa.gov/aeronautics/aeronautics-stem/beginners-guide-to-aeronautics/guide-to-propulsion/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, physics]
+  level: "intro"
+  cost: "free"
+  estHours: 12
+  summary: "Derives the thrust equation, then explains propellers, gas turbines, ramjets, scramjets and rockets in short lessons."
+  quality: 4
+  tags: [propulsion, thermodynamics]
+- id: "nasa-guide-to-rockets"
+  title: "Guide to Rockets"
+  provider: "NASA Glenn Research Center"
+  type: "tutorial"
+  url: "https://www.nasa.gov/aeronautics/aeronautics-stem/beginners-guide-to-aeronautics/guide-to-rockets/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, physics]
+  level: "intro"
+  cost: "free"
+  estHours: 12
+  summary: "The basic math and physics of rocket flight, from bottle and model rockets to full-scale boosters, with interactive altitude and trajectory pages. Read its Model Rocket Safety page before flying anything."
+  quality: 4
+  tags: [rockets]
+- id: "nasa-guide-to-wind-tunnels"
+  title: "Guide to Wind Tunnels"
+  provider: "NASA Glenn Research Center"
+  type: "tutorial"
+  url: "https://www.nasa.gov/aeronautics/aeronautics-stem/beginners-guide-to-aeronautics/guide-to-wind-tunnels/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "How wind tunnels are built, run and measured, including the Wright brothers' 1901 tests and how a force balance works."
+  quality: 4
+  tags: [aerodynamics, experimental-methods]
+- id: "nasa-aeronautics-simulations"
+  title: "Interactive Simulations (Beginner's Guide to Aeronautics)"
+  short: "NASA aeronautics simulations"
+  provider: "NASA Glenn Research Center"
+  type: "practice"
+  url: "https://www.nasa.gov/aeronautics/aeronautics-stem/beginners-guide-to-aeronautics/interactive-simulations/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, physics]
+  level: "intro"
+  cost: "free"
+  estHours: 8
+  summary: "All of NASA Glenn's browser simulators in one place: change airfoils, flaps, kites and ball flight and watch the forces respond."
+  quality: 4
+  tags: [aerodynamics, simulation]
+- id: "nasa-rockets-educator-guide"
+  title: "Rockets Educator Guide"
+  provider: "NASA"
+  type: "practice"
+  url: "https://www.nasa.gov/stem-content/rockets-educator-guide/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, physics]
+  level: "intro"
+  cost: "free"
+  estHours: 15
+  summary: "134-page set of build-and-test rocket activities with background science. Launches need eye protection and a clear area. NASA says not to use the air-pressure launcher printed in the 2008 and 2011 editions."
+  quality: 4
+  tags: [rockets, teaching]
+- id: "nasa-cubesat-101"
+  title: "CubeSat 101: Basic Concepts and Processes for First-Time CubeSat Developers"
+  short: "NASA CubeSat 101"
+  provider: "NASA CubeSat Launch Initiative"
+  type: "book"
+  url: "https://www.nasa.gov/wp-content/uploads/2017/03/nasa_csli_cubesat_101_508.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "96-page 2017 walk through a first CubeSat project, from concept, funding and reviews to dispenser, launch and licensing steps."
+  quality: 4
+  tags: [spacecraft, small-satellites]
+- id: "nasa-cost-estimating-handbook"
+  title: "NASA Cost Estimating Handbook, Version 4.0"
+  short: "NASA Cost Handbook"
+  provider: "NASA Office of the Chief Financial Officer"
+  type: "book"
+  url: "https://www.nasa.gov/ocfo/ppc-corner/nasa-cost-estimating-handbook-ceh/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, business]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "How NASA builds and defends a project cost estimate, written for new estimators and other staff, with appendices on joint cost and schedule confidence."
+  quality: 4
+  tags: [cost-estimating, systems-engineering]
+- id: "nasa-human-integration-design-handbook"
+  title: "Human Integration Design Handbook (NASA/SP-2010-3407, Revision 1)"
+  short: "NASA human factors handbook"
+  provider: "NASA"
+  type: "book"
+  url: "https://www.nasa.gov/organizations/ochmo/human-integration-design-handbook/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "1,301-page design reference behind NASA's crewed-vehicle human standards. The body-size and strength section is now a separate handbook, linked beside it."
+  quality: 4
+  reference: true
+  tags: [human-factors, spacecraft]
+- id: "nasa-electromagnetic-spectrum"
+  title: "The Electromagnetic Spectrum: Video Series and Companion Book"
+  short: "NASA: EM Spectrum"
+  provider: "NASA Science"
+  type: "tutorial"
+  url: "https://science.nasa.gov/ems/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Takes each band from radio waves to gamma rays in turn, with videos and NASA images showing what each one reveals."
+  quality: 4
+  tags: [electromagnetism, waves]
+- id: "nasa-catalog-of-orbits"
+  title: "Catalog of Earth Satellite Orbits"
+  provider: "NASA Earth Observatory"
+  type: "article"
+  url: "https://science.nasa.gov/earth/earth-observatory/catalog-of-earth-satellite-orbits/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, physics]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "Explains high, medium and low Earth orbits, inclination, and how satellites reach and hold their orbits, with clear diagrams."
+  quality: 4
+  tags: [orbits, satellites]
+# ---- US Department of Energy: fundamentals training handbooks (11)
+- id: "doe-classical-physics"
+  title: "DOE Fundamentals Handbook: Classical Physics (DOE-HDBK-1010-92)"
+  provider: "US Department of Energy"
+  type: "book"
+  url: "https://www.energy.gov/ehss/articles/doe-hdbk-1010-92"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 22
+  summary: "Units, vectors, Newton's laws, energy, work and power in 142 pages, with worked examples aimed at plant technicians."
+  quality: 4
+  tags: [mechanics]
+- id: "doe-mathematics-v1"
+  title: "DOE Fundamentals Handbook: Mathematics, Volume 1"
+  provider: "US Department of Energy"
+  type: "book"
+  url: "https://www.energy.gov/ehss/articles/doe-hdbk-10141-92"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math]
+  level: "intro"
+  cost: "free"
+  estHours: 30
+  summary: "206 pages that rebuild arithmetic and algebra for technical work, with over 150 worked examples."
+  quality: 4
+  tags: [algebra, arithmetic]
+- id: "doe-mathematics-v2"
+  title: "DOE Fundamentals Handbook: Mathematics, Volume 2"
+  provider: "US Department of Energy"
+  type: "book"
+  url: "https://www.energy.gov/ehss/articles/doe-hdbk-10142-92"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "Continues the DOE technician math course with geometry, trigonometry, logarithms, statistics and a first look at calculus."
+  quality: 4
+  after: [doe-mathematics-v1]
+  tags: [trigonometry, calculus]
+- id: "doe-chemistry-v1"
+  title: "DOE Fundamentals Handbook: Chemistry, Volume 1"
+  provider: "US Department of Energy"
+  type: "book"
+  url: "https://www.energy.gov/ehss/articles/doe-hdbk-10151-93"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "Atomic structure, bonding, chemical equations and how corrosion works, in 140 pages with worked examples."
+  quality: 4
+  tags: [general-chemistry, corrosion]
+- id: "doe-electrical-science-v2"
+  title: "DOE Fundamentals Handbook: Electrical Science, Volume 2"
+  provider: "US Department of Energy"
+  type: "book"
+  url: "https://www.energy.gov/ehss/articles/doe-hdbk-10112-92"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: "intermediate"
+  cost: "free"
+  estHours: 15
+  summary: "DC circuits, batteries, DC generators and DC motors: the second of four volumes written in 1992 for plant operators and electricians."
+  quality: 4
+  after: [doe-electrical-science-vol-1]
+  tags: [circuits, motors]
+- id: "doe-heat-transfer"
+  title: "DOE Fundamentals Handbook: Thermodynamics, Heat Transfer and Fluid Flow, Volume 2"
+  provider: "US Department of Energy"
+  type: "book"
+  url: "https://www.energy.gov/ehss/articles/doe-hdbk-10122-92"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 14
+  summary: "80 pages on conduction, convection and radiation, and what sets the rate of heat transfer, with worked examples."
+  quality: 4
+  tags: [heat-transfer]
+- id: "doe-fluid-flow"
+  title: "DOE Fundamentals Handbook: Thermodynamics, Heat Transfer and Fluid Flow, Volume 3"
+  provider: "US Department of Energy"
+  type: "book"
+  url: "https://www.energy.gov/ehss/articles/doe-hdbk-10123-92"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 14
+  summary: "82 pages on Bernoulli's equation, head loss and what affects it in piping, with worked examples."
+  quality: 4
+  after: [doe-classical-physics]
+  tags: [fluid-mechanics, piping]
+- id: "doe-instrumentation-control-v2"
+  title: "DOE Fundamentals Handbook: Instrumentation and Control, Volume 2"
+  provider: "US Department of Energy"
+  type: "book"
+  url: "https://www.energy.gov/ehss/articles/doe-hdbk-10132-92"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, ee]
+  level: "intermediate"
+  cost: "free"
+  estHours: 18
+  summary: "Position indicators, radiation detectors and process control, completing the two-volume plant instrumentation course."
+  quality: 4
+  after: [doe-instrumentation-control-v1]
+  tags: [instrumentation, process-control]
+- id: "doe-material-science-v2"
+  title: "DOE Fundamentals Handbook: Material Science, Volume 2"
+  provider: "US Department of Energy"
+  type: "book"
+  url: "https://www.energy.gov/ehss/articles/doe-hdbk-10172-93"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 14
+  summary: "Thermal shock, brittle fracture and the metals chosen for nuclear plants, the second volume of the plant materials course."
+  quality: 4
+  after: [doe-material-science-v1]
+  tags: [materials, metallurgy]
+- id: "doe-engineering-symbology-v2"
+  title: "DOE Fundamentals Handbook: Engineering Symbology, Prints, and Drawings, Volume 2"
+  provider: "US Department of Energy"
+  type: "book"
+  url: "https://www.energy.gov/ehss/articles/doe-hdbk-10162-93"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, ee]
+  level: "intro"
+  cost: "free"
+  estHours: 10
+  summary: "How to read electronic schematics, logic diagrams, and fabrication and construction drawings, with practice examples."
+  quality: 4
+  tags: [technical-drawing, schematics]
+- id: "doe-human-performance-handbook"
+  title: "Human Performance Improvement Handbook (DOE-HDBK-1028-2009)"
+  short: "DOE Human Performance"
+  provider: "US Department of Energy"
+  type: "book"
+  url: "https://www.energy.gov/ehss/articles/doe-hdbk-1028-2009"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, trades]
+  level: "intro"
+  cost: "free"
+  estHours: 15
+  summary: "Why people make errors at work and the tools, leadership habits and organizational changes that stop errors becoming accidents."
+  quality: 4
+  tags: [human-factors, safety]
+# ---- US Department of Energy: energy and nuclear basics (11)
+- id: "doe-explains"
+  title: "DOE Explains..."
+  provider: "DOE Office of Science"
+  type: "article"
+  url: "https://www.energy.gov/science/doe-explains"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, chem]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "Plain-language entries on science terms from antimatter and catalysts to tokamaks, each tied to current research."
+  quality: 4
+  reference: true
+  tags: [glossary, physics]
+- id: "doe-pv-system-design-basics"
+  title: "Solar Photovoltaic System Design Basics"
+  provider: "US Department of Energy"
+  type: "article"
+  url: "https://www.energy.gov/cmei/systems/solar-photovoltaic-system-design-basics"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, ee]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "What a solar array needs around it: mounting, tracking, inverters and storage, and how tilt and direction affect output."
+  quality: 4
+  tags: [solar, photovoltaics]
+- id: "doe-inverters-grid-services"
+  title: "Solar Integration: Inverters and Grid Services Basics"
+  short: "DOE: Inverters Basics"
+  provider: "US Department of Energy"
+  type: "article"
+  url: "https://www.energy.gov/cmei/systems/solar-integration-inverters-and-grid-services-basics"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "How an inverter turns DC into AC, and why inverters now also help hold grid voltage and frequency steady."
+  quality: 4
+  tags: [inverters, power-electronics]
+- id: "doe-energy-storage-basics"
+  title: "Energy Storage Basics"
+  provider: "US Department of Energy"
+  type: "article"
+  url: "https://www.energy.gov/cmei/systems/energy-storage-basics"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, ee]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "Explains storage by energy capacity versus power capacity, then compares the main types and what each is used for."
+  quality: 4
+  tags: [energy-storage, batteries]
+- id: "doe-how-wind-turbines-work"
+  title: "How Do Wind Turbines Work?"
+  provider: "US Department of Energy"
+  type: "article"
+  url: "https://www.energy.gov/cmei/systems/how-do-wind-turbines-work"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, mech]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "How blades, rotor, gearbox and generator turn wind into electricity, and how land, offshore and small turbines differ."
+  quality: 4
+  tags: [wind]
+- id: "doe-hydropower-turbine-types"
+  title: "Types of Hydropower Turbines"
+  provider: "US Department of Energy"
+  type: "article"
+  url: "https://www.energy.gov/cmei/water/types-hydropower-turbines"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "Reaction and impulse turbines compared by head and flow, including Kaplan, Francis and Pelton designs."
+  quality: 4
+  tags: [hydropower, turbomachinery]
+- id: "doe-geothermal-basics"
+  title: "Geothermal Basics"
+  provider: "US Department of Energy"
+  type: "article"
+  url: "https://www.energy.gov/hgeo/geothermal/geothermal-basics"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "How heat from underground is used for electricity, for direct heating, and through ground-source heat pumps."
+  quality: 4
+  tags: [geothermal]
+- id: "doe-types-of-fuel-cells"
+  title: "Types of Fuel Cells"
+  provider: "US Department of Energy"
+  type: "article"
+  url: "https://www.energy.gov/cmei/fuels/types-fuel-cells"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "Compares PEM, alkaline, phosphoric acid, molten carbonate and solid oxide fuel cells by electrolyte, temperature and use."
+  quality: 4
+  tags: [fuel-cells, electrochemistry]
+- id: "doe-nuclear-101-reactor"
+  title: "NUCLEAR 101: How Does a Nuclear Reactor Work?"
+  short: "DOE Nuclear 101"
+  provider: "DOE Office of Nuclear Energy"
+  type: "article"
+  url: "https://www.energy.gov/ne/articles/nuclear-101-how-does-nuclear-reactor-work"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, physics]
+  level: "intro"
+  cost: "free"
+  estHours: 0.25
+  summary: "A few-minute first look at fission heat, control of the chain reaction, and boiling-water versus pressurized-water plants."
+  quality: 4
+  tags: [nuclear]
+- id: "doe-nuclear-fuel-cycle"
+  title: "Nuclear Fuel Cycle"
+  provider: "DOE Office of Nuclear Energy"
+  type: "article"
+  url: "https://www.energy.gov/ne/nuclear-fuel-cycle"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, chem]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "Follows uranium from mining, milling, conversion and enrichment to fuel fabrication, storage and disposal."
+  quality: 4
+  tags: [nuclear, fuel-cycle]
+# ---- US Department of Energy: industrial and building efficiency (6)
+- id: "doe-motor-drive-sourcebook"
+  title: "Improving Motor and Drive System Performance: A Sourcebook for Industry"
+  short: "DOE Motor Sourcebook"
+  provider: "US Department of Energy"
+  type: "book"
+  url: "https://www.energy.gov/sites/prod/files/2014/04/f15/amo_motors_sourcebook_web.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "96 pages on how motors and drives are matched to loads, where systems waste power, and how to work out the payback."
+  quality: 4
+  tags: [motors, energy-efficiency]
+- id: "doe-compressed-air-sourcebook"
+  title: "Improving Compressed Air System Performance: A Sourcebook for Industry, Third Edition"
+  short: "DOE Compressed Air Guide"
+  provider: "US Department of Energy and Compressed Air Challenge"
+  type: "book"
+  url: "https://www.energy.gov/sites/prod/files/2016/03/f30/Improving%20Compressed%20Air%20Sourcebook%20version%203.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "How plant compressed air systems work, and how to find leaks, pressure losses and poor control before buying a compressor."
+  quality: 4
+  tags: [compressed-air, energy-efficiency]
+- id: "doe-pumping-sourcebook"
+  title: "Improving Pumping System Performance: A Sourcebook for Industry, Second Edition"
+  short: "DOE Pumping Sourcebook"
+  provider: "US Department of Energy and Hydraulic Institute"
+  type: "book"
+  url: "https://www.energy.gov/sites/prod/files/2014/05/f16/pump.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "Pump and system curves, oversizing, throttling, speed control and life-cycle cost, written with the Hydraulic Institute. From 2006, so check current efficiency rules and contacts elsewhere."
+  quality: 4
+  tags: [pumps, energy-efficiency]
+- id: "doe-process-heating-sourcebook"
+  title: "Improving Process Heating System Performance: A Sourcebook for Industry, Third Edition"
+  short: "DOE Process Heating Guide"
+  provider: "US Department of Energy"
+  type: "book"
+  url: "https://www.energy.gov/sites/prod/files/2016/04/f30/Improving%20Process%20Heating%20System%20Performance%20A%20Sourcebook%20for%20Industry%20Third%20Edition_0.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "How industrial furnaces, ovens and heaters lose heat, and the practical fixes for combustion, insulation and heat recovery."
+  quality: 4
+  tags: [process-heating, energy-efficiency]
+- id: "doe-measur"
+  title: "MEASUR"
+  provider: "US Department of Energy"
+  type: "tool"
+  url: "https://www.energy.gov/cmei/ito/measur"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, mech]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "Free open-source software for auditing a plant's pumps, fans, steam and furnaces, with more than 70 calculators."
+  quality: 4
+  tags: [energy-efficiency, industrial-assessment]
+- id: "pnnl-air-sealing-guide"
+  title: "Building America Best Practices Series, Volume 10: Retrofit Techniques and Technologies: Air Sealing"
+  short: "DOE Air Sealing Guide"
+  provider: "Pacific Northwest National Laboratory"
+  type: "book"
+  url: "https://www.osti.gov/biblio/1009314"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [trades, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 5
+  summary: "2010 US guide to finding and sealing air leaks in 19 key areas of an existing house. Read its safety and ventilation sections before starting, and check current local code, since its code advice is old and US-only."
+  quality: 4
+  tags: [building-science, energy-efficiency]
+# ---- NLR (former NREL): energy tools, data and handbooks (11)
+- id: "nlr-lcoe-calculator"
+  title: "Levelized Cost of Energy Calculator"
+  provider: "National Laboratory of the Rockies (formerly NREL)"
+  type: "tool"
+  url: "https://www.nlr.gov/analysis/tech-lcoe"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, business]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "Enter capital cost, capacity factor and fuel to get cents per kilowatt-hour; each input is explained, and the limits are stated."
+  quality: 4
+  tags: [energy-economics]
+- id: "nrel-battery-storage-faq"
+  title: "Grid-Scale Battery Storage: Frequently Asked Questions"
+  short: "NREL Battery Storage FAQ"
+  provider: "National Renewable Energy Laboratory"
+  type: "article"
+  url: "https://www.osti.gov/biblio/1561843"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ee, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "Eight pages on which grid services batteries can provide, how they work with renewables and what holds them back. From 2019."
+  quality: 4
+  tags: [energy-storage, grid]
+- id: "nlr-beopt"
+  title: "BEopt: Building Energy Optimization Tool"
+  short: "BEopt"
+  provider: "National Laboratory of the Rockies (formerly NREL)"
+  type: "tool"
+  url: "https://www.nlr.gov/buildings/beopt"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "Model a house in EnergyPlus and search for the lowest-cost mix of insulation, windows and equipment for a given energy saving. Windows only. Its built-in costs date from about 2015, so enter your own."
+  quality: 4
+  tags: [building-energy, optimization]
+- id: "nlr-openstudio"
+  title: "OpenStudio"
+  provider: "National Laboratory of the Rockies (formerly NREL)"
+  type: "tool"
+  url: "https://www.nlr.gov/buildings/openstudio"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "Free open-source interface and toolkit for EnergyPlus: build a model, simulate its energy and water use, and test changes."
+  quality: 4
+  tags: [building-energy, simulation]
+- id: "nlr-fastsim"
+  title: "FASTSim: Future Automotive Systems Technology Simulator"
+  short: "FASTSim"
+  provider: "National Laboratory of the Rockies (formerly NREL)"
+  type: "tool"
+  url: "https://www.nlr.gov/transportation/fastsim"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [mech, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "Python vehicle simulator for comparing engine, hybrid, electric and hydrogen powertrains over standard or custom drive cycles."
+  quality: 4
+  tags: [vehicles, simulation]
+- id: "nlr-uslci-database"
+  title: "U.S. Life Cycle Inventory Database"
+  provider: "National Laboratory of the Rockies (formerly NREL)"
+  type: "tool"
+  url: "https://www.nlr.gov/analysis/lci"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Energy and material flows for commonly used US materials and processes, the input data for a life-cycle assessment."
+  quality: 4
+  reference: true
+  tags: [life-cycle-assessment, data]
+- id: "nrel-pvwatts-v5-manual"
+  title: "PVWatts Version 5 Manual"
+  provider: "National Renewable Energy Laboratory"
+  type: "book"
+  url: "https://www.osti.gov/biblio/1158421"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "The equations, assumptions and hidden settings of version 5 of the PVWatts solar calculator, released in 2014. Good for seeing how such a model works; check the live calculator's help for the current version."
+  quality: 4
+  tags: [solar, photovoltaics]
+- id: "nrel-wind-resource-handbook"
+  title: "Wind Resource Assessment Handbook: Fundamentals for Conducting a Successful Monitoring Program"
+  short: "NREL Wind Resource Handbook"
+  provider: "National Renewable Energy Laboratory"
+  type: "book"
+  url: "https://www.osti.gov/biblio/486127"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "How to choose, install and run wind measurement masts and check the data. From 1997, before lidar and today's tall turbines."
+  quality: 4
+  tags: [wind, measurement]
+- id: "nrel-solar-resource-handbook-4e"
+  title: "Best Practices Handbook for the Collection and Use of Solar Resource Data for Solar Energy Applications: Fourth Edition"
+  short: "Solar Resource Handbook, 4e"
+  provider: "National Renewable Energy Laboratory"
+  type: "book"
+  url: "https://www.osti.gov/biblio/2448063"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "570-page reference on measuring, modelling, checking and forecasting sunlight for solar projects. This 2024 edition replaces three earlier ones."
+  quality: 4
+  reference: true
+  tags: [solar, measurement]
+- id: "nrel-corn-stover-process-design"
+  title: "Process Design and Economics for Biochemical Conversion of Lignocellulosic Biomass to Ethanol"
+  short: "NREL Process Design Report"
+  provider: "National Renewable Energy Laboratory"
+  type: "book"
+  url: "https://www.osti.gov/biblio/1013269"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, chem]
+  level: "advanced"
+  cost: "free"
+  estHours: 15
+  summary: "A complete conceptual plant in 147 pages, from corn stover to ethanol, with its process design and economic model. From 2011."
+  quality: 4
+  tags: [process-design, techno-economics]
+- id: "iea-15mw-reference-turbine"
+  title: "IEA Wind TCP Task 37: Definition of the IEA 15-Megawatt Offshore Reference Wind Turbine"
+  short: "IEA 15-MW Reference Turbine"
+  provider: "National Renewable Energy Laboratory and Technical University of Denmark"
+  type: "book"
+  url: "https://www.osti.gov/biblio/1603478"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, mech]
+  level: "advanced"
+  cost: "free"
+  estHours: 6
+  summary: "Design of an open 240-metre-rotor direct-drive turbine on a monopile, published as a shared baseline for offshore wind studies."
+  quality: 4
+  tags: [wind, turbine-design]
+# ---- EPA: water, air, chemicals and risk (15)
+- id: "epa-watershed-academy"
+  title: "Watershed Academy Web: Online Training in Watershed Management"
+  short: "EPA Watershed Academy"
+  provider: "US Environmental Protection Agency"
+  type: "course"
+  url: "https://www.epa.gov/watershedacademy/online-training-watershed-management"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "Free self-paced modules on watersheds, each about half an hour to two hours with a self-test; 15 passed modules earn a certificate."
+  quality: 4
+  tags: [hydrology, water-quality]
+- id: "epa-wastewater-primer"
+  title: "Primer for Municipal Wastewater Treatment Systems"
+  provider: "US Environmental Protection Agency"
+  type: "book"
+  url: "https://www.epa.gov/sites/default/files/2015-09/documents/primer.pdf"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "30 pages from sewer to outfall: primary, secondary and advanced treatment, disinfection, biosolids and septic systems. From 2004, with US Clean Water Act rules."
+  quality: 4
+  tags: [wastewater]
+- id: "epa-stormwater-calculator"
+  title: "National Stormwater Calculator"
+  provider: "US Environmental Protection Agency"
+  type: "tool"
+  url: "https://www.epa.gov/water-research/national-stormwater-calculator"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Web tool that estimates yearly rainfall and runoff for a US site and shows what rain gardens or other green controls change."
+  quality: 4
+  tags: [stormwater, green-infrastructure]
+- id: "epa-swmm"
+  title: "Storm Water Management Model (SWMM)"
+  short: "EPA SWMM"
+  provider: "US Environmental Protection Agency"
+  type: "tool"
+  url: "https://www.epa.gov/water-research/storm-water-management-model-swmm"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 20
+  summary: "Open-source model used worldwide to design drains and sewers. The 424-page user's manual opens with a tutorial on a 12-acre site."
+  quality: 5
+  priority: 1
+  tags: [stormwater, hydraulics]
+- id: "epa-wasp-tutorials"
+  title: "WASP Model Tutorials"
+  provider: "US Environmental Protection Agency"
+  type: "lectures"
+  url: "https://www.epa.gov/hydrowq/wasp-model-tutorials"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, chem]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Videos and example files for modelling dissolved oxygen and nutrients in rivers and lakes with EPA's free WASP program."
+  quality: 4
+  tags: [water-quality, modeling]
+- id: "epa-air-sensor-guidebook"
+  title: "How to Use Air Sensors: Air Sensor Guidebook"
+  short: "EPA Air Sensor Guidebook"
+  provider: "US Environmental Protection Agency"
+  type: "book"
+  url: "https://www.epa.gov/air-sensor-toolbox/how-use-air-sensors-air-sensor-guidebook"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "The 2022 edition on planning a small air-monitoring project: choosing sensors, placing them, collecting data and interpreting it."
+  quality: 4
+  tags: [air-quality, sensors]
+- id: "epa-ap-42"
+  title: "AP-42: Compilation of Air Emissions Factors from Stationary Sources"
+  short: "EPA AP-42"
+  provider: "US Environmental Protection Agency"
+  type: "book"
+  url: "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-compilation-air-emissions-factors-stationary-sources"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Emission factors and process notes for more than 200 kinds of industrial source, published since 1972 and revised by chapter."
+  quality: 4
+  reference: true
+  tags: [air-quality, emissions]
+- id: "epa-aermod-models"
+  title: "Air Quality Dispersion Modeling: Preferred and Recommended Models"
+  short: "EPA AERMOD"
+  provider: "US Environmental Protection Agency"
+  type: "tool"
+  url: "https://www.epa.gov/scram/air-quality-dispersion-modeling-preferred-and-recommended-models"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 30
+  summary: "The official page for AERMOD and the other dispersion models required for US state air plans and major new-source permits, with code and guidance."
+  quality: 4
+  tags: [air-quality, dispersion-modeling]
+- id: "epa-control-cost-manual"
+  title: "EPA Air Pollution Control Cost Manual"
+  provider: "US Environmental Protection Agency"
+  type: "book"
+  url: "https://www.epa.gov/economic-and-cost-analysis-air-pollution-regulations/cost-reports-and-guidance-air-pollution"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "How to size and cost equipment that removes particles, acid gases, nitrogen oxides and organic vapours. Chapters are moving to a seventh edition."
+  quality: 4
+  reference: true
+  tags: [air-quality, process-design]
+- id: "epa-about-risk-assessment"
+  title: "About Risk Assessment"
+  provider: "US Environmental Protection Agency"
+  type: "article"
+  url: "https://www.epa.gov/risk/about-risk-assessment"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, bio]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "Defines stressor, exposure and risk, and explains how EPA judges harm to people and to ecosystems."
+  quality: 4
+  tags: [risk-assessment, toxicology]
+- id: "epa-rags-part-a"
+  title: "Risk Assessment Guidance for Superfund (RAGS): Part A"
+  short: "EPA RAGS Part A"
+  provider: "US Environmental Protection Agency"
+  type: "book"
+  url: "https://www.epa.gov/risk/risk-assessment-guidance-superfund-rags-part"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 25
+  summary: "EPA's 1989 manual for working out the health risk from a US contaminated site before any cleanup, the first step of a Superfund study. Notes in the PDF point to later updates, such as Part F on inhalation."
+  quality: 4
+  tags: [risk-assessment, site-remediation]
+- id: "epa-comptox-dashboard"
+  title: "CompTox Chemicals Dashboard"
+  provider: "US Environmental Protection Agency"
+  type: "tool"
+  url: "https://www.epa.gov/comptox-tools/comptox-chemicals-dashboard"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem, bio]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Search over one million chemicals for properties, environmental fate, toxicity, exposure and assay data."
+  quality: 4
+  reference: true
+  tags: [toxicology, data]
+- id: "epa-traci"
+  title: "Tool for Reduction and Assessment of Chemicals and Other Environmental Impacts (TRACI)"
+  short: "EPA TRACI"
+  provider: "US Environmental Protection Agency"
+  type: "tool"
+  url: "https://www.epa.gov/chemical-research/tool-reduction-and-assessment-chemicals-and-other-environmental-impacts-traci"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Factors that turn life-cycle inventory data into impacts such as acidification, smog, eutrophication and toxicity, in common units."
+  quality: 4
+  reference: true
+  tags: [life-cycle-assessment]
+- id: "epa-green-chemistry-basics"
+  title: "Basics of Green Chemistry"
+  provider: "US Environmental Protection Agency"
+  type: "article"
+  url: "https://www.epa.gov/greenchemistry/basics-green-chemistry"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "States the 12 principles of green chemistry and how preventing waste differs from cleaning up pollution."
+  quality: 4
+  tags: [green-chemistry]
+- id: "epa-radiation-basics"
+  title: "Radiation Basics"
+  provider: "US Environmental Protection Agency"
+  type: "article"
+  url: "https://www.epa.gov/radiation/radiation-basics"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "Ionizing versus non-ionizing radiation and the alpha, beta, gamma and x-ray types, with a yearly dose calculator."
+  quality: 4
+  tags: [radiation]
+# ---- NIST: units, constants, uncertainty and data (9)
+- id: "nist-si-units"
+  title: "SI Units"
+  provider: "NIST"
+  type: "tutorial"
+  url: "https://www.nist.gov/pml/owm/metric-si/si-units"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, chem]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "The seven base units, derived units, prefixes and writing rules, each built from the defining constants."
+  quality: 4
+  tags: [units, measurement]
+- id: "nist-codata-constants"
+  title: "Fundamental Physical Constants from NIST (CODATA)"
+  short: "NIST CODATA Constants"
+  provider: "NIST"
+  type: "tool"
+  url: "https://physics.nist.gov/cuu/Constants/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, chem]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "The 2022 recommended values of the physical constants, searchable by name, with uncertainties and correlation coefficients."
+  quality: 5
+  priority: 1
+  reference: true
+  tags: [constants, data]
+- id: "nist-chemistry-webbook"
+  title: "NIST Chemistry WebBook"
+  provider: "NIST"
+  type: "tool"
+  url: "https://webbook.nist.gov/chemistry/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Look up a compound's thermochemistry, phase-change data, and infrared, mass and other spectra, with sources cited."
+  quality: 5
+  priority: 1
+  reference: true
+  tags: [thermochemistry, spectroscopy, data]
+- id: "nist-periodic-table"
+  title: "Periodic Table of the Elements (NIST)"
+  short: "NIST Periodic Table"
+  provider: "NIST"
+  type: "tool"
+  url: "https://www.nist.gov/pml/periodic-table-elements"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [chem, physics]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "Printable periodic table with NIST's evaluated atomic properties of each element, suited to a desk or wall."
+  quality: 4
+  reference: true
+  tags: [periodic-table, data]
+- id: "nist-atomic-spectra-database"
+  title: "Atomic Spectra Database"
+  provider: "NIST"
+  type: "tool"
+  url: "https://www.nist.gov/pml/atomic-spectra-database"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, chem]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Spectral lines, energy levels and ionization energies for atoms and ions, searchable by element or wavelength."
+  quality: 5
+  priority: 1
+  reference: true
+  tags: [spectroscopy, data]
+- id: "nist-uncertainty-essentials"
+  title: "Uncertainty of Measurement Results from NIST"
+  short: "NIST Uncertainty Essentials"
+  provider: "NIST"
+  type: "tutorial"
+  url: "https://physics.nist.gov/cuu/Uncertainty/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, engineering]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "Short pages that define uncertainty, evaluate and combine its components, and show how to state a result."
+  quality: 4
+  tags: [measurement-uncertainty]
+- id: "nist-tn-1297"
+  title: "Guidelines for Evaluating and Expressing the Uncertainty of NIST Measurement Results (Technical Note 1297)"
+  short: "NIST TN 1297"
+  provider: "NIST (Taylor and Kuyatt)"
+  type: "book"
+  url: "https://www.nist.gov/pml/nist-technical-note-1297"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [physics, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 5
+  summary: "NIST's short 1994 guide to classifying, combining and reporting measurement uncertainty, condensed from the international Guide to the Expression of Uncertainty in Measurement (GUM)."
+  quality: 5
+  priority: 1
+  after: [nist-uncertainty-essentials]
+  tags: [measurement-uncertainty]
+- id: "nist-tn-1900"
+  title: "Simple Guide for Evaluating and Expressing the Uncertainty of NIST Measurement Results (Technical Note 1900)"
+  short: "NIST TN 1900"
+  provider: "NIST (Possolo)"
+  type: "book"
+  url: "https://www.nist.gov/publications/simple-guide-evaluating-and-expressing-uncertainty-nist-measurement-results"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, physics]
+  level: "advanced"
+  cost: "free"
+  estHours: 12
+  summary: "The 2015 companion to TN 1297: treats uncertainty as probability and builds measurement models for harder cases."
+  quality: 4
+  after: [nist-tn-1297]
+  tags: [measurement-uncertainty, statistics]
+- id: "nist-sematech-e-handbook"
+  title: "NIST/SEMATECH e-Handbook of Statistical Methods"
+  short: "NIST Statistics Handbook"
+  provider: "NIST and SEMATECH"
+  type: "book"
+  url: "https://www.nist.gov/programs-projects/nistsematech-engineering-statistics-handbook"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [math, engineering]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Free web handbook for engineers and scientists designing experiments and analysing data without a statistician at hand."
+  quality: 5
+  priority: 1
+  reference: true
+  tags: [statistics, design-of-experiments]
+# ---- NIST: buildings, fire, security and AI (11)
+- id: "nist-fire-dynamics"
+  title: "Fire Dynamics"
+  provider: "NIST Fire Research Division"
+  type: "tutorial"
+  url: "https://www.nist.gov/el/fire-research-division-73300/firegov-fire-service/fire-dynamics"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, trades]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "How fires start and spread: heat, temperature, heat release rate and heat transfer, explained for firefighters."
+  quality: 4
+  tags: [fire-safety, heat-transfer]
+- id: "nist-life-cycle-costing-manual"
+  title: "Life Cycle Costing Manual for the Federal Energy Management Program (NIST Handbook 135)"
+  short: "NIST Handbook 135"
+  provider: "NIST"
+  type: "book"
+  url: "https://www.nist.gov/publications/life-cycle-costing-manual-federal-energy-management-program"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [engineering, business]
+  level: "intermediate"
+  cost: "free"
+  estHours: 12
+  summary: "The US federal method for comparing building energy and water projects over their whole life, 2022 edition."
+  quality: 4
+  tags: [life-cycle-cost, buildings]
+- id: "nist-quantum-computing-explained"
+  title: "Quantum Computing Explained"
+  provider: "NIST"
+  type: "article"
+  url: "https://www.nist.gov/quantum-information-science/quantum-computing-explained"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [quantum, physics]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "What qubits, superposition and entanglement allow, how the machines are built and why errors remain hard, in plain language."
+  quality: 4
+  tags: [qubits]
+- id: "nist-post-quantum-explained"
+  title: "What Is Post-Quantum Cryptography?"
+  provider: "NIST"
+  type: "article"
+  url: "https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intro"
+  cost: "free"
+  estHours: 0.3
+  summary: "Why quantum computers threaten today's encryption and how the new lattice and hash-based standards answer that."
+  quality: 4
+  tags: [cryptography, security]
+- id: "nist-csf-quick-start"
+  title: "CSF 2.0 Quick-Start Guides"
+  short: "NIST CSF Quick-Start"
+  provider: "NIST"
+  type: "tutorial"
+  url: "https://www.nist.gov/cyberframework/quick-start-guides"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "Short guides to starting with the Cybersecurity Framework, including one for small businesses with little or no plan."
+  quality: 4
+  tags: [security, risk-management]
+- id: "nist-nice-framework"
+  title: "NICE Workforce Framework for Cybersecurity: Resource Center"
+  short: "NIST NICE Framework"
+  provider: "NIST"
+  type: "tool"
+  url: "https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, career]
+  level: "intro"
+  cost: "free"
+  estHours: 0
+  summary: "Names the work, knowledge and skills in cybersecurity jobs, so you can pick a role and see what to learn for it."
+  quality: 4
+  reference: true
+  tags: [security, careers]
+- id: "nist-csf-2"
+  title: "NIST Cybersecurity Framework (CSF) 2.0"
+  short: "NIST CSF 2.0"
+  provider: "NIST"
+  type: "book"
+  url: "https://www.nist.gov/cyberframework"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "The framework organizations use to describe and improve how they manage cyber risk, with profiles, mappings and videos."
+  quality: 5
+  priority: 1
+  after: [nist-csf-quick-start]
+  tags: [security, risk-management]
+- id: "nist-sp-800-53-r5"
+  title: "Security and Privacy Controls for Information Systems and Organizations (NIST SP 800-53 Rev. 5)"
+  short: "NIST SP 800-53"
+  provider: "NIST"
+  type: "book"
+  url: "https://www.nist.gov/publications/security-and-privacy-controls-information-systems-and-organizations-0"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems]
+  level: "advanced"
+  cost: "free"
+  estHours: 0
+  summary: "Catalog of security and privacy controls that organizations select and tailor to their own risks. Revision 5, from 2020."
+  quality: 5
+  priority: 1
+  reference: true
+  tags: [security, compliance]
+- id: "nist-sp-800-82-r3"
+  title: "Guide to Operational Technology (OT) Security (NIST SP 800-82 Rev. 3)"
+  short: "NIST SP 800-82"
+  provider: "NIST"
+  type: "book"
+  url: "https://www.nist.gov/publications/guide-operational-technology-ot-security"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, engineering]
+  level: "advanced"
+  cost: "free"
+  estHours: 20
+  summary: "How to secure industrial control and building systems without breaking their safety and reliability needs. 2023 revision."
+  quality: 4
+  tags: [security, industrial-control]
+- id: "nist-ai-rmf"
+  title: "NIST AI Risk Management Framework (AI RMF 1.0)"
+  short: "NIST AI RMF"
+  provider: "NIST"
+  type: "book"
+  url: "https://www.nist.gov/itl/ai-risk-management-framework"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "The 2023 voluntary framework for finding and managing AI risk, with a playbook. NIST's page is now headed SI Risk Management Framework; the draft version 2.0 is open for comment until 8 February 2027."
+  quality: 5
+  priority: 1
+  tags: [ai-governance, risk-management]
+- id: "nist-adversarial-ml-taxonomy"
+  title: "Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations"
+  short: "NIST Adversarial ML"
+  provider: "NIST"
+  type: "book"
+  url: "https://www.nist.gov/publications/adversarial-machine-learning-taxonomy-and-terminology-attacks-and-mitigations-0"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 8
+  summary: "Sorts attacks on machine learning by learning method, life-cycle stage and attacker goal, with known defences. 2025 edition."
+  quality: 4
+  tags: [ai-security]

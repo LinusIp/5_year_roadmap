@@ -1,0 +1,1361 @@
+# Software engineering practice from junior to staff level: command line, Git and change workflows, debugging, testing,
+# code review, refactoring, design, domain-driven design, decision records, system design, secure development,
+# documentation, estimation, incidents, technical leadership, and research on productivity and AI-assisted work.
+# Added by the library curator, 2027-01-02.
+
+# ---- The command line (5)
+- id: "ubuntu-command-line-beginners"
+  title: "The Linux command line for beginners"
+  short: "Ubuntu command line"
+  provider: "Canonical (Ubuntu documentation)"
+  type: "tutorial"
+  url: "https://ubuntu.com/desktop/docs/en/latest/tutorial/the-linux-command-line-for-beginners/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "A first hour in a terminal: files and folders, chaining commands together, and using administrator rights with care. Assumes no prior knowledge."
+  quality: 4
+  tags: [beginner-path, command-line]
+- id: "mdn-command-line-crash-course"
+  title: "Command line crash course"
+  short: "MDN command line"
+  provider: "MDN Web Docs"
+  type: "tutorial"
+  url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Environment_setup/Command_line"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1.5
+  summary: "The terminal for people starting web development: where to find it on each system, the essential commands, chaining them, and adding your own command-line tools."
+  quality: 4
+  tags: [beginner-path, web-basics, command-line]
+- id: "coursera-unix-workbench"
+  title: "The Unix Workbench"
+  provider: "Johns Hopkins University (Coursera) / Sean Kross"
+  type: "course"
+  url: "https://www.coursera.org/learn/unix"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 20
+  summary: "Five modules from a first shell command to bash scripts, Git and GitHub, and a cloud machine. No experience needed."
+  quality: 4
+  tags: [beginner-path, command-line, git]
+  note: "Free access depends on the no-certificate option Coursera shows at enrolment"
+- id: "edx-delft-unix-tools"
+  title: "Unix Tools: Data, Software and Production Engineering"
+  short: "Delft Unix Tools"
+  provider: "DelftX (edX)"
+  type: "course"
+  url: "https://www.edx.org/learn/unix/delft-university-of-technology-unix-tools-data-software-and-production-engineering"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 30
+  summary: "Six weeks on building pipelines that fetch, filter and summarise data, code, logs and version history, taught through interactive walk-throughs. Some experience needed."
+  quality: 4
+  tags: [command-line, data-processing, debugging]
+- id: "exercism-bash-track-repo"
+  title: "Exercism Bash track"
+  short: "Exercism Bash"
+  provider: "Exercism / GitHub"
+  type: "practice"
+  url: "https://github.com/exercism/bash"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [languages, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 40
+  summary: "About a hundred small exercises with tests, plus concept notes on quoting, arrays, redirection and pipelines. The repository behind the free Exercism track."
+  quality: 4
+  tags: [command-line, testing, practice]
+
+# ---- Git and modern change workflows (10)
+- id: "ms-learn-introduction-to-git"
+  title: "Introduction to Git"
+  provider: "Microsoft Learn"
+  type: "tutorial"
+  url: "https://learn.microsoft.com/en-us/training/modules/intro-to-git/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "One short module: what version control is, a first repository, tracking changes and branching, with a hands-on exercise and a final quiz. Needs a GitHub account and basic command-line skills."
+  quality: 4
+  tags: [beginner-path, git]
+- id: "coursera-google-git-github"
+  title: "Introduction to Git and GitHub"
+  short: "Google Git and GitHub"
+  provider: "Google Career Certificates (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/introduction-git-github"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 20
+  summary: "Four modules from why version control exists to rollbacks, branches, remotes and pull requests, with graded assignments. For complete beginners."
+  quality: 4
+  tags: [beginner-path, git, code-review]
+- id: "oh-my-git-game"
+  title: "Oh My Git!"
+  provider: "bleeptrack and blinry / GitHub"
+  type: "practice"
+  url: "https://github.com/git-learning-game/oh-my-git"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "An open-source game that draws the real repository while you play cards or type commands: branches, merges, remotes, rewriting history, bisect. Maintained lightly."
+  quality: 4
+  tags: [git, beginner-path, practice]
+- id: "chacon-so-you-think-you-know-git"
+  title: "So You Think You Know Git (Scott Chacon, FOSDEM 2024)"
+  short: "So You Think You Know Git"
+  provider: "GitButler (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=aolI_Rz0ZqY"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.8
+  summary: "A co-founder of GitHub and author of Pro Git tours newer and lesser-known Git features and settings worth adopting. For people who already use Git daily."
+  quality: 4
+  tags: [git]
+- id: "conventional-commits-spec-repo"
+  title: "Conventional Commits specification (source repository)"
+  short: "Conventional Commits"
+  provider: "Conventional Commits / GitHub"
+  type: "article"
+  url: "https://github.com/conventional-commits/conventionalcommits.org"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "The short specification for commit messages that tools can read, so that version numbers and changelogs can be derived from history."
+  quality: 4
+  reference: true
+  tags: [git, ci-cd]
+- id: "ship-show-ask-branching"
+  title: "Ship / Show / Ask: a modern branching strategy (Rouan Wilsenach)"
+  short: "Ship / Show / Ask"
+  provider: "Thoughtworks authors (martinfowler.com)"
+  type: "article"
+  url: "https://martinfowler.com/articles/ship-show-ask.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.3
+  summary: "Sorts each change into merge at once, merge and show, or wait for review: a middle way between pull requests and trunk-based work, with the conditions it needs."
+  quality: 4
+  tags: [git, code-review, trunk-based]
+- id: "microsoft-release-flow"
+  title: "How Microsoft develops with DevOps"
+  short: "Microsoft Release Flow"
+  provider: "Microsoft Learn"
+  type: "article"
+  url: "https://learn.microsoft.com/en-us/devops/develop/how-microsoft-develops-devops"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.3
+  summary: "Trunk-based development at very large scale: short-lived branches, pull requests, release branches and hotfixes, as used across Microsoft teams."
+  quality: 4
+  tags: [git, ci-cd, trunk-based]
+- id: "github-gh-stack"
+  title: "GitHub Stacked PRs (gh stack)"
+  short: "gh stack"
+  provider: "GitHub"
+  type: "tool"
+  url: "https://github.com/github/gh-stack"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "The official GitHub CLI extension and its guides for splitting a large change into a chain of small pull requests kept rebased on each other. New in 2026 and still changing."
+  quality: 4
+  tags: [git, code-review, stacked-changes]
+- id: "zweigbergk-jujutsu-git-merge-2024"
+  title: "Jujutsu: A Git-compatible VCS (Martin von Zweigbergk, Git Merge 2024)"
+  short: "Jujutsu at Git Merge 2024"
+  provider: "GitButler (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=LV0JzI8IcCY"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.5
+  summary: "The author of Jujutsu explains its model and why it makes rewriting and stacking changes easier while staying compatible with Git repositories."
+  quality: 4
+  tags: [git, stacked-changes]
+- id: "git-my-first-contribution"
+  title: "My First Contribution to the Git Project"
+  short: "Git: first contribution"
+  provider: "The Git project / GitHub"
+  type: "tutorial"
+  url: "https://github.com/git/git/blob/master/Documentation/MyFirstContribution.adoc"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 10
+  summary: "Add a command to Git's own source, test it, and send it as a patch series with GitGitGadget, git send-email or b4, then answer the review."
+  quality: 4
+  tags: [git, code-review, open-source]
+
+# ---- Debugging (4)
+- id: "ms-debugging-absolute-beginners"
+  title: "Debugging code for absolute beginners"
+  short: "Debugging for beginners"
+  provider: "Microsoft Learn (Visual Studio)"
+  type: "tutorial"
+  url: "https://learn.microsoft.com/en-us/visualstudio/debugger/debugging-absolute-beginners"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "What to ask before opening a debugger, then a small C# program to step through and fix. Uses Visual Studio, but the method applies anywhere."
+  quality: 4
+  tags: [debugging, beginner-path, csharp]
+- id: "coursera-google-troubleshooting-debugging"
+  title: "Troubleshooting and Debugging Techniques"
+  short: "Google debugging course"
+  provider: "Google Career Certificates (Coursera)"
+  type: "course"
+  url: "https://www.coursera.org/learn/troubleshooting-debugging-techniques"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "audit-free"
+  estHours: 20
+  summary: "Finding root causes step by step: reproducing, bisecting, slow systems, crashes and exhausted resources. Part of the Google IT Automation with Python certificate; expects some Python and Linux."
+  quality: 4
+  tags: [debugging, python, performance]
+- id: "vscode-debugging-docs-repo"
+  title: "Debug code with Visual Studio Code"
+  short: "VS Code debugging"
+  provider: "Microsoft / GitHub (VS Code documentation)"
+  type: "tutorial"
+  url: "https://github.com/microsoft/vscode-docs/blob/main/docs/debugtest/debugging.md"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 2
+  summary: "The editor manual on breakpoints, stepping, watching variables and launch configurations, with a practice project in the linked quickstart. Updated December 2026."
+  quality: 4
+  tags: [debugging, editors]
+  note: "Source file: product names show as placeholders. The readable version is on code.visualstudio.com, under Debug and Test"
+- id: "cantrill-debugging-under-fire"
+  title: "Debugging Under Fire: Keep Your Head When Systems Have Lost Their Mind (Bryan Cantrill, GOTO 2017)"
+  short: "Debugging Under Fire"
+  provider: "GOTO Conferences (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=30jNsCVLpAE"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, architecture]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.8
+  summary: "What a production outage does to the people debugging it, and how to keep asking questions of a failing system instead of guessing. By a co-author of DTrace."
+  quality: 4
+  tags: [debugging, observability, incident-response]
+
+# ---- Testing and test-driven development (15)
+- id: "webdev-learn-testing"
+  title: "Learn Testing"
+  short: "web.dev Learn Testing"
+  provider: "web.dev (Google Chrome)"
+  type: "course"
+  url: "https://web.dev/learn/testing"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 6
+  summary: "What testing is, where tests run, the types of automated test and how to decide what to test, with a worked React component and a closing quiz."
+  quality: 4
+  tags: [testing, beginner-path, frontend]
+- id: "ms-unit-testing-best-practices"
+  title: "Best practices for writing unit tests"
+  short: "Unit testing best practices"
+  provider: "Microsoft Learn / John Reese, Roy Osherove"
+  type: "article"
+  url: "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Before-and-after C# examples of naming, arranging and isolating unit tests, and of avoiding logic and hidden dependencies in them."
+  quality: 4
+  tags: [testing, csharp]
+- id: "fowler-eradicating-nondeterminism-tests"
+  title: "Eradicating Non-Determinism in Tests"
+  short: "Flaky tests (Fowler)"
+  provider: "Martin Fowler (martinfowler.com)"
+  type: "article"
+  url: "https://martinfowler.com/articles/nonDeterminism.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Why flaky tests ruin a suite, how to quarantine them, and fixes for each cause: shared state, asynchronous waits, remote services, time and resource leaks."
+  quality: 4
+  tags: [testing, flaky-tests]
+- id: "is-tdd-dead"
+  title: "Is TDD Dead?"
+  provider: "Kent Beck, David Heinemeier Hansson and Martin Fowler (martinfowler.com)"
+  type: "lectures"
+  url: "https://martinfowler.com/articles/is-tdd-dead/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3.5
+  summary: "Recorded conversations, with written summaries, in which three experts argue over test isolation, mocking, confidence and the damage tests can do to design."
+  quality: 4
+  tags: [testing, tdd]
+- id: "farley-tdd-broken-practice-2025"
+  title: "Test Driven Development (TDD) Is A Broken Practice (Dave Farley, GOTO 2025)"
+  short: "Farley on TDD (2025)"
+  provider: "GOTO Conferences (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=h-3z8i-MwFg"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.8
+  summary: "The co-author of Continuous Delivery on what goes wrong when teams adopt test-driven development, and what the practice is for."
+  quality: 4
+  tags: [testing, tdd]
+- id: "wlaschin-property-based-testing-talk"
+  title: "The lazy programmer's guide to writing thousands of tests (Scott Wlaschin)"
+  short: "Property-based testing talk"
+  provider: "NDC Conferences (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=IYzDFHx6QPY"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "How to find properties worth checking when you cannot list every example, shown on small F# problems that need no F# to follow."
+  quality: 4
+  tags: [testing, functional, property-based-testing]
+- id: "fast-check-docs-repo"
+  title: "fast-check: property-based testing for JavaScript and TypeScript"
+  short: "fast-check"
+  provider: "Nicolas Dubien / GitHub"
+  type: "tool"
+  url: "https://github.com/dubzzz/fast-check"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Library and documentation: a first property, setup for each test runner, model-based tests, and a multi-part tutorial on catching race conditions."
+  quality: 4
+  tags: [testing, javascript, typescript, property-based-testing]
+- id: "strykerjs-mutation-testing"
+  title: "StrykerJS: mutation testing for JavaScript and TypeScript"
+  short: "StrykerJS"
+  provider: "Stryker Mutator / GitHub"
+  type: "tool"
+  url: "https://github.com/stryker-mutator/stryker-js"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 6
+  summary: "Plants small bugs in your code and reports which ones your tests miss. The docs folder covers setup, incremental runs and guides for the main test runners."
+  quality: 4
+  tags: [testing, javascript, typescript, mutation-testing]
+- id: "petrovic-mutation-testing-practices"
+  title: "Does mutation testing improve testing practices?"
+  short: "Mutation testing in practice"
+  provider: "Petrović, Ivanković, Fraser and Just (ICSE 2021)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2103.07189"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.5
+  summary: "Evidence from almost 15 million mutants: developers shown surviving mutants write more and better tests, and mutants are coupled with real high-priority faults."
+  quality: 4
+  tags: [testing, mutation-testing]
+- id: "pact-docs-repo"
+  title: "Pact documentation"
+  provider: "Pact Foundation / GitHub"
+  type: "tutorial"
+  url: "https://github.com/pact-foundation/docs.pact.io"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "The source of the Pact manual: how consumer-driven contract tests work, provider states, sharing and versioning contracts, and when not to use them."
+  quality: 4
+  tags: [testing, api-design, contract-testing]
+- id: "playwright-best-practices"
+  title: "Playwright: Best Practices"
+  short: "Playwright best practices"
+  provider: "Microsoft (Playwright documentation)"
+  type: "article"
+  url: "https://playwright.dev/docs/best-practices"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "How to keep end-to-end tests steady: test what users see, isolate each test, prefer role-based locators and waiting assertions, and debug with traces."
+  quality: 4
+  tags: [testing, frontend, end-to-end]
+- id: "playwright-test-agents"
+  title: "Playwright Test Agents"
+  provider: "Microsoft (Playwright documentation)"
+  type: "tutorial"
+  url: "https://playwright.dev/docs/test-agents"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "The official planner, generator and healer agents: explore an app, write a test plan, turn it into tests and repair failures inside a coding agent. Current at the end of 2026."
+  quality: 4
+  tags: [testing, agentic-coding, end-to-end]
+- id: "go-fuzzing-tutorial"
+  title: "Tutorial: Getting started with fuzzing"
+  short: "Go fuzzing tutorial"
+  provider: "The Go project"
+  type: "tutorial"
+  url: "https://go.dev/doc/tutorial/fuzz"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "Write a fuzz test for a small string function, watch the fuzzer find two bugs a unit test missed, and fix them. Basic Go is enough."
+  quality: 4
+  tags: [testing, go, fuzzing]
+- id: "edx-delft-model-state-testing"
+  title: "Automated Software Testing: Model and State-based Testing"
+  short: "Delft model-based testing"
+  provider: "DelftX (edX)"
+  type: "course"
+  url: "https://www.edx.org/learn/software-testing/delft-university-of-technology-automated-software-testing-model-and-state-based-testing"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "audit-free"
+  estHours: 20
+  summary: "The advanced half of the Delft testing course: state-based, web, mutation and property-based testing and research tools. Archived, with the materials still open."
+  quality: 4
+  tags: [testing, property-based-testing, mutation-testing]
+- id: "meta-jit-catching-tests"
+  title: "Just-in-Time Catching Test Generation at Meta"
+  short: "Just-in-time tests at Meta"
+  provider: "Becker and colleagues, Meta (2026)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2601.22832"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.5
+  summary: "Tests generated for one code change and meant to fail: 22,126 were analysed and 41 reported, 8 of them real bugs. Most of the work is filtering false alarms."
+  quality: 4
+  tags: [testing, agentic-coding]
+
+# ---- Code review and working together (4)
+- id: "github-skills-review-pull-requests"
+  title: "Review pull requests"
+  short: "GitHub Skills: reviews"
+  provider: "GitHub Skills"
+  type: "practice"
+  url: "https://github.com/skills/review-pull-requests"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 0.5
+  summary: "A half-hour exercise in your own repository: open a pull request, leave a review, suggest a change, apply it and merge."
+  quality: 4
+  tags: [code-review, git, beginner-path]
+- id: "boeckeler-on-pair-programming"
+  title: "On Pair Programming (Birgitta Böckeler and Nina Siessegger)"
+  short: "On Pair Programming"
+  provider: "Thoughtworks authors (martinfowler.com)"
+  type: "article"
+  url: "https://martinfowler.com/articles/on-pair-programming.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.9
+  summary: "Styles of pairing, how to plan a day of it, what it gives a team, and frank sections on why it is tiring and how to handle the difficulties."
+  quality: 4
+  tags: [code-review, teamwork]
+- id: "human-ai-synergy-code-review"
+  title: "Human-AI Synergy in Agentic Code Review"
+  short: "Human and AI code review"
+  provider: "arXiv (2026)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2603.15911"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 1.5
+  summary: "From 278,790 review conversations in 300 projects: suggestions from AI reviewers are adopted far less than human ones, and people also check understanding and share knowledge."
+  quality: 4
+  tags: [code-review, agentic-coding, empirical-study]
+- id: "zakirullin-cognitive-load"
+  title: "Cognitive load is what matters"
+  provider: "Artem Zakirullin / GitHub"
+  type: "article"
+  url: "https://github.com/zakirullin/cognitive-load"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.7
+  summary: "Judges common code advice by how much a reader must hold in mind, with examples of shallow modules, needless layers and clever conditionals. Revised June 2026."
+  quality: 4
+  blog: true
+  tags: [code-review, architecture, readability]
+
+# ---- Refactoring and legacy code (6)
+- id: "refactoring-class-too-large"
+  title: "Refactoring: This class is too large (Clare Sudbery)"
+  short: "This class is too large"
+  provider: "Thoughtworks authors (martinfowler.com)"
+  type: "article"
+  url: "https://martinfowler.com/articles/class-too-large.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "A long class from a real, flawed code base taken apart in small tested steps, with the wrong turns left in."
+  quality: 4
+  tags: [refactoring, testing]
+- id: "theatrical-players-refactoring-kata"
+  title: "Theatrical Players Refactoring Kata"
+  short: "Theatrical Players Kata"
+  provider: "Emily Bache / GitHub"
+  type: "practice"
+  url: "https://github.com/emilybache/Theatrical-Players-Refactoring-Kata"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "The opening example of Fowler's Refactoring as an exercise, with starting code and tests in many languages and new requirements that force the design to change."
+  quality: 4
+  tags: [refactoring, testing, practice]
+- id: "parallel-change-pattern"
+  title: "Parallel Change (Danilo Sato)"
+  short: "Parallel Change"
+  provider: "Thoughtworks authors (martinfowler.com)"
+  type: "article"
+  url: "https://martinfowler.com/bliki/ParallelChange.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.2
+  summary: "The expand, migrate, contract pattern for changing an interface that others depend on without breaking them, with a short worked example."
+  quality: 4
+  tags: [refactoring, api-design]
+- id: "evolutionary-database-design"
+  title: "Evolutionary Database Design (Pramod Sadalage and Martin Fowler)"
+  short: "Evolutionary DB Design"
+  provider: "Martin Fowler (martinfowler.com)"
+  type: "article"
+  url: "https://martinfowler.com/articles/evodb.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.8
+  summary: "How to change a live schema as often as the code: every change a migration under version control, a database per developer, and refactorings with transition periods."
+  quality: 4
+  tags: [databases, refactoring, ci-cd]
+- id: "tornhill-prioritizing-technical-debt"
+  title: "Prioritizing Technical Debt as If Time & Money Matters (Adam Tornhill, GOTO 2022)"
+  short: "Prioritizing Technical Debt"
+  provider: "GOTO Conferences (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=w9YhmMPLQ4U"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.8
+  summary: "Uses version-control history to find the few files where poor code and frequent change meet, so refactoring effort goes where it pays."
+  quality: 4
+  tags: [refactoring, technical-debt]
+- id: "openrewrite-docs-repo"
+  title: "OpenRewrite documentation"
+  provider: "OpenRewrite (Moderne) / GitHub"
+  type: "tutorial"
+  url: "https://github.com/openrewrite/rewrite-docs"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 10
+  summary: "Automated refactoring of one repository at a time: running ready-made migration recipes, then writing and testing your own for Java, Kotlin and JavaScript. Some recipes, and runs across many repositories, need the commercial Moderne product."
+  quality: 4
+  tags: [refactoring, java, legacy-code]
+
+# ---- Software design (3)
+- id: "aposd-vs-clean-code"
+  title: "A Philosophy of Software Design vs Clean Code"
+  short: "APOSD vs Clean Code"
+  provider: "John Ousterhout and Robert C. Martin / GitHub"
+  type: "article"
+  url: "https://github.com/johnousterhout/aposd-vs-clean-code"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "Two authors with opposed rules debate method length, comments and test-driven development over the same code, each rewriting it. Held from 2024 to 2025."
+  quality: 4
+  tags: [architecture, refactoring, code-review]
+- id: "stanford-cs190-software-design-studio"
+  title: "CS 190: Software Design Studio"
+  short: "Stanford CS 190"
+  provider: "Stanford University / John Ousterhout"
+  type: "course"
+  url: "https://web.stanford.edu/~ouster/cs190-winter24/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 100
+  summary: "The studio behind A Philosophy of Software Design: slides and three project briefs (Raft election, log replication, a small make), revised after code review. Winter 2024."
+  quality: 4
+  tags: [architecture, code-review]
+- id: "khononov-balancing-coupling-goto"
+  title: "Balancing Coupling in Software Design (Vlad Khononov and Sheen Brisals, GOTO Book Club)"
+  short: "Balancing Coupling"
+  provider: "GOTO Conferences (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=vuFSneZWpNU"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.7
+  summary: "The author of the 2024 book explains coupling as something to balance by strength, distance and how often things change, not something to remove. An interview."
+  quality: 4
+  tags: [architecture, ddd]
+
+# ---- Domain-driven design (5)
+- id: "evans-what-is-ddd-2019"
+  title: "What is DDD (Eric Evans, DDD Europe 2019)"
+  short: "Eric Evans: What is DDD"
+  provider: "Domain-Driven Design Europe (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=pMuiVlnGqjk"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 1
+  summary: "The person who named domain-driven design explains its main ideas to newcomers: models, shared language and bounded contexts."
+  quality: 4
+  tags: [ddd, architecture]
+- id: "ddd-starter-modelling-process"
+  title: "Domain-Driven Design Starter Modelling Process"
+  short: "DDD starter process"
+  provider: "DDD Crew / GitHub"
+  type: "tutorial"
+  url: "https://github.com/ddd-crew/ddd-starter-modelling-process"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "A beginner route through domain-driven design, from the business model to code, with the tools and workshops to use at each of its steps."
+  quality: 4
+  tags: [ddd, architecture]
+- id: "eventstorming-glossary-cheat-sheet"
+  title: "EventStorming Glossary & Cheat sheet"
+  short: "EventStorming cheat sheet"
+  provider: "DDD Crew / GitHub"
+  type: "article"
+  url: "https://github.com/ddd-crew/eventstorming-glossary-cheat-sheet"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "What each sticky note means, how the workshop formats differ, and a printable page for running your own session."
+  quality: 4
+  reference: true
+  tags: [ddd, architecture]
+- id: "wlaschin-domain-modeling-functional-talk"
+  title: "Domain Modeling Made Functional (Scott Wlaschin, KanDDDinsky 2019)"
+  short: "Domain Modeling Functional"
+  provider: "KanDDDinsky (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=2JB1_e5wZmU"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, languages]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Uses a simple type system as the shared language with domain experts, so that invalid states cannot be written down. In F#, and useful in any typed language."
+  quality: 4
+  tags: [ddd, functional, typescript]
+- id: "ms-domain-analysis-microservices"
+  title: "Use domain analysis to model microservices"
+  short: "Domain analysis (Azure)"
+  provider: "Microsoft Learn (Azure Architecture Center)"
+  type: "tutorial"
+  url: "https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "Finds service boundaries for a drone-delivery business: explore the domain, draw bounded contexts and map how they relate. Entities, aggregates and services follow in the linked next article."
+  quality: 4
+  tags: [ddd, architecture]
+
+# ---- Architecture decisions and system design (6)
+- id: "fowler-architecture-decision-record"
+  title: "Architecture Decision Record"
+  short: "ADR (Fowler, 2026)"
+  provider: "Martin Fowler (martinfowler.com)"
+  type: "article"
+  url: "https://martinfowler.com/bliki/ArchitectureDecisionRecord.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, swe]
+  level: "intro"
+  cost: "free"
+  estHours: 0.1
+  summary: "A short note from March 2026 on what a decision record holds, why it is never edited afterwards, and how writing one clears up the thinking of a group."
+  quality: 4
+  tags: [architecture, documentation]
+- id: "madr-templates"
+  title: "Markdown Architectural Decision Records (MADR)"
+  short: "MADR templates"
+  provider: "adr organisation / GitHub"
+  type: "tool"
+  url: "https://github.com/adr/madr"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Ready decision-record templates, full or minimal and with or without guidance, kept next to the code. The project's own decisions serve as examples."
+  quality: 4
+  tags: [architecture, documentation]
+- id: "scaling-architecture-conversationally"
+  title: "Scaling the Practice of Architecture, Conversationally (Andrew Harmel-Law)"
+  short: "Scaling Architecture"
+  provider: "Thoughtworks authors (martinfowler.com)"
+  type: "article"
+  url: "https://martinfowler.com/articles/scaling-architecture-conversationally.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.8
+  summary: "Anyone may take an architectural decision after seeking advice from those affected, supported by decision records, a forum, shared principles and a technology radar."
+  quality: 4
+  tags: [architecture, staff-level]
+- id: "simon-brown-c4-model-talk"
+  title: "Visualising software architecture with the C4 model (Simon Brown, Agile on the Beach 2019)"
+  short: "C4 model talk"
+  provider: "Agile on the Beach (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=x2-rSnhpw0g"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture]
+  level: "intro"
+  cost: "free"
+  estHours: 0.8
+  summary: "The creator of the C4 model shows why most architecture diagrams confuse people and how four levels of zoom fix them."
+  quality: 4
+  tags: [architecture, documentation]
+- id: "napkin-math-repo"
+  title: "Napkin Math"
+  provider: "Simon Eskildsen / GitHub"
+  type: "article"
+  url: "https://github.com/sirupsen/napkin-math"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [systems, architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Reference numbers for memory, disks, networks and cloud costs, remeasured in late 2026, and methods for estimating how a system should perform before you build it."
+  quality: 4
+  reference: true
+  tags: [performance, architecture, system-design]
+- id: "azure-performance-antipatterns"
+  title: "Performance testing and antipatterns"
+  short: "Performance antipatterns"
+  provider: "Microsoft Learn (Azure Architecture Center)"
+  type: "tutorial"
+  url: "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, systems]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Common designs that pass testing and fail under load, such as chatty calls and synchronous I/O, each with how to detect and correct it."
+  quality: 4
+  tags: [performance, architecture, cloud]
+
+# ---- Security in development (10)
+- id: "microsoft-security-101"
+  title: "Cybersecurity for Beginners"
+  short: "Microsoft Security-101"
+  provider: "Microsoft / GitHub"
+  type: "course"
+  url: "https://github.com/microsoft/Security-101"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 20
+  summary: "27 lessons in nine modules with quizzes, covering core concepts, identity, networks, applications, data and AI security. No code or account needed."
+  quality: 4
+  tags: [beginner-path, security]
+- id: "mdn-practical-security-guides"
+  title: "Practical security implementation guides"
+  short: "MDN security guides"
+  provider: "MDN Web Docs"
+  type: "tutorial"
+  url: "https://developer.mozilla.org/en-US/docs/Web/Security/Practical_implementation_guides"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 4
+  summary: "Step-by-step settings for TLS, content security policy, cookies and other headers, in step with the grades that the HTTP Observatory gives a site."
+  quality: 4
+  tags: [security, frontend, backend]
+- id: "basics-of-web-application-security"
+  title: "The Basics of Web Application Security (Cade Cairns and Daniel Somerfield)"
+  short: "Web app security basics"
+  provider: "Thoughtworks authors (martinfowler.com)"
+  type: "article"
+  url: "https://martinfowler.com/articles/web-security-basics.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 2
+  summary: "Practices every developer can apply, with code: reject unexpected input, encode output, bind query parameters, hash passwords, protect sessions. Last revised in January 2017, so check its password-hashing advice against the current OWASP cheat sheet."
+  quality: 4
+  tags: [security, auth, backend]
+- id: "github-secure-code-game"
+  title: "Secure Code Game"
+  provider: "GitHub Skills"
+  type: "practice"
+  url: "https://github.com/skills/secure-code-game"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 8
+  summary: "Find and fix the flaw in working code without breaking its tests. Play seasons 1 and 2; the two AI seasons were read-only when checked in January 2027."
+  quality: 4
+  tags: [security, testing, practice]
+- id: "owasp-wrongsecrets"
+  title: "OWASP WrongSecrets"
+  provider: "OWASP / GitHub"
+  type: "practice"
+  url: "https://github.com/OWASP/wrongsecrets"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 10
+  summary: "An app full of badly stored passwords and keys to find, from source code and containers to Kubernetes and cloud vaults. Runs in Docker, with a partial online demo."
+  quality: 4
+  tags: [security, secrets, containers, practice]
+- id: "threat-modeling-guide-software-teams"
+  title: "Threat Modeling Guide for Software Teams"
+  short: "Threat modeling guide"
+  provider: "Thoughtworks authors (martinfowler.com)"
+  type: "article"
+  url: "https://martinfowler.com/articles/agile-threat-modelling.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.8
+  summary: "Small, regular sessions instead of one big exercise: sketch the data flow, ask what could go wrong, put fixes in the backlog. Completely rewritten in May 2025 by Gayathri Mohan and Jim Gumbley."
+  quality: 4
+  tags: [security, architecture, threat-modeling]
+- id: "ms-threat-modeling-fundamentals"
+  title: "Threat Modeling Security Fundamentals"
+  short: "Threat modeling course"
+  provider: "Microsoft Learn"
+  type: "course"
+  url: "https://learn.microsoft.com/en-us/training/paths/tm-threat-modeling-fundamentals/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 3
+  summary: "Seven modules on data-flow diagrams, choosing the right depth and focus, and a framework for listing threats and ways to reduce them."
+  quality: 4
+  tags: [security, threat-modeling, architecture]
+- id: "owasp-threat-dragon"
+  title: "OWASP Threat Dragon"
+  provider: "OWASP / GitHub"
+  type: "tool"
+  url: "https://github.com/OWASP/threat-dragon"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "A free web and desktop tool for drawing threat-model diagrams and recording the threats against each element. Use it for a first model of your own project."
+  quality: 4
+  tags: [security, threat-modeling, architecture]
+- id: "owasp-cornucopia"
+  title: "OWASP Cornucopia"
+  provider: "OWASP / GitHub"
+  type: "practice"
+  url: "https://github.com/OWASP/cornucopia"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 3
+  summary: "A card game that helps a team find its security requirements, with web and mobile decks mapped to current OWASP standards such as ASVS 5.0."
+  quality: 4
+  tags: [security, threat-modeling, architecture]
+- id: "npm-security-best-practices"
+  title: "npm Security Best Practices"
+  provider: "Liran Tal / GitHub"
+  type: "article"
+  url: "https://github.com/lirantal/npm-security-best-practices"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0
+  summary: "Settings for npm, pnpm and Bun after the supply-chain attacks of 2025 and 2026: no install scripts, a waiting period for new versions, provenance and trusted publishing. Last updated May 2026."
+  quality: 4
+  reference: true
+  tags: [security, supply-chain, javascript]
+
+# ---- Documentation and estimation (4)
+- id: "write-the-docs-guide-repo"
+  title: "Write the Docs software documentation guide"
+  short: "Write the Docs guide"
+  provider: "Write the Docs / GitHub"
+  type: "tutorial"
+  url: "https://github.com/writethedocs/www/tree/main/docs/guide"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "free"
+  estHours: 4
+  summary: "Community guide that begins with a first README and goes on to docs as code, style guides, accessibility, and testing documentation."
+  quality: 4
+  tags: [documentation, beginner-path]
+- id: "coursera-alberta-agile-planning"
+  title: "Agile Planning for Software Products"
+  short: "Alberta Agile Planning"
+  provider: "University of Alberta (Coursera) / Kenny Wong"
+  type: "course"
+  url: "https://www.coursera.org/learn/agile-planning-for-software-products"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intro"
+  cost: "audit-free"
+  estHours: 10
+  summary: "One week of work on breaking requirements into tasks, estimating them, planning by velocity and handling project risk."
+  quality: 4
+  tags: [estimation, planning, beginner-path]
+- id: "fowler-purpose-of-estimation"
+  title: "Purpose Of Estimation"
+  provider: "Martin Fowler (martinfowler.com)"
+  type: "article"
+  url: "https://martinfowler.com/bliki/PurposeOfEstimation.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.2
+  summary: "An estimate is worth making only when it informs a decision. Useful before joining the argument over whether to estimate at all."
+  quality: 4
+  tags: [estimation, planning, staff-level]
+- id: "mcconnell-software-estimation-se-radio"
+  title: "SE Radio 273: Steve McConnell on Software Estimation"
+  short: "McConnell on estimation"
+  provider: "IEEE Computer Society (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=OhhNQl86k4w"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "The author of Software Estimation: Demystifying the Black Art is interviewed on how estimates go wrong and how to make better ones. A radio episode, so audio only."
+  quality: 4
+  tags: [estimation, planning, staff-level]
+
+# ---- Incident response (3)
+- id: "cook-how-complex-systems-fail-talk"
+  title: "How Complex Systems Fail (Richard Cook, Velocity 2012)"
+  short: "Richard Cook at Velocity"
+  provider: "O'Reilly (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=2S0k12uZR14"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "The physician behind the well-known paper on why systems that seem close to failure mostly run, and what keeps them going: the people operating them."
+  quality: 4
+  tags: [incident-response, observability]
+- id: "aws-correction-of-error"
+  title: "Why you should develop a correction of error (COE)"
+  short: "Correction of error (AWS)"
+  provider: "AWS Cloud Operations Blog"
+  type: "article"
+  url: "https://aws.amazon.com/blogs/mt/why-you-should-develop-a-correction-of-error-coe/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.3
+  summary: "Amazon's format for post-incident review part by part: impact, timeline, metrics, five whys, and action items with owners."
+  quality: 4
+  blog: true
+  tags: [incident-response, cloud]
+- id: "azure-incident-management-process"
+  title: "Architecture strategies for designing an incident management process"
+  short: "Incident process (Azure)"
+  provider: "Microsoft Learn (Azure Well-Architected)"
+  type: "article"
+  url: "https://learn.microsoft.com/en-us/azure/well-architected/operational-excellence/incident-response"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [devops, architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.4
+  summary: "A checklist for incidents before they happen: systems that can be contained, clear roles, triage, communication, drills, and blameless reviews after."
+  quality: 4
+  tags: [incident-response, observability, cloud]
+
+# ---- Technical leadership and the staff engineer (4)
+- id: "reilly-technical-leadership-glue-work"
+  title: "Technical leadership and glue work (Tanya Reilly, LeadDev New York)"
+  short: "Being Glue"
+  provider: "LeadDev (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=KClAPipnKqw"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, career]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "The talk that named the unseen work that holds projects together, and why it can stall a career if it is not recognised. By the author of The Staff Engineer's Path."
+  quality: 4
+  tags: [staff-level, leadership]
+- id: "larson-policy-consensus-conviction"
+  title: "Leading with policy, consensus, and conviction (Will Larson, LeadingEng New York 2024)"
+  short: "Policy, consensus, convict."
+  provider: "LeadDev (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=bdHwpSVOUko"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [architecture, career]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.5
+  summary: "The author of Staff Engineer describes three ways of leading, when each one fails, and how he had to add to the styles he relied on."
+  quality: 4
+  tags: [staff-level, leadership]
+- id: "sylor-miller-staff-performance-cliff"
+  title: "Mind the gap: Navigating the staff+ performance cliff (Katie Sylor-Miller, StaffPlus New York 2025)"
+  short: "The staff+ cliff"
+  provider: "LeadDev (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=P-2tdz6Ek8g"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [career, architecture]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.5
+  summary: "On the jump from a team-focused engineer to a technical leader for a whole organisation, where the habits that earned the promotion stop being enough."
+  quality: 4
+  tags: [staff-level, leadership]
+- id: "expert-generalists"
+  title: "Expert Generalists (Unmesh Joshi, Gitanjali Venkatraman and Martin Fowler)"
+  short: "Expert Generalists"
+  provider: "Thoughtworks authors (martinfowler.com)"
+  type: "article"
+  url: "https://martinfowler.com/articles/expert-generalist.html"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [career, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 0.7
+  summary: "The traits of engineers who work well across many specialities, how to hire and train for them, and why AI tools make the skill worth more. July 2025."
+  quality: 4
+  tags: [staff-level, leadership]
+
+# ---- Measuring productivity, and what studies say about AI-assisted development (10)
+- id: "space-of-developer-productivity"
+  title: "The SPACE of Developer Productivity: There's more to it than you think"
+  short: "SPACE framework"
+  provider: "Forsgren, Storey, Maddila, Zimmermann, Houck and Butler (ACM Queue 2021)"
+  type: "paper"
+  url: "https://www.microsoft.com/en-us/research/publication/the-space-of-developer-productivity-theres-more-to-it-than-you-think/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, architecture]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1
+  summary: "Why no single number measures developer productivity, and five dimensions to choose from instead: satisfaction, performance, activity, communication and flow."
+  quality: 5
+  priority: 1
+  tags: [developer-productivity, staff-level]
+- id: "devex-in-action"
+  title: "DevEx in Action: A study of its tangible impacts"
+  short: "DevEx in Action"
+  provider: "Forsgren, Kalliamvakou, Noda and colleagues (ACM Queue 2024)"
+  type: "paper"
+  url: "https://www.microsoft.com/en-us/research/publication/devex-in-action-a-study-of-its-tangible-impacts/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, architecture]
+  level: "advanced"
+  cost: "free"
+  estHours: 1
+  summary: "A study of what better developer experience actually changes, written for leaders whose improvement plans struggle to win support. By authors of the SPACE and DORA research."
+  quality: 4
+  tags: [developer-productivity, staff-level]
+- id: "dora-ai-capabilities-model"
+  title: "Introducing the DORA AI Capabilities Model"
+  short: "DORA AI capabilities"
+  provider: "DORA / Google Cloud Blog (2025)"
+  type: "article"
+  url: "https://cloud.google.com/blog/products/ai-machine-learning/introducing-doras-inaugural-ai-capabilities-model"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, devops]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.2
+  summary: "Seven practices that DORA's 2025 survey of nearly 5,000 professionals links to real gains from AI, among them small batches, version control and healthy data."
+  quality: 4
+  blog: true
+  tags: [developer-productivity, agentic-coding]
+- id: "denisov-blanch-ai-roi-stanford"
+  title: "Can you prove AI ROI in Software Eng? (Yegor Denisov-Blanch, Stanford)"
+  short: "Stanford 120k developers"
+  provider: "AI Engineer (YouTube)"
+  type: "lectures"
+  url: "https://www.youtube.com/watch?v=JvosMkuNxF8"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 0.5
+  summary: "Findings from a Stanford research programme on 120,000 developers: how far gains from AI differ between teams, and how to measure them."
+  quality: 4
+  tags: [developer-productivity, agentic-coding]
+- id: "genai-high-skilled-work-experiments"
+  title: "The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers"
+  short: "Three Copilot experiments"
+  provider: "Cui, Demirer, Jaffe, Musolff, Peng and Salz (2025)"
+  type: "paper"
+  url: "https://www.microsoft.com/en-us/research/publication/the-effects-of-generative-ai-on-high-skilled-work-evidence-from-three-field-experiments-with-software-developers/"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Randomised trials with 4,867 developers at three companies: 26% more tasks completed with code completion, a noisy estimate, and larger gains for the less experienced."
+  quality: 4
+  tags: [developer-productivity, empirical-study, agentic-coding]
+- id: "echoes-of-ai-maintainability"
+  title: "Echoes of AI: Investigating the Downstream Effects of AI Assistants on Software Maintainability"
+  short: "Echoes of AI"
+  provider: "Borg and colleagues (arXiv, revised 2026)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2507.00788"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "A controlled experiment with 151 people, nearly all professionals: no significant difference was found in how easily others could extend code written with an assistant. One Java web application, so a limited scope."
+  quality: 4
+  tags: [empirical-study, agentic-coding, refactoring]
+- id: "cursor-speed-cost-quality"
+  title: "Speed at the Cost of Quality: How Cursor AI Increases Short-Term Velocity and Long-Term Complexity in Open-Source Projects"
+  short: "Speed at the Cost of Quality"
+  provider: "He, Miller, Agarwal, Kästner and Vasilescu (MSR 2026)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2511.04427"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Compared with matched projects, adopters of Cursor sped up for a while, but warnings and complexity stayed higher and later slowed them down."
+  quality: 4
+  tags: [empirical-study, agentic-coding, developer-productivity]
+- id: "ai-impacts-skill-formation"
+  title: "How AI Impacts Skill Formation"
+  provider: "Judy Hanwen Shen and Alex Tamkin (arXiv, 2026)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2601.20245"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, ai]
+  level: "intermediate"
+  cost: "free"
+  estHours: 1.5
+  summary: "Randomised experiments: developers who learned a library with AI understood it less and debugged it worse. Three ways of using AI kept the learning. Read it early on."
+  quality: 4
+  tags: [empirical-study, agentic-coding, debugging, beginner-path]
+- id: "ai-writes-faster-than-review"
+  title: "AI Writes Faster Than Humans Can Review: A Longitudinal Study of an Enterprise 2x Mandate"
+  short: "AI outruns human review"
+  provider: "arXiv (2026)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2607.01904"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [swe, ai]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "802 developers under an order to double merged pull requests: they got there in ten months, and the load on each reviewer doubled. Not a randomised study."
+  quality: 4
+  tags: [empirical-study, code-review, agentic-coding, developer-productivity]
+- id: "agent-code-maintainability"
+  title: "Is Agent Code Less Maintainable Than Human Code?"
+  short: "Is agent code maintainable?"
+  provider: "arXiv (2026)"
+  type: "paper"
+  url: "https://arxiv.org/abs/2606.21804"
+  urlVerified: true
+  lastVerified: 2027-01-02
+  tracks: [ai, swe]
+  level: "advanced"
+  cost: "free"
+  estHours: 2
+  summary: "Four coding agents solved up to 13.1% fewer tasks when building on agent-written code than on human code, and the usual maintainability metrics did not explain why."
+  quality: 4
+  tags: [empirical-study, agentic-coding, agent-evals]
