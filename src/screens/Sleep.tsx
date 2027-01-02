@@ -290,7 +290,7 @@ export function Sleep() {
               chevron
               onClick={() => {
                 setDateParam(n.date === today ? null : n.date);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
               }}
             />
             );

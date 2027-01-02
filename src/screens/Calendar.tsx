@@ -27,6 +27,7 @@ import { downloadIcs } from './calendar/export.ts';
 import { MonthView, shiftMonth } from './calendar/MonthView.tsx';
 import { StickyAction } from './parts/StickyAction.tsx';
 import { blockShort, dateTitle, span } from './parts/text.ts';
+import { isoWeek } from '../sync/paths.ts';
 
 type View = 'month' | 'week' | 'day';
 const VIEWS: { value: View; label: string }[] = [
@@ -200,7 +201,7 @@ export function Calendar() {
   const title = dayName(date, true) + ' ' + short(date);
   // The header's line: the month in view.
   const shownMonth = view === 'month' ? month : date;
-  const headerLine = monthName(Number(shownMonth.slice(5, 7)) - 1) + ' ' + shownMonth.slice(0, 4);
+  const headerLine = monthName(Number(shownMonth.slice(5, 7)) - 1) + ' ' + shownMonth.slice(0, 4) + (view === 'month' ? '' : ' · week ' + Number(isoWeek(weekStart).slice(-2)));
   const away = date !== now || (view === 'month' && month !== startOfMonth(now));
   const columns = days.map((d) => ({ date: d, blocks: columnFor(d, atlas, ctx, d >= weekStart && d <= weekEnd ? weekPick?.projectId : undefined) }));
   firstStart.current = Math.max(GRID_START, Math.min(GRID_END - 120, ...columns.flatMap((c) => c.blocks.map((b) => b.start)), 24 * 60));

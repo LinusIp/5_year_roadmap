@@ -340,7 +340,9 @@ export function Library({ openId }: { openId?: string }) {
   const certStates = useCertStates();
   const { query: params } = useLocation();
   const [query, setQuery] = useQueryParam('q');
-  const [type, setType] = useQueryParam('type');
+  const [typeParam, setType] = useQueryParam('type');
+  // An address with a shelf that does not exist opens the Library itself.
+  const type = typeParam && Object.hasOwn(SHELF_TITLE, typeParam) ? typeParam : null;
   const [track, setTrack] = useQueryParam('track');
   const [status, setStatus] = useQueryParam('status');
   const [paperId, setPaperId] = useQueryParam('paper');
@@ -630,6 +632,8 @@ export function Library({ openId }: { openId?: string }) {
     for (const set of [setTrack, setStatus, setKind, setDifficulty, setGroup, setPhase, setLevel, setHours, setPaperLevel, setRoadmap, setTopics, setTime, setRating, setArea]) set(null);
     // On a page named after them they are the page; "paid" and "free" are always a filter.
     setCost(null);
+    // A quick filter inside a shelf is a filter on it; on its own it is the page.
+    if (shelf) setPick(null);
   };
   const narrowed = inUse.length > 0 || Boolean(area);
   const nothing = (
@@ -688,7 +692,7 @@ export function Library({ openId }: { openId?: string }) {
             {portfolioHits.length > 0 && (
               <RowList label={'Portfolio · ' + portfolioHits.length} className="mt-[18px]">
                 {portfolioHits.map(({ project: p, set, area }) => (
-                  <Row key={p.id} icon={<IconTile icon="trophy" lane={2} />} title={p.title} meta={'Portfolio · ' + set + ' · ' + (area ? area + ' · ' : 'project ' + p.number + ' · ') + p.stack.join(', ')} truncate to={'/portfolio/' + p.id} chevron />
+                  <Row key={p.id} icon={<IconTile icon="trophy" lane={2} />} title={p.title} meta={'Portfolio · ' + set + ' · ' + (area ? area + ' · ' : 'project ' + p.number + ' · ') + p.stack.join(', ')} to={'/portfolio/' + p.id} chevron />
                 ))}
               </RowList>
             )}

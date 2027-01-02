@@ -224,8 +224,14 @@
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
+    /* What takes the keyboard's focus scrolls clear of the docked tab bar, and of what sits above it. */
+    scroll-padding-bottom: calc(var(--tab-bar) + var(--dock-room, 16px));
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+  }
+  /* The page behind an open sheet stays where it is. */
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
   body {
     min-height: 100dvh;

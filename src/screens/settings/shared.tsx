@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import type { ReactNode } from 'react';
-import { updateSettings } from '../../db/settings.ts';
+import { readSettings, updateSettings } from '../../db/settings.ts';
 import type { StoredSettings } from '../../db/types.ts';
 import { today } from '../../lib/dates.ts';
 import { withScheduleEdit } from '../../lib/day-plan.ts';
@@ -12,6 +12,7 @@ import { SegmentedControl } from '../../ui/SegmentedControl.tsx';
 import type { Segment } from '../../ui/SegmentedControl.tsx';
 import { DEFAULT_FOCUS_PREFS } from '../../lib/focus.ts';
 import type { FocusPrefs } from '../../lib/focus.ts';
+import { announceEdit } from '../../lib/edit-events.ts';
 
 export const DAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 export const DAY_LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -51,13 +52,33 @@ export function saveFocusPrefs(change: (prefs: FocusPrefs) => FocusPrefs): void 
   void saveSettings((s) => ({ ...s, focus: change(structuredClone(s.focus ?? DEFAULT_FOCUS_PREFS)) }));
 }
 
-export function Section({ id, title, children, onReset }: { id?: string; title: string; children: ReactNode; onReset?: () => void }) {
+/**
+ * A settings group. Its reset offers Undo in the toast: `resets` names the parts of the settings the reset touches, and
+ * Undo puts those back as they were just before, and nothing else.
+ */
+export function Section({ id, title, children, onReset, resets = [] }: { id?: string; title: string; children: ReactNode; onReset?: () => void | Promise<unknown>; resets?: (keyof StoredSettings)[] }) {
+  const reset = async (): Promise<void> => {
+    const before = await readSettings(seed.settings);
+    await onReset?.();
+    announceEdit({
+      group: 'settings:' + id,
+      label: title.replace(/ · \d.*$/, '') + ' reset to default',
+      undo: async () => {
+        await saveSettings((current) => {
+          const next: StoredSettings = { ...current };
+          for (const key of resets) Object.assign(next, { [key]: before[key] });
+          return next;
+        });
+        return true;
+      },
+    });
+  };
   return (
     <section id={id} className="mt-6 scroll-mt-4">
       <div className="mb-2 flex items-center justify-between gap-3">
         <h2 className="section-label mb-0">{title}</h2>
         {onReset && (
-          <Button size="sm" variant="icon" className="-my-2 -mr-3.5 text-meta !text-blue-deep" onClick={onReset}>
+          <Button size="sm" variant="icon" className="-my-2 -mr-3.5 text-meta !text-blue-deep" onClick={() => void reset()}>
             Reset to default
           </Button>
         )}
@@ -131,7 +152,7 @@ export function Field({
         onBlur={onBlur}
         aria-describedby={note ? id + '-note' : undefined}
         aria-invalid={error ? true : undefined}
-        className={'well block h-12 w-full rounded-knob border border-[var(--outline)] px-4 text-body text-ink outline-none focus-visible:outline-2 focus-visible:outline-blue-deep' + (error ? ' outline outline-2 outline-ink2' : '')}
+        className={'well block h-12 w-full rounded-knob border border-[var(--outline)] px-4 text-body text-ink focus-visible:outline-2 focus-visible:outline-blue-deep' + (error ? ' outline outline-2 outline-ink2' : '')}
       />
       {note && (
         <p id={id + '-note'} role={error ? 'alert' : undefined} className={'mt-1 text-meta ' + (error ? 'font-medium text-ink' : 'text-ink2')}>

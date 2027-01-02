@@ -11,6 +11,7 @@ import { Header } from '../ui/Header.tsx';
 import { Row, RowList } from '../ui/Row.tsx';
 import { Screen } from '../ui/Screen.tsx';
 import { Card, Field, Section } from './settings/shared.tsx';
+import { useFocusInvalid } from '../hooks/useFocusInvalid.ts';
 
 type Mode = 'sign-in' | 'create' | 'forgot';
 
@@ -63,6 +64,8 @@ function SignIn() {
   const [mode, setMode] = useState<Mode>('sign-in');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [badEmail, setBadEmail] = useState<{ text: string } | null>(null);
+  useFocusInvalid(badEmail);
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
@@ -81,8 +84,8 @@ function SignIn() {
   const submit = (e: FormEvent): void => {
     e.preventDefault();
     if (!isEmail(email)) {
-      setError(true);
-      setMessage('Write your email address, like name@example.com.');
+      setMessage(null);
+      setBadEmail({ text: 'Write your email address, like name@example.com.' });
       return;
     }
     if (mode === 'forgot') void run(() => resetPassword(email), 'If there is an account with that email, a link to choose a new password is on its way.');
@@ -105,7 +108,7 @@ function SignIn() {
           )}
           <form className="space-y-4" onSubmit={submit} noValidate>
             {mode === 'create' && <Field label="Your name" value={name} onChange={setName} autoComplete="name" />}
-            <Field label="Email" type="email" value={email} onChange={setEmail} autoComplete="email" />
+            <Field label="Email" type="email" value={email} onChange={(v) => { setEmail(v); setBadEmail(null); }} error={badEmail?.text ?? null} autoComplete="email" />
             {mode !== 'forgot' && (
               <Field
                 label="Password"

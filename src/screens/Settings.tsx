@@ -43,6 +43,7 @@ import type { SettingsPageId } from './settings/pages.ts';
 import { exportBackup } from './parts/backupActions.ts';
 import { span } from './parts/text.ts';
 import { ShortcutRows } from './Shortcuts.tsx';
+import { formatShort } from '../lib/dates.ts';
 
 function HeatAndStreak({ settings }: { settings: StoredSettings }) {
   const [problem, setProblem] = useState<string | null>(null);
@@ -146,7 +147,7 @@ function Backup({ settings }: { settings: StoredSettings }) {
       <Card>
         <p className="text-meta text-ink2">
           {counts ? counts.logs + ' days logged, ' + counts.states + ' items with progress · ' : ''}
-          {settings.backup.lastBackupAt ? 'last exported ' + settings.backup.lastBackupAt : 'never exported'}
+          {settings.backup.lastBackupAt ? 'last exported ' + formatShort(settings.backup.lastBackupAt) : 'never exported'}
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           <Button className="flex-1" variant={pending ? 'quiet' : 'filled'} onClick={() => void exportBackup().then((name) => setMessage('Saved ' + name + '. Keep it somewhere that is not this browser.'))}>Export everything</Button>
@@ -462,7 +463,7 @@ function usePageLines(settings: StoredSettings | undefined, skippedEdits: number
     layout: 'What Today shows, and how',
     tabs: settings ? settings.layout.tabs.map((id) => TAB_DEFS[id].label).slice(0, BAR_TABS).join(', ') : 'The tabs, and how Plan opens',
     streak: sleep ? 'Sleep goal ' + lengthText(sleep.goalMinutes) + ', heatmap, blog' : 'Sleep goal, heatmap, blog',
-    backup: !settings ? 'Export, import, updates' : settings.backup.lastBackupAt ? 'Last exported ' + settings.backup.lastBackupAt : 'Never exported',
+    backup: !settings ? 'Export, import, updates' : settings.backup.lastBackupAt ? 'Last exported ' + formatShort(settings.backup.lastBackupAt) : 'Never exported',
   };
 }
 

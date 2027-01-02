@@ -770,7 +770,7 @@ export function Today() {
     const cls = 'flex min-h-16 w-full items-center gap-2 rounded-knob py-2 text-left';
     return (
       <li key={block.id} className={'relative ' + (isTaken ? 'taken' : '')}>
-        <RouteStop time={windowOf(block.id) ? when.split('–')[0] : 'Any'} state={state} {...ends}>
+        <RouteStop time={windowOf(block.id) ? when.split('–')[0] : 'Any'} until={windowOf(block.id) ? when.split('–')[1] : undefined} state={state} {...ends}>
           {row.to ? (
             <Link to={row.to} className={cls}>
               {body}

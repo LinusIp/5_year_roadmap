@@ -47,6 +47,12 @@ export function Screen({ title, children }: { title: string; children: ReactNode
   // last card, so nothing sits under the player.
   const player = useFocusPlayer();
   const dockedPlayer = player.session !== null && player.docked;
+  useEffect(() => {
+    if (!dockedPlayer) return undefined;
+    const root = document.documentElement;
+    root.style.setProperty('--dock-room', '260px');
+    return () => void root.style.removeProperty('--dock-room');
+  }, [dockedPlayer]);
   const location = useLocation();
   // The tab that matches the address most closely: Projects (/plan?view=projects) and Map (/plan/map) beat Plan.
   const score = (to: string): number => {

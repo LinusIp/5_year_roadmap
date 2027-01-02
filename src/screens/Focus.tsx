@@ -33,6 +33,7 @@ import { Screen } from '../ui/Screen.tsx';
 import { TextField } from '../ui/TextField.tsx';
 import { blockShort } from './parts/text.ts';
 import { saveFocusPrefs as savePrefs } from './settings/shared.tsx';
+import { announceEdit } from '../lib/edit-events.ts';
 
 /** A video's thumbnail, the day's scene when it fails to load (offline, or a session without one yet). */
 function Cover({ session, large = false }: { session: PlayerSession; large?: boolean }) {
@@ -256,7 +257,11 @@ export function Focus() {
                     <span className="-mr-2 flex justify-end">
                       <Button variant="icon" icon="arrowUp" className="!size-11" label={'Move ' + s.title + ' up'} aria-disabled={index === 0 || undefined} onClick={() => index > 0 && savePrefs((p) => ({ ...p, sessions: reorder(p.sessions, index, index - 1) }))} />
                       <Button variant="icon" icon="arrowDown" className="!size-11" label={'Move ' + s.title + ' down'} aria-disabled={index === prefs.sessions.length - 1 || undefined} onClick={() => index < prefs.sessions.length - 1 && savePrefs((p) => ({ ...p, sessions: reorder(p.sessions, index, index + 1) }))} />
-                      <Button variant="icon" icon="x" className="!size-11" label={'Remove ' + s.title} onClick={() => savePrefs((p) => ({ ...p, sessions: p.sessions.filter((u) => 'mine:' + u.id !== s.id) }))} />
+                      <Button variant="icon" icon="x" className="!size-11" label={'Remove ' + s.title} onClick={() => {
+                        const gone = prefs.sessions[index];
+                        savePrefs((p) => ({ ...p, sessions: p.sessions.filter((u) => 'mine:' + u.id !== s.id) }));
+                        if (gone) announceEdit({ group: 'focus:session', label: 'Removed ' + s.title, undo: async () => (savePrefs((p) => ({ ...p, sessions: [...p.sessions.slice(0, index), gone, ...p.sessions.slice(index)] })), true) });
+                      }} />
                     </span>
                   )}
                 </Row>

@@ -8,6 +8,25 @@ function subscribe(onChange: () => void): () => void {
   return () => window.removeEventListener('hashchange', onChange);
 }
 
+/** The screens opened from More, whose back button leads there again. A page above the one left keeps its own answer. */
+const fromMore = new Set<string>();
+const TAB_ROOTS = ['/', '/plan', '/calendar', '/library', '/more'];
+if (typeof window !== 'undefined') {
+  let last = parseLocation(window.location.hash).path;
+  window.addEventListener('hashchange', () => {
+    const next = parseLocation(window.location.hash).path;
+    if (next === last) return;
+    if (last === '/more' && !TAB_ROOTS.includes(next)) fromMore.add(next);
+    else if (!isWithin(next, last)) fromMore.delete(next);
+    last = next;
+  });
+}
+
+/** True on a screen that was opened from More. */
+export function useOpenedFromMore(): boolean {
+  return fromMore.has(useLocation().path);
+}
+
 function readHash(): string {
   return window.location.hash;
 }

@@ -12,8 +12,8 @@ import { BAR_TABS, TAB_DEFS } from '../../ui/Screen.tsx';
 import { blockShort, dateTitle, nameOf, span } from '../parts/text.ts';
 import { Card, Choice, Section, saveCore, saveSettings } from './shared.tsx';
 
-function saveLayout(change: (layout: LayoutSettings) => LayoutSettings): void {
-  void saveSettings((s) => ({ ...s, layout: change(structuredClone(s.layout)) }));
+function saveLayout(change: (layout: LayoutSettings) => LayoutSettings): Promise<void> {
+  return saveSettings((s) => ({ ...s, layout: change(structuredClone(s.layout)) }));
 }
 
 /** What Today shows with these settings, drawn small: the same choices, the real day. */
@@ -91,7 +91,7 @@ export function TodayLayout({ atlas }: { atlas: Atlas }) {
   const blockName = (id: string): string => 'Block ' + id + ' · ' + blockShort(settings.core.blocks.find((b) => b.id === id)?.name ?? id);
   const order = [...layout.today.order.filter((id) => settings.core.blocks.some((b) => b.id === id)), ...settings.core.blocks.map((b) => b.id).filter((id) => !layout.today.order.includes(id))];
   return (
-    <Section id="layout" title="Layout · Today" onReset={() => saveLayout((l) => ({ ...l, today: fresh.today }))}>
+    <Section id="layout" title="Layout · Today" resets={['layout']} onReset={() => saveLayout((l) => ({ ...l, today: fresh.today }))}>
       <TodayPreview atlas={atlas} />
       <RowList className="mt-4">
         <Row title="The day's numbers" metaWraps meta="Hours against the plan, and the streak" toggle={{ on: layout.today.stats, onChange: (on) => saveLayout((l) => ((l.today.stats = on), l)) }} />
@@ -146,7 +146,7 @@ export function TabsLayout({ settings }: { settings: StoredSettings }) {
   const layout = settings.layout;
   const fresh = defaultLayout(settings.core);
   const toggleTab = (id: TabId, on: boolean): void =>
-    saveLayout((l) => {
+    void saveLayout((l) => {
       const tabs = on ? [...l.tabs, id] : l.tabs.filter((t) => t !== id);
       if (tabs.length < 3 || tabs.length > 6) return l;
       return { ...l, tabs };
@@ -154,7 +154,7 @@ export function TabsLayout({ settings }: { settings: StoredSettings }) {
 
   return (
     <>
-      <Section id="tabs" title="Layout · Tabs" onReset={() => saveLayout((l) => ({ ...l, tabs: fresh.tabs }))}>
+      <Section id="tabs" title="Layout · Tabs" resets={['layout']} onReset={() => saveLayout((l) => ({ ...l, tabs: fresh.tabs }))}>
         <RowList>
           {TAB_IDS.map((id) => {
             const on = layout.tabs.includes(id);
@@ -175,7 +175,7 @@ export function TabsLayout({ settings }: { settings: StoredSettings }) {
         </div>
       </Section>
 
-      <Section id="plan" title="Layout · Plan" onReset={() => saveLayout((l) => ({ ...l, plan: fresh.plan }))}>
+      <Section id="plan" title="Layout · Plan" resets={['layout']} onReset={() => saveLayout((l) => ({ ...l, plan: fresh.plan }))}>
         <RowList label="Plan opens on">
           {PLAN_SEGMENTS.map((segment) => (
             <Row key={segment} title={SEGMENT_LABEL[segment]} metaWraps meta={segment === 'roadmaps' ? 'Credentials, with the roadmaps at the top' : undefined} selected={layout.plan.segment === segment} onClick={() => saveLayout((l) => ((l.plan.segment = segment), l))} />
@@ -198,10 +198,11 @@ export function General({ settings }: { settings: StoredSettings }) {
     <Section
       id="theme"
       title="Theme, week and clock"
-      onReset={() => {
-        saveLayout((l) => ({ ...l, general: fresh.general }));
-        void saveSettings((s) => ({ ...s, theme: 'light' }));
-        void saveCore((core) => ((core.weekStartsOn = seed.settings.weekStartsOn), core));
+      resets={['layout', 'theme', 'core', 'schedule']}
+      onReset={async () => {
+        await saveLayout((l) => ({ ...l, general: fresh.general }));
+        await saveSettings((s) => ({ ...s, theme: 'light' }));
+        await saveCore((core) => ((core.weekStartsOn = seed.settings.weekStartsOn), core));
       }}
     >
       <Card className="space-y-4">

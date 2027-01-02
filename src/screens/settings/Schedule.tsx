@@ -14,6 +14,7 @@ import { PickerSheet } from '../parts/PickerSheet.tsx';
 import { blockShort, span } from '../parts/text.ts';
 import { Card, DATE_OF_DAY, DAY_LONG, DAY_SHORT, Field, NumberField, Problem, Section, describeDays, parseDateInput, saveCore, saveFocusPrefs, saveSettings } from './shared.tsx';
 import { categoryLabel, FOCUS_CATEGORIES } from '../../seed/focus.ts';
+import { announceEdit } from '../../lib/edit-events.ts';
 
 function templateMinutes(t: DayTemplate, blocks: BlockDef[]): number {
   return t.blocks.reduce((sum, b) => sum + (b.minutes ?? blocks.find((d) => d.id === b.block)?.minutes ?? 0), 0);
@@ -135,10 +136,18 @@ function TemplateSheet({ settings, id, onClose, onOpen }: { settings: StoredSett
               aria-disabled={usedOn.length > 0 || usedBy.length > 0 || settings.core.templates.length === 1 || undefined}
               onClick={() => {
                 if (usedOn.length > 0 || usedBy.length > 0 || settings.core.templates.length === 1) return;
-                void run((core) => ((core.templates = core.templates.filter((t) => t.id !== template.id)), core)).then(close);
+                const at = settings.core.templates.indexOf(template);
+                void run((core) => ((core.templates = core.templates.filter((t) => t.id !== template.id)), core)).then(() => {
+                  close();
+                  announceEdit({
+                    group: 'settings:template',
+                    label: 'Deleted the template ' + template.name,
+                    undo: async () => (await saveCore((core) => (core.templates.splice(at, 0, structuredClone(template)), core))) === null,
+                  });
+                });
               }}
             >
-              Delete
+              Delete template
             </Button>
           </div>
           {(usedOn.length > 0 || usedBy.length > 0) && (
@@ -176,7 +185,14 @@ function OverrideSheet({ settings, override, onClose }: { settings: StoredSettin
   };
   const remove = (): void => {
     if (!existing) return;
-    void saveSettings((s) => ({ ...s, schedule: { ...s.schedule, overrides: s.schedule.overrides.filter((o) => o.id !== existing.id) } })).then(onClose);
+    void saveSettings((s) => ({ ...s, schedule: { ...s.schedule, overrides: s.schedule.overrides.filter((o) => o.id !== existing.id) } })).then(() => {
+      onClose();
+      announceEdit({
+        group: 'settings:dates',
+        label: 'Deleted ' + (existing.label || 'the date range'),
+        undo: async () => (await saveSettings((s) => ({ ...s, schedule: { ...s.schedule, overrides: [...s.schedule.overrides, existing].sort((a, b) => a.from.localeCompare(b.from)) } })), true),
+      });
+    });
   };
 
   return (
@@ -190,7 +206,7 @@ function OverrideSheet({ settings, override, onClose }: { settings: StoredSettin
             <Button variant="filled" onClick={save}>
               Save
             </Button>
-            {existing && <Button onClick={remove}>Delete</Button>}
+            {existing && <Button onClick={remove}>Delete date range</Button>}
           </div>
         }
       >
@@ -237,14 +253,14 @@ export function Schedule({ settings }: { settings: StoredSettings }) {
   const days = core.weekStartsOn === 1 ? [1, 2, 3, 4, 5, 6, 0] : [0, 1, 2, 3, 4, 5, 6];
   const nameOf = (id: string): string => core.templates.find((t) => t.id === id)?.name ?? id;
   const upcoming = settings.schedule.overrides.filter((o) => o.to >= today());
-  const reset = (): void =>
-    void saveCore((c) => ({ ...c, templates: structuredClone(seed.settings.templates), pattern: [...seed.settings.pattern] })).then((p) => {
+  const reset = (): Promise<void> =>
+    saveCore((c) => ({ ...c, templates: structuredClone(seed.settings.templates), pattern: [...seed.settings.pattern] })).then(async (p) => {
       setProblem(p);
-      if (!p) void saveSettings((s) => ({ ...s, schedule: { ...s.schedule, overrides: [] } }));
+      if (!p) await saveSettings((s) => ({ ...s, schedule: { ...s.schedule, overrides: [] } }));
     });
 
   return (
-    <Section id="schedule" title={'Schedule · ' + span(weeklyTargetMinutes(settings)) + ' this week'} onReset={reset}>
+    <Section id="schedule" title={'Schedule · ' + span(weeklyTargetMinutes(settings)) + ' this week'} resets={['core', 'schedule']} onReset={reset}>
       <RowList label="Weekly pattern">
         {days.map((d) => (
           <Row key={d} title={DAY_LONG[d]!} trailing={nameOf(core.pattern[d]!) + (d === core.review.day ? ' · review' : '')} onClick={() => setWeekday(d)} chevron />
@@ -417,14 +433,14 @@ export function Blocks({ settings }: { settings: StoredSettings }) {
       core.blocks.splice(to, 0, b!);
       return core;
     }).then(setProblem);
-  const reset = (): void =>
-    void saveCore((core) => {
+  const reset = (): Promise<void> =>
+    saveCore((core) => {
       const extra = core.blocks.filter((b) => !seed.settings.blocks.some((d) => d.id === b.id));
       return { ...core, blocks: structuredClone(seed.settings.blocks), templates: core.templates.map((t) => ({ ...t, blocks: t.blocks.filter((b) => !extra.some((x) => x.id === b.block)) })), review: { ...seed.settings.review } };
     }).then(setProblem);
 
   return (
-    <Section id="blocks" title="Blocks" onReset={reset}>
+    <Section id="blocks" title="Blocks" resets={['core', 'schedule']} onReset={reset}>
       <RowList>
         {blocks.map((block, index) => (
           <Row

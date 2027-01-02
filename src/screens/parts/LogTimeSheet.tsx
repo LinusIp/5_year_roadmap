@@ -14,6 +14,7 @@ import { Sheet } from '../../ui/Sheet.tsx';
 import { TextField } from '../../ui/TextField.tsx';
 import { PickerSheet } from './PickerSheet.tsx';
 import { shortTitle } from './text.ts';
+import { useFocusInvalid } from '../../hooks/useFocusInvalid.ts';
 
 type Mode = 'item' | 'other';
 
@@ -47,7 +48,8 @@ export function LogTimeSheet({
   const [track, setTrack] = useState<TrackId>(item?.track ?? 'swe');
   const [otherBlock, setOtherBlock] = useState<BlockId>(block ?? 'D');
   const [picking, setPicking] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<{ field: 'what' | 'minutes'; text: string } | null>(null);
+  useFocusInvalid(error);
   const effective: Mode = item ? mode : 'other';
 
   const close = (): void => {
@@ -65,7 +67,7 @@ export function LogTimeSheet({
       if (item.status === 'todo') void setItemStatus(item.refId, 'active');
     } else {
       if (!what.trim()) {
-        setError('Say what you did, in a few words.');
+        setError({ field: 'what', text: 'Say what you did, in a few words.' });
         return;
       }
       void editLog(date, (current) => addEntry(current, { block: otherBlock, track, minutes: amount, note: what.trim() }));
@@ -76,7 +78,7 @@ export function LogTimeSheet({
   const submit = (): void => {
     const amount = parseDuration(minutes);
     if (amount === null || amount <= 0) {
-      setError('Enter the time, for example 45 or 1h 30m.');
+      setError({ field: 'minutes', text: 'Enter the time, for example 45 or 1h 30m.' });
       return;
     }
     log(amount);
@@ -121,7 +123,7 @@ export function LogTimeSheet({
 
       {effective === 'other' && !portfolio && (
         <div className="space-y-3">
-          <TextField label="What did you do?" value={what} onChange={(v) => { setWhat(v); setError(null); }} autoFocus />
+          <TextField label="What did you do?" value={what} onChange={(v) => { setWhat(v); setError(null); }} error={error?.field === 'what' ? error.text : null} autoFocus />
           <RowList>
             <Row title="Track" trailing={trackName} chevron onClick={() => setPicking(true)} />
           </RowList>
@@ -141,7 +143,7 @@ export function LogTimeSheet({
           setError(null);
         }}
         type="numeric"
-        error={error}
+        error={error?.field === 'minutes' ? error.text : null}
         onKeyDown={(e) => e.key === 'Enter' && submit()}
       />
 

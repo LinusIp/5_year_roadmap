@@ -57,7 +57,8 @@ export function Button(props: ButtonProps | LinkProps | ExternalProps) {
       {children}
     </>
   );
-  const aria = { 'aria-label': children ? name : label, 'data-variant': variant };
+  // Without words on it, its name shows on hover.
+  const aria = { 'aria-label': children ? name : label, title: children ? undefined : label, 'data-variant': variant };
 
   if ('to' in props && props.to !== undefined) {
     return (

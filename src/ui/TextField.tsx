@@ -28,7 +28,7 @@ export function TextField({ label, value, onChange, type = 'text', multiline, ro
   const id = useId();
   const describedBy = error ? id + '-error' : hint ? id + '-hint' : undefined;
   const field =
-    'well block w-full rounded-knob border border-[var(--outline)] px-4 text-body text-ink outline-none focus-visible:outline-2 focus-visible:outline-blue-deep ' +
+    'well block w-full rounded-knob border border-[var(--outline)] px-4 text-body text-ink focus-visible:outline-2 focus-visible:outline-blue-deep ' +
     (error ? 'outline outline-2 outline-ink2 ' : '');
 
   return (
@@ -103,7 +103,7 @@ export function SearchField({ label, placeholder, value, onChange, searchBox, cl
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
         data-search-box={searchBox ? '' : undefined}
-        className="well h-12 w-full rounded-knob border border-[var(--outline)] pl-12 pr-4 text-body font-medium text-ink outline-none placeholder:text-ink2 focus-visible:outline-2 focus-visible:outline-blue-deep"
+        className="well h-12 w-full rounded-knob border border-[var(--outline)] pl-12 pr-4 text-body font-medium text-ink placeholder:text-ink2 focus-visible:outline-2 focus-visible:outline-blue-deep"
       />
     </div>
   );

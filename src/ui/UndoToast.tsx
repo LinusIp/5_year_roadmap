@@ -55,7 +55,7 @@ export function UndoToast({ inSheet = false }: { inSheet?: boolean }) {
   };
 
   return (
-    <div ref={ref} role="status" aria-live="polite" className={'pointer-events-none z-20 mx-auto max-w-[640px] px-5 ' + (inSheet ? 'sticky bottom-2 mt-3 px-0' : 'fixed inset-x-0 bottom-[calc(var(--tab-bar)+12px)]')}>
+    <div ref={ref} role="status" aria-live="polite" className={'pointer-events-none z-20 mx-auto max-w-[640px] px-5 ' + (inSheet ? 'sticky bottom-2 mt-3 px-0' : 'fixed inset-x-0 bottom-[calc(var(--tab-bar)+12px+var(--action-room,0px))]')}>
       {edit && mine && (
         <p className="pointer-events-auto flex min-h-11 items-center gap-3 knob rounded-pill py-1 pl-5 pr-1.5 text-meta text-ink">
           <span className="min-w-0 flex-1">{edit.label}</span>

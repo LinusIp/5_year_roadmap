@@ -12,6 +12,7 @@ import { Screen } from '../ui/Screen.tsx';
 import { Sheet } from '../ui/Sheet.tsx';
 import { TextField } from '../ui/TextField.tsx';
 import { Waiting } from './parts/Waiting.tsx';
+import { useFocusInvalid } from '../hooks/useFocusInvalid.ts';
 
 const KIND_LABEL: Record<(typeof MEMORY_KINDS)[number], string> = {
   goal: 'Goals',
@@ -32,16 +33,26 @@ export function Memory() {
   const file = useMemory();
   const [open, setOpen] = useState<Fact | 'new' | null>(null);
   const [text, setText] = useState('');
-  const [problem, setProblem] = useState<string | null>(null);
+  const [problem, setProblem] = useState<{ text: string } | null>(null);
+  useFocusInvalid(problem);
+  // What was typed when the sheet was closed without saving, for the next time it opens on the same memory.
+  const [draft, setDraft] = useState<{ of: string; text: string } | null>(null);
+  const keyOf = (fact: Fact | 'new'): string => (fact === 'new' ? 'new' : fact.id);
 
   const edit = (fact: Fact | 'new'): void => {
-    setText(fact === 'new' ? '' : fact.text);
+    setText(draft?.of === keyOf(fact) ? draft.text : fact === 'new' ? '' : fact.text);
     setProblem(null);
     setOpen(fact);
   };
+  const dismiss = (): void => {
+    if (open) setDraft({ of: keyOf(open), text });
+    setOpen(null);
+  };
   const save = async (): Promise<void> => {
+    if (!text.trim()) return setProblem({ text: 'Write what Atlas should know.' });
     const saved = await remember({ text, ...(open && open !== 'new' ? { id: open.id } : {}) });
-    if (typeof saved === 'string') return setProblem(saved);
+    if (typeof saved === 'string') return setProblem({ text: saved });
+    setDraft(null);
     setOpen(null);
   };
 
@@ -84,16 +95,17 @@ export function Memory() {
       <Sheet
         open={open !== null}
         title={open === 'new' ? 'Add a memory' : 'Change a memory'}
-        onClose={() => setOpen(null)}
+        onClose={dismiss}
         footer={
           <div className="flex gap-2">
-            <Button variant="filled" disabled={!text.trim()} onClick={() => void save()}>
+            <Button variant="filled" onClick={() => void save()}>
               Save
             </Button>
             {open && open !== 'new' && (
               <Button
                 onClick={() => {
                   setOpen(null);
+                  setDraft(null);
                   void forget(open.id).then((gone) => gone && undoable([gone], 'Deleted a memory'));
                 }}
               >
@@ -103,12 +115,7 @@ export function Memory() {
           </div>
         }
       >
-        <TextField label="What should Atlas know?" value={text} onChange={setText} multiline />
-        {problem && (
-          <p role="alert" className="text-body">
-            {problem}
-          </p>
-        )}
+        <TextField label="What should Atlas know?" value={text} onChange={(v) => { setText(v); setProblem(null); }} error={problem?.text ?? null} multiline />
       </Sheet>
     </Screen>
   );

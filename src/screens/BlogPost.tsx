@@ -88,9 +88,9 @@ function Field({ label, value, placeholder, onChange, onBlur, title = false, row
     <label htmlFor={id} className="flex flex-col gap-1.5">
       <span className="section-label mb-0">{label}</span>
       {title ? (
-        <input id={id} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} onBlur={onBlur} className="well min-h-12 w-full border border-[var(--outline)] px-4 text-body font-medium text-ink outline-none placeholder:font-normal placeholder:text-ink2 focus-visible:outline-2 focus-visible:outline-blue-deep" />
+        <input id={id} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} onBlur={onBlur} className="well min-h-12 w-full border border-[var(--outline)] px-4 text-body font-medium text-ink placeholder:font-normal placeholder:text-ink2 focus-visible:outline-2 focus-visible:outline-blue-deep" />
       ) : (
-        <textarea id={id} value={value} placeholder={placeholder} rows={rows} onChange={(e) => onChange(e.target.value)} onBlur={onBlur} className="well w-full resize-y border border-[var(--outline)] px-4 py-3 text-body text-ink outline-none placeholder:text-ink2 focus-visible:outline-2 focus-visible:outline-blue-deep" />
+        <textarea id={id} value={value} placeholder={placeholder} rows={rows} onChange={(e) => onChange(e.target.value)} onBlur={onBlur} className="well w-full resize-y border border-[var(--outline)] px-4 py-3 text-body text-ink placeholder:text-ink2 focus-visible:outline-2 focus-visible:outline-blue-deep" />
       )}
     </label>
   );
@@ -322,7 +322,7 @@ export function BlogPost() {
         </Button>
       </div>
 
-      <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-[calc(var(--tab-bar)+12px)] z-20 mx-auto max-w-[640px] px-5">
+      <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-[calc(var(--tab-bar)+12px+var(--action-room,0px))] z-20 mx-auto max-w-[640px] px-5">
         {(copied ?? saved) && <p className="pointer-events-auto flex min-h-11 items-center knob rounded-pill px-5 text-meta text-ink">{copied ?? saved}</p>}
       </div>
     </Screen>

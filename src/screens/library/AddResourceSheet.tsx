@@ -10,6 +10,7 @@ import { SegmentedControl } from '../../ui/SegmentedControl.tsx';
 import { Sheet } from '../../ui/Sheet.tsx';
 import { TextField } from '../../ui/TextField.tsx';
 import { PickerSheet } from '../parts/PickerSheet.tsx';
+import { useFocusInvalid } from '../../hooks/useFocusInvalid.ts';
 
 export const TYPE_LABEL: Record<string, string> = {
   course: 'Course',
@@ -57,6 +58,9 @@ const EMPTY = {
   slot: '1',
 };
 
+/** The form's text fields: an error in one of them shows under it. */
+const FIELDS = ['title', 'provider', 'authors', 'url', 'estHours', 'brief', 'acceptance', 'family', 'units', 'summary'];
+
 /** "Lecture 1\nLecture 2" pasted in: one unit per non-empty line, with stable ids. */
 function unitsFrom(text: string): { id: string; title: string }[] {
   return text
@@ -76,13 +80,26 @@ export function AddResourceSheet({ open, onClose, seed, startTitle = '' }: { ope
   // A search that found nothing starts the form with its words (the caller gives each start its own `key`).
   const [form, setForm] = useState({ ...EMPTY, title: startTitle });
   const [picking, setPicking] = useState<'type' | 'tracks' | 'subject' | 'group' | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const set = <K extends keyof typeof EMPTY>(key: K, value: (typeof EMPTY)[K]): void => setForm((f) => ({ ...f, [key]: value }));
+  // What is missing, and the field it is missing from: the words go to that field, which takes the focus. Without a
+  // field of its own to sit under (the tracks) they stand above the button.
+  const [problem, setProblem] = useState<{ field: string; text: string } | null>(null);
+  useFocusInvalid(problem);
+  const errorOf = (field: string): string | null => (problem?.field === field ? problem.text : null);
+  const set = <K extends keyof typeof EMPTY>(key: K, value: (typeof EMPTY)[K]): void => {
+    setForm((f) => ({ ...f, [key]: value }));
+    setProblem((p) => (p?.field === key ? null : p));
+  };
+  const empty = { ...EMPTY, title: startTitle };
+  const started = JSON.stringify(form) !== JSON.stringify(empty);
 
+  // A tap beside the sheet keeps what was typed; only adding it, or Clear the form, empties the form.
   const close = (): void => {
-    setForm({ ...EMPTY, title: startTitle });
-    setError(null);
+    setProblem(null);
     onClose();
+  };
+  const added = (): void => {
+    setForm(empty);
+    close();
   };
 
   const taken = new Set([...seed.resources, ...seed.projects, ...seed.papers, ...seed.certs].map((x) => x.id));
@@ -99,18 +116,21 @@ export function AddResourceSheet({ open, onClose, seed, startTitle = '' }: { ope
     family: 'Give the track a family, such as “Arts”.',
     summary: 'Say in a sentence what the track is.',
   };
-  const fail = (path: PropertyKey | undefined): void => setError(friendly[String(path ?? '')] ?? 'Check the ' + String(path ?? 'form') + ' field.');
+  const fail = (path: PropertyKey | undefined): void => {
+    const field = String(path ?? 'form');
+    setProblem({ field: field === 'name' ? 'title' : field, text: friendly[field] ?? 'Check the ' + field + ' field.' });
+  };
 
   const submit = async (): Promise<void> => {
-    setError(null);
+    setProblem(null);
     if (kind === 'track') {
       const id = ('my-' + form.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')).slice(0, 40);
       const data = { id, name: form.title.trim(), family: form.family.trim() || 'Mine', slot: Number(form.slot), summary: form.summary.trim() || form.title.trim(), source: 'user' };
       const parsed = TrackSchema.safeParse(data);
       if (!parsed.success || id === 'my-') return fail(parsed.success ? 'name' : parsed.error.issues[0]!.path[0]);
-      if (seed.tracks.some((t) => t.id === id)) return setError('There is a track with that name already.');
+      if (seed.tracks.some((t) => t.id === id)) return setProblem({ field: 'title', text: 'There is a track with that name already.' });
       await addPlanEdit([{ op: 'custom', kind: 'track', data }], 'Added the track ' + data.name);
-      return close();
+      return added();
     }
     if (kind === 'paper') {
       const id = slugifyId(form.title || 'paper', taken);
@@ -118,7 +138,7 @@ export function AddResourceSheet({ open, onClose, seed, startTitle = '' }: { ope
       const parsed = PaperSchema.safeParse(data);
       if (!parsed.success) return fail(parsed.error.issues[0]!.path[0]);
       await addCustomEntity('paper', id, data);
-      close();
+      added();
       return navigate('/plan?view=papers');
     }
     if (kind === 'project') {
@@ -138,7 +158,7 @@ export function AddResourceSheet({ open, onClose, seed, startTitle = '' }: { ope
       const parsed = ProjectSchema.safeParse(data);
       if (!parsed.success) return fail(parsed.error.issues[0]!.path[0]);
       await addCustomEntity('project', id, data);
-      close();
+      added();
       return navigate('/library/' + id);
     }
     const id = slugifyId(form.title || 'resource', taken);
@@ -162,7 +182,7 @@ export function AddResourceSheet({ open, onClose, seed, startTitle = '' }: { ope
     const parsed = ResourceSchema.safeParse(candidate);
     if (!parsed.success) return fail(parsed.error.issues[0]!.path[0]);
     await addCustomEntity('resource', id, candidate);
-    close();
+    added();
     navigate('/library/' + id);
   };
 
@@ -177,9 +197,16 @@ export function AddResourceSheet({ open, onClose, seed, startTitle = '' }: { ope
         title={title}
         onClose={close}
         footer={
-          <Button variant="filled" onClick={() => void submit()}>
-            {kind === 'track' ? 'Add the track' : 'Add to the library'}
-          </Button>
+          <>
+            {problem && !FIELDS.includes(problem.field) && (
+              <p role="alert" className="w-full text-meta font-medium text-ink">
+                {problem.text}
+              </p>
+            )}
+            <Button variant="filled" onClick={() => void submit()}>
+              {kind === 'track' ? 'Add the track' : 'Add to the library'}
+            </Button>
+          </>
         }
       >
         <div className="space-y-3">
@@ -194,15 +221,15 @@ export function AddResourceSheet({ open, onClose, seed, startTitle = '' }: { ope
               { value: 'track', label: 'Track' },
             ]}
           />
-          <TextField label={kind === 'track' ? 'Name' : 'Title'} value={form.title} onChange={(v) => set('title', v)} />
-          {kind === 'resource' && <TextField label="Provider" value={form.provider} onChange={(v) => set('provider', v)} hint="MIT OCW, a publisher, a channel. Optional." />}
-          {kind === 'paper' && <TextField label="Authors" value={form.authors} onChange={(v) => set('authors', v)} hint="Optional." />}
-          {(kind === 'resource' || kind === 'paper') && <TextField label="Link" type="url" value={form.url} onChange={(v) => set('url', v)} hint="Leave it empty and the item gets a search hint instead." />}
-          {kind !== 'track' && <TextField label="Estimated hours" type="numeric" value={form.estHours} onChange={(v) => set('estHours', v)} />}
+          <TextField label={kind === 'track' ? 'Name' : 'Title'} value={form.title} onChange={(v) => set('title', v)} error={errorOf('title')} />
+          {kind === 'resource' && <TextField label="Provider" value={form.provider} onChange={(v) => set('provider', v)} error={errorOf('provider')} hint="MIT OCW, a publisher, a channel. Optional." />}
+          {kind === 'paper' && <TextField label="Authors" value={form.authors} onChange={(v) => set('authors', v)} error={errorOf('authors')} hint="Optional." />}
+          {(kind === 'resource' || kind === 'paper') && <TextField label="Link" type="url" value={form.url} onChange={(v) => set('url', v)} error={errorOf('url')} hint="Leave it empty and the item gets a search hint instead." />}
+          {kind !== 'track' && <TextField label="Estimated hours" type="numeric" value={form.estHours} onChange={(v) => set('estHours', v)} error={errorOf('estHours')} />}
           {kind === 'project' && (
             <>
-              <TextField label="What you will build" multiline rows={2} value={form.brief} onChange={(v) => set('brief', v)} />
-              <TextField label="Done when" multiline rows={3} value={form.acceptance} onChange={(v) => set('acceptance', v)} hint="One criterion per line." />
+              <TextField label="What you will build" multiline rows={2} value={form.brief} onChange={(v) => set('brief', v)} error={errorOf('brief')} />
+              <TextField label="Done when" multiline rows={3} value={form.acceptance} onChange={(v) => set('acceptance', v)} error={errorOf('acceptance')} hint="One criterion per line." />
               <SegmentedControl
                 label="Cadence"
                 value={form.cadence}
@@ -217,16 +244,16 @@ export function AddResourceSheet({ open, onClose, seed, startTitle = '' }: { ope
           )}
           {kind === 'track' && (
             <>
-              <TextField label="Family" value={form.family} onChange={(v) => set('family', v)} hint="Tracks of one family share a colour, such as “Arts”." />
+              <TextField label="Family" value={form.family} onChange={(v) => set('family', v)} error={errorOf('family')} hint="Tracks of one family share a colour, such as “Arts”." />
               <SegmentedControl label="Colour" value={form.slot} onChange={(v) => set('slot', v)} options={['1', '2', '3', '4', '5', '6', '7', '8'].map((n) => ({ value: n, label: n }))} />
             </>
           )}
           {kind !== 'track' && (
             <RowList plain>
-              {kind === 'resource' && <Row title="Type" trailing={TYPE_LABEL[form.type]} onClick={() => setPicking('type')} />}
-              {kind === 'paper' && <Row title="Group" trailing={GROUP_LABEL[form.group as keyof typeof GROUP_LABEL]} onClick={() => setPicking('group')} />}
-              <Row title="Tracks" trailing={trackNames || 'None'} onClick={() => setPicking('tracks')} />
-              {kind !== 'paper' && <Row title="Credential row" trailing={subjectName} onClick={() => setPicking('subject')} />}
+              {kind === 'resource' && <Row title="Type" trailing={TYPE_LABEL[form.type]} onClick={() => setPicking('type')} chevron />}
+              {kind === 'paper' && <Row title="Group" trailing={GROUP_LABEL[form.group as keyof typeof GROUP_LABEL]} onClick={() => setPicking('group')} chevron />}
+              <Row title="Tracks" trailing={trackNames || 'None'} onClick={() => setPicking('tracks')} chevron />
+              {kind !== 'paper' && <Row title="Credential row" trailing={subjectName} onClick={() => setPicking('subject')} chevron />}
             </RowList>
           )}
           {kind === 'resource' && (
@@ -251,17 +278,22 @@ export function AddResourceSheet({ open, onClose, seed, startTitle = '' }: { ope
                   { value: 'paid', label: 'Paid' },
                 ]}
               />
-              <TextField label="Units" multiline rows={3} value={form.units} onChange={(v) => set('units', v)} hint="Optional: paste the lectures or chapters, one per line, to tick them off." />
+              <TextField label="Units" multiline rows={3} value={form.units} onChange={(v) => set('units', v)} error={errorOf('units')} hint="Optional: paste the lectures or chapters, one per line, to tick them off." />
             </>
           )}
           {(kind === 'resource' || kind === 'track') && (
-            <TextField label={kind === 'track' ? 'What it is' : 'Why it is here'} multiline rows={2} value={form.summary} onChange={(v) => set('summary', v)} hint="Optional." />
+            <TextField label={kind === 'track' ? 'What it is' : 'Why it is here'} multiline rows={2} value={form.summary} onChange={(v) => set('summary', v)} error={errorOf('summary')} hint="Optional." />
           )}
         </div>
-        {error && (
-          <p role="alert" className="mt-3 text-meta font-medium text-ink">
-            {error}
-          </p>
+        {started && (
+          <Button
+            onClick={() => {
+              setForm(empty);
+              setProblem(null);
+            }}
+          >
+            Clear the form
+          </Button>
         )}
       </Sheet>
       <PickerSheet

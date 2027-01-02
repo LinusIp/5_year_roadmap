@@ -23,7 +23,7 @@ export function Appearance({ settings }: { settings: StoredSettings }) {
   const skippedToday = prefs.skipped?.date === isoOf(day);
   const starred = prefs.favourites.filter((id) => SCENES.some((s) => s.id === id)).length;
   return (
-    <Section id="appearance" title="Photo" onReset={() => void saveSettings((s) => ({ ...s, scenes: { ...DEFAULT_SCENE_PREFS } }))}>
+    <Section id="appearance" title="Photo" resets={['scenes']} onReset={() => saveSettings((s) => ({ ...s, scenes: { ...DEFAULT_SCENE_PREFS } }))}>
       <RowList>
         <Row title="Daily photo" metaWraps meta="A new photo and its colours every day. Off keeps one fixed set of colours." toggle={{ on: prefs.on, onChange: (on) => savePrefs((p) => ({ ...p, on })) }} />
         {prefs.on && todays && (

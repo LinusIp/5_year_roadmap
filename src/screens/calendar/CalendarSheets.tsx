@@ -34,6 +34,7 @@ import { blockShort, dateTitle, nameOf, span } from '../parts/text.ts';
 import { calendarEdit } from './edit.ts';
 import { itemOf } from './model.ts';
 import { formatWindow } from '../../lib/clock-plan.ts';
+import { useFocusInvalid } from '../../hooks/useFocusInvalid.ts';
 
 const LENGTHS = Array.from({ length: 48 }, (_, i) => (i + 1) * 15);
 
@@ -200,6 +201,8 @@ export function AddSheet({ atlas, sheet, onClose }: { atlas: Atlas; sheet: { dat
   const [start, setStart] = useState(sheet?.minute ?? 9 * 60);
   const [minutes, setMinutes] = useState(60);
   const [title, setTitle] = useState('');
+  const [problem, setProblem] = useState<{ text: string } | null>(null);
+  useFocusInvalid(problem);
   const [weekly, setWeekly] = useState(false);
   useEffect(() => {
     setStart(sheet?.minute ?? 9 * 60);
@@ -249,15 +252,15 @@ export function AddSheet({ atlas, sheet, onClose }: { atlas: Atlas; sheet: { dat
         ))}
       {kind === 'busy' && (
         <>
-          <TextField label="What" value={title} onChange={setTitle} hint="A class, work, an appointment. Blocks move out of its way." />
+          <TextField label="What" value={title} onChange={(v) => { setTitle(v); setProblem(null); }} error={problem?.text ?? null} hint="A class, work, an appointment. Blocks move out of its way." />
           <RowList>
             <Row title={'Every ' + dayName(date)} meta="Repeats weekly from this date" toggle={{ on: weekly, onChange: setWeekly }} />
           </RowList>
           <Button
             variant="filled"
             className="w-full"
-            disabled={!title.trim()}
             onClick={() => {
+              if (!title.trim()) return setProblem({ text: 'Say what you are busy with.' });
               const event: BusyEvent = weekly
                 ? { id: 'busy-' + Date.now().toString(36), title: title.trim(), start: hm(start), minutes, weekday: weekday(date), from: date }
                 : { id: 'busy-' + Date.now().toString(36), title: title.trim(), start: hm(start), minutes, date };
