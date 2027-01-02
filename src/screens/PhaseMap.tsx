@@ -11,7 +11,7 @@ const STAGE_NAME: Record<number, string> = { 1: 'Software', 2: 'Engineering' };
 const short = (date: string): string => monthName(Number(date.slice(5, 7)) - 1, true) + ' ' + date.slice(0, 4);
 
 /** Where each pin sits, in percent of the route's width, left to right, repeating; the card goes on the other side. */
-const PIN_X = [41, 63, 34, 59, 43, 60, 37];
+const PIN_X = [36, 65, 33, 62, 37, 64, 34];
 /** The first pin's place, the way from one pin to the next, and the room the second stage's divider takes, in px. */
 const START_Y = 28;
 const STEP = 208;
@@ -122,9 +122,10 @@ export function PhaseMap() {
               <li key={s.phase.id} aria-current={here ? 'step' : undefined}>
                 <Pin x={s.x} y={s.y} size={here ? 26 : 18} color={color} />
                 <div ref={here ? hereRef : undefined} className={CARD} style={{ ...side, top: s.y - 36, ...(here ? { boxShadow: '0 0 0 2px ' + color } : {}) }}>
-                  <span className={'text-label font-semibold text-[var(--x' + s.lane + ')]'}>{'Year ' + s.phase.year + (here ? ' · you are here' : '')}</span>
-                  <h2 className="text-body font-semibold leading-tight">{s.phase.title}</h2>
-                  <span className="text-meta text-ink2">{topics + (here && m ? (topics ? ' · ' : '') + Math.round(m.progress.fraction * 100) + '%' : '')}</span>
+                  <span className="text-label font-semibold" style={{ color: 'var(--x' + s.lane + ')' }}>{'Year ' + s.phase.year + (here ? ' · you are here' : '')}</span>
+                  <h2 className="line-clamp-3 text-body font-semibold leading-tight">{s.phase.title}</h2>
+                  {/* A plan of the person's own can hold any length of text: at most this much, so a card never reaches the next one. */}
+                  <span className="line-clamp-4 text-meta text-ink2">{topics + (here && m ? (topics ? ' ·\u00a0' : '') + Math.round(m.progress.fraction * 100) + '%' : '')}</span>
                 </div>
               </li>
             );
