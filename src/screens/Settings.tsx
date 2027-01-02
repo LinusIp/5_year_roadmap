@@ -5,13 +5,18 @@ import type { ReactNode } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { importBackup, resetAll } from '../db/backup.ts';
 import { db } from '../db/db.ts';
+import { useSleepSettings } from '../db/sleep.ts';
 import { disconnectGithub } from '../db/github.ts';
 import { defaultSettings, updateSettings } from '../db/settings.ts';
 import { useMeta, writeMeta } from '../db/state.ts';
 import type { StoredSettings } from '../db/types.ts';
 import { useAtlas } from '../hooks/useAtlas.ts';
+import type { Atlas } from '../hooks/useAtlas.ts';
 import { NEW_REPO_URL, NEW_TOKEN_URL } from '../lib/github.ts';
 import { SHORTCUTS_META_KEY } from '../lib/shortcuts.ts';
+import { DEFAULT_SCENE_PREFS } from '../lib/scenes.ts';
+import { weeklyTargetMinutes } from '../lib/schedule.ts';
+import { lengthText } from '../lib/sleep.ts';
 import { heatLabel } from '../lib/streaks.ts';
 import { useOptimistic } from '../lib/useOptimistic.ts';
 import { useQueryParam } from '../router/router.tsx';
@@ -23,19 +28,20 @@ import { Button } from '../ui/Button.tsx';
 import { Header } from '../ui/Header.tsx';
 import { Icon } from '../ui/Icon.tsx';
 import { Row, RowList } from '../ui/Row.tsx';
-import { Screen } from '../ui/Screen.tsx';
-import { SegmentedControl } from '../ui/SegmentedControl.tsx';
-import { TextField } from '../ui/TextField.tsx';
-import { NumberField } from '../ui/NumberField.tsx';
+import { BAR_TABS, Screen, TAB_DEFS } from '../ui/Screen.tsx';
+import { IconTile } from '../ui/glyphs.tsx';
 import { Blocks, Schedule } from './settings/Schedule.tsx';
 import { Appearance } from './settings/Appearance.tsx';
-import { Layout } from './settings/Layout.tsx';
+import { General, TabsLayout, TodayLayout } from './settings/Layout.tsx';
 import { BlogSettings } from './settings/BlogSettings.tsx';
 import { SleepSettings } from './settings/SleepSettings.tsx';
 import { ProjectSettings } from './settings/ProjectSettings.tsx';
 import { About, QualityNote } from './settings/About.tsx';
-import { Problem, Section, saveCore } from './settings/shared.tsx';
+import { Card, Choice, Field, NumberField, Problem, Section, saveCore } from './settings/shared.tsx';
+import { SETTINGS_PAGES, settingsPath, settingsTarget } from './settings/pages.ts';
+import type { SettingsPageId } from './settings/pages.ts';
 import { exportBackup } from './parts/backupActions.ts';
+import { span } from './parts/text.ts';
 import { ShortcutRows } from './Shortcuts.tsx';
 
 function HeatAndStreak({ settings }: { settings: StoredSettings }) {
@@ -44,34 +50,39 @@ function HeatAndStreak({ settings }: { settings: StoredSettings }) {
   const run = async (change: (core: SettingsDefaults) => SettingsDefaults): Promise<void> => setProblem(await saveCore(change));
   const t = settings.core.heatmapThresholds;
   return (
-    <Section title="Heatmap and streak">
-      <SegmentedControl
-        label="Heatmap intensity"
-        value={settings.core.heatmapMode}
-        onChange={(mode: 'relative' | 'absolute') => void run((core) => ((core.heatmapMode = mode), core))}
-        options={[
-          { value: 'relative', label: 'Share of the day’s plan' },
-          { value: 'absolute', label: 'Minutes' },
-        ]}
-      />
-      <p className="mb-3 mt-2 text-meta text-ink2">
-        {settings.core.heatmapMode === 'relative' ? 'A day lights up by how much of its plan it did: under 25 %, under 60 %, under 100 %, then all of it. Days that plan nothing use the minutes below.' : 'A day lights up by its minutes, at the levels below.'}
-      </p>
-      <div className="grid grid-cols-2 gap-3">
-        {([0, 1, 2, 3] as const).map((i) => (
-          <NumberField key={i} label={'Level ' + (i + 1) + ' from, min'} value={t[i]} min={1} max={1440} onCommit={(n) => void run((core) => ((core.heatmapThresholds[i] = n), core))} />
-        ))}
-      </div>
-      <p className="mt-2 text-meta text-ink2">{([1, 2, 3, 4] as const).map((l) => 'Level ' + l + ': ' + heatLabel(l, t)).join(' · ')}</p>
-      <div className="mt-4 grid grid-cols-2 gap-3">
-        <NumberField label="A day counts from, min" value={settings.core.streak.minMinutes} min={1} max={1440} onCommit={(n) => void run((core) => ((core.streak.minMinutes = n), core))} />
-        <NumberField label="Or from, % of its plan" value={settings.core.streak.percent} min={1} max={100} onCommit={(n) => void run((core) => ((core.streak.percent = n), core))} />
-        <NumberField label="Freeze days a month" value={settings.core.streak.freezesPerMonth} min={0} max={31} onCommit={(n) => void run((core) => ((core.streak.freezesPerMonth = n), core))} />
-      </div>
-      <RowList flat className="mt-3">
+    <Section id="streak" title="Heatmap and streak">
+      <Card>
+        <Choice
+          label="Heatmap intensity"
+          value={settings.core.heatmapMode}
+          onChange={(mode: 'relative' | 'absolute') => void run((core) => ((core.heatmapMode = mode), core))}
+          options={[
+            { value: 'relative', label: 'Share of the day’s plan' },
+            { value: 'absolute', label: 'Minutes' },
+          ]}
+        />
+        <p className="mb-3 mt-2 text-meta text-ink2">
+          {settings.core.heatmapMode === 'relative' ? 'A day lights up by how much of its plan it did: under 25 %, under 60 %, under 100 %, then all of it. Days that plan nothing use the minutes below.' : 'A day lights up by its minutes, at the levels below.'}
+        </p>
+        <div className="grid grid-cols-2 items-end gap-3">
+          {([0, 1, 2, 3] as const).map((i) => (
+            <NumberField key={i} label={'Level ' + (i + 1) + ' from, min'} value={t[i]} min={1} max={1440} onCommit={(n) => void run((core) => ((core.heatmapThresholds[i] = n), core))} />
+          ))}
+        </div>
+        <p className="mt-3 text-meta text-ink2">{([1, 2, 3, 4] as const).map((l) => 'Level ' + l + ': ' + heatLabel(l, t)).join(' · ')}</p>
+      </Card>
+      <Card className="mt-4">
+        <div className="grid grid-cols-2 items-end gap-3">
+          <NumberField label="A day counts from, min" value={settings.core.streak.minMinutes} min={1} max={1440} onCommit={(n) => void run((core) => ((core.streak.minMinutes = n), core))} />
+          <NumberField label="Or from, % of its plan" value={settings.core.streak.percent} min={1} max={100} onCommit={(n) => void run((core) => ((core.streak.percent = n), core))} />
+          <NumberField label="Freeze days a month" value={settings.core.streak.freezesPerMonth} min={0} max={31} onCommit={(n) => void run((core) => ((core.streak.freezesPerMonth = n), core))} />
+        </div>
+      </Card>
+      <RowList className="mt-4">
         <Row
           title="Spend freezes automatically"
           meta="A missed day uses a freeze instead of ending the streak"
+          metaWraps
           toggle={{
             on: autoFreeze,
             onChange: (on) => {
@@ -95,6 +106,7 @@ function Keyboard() {
         <Row
           title="Use single-key shortcuts"
           meta="Off if you use speech input, or anything that might press a letter by accident"
+          metaWraps
           toggle={{
             on: enabled,
             disabled: stored === undefined,
@@ -106,7 +118,7 @@ function Keyboard() {
         />
       </RowList>
       {enabled && (
-        <div className="mt-3">
+        <div className="mt-4">
           <ShortcutRows />
         </div>
       )}
@@ -130,49 +142,53 @@ function Backup({ settings }: { settings: StoredSettings }) {
 
   return (
     <Section id="backup" title="Export and import">
-      <p className="text-meta text-ink2">
-        {counts ? counts.logs + ' days logged, ' + counts.states + ' items with progress · ' : ''}
-        {settings.backup.lastBackupAt ? 'last exported ' + settings.backup.lastBackupAt : 'never exported'}
-      </p>
-      <div className="mt-3 flex flex-wrap gap-2">
-        <Button onClick={() => void exportBackup().then((name) => setMessage('Saved ' + name + '. Keep it somewhere that is not this browser.'))}>Export everything</Button>
-        <Button onClick={() => fileRef.current?.click()}>Import a file</Button>
-        <input
-          ref={fileRef}
-          type="file"
-          accept="application/json,.json"
-          className="hidden"
-          aria-label="Backup file to import"
-          onChange={(e) => {
-            const file = e.target.files?.[0];
-            if (file) setPending(file);
-            e.target.value = '';
-          }}
-        />
-      </div>
-      {pending && (
-        <div className="mt-3">
-          <p className="text-body">Replace everything in this browser with {pending.name}?</p>
-          <div className="mt-2 flex gap-2">
-            <Button onClick={() => void restore(pending)}>Replace</Button>
-            <Button variant="icon" onClick={() => setPending(null)}>
-              Cancel
-            </Button>
-          </div>
-        </div>
-      )}
-      {message && (
-        <p role="status" className="mt-3 text-meta text-ink">
-          {message}
+      <Card>
+        <p className="text-meta text-ink2">
+          {counts ? counts.logs + ' days logged, ' + counts.states + ' items with progress · ' : ''}
+          {settings.backup.lastBackupAt ? 'last exported ' + settings.backup.lastBackupAt : 'never exported'}
         </p>
-      )}
-      <p className="mt-2 text-meta text-ink2">The GitHub token is never part of an export.</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Button className="flex-1" variant={pending ? 'quiet' : 'filled'} onClick={() => void exportBackup().then((name) => setMessage('Saved ' + name + '. Keep it somewhere that is not this browser.'))}>Export everything</Button>
+          <Button className="flex-1" onClick={() => fileRef.current?.click()}>Import a file</Button>
+          <input
+            ref={fileRef}
+            type="file"
+            accept="application/json,.json"
+            className="hidden"
+            aria-label="Backup file to import"
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              if (file) setPending(file);
+              e.target.value = '';
+            }}
+          />
+        </div>
+        {pending && (
+          <div className="mt-3">
+            <p className="text-body [overflow-wrap:anywhere]">Replace everything in this browser with {pending.name}?</p>
+            <div className="mt-2 flex gap-2">
+              <Button variant="filled" onClick={() => void restore(pending)}>Replace</Button>
+              <Button onClick={() => setPending(null)}>
+                Cancel
+              </Button>
+            </div>
+          </div>
+        )}
+        {message && (
+          <p role="status" className="mt-3 text-meta text-ink [overflow-wrap:anywhere]">
+            {message}
+          </p>
+        )}
+        <p className="mt-3 text-meta text-ink2">The GitHub token is never part of an export.</p>
+      </Card>
 
-      <div className="mt-6">
-        <p className="text-body">Reset everything</p>
+      <Card className="mt-4">
+        <p className="text-body font-medium">Reset everything</p>
         <p className="mt-1 text-meta text-ink2">Deletes every log, status, note, review and plan edit in this browser. The curriculum is untouched. With Sync on, nothing is deleted on GitHub, and the next sync brings it all back.</p>
-        <div className="mt-3 flex flex-wrap items-start gap-2">
-          <TextField label="Type RESET to confirm" value={confirmReset} onChange={setConfirmReset} className="w-56" />
+        <div className="mt-3 flex flex-col items-start gap-3">
+          <div className="w-full">
+            <Field label="Type RESET to confirm" value={confirmReset} onChange={setConfirmReset} autoComplete="off" />
+          </div>
           <Button
             aria-disabled={confirmReset !== 'RESET' || undefined}
             onClick={() => {
@@ -194,7 +210,7 @@ function Backup({ settings }: { settings: StoredSettings }) {
             Reset everything
           </Button>
         </div>
-      </div>
+      </Card>
     </Section>
   );
 }
@@ -215,7 +231,7 @@ function SavedField({ label, value, hint, valid, problem, onSave }: { label: str
   const text = draft ?? value;
   const bad = draft !== null && text.trim() !== '' && !valid(text.trim());
   return (
-    <TextField
+    <Field
       label={label}
       value={text}
       onChange={setDraft}
@@ -247,7 +263,7 @@ function Sync({ settings }: { settings: StoredSettings }) {
     return () => clearInterval(id);
   }, []);
 
-  if (!view) return <Section id="sync" title="Sync" children={null} />;
+  if (!view) return <Section id="sync" title="Sync"><p role="status" className="px-1 text-meta text-ink2">Checking sync…</p></Section>;
   // Looked up when used, not at render: the engine starts a moment after the first screen draws.
   const engine = { get current() { return syncEngine(); } };
 
@@ -267,6 +283,7 @@ function Sync({ settings }: { settings: StoredSettings }) {
   const calendarRow = (
     <Row
       title="Show my GitHub calendar on Stats"
+      metaWraps
       meta={settings.github.username ? 'As @' + settings.github.username : 'From your GitHub account'}
       toggle={{
         on: showCalendar,
@@ -284,96 +301,110 @@ function Sync({ settings }: { settings: StoredSettings }) {
     const problems = Object.entries(status.problems ?? {});
     return (
       <Section id="sync" title="Sync">
-        <p role="status" className="text-body">
-          {statusText(view, now)}
-        </p>
-        {days !== null && days <= 14 && (
-          <p className="mt-1 text-meta text-ink">{days < 0 ? 'The token expired on ' + config.tokenExpiresAt + '.' : 'The token expires in ' + days + (days === 1 ? ' day' : ' days') + '. Create a new one and reconnect.'}</p>
-        )}
-        <RowList className="mt-3">
-          <Row
-            title={config.owner + '/' + config.repo}
-            meta={(config.private ? 'Private' : 'Public: make it private on GitHub') + ' · commits as ' + config.authorEmail}
-            href={'https://github.com/' + config.owner + '/' + config.repo}
-          />
+        <Card>
+          <p role="status" className="text-body font-medium">
+            {statusText(view, now)}
+          </p>
+          {view.account && <p className="mt-1 text-meta text-ink2">Your plan, log and settings are saved to your Atlas account.</p>}
+          {days !== null && days <= 14 && (
+            <p className="mt-1 text-meta text-ink">{days < 0 ? 'The token expired on ' + config.tokenExpiresAt + '.' : 'The token expires in ' + days + (days === 1 ? ' day' : ' days') + '. Create a new one and reconnect.'}</p>
+          )}
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Button variant="filled" onClick={() => void engine.current?.syncNow({ force: true })} aria-disabled={status.phase === 'syncing' || undefined}>
+              Sync now
+            </Button>
+            <Button onClick={() => void engine.current?.disconnect().then(() => setMessage('Disconnected. Everything stays on this device and in ' + (view.account ? 'your account.' : 'the repository.')))}>Disconnect</Button>
+          </div>
+        </Card>
+        <RowList className="mt-4">
+          {!view.account && (
+            <Row
+              title={config.owner + '/' + config.repo}
+              meta={(config.private ? 'Private' : 'Public: make it private on GitHub') + ' · commits as ' + config.authorEmail}
+              metaWraps
+              trailing={<Icon name="external" size={18} />}
+              href={'https://github.com/' + config.owner + '/' + config.repo}
+            />
+          )}
           {calendarRow}
         </RowList>
         {problems.length > 0 && (
           <RowList label="Files Atlas could not read" className="mt-4">
             {problems.map(([path, why]) => (
-              <Row key={path} title={path} meta={why} href={'https://github.com/' + config.owner + '/' + config.repo + '/blob/' + config.branch + '/' + path} />
+              <Row key={path} title={path} meta={why} metaWraps {...(view.account ? {} : { href: 'https://github.com/' + config.owner + '/' + config.repo + '/blob/' + config.branch + '/' + path })} />
             ))}
           </RowList>
         )}
-        <div className="mt-4 space-y-3">
-          <SavedField
-            label="Commit email"
-            value={config.authorEmail}
-            hint="GitHub counts a commit on your graph when its email is on your account. The no-reply address always is."
-            valid={(v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}
-            problem="That does not look like an email address."
-            onSave={(v) => void engine.current?.setAuthorEmail(v)}
-          />
-          <SavedField
-            label="Token expires on"
-            value={config.tokenExpiresAt ?? ''}
-            hint="GitHub shows it on the token's page but does not tell the app. Atlas reminds you two weeks before. Write it like 2027-01-06."
-            valid={(v) => /^\d{4}-\d{2}-\d{2}$/.test(v)}
-            problem="Write the date like 2027-01-06."
-            onSave={(v) => void engine.current?.setTokenExpiry(v || undefined)}
-          />
-        </div>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <Button onClick={() => void engine.current?.syncNow({ force: true })} aria-disabled={status.phase === 'syncing' || undefined}>
-            Sync now
-          </Button>
-          <Button onClick={() => void engine.current?.disconnect().then(() => setMessage('Disconnected. Everything stays on this device and in the repository.'))}>Disconnect</Button>
-        </div>
-        {message && <p className="mt-3 text-meta text-ink">{message}</p>}
-        <p className="mt-3 text-meta text-ink2">
-          The token stays in this browser&apos;s IndexedDB, never in an export or the repository, and goes to api.github.com only. Anyone who can use this device can read it, so give it this one repository and 90 days.
-        </p>
+        {/* The commit email and the token belong to GitHub Sync; Account Sync has neither. */}
+        {!view.account && (
+          <Card className="mt-4 space-y-4">
+            <SavedField
+              label="Commit email"
+              value={config.authorEmail}
+              hint="GitHub counts a commit on your graph when its email is on your account. The no-reply address always is."
+              valid={(v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}
+              problem="That does not look like an email address."
+              onSave={(v) => void engine.current?.setAuthorEmail(v)}
+            />
+            <SavedField
+              label="Token expires on"
+              value={config.tokenExpiresAt ?? ''}
+              hint="GitHub shows it on the token's page but does not tell the app. Atlas reminds you two weeks before. Write it like 2027-01-06."
+              valid={(v) => /^\d{4}-\d{2}-\d{2}$/.test(v)}
+              problem="Write the date like 2027-01-06."
+              onSave={(v) => void engine.current?.setTokenExpiry(v || undefined)}
+            />
+          </Card>
+        )}
+        {message && <p className="mt-3 px-1 text-meta text-ink">{message}</p>}
+        {!view.account && (
+          <p className="mt-3 px-1 text-meta text-ink2">
+            The token stays in this browser, never in an export or the repository, and is sent to GitHub only. Anyone who can use this device can read it, so give it this one repository and 90 days.
+          </p>
+        )}
       </Section>
     );
   }
 
   return (
     <Section id="sync" title="Sync">
-      <p role="status" className="text-body">
-        Not backed up
-      </p>
-      <p className="mt-1 text-meta text-ink2">
-        Everything lives in this browser only. Sync keeps it in a private GitHub repository you own: safe from a cleared browser, the same on every device, and each study session a commit on your contribution graph.
-      </p>
-      <ol className="mt-3 list-decimal space-y-1 pl-5 text-meta text-ink2">
-        <li>
-          Create a private repository named atlas-data.
-          <StepLink href={NEW_REPO_URL}>New repository</StepLink>
-        </li>
-        <li>
-          Create a fine-grained token: only that repository, Contents: read and write, 90 days.
-          <StepLink href={NEW_TOKEN_URL}>Create a fine-grained token</StepLink>
-        </li>
-        <li>Paste both here and connect. The first sync writes the layout and a README.</li>
-      </ol>
-      <form
-        className="mt-3 space-y-3"
-        onSubmit={(e) => {
-          e.preventDefault();
-          void connect();
-        }}
-      >
-        <TextField label="Repository" hint="Owner and name, like your-name/atlas-data." value={repo} onChange={setRepo} autoComplete="off" />
-        <TextField label="Personal access token" type="password" autoComplete="off" value={token} onChange={setToken} />
-        <Button aria-disabled={!repo.trim() || !token.trim() || busy || undefined} onClick={() => void connect()}>
-          {busy ? 'Connecting' : 'Connect'}
-        </Button>
-      </form>
-      {message && (
-        <p role="alert" className="mt-3 text-meta text-ink">
-          {message}
+      <Card>
+        <p role="status" className="text-body font-medium">
+          Not backed up
         </p>
-      )}
+        <p className="mt-1 text-meta text-ink2">
+          Everything lives in this browser only. Sync keeps it in a private GitHub repository you own: safe from a cleared browser, the same on every device, and each study session a commit on your contribution graph.
+        </p>
+        <ol className="mt-3 list-decimal space-y-1 pl-5 text-meta text-ink2">
+          <li>
+            Create a private repository named atlas-data.
+            <StepLink href={NEW_REPO_URL}>New repository</StepLink>
+          </li>
+          <li>
+            Create a fine-grained token: only that repository, Contents: read and write, 90 days.
+            <StepLink href={NEW_TOKEN_URL}>Create a fine-grained token</StepLink>
+          </li>
+          <li>Paste both here and connect. The first sync sets the repository up.</li>
+        </ol>
+        <form
+          className="mt-4 space-y-4"
+          onSubmit={(e) => {
+            e.preventDefault();
+            void connect();
+          }}
+        >
+          <Field label="Repository" hint="Owner and name, like your-name/atlas-data." value={repo} onChange={setRepo} autoComplete="off" />
+          <Field label="Personal access token" type="password" autoComplete="off" value={token} onChange={setToken} />
+          <Button variant="filled" size="lg" className="w-full" aria-disabled={!repo.trim() || !token.trim() || busy || undefined} onClick={() => void connect()}>
+            {busy ? 'Connecting' : 'Connect'}
+          </Button>
+        </form>
+        {message && (
+          <p role="alert" className="mt-3 text-meta text-ink">
+            {message}
+          </p>
+        )}
+      </Card>
       {view.calendarOnly && (
         <>
           <RowList className="mt-4" label="GitHub calendar">
@@ -384,12 +415,12 @@ function Sync({ settings }: { settings: StoredSettings }) {
           </Button>
         </>
       )}
-      <p className="mt-3 text-meta text-ink2">The token stays in this browser&apos;s IndexedDB. It is never exported, and it is sent to api.github.com and nowhere else.</p>
+      <p className="mt-3 px-1 text-meta text-ink2">The token stays in this browser. It is never exported, and it is sent to GitHub and nowhere else.</p>
     </Section>
   );
 }
 
-/** Signed in or not, at the top of Settings; absent when this build has no accounts set up. */
+/** Signed in or not, at the top of Account and sync; absent when this build has no accounts set up. */
 function AccountRow() {
   const account = useAccount();
   const access = useAssistantAccess();
@@ -399,14 +430,15 @@ function AccountRow() {
       <RowList>
         {account.phase === 'signed-in' ? (
           <>
-            <Row title={account.name} meta={account.email + ' · your plan syncs to your account'} to="/account" chevron />
-            {access.state === 'yes' && <Row title="Assistant" meta="Talk, type or attach a file; it runs Atlas with you" to="/assistant" chevron />}
-            {access.state === 'yes' && <Row title="Assistant memory" meta="What it knows about you: read, change or delete it" to="/memory" chevron />}
+            <Row title={account.name} meta={account.email + ' · your plan syncs to your account'} metaWraps to="/account" chevron />
+            {access.state === 'yes' && <Row title="Assistant" meta="Talk, type or attach a file; it runs Atlas with you" metaWraps to="/assistant" chevron />}
+            {access.state === 'yes' && <Row title="Assistant memory" meta="What it knows about you: read, change or delete it" metaWraps to="/memory" chevron />}
           </>
         ) : (
           <Row
             title={account.phase === 'unverified' ? 'Verify your email' : 'Sign in or create an account'}
             meta="Your plan, settings and progress on every device"
+            metaWraps
             to="/account"
             chevron
           />
@@ -416,30 +448,50 @@ function AccountRow() {
   );
 }
 
-/** Settings: everything starts from data/settings.yaml and is the user's to change. */
-export function Settings() {
-  const atlas = useAtlas();
-  const [section] = useQueryParam('section');
-  const ready = atlas !== undefined;
-  // Links such as "Add it in Settings" on Stats land on the right section.
-  useEffect(() => {
-    if (ready && section) document.getElementById(section)?.scrollIntoView({ block: 'start' });
-  }, [ready, section]);
+/** What each page holds now, in one line, for the list of pages. Until the data is read, what it is about. */
+function usePageLines(settings: StoredSettings | undefined, skippedEdits: number): Record<SettingsPageId, string> {
+  const view = useSyncView();
+  const sleep = useSleepSettings();
+  const theme = settings && { light: 'Light theme', dark: 'Dark theme', system: 'Follows the system' }[settings.theme];
+  return {
+    account: view ? statusText(view) : 'Sign in, and a copy of your data',
+    schedule: settings ? span(weeklyTargetMinutes(settings)) + ' this week' : 'Your week and its days',
+    blocks: skippedEdits > 0 ? skippedEdits + (skippedEdits === 1 ? ' plan edit no longer applies' : ' plan edits no longer apply') : settings ? settings.core.blocks.length + ' blocks, music, challenges' : 'Blocks, music, challenges',
+    appearance: settings ? theme + ', daily photo ' + ((settings.scenes ?? DEFAULT_SCENE_PREFS).on ? 'on' : 'off') : 'Theme and daily photo',
+    layout: 'What Today shows, and how',
+    tabs: settings ? settings.layout.tabs.map((id) => TAB_DEFS[id].label).slice(0, BAR_TABS).join(', ') : 'The tabs, and how Plan opens',
+    streak: sleep ? 'Sleep goal ' + lengthText(sleep.goalMinutes) + ', heatmap, blog' : 'Sleep goal, heatmap, blog',
+    backup: !settings ? 'Export, import, updates' : settings.backup.lastBackupAt ? 'Last exported ' + settings.backup.lastBackupAt : 'Never exported',
+  };
+}
 
+function PageList({ lines }: { lines: Record<SettingsPageId, string> }) {
   return (
-    <Screen title="Settings">
-      <Header title="Settings" sub="Everything here starts from data/settings.yaml and is yours to change." />
-      {atlas && (
-        <div className="[&>section:first-child]:mt-6">
+    <RowList className="mt-4">
+      {SETTINGS_PAGES.map((p) => (
+        <Row key={p.id} icon={<IconTile icon={p.icon} lane={0} />} title={p.title} meta={lines[p.id]} to={settingsPath(p)} chevron />
+      ))}
+    </RowList>
+  );
+}
+
+function PageSections({ page, atlas }: { page: SettingsPageId; atlas: Atlas }) {
+  const { settings } = atlas;
+  switch (page) {
+    case 'account':
+      return (
+        <>
           <AccountRow />
-          <Schedule settings={atlas.settings} />
-          <Blocks settings={atlas.settings} />
-          <ProjectSettings settings={atlas.settings} />
-          <BlogSettings />
-          <SleepSettings />
-          <HeatAndStreak settings={atlas.settings} />
-          <Appearance settings={atlas.settings} />
-          <Layout atlas={atlas} />
+          <Sync settings={settings} />
+        </>
+      );
+    case 'schedule':
+      return <Schedule settings={settings} />;
+    case 'blocks':
+      return (
+        <>
+          <Blocks settings={settings} />
+          <ProjectSettings settings={settings} />
           {(atlas.seed.patchProblems ?? []).length > 0 && (
             <Section id="plan-edits" title="Plan edits that no longer apply">
               <RowList>
@@ -447,15 +499,105 @@ export function Settings() {
                   <Row key={p} title={p} />
                 ))}
               </RowList>
-              <p className="mt-2 text-meta text-ink2">The curriculum changed under these edits. They are skipped, and kept in case the item comes back.</p>
+              <p className="mt-2 px-1 text-meta text-ink2">The curriculum changed under these edits. They are skipped, and kept in case the item comes back.</p>
             </Section>
           )}
-          <Keyboard />
-          <Backup settings={atlas.settings} />
-          <Sync settings={atlas.settings} />
+        </>
+      );
+    case 'appearance':
+      return (
+        <>
+          <Appearance settings={settings} />
+          <General settings={settings} />
+        </>
+      );
+    case 'layout':
+      return <TodayLayout atlas={atlas} />;
+    case 'tabs':
+      return <TabsLayout settings={settings} />;
+    case 'streak':
+      return (
+        <>
+          <HeatAndStreak settings={settings} />
+          <SleepSettings />
+          <BlogSettings />
+        </>
+      );
+    case 'backup':
+      return (
+        <>
+          <Backup settings={settings} />
           <About />
+          <Keyboard />
           <QualityNote />
+        </>
+      );
+  }
+}
+
+/** Brings a section to the top, and keeps it there while the parts above it finish loading, until the user acts. */
+function showSection(id: string, root: HTMLElement): () => void {
+  const go = (): void => document.getElementById(id)?.scrollIntoView({ block: 'start' });
+  go();
+  const grown = new ResizeObserver(go);
+  grown.observe(root);
+  const stop = (): void => {
+    grown.disconnect();
+    clearTimeout(timer);
+    for (const type of ['pointerdown', 'wheel', 'keydown', 'touchstart']) window.removeEventListener(type, stop);
+  };
+  const timer = setTimeout(stop, 1000);
+  for (const type of ['pointerdown', 'wheel', 'keydown', 'touchstart']) window.addEventListener(type, stop, { passive: true });
+  return stop;
+}
+
+/**
+ * Settings: a list of short pages, and one page of it. The address is /settings for the list and
+ * /settings?section=<name> for a page, opened with that section in view, so a link such as "Add it in Settings" on
+ * Stats lands on the setting it means.
+ */
+export function Settings() {
+  const atlas = useAtlas();
+  const [param] = useQueryParam('section');
+  const target = settingsTarget(param);
+  const page = target?.page;
+  const section = target?.section;
+  const lines = usePageLines(atlas?.settings, atlas?.seed.patchProblems?.length ?? 0);
+  const ready = atlas !== undefined;
+  const sections = useRef<HTMLDivElement>(null);
+  const shown = useRef(page?.id);
+
+  // The list and its pages are one route, so a move between them starts at the top here, as it does between screens.
+  useEffect(() => {
+    if (shown.current === page?.id) return;
+    shown.current = page?.id;
+    window.scrollTo(0, 0);
+    document.getElementById('main')?.focus({ preventScroll: true });
+  }, [page?.id]);
+  useEffect(() => {
+    if (!ready || !section || section === page?.sections[0] || !sections.current) return undefined;
+    return showSection(section, sections.current);
+  }, [ready, section, page]);
+
+  if (!page) {
+    return (
+      <Screen title="Settings">
+        <Header title="Settings" backTo="/more" backLabel="Back to More" />
+        <PageList lines={lines} />
+      </Screen>
+    );
+  }
+  return (
+    <Screen title={page.title}>
+      <Header title={page.title} backTo="/settings" backLabel="Back to Settings" />
+      {atlas ? (
+        <div key={page.id} ref={sections} className="[&>section:first-child]:mt-5">
+          <PageSections page={page.id} atlas={atlas} />
         </div>
+      ) : (
+        <p role="status" className="mt-6 px-1 text-meta text-ink2">
+          Loading your settings…
+        </p>
       )}
     </Screen>
   );

@@ -4,6 +4,9 @@ import type { Locator, Page } from '@playwright/test';
 /** The first day of the plan, in the user's zone: the schedule the brief describes. */
 export const FIRST_DAY = '2026-09-21T09:00:00+05:00';
 
+/** The pages of Settings: the list at ./#/settings links to each of them. */
+export const SETTINGS_PAGES = ['account', 'schedule', 'blocks', 'appearance', 'layout', 'tabs', 'streak', 'backup'].map((section) => './#/settings?section=' + section);
+
 /** Every screen, and the sheets that have an address of their own. */
 export const PAGES = [
   './',
@@ -31,6 +34,9 @@ export const PAGES = [
   './#/reviews?tab=quarter&open=quarter:2026-Q3',
   './#/stats',
   './#/settings',
+  ...SETTINGS_PAGES,
+  './#/more',
+  './#/account',
   './#/scenes',
   './#/focus',
   './#/no-such-page',
@@ -72,9 +78,9 @@ export async function writesSettled(page: Page): Promise<void> {
   );
 }
 
-/** The theme switch lives in Settings (the redesign mockup): Light, Dark or System. */
+/** The theme switch lives in Settings, Appearance: Light, Dark or System. */
 export async function setTheme(page: Page, theme: 'light' | 'dark'): Promise<void> {
-  await open(page, './#/settings');
+  await open(page, './#/settings?section=theme');
   await page.getByRole('radio', { name: theme === 'dark' ? 'Dark' : 'Light' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
   await writesSettled(page);

@@ -219,8 +219,8 @@ test('the session timer stops playback, fading out', async ({ page }) => {
 test('Today’s block card opens Focus with the block’s mix, Start offers it once, and the block’s Stop fades it out', async ({ page }) => {
   await page.clock.install({ time: new Date('2026-09-21T10:30:00+05:00') }); // Hugging Face's window
   await serveYouTube(page);
-  // Settings › Schedule: Hugging Face starts with Lofi.
-  await open(page, './#/settings?section=schedule');
+  // Settings › Blocks and projects: Hugging Face starts with Lofi.
+  await open(page, './#/settings?section=blocks');
   await page.getByRole('button', { name: /^Hugging Face/ }).click();
   await page.getByRole('dialog', { name: 'Focus music for Hugging Face' }).getByRole('button', { name: 'Lofi', exact: true }).click();
   await writesSettled(page);

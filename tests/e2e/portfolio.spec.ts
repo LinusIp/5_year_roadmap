@@ -158,7 +158,7 @@ test('the project page: roles, Read first rows that open their sheet, the ship c
 
 test('30 minutes logged to a portfolio project add to today’s hours and leave every lane’s forecast as it was', async ({ page }) => {
   await page.clock.setFixedTime(new Date(DEMO_TIME));
-  await open(page, './#/settings');
+  await open(page, './#/settings?section=backup');
   await page.getByLabel('Backup file to import').setInputFiles({ name: 'atlas-backup-demo.json', mimeType: 'application/json', buffer: Buffer.from(demoBackupText('light')) });
   await page.getByRole('button', { name: 'Replace', exact: true }).click();
   await expect(page.getByText(/Restored \d+ records/)).toBeVisible();

@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import { DEMO_TIME, demoBackupText } from '../scripts/lib/demo.ts';
 const b = await chromium.launch();
 const run = async (fn, demo = true, w = 390) => { const c = await b.newContext({ viewport: { width: w, height: 844 }, timezoneId: 'Asia/Tashkent', serviceWorkers: 'block', hasTouch: true, isMobile: true }); const p = await c.newPage(); await p.clock.setFixedTime(new Date(DEMO_TIME)); const go = async (x) => { await p.goto(process.env.BASE + '#' + x); await p.locator('h1').first().waitFor(); await p.waitForTimeout(800); };
-  if (demo) { await go('/settings'); await p.getByLabel('Backup file to import').setInputFiles({ name: 'd.json', mimeType: 'application/json', buffer: Buffer.from(demoBackupText('light')) }); await p.getByRole('button', { name: 'Replace', exact: true }).click(); await p.getByText(/Restored \d+/).waitFor(); }
+  if (demo) { await go('/settings?section=backup'); await p.getByLabel('Backup file to import').setInputFiles({ name: 'd.json', mimeType: 'application/json', buffer: Buffer.from(demoBackupText('light')) }); await p.getByRole('button', { name: 'Replace', exact: true }).click(); await p.getByText(/Restored \d+/).waitFor(); }
   try { await fn(p, go); } catch (e) { console.log('ERR', e.message.slice(0, 200)); } await c.close(); };
 const y = async (l) => { const x = await l.first().boundingBox().catch(() => null); return x ? Math.round(x.y + x.height / 2) : null; };
 await Promise.all([

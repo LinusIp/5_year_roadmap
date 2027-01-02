@@ -21,7 +21,7 @@ for (const theme of ['light', 'dark'] as const) {
   test('every screen passes an automated accessibility audit, ' + theme + ' theme', async ({ page }) => {
     test.setTimeout(150_000);
     if (theme === 'dark') {
-      await open(page, './#/settings');
+      await open(page, './#/settings?section=theme');
       await page.getByRole('radio', { name: 'Dark' }).click();
       await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     }
@@ -90,13 +90,13 @@ test.describe('keyboard shortcuts', () => {
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
 
-    await open(page, './#/settings');
+    await open(page, './#/settings?section=keyboard');
     const toggle = page.getByRole('switch', { name: 'Use single-key shortcuts' });
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-checked', 'false');
     await page.locator('main').focus();
     await page.keyboard.press('r');
-    await expect(page.getByRole('heading', { level: 1, name: 'Settings' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Backup and about' })).toBeVisible();
     await reload(page);
     await expect(page.getByRole('switch', { name: 'Use single-key shortcuts' })).toHaveAttribute('aria-checked', 'false');
   });

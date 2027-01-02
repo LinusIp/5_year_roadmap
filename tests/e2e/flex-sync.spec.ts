@@ -51,7 +51,7 @@ test('the schedule, pace, layout and plan edits reach a second device, and survi
   await a.getByRole('dialog', { name: 'Template for today' }).getByRole('button', { name: /^University day/ }).click();
   await change.getByRole('button', { name: 'Close' }).click();
 
-  await open(a, './#/settings?section=layout');
+  await open(a, './#/settings?section=tabs');
   await a.locator('section').filter({ has: a.getByRole('heading', { name: 'Layout · Tabs' }) }).getByRole('switch', { name: 'Calendar' }).click();
   await a.getByRole('switch', { name: 'Reviews' }).click();
 

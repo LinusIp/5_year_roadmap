@@ -9,9 +9,8 @@ import { seed } from '../../seed/index.ts';
 import { Button } from '../../ui/Button.tsx';
 import { Row, RowList } from '../../ui/Row.tsx';
 import { BAR_TABS, TAB_DEFS } from '../../ui/Screen.tsx';
-import { SegmentedControl } from '../../ui/SegmentedControl.tsx';
 import { blockShort, dateTitle, nameOf, span } from '../parts/text.ts';
-import { Section, saveCore, saveSettings } from './shared.tsx';
+import { Card, Choice, Section, saveCore, saveSettings } from './shared.tsx';
 
 function saveLayout(change: (layout: LayoutSettings) => LayoutSettings): void {
   void saveSettings((s) => ({ ...s, layout: change(structuredClone(s.layout)) }));
@@ -71,7 +70,7 @@ function OrderList<T extends string>({ items, label, name, onChange }: { items: 
           key={id}
           title={label(id)}
           action={
-            <span className="flex shrink-0">
+            <span className="flex shrink-0 gap-2">
               <Button variant="icon" icon="arrowUp" label={'Move ' + label(id) + ' up'} aria-disabled={i === 0 || undefined} onClick={() => i > 0 && move(i, i - 1)} />
               <Button variant="icon" icon="arrowDown" label={'Move ' + label(id) + ' down'} aria-disabled={i === items.length - 1 || undefined} onClick={() => i < items.length - 1 && move(i, i + 1)} />
             </span>
@@ -84,16 +83,68 @@ function OrderList<T extends string>({ items, label, name, onChange }: { items: 
 
 const SEGMENT_LABEL: Record<(typeof PLAN_SEGMENTS)[number], string> = { timeline: 'Timeline', projects: 'Projects', papers: 'Papers', credentials: 'Credentials', roadmaps: 'Roadmaps' };
 
-/**
- * Settings > Layout: what Today shows (with a live preview), the tabs and their order, Plan's first view, and the
- * general look. Each part resets to the default on its own.
- */
-export function Layout({ atlas }: { atlas: Atlas }) {
+/** Settings > Today screen: what Today shows, with a live preview. */
+export function TodayLayout({ atlas }: { atlas: Atlas }) {
   const settings: StoredSettings = atlas.settings;
   const layout = settings.layout;
   const fresh = defaultLayout(settings.core);
   const blockName = (id: string): string => 'Block ' + id + ' · ' + blockShort(settings.core.blocks.find((b) => b.id === id)?.name ?? id);
   const order = [...layout.today.order.filter((id) => settings.core.blocks.some((b) => b.id === id)), ...settings.core.blocks.map((b) => b.id).filter((id) => !layout.today.order.includes(id))];
+  return (
+    <Section id="layout" title="Layout · Today" onReset={() => saveLayout((l) => ({ ...l, today: fresh.today }))}>
+      <TodayPreview atlas={atlas} />
+      <RowList className="mt-4">
+        <Row title="The day's numbers" metaWraps meta="Hours against the plan, and the streak" toggle={{ on: layout.today.stats, onChange: (on) => saveLayout((l) => ((l.today.stats = on), l)) }} />
+        <Row title="Later today" toggle={{ on: layout.today.later, onChange: (on) => saveLayout((l) => ((l.today.later = on), l)) }} />
+        <Row title="The weekly-review line" toggle={{ on: layout.today.review, onChange: (on) => saveLayout((l) => ((l.today.review = on), l)) }} />
+        <Row title="The footer" metaWraps meta="What is done today, and sync notices" toggle={{ on: layout.today.footer, onChange: (on) => saveLayout((l) => ((l.today.footer = on), l)) }} />
+        <Row title="Illustrations" metaWraps meta="The header's picture, the phases' landscapes, the finish cards" toggle={{ on: layout.general.illustrations ?? true, onChange: (on) => saveLayout((l) => ((l.general.illustrations = on), l)) }} />
+      </RowList>
+      <Card className="mt-4 space-y-4">
+        <Choice
+          label="Later today shows"
+          value={layout.today.view}
+          onChange={(view: 'detailed' | 'compact') => saveLayout((l) => ((l.today.view = view), l))}
+          options={[
+            { value: 'detailed', label: 'Detailed' },
+            { value: 'compact', label: 'Compact' },
+          ]}
+        />
+        {(layout.general.illustrations ?? true) && (
+          <Choice
+            label="The header's picture follows"
+            value={layout.today.art ?? 'time'}
+            onChange={(art: 'time' | 'season' | 'track') => saveLayout((l) => ((l.today.art = art), l))}
+            options={[
+              { value: 'time', label: 'The hour' },
+              { value: 'season', label: 'The season' },
+              { value: 'track', label: 'The track' },
+            ]}
+          />
+        )}
+        <Choice
+          label="Now is"
+          value={layout.today.now}
+          onChange={(now: 'first' | 'order') => saveLayout((l) => ((l.today.now = now), (l.today.order = order), l))}
+          options={[
+            { value: 'first', label: 'By the clock' },
+            { value: 'order', label: 'In my order' },
+          ]}
+        />
+      </Card>
+      {layout.today.now === 'order' && (
+        <div className="mt-4">
+          <OrderList items={order} label={blockName} name="Order of Now" onChange={(next) => saveLayout((l) => ((l.today.order = next), l))} />
+        </div>
+      )}
+    </Section>
+  );
+}
+
+/** Settings > Tabs and Plan: the tabs and their order, and Plan's first view. Each part resets on its own. */
+export function TabsLayout({ settings }: { settings: StoredSettings }) {
+  const layout = settings.layout;
+  const fresh = defaultLayout(settings.core);
   const toggleTab = (id: TabId, on: boolean): void =>
     saveLayout((l) => {
       const tabs = on ? [...l.tabs, id] : l.tabs.filter((t) => t !== id);
@@ -103,51 +154,7 @@ export function Layout({ atlas }: { atlas: Atlas }) {
 
   return (
     <>
-      <Section id="layout" title="Layout · Today" onReset={() => saveLayout((l) => ({ ...l, today: fresh.today }))}>
-        <TodayPreview atlas={atlas} />
-        <RowList className="mt-3">
-          <Row title="The day's numbers" meta="Hours against the plan, and the streak" toggle={{ on: layout.today.stats, onChange: (on) => saveLayout((l) => ((l.today.stats = on), l)) }} />
-          <Row title="Later today" toggle={{ on: layout.today.later, onChange: (on) => saveLayout((l) => ((l.today.later = on), l)) }} />
-          <Row title="The weekly-review line" toggle={{ on: layout.today.review, onChange: (on) => saveLayout((l) => ((l.today.review = on), l)) }} />
-          <Row title="The footer" meta="What is done today, and sync notices" toggle={{ on: layout.today.footer, onChange: (on) => saveLayout((l) => ((l.today.footer = on), l)) }} />
-          <Row title="Illustrations" meta="The header's picture, the phases' landscapes, the finish cards" toggle={{ on: layout.general.illustrations ?? true, onChange: (on) => saveLayout((l) => ((l.general.illustrations = on), l)) }} />
-        </RowList>
-        <div className="mt-3 space-y-3">
-          <SegmentedControl
-            label="Later today shows"
-            value={layout.today.view}
-            onChange={(view: 'detailed' | 'compact') => saveLayout((l) => ((l.today.view = view), l))}
-            options={[
-              { value: 'detailed', label: 'Detailed' },
-              { value: 'compact', label: 'Compact' },
-            ]}
-          />
-          {(layout.general.illustrations ?? true) && (
-            <SegmentedControl
-              label="The header's picture follows"
-              value={layout.today.art ?? 'time'}
-              onChange={(art: 'time' | 'season' | 'track') => saveLayout((l) => ((l.today.art = art), l))}
-              options={[
-                { value: 'time', label: 'The hour' },
-                { value: 'season', label: 'The season' },
-                { value: 'track', label: 'The track' },
-              ]}
-            />
-          )}
-          <SegmentedControl
-            label="Now is"
-            value={layout.today.now}
-            onChange={(now: 'first' | 'order') => saveLayout((l) => ((l.today.now = now), (l.today.order = order), l))}
-            options={[
-              { value: 'first', label: 'By the clock' },
-              { value: 'order', label: 'In my order' },
-            ]}
-          />
-          {layout.today.now === 'order' && <OrderList items={order} label={blockName} name="Order of Now" onChange={(next) => saveLayout((l) => ((l.today.order = next), l))} />}
-        </div>
-      </Section>
-
-      <Section title="Layout · Tabs" onReset={() => saveLayout((l) => ({ ...l, tabs: fresh.tabs }))}>
+      <Section id="tabs" title="Layout · Tabs" onReset={() => saveLayout((l) => ({ ...l, tabs: fresh.tabs }))}>
         <RowList>
           {TAB_IDS.map((id) => {
             const on = layout.tabs.includes(id);
@@ -162,70 +169,81 @@ export function Layout({ atlas }: { atlas: Atlas }) {
             );
           })}
         </RowList>
-        <p className="mt-3 text-meta text-ink2">{'The first ' + BAR_TABS + ' are in the bar at the bottom. The rest are under More.'}</p>
-        <div className="mt-3">
+        <p className="mt-3 px-1 text-meta text-ink2">{'The first ' + BAR_TABS + ' are in the bar at the bottom. The rest are under More.'}</p>
+        <div className="mt-4">
           <OrderList items={layout.tabs.filter((t) => t !== 'today')} label={(id) => TAB_DEFS[id].label} name="Order after Today" onChange={(next) => saveLayout((l) => ((l.tabs = ['today', ...next]), l))} />
         </div>
       </Section>
 
-      <Section title="Layout · Plan" onReset={() => saveLayout((l) => ({ ...l, plan: fresh.plan }))}>
-        <RowList>
+      <Section id="plan" title="Layout · Plan" onReset={() => saveLayout((l) => ({ ...l, plan: fresh.plan }))}>
+        <RowList label="Plan opens on">
           {PLAN_SEGMENTS.map((segment) => (
-            <Row key={segment} title={SEGMENT_LABEL[segment]} meta={segment === 'roadmaps' ? 'Credentials, with the roadmaps at the top' : undefined} selected={layout.plan.segment === segment} onClick={() => saveLayout((l) => ((l.plan.segment = segment), l))} />
+            <Row key={segment} title={SEGMENT_LABEL[segment]} metaWraps meta={segment === 'roadmaps' ? 'Credentials, with the roadmaps at the top' : undefined} selected={layout.plan.segment === segment} onClick={() => saveLayout((l) => ((l.plan.segment = segment), l))} />
           ))}
-          <Row title="Show dropped items" meta="A collapsed group in each lane, with Restore" toggle={{ on: layout.plan.showDropped, onChange: (on) => saveLayout((l) => ((l.plan.showDropped = on), l)) }} />
+        </RowList>
+        <RowList className="mt-4">
+          <Row title="Show dropped items" metaWraps meta="A collapsed group in each lane, with Restore" toggle={{ on: layout.plan.showDropped, onChange: (on) => saveLayout((l) => ((l.plan.showDropped = on), l)) }} />
         </RowList>
       </Section>
 
-      <Section
-        title="Layout · General"
-        onReset={() => {
-          saveLayout((l) => ({ ...l, general: fresh.general }));
-          void saveSettings((s) => ({ ...s, theme: 'light' }));
-          void saveCore((core) => ((core.weekStartsOn = seed.settings.weekStartsOn), core));
-        }}
-      >
-        <div className="space-y-3">
-          <SegmentedControl
-            label="Theme"
-            value={settings.theme}
-            onChange={(theme: Theme) => void saveSettings((s) => ({ ...s, theme }))}
-            options={[
-              { value: 'light', label: 'Light' },
-              { value: 'dark', label: 'Dark' },
-              { value: 'system', label: 'Follow the system' },
-            ]}
-          />
-          <SegmentedControl
-            label="Week starts on"
-            value={String(settings.core.weekStartsOn)}
-            onChange={(v) => void saveCore((core) => ((core.weekStartsOn = Number(v) as 0 | 1), core))}
-            options={[
-              { value: '1', label: 'Week starts Monday' },
-              { value: '0', label: 'Week starts Sunday' },
-            ]}
-          />
-          <SegmentedControl
-            label="Clock"
-            value={layout.general.clock}
-            onChange={(clock: '24' | '12') => saveLayout((l) => ((l.general.clock = clock), l))}
-            options={[
-              { value: '24', label: '24-hour' },
-              { value: '12', label: '12-hour' },
-            ]}
-          />
-          <SegmentedControl
-            label="Density"
-            value={layout.general.density}
-            onChange={(density: 'comfortable' | 'compact') => saveLayout((l) => ((l.general.density = density), l))}
-            options={[
-              { value: 'comfortable', label: 'Comfortable' },
-              { value: 'compact', label: 'Compact' },
-            ]}
-          />
-          <p className="text-meta text-ink2">Compact only tightens the rows; every button stays at least 44 px tall.</p>
-        </div>
-      </Section>
     </>
+  );
+}
+
+/** Settings > Appearance: the theme, the week, the clock and how tight the rows are. */
+export function General({ settings }: { settings: StoredSettings }) {
+  const layout = settings.layout;
+  const fresh = defaultLayout(settings.core);
+  return (
+    <Section
+      id="theme"
+      title="Theme, week and clock"
+      onReset={() => {
+        saveLayout((l) => ({ ...l, general: fresh.general }));
+        void saveSettings((s) => ({ ...s, theme: 'light' }));
+        void saveCore((core) => ((core.weekStartsOn = seed.settings.weekStartsOn), core));
+      }}
+    >
+      <Card className="space-y-4">
+        <Choice
+          label="Theme"
+          value={settings.theme}
+          onChange={(theme: Theme) => void saveSettings((s) => ({ ...s, theme }))}
+          options={[
+            { value: 'light', label: 'Light' },
+            { value: 'dark', label: 'Dark' },
+            { value: 'system', label: 'Follow the system' },
+          ]}
+        />
+        <Choice
+          label="Week starts on"
+          value={String(settings.core.weekStartsOn)}
+          onChange={(v) => void saveCore((core) => ((core.weekStartsOn = Number(v) as 0 | 1), core))}
+          options={[
+            { value: '1', label: 'Monday', name: 'Week starts Monday' },
+            { value: '0', label: 'Sunday', name: 'Week starts Sunday' },
+          ]}
+        />
+        <Choice
+          label="Clock"
+          value={layout.general.clock}
+          onChange={(clock: '24' | '12') => saveLayout((l) => ((l.general.clock = clock), l))}
+          options={[
+            { value: '24', label: '24-hour' },
+            { value: '12', label: '12-hour' },
+          ]}
+        />
+        <Choice
+          label="Density"
+          value={layout.general.density}
+          onChange={(density: 'comfortable' | 'compact') => saveLayout((l) => ((l.general.density = density), l))}
+          options={[
+            { value: 'comfortable', label: 'Comfortable' },
+            { value: 'compact', label: 'Compact' },
+          ]}
+        />
+        <p className="text-meta text-ink2">Compact only brings the rows closer together; every button stays easy to tap.</p>
+      </Card>
+    </Section>
   );
 }

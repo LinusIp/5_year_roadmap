@@ -14,7 +14,7 @@ test.use({ timezoneId: 'Asia/Tashkent', serviceWorkers: 'block' });
 /** The daily scene (ATLAS-DAILY-SCENES) takes the header first; off, the illustration's slot shows again. */
 async function sceneOff(page: Page): Promise<void> {
   await open(page, './#/settings?section=appearance');
-  await page.getByRole('switch', { name: 'Daily scene' }).click();
+  await page.getByRole('switch', { name: 'Daily photo' }).click();
   await writesSettled(page);
 }
 
@@ -61,7 +61,7 @@ for (const theme of ['light', 'dark'] as const) {
   test('no text over the art fails contrast, ' + theme + ' theme', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.clock.setFixedTime(new Date(DEMO_TIME));
-    await open(page, './#/settings');
+    await open(page, './#/settings?section=backup');
     await page.getByLabel('Backup file to import').setInputFiles({ name: 'atlas-backup-demo.json', mimeType: 'application/json', buffer: Buffer.from(demoBackupText(theme)) });
     await page.getByRole('button', { name: 'Replace', exact: true }).click();
     await expect(page.getByText(/Restored \d+ records/)).toBeVisible();
