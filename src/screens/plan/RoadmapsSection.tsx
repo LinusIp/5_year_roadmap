@@ -3,6 +3,7 @@ import type { Atlas } from '../../hooks/useAtlas.ts';
 import { MASTERED_SHARE } from '../../lib/roadmaps.ts';
 import type { RoadmapCoverage } from '../../lib/roadmaps.ts';
 import { Button } from '../../ui/Button.tsx';
+import { Icon } from '../../ui/Icon.tsx';
 import { ProgressLine } from '../../ui/ProgressLine.tsx';
 import { Row, RowList } from '../../ui/Row.tsx';
 import { Sheet } from '../../ui/Sheet.tsx';
@@ -18,27 +19,27 @@ function status(c: RoadmapCoverage): string {
 /** The five roadmap.sh roadmaps as lane-like rows: a percent, a line, and a sheet of their nodes. */
 export function RoadmapsList({ coverage, onOpen }: { coverage: RoadmapCoverage[]; onOpen: (id: string) => void }) {
   return (
-    <section>
-      <h2 className="section-label">Roadmaps</h2>
-      <ul className="tile rows px-[18px]">
+    <RowList label="Roadmaps">
         {coverage.map((c) => (
           <li key={c.roadmap.id}>
             <button
               type="button"
               onClick={() => onOpen(c.roadmap.id)}
-              className="flex w-full flex-col gap-1.5 py-3.5 text-left"
+              className="flex w-full items-center gap-3 py-3.5 text-left"
             >
-              <span className="flex items-baseline justify-between gap-3">
-                <span className="text-body font-medium leading-[1.3]">{c.roadmap.title}</span>
-                <span className="shrink-0 text-meta text-ink2">{c.percent} %</span>
+              <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+                <span className="flex items-baseline justify-between gap-3">
+                  <span className="text-body font-medium leading-[1.3]">{c.roadmap.title}</span>
+                  <span className="shrink-0 text-meta text-ink2">{c.percent} %</span>
+                </span>
+                <span className="text-meta leading-[1.3] text-ink2">{status(c)}</span>
+                <ProgressLine value={c.percent / 100} label={c.roadmap.title + ' coverage'} size={12} />
               </span>
-              <span className="text-meta leading-[1.3] text-ink2">{status(c)}</span>
-              <ProgressLine value={c.percent / 100} label={c.roadmap.title + ' coverage'} />
+              <Icon name="chevronRight" size={18} className="text-ink2" />
             </button>
           </li>
         ))}
-      </ul>
-    </section>
+    </RowList>
   );
 }
 
@@ -49,12 +50,12 @@ export function RoadmapSheet({ atlas, coverage, onClose }: { atlas: Atlas; cover
   return (
     <Sheet open={c !== null} title={c?.roadmap.title ?? ''} onClose={onClose}>
       {c && (
-        <div key={c.roadmap.id} className="space-y-6">
+        <div key={c.roadmap.id} className="space-y-4">
           <div className="space-y-2">
             <p className="text-meta text-ink2">
               {c.percent} % · {c.requiredChecked} of {plural(c.required, 'node')}, optional ones left out
             </p>
-            <ProgressLine value={c.percent / 100} label={c.roadmap.title + ' coverage'} />
+            <ProgressLine value={c.percent / 100} label={c.roadmap.title + ' coverage'} size={12} />
             <p className="text-body text-ink2">
               {c.mastered
                 ? 'Mastered: ' + Math.round(MASTERED_SHARE * 100) + ' % of the nodes and the ' + c.subjectTitle + ' row of the credential map are done.'

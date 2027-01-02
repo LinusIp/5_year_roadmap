@@ -107,7 +107,7 @@ function CertSheet({ atlas, cert, onClose }: { atlas: Atlas; cert: CertRow | nul
           {cert.prepResources.length > 0 && (
             <RowList label="Prepare with">
               {cert.prepResources.map((id) => (
-                <Row key={id} title={shortTitle(atlas.seed.resources.find((r) => r.id === id)?.title ?? id)} to={'/library/' + id} />
+                <Row key={id} title={shortTitle(atlas.seed.resources.find((r) => r.id === id)?.title ?? id)} chevron to={'/library/' + id} />
               ))}
             </RowList>
           )}
@@ -132,7 +132,7 @@ function MilestoneSheet({ milestone, subject, onClose, onOpenItem }: { milestone
           {milestone.projects.length > 0 && (
             <RowList label="Projects that make it">
               {milestone.projects.map((p) => (
-                <Row key={p.id} title={shortTitle(p.title)} meta={p.done ? 'Shipped' : 'Not shipped yet'} onClick={() => onOpenItem(p.id)} />
+                <Row key={p.id} title={shortTitle(p.title)} meta={p.done ? 'Shipped' : 'Not shipped yet'} chevron onClick={() => onOpenItem(p.id)} />
               ))}
             </RowList>
           )}
@@ -182,29 +182,13 @@ export function CredentialsView({
   const openMilestone = milestoneId ? (milestones.find((x) => x.m.id === milestoneId) ?? rows.flatMap((r) => r.milestones.map((m) => ({ m, subject: r.subject.title }))).find((x) => x.m.id === milestoneId)) : undefined;
 
   return (
-    <div className="space-y-5">
-      <p className="text-meta text-ink2">
+    <div className="space-y-4">
+      <p className="px-1 text-meta text-ink2">
         {allCerts.filter((c) => c.status === 'earned').length} of {plural(allCerts.filter((c) => c.mode === 'committed').length, 'certificate')} earned ·{' '}
         {allMilestones.filter((m) => m.status === 'done').length} of {plural(allMilestones.length, 'milestone')} done
       </p>
 
-      {/* The Library's certificate rows (ATLAS-LIBRARY, the plan gap fill): how many are marked Earned in their sheets. */}
-      {libraryCerts.length > 0 && (
-        <RowList label="Library certificates" aside="marked Earned in their sheets">
-          <Row title="Certificates in the Library" meta="Exams, specializations and graded courses, with Earned in each sheet" trailing={libraryCerts.filter((r) => atlas.states.get(r.id)?.earned).length + ' of ' + libraryCerts.length + ' earned'} chevron to="/library?pick=certificates" />
-        </RowList>
-      )}
-
-      {!year && roadmapsInScope.length > 0 && <RoadmapsList coverage={roadmapsInScope} onOpen={(id) => setRoadmapId(id, { replace: false })} />}
-
-      {warnings.length > 0 && (
-        <RowList label="Renewal due">
-          {warnings.map((w) => (
-            <Row key={w.certId} title={w.title} meta={(w.daysLeft < 0 ? 'Expired ' + -w.daysLeft + ' days ago' : 'Expires in ' + w.daysLeft + ' days') + ' · ' + w.expiresAt} onClick={() => setCertId(w.certId, { replace: false })} />
-          ))}
-        </RowList>
-      )}
-
+      {/* Above what it filters: a year hides the roadmaps and milestones, and the chips must not move when it does. */}
       <Chips
         label="Filter"
         items={[
@@ -213,17 +197,41 @@ export function CredentialsView({
         ]}
       />
 
+      {/* The Library's certificate rows (ATLAS-LIBRARY, the plan gap fill): how many are marked Earned in their sheets. */}
+      {libraryCerts.length > 0 && (
+        <RowList>
+          <Row
+            title="Certificates in the Library"
+            meta={libraryCerts.filter((r) => atlas.states.get(r.id)?.earned).length + ' of ' + libraryCerts.length + ' earned. Open one to mark it earned.'}
+            metaWraps
+            chevron
+            to="/library?pick=certificates"
+          />
+        </RowList>
+      )}
+
+      {!year && roadmapsInScope.length > 0 && <RoadmapsList coverage={roadmapsInScope} onOpen={(id) => setRoadmapId(id, { replace: false })} />}
+
+      {warnings.length > 0 && (
+        <RowList label="Renewal due">
+          {warnings.map((w) => (
+            <Row key={w.certId} title={w.title} meta={(w.daysLeft < 0 ? 'Expired ' + -w.daysLeft + ' days ago' : 'Expires in ' + w.daysLeft + ' days') + ' · ' + w.expiresAt} metaWraps chevron onClick={() => setCertId(w.certId, { replace: false })} />
+          ))}
+        </RowList>
+      )}
+
       <RowList label="Certificates">
         {certs.map((cert) => (
           <Row
             key={cert.id}
             title={cert.title}
             meta={[cert.vendor, describeQuarter(cert.state?.targetQuarter ?? cert.targetQuarter), cert.mode === 'committed' ? null : MODE_LABEL[cert.mode]].filter(Boolean).join(' · ')}
+            metaWraps
             onClick={() => setCertId(cert.id, { replace: false })}
             action={<StatusPill label={'Status of ' + cert.title} value={cert.status} options={CERT_STATUSES} onChange={(s) => void setCertStatus(cert.id, s)} done="earned" />}
           />
         ))}
-        {certs.length === 0 && <li className="py-3 text-meta text-ink2">{subject?.certNote ?? 'No certificate in this view.'}</li>}
+        {certs.length === 0 && <li className="py-3 text-meta text-ink2">{subject?.certNote ?? (year ? 'No certificate is planned for year ' + year + '. Tap the year again to see them all.' : 'No certificate in this view.')}</li>}
       </RowList>
 
       {!year && (
@@ -233,6 +241,7 @@ export function CredentialsView({
               key={m.id}
               title={m.title}
               meta={subjectTitle + (m.projects.length ? ' · ' + m.projects.filter((p) => p.done).length + ' of ' + plural(m.projects.length, 'project') + ' shipped' : '')}
+              metaWraps
               onClick={() => setMilestoneId(m.id, { replace: false })}
               action={<StatusPill label={'Status of ' + m.title} value={m.status} options={MILESTONE_STATUSES} onChange={(s) => void setMilestoneStatus(m.id, s)} />}
             />

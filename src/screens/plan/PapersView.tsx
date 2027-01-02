@@ -73,7 +73,7 @@ export function PaperSheet({ paper, state, onClose }: { paper: Paper | null; sta
             {paper.summary && <p className="doc-text mt-2 text-body text-ink2">{paper.summary}</p>}
             <div className="mt-4 flex items-center gap-2">
               {paper.url && (
-                <Button href={paper.url} icon="external">
+                <Button variant="filled" href={paper.url} icon="external">
                   Read
                 </Button>
               )}
@@ -110,8 +110,8 @@ export function PapersView({ atlas, states }: { atlas: Atlas; states: Map<string
       '. Reading before then is a head start.';
 
   return (
-    <div className="space-y-5">
-      <p className="text-meta text-ink2">{sentence}</p>
+    <div className="space-y-4">
+      <p className="px-1 text-meta text-ink2">{sentence}</p>
       <Chips
         label="Status"
         items={PAPER_STATUSES.map((s) => ({
@@ -124,7 +124,12 @@ export function PapersView({ atlas, states }: { atlas: Atlas; states: Map<string
       />
       {next && !status && (
         <RowList label="Next up">
-          <Row title={next.title} meta={[next.authors, next.year].filter(Boolean).join(' · ')} onClick={() => setPaperId(next.id, { replace: false })} />
+          <Row title={next.title} meta={[next.authors, next.year].filter(Boolean).join(' · ')} metaWraps />
+          <li className="!border-t-0 pb-2 pt-1">
+            <Button variant="filled" size="lg" className="w-full" onClick={() => setPaperId(next.id, { replace: false })}>
+              Open the next paper
+            </Button>
+          </li>
         </RowList>
       )}
       <RowList label={status ? PAPER_STATUSES.find((s) => s.value === status)?.label : 'All papers'}>
@@ -133,16 +138,17 @@ export function PapersView({ atlas, states }: { atlas: Atlas; states: Map<string
             key={paper.id}
             title={paper.title}
             meta={[paper.authors, paper.year].filter(Boolean).join(' · ')}
+            metaWraps
             onClick={() => setPaperId(paper.id, { replace: false })}
             action={<PaperStatusPill paper={paper} status={statusOf(paper)} />}
           />
         ))}
-        {shown.length === 0 && <li className="py-3 text-meta text-ink2">No papers with that status yet.</li>}
+        {shown.length === 0 && <li className="py-3 text-meta text-ink2">No papers here yet. Tap a paper’s status in the full list to move it along.</li>}
       </RowList>
       {seed.paperSources.length > 0 && (
         <RowList label="Where to find more">
           {seed.paperSources.map((source) => (
-            <Row key={source.id} title={source.title} meta={source.summary} href={source.url ?? undefined} />
+            <Row key={source.id} title={source.title} meta={source.summary} metaWraps href={source.url ?? undefined} />
           ))}
         </RowList>
       )}
